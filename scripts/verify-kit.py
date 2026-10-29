@@ -195,10 +195,10 @@ def check_frontmatter(r: Report, root: Path) -> None:
 
     for command in sorted(EXPECTED_COMMANDS):
         path = root / ".opencode/command" / f"{command}.md"
-        if not path.is_file():
+        meta = _frontmatter_of(path, root, problems)
+        if meta is None:
             continue
-        meta = frontmatter(path)
-        if meta is None or len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
+        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte"
             )

@@ -229,6 +229,15 @@ class TestFrontmatter(KitFixture):
             "[frontmatter] .opencode/command/refine-us.md : description absente ou trop courte"
         )
 
+    def test_rejects_command_without_frontmatter(self) -> None:
+        (self.root / ".opencode/command/refine-us.md").write_text(
+            "Pas de frontmatter.\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/command/refine-us.md : frontmatter absent ou non fermé"
+        )
+
 
 class TestReferences(KitFixture):
     def test_rejects_unresolved_doc_path(self) -> None:
