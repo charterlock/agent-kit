@@ -67,6 +67,8 @@ cp -R agent-kit/docs ./docs/agent-kit
 | *Patterns of Enterprise Application Architecture* | Martin Fowler | — | — | — | Backlog (source disponible dans le dépôt de livres) |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | — | — | — | Backlog (source disponible dans le dépôt de livres) |
 
+**Périmètre figé** : six livres. Les deux titres du backlog sont optionnels et n'engagent pas la complétude du kit.
+
 ## Quel skill charger ?
 
 Les skills se recouvrent volontairement sur les sujets voisins. La règle est **un skill = une question**, et la priorité se règle par le niveau ou le type de décision.
