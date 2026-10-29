@@ -19,7 +19,8 @@ agent-kit/
 │       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │       ├── user-stories/ # User Stories Applied (Mike Cohn)
 │       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
-│       └── refactoring/  # Refactoring (Martin Fowler)
+│       ├── refactoring/  # Refactoring (Martin Fowler)
+│       └── resilience/   # Release It! (Michael T. Nygard)
 ├── scripts/
 │   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
 │   └── test_verify_kit.py # les tests du garde-fou (fixtures en dossier temporaire)
@@ -38,7 +39,8 @@ agent-kit/
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
     │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
-    │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
+    │   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
+    │   └── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
     │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
@@ -108,11 +110,12 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 fichiers) | `use-cases` | — | **Livré** |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
+| *Release It!* | Michael T. Nygard | `docs/agent-kit/resilience/` (4 fichiers) | `resilience` | `code-reviewer` | **Livré** — tranche : ch. 4-5 |
 | *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 
-**Périmètre** : neuf livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : dix livres complets et deux **tranches thématiques** (PoEAA et *Release It!*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -125,6 +128,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
+| Que fait le système quand une dépendance tombe ? | `resilience` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
 | Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
@@ -143,7 +147,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
 | `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé | `tdd-by-example`, `outside-in-tdd`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical` |
-| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*`, `enterprise-persistence` |
+| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
 

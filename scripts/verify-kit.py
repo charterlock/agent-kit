@@ -36,6 +36,7 @@ EXPECTED_SKILLS = {
     "enterprise-persistence",
     "outside-in-tdd",
     "refactoring",
+    "resilience",
     "tdd-by-example",
     "use-cases",
     "user-stories",
@@ -50,6 +51,7 @@ EXPECTED_BOOKS = {
     "iddd",
     "poeaa",
     "refactoring",
+    "resilience",
     "tdd",
     "use-cases",
     "user-stories",
@@ -87,7 +89,7 @@ DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|tdd-by-example|"
-    r"outside-in-tdd|refactoring|user-stories|use-cases|enterprise-persistence|"
+    r"outside-in-tdd|refactoring|resilience|user-stories|use-cases|enterprise-persistence|"
     r"code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
