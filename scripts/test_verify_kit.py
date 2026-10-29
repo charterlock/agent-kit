@@ -202,6 +202,24 @@ class TestFrontmatter(KitFixture):
             "description absente ou trop courte pour déclencher le skill"
         )
 
+    def test_rejects_invalid_agent_mode(self) -> None:
+        (self.root / ".opencode/agent/domain-modeler.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nmode: sometimes\n---\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/agent/domain-modeler.md : mode « sometimes » invalide"
+        )
+
+    def test_rejects_command_without_description(self) -> None:
+        (self.root / ".opencode/command/refine-us.md").write_text(
+            "---\nname: refine-us\n---\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/command/refine-us.md : description absente"
+        )
+
 
 class TestReferences(KitFixture):
     def test_rejects_unresolved_doc_path(self) -> None:

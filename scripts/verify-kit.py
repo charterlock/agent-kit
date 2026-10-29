@@ -152,16 +152,25 @@ def check_structure(r: Report, root: Path) -> None:
     )
 
 
+def _frontmatter_of(path: Path, root: Path, problems: list[str]) -> dict[str, str] | None:
+    """Le frontmatter d'un fichier attendu ; son absence est signalée une fois."""
+    if not path.is_file():
+        return None
+    meta = frontmatter(path)
+    if meta is None:
+        problems.append(
+            f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé"
+        )
+    return meta
+
+
 def check_frontmatter(r: Report, root: Path) -> None:
     problems: list[str] = []
 
     for skill in sorted(EXPECTED_SKILLS):
         path = root / ".opencode/skill" / skill / "SKILL.md"
-        if not path.is_file():
-            continue
-        meta = frontmatter(path)
+        meta = _frontmatter_of(path, root, problems)
         if meta is None:
-            problems.append(f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé")
             continue
         if meta.get("name") != skill:
             problems.append(
@@ -174,11 +183,8 @@ def check_frontmatter(r: Report, root: Path) -> None:
 
     for agent in sorted(EXPECTED_AGENTS):
         path = root / ".opencode/agent" / f"{agent}.md"
-        if not path.is_file():
-            continue
-        meta = frontmatter(path)
+        meta = _frontmatter_of(path, root, problems)
         if meta is None:
-            problems.append(f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé")
             continue
         if meta.get("mode") not in {"primary", "subagent", "all"}:
             problems.append(
