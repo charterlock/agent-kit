@@ -1,0 +1,142 @@
+# Agent kit — livres de développement
+
+Un kit portable de **documentation de référence** et de **skills** pour agents IA, tiré de livres de développement logiciel. Il n'est lié à aucun projet : copier le dossier tel quel dans un dépôt personnel d'agents.
+
+## Ce que contient le kit
+
+```
+agent-kit/
+├── README.md
+├── docs/
+│   ├── skills-map.md # quel skill charger, et qui possède quoi
+│   ├── ddd/          # Domain-Driven Design (Eric Evans)
+│   ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
+│   ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
+│   ├── clean-code/   # Clean Code (Robert C. Martin)
+│   ├── tdd/          # Test-Driven Development (Kent Beck)
+│   └── refactoring/  # Refactoring (Martin Fowler)
+└── .opencode/
+    ├── skill/
+    │   ├── ddd/                # routeur DDD
+    │   ├── ddd-tactical/       # ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY…
+    │   ├── ddd-deep-modeling/  # concepts implicites, design souple, SPECIFICATION
+    │   ├── ddd-strategic/      # BOUNDED CONTEXT, CONTEXT MAP, distillation…
+    │   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
+    │   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
+    │   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
+    │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
+    │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
+    │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
+    └── agent/
+        ├── domain-modeler.md   # modélisation DDD : décision, coût, test
+        ├── code-reviewer.md    # revue read-only, un catalogue à la fois
+        └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
+```
+
+Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
+
+1. **une documentation de référence** (`docs/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
+2. **un ou plusieurs skills** (`.opencode/skill/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
+3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse.
+
+## Installation
+
+Le kit suit la convention d'OpenCode : les skills vivent dans `.opencode/skill/<nom>/SKILL.md`, les agents dans `.opencode/agent/<nom>.md`.
+
+**Dans un projet** :
+
+```bash
+cp -R agent-kit/.opencode/* .opencode/
+cp -R agent-kit/docs ./docs/agent-kit
+```
+
+**Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
+
+**Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode`, `permission` pour les agents. Aucune dépendance, aucun build.
+
+## État des livres
+
+| Livre | Auteur | Docs | Skill | Agent | État |
+|---|---|---|---|---|---|
+| *Domain-Driven Design* | Eric Evans | `docs/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
+| *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
+| *Test-Driven Development: By Example* | Kent Beck | `docs/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
+| *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
+| *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
+| *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler | — | — | — | Backlog (source disponible dans le dépôt de livres) |
+| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | — | — | — | Backlog (source disponible dans le dépôt de livres) |
+
+## Quel skill charger ?
+
+Les skills se recouvrent volontairement sur les sujets voisins. La règle est **un skill = une question**, et la priorité se règle par le niveau ou le type de décision.
+
+| Question | Skill |
+|---|---|
+| Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
+| Comment changer la structure sans changer le comportement ? | `refactoring` |
+| Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
+| Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
+| Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
+| Comment câbler deux contextes ? | `ddd-strategic` puis `ddd-integrating` |
+| Comment tenir un agrégat dans du code réel ? | `ddd-tactical` puis `ddd-implementing` |
+| Le modèle est correct mais ne dit rien ? | `ddd-deep-modeling` |
+
+Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/skills-map.md`](docs/skills-map.md).
+
+## Les agents
+
+Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélectionne par son nom (`Tab`) ; un **subagent** s'invoque par `@nom` ou par l'agent principal.
+
+| Agent | Mode | Rôle | Skills chargés |
+|---|---|---|---|
+| `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture` |
+| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production | `tdd-by-example`, `clean-code`, `refactoring` |
+| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*` |
+
+Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/skills-map.md` appliquée au niveau du rôle.
+
+## Provenance des textes
+
+Les documentations sont des **digests de lecture**, pas des reproductions. Elles citent les formulations décisives et renvoient aux pages du fichier source utilisé, à chaque fois signalé.
+
+**Dépôt de sources** : les fichiers utilisés proviennent de <https://github.com/ivanarandac/Books>. Ils sont téléchargés hors du dépôt, jamais commités (voir l'avertissement de copyright ci-dessous).
+
+| Livre | Source utilisée | Pagination |
+|---|---|---|
+| DDD | Manuscrit final du 15 avril 2003, 359 pages | Celle du PDF ; l'édition reliée diffère |
+| IDDD | PDF de 657 pages, conversion Word (texte extractible) | Page imprimée = page PDF − 43 |
+| Clean Architecture | PDF de 429 pages (EPUB converti), sans folio imprimé | Page du PDF |
+| Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
+| TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
+| Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
+
+**Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
+
+**Fidélité** : quand un passage est absent, tronqué ou illisible dans la source, la documentation l'écrit (`[texte illisible]`, « contenu manquant »). Aucun trou n'est comblé par déduction. Quand Beck ou Evans se contredit ou laisse une question ouverte, c'est conservé comme tel.
+
+## Ce que le kit n'est pas
+
+- **Pas un substitut aux livres.** Les digests servent à retrouver une règle, un pattern, une citation ; ils ne remplacent pas la lecture.
+- **Pas un ensemble de recettes.** Les skills donnent des critères de décision et des signaux de revue, pas des procédures à dérouler.
+- **Pas une garantie de qualité.** Un skill appliqué sans jugement produit du code conforme au texte et mauvais pour le problème.
+
+## Ajouter un livre
+
+1. **Extraire** le texte (PDF → texte, pages balisées). Conserver la source hors du dépôt.
+2. **Découper** en parties de 30 à 40 pages.
+3. **Digérer** chaque partie : structure par chapitre, citations décisives, exemples pas à pas, erreurs et impasses assumées, vocabulaire anglais conservé.
+4. **Écrire** `docs/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
+5. **Écrire** un skill : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse.
+6. **Vérifier** que chaque affirmation du skill est traçable dans la doc, et que chaque page citée existe.
+7. **Mettre à jour** ce README et le tableau d'état.
+
+Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
+
+## Convention de rédaction
+
+- **Documentation et textes utilisateur en français.**
+- **Noms de fichiers, dossiers, identifiants, code et commits en anglais.**
+- **Noms de patterns en MAJUSCULES** (AGGREGATE, VALUE OBJECT, BOUNDED CONTEXT) dans les skills et les docs.
+- **Pagination toujours référencée** au fichier source utilisé.
+- **Aucune invention** : une règle non présente dans le livre est signalée comme une interprétation.
