@@ -33,6 +33,7 @@ EXPECTED_SKILLS = {
     "ddd-integrating",
     "ddd-strategic",
     "ddd-tactical",
+    "enterprise-persistence",
     "outside-in-tdd",
     "refactoring",
     "tdd-by-example",

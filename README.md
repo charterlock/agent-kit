@@ -34,6 +34,7 @@ agent-kit/
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
+│   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
@@ -102,7 +103,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
-| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/poeaa/` (1 fichier) | — | — | **Tranche en cours** (ch. 1-3, 5, 9-11, 16) |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/poeaa/` (6 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-11, 16 |
 
 **Périmètre** : huit livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
@@ -122,6 +123,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Comment câbler deux contextes ? | `ddd-strategic` puis `ddd-integrating` |
 | Comment tenir un agrégat dans du code réel ? | `ddd-tactical` puis `ddd-implementing` |
 | Le modèle est correct mais ne dit rien ? | `ddd-deep-modeling` |
+| Faut-il un modèle objet, et comment persister sans coupler le domaine ? | `enterprise-persistence` |
 
 Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/skills-map.md`](docs/skills-map.md).
 
