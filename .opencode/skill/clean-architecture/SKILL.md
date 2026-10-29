@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: Architecture logicielle selon Robert C. Martin — la Dependency Rule, le tracé et le coût des frontières entre composants, principes de composants (REP, CCP, CRP, ADP, SDP, SAP), SOLID au niveau architecture, Screaming Architecture, Humble Object, et base/web/frameworks comme détails. Use when deciding where to draw a component boundary, judging a dependency direction, reviewing a project structure, choosing whether to adopt a framework or split into services, or when a codebase is hard to change and the cause must be named. Pour le code au niveau classe/fonction, clean-code ; pour les contextes métier, ddd-strategic.
+description: Dependency Rule et frontières de composants selon Robert C. Martin — dans quel sens vont les dépendances, REP, CCP, CRP, ADP, SDP, SAP, SOLID au niveau architecture, Screaming Architecture, Humble Object, base et frameworks comme détails. Use when judging a dependency direction, deciding where to draw a component boundary in code, reviewing a project structure, or when a change is blocked because a module depends on a detail. Pour le code au niveau classe et fonction, clean-code ; pour le HLD et sa documentation, architecture-practice ; pour les contextes métier, ddd-strategic.
 ---
 
 # Clean Architecture — décider des dépendances

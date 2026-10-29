@@ -1,6 +1,6 @@
 ---
 name: tdd-by-example
-description: Méthode TDD de Kent Beck — cycle rouge/vert/refactor, Test List, choix du prochain test, stratégies Fake It/Triangulate/Obvious Implementation, taille des pas, tests isolés, doubles de test. C'est la boucle interne : l'entrée d'une fonctionnalité (test d'acceptation, WALKING SKELETON, critère de fin) appartient à `outside-in-tdd`. Use when writing a new behavior test-first, deciding which test to write next, fixing a red bar, or when a test is too big, flaky, coupled, or depends on an external resource. Pour juger la qualité d'un test existant, clean-code ; pour la mécanique d'un refactoring, refactoring.
+description: Méthode TDD de Kent Beck — cycle rouge/vert/refactor, Test List, choix du prochain test, stratégies Fake It/Triangulate/Obvious Implementation, taille des pas, tests isolés, doubles de test. C'est la boucle interne : l'entrée d'une fonctionnalité appartient à outside-in-tdd. Use when you already have one behaviour to prove and need the next unit test, when fixing a red bar, or when a test is too big, flaky, coupled, or needs a double. Pour choisir par où entrer dans une fonctionnalité et décider quand elle est finie, outside-in-tdd ; pour juger la qualité d'un test existant, clean-code ; pour la mécanique d'un refactoring, refactoring.
 ---
 
 # TDD — la méthode de Kent Beck
