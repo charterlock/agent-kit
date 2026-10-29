@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import re
 import shutil
 import tempfile
 import unittest
@@ -29,6 +30,60 @@ class Run(NamedTuple):
     status: int
     output: str
     failures: list[str]
+
+
+class Declared(NamedTuple):
+    books: set[str]
+    skills: set[str]
+    agents: set[str]
+    commands: set[str]
+
+
+README_STATE = "## État des livres"
+README_COMMANDS = "## Les commandes"
+BOOK_CELL = re.compile(r"`docs/([a-z0-9-]+)/`")
+TOKEN = re.compile(r"`([a-z][a-z0-9-]*)`")
+COMMAND_CELL = re.compile(r"^\|\s*`/([a-z0-9-]+)")
+
+
+def _section(lines: list[str], title: str) -> list[str]:
+    """Les lignes d'une section `##`, sans son titre ni la suivante."""
+    try:
+        start = lines.index(title) + 1
+    except ValueError:
+        return []
+    for index, line in enumerate(lines[start:], start):
+        if line.startswith("## "):
+            return lines[start:index]
+    return lines[start:]
+
+
+def declared_in_readme(text: str) -> Declared:
+    """Ce que les tableaux du README déclarent : livres, skills, agents, commandes."""
+    lines = text.splitlines()
+    books: set[str] = set()
+    skills: set[str] = set()
+    agents: set[str] = set()
+
+    for line in _section(lines, README_STATE):
+        if not line.startswith("|") or "---" in line:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 5:
+            continue
+        book = BOOK_CELL.search(cells[2])
+        if book:
+            books.add(book.group(1))
+        skills.update(TOKEN.findall(cells[3]))
+        agents.update(TOKEN.findall(cells[4]))
+
+    commands: set[str] = set()
+    for line in _section(lines, README_COMMANDS):
+        command = COMMAND_CELL.match(line.strip())
+        if command:
+            commands.add(command.group(1))
+
+    return Declared(books, skills, agents, commands)
 
 
 class KitFixture(unittest.TestCase):
@@ -208,6 +263,20 @@ class TestAcceptedKit(KitFixture):
 
     def test_accepts_the_real_kit(self) -> None:
         self.assertEqual(0, self.run_kit(root=verify_kit.ROOT).status)
+
+
+class TestReadmeContract(unittest.TestCase):
+    """Contrat du dépôt : le README et les constantes du garde-fou ne peuvent pas dériver."""
+
+    def test_readme_tables_declare_exactly_the_expected_kit(self) -> None:
+        text = (verify_kit.ROOT / "README.md").read_text(encoding="utf-8")
+
+        declared = declared_in_readme(text)
+
+        self.assertEqual(verify_kit.EXPECTED_BOOKS, declared.books)
+        self.assertEqual(verify_kit.EXPECTED_SKILLS, declared.skills)
+        self.assertEqual(verify_kit.EXPECTED_AGENTS, declared.agents)
+        self.assertEqual(verify_kit.EXPECTED_COMMANDS, declared.commands)
 
 
 if __name__ == "__main__":
