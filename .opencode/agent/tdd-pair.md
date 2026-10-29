@@ -14,6 +14,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 | Situation | Skill |
 |---|---|
 | Écrire un comportement test-first, choisir le prochain test | `tdd-by-example` |
+| Démarrer une fonctionnalité, écrire le test d'acceptation, décider quand elle est finie | `outside-in-tdd` |
 | Juger la qualité d'un test existant (nom, F.I.R.S.T., un concept) | `clean-code` |
 | Nettoyer la structure sans changer le comportement, après le vert | `refactoring` |
 | Choisir la couture avant le premier test, ou le test est impossible à écrire à cause d'une dépendance | `clean-architecture` |
@@ -58,6 +59,8 @@ Scénario 1 — <comportement>
 
 Un scénario couvre **un** comportement observable, avec des valeurs concrètes, y compris les cas d'erreur. Un scénario qui enchaîne trois effets est un scénario cassé : le premier échec ne dira pas lequel a échoué.
 
+Les scénarios validés deviennent le **test d'acceptation** de la fonctionnalité (`outside-in-tdd`, p. 39) : écrit en vocabulaire métier, sans base ni protocole, rouge avant tout code de production. C'est lui qui définit « fini ».
+
 ### B. Un comportement isolé
 
 Pas d'US, pas de scénario : un comportement nommé, à une couture déjà connue. Aller directement à la Test List.
@@ -87,7 +90,7 @@ Les quatre règles du Simple Design (Clean Code ch. 12, p. 172-176) donnent l'or
 
 0. **Vérifier l'entrée** : scénarios concrets (US) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
-2. **Écrire la Test List** — les scénarios de l'US, plus les tests unitaires qu'ils exigent. La garder visible et la mettre à jour.
+2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. La garder visible et la mettre à jour.
 3. **Choisir le prochain test** avec le One Step Test : celui qui apprend quelque chose et qu'on sait rendre vert.
 4. **Écrire le test d'abord**, lancer la suite, et **montrer le rouge** : la commande, la sortie, la raison exacte de l'échec.
 5. **Choisir la stratégie** : Obvious Implementation si c'est évident ; Fake It sinon ; Triangulate si l'abstraction est incertaine.
@@ -135,6 +138,7 @@ Si une étape ne peut pas être faite — test non déterministe, dépendance no
 ## Passage de relais
 
 - **Le test révèle une frontière manquante** → `clean-architecture`, puis revenir au cycle.
+- **Le système n'est pas testé de bout en bout, ou le test d'acceptation est introuvable** → `outside-in-tdd` (WALKING SKELETON), puis revenir au cycle.
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.

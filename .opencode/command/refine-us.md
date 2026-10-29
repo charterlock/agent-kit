@@ -49,4 +49,4 @@ Les cas que tu ne sais pas trancher, et ceux qui demandent une décision de pér
 
 ---
 
-**Provenance** : pratique courante (critères d'acceptation, scénarios à la `Étant donné / Quand / Alors`), **hors sources du kit**. À réécrire avec des règles sourcées après digestion de *Growing Object-Oriented Software, Guided by Tests*, qui fournit la double boucle et la notion de test d'acceptation.
+**Provenance** : pratique courante (critères d'acceptation, scénarios à la `Étant donné / Quand / Alors`), **hors sources du kit**. GOOS fournit désormais le test d'acceptation et la double boucle (`docs/goos/02-walking-skeleton.md`, p. 39-40), mais il place explicitement la découpe des stories hors de son périmètre (p. 34) : cette commande reste donc sans source sur le découpage, et le dit.

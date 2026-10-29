@@ -13,6 +13,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `clean-code` | Ce code est-il lisible et sain **au niveau de l'unité** ? | noms, fonctions, commentaires, formatage, classes, erreurs, qualité des tests, smells de Martin, concurrence locale | cycle TDD → `tdd-by-example` ; mechanics → `refactoring` ; frontières de composants → `clean-architecture` ; modèle métier → `ddd` |
 | `refactoring` | Comment changer la structure **sans changer le comportement** ? | smells de Fowler, mechanics, deux chapeaux, préservation, rythme des petits pas | quand écrire le test → `tdd-by-example` ; qualité unitaire → `clean-code` ; frontière architecturale → `clean-architecture` |
 | `tdd-by-example` | Quel test écrire **maintenant**, et comment rester rouge/vert ? | cycle, Test List, Fake It/Triangulate/Obvious, tailles de pas, doubles, fin de session | qualité d'un test existant → `clean-code` ; mechanics de refactoring → `refactoring` |
+| `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
 | `clean-architecture` | Dans quel sens doivent pointer les dépendances, et **où tracer une frontière** ? | Dependency Rule, composants, SOLID au niveau architecture, Humble Object, détails | SRP de classe → `clean-code` ; modèle/contextes → `ddd` ; couches DDD → `ddd-tactical` |
 | `ddd` | Par où commencer en DDD, et **quel skill DDD charger** ? | filtre, invariants, routage, diagnostic, format de secours | tout le détail → skills `ddd-*` |
 | `ddd-tactical` | Qu'est-ce qu'un pattern DDD, et **quels invariants porte-t-il** ? | définitions ENTITY/VALUE OBJECT/SERVICE/MODULE/AGGREGATE/FACTORY/REPOSITORY, règles d'agrégat, SPECIFICATION (renvoi), couches | découpe dans le code réel → `ddd-implementing` ; SPECIFICATION détaillée → `ddd-deep-modeling` ; frontières de contexte → `ddd-strategic` |
@@ -26,6 +27,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | Sujet | Skills concernés | Risque de collision | Arbitrage |
 |---|---|---|---|
 | **Tests** | `clean-code`, `tdd-by-example`, `refactoring` | Trois skills parlent de tests avec des intentions différentes. | `tdd-by-example` décide **quand** écrire le test et **comment** progresser ; `clean-code` décide ce qu'est un **bon test** (nom, F.I.R.S.T., un concept) ; `refactoring` exige une couverture **avant** de changer la structure. |
+| **TDD interne et TDD externe** | `tdd-by-example`, `outside-in-tdd` | Deux boucles, deux livres, un seul cycle apparent. | `outside-in-tdd` décide **par où entrer** (test d'acceptation, WALKING SKELETON) et **quand la fonctionnalité est finie** ; `tdd-by-example` décide **le prochain test unitaire** et la taille du pas. Ne pas fusionner : un test d'acceptation ne remplace pas un test unitaire (GOOS p. 40), et une Test List unitaire ne dit pas si la fonctionnalité est finie. |
 | **Smells** | `clean-code`, `refactoring` | Deux catalogues différents, souvent confondus. | `refactoring` = 22 smells de Fowler + mechanics nommées. `clean-code` = 66 heuristiques de Martin (ch. 17). Fowler sert à **choisir une transformation** ; Martin sert à **nommer un symptôme de revue**. Ne pas mélanger les numérotations. |
 | **Frontières** | `clean-code`, `clean-architecture`, `ddd-strategic` | Trois échelles de « frontière ». | `clean-code` : frontière avec une API tierce (adapter, learning test). `clean-architecture` : frontière entre composants et sens des dépendances. `ddd-strategic` : frontière entre modèles (BOUNDED CONTEXT). Traiter d'abord l'échelle demandée. |
 | **Classes vs agrégats** | `clean-code`, `ddd-tactical`, `ddd-implementing` | Un AGGREGATE peut ressembler à une « grosse classe » ; le SRP semble dire de la découper. | Le SRP s'applique aux **classes** ; l'AGGREGATE est une **frontière de consistance transactionnelle**. On ne découpe pas un agrégat pour satisfaire « classe petite » ; on ne justifie pas une god class par « c'est un agrégat ». |
@@ -38,7 +40,8 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 | Situation | Ordre recommandé |
 |---|---|
-| Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `tdd-by-example` → `clean-code` → `refactoring` (pour nettoyer) |
+| Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` (boucle unitaire) → `clean-code` → `refactoring` (pour nettoyer) |
+| Premier incrément d'un système, ou système jamais testé de bout en bout | `outside-in-tdd` (WALKING SKELETON) → `clean-architecture` si la forme du squelette engage une frontière |
 | Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
 | Relecture d'un dépôt inconnu | `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
 | « Ce code est illisible » | `clean-code` → `refactoring` si une transformation est nécessaire |
@@ -75,7 +78,7 @@ Les agents ne remplacent pas les skills : ils fixent un **rôle**, un **format d
 | Agent | Mode | Il possède | Il délègue |
 |---|---|---|---|
 | `domain-modeler` | primary | la décision de modèle : nature d'un objet, frontière d'agrégat, contexte, coût, test qui prouve | frontière technique → `clean-architecture` ; câblage → `ddd-integrating` ; cycle test-first → `tdd-pair` |
-| `tdd-pair` | primary | le rythme rouge/vert/refactor, le choix du prochain test, la taille des pas, l'entrée par une US (scénarios concrets) et l'intention de design avant le premier test | qualité d'un test existant → `clean-code` ; mechanics → `refactoring` ; frontière → `clean-architecture` ; revue du diff → `code-reviewer` |
+| `tdd-pair` | primary | le rythme rouge/vert/refactor, le choix du prochain test, la taille des pas, l'entrée par une US (scénarios concrets), le test d'acceptation et l'intention de design avant le premier test | qualité d'un test existant → `clean-code` ; mechanics → `refactoring` ; frontière → `clean-architecture` ; revue du diff → `code-reviewer` |
 | `code-reviewer` | subagent | la lecture critique : un catalogue à la fois, sévérité, fichier et ligne | l'application du correctif → l'agent appelant ; la transformation → `refactoring` ; le modèle → `domain-modeler` |
 
 Règle de sélection : si la demande porte sur **quoi décider**, prendre `domain-modeler` ; sur **comment progresser**, `tdd-pair` ; sur **ce qui ne va pas**, `code-reviewer`. Un agent qui répond hors de son rôle doit le dire et passer la main.

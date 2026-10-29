@@ -14,6 +14,7 @@ agent-kit/
 │   ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
 │   ├── clean-code/   # Clean Code (Robert C. Martin)
 │   ├── tdd/          # Test-Driven Development (Kent Beck)
+│   ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │   └── refactoring/  # Refactoring (Martin Fowler)
 └── .opencode/
     ├── skill/
@@ -26,6 +27,7 @@ agent-kit/
     │   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
     │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
+    │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
@@ -64,13 +66,13 @@ cp -R agent-kit/docs ./docs/agent-kit
 | *Domain-Driven Design* | Eric Evans | `docs/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
 | *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
 | *Test-Driven Development: By Example* | Kent Beck | `docs/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
+| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler | — | — | — | Backlog (source disponible dans le dépôt de livres) |
-| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | — | — | — | Backlog (source disponible dans le dépôt de livres) |
 
-**Périmètre figé** : six livres. Les deux titres du backlog sont optionnels et n'engagent pas la complétude du kit.
+**Périmètre figé** : sept livres. Le titre restant du backlog est optionnel et n'engage pas la complétude du kit.
 
 ## Quel skill charger ?
 
@@ -81,6 +83,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
 | Comment changer la structure sans changer le comportement ? | `refactoring` |
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
+| Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
 | Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
 | Comment câbler deux contextes ? | `ddd-strategic` puis `ddd-integrating` |
@@ -96,7 +99,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 | Agent | Mode | Rôle | Skills chargés |
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture` |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test | `tdd-by-example`, `clean-code`, `refactoring`, `clean-architecture` |
+| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test | `tdd-by-example`, `outside-in-tdd`, `clean-code`, `refactoring`, `clean-architecture` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/skills-map.md` appliquée au niveau du rôle.
@@ -107,7 +110,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes | **Hors sources** — pratique courante, à réécrire après digestion de GOOS |
+| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes | **Hors sources** — la découpe d'US reste hors périmètre de GOOS (p. 34) |
 
 `/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO, jamais des critères validés. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
 
@@ -126,6 +129,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Clean Architecture | PDF de 429 pages (EPUB converti), sans folio imprimé | Page du PDF |
 | Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
 | TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
+| GOOS | PDF de 385 pages, texte extractible | Page imprimée = page PDF − 25 (p. 1 = PDF 26) |
 | Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
