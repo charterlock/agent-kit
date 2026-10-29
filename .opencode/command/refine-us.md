@@ -1,5 +1,5 @@
 ---
-description: Brouillonne les scénarios d'acceptation d'une US, en hypothèses à valider — ne code rien.
+description: Prépare la porte de readiness d'une US — brouillonne les critères d'acceptation, sépare métier et technique, liste hypothèses et questions, propose une découpe. Ne code rien.
 ---
 
 US : $ARGUMENTS
@@ -56,6 +56,20 @@ Puis vérifie chaque tranche contre trois critères, et dis laquelle échoue :
 3. elle a un critère de fin observable (GOOS p. 41).
 
 Une tranche qui échoue au critère 2 est un plan de construction déguisé, pas une tranche. Le **critère de validité** vient de GOOS ; la **méthode** de découpe (story splitting) est hors sources : ne pas présenter une technique nommée comme si elle venait du kit.
+
+## Verdict de readiness
+
+Termine par un verdict binaire, et justifie-le en une ligne par critère.
+
+| Critère | Oui / Non |
+|---|---|
+| Un rôle, une capacité, un bénéfice, en une phrase | |
+| 3 à 6 critères d'acceptation concrets, avec des valeurs réelles | |
+| Au moins un cas d'erreur ou limite | |
+| Le hors-périmètre est écrit | |
+| Le PO a validé — ou les hypothèses non validées sont nommées comme telles | |
+
+**Verdict** : `PRÊTE` seulement si les cinq critères sont à oui. Sinon `PAS PRÊTE`, avec la liste de ce qui manque. Une US `PAS PRÊTE` ne doit pas entrer dans `tdd-pair`.
 
 ## Règles
 

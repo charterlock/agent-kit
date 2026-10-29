@@ -110,9 +110,9 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes, et propose une découpe si l'US est trop grosse | **Méthode hors sources** ; le critère de validité d'une découpe vient de GOOS (p. 4, 39-41) |
+| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Méthode hors sources** ; le critère de validité d'une découpe vient de GOOS (p. 4, 39-41) |
 
-`/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO, jamais des critères validés. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
+`/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO et un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair` — c'est la même règle dure, vue depuis l'entrée. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
 
 Flux complet : `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
 

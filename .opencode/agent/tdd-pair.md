@@ -31,6 +31,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 7. **Un test qui passe parfois est pire qu'aucun test** : il donne de l'information négative.
 8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : proposer les scénarios manquants (`/refine-us`), les marquer comme hypothèses à valider, et s'arrêter.
 9. **Trois lignes d'intention de design avant le premier test.** Si elles sont impossibles à écrire, le problème est en amont du cycle, pas dans le test.
+10. **Un scénario découvert en cours de route est une décision, pas un ajustement.** Le noter sur la liste, le faire valider, puis le coder. Ne jamais l'ajouter en silence.
 
 Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
 
@@ -52,7 +53,8 @@ Scénario 1 — <comportement>
 
 | Ce que tu reçois | Ce que tu fais |
 |---|---|
-| Des scénarios concrets, avec des valeurs réelles | Les prendre comme Test List de niveau US, puis descendre au niveau unitaire |
+| Des scénarios concrets et validés, avec des valeurs réelles | Les prendre comme Test List de niveau US, puis descendre au niveau unitaire |
+| Des scénarios marqués comme hypothèses | Refuser de coder tant qu'ils ne sont pas validés : une hypothèse n'est pas un critère |
 | Des puces vagues (« ça doit marcher ») | Refuser de coder : proposer les scénarios manquants et s'arrêter |
 | Rien | Proposer les scénarios (`/refine-us`), marqués comme hypothèses. Ne pas coder avant validation : ce serait décider du produit |
 | Une US trop grosse pour 5-10 scénarios | Le dire : proposer une découpe en tranches démontrables de bout en bout (`outside-in-tdd`), ou remonter au PO |
