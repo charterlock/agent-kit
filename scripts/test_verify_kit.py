@@ -331,6 +331,33 @@ class TestAgentSkills(KitFixture):
         self.assertEqual([], run.failures)
 
 
+class TestRegistries(KitFixture):
+    def test_rejects_skill_missing_from_the_skills_map(self) -> None:
+        owners = [skill for skill in sorted(verify_kit.EXPECTED_SKILLS) if skill != "clean-code"]
+        rows = "\n".join(f"| `{skill}` | question | possède | délègue |" for skill in owners)
+        (self.root / verify_kit.DOCS_ROOT / "skills-map.md").write_text(
+            f"{verify_kit.MAP_OWNERS}\n\n| Skill | Question | Possède | Délègue |\n|---|---|---|---|\n{rows}\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            f"[carte] {verify_kit.DOCS_ROOT}/skills-map.md : "
+            "« clean-code » absent de « Qui possède quoi »"
+        )
+
+    def test_rejects_readme_provenance_missing_a_book(self) -> None:
+        (self.root / "README.md").write_text(
+            f"{verify_kit.README_PROVENANCE}\n\n| Livre | Source | Pagination |\n|---|---|---|\n"
+            "| Un | PDF | Page du PDF |\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            f"[provenance] README.md : 1 source(s) déclarée(s) "
+            f"pour {len(verify_kit.EXPECTED_BOOKS)} livres"
+        )
+
+
 class TestStructure(KitFixture):
     def test_rejects_missing_skill(self) -> None:
         shutil.rmtree(self.root / ".opencode/skill/clean-code")

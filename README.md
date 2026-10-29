@@ -86,7 +86,7 @@ python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
 python3 -m unittest discover -s scripts -p 'test_*.py'   # teste le garde-fou
 ```
 
-Le script n'a aucune dépendance et vérifie six choses :
+Le script n'a aucune dépendance et vérifie neuf choses :
 
 | Contrôle | Ce qu'il refuse |
 |---|---|
@@ -96,6 +96,9 @@ Le script n'a aucune dépendance et vérifie six choses :
 | **références** | un chemin `` `docs/…` `` backtické ou un lien Markdown qui ne résout pas |
 | **index** | un `00-index.md` qui cite un fichier absent ou oublie un fichier du dossier |
 | **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
+| **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
+| **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
+| **provenance** | un README qui déclare moins ou plus de sources que le kit ne compte de livres |
 
 Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
 
@@ -185,8 +188,11 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
 | TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
 | User Stories Applied | PDF de 291 pages, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) |
+| Use Cases (Writing Effective Use Cases) | Manuscrit de pré-publication du 16 septembre 1999, 204 pages | Celle du fichier (« Page N of 204 ») ; l'édition reliée diffère |
 | GOOS | PDF de 385 pages, texte extractible | Page imprimée = page PDF − 25 (p. 1 = PDF 26) |
 | Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
+| PoEAA | PDF de 487 pages, édition électronique sans folio imprimé | Page du PDF ; l'édition imprimée en compte 560 |
+| Release It! | PDF de 350 pages, 1<sup>re</sup> édition (2007) | Celle du fichier ; le corps est paginé comme le PDF |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
 

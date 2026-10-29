@@ -95,6 +95,8 @@ SKILL_TOKEN = re.compile(
     r"code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
+README_PROVENANCE = "## Provenance des textes"
+MAP_OWNERS = "## Qui possède quoi"
 ANY_BACKTICKED = re.compile(r"`([a-z][a-z0-9*-]*)`")
 
 
@@ -430,6 +432,57 @@ def check_agent_skills(r: Report, root: Path) -> None:
     r.check("agents", problems, f"{loaded_total} skills chargés par les agents, tous déclarés")
 
 
+def section_after(lines: list[str], title: str) -> list[str] | None:
+    """Les lignes d'une section `##`, ou None si le titre est absent."""
+    if title not in lines:
+        return None
+    section: list[str] = []
+    for line in lines[lines.index(title) + 1 :]:
+        if line.startswith("## "):
+            break
+        section.append(line)
+    return section
+
+
+def check_skills_map(r: Report, root: Path) -> None:
+    """Chaque skill attendu possède sa ligne dans la carte des skills."""
+    problems: list[str] = []
+    path = root / DOCS_ROOT / "skills-map.md"
+    section = section_after(read(path).splitlines(), MAP_OWNERS) if path.is_file() else None
+    if section is not None:
+        listed = {
+            token
+            for line in section
+            if line.startswith("|")
+            for token in [line.strip("|").split("|")[0].strip().strip("`")]
+            if token in EXPECTED_SKILLS
+        }
+        for missing in sorted(EXPECTED_SKILLS - listed):
+            problems.append(
+                f"[carte] {DOCS_ROOT}/skills-map.md : « {missing} » absent de « Qui possède quoi »"
+            )
+    r.check("carte", problems, f"{len(EXPECTED_SKILLS)} skills déclarés comme propriétaires")
+
+
+def check_provenance(r: Report, root: Path) -> None:
+    """Le README déclare une source par livre du kit."""
+    problems: list[str] = []
+    readme = root / "README.md"
+    section = section_after(read(readme).splitlines(), README_PROVENANCE) if readme.is_file() else None
+    if section is not None:
+        rows = [
+            line
+            for line in section
+            if line.startswith("|") and "---" not in line and not line.startswith("| Livre")
+        ]
+        if len(rows) != len(EXPECTED_BOOKS):
+            problems.append(
+                f"[provenance] README.md : {len(rows)} source(s) déclarée(s) "
+                f"pour {len(EXPECTED_BOOKS)} livres"
+            )
+    r.check("provenance", problems, f"{len(EXPECTED_BOOKS)} sources déclarées")
+
+
 def missing_required_paths(root: Path) -> list[str]:
     """Les artefacts racine absents, sans leurs descendants déjà couverts."""
     missing = [path for path in REQUIRED_PATHS if not (root / path).exists()]
@@ -457,6 +510,8 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_indexes(report, root)
         check_delegations(report, root)
         check_agent_skills(report, root)
+        check_skills_map(report, root)
+        check_provenance(report, root)
 
     lines = sum(len(read(p).splitlines()) for p in sorted((root / DOCS_ROOT).rglob("*.md")))
     lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))
