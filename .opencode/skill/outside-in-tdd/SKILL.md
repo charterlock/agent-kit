@@ -7,9 +7,19 @@ description: Développement piloté par les tests chez Freeman & Pryce — WALKI
 
 Référence complète : `agent-kit/docs/goos/` (`02-walking-skeleton.md` pour le démarrage et le cycle, `03-object-oriented-style.md` pour le design, `06-listen-to-the-tests.md` pour les smells révélés par les tests).
 
-**Périmètre** : ce skill possède **l'entrée d'une fonctionnalité dans le cycle** — le test d'acceptation, le WALKING SKELETON, l'ordre de descente vers les unités, le rôle des mocks aux frontières. Le cycle unitaire lui-même appartient à `tdd-by-example` ; la qualité d'un test à `clean-code` ; la direction des dépendances entre composants à `clean-architecture`.
+**Périmètre** : ce skill possède **l'entrée d'une fonctionnalité dans le cycle** — le test d'acceptation, le WALKING SKELETON, l'ordre de descente vers les unités, le rôle des mocks aux frontières. Le cycle unitaire lui-même appartient à `tdd-by-example` ; la qualité du test comme unité de code à `clean-code` ; la direction des dépendances entre composants à `clean-architecture`.
 
 **Postulat de lecture** : GOOS ne remplace pas Beck, il l'encadre. Beck fournit la boucle interne, GOOS fournit la boucle externe et le critère de fin. Un agent qui applique l'un sans l'autre produit soit des unités propres dans un système jamais intégré, soit des tests d'acceptation sans design fin.
+
+**Répartition — qui juge quoi.** Les trois skills de test se recouvrent ; ce tableau tranche.
+
+| La question posée | Skill |
+|---|---|
+| Ce test est-il bien écrit comme **unité de code** ? (nom, taille, un concept, duplication, F.I.R.S.T.) | `clean-code` § 9 |
+| Ce test est-il le **bon pas du cycle** ? (rouge d'abord, plus petit vert, duplication retirée) | `tdd-by-example` |
+| Ce test est-il la **spécification d'une fonctionnalité** ? (acceptation, suites, diagnostic, critère de fin) | ce skill |
+
+Une revue qui applique les trois grilles dans la même passe produit un rapport illisible. Choisir une grille, nommer les autres comme signaux.
 
 ## 1. Les règles dures
 
@@ -68,6 +78,14 @@ Le test d'acceptation **ne doit pas** connaître la base, le protocole, ni le fr
 
 **Point d'arrêt** : la fonctionnalité est finie quand son test d'acceptation passe **et** que la liste des cas notés en chemin est vide ou explicitement abandonnée (p. 41). Pas quand le code « a l'air de faire » ce qu'on voulait.
 
+**Découper une fonctionnalité trop grosse.** GOOS ne donne pas de méthode de découpe — il le dit explicitement (p. 34). Il donne un **critère de validité** pour juger une découpe proposée :
+
+- chaque tranche a son propre test d'acceptation en langage métier (p. 39) ;
+- chaque tranche est un « end-to-end slice » à travers les parties concernées du système, pas une couche (p. 4) ;
+- une tranche est finie quand son acceptation est verte et sa liste vide (p. 41).
+
+Une découpe qui produit des tranches non démontrables de bout en bout n'est pas une découpe : c'est un plan de construction. Pour la **méthode** de découpe (story splitting), le kit n'a aucune source. Le dire, ne pas l'inventer.
+
 ## 5. Le design qui émerge
 
 | Signal observé | Gestes | Page |
@@ -96,12 +114,13 @@ Le test d'acceptation **ne doit pas** connaître la base, le protocole, ni le fr
 1. Le test d'acceptation est-il écrit en vocabulaire métier, sans détail technique ?
 2. Le système est-il testé de bout en bout par le processus réel (build, déploiement compris), ou contre un double ?
 3. La suite est-elle séparée : unitaires rapides, acceptation vertes, acceptation en cours ?
-4. Chaque nouveau test unitaire a-t-il été vu rouge avant le code ?
-5. Les mocks portent-ils sur des pairs qu'on possède, et non sur des internes ou des types tiers ?
-6. Les attentes distinguent-elles lectures (allow) et commandes (expect) ?
-7. Un test difficile a-t-il produit un refactor, ou un contournement ?
-8. Les noms de tests décrivent-ils des fonctionnalités ?
-9. La liste des cas restants est-elle vide ou explicitement abandonnée ?
+4. Les mocks portent-ils sur des pairs qu'on possède, et non sur des internes ou des types tiers ?
+5. Les attentes distinguent-elles lectures (allow) et commandes (expect) ?
+6. Un test difficile a-t-il produit un refactor, ou un contournement ?
+7. Le nom du test décrit-il un comportement de fonctionnalité ? (qualité du nom comme code : `clean-code` § 9)
+8. La liste des cas restants est-elle vide ou explicitement abandonnée ?
+
+Ne sont **pas** revus ici : le rouge d'abord et la taille du pas (`tdd-by-example`), la propreté du test comme unité de code (`clean-code` § 9).
 
 ## 8. Refus explicites
 

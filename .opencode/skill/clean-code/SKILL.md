@@ -174,7 +174,7 @@ Un commentaire utile dit **pourquoi**, pas **quoi**. Le modèle est le commentai
 
 ## 9. Tests et classes
 
-**Ici, on juge la qualité d'un test** (nom, F.I.R.S.T., un concept, propreté). Le **cycle test-first**, le choix du prochain test et les stratégies d'implémentation sont dans `tdd-by-example` ; l'entrée d'une fonctionnalité (test d'acceptation, WALKING SKELETON) est dans `outside-in-tdd` ; la mécanique d'un refactoring est dans `refactoring`. Ne pas appliquer deux grilles de qualité dans la même passe : dire laquelle sert, et garder l'autre comme signal.
+**Ici, on juge le test comme unité de code** : nom, taille, un concept, duplication, F.I.R.S.T., DSL. Trois questions voisines appartiennent ailleurs : le **cycle test-first** et la taille du pas sont dans `tdd-by-example` ; l'entrée d'une fonctionnalité (test d'acceptation, WALKING SKELETON) et le critère de fin sont dans `outside-in-tdd` ; la mécanique d'un refactoring est dans `refactoring`. Ne pas appliquer deux grilles dans la même passe : dire laquelle sert de grille, garder l'autre comme signal.
 
 **Tests** (p. 121-133) :
 - **Trois lois** : pas de code de production sans test rouge ; pas plus de test qu'il n'en faut pour échouer ; pas plus de code qu'il n'en faut pour passer (p. 122).

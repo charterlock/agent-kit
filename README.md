@@ -110,7 +110,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes | **Hors sources** — la découpe d'US reste hors périmètre de GOOS (p. 34) |
+| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes, et propose une découpe si l'US est trop grosse | **Méthode hors sources** ; le critère de validité d'une découpe vient de GOOS (p. 4, 39-41) |
 
 `/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO, jamais des critères validés. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
 

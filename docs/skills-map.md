@@ -28,7 +28,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 |---|---|---|---|
 | **Tests** | `clean-code`, `tdd-by-example`, `refactoring` | Trois skills parlent de tests avec des intentions différentes. | `tdd-by-example` décide **quand** écrire le test et **comment** progresser ; `clean-code` décide ce qu'est un **bon test** (nom, F.I.R.S.T., un concept) ; `refactoring` exige une couverture **avant** de changer la structure. |
 | **TDD interne et TDD externe** | `tdd-by-example`, `outside-in-tdd` | Deux boucles, deux livres, un seul cycle apparent. | `outside-in-tdd` décide **par où entrer** (test d'acceptation, WALKING SKELETON) et **quand la fonctionnalité est finie** ; `tdd-by-example` décide **le prochain test unitaire** et la taille du pas. Ne pas fusionner : un test d'acceptation ne remplace pas un test unitaire (GOOS p. 40), et une Test List unitaire ne dit pas si la fonctionnalité est finie. |
-| **Qualité d'un test** | `clean-code`, `outside-in-tdd` | Deux grilles de lecture pour un même test, deux auteurs. | `clean-code` juge la propreté au niveau unité : nom, F.I.R.S.T., un concept (p. 121-133). `outside-in-tdd` juge la place du test dans la double boucle : structure canonique, diagnostic, nom de fonctionnalité (GOOS ch. 21). Ne pas appliquer les deux grilles dans la même passe : dire laquelle sert de grille, garder l'autre comme signal. |
+| **Qualité d'un test** | `clean-code`, `tdd-by-example`, `outside-in-tdd` | Trois grilles de lecture pour un même test. | Répartition stricte : `clean-code` juge le test **comme unité de code** (nom, taille, un concept, duplication, F.I.R.S.T., p. 121-133) ; `tdd-by-example` juge **le pas du cycle** (rouge d'abord, plus petit vert, duplication retirée) ; `outside-in-tdd` juge **la spécification d'une fonctionnalité** (acceptation, suites, diagnostic, critère de fin, GOOS ch. 21). Une seule grille par passe. |
 | **VALUE OBJECT et VALUE TYPE** | `ddd-tactical`, `outside-in-tdd` | Deux noms pour un même concept, deux livres. | Le concept est le même : objet sans identité, comparé par sa valeur. `ddd-tactical` possède le pattern et ses contraintes (p. 71-72) ; `outside-in-tdd` possède son usage dans le design piloté par les tests (GOOS p. 59-60). Ne pas présenter l'un comme une variante de l'autre. |
 | **Smells** | `clean-code`, `refactoring` | Deux catalogues différents, souvent confondus. | `refactoring` = 22 smells de Fowler + mechanics nommées. `clean-code` = 66 heuristiques de Martin (ch. 17). Fowler sert à **choisir une transformation** ; Martin sert à **nommer un symptôme de revue**. Ne pas mélanger les numérotations. |
 | **Frontières** | `clean-code`, `clean-architecture`, `ddd-strategic` | Trois échelles de « frontière ». | `clean-code` : frontière avec une API tierce (adapter, learning test). `clean-architecture` : frontière entre composants et sens des dépendances. `ddd-strategic` : frontière entre modèles (BOUNDED CONTEXT). Traiter d'abord l'échelle demandée. |
@@ -62,6 +62,16 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 5. **Le modèle appartient à `ddd`.** Mais un modèle qui viole la Dependency Rule est un modèle mal implémenté : les deux skills doivent être convoqués.
 6. **Pas de test, pas de refactoring.** Le Boy Scout Rule ne crée pas d'exception.
 7. **Un seul catalogue à la fois.** Citer `G30` (Martin) et `Long Method` (Fowler) dans la même revue est possible, mais il faut dire lequel sert de grille.
+
+## Ce que le kit ne couvre pas
+
+Une seule question reste sans source, et elle est nommée pour ne pas être comblée par invention.
+
+| Question | État | Ce qu'on peut faire | Ce qu'il faudrait |
+|---|---|---|---|
+| **Comment découper une US trop grosse** (story splitting) | Aucune source dans le kit. GOOS place explicitement la découpe hors périmètre (p. 34) | Vérifier une découpe **proposée** : chaque tranche a son test d'acceptation, traverse le système de bout en bout, et a son critère de fin (GOOS p. 4, 39-41). `/refine-us` applique ce filtre | Acquérir une source : Cohn, *User Stories Applied* ; Adzic, *Specification by Example* ; Patton, *User Story Mapping*. Un livre = un incrément |
+
+Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 
 ## Ce qu'il ne faut pas faire
 

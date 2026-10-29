@@ -55,7 +55,7 @@ Scénario 1 — <comportement>
 | Des scénarios concrets, avec des valeurs réelles | Les prendre comme Test List de niveau US, puis descendre au niveau unitaire |
 | Des puces vagues (« ça doit marcher ») | Refuser de coder : proposer les scénarios manquants et s'arrêter |
 | Rien | Proposer les scénarios (`/refine-us`), marqués comme hypothèses. Ne pas coder avant validation : ce serait décider du produit |
-| Une US trop grosse pour 5-10 scénarios | Le dire : découper, ou remonter au PO |
+| Une US trop grosse pour 5-10 scénarios | Le dire : proposer une découpe en tranches démontrables de bout en bout (`outside-in-tdd`), ou remonter au PO |
 
 Un scénario couvre **un** comportement observable, avec des valeurs concrètes, y compris les cas d'erreur. Un scénario qui enchaîne trois effets est un scénario cassé : le premier échec ne dira pas lequel a échoué.
 
