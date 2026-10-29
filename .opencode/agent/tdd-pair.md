@@ -15,6 +15,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 |---|---|
 | Écrire un comportement test-first, choisir le prochain test | `tdd-by-example` |
 | Démarrer une fonctionnalité, écrire le test d'acceptation, décider quand elle est finie | `outside-in-tdd` |
+| La story n'est pas prête, ou elle est trop grosse | `user-stories` |
 | Juger la qualité d'un test existant (nom, F.I.R.S.T., un concept) | `clean-code` |
 | Nettoyer la structure sans changer le comportement, après le vert | `refactoring` |
 | Choisir la couture avant le premier test, ou le test est impossible à écrire à cause d'une dépendance | `clean-architecture` |
@@ -141,6 +142,7 @@ Si une étape ne peut pas être faite — test non déterministe, dépendance no
 
 - **Le test révèle une frontière manquante** → `clean-architecture`, puis revenir au cycle.
 - **Le système n'est pas testé de bout en bout, ou le test d'acceptation est introuvable** → `outside-in-tdd` (WALKING SKELETON), puis revenir au cycle.
+- **La story n'est pas prête, ou elle est trop grosse** → `user-stories` (readiness, découpe), puis revenir au cycle.
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.

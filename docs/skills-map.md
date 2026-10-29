@@ -13,7 +13,8 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `clean-code` | Ce code est-il lisible et sain **au niveau de l'unité** ? | noms, fonctions, commentaires, formatage, classes, erreurs, qualité des tests, smells de Martin, concurrence locale | cycle TDD → `tdd-by-example` ; mechanics → `refactoring` ; frontières de composants → `clean-architecture` ; modèle métier → `ddd` |
 | `refactoring` | Comment changer la structure **sans changer le comportement** ? | smells de Fowler, mechanics, deux chapeaux, préservation, rythme des petits pas | quand écrire le test → `tdd-by-example` ; qualité unitaire → `clean-code` ; frontière architecturale → `clean-architecture` |
 | `tdd-by-example` | Quel test écrire **maintenant**, et comment rester rouge/vert ? | cycle, Test List, Fake It/Triangulate/Obvious, tailles de pas, doubles, fin de session | qualité d'un test existant → `clean-code` ; mechanics de refactoring → `refactoring` |
-| `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
+| `user-stories` | Cette story est-elle **prête**, et faut-il la **découper** ? | trois aspects d'une story, INVEST, readiness, slice the cake, compound/complex stories, catalogue des smells de Cohn | test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; qualité du code → `clean-code` |
+| `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | découpe de la story → `user-stories` ; cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
 | `clean-architecture` | Dans quel sens doivent pointer les dépendances, et **où tracer une frontière** ? | Dependency Rule, composants, SOLID au niveau architecture, Humble Object, détails | SRP de classe → `clean-code` ; modèle/contextes → `ddd` ; couches DDD → `ddd-tactical` |
 | `ddd` | Par où commencer en DDD, et **quel skill DDD charger** ? | filtre, invariants, routage, diagnostic, format de secours | tout le détail → skills `ddd-*` |
 | `ddd-tactical` | Qu'est-ce qu'un pattern DDD, et **quels invariants porte-t-il** ? | définitions ENTITY/VALUE OBJECT/SERVICE/MODULE/AGGREGATE/FACTORY/REPOSITORY, règles d'agrégat, SPECIFICATION (renvoi), couches | découpe dans le code réel → `ddd-implementing` ; SPECIFICATION détaillée → `ddd-deep-modeling` ; frontières de contexte → `ddd-strategic` |
@@ -27,6 +28,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | Sujet | Skills concernés | Risque de collision | Arbitrage |
 |---|---|---|---|
 | **Tests** | `clean-code`, `tdd-by-example`, `refactoring` | Trois skills parlent de tests avec des intentions différentes. | `tdd-by-example` décide **quand** écrire le test et **comment** progresser ; `clean-code` décide ce qu'est un **bon test** (nom, F.I.R.S.T., un concept) ; `refactoring` exige une couverture **avant** de changer la structure. |
+| **Story, scénario, test d'acceptation** | `user-stories`, `outside-in-tdd` | Le mot « scénario » a deux sens, et le kit en emploie un troisième. | `user-stories` : le scénario de Cohn est un récit d'interaction, plus large qu'une story (p. 141-143). `outside-in-tdd` : le « scénario » du kit est un test d'acceptation (`Étant donné / Quand / Alors`), ce que Cohn appelle *acceptance test* (p. 67). Ne pas citer le chapitre 12 pour refuser des tests d'acceptation. |
 | **TDD interne et TDD externe** | `tdd-by-example`, `outside-in-tdd` | Deux boucles, deux livres, un seul cycle apparent. | `outside-in-tdd` décide **par où entrer** (test d'acceptation, WALKING SKELETON) et **quand la fonctionnalité est finie** ; `tdd-by-example` décide **le prochain test unitaire** et la taille du pas. Ne pas fusionner : un test d'acceptation ne remplace pas un test unitaire (GOOS p. 40), et une Test List unitaire ne dit pas si la fonctionnalité est finie. |
 | **Qualité d'un test** | `clean-code`, `tdd-by-example`, `outside-in-tdd` | Trois grilles de lecture pour un même test. | Répartition stricte : `clean-code` juge le test **comme unité de code** (nom, taille, un concept, duplication, F.I.R.S.T., p. 121-133) ; `tdd-by-example` juge **le pas du cycle** (rouge d'abord, plus petit vert, duplication retirée) ; `outside-in-tdd` juge **la spécification d'une fonctionnalité** (acceptation, suites, diagnostic, critère de fin, GOOS ch. 21). Une seule grille par passe. |
 | **VALUE OBJECT et VALUE TYPE** | `ddd-tactical`, `outside-in-tdd` | Deux noms pour un même concept, deux livres. | Le concept est le même : objet sans identité, comparé par sa valeur. `ddd-tactical` possède le pattern et ses contraintes (p. 71-72) ; `outside-in-tdd` possède son usage dans le design piloté par les tests (GOOS p. 59-60). Ne pas présenter l'un comme une variante de l'autre. |
@@ -42,6 +44,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 | Situation | Ordre recommandé |
 |---|---|
+| Préparer une US avant le dev | `user-stories` (readiness, découpe) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` |
 | Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` (boucle unitaire) → `clean-code` → `refactoring` (pour nettoyer) |
 | Premier incrément d'un système, ou système jamais testé de bout en bout | `outside-in-tdd` (WALKING SKELETON) → `clean-architecture` si la forme du squelette engage une frontière |
 | Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
@@ -65,11 +68,12 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 ## Ce que le kit ne couvre pas
 
-Une seule question reste sans source, et elle est nommée pour ne pas être comblée par invention.
+Les questions restantes sont nommées pour ne pas être comblées par invention.
 
 | Question | État | Ce qu'on peut faire | Ce qu'il faudrait |
 |---|---|---|---|
-| **Comment découper une US trop grosse** (story splitting) | Aucune source dans le kit. GOOS place explicitement la découpe hors périmètre (p. 34) | Vérifier une découpe **proposée** : chaque tranche a son test d'acceptation, traverse le système de bout en bout, et a son critère de fin (GOOS p. 4, 39-41). `/refine-us` applique ce filtre | Acquérir une source : Cohn, *User Stories Applied* ; Adzic, *Specification by Example* ; Patton, *User Story Mapping*. Un livre = un incrément |
+| **Comment découper une US trop grosse** | **Partiellement sourcé.** Cohn donne le principe (`slice the cake`, p. 75-76) et quatre gestes : par opération, par frontière de données, investigation puis réalisation (spike timeboxé), ou pas de découpe (p. 24-27, 76). Aucun **catalogue** de patterns n'existe dans le livre | Appliquer un des quatre gestes, puis vérifier que chaque tranche est démontrable de bout en bout (GOOS p. 4, 39-41) | Un catalogue de patterns : Patton, *User Story Mapping*, pour la découpe produit |
+| **BDD moderne** (three amigos, Given/When/Then standardisé) | Absent : Cohn date de 2004 et s'appuie sur FIT. Les tests d'acceptation existent, le rituel de collaboration non | Utiliser les tests d'acceptation de Cohn (p. 67-74) et de GOOS (p. 39) | Adzic, *Specification by Example* |
 
 Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 

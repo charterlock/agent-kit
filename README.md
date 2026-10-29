@@ -15,6 +15,7 @@ agent-kit/
 │   ├── clean-code/   # Clean Code (Robert C. Martin)
 │   ├── tdd/          # Test-Driven Development (Kent Beck)
 │   ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
+│   ├── user-stories/ # User Stories Applied (Mike Cohn)
 │   └── refactoring/  # Refactoring (Martin Fowler)
 └── .opencode/
     ├── skill/
@@ -28,6 +29,7 @@ agent-kit/
     │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
+    │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
@@ -66,13 +68,14 @@ cp -R agent-kit/docs ./docs/agent-kit
 | *Domain-Driven Design* | Eric Evans | `docs/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
 | *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
 | *Test-Driven Development: By Example* | Kent Beck | `docs/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
+| *User Stories Applied* | Mike Cohn | `docs/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler | — | — | — | Backlog (source disponible dans le dépôt de livres) |
 
-**Périmètre figé** : sept livres. Le titre restant du backlog est optionnel et n'engage pas la complétude du kit.
+**Périmètre figé** : huit livres. Le titre restant du backlog est optionnel et n'engage pas la complétude du kit.
 
 ## Quel skill charger ?
 
@@ -83,6 +86,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
 | Comment changer la structure sans changer le comportement ? | `refactoring` |
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
+| Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
 | Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
@@ -110,7 +114,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Méthode hors sources** ; le critère de validité d'une découpe vient de GOOS (p. 4, 39-41) |
+| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; pas de catalogue de découpe |
 
 `/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO et un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair` — c'est la même règle dure, vue depuis l'entrée. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
 
@@ -129,6 +133,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Clean Architecture | PDF de 429 pages (EPUB converti), sans folio imprimé | Page du PDF |
 | Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
 | TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
+| User Stories Applied | PDF de 291 pages, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) |
 | GOOS | PDF de 385 pages, texte extractible | Page imprimée = page PDF − 25 (p. 1 = PDF 26) |
 | Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
 

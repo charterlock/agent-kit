@@ -55,7 +55,7 @@ Puis vérifie chaque tranche contre trois critères, et dis laquelle échoue :
 2. elle traverse le système de bout en bout, pas une couche (GOOS p. 4) ;
 3. elle a un critère de fin observable (GOOS p. 41).
 
-Une tranche qui échoue au critère 2 est un plan de construction déguisé, pas une tranche. Le **critère de validité** vient de GOOS ; la **méthode** de découpe (story splitting) est hors sources : ne pas présenter une technique nommée comme si elle venait du kit.
+Une tranche qui échoue au critère 2 est un plan de construction déguisé, pas une tranche. Le **principe** de découpe vient de Cohn (`slice the cake`, p. 75-76), le **critère de validité** de GOOS (p. 4, 39-41) ; aucun catalogue de patterns n'existe dans ces sources. Ne pas présenter une technique nommée comme si elle venait du kit.
 
 ## Verdict de readiness
 
@@ -77,9 +77,9 @@ Termine par un verdict binaire, et justifie-le en une ligne par critère.
 - Ne pas inventer une règle métier : la mettre en question ouverte.
 - Ne pas écrire de test ni de code : la sortie validée repart vers `tdd-pair`, qui la prendra comme Test List de niveau US.
 - Si l'US est trop grosse pour 5 à 8 scénarios, le dire et remplir « Découpe proposée » plutôt que de comprimer.
-- Ne jamais nommer une technique de découpe (SPIDR, INVEST…) comme si elle venait du kit : la méthode est hors sources, seul le critère de validité est sourcé.
+- Ne jamais nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas.
 - Si l'US contient déjà des scénarios, ne pas les réécrire : signaler ceux qui sont ambigus, non testables ou multi-comportements, et proposer la correction.
 
 ---
 
-**Provenance** : pratique courante (critères d'acceptation, scénarios à la `Étant donné / Quand / Alors`), **hors sources du kit**. GOOS fournit désormais le test d'acceptation et la double boucle (`docs/goos/02-walking-skeleton.md`, p. 39-40), mais il place explicitement la découpe des stories hors de son périmètre (p. 34) : cette commande reste donc sans source sur le découpage, et le dit.
+**Provenance** : les critères de readiness sont sourcés — INVEST (Cohn, p. 17-30), testabilité (p. 27), story fermée (p. 76-77), le client spécifie les tests (p. 69). Le format `Étant donné / Quand / Alors` est une notation du kit, pas de Cohn. Le principe de découpe est sourcé (p. 75-76) ; le catalogue de patterns ne l'est pas. Le critère de validité d'une tranche vient de GOOS (p. 4, 39-41).
