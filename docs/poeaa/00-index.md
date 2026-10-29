@@ -22,7 +22,13 @@ Référence de travail pour **choisir où vit la logique métier et comment la p
 | Identité, unité de travail, chargement | 11 | 186-213 | Pourquoi deux lectures rendent la même instance, qui commit, quand charger |
 | La concurrence hors ligne | 5, 16 | 78-93, 399-432 | Deux utilisateurs, deux transactions longues, un agrégat |
 
-Les fichiers thématiques sont ajoutés à ce plan au moment où ils sont écrits ; chaque ligne renverra alors à son fichier.
+Les fichiers thématiques sont ajoutés à ce plan au moment où ils sont écrits.
+
+## Les fichiers
+
+| Fichier | Contenu | Pages PDF |
+|---|---|---|
+| `01-domain-logic.md` | Les trois couches, le choix de style (Transaction Script, Domain Model, Table Module), Service Layer, et le point de bascule | 30-46, 121-149 |
 
 ## La structure du livre
 
