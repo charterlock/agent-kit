@@ -7,7 +7,7 @@ description: Implémentation DDD selon Vaughn Vernon — les quatre règles d'ag
 
 Référence complète : `docs/iddd/` (ch. 5-6, 10-12, 14).
 
-**Périmètre** : ce skill ne répète pas `ddd-tactical`. `ddd-tactical` dit **ce qu'est** un pattern (Evans) ; celui-ci dit **comment on le tient dans du code réel** et **quand on a le droit d'y déroger** (Vernon). En cas de désaccord, Evans définit, Vernon opérationnalise — et le dit. L'intégration entre contextes est dans `ddd-integrating` ; la direction des dépendances entre couches est dans `clean-architecture`.
+**Périmètre** : ce skill ne répète pas `ddd-tactical`. `ddd-tactical` dit **ce qu'est** un pattern (Evans) ; celui-ci dit **comment on le tient dans du code réel** et **quand on a le droit d'y déroger** (Vernon). En cas de désaccord, Evans définit, Vernon opérationnalise — et le dit. L'intégration entre contextes est dans `ddd-integrating` ; la direction des dépendances entre couches est dans `clean-architecture` ; les mécanismes de persistance (unité de travail, identité, chargement paresseux, verrous hors ligne) sont dans `enterprise-persistence`.
 
 ## 1. Les quatre règles — non négociables par défaut
 

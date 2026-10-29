@@ -155,7 +155,7 @@ Un commentaire utile dit **pourquoi**, pas **quoi**. Le modèle est le commentai
 - Une structure expose ses données et n'a pas de comportement ; un objet cache ses données et expose du comportement.
 - Ne pas produire d'hybride (données publiques + méthodes métier) : il cumule les inconvénients.
 - **Law of Demeter** : un module ne connaît que ses collaborateurs immédiats (p. 97-99). `a.getB().getC().doSomething()` est un train wreck ; demander à `a` de faire l'action.
-- DTO : structure sans logique, pour transporter ; Active Record : DTO + accès base, à ne pas laisser devenir le modèle métier (p. 100-101).
+- DTO : structure sans logique, pour transporter ; Active Record : DTO + accès base, à ne pas laisser devenir le modèle métier (p. 100-101). Pour la lecture Fowler — objet de domaine avec accès base — et ses conditions d'emploi, voir `enterprise-persistence`.
 
 **Erreurs** (p. 103-112) :
 - Exception plutôt que code de retour (p. 104).

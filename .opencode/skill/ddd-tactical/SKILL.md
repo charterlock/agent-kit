@@ -7,7 +7,7 @@ description: Patterns tactiques d'Eric Evans — ENTITY, VALUE OBJECT, SERVICE, 
 
 Référence complète : `docs/ddd/02-building-blocks.md` et `docs/ddd/03-deep-modeling.md` (§ SPECIFICATION).
 
-**Périmètre** : ce skill possède les **définitions et invariants** des patterns d'Evans. La découpe dans le code réel, l'identité et la persistance sont dans `ddd-implementing`. La SPECIFICATION détaillée est dans `ddd-deep-modeling` (ici, seulement le renvoi). Les relations entre contextes sont dans `ddd-strategic`. Les couches sont décrites au niveau DDD ; la direction des dépendances est dans `clean-architecture`.
+**Périmètre** : ce skill possède les **définitions et invariants** des patterns d'Evans. La découpe dans le code réel et l'identité sont dans `ddd-implementing` ; les mécanismes de persistance (Data Mapper, Unit of Work, Identity Map, Lazy Load) et la concurrence hors ligne sont dans `enterprise-persistence`. La SPECIFICATION détaillée est dans `ddd-deep-modeling` (ici, seulement le renvoi). Les relations entre contextes sont dans `ddd-strategic`. Les couches sont décrites au niveau DDD ; la direction des dépendances est dans `clean-architecture`.
 
 **Règle de lecture** : ces patterns règlent des problèmes **mécaniques et coûteux**. Un agrégat mal découpé produit des incohérences silencieuses ; un VALUE OBJECT muté produit des bugs irreproductibles. Ce sont les deux erreurs les plus chères du livre.
 

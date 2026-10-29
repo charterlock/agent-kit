@@ -7,7 +7,7 @@ description: Architecture logicielle selon Robert C. Martin — la Dependency Ru
 
 Référence complète : `docs/clean-architecture/` (8 fichiers, ch. 1-34 + annexe A).
 
-**Périmètre** : ce skill possède les **frontières entre composants** et le **sens des dépendances**. Le SRP y est traité au niveau composant/architecture ; la version classe/fonction est dans `clean-code`. Les contextes métier et leur carte sont dans `ddd-strategic`. Les couches d'un modèle DDD sont dans `ddd-tactical`. Ne pas confondre une classe trop grosse (`clean-code`) avec une frontière architecturale manquante (ici).
+**Périmètre** : ce skill possède les **frontières entre composants** et le **sens des dépendances**. Le SRP y est traité au niveau composant/architecture ; la version classe/fonction est dans `clean-code`. Les contextes métier et leur carte sont dans `ddd-strategic`. Les couches d'un modèle DDD sont dans `ddd-tactical` ; les mécanismes de persistance (mapping, unité de travail, verrous) sont dans `enterprise-persistence`. Ne pas confondre une classe trop grosse (`clean-code`) avec une frontière architecturale manquante (ici).
 
 **Règle de lecture** : ce skill ne vend pas des couches. Il donne un **critère unique** — le sens des dépendances — et l'**économie** de chaque frontière. Une réponse qui propose une architecture sans nommer ce qu'elle coûte est incomplète.
 
