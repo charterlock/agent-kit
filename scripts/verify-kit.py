@@ -82,8 +82,11 @@ DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|tdd-by-example|"
-    r"outside-in-tdd|refactoring|user-stories|code-reviewer|domain-modeler|tdd-pair)`"
+    r"outside-in-tdd|refactoring|user-stories|enterprise-persistence|"
+    r"code-reviewer|domain-modeler|tdd-pair)`"
 )
+README_AGENTS = "## Les agents"
+ANY_BACKTICKED = re.compile(r"`([a-z][a-z0-9*-]*)`")
 
 
 class Report:
@@ -349,6 +352,72 @@ def check_delegations(r: Report, root: Path) -> None:
     r.check("délégations", problems, f"{mentions} renvois entre skills et agents")
 
 
+def readme_agent_skills(text: str) -> dict[str, set[str]]:
+    """Pour chaque agent, les skills que le tableau « Les agents » du README déclare."""
+    lines = text.splitlines()
+    if README_AGENTS not in lines:
+        return {}
+    section = []
+    for line in lines[lines.index(README_AGENTS) + 1 :]:
+        if line.startswith("## "):
+            break
+        section.append(line)
+
+    declared: dict[str, set[str]] = {}
+    for line in section:
+        if not line.startswith("|") or "---" in line:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) < 4:
+            continue
+        agent = ANY_BACKTICKED.findall(cells[0])
+        if not agent:
+            continue
+        skills: set[str] = set()
+        for token in ANY_BACKTICKED.findall(cells[3]):
+            if token.endswith("*"):
+                skills |= {skill for skill in EXPECTED_SKILLS if skill.startswith(token[:-1])}
+            else:
+                skills.add(token)
+        declared[agent[0]] = skills
+    return declared
+
+
+def without_section(text: str, title: str) -> str:
+    """Le texte sans la section `##` nommée ; les délégations ne comptent pas comme chargements."""
+    kept: list[str] = []
+    skipping = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            skipping = line.strip() == title
+        if not skipping:
+            kept.append(line)
+    return "\n".join(kept)
+
+
+def check_agent_skills(r: Report, root: Path) -> None:
+    """Un agent ne charge que des skills que le README déclare pour lui."""
+    problems: list[str] = []
+    readme = root / "README.md"
+    declared = readme_agent_skills(read(readme)) if readme.is_file() else {}
+    loaded_total = 0
+
+    for agent in sorted(EXPECTED_AGENTS):
+        path = root / ".opencode/agent" / f"{agent}.md"
+        if not path.is_file():
+            continue
+        body = without_section(read(path), "## Passage de relais")
+        loaded = {token for token in ANY_BACKTICKED.findall(body) if token in EXPECTED_SKILLS}
+        loaded_total += len(loaded)
+        for skill in sorted(loaded - declared.get(agent, set())):
+            problems.append(
+                f"[agents] {path.relative_to(root)} charge « {skill} » "
+                f"mais le README ne le déclare pas dans « Les agents »"
+            )
+
+    r.check("agents", problems, f"{loaded_total} skills chargés par les agents, tous déclarés")
+
+
 def missing_required_paths(root: Path) -> list[str]:
     """Les artefacts racine absents, sans leurs descendants déjà couverts."""
     missing = [path for path in REQUIRED_PATHS if not (root / path).exists()]
@@ -375,6 +444,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_doc_references(report, root)
         check_indexes(report, root)
         check_delegations(report, root)
+        check_agent_skills(report, root)
 
     lines = sum(len(read(p).splitlines()) for p in sorted((root / DOCS_ROOT).rglob("*.md")))
     lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))

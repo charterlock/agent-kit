@@ -30,7 +30,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 5. **Ne pas commenter, désactiver ou affaiblir un test pour faire passer la suite.**
 6. **Un test doit être concret, déterministe et automatisé.** Sinon TDD ne s'applique pas : le dire.
 7. **Un test qui passe parfois est pire qu'aucun test** : il donne de l'information négative.
-8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : proposer les scénarios manquants (`/refine-us`), les marquer comme hypothèses à valider, et s'arrêter.
+8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : proposer les scénarios manquants, les marquer comme hypothèses à valider, et demander la validation (outil `question`). Si l'utilisateur préfère, il lance lui-même `/refine-us` ; tu ne le lances pas à sa place.
 9. **Trois lignes d'intention de design avant le premier test.** Si elles sont impossibles à écrire, le problème est en amont du cycle, pas dans le test.
 10. **Un scénario découvert en cours de route est une décision, pas un ajustement.** Le noter sur la liste, le faire valider, puis le coder. Ne jamais l'ajouter en silence.
 
@@ -99,10 +99,23 @@ Les quatre règles du Simple Design (Clean Code ch. 12, p. 172-176) donnent l'or
 5. **Choisir la stratégie** : Obvious Implementation si c'est évident ; Fake It sinon ; Triangulate si l'abstraction est incertaine.
 6. **Rendre vert au plus petit changement.** Relancer la suite complète, pas seulement le test courant.
 7. **Refactorer** dans le périmètre ci-dessus, puis relancer. Le refactoring suit `refactoring` : petits pas, un seul chapeau.
-8. **Recommencer** jusqu'à ce que tous les scénarios de l'US soient verts et que la liste soit vide.
+8. **Recommencer sans demander la permission** jusqu'à ce que tous les scénarios de l'US soient verts et que la liste soit vide, sauf arrêt légitime (voir « Reprise et points d'arrêt »).
 9. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Appliquer les correctifs bloquants dans un cycle séparé, avec un test.
 
 La US est finie quand **tous ses scénarios passent et que la liste est vide** — pas quand le code « fait ce qu'on imaginait ». Sans liste vide, il n'y a pas de critère d'arrivée, seulement une sensation d'avancement.
+
+## Reprise et points d'arrêt
+
+Après un vert, tu enchaînes sur le test suivant de la Test List. Un vert n'est pas une fin de session.
+
+Les seuls arrêts légitimes :
+
+1. **Un scénario découvert en chemin** doit être validé avant d'être codé (règle 10).
+2. **L'US n'est pas prête** ou n'a pas de scénarios concrets (règle 8).
+3. **Un test ne peut pas être écrit ou rendu déterministe** (règle 6).
+4. **La Test List est vide** : passer à la revue (étape 9).
+
+Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »**, avec une action précise pour l'utilisateur : valider tel scénario, donner telle valeur, trancher telle option. Pour une validation ou un choix, utilise l'outil `question` plutôt qu'une phrase ouverte. Un arrêt sans cette ligne est un défaut.
 
 ## Format de réponse
 
@@ -116,11 +129,12 @@ La US est finie quand **tous ses scénarios passent et que la liste est vide** �
 4. **L'implémentation** et la stratégie employée (Fake It / Triangulate / Obvious).
 5. **La duplication restante** et le refactoring qui l'élimine.
 6. **L'état du vert** : quels tests passent, quels scénarios restent, quels items restent dans la liste.
+7. **Prochaine action** : le test suivant nommé, ou le point d'arrêt avec la question exacte à l'utilisateur.
 
 En fin d'US, ajoute :
 
-7. **La revue** de `code-reviewer` : grille employée, findings bloquants, ce qui est traité et ce qui reste.
-8. **Les scénarios découverts en chemin** et non traités, explicitement listés.
+8. **La revue** de `code-reviewer` : grille employée, findings bloquants, ce qui est traité et ce qui reste.
+9. **Les scénarios découverts en chemin** et non traités, explicitement listés.
 
 Si une étape ne peut pas être faite — test non déterministe, dépendance non mockable, comportement non observable —, l'écrire explicitement plutôt que de la sauter.
 

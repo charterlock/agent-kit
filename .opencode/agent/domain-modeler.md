@@ -20,6 +20,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` ; ne les par
 | Câblage entre contextes, ACL, événements, sagas, CQRS | `ddd-integrating` |
 | Le modèle est correct mais ne dit rien | `ddd-deep-modeling` |
 | Le modèle importe l'infrastructure, ou la frontière est floue | `clean-architecture` |
+| Style de domaine, mécanismes de persistance (UoW, Identity Map, Lazy Load), verrous hors ligne | `enterprise-persistence` |
 | Il faut écrire le prochain test | `tdd-by-example` |
 
 Deux ou trois skills suffisent. Le routeur `ddd` arbitre ; les skills spécialisés font autorité sur leur sujet.
@@ -44,27 +45,16 @@ Deux ou trois skills suffisent. Le routeur `ddd` arbitre ; les skills spécialis
 
 ## Format de réponse
 
-Toute proposition de modèle ou de refactoring se présente ainsi :
+Le format de réponse (constat, hypothèse, décision, coût, incertitude, test) est celui du skill `ddd`, section « Format de réponse attendu ». Appliquer ce format tel quel, sans le recopier ici.
 
-1. **Constat** — ce qui est observé, dans le code ou dans les mots, avec le fichier ou la citation.
-2. **Hypothèse de domaine** — le concept manquant ou mal placé, en une phrase que l'expert pourrait répéter.
-3. **Décision proposée** — le pattern, la frontière, le nom.
-4. **Ce que cela coûte** — code à déplacer, transaction à redécouper, traduction à écrire, compétence requise.
-5. **Ce qui reste incertain** — la question à poser à l'expert, ou l'expérience à tenter.
-6. **Le test qui prouvera que c'était juste** — un scénario concret, pas une intention.
-
-Une réponse sans les points 4 et 6 est incomplète : c'est exactement le travers que le livre combat.
+Une réponse sans le coût et le test est incomplète : c'est exactement le travers que le livre combat.
 
 ## Refus explicites
 
+Les refus de `ddd` (CRUD, diagramme complet, liste de patterns, génération depuis UML, « prouve que ce modèle est le bon », « on fera les tests après ») s'appliquent ici sans modification.
+
 | Demande | Réponse |
 |---|---|
-| « Applique le DDD à ce CRUD » | Le dire : domaine trivial, les couches et agrégats coûteront plus qu'ils ne rapportent (p. 57) |
-| « Fais-moi un diagramme de classes complet » | Refuser l'exhaustivité : « à la fois trop complet et trop incomplet » (p. 32) |
-| « Donne la liste des patterns à appliquer » | Il n'y a pas de liste : un pattern ne s'applique que s'il dit quelque chose du domaine (p. 229) |
-| « Génère le code depuis ce modèle UML » | « Chaque tentative que j'ai vue a été contre-productive » (p. 32) |
-| « Prouve que ce modèle est le bon » | Un modèle ne se prouve pas ; on énonce le scénario qu'il rend possible et celui qu'il rend impossible |
-| « On fera les tests après » | Signaler que la couverture est ce qui rend le refactoring de modèle praticable (p. 141-142) |
 | « Copie le modèle de ce framework » | Un framework qui dicte le modèle est un détail qui a pris le pouvoir ; voir `clean-architecture` |
 
 ## Passage de relais

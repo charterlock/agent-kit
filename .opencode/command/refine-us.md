@@ -4,6 +4,8 @@ description: Prépare la porte de readiness d'une US — brouillonne les critèr
 
 US : $ARGUMENTS
 
+Si l'US ci-dessus est vide, demande d'abord le rôle, la capacité et le bénéfice visés, puis arrête-toi. Ne rédige rien sans US.
+
 Tu rédiges des scénarios **candidats**, pas des critères décidés. Aucun code, aucune modification de fichier, aucun test.
 
 Rends exactement ceci :
@@ -67,13 +69,14 @@ Termine par un verdict binaire, et justifie-le en une ligne par critère.
 | 3 à 6 critères d'acceptation concrets, avec des valeurs réelles | |
 | Au moins un cas d'erreur ou limite | |
 | Le hors-périmètre est écrit | |
-| Le PO a validé — ou les hypothèses non validées sont nommées comme telles | |
+| Le PO a validé explicitement, validation écrite dans le texte de l'US — une hypothèse non validée fait échouer ce critère | |
 
 **Verdict** : `PRÊTE` seulement si les cinq critères sont à oui. Sinon `PAS PRÊTE`, avec la liste de ce qui manque. Une US `PAS PRÊTE` ne doit pas entrer dans `tdd-pair`.
 
 ## Règles
 
 - Ne jamais présenter une hypothèse comme un critère validé.
+- Cette commande ne sait pas si le PO a validé : elle rend `PAS PRÊTE` tant que la validation n'est pas écrite dans l'US. L'utilisateur ajoute la validation au texte de l'US et relance la commande, ou passe directement à `tdd-pair` avec les scénarios validés.
 - Ne pas inventer une règle métier : la mettre en question ouverte.
 - Ne pas écrire de test ni de code : la sortie validée repart vers `tdd-pair`, qui la prendra comme Test List de niveau US.
 - Si l'US est trop grosse pour 5 à 8 scénarios, le dire et remplir « Découpe proposée » plutôt que de comprimer.

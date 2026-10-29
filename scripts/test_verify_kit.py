@@ -291,6 +291,36 @@ class TestDelegations(KitFixture):
         )
 
 
+class TestAgentSkills(KitFixture):
+    def test_rejects_skill_loaded_by_agent_but_missing_from_readme(self) -> None:
+        (self.root / "README.md").write_text(
+            "## Les agents\n\n| Agent | Mode | Rôle | Skills chargés |\n|---|---|---|---|\n"
+            "| `tdd-pair` | primary | Boucle | `tdd-by-example` |\n",
+            encoding="utf-8",
+        )
+        path = self.root / ".opencode/agent/tdd-pair.md"
+        path.write_text(path.read_text(encoding="utf-8") + "Charge `clean-code`.\n", encoding="utf-8")
+
+        self.assert_rejected(
+            "[agents] .opencode/agent/tdd-pair.md charge « clean-code » "
+            "mais le README ne le déclare pas dans « Les agents »"
+        )
+
+    def test_accepts_a_wildcard_declaration_in_readme(self) -> None:
+        (self.root / "README.md").write_text(
+            "## Les agents\n\n| Agent | Mode | Rôle | Skills chargés |\n|---|---|---|---|\n"
+            "| `code-reviewer` | subagent | Relit | `ddd-*` |\n",
+            encoding="utf-8",
+        )
+        path = self.root / ".opencode/agent/code-reviewer.md"
+        path.write_text(path.read_text(encoding="utf-8") + "Charge `ddd-tactical`.\n", encoding="utf-8")
+
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
+
 class TestStructure(KitFixture):
     def test_rejects_missing_skill(self) -> None:
         shutil.rmtree(self.root / ".opencode/skill/clean-code")
@@ -326,6 +356,7 @@ class TestAcceptedKit(KitFixture):
             "références",
             "index",
             "délégations",
+            "agents",
         ):
             self.assertIn(f"  ok    {label}", run.output)
 
