@@ -137,6 +137,7 @@ Elle est prête ?
 | « Donne-moi la liste des patterns de découpe » | Refuser : Cohn donne un principe et quatre gestes, pas un catalogue (p. 75-76, 24-26). |
 | « Le client est indisponible, invente les critères » | Refuser : proposer des hypothèses explicites, ne pas les présenter comme validées (p. 69). |
 | « Cette story est prête, on verra les tests après » | Refuser : non testable = pas prête (p. 27). |
+| « Fais une story par couche depuis cette spec : API, base, UI » | Refuser : découpe par couches, aucune tranche n'est livrable (p. 76). |
 
 ## 10. Format de réponse
 
@@ -149,3 +150,12 @@ Pour toute story examinée :
 5. **Le renvoi** : si la story est prête, le test d'acceptation revient à `outside-in-tdd`.
 
 Ne jamais présenter une hypothèse comme un critère validé, ni une découpe technique comme une tranche.
+
+## 11. Depuis une spécification
+
+Une spécification n'est pas une liste de stories. Pour en extraire des stories candidates :
+
+1. **Une story est un but d'un rôle** (p. 75, 80-81). Une exigence technique, une règle sans acteur ou une décision d'interface ne deviennent pas une story : elles vont dans une section « hors story ».
+2. **Une capacité trop grosse se découpe verticalement** (§ 5, p. 76). Une découpe par couche est refusée, même si la spec est écrite par couches.
+3. **Chaque story extraite reçoit ses scénarios et son verdict** (§ 3, § 10). Un scénario extrait de la spec n'est pas un critère validé : il reste une hypothèse tant que le client ne l'a pas confirmé (p. 69).
+4. **La source est citée** pour chaque story : fichier et section. Sans source, pas de story.

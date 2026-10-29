@@ -40,7 +40,7 @@ EXPECTED_SKILLS = {
     "user-stories",
 }
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
-EXPECTED_COMMANDS = {"refine-us"}
+EXPECTED_COMMANDS = {"refine-us", "us-from-spec"}
 EXPECTED_BOOKS = {
     "clean-architecture",
     "clean-code",
@@ -73,6 +73,9 @@ REQUIRED_PATHS = (
     f"{DOCS_ROOT}/skills-map.md",
     "README.md",
 )
+
+# Dossiers que le projet crée à l'exécution (sorties de commandes) : ils n'existent pas dans le kit.
+PROJECT_OUTPUTS = ("docs/us/",)
 
 MARKDOWN_FILE = re.compile(r"\b\d{2}-[a-z0-9-]+\.md\b")
 DOC_PATH_IN_BACKTICKS = re.compile(r"`(docs/[^`\s]+)`")
@@ -250,9 +253,12 @@ def check_doc_references(r: Report, root: Path) -> None:
 
     for path in files:
         text = read(path)
-        resolved += _check_targets(
-            root, DOC_PATH_IN_BACKTICKS.findall(text), path, root, problems
-        )
+        kit_paths = [
+            target
+            for target in DOC_PATH_IN_BACKTICKS.findall(text)
+            if not target.startswith(PROJECT_OUTPUTS)
+        ]
+        resolved += _check_targets(root, kit_paths, path, root, problems)
         resolved += _check_targets(
             path.parent, MARKDOWN_LINK.findall(text), path, root, problems
         )

@@ -42,7 +42,8 @@ agent-kit/
     │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
     │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
     └── command/
-        └── refine-us.md        # US -> scénarios candidats, sans coder
+        ├── refine-us.md        # US -> scénarios candidats, sans coder
+        └── us-from-spec.md     # spec -> une US candidate par capacité, dans docs/us/
 ```
 
 Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
@@ -149,10 +150,13 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | Commande | Rôle | Statut |
 |---|---|---|
 | `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; pas de catalogue de découpe |
+| `/us-from-spec <fichier>` | Lit une spécification, extrait les capacités utilisateur, écrit une US candidate par capacité dans `docs/us/` avec son index ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : capacité = but d'un rôle, découpe verticale (Cohn § 5-7) ; l'extraction elle-même n'a pas de source du kit |
 
 `/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO et un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair` — c'est la même règle dure, vue depuis l'entrée. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
 
 Flux complet : `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
+
+Pour une spécification entière : `/us-from-spec <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair`.
 
 ## Provenance des textes
 

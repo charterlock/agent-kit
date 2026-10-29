@@ -252,6 +252,16 @@ class TestReferences(KitFixture):
         self.assert_rejected("[référence] README.md : « docs/absent/ » ne résout pas")
 
 
+class TestProjectOutputs(KitFixture):
+    def test_accepts_a_reference_to_a_project_output_folder(self) -> None:
+        (self.root / "README.md").write_text("# Kit\n\nÉcrit dans `docs/us/`.\n", encoding="utf-8")
+
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
+
 class TestDocsLayout(KitFixture):
     """Les docs vivent sous `docs/agent-kit/`, comme dans un projet hôte."""
 
