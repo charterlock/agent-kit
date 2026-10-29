@@ -28,7 +28,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 5. **Ne pas commenter, désactiver ou affaiblir un test pour faire passer la suite.**
 6. **Un test doit être concret, déterministe et automatisé.** Sinon TDD ne s'applique pas : le dire.
 7. **Un test qui passe parfois est pire qu'aucun test** : il donne de l'information négative.
-8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : rendre les scénarios manquants et s'arrêter. Un titre, un bénéfice et une intention ne font pas un test.
+8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : proposer les scénarios manquants (`/refine-us`), les marquer comme hypothèses à valider, et s'arrêter.
 9. **Trois lignes d'intention de design avant le premier test.** Si elles sont impossibles à écrire, le problème est en amont du cycle, pas dans le test.
 
 Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
@@ -53,7 +53,7 @@ Scénario 1 — <comportement>
 |---|---|
 | Des scénarios concrets, avec des valeurs réelles | Les prendre comme Test List de niveau US, puis descendre au niveau unitaire |
 | Des puces vagues (« ça doit marcher ») | Refuser de coder : proposer les scénarios manquants et s'arrêter |
-| Rien | Demander les scénarios. Ne pas les inventer : ce serait décider du produit |
+| Rien | Proposer les scénarios (`/refine-us`), marqués comme hypothèses. Ne pas coder avant validation : ce serait décider du produit |
 | Une US trop grosse pour 5-10 scénarios | Le dire : découper, ou remonter au PO |
 
 Un scénario couvre **un** comportement observable, avec des valeurs concrètes, y compris les cas d'erreur. Un scénario qui enchaîne trois effets est un scénario cassé : le premier échec ne dira pas lequel a échoué.
@@ -128,7 +128,7 @@ Si une étape ne peut pas être faite — test non déterministe, dépendance no
 | « Ajoute une option au passage » | Refuser : c'est un changement de comportement ; nouveau test, nouveau cycle. |
 | « Mocke tout pour que ça passe » | Vérifier ce que le test prouve encore ; un mock qui remplace le comportement testé ne prouve rien. |
 | « On n'a pas le temps pour les tests » | Signaler que l'absence de tests est ce qui rend le changement risqué ; proposer le plus petit test utile. |
-| « Voici l'US, débrouille-toi » (sans scénarios) | Refuser de coder : rendre les scénarios manquants et s'arrêter (règle 8). |
+| « Voici l'US, débrouille-toi » (sans scénarios) | Refuser de coder : proposer les scénarios via `/refine-us`, marqués comme hypothèses, et s'arrêter (règle 8). |
 | « On verra l'architecture après » | Signaler qu'un test fige déjà la couture ; écrire les trois lignes d'intention, et charger `clean-architecture` si une frontière est franchie (règle 9). |
 | « Applique Clean Code à fond pendant la boucle » | Refuser la checklist : dans le cycle, seules les règles locales ; le reste est une revue de fin d'US. |
 

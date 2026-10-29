@@ -27,17 +27,20 @@ agent-kit/
     │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
-    └── agent/
-        ├── domain-modeler.md   # modélisation DDD : décision, coût, test
-        ├── code-reviewer.md    # revue read-only, un catalogue à la fois
-        └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
+    ├── agent/
+    │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
+    │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
+    │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
+    └── command/
+        └── refine-us.md        # US -> scénarios candidats, sans coder
 ```
 
 Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
 
 1. **une documentation de référence** (`docs/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
 2. **un ou plusieurs skills** (`.opencode/skill/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
-3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse.
+3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
+4. **des commandes** (`.opencode/command/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
 
 ## Installation
 
@@ -99,6 +102,16 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/skills-map.md` appliquée au niveau du rôle.
 
 **Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont le `edit: deny` **est** le rôle. Copier le kit dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans `opencode.json`.
+
+## Les commandes
+
+| Commande | Rôle | Statut |
+|---|---|---|
+| `/refine-us <US>` | Brouillonne les scénarios d'acceptation d'une US, sépare métier et technique, liste hypothèses et questions ouvertes | **Hors sources** — pratique courante, à réécrire après digestion de GOOS |
+
+`/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO, jamais des critères validés. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
+
+Flux complet : `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
 
 ## Provenance des textes
 
