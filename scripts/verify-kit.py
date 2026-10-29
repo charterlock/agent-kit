@@ -204,47 +204,70 @@ def check_frontmatter(r: Report, root: Path) -> None:
     r.check("frontmatter", problems, f"{len(EXPECTED_SKILLS)} skills, {len(EXPECTED_AGENTS)} agents")
 
 
+def _is_external(target: str) -> bool:
+    """Une cible qui ne désigne pas un chemin local : URL, ancre, placeholder."""
+    return target.startswith(("http://", "https://", "mailto:", "#")) or any(
+        char in target for char in "<>…"
+    )
+
+
+def _normalized(target: str) -> str:
+    clean = target.split("#", 1)[0]
+    # `docs/agent-kit/` est l'emplacement d'installation documenté : il désigne `docs/`.
+    if clean == "docs/agent-kit" or clean.startswith("docs/agent-kit/"):
+        clean = clean[len("docs/agent-kit") :].lstrip("/")
+    return clean
+
+
+def _check_targets(
+    base: Path, targets: list[str], where: Path, root: Path, problems: list[str]
+) -> int:
+    """Vérifie des cibles de lien ; retourne le nombre de chemins qui résolvent."""
+    resolved = 0
+    for target in targets:
+        if _is_external(target):
+            continue
+        clean = _normalized(target)
+        if not clean:
+            continue
+        if (base / clean).resolve().exists():
+            resolved += 1
+        else:
+            problems.append(
+                f"[référence] {where.relative_to(root)} : « {target} » ne résout pas"
+            )
+    return resolved
+
+
 def check_doc_references(r: Report, root: Path) -> None:
     problems: list[str] = []
     resolved = 0
-
-    def resolve(base: Path, target: str, where: Path) -> None:
-        nonlocal resolved
-        if target.startswith(("http://", "https://", "mailto:", "#")) or any(c in target for c in "<>…"):
-            return
-        clean = target.split("#", 1)[0]
-        # `docs/agent-kit/` est l'emplacement d'installation documenté : il désigne `docs/`.
-        if clean == "docs/agent-kit" or clean.startswith("docs/agent-kit/"):
-            clean = clean[len("docs/agent-kit") :].lstrip("/")
-        if not clean:
-            return
-        candidate = (base / clean).resolve()
-        if candidate.exists():
-            resolved += 1
-            return
-        problems.append(
-            f"[référence] {where.relative_to(root)} : « {target} » ne résout pas"
-        )
 
     files = sorted((root / ".opencode").rglob("*.md")) + [root / "README.md"]
 
     for path in files:
         text = read(path)
-        for target in DOC_PATH_IN_BACKTICKS.findall(text):
-            resolve(root, target, path)
-        for target in MARKDOWN_LINK.findall(text):
-            resolve(path.parent, target, path)
+        resolved += _check_targets(
+            root, DOC_PATH_IN_BACKTICKS.findall(text), path, root, problems
+        )
+        resolved += _check_targets(
+            path.parent, MARKDOWN_LINK.findall(text), path, root, problems
+        )
 
     for path in sorted((root / "docs").rglob("*.md")):
         if path.name == "skills-map.md":
             continue
         text = read(path)
-        for target in MARKDOWN_LINK.findall(text):
-            resolve(path.parent, target, path)
-        for target in BARE_DOC_REF.findall(text):
-            if target == path.name:
-                continue
-            resolve(path.parent, target, path)
+        resolved += _check_targets(
+            path.parent, MARKDOWN_LINK.findall(text), path, root, problems
+        )
+        resolved += _check_targets(
+            path.parent,
+            [target for target in BARE_DOC_REF.findall(text) if target != path.name],
+            path,
+            root,
+            problems,
+        )
 
     r.check("références", problems, f"{resolved} chemins résolus")
 
