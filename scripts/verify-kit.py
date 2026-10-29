@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
 # structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
 EXPECTED_SKILLS = {
+    "architecture-practice",
     "clean-architecture",
     "clean-code",
     "ddd",
@@ -44,6 +45,7 @@ EXPECTED_SKILLS = {
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
 EXPECTED_COMMANDS = {"refine-us", "us-from-spec"}
 EXPECTED_BOOKS = {
+    "architecture-practice",
     "clean-architecture",
     "clean-code",
     "ddd",
@@ -88,7 +90,7 @@ MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
-    r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|tdd-by-example|"
+    r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|resilience|user-stories|use-cases|enterprise-persistence|"
     r"code-reviewer|domain-modeler|tdd-pair)`"
 )

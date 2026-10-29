@@ -13,6 +13,7 @@ agent-kit/
 │       ├── ddd/          # Domain-Driven Design (Eric Evans)
 │       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
 │       ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
+│       ├── architecture-practice/ # Software Architecture in Practice (Bass, Clements, Kazman)
 │       ├── clean-code/   # Clean Code (Robert C. Martin)
 │       ├── poeaa/        # Patterns of Enterprise Application Architecture (tranche)
 │       ├── tdd/          # Test-Driven Development (Kent Beck)
@@ -33,6 +34,7 @@ agent-kit/
     │   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
     │   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
     │   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
+    │   ├── architecture-practice/ # pilotes, vues, HLD, rationale, évaluation
     │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
@@ -112,10 +114,11 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Release It!* | Michael T. Nygard | `docs/agent-kit/resilience/` (4 fichiers) | `resilience` | `code-reviewer` | **Livré** — tranche : ch. 4-5 |
 | *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
+| *Software Architecture in Practice* | Bass, Clements, Kazman | `docs/agent-kit/architecture-practice/` (5 fichiers) | `architecture-practice` | `code-reviewer` | **Livré** — tranche : ch. 1, 3, 19-22 |
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 
-**Périmètre** : dix livres complets et deux **tranches thématiques** (PoEAA et *Release It!*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : onze livres complets et deux **tranches thématiques** (PoEAA et *Release It!*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -129,6 +132,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
+| Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
 | Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
@@ -147,7 +151,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
 | `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé | `tdd-by-example`, `outside-in-tdd`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical` |
-| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*`, `enterprise-persistence`, `resilience` |
+| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
 
@@ -177,6 +181,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | DDD | Manuscrit final du 15 avril 2003, 359 pages | Celle du PDF ; l'édition reliée diffère |
 | IDDD | PDF de 657 pages, conversion Word (texte extractible) | Page imprimée = page PDF − 43 |
 | Clean Architecture | PDF de 429 pages (EPUB converti), sans folio imprimé | Page du PDF |
+| Software Architecture in Practice | PDF de 460 pages, texte extractible | Page imprimée = page PDF − 19 |
 | Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
 | TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
 | User Stories Applied | PDF de 291 pages, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) |

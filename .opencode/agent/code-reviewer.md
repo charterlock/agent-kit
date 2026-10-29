@@ -23,6 +23,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de con
 | Le modèle métier et ses invariants sont-ils tenus ? | `ddd-tactical` puis `ddd-implementing` | ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY |
 | Le modèle dit-il vraiment quelque chose ? | `ddd-deep-modeling` | concepts implicites, design souple |
 | Le système survit-il à la panne d'une dépendance ? | `resilience` | timeouts, disjoncteur, compartiments, régime permanent |
+| L'architecture est-elle documentée et justifiée ? | `architecture-practice` | pilotes, vues, rationale, risques |
 | La logique métier et sa persistance sont-elles bien séparées ? | `enterprise-persistence` | style de domaine, Data Mapper, Unit of Work, Identity Map |
 
 **Ne jamais mélanger deux catalogues dans la même grille.** Citer `G30` (Martin) et *Long Method* (Fowler) dans la même revue est possible, mais il faut dire lequel sert de grille et garder l'autre comme signal secondaire. Les numérotations ne se recouvrent pas.
