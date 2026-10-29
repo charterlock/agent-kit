@@ -58,6 +58,16 @@ ROUTER_SKILLS = {"ddd"}
 # En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
 MIN_DESCRIPTION_CHARS = 40
 
+# Sans ces chemins, les contrôles lèveraient une exception au lieu de rapporter.
+REQUIRED_PATHS = (
+    ".opencode/skill",
+    ".opencode/agent",
+    ".opencode/command",
+    "docs",
+    "docs/skills-map.md",
+    "README.md",
+)
+
 MARKDOWN_FILE = re.compile(r"\b\d{2}-[a-z0-9-]+\.md\b")
 DOC_PATH_IN_BACKTICKS = re.compile(r"`(docs/[^`\s]+)`")
 BARE_DOC_REF = re.compile(r"(?<![\w/`])(\d{2}-[a-z0-9-]+\.md)")
@@ -310,17 +320,32 @@ def check_delegations(r: Report, root: Path) -> None:
     r.check("délégations", problems, f"{mentions} renvois entre skills et agents")
 
 
+def missing_required_paths(root: Path) -> list[str]:
+    """Les artefacts racine absents, sans leurs descendants déjà couverts."""
+    missing = [path for path in REQUIRED_PATHS if not (root / path).exists()]
+    return [
+        path
+        for path in missing
+        if not any(other != path and path.startswith(other + "/") for other in missing)
+    ]
+
+
 def run(root: Path = ROOT, quiet: bool = False) -> int:
     report = Report(quiet=quiet)
     if not quiet:
         print(f"verify-kit — {root}\n")
 
-    check_structure(report, root)
-    check_frontmatter(report, root)
-    total = check_pagination(report, root)
-    check_doc_references(report, root)
-    check_indexes(report, root)
-    check_delegations(report, root)
+    missing = missing_required_paths(root)
+    total = 0
+    if missing:
+        report.check("structure", [f"[structure] {path} absent" for path in missing], "kit incomplet")
+    else:
+        check_structure(report, root)
+        check_frontmatter(report, root)
+        total = check_pagination(report, root)
+        check_doc_references(report, root)
+        check_indexes(report, root)
+        check_delegations(report, root)
 
     lines = sum(len(read(p).splitlines()) for p in sorted((root / "docs").rglob("*.md")))
     lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))

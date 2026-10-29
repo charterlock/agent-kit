@@ -78,7 +78,7 @@ Le script n'a aucune dépendance et vérifie six choses :
 
 | Contrôle | Ce qu'il refuse |
 |---|---|
-| **structure** | un skill, agent, livre ou commande déclaré dans ce README mais absent — et l'inverse |
+| **structure** | un artefact attendu absent (skill, agent, commande, livre, `docs/`, `README.md`) — et l'inverse ; un kit incomplet est refusé sans traceback, une seule fois par racine manquante |
 | **frontmatter** | `name` différent du dossier, `mode` invalide, description trop courte pour déclencher le skill |
 | **pagination** | une citation `p. N` au-delà des pages PDF déclarées par le livre dans son `00-index.md` |
 | **références** | un chemin `` `docs/…` `` ou un lien Markdown qui ne résout pas |

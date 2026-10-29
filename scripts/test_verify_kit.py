@@ -175,6 +175,13 @@ class TestStructure(KitFixture):
         self.assert_rejected("[structure] skill attendu mais absent : clean-code")
 
 
+class TestIncompleteKit(KitFixture):
+    def test_reports_missing_docs_directory_without_crashing(self) -> None:
+        shutil.rmtree(self.root / "docs")
+
+        self.assert_rejected("[structure] docs absent")
+
+
 class TestAcceptedKit(KitFixture):
     def test_accepts_a_conforming_fixture(self) -> None:
         run = self.run_kit()
