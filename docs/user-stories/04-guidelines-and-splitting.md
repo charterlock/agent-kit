@@ -130,13 +130,13 @@ Le cas de l'interface entre systèmes développés par des prestataires différe
 
 Si les rôles ont été identifiés, il faut s'en servir dans la formulation. « A user can post her resume » devient « A Job Seeker can post her resume ». La différence paraît minime ; l'argument est psychologique : « writing stories in this way keeps the user in the forefront of the developer's mind » (p. 80-81). À la place d'utilisateurs interchangeable et sans visage, le développeur pense à des personnes tangibles qu'il doit satisfaire.
 
-Le livre rapporte ensuite la pratique de Connextra, un des premiers adoptants de XP, qui impose un gabarit court à chaque story : « I as a (role) want (function) so that (business value) » (p. 81). Cohn ne l'impose pas — il invite à expérimenter ce gabarit ou un autre — mais lui reconnaît une fonction de tri : un gabarit de ce type aide à distinguer les stories importantes des stories futiles.
+Le livre rapporte ensuite la pratique de Connextra, un des premiers adoptants de XP, qui impose un gabarit court à chaque story : « I as a (role) want (function) so that (business value) » (p. 81). Cohn lui reconnaît une fonction de tri, sans en faire une obligation.
 
 Le contre-exemple est la formulation générique à base d'« utilisateur », qui laisse le rôle indéterminé et donc les besoins indéterminés. C'est le seul cas du chapitre où le contre-exemple est une simple phrase plutôt qu'une carte.
 
 L'exemple de Connextra mérite d'être lu avec attention, car il contient une clause que beaucoup de reprises ultérieures ont perdue : « so that (business value) » (p. 81). Le gabarit ne demande pas seulement qui et quoi, il demande **pourquoi**. C'est cette troisième partie qui permet à Cohn d'affirmer qu'un tel gabarit aide à distinguer les stories importantes des stories futiles : une story dont la clause de valeur est vide ou tautologique (« afin de pouvoir cliquer sur le bouton ») révèle son absence d'enjeu.
 
-Le livre reste cependant réservé sur le gabarit. Il l'attribue à une équipe, il le propose comme une expérimentation, et il ajoute « or with one of your own » (p. 81) — donc ni imposé, ni unique. Un agent qui cite ce gabarit doit conserver cette réserve : c'est une pratique d'équipe documentée, pas une prescription de l'auteur.
+Reste la réserve de l'auteur : « or with one of your own » (p. 81). Le gabarit est attribué à une équipe, proposé comme expérimentation, et jamais présenté comme un standard. Un agent qui le cite doit conserver cette réserve : c'est une pratique documentée, pas une prescription.
 
 ### Écrire pour un seul utilisateur (p. 81)
 

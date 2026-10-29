@@ -215,6 +215,24 @@ Cohn annonce **quatre étapes** et n'en développe que trois dans ce texte :
 [contenu manquant] La quatrième étape est annoncée mais non énumérée : la phrase « There are four
 steps in creating a customer team » n'est suivie que de trois étapes développées.
 
+### Les qualités d'un bon proxy (synthèse du chapitre)
+
+Cohn ne donne pas de liste type, mais le chapitre permet de la reconstituer ; ces
+critères sont donc une lecture, pas une citation.
+
+- **Être utilisateur réel du type de logiciel visé**, ou l'avoir été très récemment (p. 58-59).
+- **Avoir un usage représentatif**, pas un usage de bord : le manager, le superviseur ou
+  l'expert ont des schémas d'usage qui ne sont pas ceux du plus grand nombre (p. 55, 58-59).
+- **Avoir des objectifs alignés** avec ceux des utilisateurs réels — le contre-exemple est le
+  manager de développement dont le bonus dépend d'une date (p. 57), ou le commercial jugé sur ses
+  ventes (p. 57).
+- **Rester en contact avec les utilisateurs de terrain**, directement ou par la task force
+  (p. 61-62).
+- **Connaître et déclarer ses biais** : c'est explicitement une responsabilité du client qui n'est
+  pas utilisateur (p. 65).
+- **Ne pas confondre son métier avec le besoin** : former, supporter, vendre ou comprendre un
+  marché ne sont pas des besoins utilisateurs (p. 57-61).
+
 ### Responsabilités énoncées en fin de chapitre
 
 Développeurs (p. 65) : aider l'organisation à choisir le bon client ; comprendre comment chaque
