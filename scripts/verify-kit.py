@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 # Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
-# structure ; leur alignement avec le README n'est pas vérifié automatiquement.
+# structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
 EXPECTED_SKILLS = {
     "clean-architecture",
     "clean-code",
@@ -60,13 +60,17 @@ ROUTER_SKILLS = {"ddd"}
 # En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
 MIN_DESCRIPTION_CHARS = 40
 
+# Les docs sont installées telles quelles dans un projet (voir « Installation » du README).
+# Le chemin est le même dans le kit et chez l'hôte, donc les skills n'ont pas de préfixe à ajouter.
+DOCS_ROOT = "docs/agent-kit"
+
 # Sans ces chemins, les contrôles lèveraient une exception au lieu de rapporter.
 REQUIRED_PATHS = (
     ".opencode/skill",
     ".opencode/agent",
     ".opencode/command",
-    "docs",
-    "docs/skills-map.md",
+    DOCS_ROOT,
+    f"{DOCS_ROOT}/skills-map.md",
     "README.md",
 )
 
@@ -125,7 +129,7 @@ def check_structure(r: Report, root: Path) -> None:
     skills = {p.name for p in (root / ".opencode/skill").iterdir() if p.is_dir()}
     agents = {p.stem for p in (root / ".opencode/agent").glob("*.md")}
     commands = {p.stem for p in (root / ".opencode/command").glob("*.md")}
-    books = {p.name for p in (root / "docs").iterdir() if p.is_dir()}
+    books = {p.name for p in (root / DOCS_ROOT).iterdir() if p.is_dir()}
 
     for label, found, expected in (
         ("skill", skills, EXPECTED_SKILLS),
@@ -143,9 +147,9 @@ def check_structure(r: Report, root: Path) -> None:
             problems.append(f"[structure] .opencode/skill/{skill}/SKILL.md manquant")
 
     for book in sorted(books & EXPECTED_BOOKS):
-        index = root / "docs" / book / "00-index.md"
+        index = root / DOCS_ROOT / book / "00-index.md"
         if not index.is_file():
-            problems.append(f"[structure] docs/{book}/00-index.md manquant")
+            problems.append(f"[structure] {DOCS_ROOT}/{book}/00-index.md manquant")
 
     r.check(
         "structure",
@@ -215,14 +219,6 @@ def _is_external(target: str) -> bool:
     )
 
 
-def _normalized(target: str) -> str:
-    clean = target.split("#", 1)[0]
-    # `docs/agent-kit/` est l'emplacement d'installation documenté : il désigne `docs/`.
-    if clean == "docs/agent-kit" or clean.startswith("docs/agent-kit/"):
-        clean = clean[len("docs/agent-kit") :].lstrip("/")
-    return clean
-
-
 def _check_targets(
     base: Path, targets: list[str], where: Path, root: Path, problems: list[str]
 ) -> int:
@@ -231,7 +227,7 @@ def _check_targets(
     for target in targets:
         if _is_external(target):
             continue
-        clean = _normalized(target)
+        clean = target.split("#", 1)[0]
         if not clean:
             continue
         if (base / clean).resolve().exists():
@@ -258,7 +254,7 @@ def check_doc_references(r: Report, root: Path) -> None:
             path.parent, MARKDOWN_LINK.findall(text), path, root, problems
         )
 
-    for path in sorted((root / "docs").rglob("*.md")):
+    for path in sorted((root / DOCS_ROOT).rglob("*.md")):
         if path.name == "skills-map.md":
             continue
         text = read(path)
@@ -281,7 +277,7 @@ def check_indexes(r: Report, root: Path) -> None:
     indexed = 0
 
     for book in sorted(EXPECTED_BOOKS):
-        folder = root / "docs" / book
+        folder = root / DOCS_ROOT / book
         index = folder / "00-index.md"
         if not index.is_file():
             continue
@@ -289,9 +285,9 @@ def check_indexes(r: Report, root: Path) -> None:
         actual = {p.name for p in folder.glob("*.md") if p.name != "00-index.md"}
 
         for missing in sorted(listing - actual):
-            problems.append(f"[index] docs/{book}/00-index.md cite un fichier absent : {missing}")
+            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md cite un fichier absent : {missing}")
         for forgotten in sorted(actual - listing):
-            problems.append(f"[index] docs/{book}/00-index.md n'indexe pas : {forgotten}")
+            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md n'indexe pas : {forgotten}")
         indexed += len(listing & actual)
 
     r.check("index", problems, f"{indexed} fichiers documentés indexés")
@@ -302,7 +298,7 @@ def check_pagination(r: Report, root: Path) -> int:
     total = 0
 
     for book in sorted(EXPECTED_BOOKS):
-        folder = root / "docs" / book
+        folder = root / DOCS_ROOT / book
         index = folder / "00-index.md"
         if not index.is_file():
             continue
@@ -314,7 +310,7 @@ def check_pagination(r: Report, root: Path) -> int:
             declared = int(first or second)
             break
         if declared is None:
-            problems.append(f"[pagination] docs/{book}/00-index.md : nombre de pages du PDF introuvable")
+            problems.append(f"[pagination] {DOCS_ROOT}/{book}/00-index.md : nombre de pages du PDF introuvable")
             continue
 
         for path in sorted(folder.glob("*.md")):
@@ -335,7 +331,7 @@ def check_delegations(r: Report, root: Path) -> None:
     known = EXPECTED_SKILLS | EXPECTED_AGENTS
     mentions = 0
 
-    for path in sorted((root / ".opencode").rglob("*.md")) + [root / "docs/skills-map.md"]:
+    for path in sorted((root / ".opencode").rglob("*.md")) + [root / DOCS_ROOT / "skills-map.md"]:
         for token in SKILL_TOKEN.findall(read(path)):
             mentions += 1
             if token not in known:
@@ -380,7 +376,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_indexes(report, root)
         check_delegations(report, root)
 
-    lines = sum(len(read(p).splitlines()) for p in sorted((root / "docs").rglob("*.md")))
+    lines = sum(len(read(p).splitlines()) for p in sorted((root / DOCS_ROOT).rglob("*.md")))
     lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))
 
     if report.failures:

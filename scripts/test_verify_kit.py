@@ -41,7 +41,7 @@ class Declared(NamedTuple):
 
 README_STATE = "## État des livres"
 README_COMMANDS = "## Les commandes"
-BOOK_CELL = re.compile(r"`docs/([a-z0-9-]+)/`")
+BOOK_CELL = re.compile(rf"`{re.escape(verify_kit.DOCS_ROOT)}/([a-z0-9-]+)/`")
 TOKEN = re.compile(r"`([a-z][a-z0-9-]*)`")
 COMMAND_CELL = re.compile(r"^\|\s*`/([a-z0-9-]+)")
 
@@ -99,8 +99,8 @@ class KitFixture(unittest.TestCase):
 
     def _build_valid_kit(self) -> None:
         (self.root / "README.md").write_text("# Kit\n", encoding="utf-8")
-        docs = self.root / "docs"
-        docs.mkdir()
+        docs = self.root / verify_kit.DOCS_ROOT
+        docs.mkdir(parents=True)
         (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
 
         for book in verify_kit.EXPECTED_BOOKS:
@@ -131,14 +131,14 @@ class KitFixture(unittest.TestCase):
 
     def reindex(self, book: str) -> None:
         """Réécrit l'index d'un livre à partir des fichiers réellement présents."""
-        folder = self.root / "docs" / book
+        folder = self.root / verify_kit.DOCS_ROOT / book
         names = sorted(p.name for p in folder.glob("*.md") if p.name != "00-index.md")
         lines = ["# Index", "", f"**Source** : PDF de {BOOK_PAGE_COUNT} pages", ""]
         lines += [f"- [{name}]({name})" for name in names]
         (folder / "00-index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def add_doc(self, book: str, name: str, content: str) -> None:
-        (self.root / "docs" / book / name).write_text(content, encoding="utf-8")
+        (self.root / verify_kit.DOCS_ROOT / book / name).write_text(content, encoding="utf-8")
         self.reindex(book)
 
     def run_kit(self, root: Path | None = None, quiet: bool = True) -> Run:
@@ -161,20 +161,26 @@ class TestPagination(KitFixture):
         self.add_doc("tdd", "01-violation.md", "Voir p. 101.\n")
 
         self.assert_rejected(
-            "[pagination] docs/tdd/01-violation.md : p. 101 > 100 pages déclarées"
+            f"[pagination] {verify_kit.DOCS_ROOT}/tdd/01-violation.md : p. 101 > 100 pages déclarées"
         )
 
     def test_bounds_a_page_range_by_its_last_page(self) -> None:
         self.add_doc("tdd", "01-range.md", "Voir p. 99-101.\n")
 
-        self.assert_rejected("[pagination] docs/tdd/01-range.md : p. 101 > 100 pages déclarées")
+        self.assert_rejected(
+            f"[pagination] {verify_kit.DOCS_ROOT}/tdd/01-range.md : p. 101 > 100 pages déclarées"
+        )
 
 
 class TestIndex(KitFixture):
     def test_rejects_unindexed_file(self) -> None:
-        (self.root / "docs" / "tdd" / "01-forgotten.md").write_text("Voir p. 1.\n", encoding="utf-8")
+        (self.root / verify_kit.DOCS_ROOT / "tdd" / "01-forgotten.md").write_text(
+            "Voir p. 1.\n", encoding="utf-8"
+        )
 
-        self.assert_rejected("[index] docs/tdd/00-index.md n'indexe pas : 01-forgotten.md")
+        self.assert_rejected(
+            f"[index] {verify_kit.DOCS_ROOT}/tdd/00-index.md n'indexe pas : 01-forgotten.md"
+        )
 
 
 class TestFrontmatter(KitFixture):
@@ -246,6 +252,32 @@ class TestReferences(KitFixture):
         self.assert_rejected("[référence] README.md : « docs/absent/ » ne résout pas")
 
 
+class TestDocsLayout(KitFixture):
+    """Les docs vivent sous `docs/agent-kit/`, comme dans un projet hôte."""
+
+    def test_accepts_a_reference_to_docs_under_agent_kit(self) -> None:
+        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path.write_text(
+            f"---\nname: clean-code\ndescription: {DESCRIPTION}\n---\n"
+            "Référence complète : `docs/agent-kit/tdd/`.\n",
+            encoding="utf-8",
+        )
+
+        self.assertEqual(0, self.run_kit().status)
+
+    def test_rejects_an_unresolved_reference_under_agent_kit(self) -> None:
+        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path.write_text(
+            f"---\nname: clean-code\ndescription: {DESCRIPTION}\n---\n"
+            "Référence complète : `docs/agent-kit/absent/`.\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[référence] .opencode/skill/clean-code/SKILL.md : « docs/agent-kit/absent/ » ne résout pas"
+        )
+
+
 class TestDelegations(KitFixture):
     def test_rejects_unknown_delegation(self) -> None:
         path = self.root / ".opencode/skill/clean-code/SKILL.md"
@@ -267,10 +299,10 @@ class TestStructure(KitFixture):
 
 
 class TestIncompleteKit(KitFixture):
-    def test_reports_missing_docs_directory_without_crashing(self) -> None:
-        shutil.rmtree(self.root / "docs")
+    def test_reports_missing_docs_root_without_crashing(self) -> None:
+        shutil.rmtree(self.root / verify_kit.DOCS_ROOT)
 
-        self.assert_rejected("[structure] docs absent")
+        self.assert_rejected(f"[structure] {verify_kit.DOCS_ROOT} absent")
 
 
 class TestAcceptedKit(KitFixture):

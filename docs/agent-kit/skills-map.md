@@ -78,7 +78,7 @@ Les questions restantes sont nommées pour ne pas être comblées par invention.
 |---|---|---|---|
 | **Comment découper une US trop grosse** | **Partiellement sourcé.** Cohn donne le principe (`slice the cake`, p. 75-76) et quatre gestes : par opération, par frontière de données, investigation puis réalisation (spike timeboxé), ou pas de découpe (p. 24-27, 76). Aucun **catalogue** de patterns n'existe dans le livre | Appliquer un des quatre gestes, puis vérifier que chaque tranche est démontrable de bout en bout (GOOS p. 4, 39-41) | Un catalogue de patterns : Patton, *User Story Mapping*, pour la découpe produit |
 | **BDD moderne** (three amigos, Given/When/Then standardisé) | Absent : Cohn date de 2004 et s'appuie sur FIT. Les tests d'acceptation existent, le rituel de collaboration non | Utiliser les tests d'acceptation de Cohn (p. 67-74) et de GOOS (p. 39) | Adzic, *Specification by Example* |
-| **Mapping structurel objet-relationnel** (héritage, associations, LOB) | **Hors tranche.** PoEAA ch. 12 nomme les trois options d'héritage et leurs coûts (`docs/poeaa/02-mapping-to-relational.md`), sans les détailler | Choisir l'option d'héritage la plus simple, mesurer les jointures | Ouvrir le ch. 12 de PoEAA si un projet bute sur un mapping réel |
+| **Mapping structurel objet-relationnel** (héritage, associations, LOB) | **Hors tranche.** PoEAA ch. 12 nomme les trois options d'héritage et leurs coûts (`docs/agent-kit/poeaa/02-mapping-to-relational.md`), sans les détailler | Choisir l'option d'héritage la plus simple, mesurer les jointures | Ouvrir le ch. 12 de PoEAA si un projet bute sur un mapping réel |
 
 Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 

@@ -5,7 +5,7 @@ description: Intégration entre Bounded Contexts selon Vaughn Vernon — choix d
 
 # DDD intégré — faire parler deux contextes
 
-Référence complète : `docs/iddd/02-architecture.md`, `04-services-events-modules.md`, `07-integration.md`, `09-aggregates-event-sourcing.md`.
+Référence complète : `docs/agent-kit/iddd/02-architecture.md`, `04-services-events-modules.md`, `07-integration.md`, `09-aggregates-event-sourcing.md`.
 
 **Périmètre** : `ddd-strategic` décide **quels** contextes existent et **quelle relation** les lie (Evans). Ce skill décide **comment** cette relation se câble, et ce que chaque câblage coûte (Vernon). Les règles d'agrégat et de persistance restent dans `ddd-implementing` ; la direction des dépendances entre composants dans `clean-architecture`.
 

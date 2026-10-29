@@ -5,7 +5,7 @@ description: Design stratégique d'Eric Evans — BOUNDED CONTEXT, CONTEXT MAP, 
 
 # DDD stratégique — frontières, cœur, structure
 
-Référence complète : `docs/ddd/05-strategic-design.md`.
+Référence complète : `docs/agent-kit/ddd/05-strategic-design.md`.
 
 **Périmètre** : ce skill possède le **choix des modèles et des relations** (combien de contextes, quelle relation, quel cœur). Le câblage concret — transport, ACL d'implémentation, événements, sagas — est dans `ddd-integrating`. Les frontières de composants techniques et la Dependency Rule sont dans `clean-architecture`. Une relation choisie ici doit être rendue explicite là-bas, pas déduite du code.
 

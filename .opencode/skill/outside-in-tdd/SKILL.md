@@ -5,7 +5,7 @@ description: Développement piloté par les tests chez Freeman & Pryce — WALKI
 
 # Outside-in TDD — Freeman & Pryce
 
-Référence complète : `docs/goos/` (`02-walking-skeleton.md` pour le démarrage et le cycle, `03-object-oriented-style.md` pour le design, `06-listen-to-the-tests.md` pour les smells révélés par les tests).
+Référence complète : `docs/agent-kit/goos/` (`02-walking-skeleton.md` pour le démarrage et le cycle, `03-object-oriented-style.md` pour le design, `06-listen-to-the-tests.md` pour les smells révélés par les tests).
 
 **Périmètre** : ce skill possède **l'entrée d'une fonctionnalité dans le cycle** — le test d'acceptation, le WALKING SKELETON, l'ordre de descente vers les unités, le rôle des mocks aux frontières. Le cycle unitaire lui-même appartient à `tdd-by-example` ; la qualité du test comme unité de code à `clean-code` ; la direction des dépendances entre composants à `clean-architecture`.
 

@@ -1,6 +1,6 @@
 # Clean Code — carte de lecture
 
-Référence de travail pour les agents qui **écrivent ou relisent du code au niveau de l'unité** : noms, fonctions, commentaires, formatage, classes, tests, gestion d'erreurs, concurrence. L'architecture et les frontières entre composants relèvent de `docs/clean-architecture/` ; la mécanique des transformations relève de `docs/refactoring/`.
+Référence de travail pour les agents qui **écrivent ou relisent du code au niveau de l'unité** : noms, fonctions, commentaires, formatage, classes, tests, gestion d'erreurs, concurrence. L'architecture et les frontières entre composants relèvent de `docs/agent-kit/clean-architecture/` ; la mécanique des transformations relève de `docs/agent-kit/refactoring/`.
 
 **Source** : Robert C. Martin, *Clean Code: A Handbook of Agile Software Craftsmanship*, Prentice Hall, 2008. PDF de **462 pages**, texte extractible.
 
@@ -87,7 +87,7 @@ Martin n'écrit pas seul. Les chapitres attribués changent de ton et de méthod
 
 **Agent qui écrit du code neuf** — `02` (noms et fonctions), `03` (commentaires et formatage), `04` (objets et erreurs), `05` (classes), puis `06` ch. 12 (émergence). Terminer par `08` comme grille de relecture.
 
-**Agent qui relit ou refactore du code existant** — `08` d'abord, pour nommer le symptôme ; puis le chapitre du `01` à `06` qui le traite ; puis `07` pour la méthode de raffinement. La mécanique des transformations est dans `docs/refactoring/`.
+**Agent qui relit ou refactore du code existant** — `08` d'abord, pour nommer le symptôme ; puis le chapitre du `01` à `06` qui le traite ; puis `07` pour la méthode de raffinement. La mécanique des transformations est dans `docs/agent-kit/refactoring/`.
 
 **Agent qui diagnostique un dépôt inconnu** — `01` (coût et attitude), `08` (catalogue), `05` (tests), puis `09` annexe C pour retrouver la démonstration d'une heuristique.
 

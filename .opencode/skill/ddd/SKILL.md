@@ -7,7 +7,7 @@ description: Routeur Domain-Driven Design fondé sur le livre d'Eric Evans — i
 
 Ce skill ne donne pas de méthode : Evans refuse explicitement le livre de recettes (p. 133). Il donne un **filtre** pour décider quoi faire, et un **format** pour rendre la décision discutable.
 
-**Périmètre** : c'est un **routeur**. Ses invariants, son format et sa checklist sont un filet de sécurité quand aucun skill spécialisé n'est chargé. Dès qu'un symptôme est précis, charger le skill `ddd-*` correspondant : le détail y fait autorité. Pour l'articulation avec les skills non-DDD (`clean-code`, `refactoring`, `clean-architecture`, `tdd-by-example`, `enterprise-persistence`), voir `docs/skills-map.md`. Les mécanismes de persistance — unité de travail, identité, chargement paresseux, verrous hors ligne — sont dans `enterprise-persistence` ; ce routeur ne les traite pas.
+**Périmètre** : c'est un **routeur**. Ses invariants, son format et sa checklist sont un filet de sécurité quand aucun skill spécialisé n'est chargé. Dès qu'un symptôme est précis, charger le skill `ddd-*` correspondant : le détail y fait autorité. Pour l'articulation avec les skills non-DDD (`clean-code`, `refactoring`, `clean-architecture`, `tdd-by-example`, `enterprise-persistence`), voir `docs/agent-kit/skills-map.md`. Les mécanismes de persistance — unité de travail, identité, chargement paresseux, verrous hors ligne — sont dans `enterprise-persistence` ; ce routeur ne les traite pas.
 
 ## Quand l'utiliser
 
@@ -31,12 +31,12 @@ Pour un sujet précis, charger le skill spécialisé (tableau de routage plus ba
 
 | Symptôme observé | Skill à charger | Référence |
 |---|---|---|
-| « Est-ce une ENTITY ou un VALUE OBJECT ? », « où couper l'agrégat ? », « ce service doit-il exister ? », « qu'est-ce qu'un REPOSITORY ? » | `ddd-tactical` | `docs/ddd/02-building-blocks.md` |
-| « Où couper l'agrégat dans le code ? », « qui génère l'identité ? », « comment persister ce VALUE OBJECT ? », « ce repository est-il correct ? » | `ddd-implementing` | `docs/iddd/05-aggregates.md`, `03`, `06` |
-| « Comment brancher ces deux contextes ? », « REST ou messaging ? », « que faire si le message arrive deux fois ? », « CQRS ou event sourcing ici ? » | `ddd-integrating` | `docs/iddd/07-integration.md`, `02`, `04`, `09` |
-| « Un ou plusieurs modèles ? », « comment intégrer ce legacy ? », « qu'est-ce qui est le cœur ? », « l'architecture est rigide » | `ddd-strategic` | `docs/ddd/05-strategic-design.md` |
-| « Le modèle est techniquement correct mais ne dit rien », « ce code est pénible à modifier », « un mot du métier n'existe pas dans le code » | `ddd-deep-modeling` | `docs/ddd/03-deep-modeling.md`, `04-supple-design.md` |
-| Il faut citer une définition, un faux ami, un pattern précis | `ddd` seul | `docs/ddd/06-glossary.md`, `07-pattern-catalog.md` |
+| « Est-ce une ENTITY ou un VALUE OBJECT ? », « où couper l'agrégat ? », « ce service doit-il exister ? », « qu'est-ce qu'un REPOSITORY ? » | `ddd-tactical` | `docs/agent-kit/ddd/02-building-blocks.md` |
+| « Où couper l'agrégat dans le code ? », « qui génère l'identité ? », « comment persister ce VALUE OBJECT ? », « ce repository est-il correct ? » | `ddd-implementing` | `docs/agent-kit/iddd/05-aggregates.md`, `03`, `06` |
+| « Comment brancher ces deux contextes ? », « REST ou messaging ? », « que faire si le message arrive deux fois ? », « CQRS ou event sourcing ici ? » | `ddd-integrating` | `docs/agent-kit/iddd/07-integration.md`, `02`, `04`, `09` |
+| « Un ou plusieurs modèles ? », « comment intégrer ce legacy ? », « qu'est-ce qui est le cœur ? », « l'architecture est rigide » | `ddd-strategic` | `docs/agent-kit/ddd/05-strategic-design.md` |
+| « Le modèle est techniquement correct mais ne dit rien », « ce code est pénible à modifier », « un mot du métier n'existe pas dans le code » | `ddd-deep-modeling` | `docs/agent-kit/ddd/03-deep-modeling.md`, `04-supple-design.md` |
+| Il faut citer une définition, un faux ami, un pattern précis | `ddd` seul | `docs/agent-kit/ddd/06-glossary.md`, `07-pattern-catalog.md` |
 | On ne sait pas par où commencer sur un projet existant | `ddd` (section Diagnostic) | p. 343 |
 
 ## Diagnostic initial (p. 343)

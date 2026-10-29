@@ -8,16 +8,17 @@ Un kit portable de **documentation de référence** et de **skills** pour agents
 agent-kit/
 ├── README.md
 ├── docs/
-│   ├── skills-map.md # quel skill charger, et qui possède quoi
-│   ├── ddd/          # Domain-Driven Design (Eric Evans)
-│   ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
-│   ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
-│   ├── clean-code/   # Clean Code (Robert C. Martin)
-│   ├── poeaa/        # Patterns of Enterprise Application Architecture (tranche)
-│   ├── tdd/          # Test-Driven Development (Kent Beck)
-│   ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
-│   ├── user-stories/ # User Stories Applied (Mike Cohn)
-│   └── refactoring/  # Refactoring (Martin Fowler)
+│   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
+│       ├── skills-map.md # quel skill charger, et qui possède quoi
+│       ├── ddd/          # Domain-Driven Design (Eric Evans)
+│       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
+│       ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
+│       ├── clean-code/   # Clean Code (Robert C. Martin)
+│       ├── poeaa/        # Patterns of Enterprise Application Architecture (tranche)
+│       ├── tdd/          # Test-Driven Development (Kent Beck)
+│       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
+│       ├── user-stories/ # User Stories Applied (Mike Cohn)
+│       └── refactoring/  # Refactoring (Martin Fowler)
 ├── scripts/
 │   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
 │   └── test_verify_kit.py # les tests du garde-fou (fixtures en dossier temporaire)
@@ -34,7 +35,7 @@ agent-kit/
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
-│   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
+    │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
@@ -46,7 +47,7 @@ agent-kit/
 
 Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
 
-1. **une documentation de référence** (`docs/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
+1. **une documentation de référence** (`docs/agent-kit/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
 2. **un ou plusieurs skills** (`.opencode/skill/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
 3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
 4. **des commandes** (`.opencode/command/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
@@ -55,16 +56,18 @@ Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
 
 Le kit suit la convention d'OpenCode : les skills vivent dans `.opencode/skill/<nom>/SKILL.md`, les agents dans `.opencode/agent/<nom>.md`.
 
-**Dans un projet** :
+**Dans un projet** — y compris un projet qui a déjà son propre `docs/` :
 
 ```bash
 cp -R agent-kit/.opencode/* .opencode/
-cp -R agent-kit/docs ./docs/agent-kit
+mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
 ```
 
-**Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
+Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses neuf dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
-**Chemins de référence** : les skills, agents et commandes citent les docs par le chemin `docs/<livre>/…`. C'est le chemin du kit lui-même. Une fois installé dans un projet sous `docs/agent-kit/`, il faut lire ce préfixe devant chaque référence — c'est le seul point de couplage entre les skills et l'emplacement des docs, et il est volontairement visible plutôt que résolu à l'exécution.
+**Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
+
+**Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin du kit **et** celui du projet installé — le kit mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
 
 **Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode` pour les agents. Seul `code-reviewer` porte un bloc `permission`, parce que le read-only est son rôle et non une politique locale. Aucune dépendance, aucun build.
 
@@ -80,10 +83,10 @@ Le script n'a aucune dépendance et vérifie six choses :
 
 | Contrôle | Ce qu'il refuse |
 |---|---|
-| **structure** | un artefact attendu absent (skill, agent, commande, livre, `docs/`, `README.md`) — et l'inverse ; un kit incomplet est refusé sans traceback, une seule fois par racine manquante |
+| **structure** | un artefact attendu absent (skill, agent, commande, livre, `docs/agent-kit/`, `README.md`) — et l'inverse ; un kit incomplet est refusé sans traceback, une seule fois par racine manquante |
 | **frontmatter** | `name` différent du dossier, `mode` invalide, frontmatter absent ou illisible, description absente ou trop courte (moins de 40 caractères) — pour les skills, les agents et les commandes |
 | **pagination** | une citation `p. N` au-delà des pages PDF déclarées par le livre dans son `00-index.md` |
-| **références** | un chemin `` `docs/…` `` ou un lien Markdown qui ne résout pas |
+| **références** | un chemin `` `docs/…` `` backtické ou un lien Markdown qui ne résout pas |
 | **index** | un `00-index.md` qui cite un fichier absent ou oublie un fichier du dossier |
 | **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
 
@@ -95,17 +98,17 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 | Livre | Auteur | Docs | Skill | Agent | État |
 |---|---|---|---|---|---|
-| *Domain-Driven Design* | Eric Evans | `docs/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
-| *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
-| *Test-Driven Development: By Example* | Kent Beck | `docs/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
-| *User Stories Applied* | Mike Cohn | `docs/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
-| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
-| *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
-| *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
-| *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
-| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/poeaa/` (6 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-11, 16 |
+| *Domain-Driven Design* | Eric Evans | `docs/agent-kit/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
+| *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/agent-kit/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
+| *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
+| *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
+| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
+| *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
+| *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
+| *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (6 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-11, 16 |
 
-**Périmètre** : huit livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : huit livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -125,7 +128,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Le modèle est correct mais ne dit rien ? | `ddd-deep-modeling` |
 | Faut-il un modèle objet, et comment persister sans coupler le domaine ? | `enterprise-persistence` |
 
-Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/skills-map.md`](docs/skills-map.md).
+Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md).
 
 ## Les agents
 
@@ -137,7 +140,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 | `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test | `tdd-by-example`, `outside-in-tdd`, `clean-code`, `refactoring`, `clean-architecture` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*` |
 
-Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/skills-map.md` appliquée au niveau du rôle.
+Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
 
 **Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont le `edit: deny` **est** le rôle. Copier le kit dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans `opencode.json`.
 
@@ -183,7 +186,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 1. **Extraire** le texte (PDF → texte, pages balisées). Conserver la source hors du dépôt.
 2. **Découper** en parties de 30 à 40 pages.
 3. **Digérer** chaque partie : structure par chapitre, citations décisives, exemples pas à pas, erreurs et impasses assumées, vocabulaire anglais conservé.
-4. **Écrire** `docs/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
+4. **Écrire** `docs/agent-kit/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
 5. **Écrire** un skill : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse.
 6. **Vérifier** la traçabilité de chaque affirmation du skill : `python3 scripts/verify-kit.py` contrôle la mécanique (chemins, index, bornes de pagination, frontmatter), pas le fait que la page citée soutient bien la règle.
 7. **Mettre à jour** ce README et le tableau d'état — puis relancer `verify-kit.py`, qui refuse un livre non déclaré.

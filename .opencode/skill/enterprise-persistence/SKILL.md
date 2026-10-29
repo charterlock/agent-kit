@@ -5,9 +5,9 @@ description: Choisir où vit la logique métier et comment la persister sans cou
 
 # Persistance d'entreprise — choisir le style, tenir les mécanismes
 
-Référence complète : `docs/poeaa/` (tranche : ch. 1-3, 5, 9-11, 16). Les pages citées sont celles du **PDF** de travail, pas de l'édition imprimée ; voir `docs/poeaa/00-index.md`.
+Référence complète : `docs/agent-kit/poeaa/` (tranche : ch. 1-3, 5, 9-11, 16). Les pages citées sont celles du **PDF** de travail, pas de l'édition imprimée ; voir `docs/agent-kit/poeaa/00-index.md`.
 
-**Périmètre** : ce skill possède **le choix du style de logique métier** (Transaction Script, Domain Model, Table Module, Service Layer), **les mécanismes de persistance** (Data Mapper, Unit of Work, Identity Map, Lazy Load) et **la concurrence hors ligne** (verrous optimiste et pessimiste). Il ne possède pas : les invariants et la frontière d'agrégat (`ddd-tactical`, `ddd-implementing`), le pattern REPOSITORY (`ddd-tactical`), la direction des dépendances (`clean-architecture`), la qualité du code (`clean-code`). En cas de désaccord, voir `docs/skills-map.md`.
+**Périmètre** : ce skill possède **le choix du style de logique métier** (Transaction Script, Domain Model, Table Module, Service Layer), **les mécanismes de persistance** (Data Mapper, Unit of Work, Identity Map, Lazy Load) et **la concurrence hors ligne** (verrous optimiste et pessimiste). Il ne possède pas : les invariants et la frontière d'agrégat (`ddd-tactical`, `ddd-implementing`), le pattern REPOSITORY (`ddd-tactical`), la direction des dépendances (`clean-architecture`), la qualité du code (`clean-code`). En cas de désaccord, voir `docs/agent-kit/skills-map.md`.
 
 **Postulat de lecture** : les patterns de Fowler sont **conceptuels**. Aucune règle de ce skill ne nomme un langage, un ORM ou une bibliothèque. Un mécanisme sans son coût explicite est une recette ; ce skill n'en donne pas.
 

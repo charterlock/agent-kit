@@ -5,7 +5,7 @@ description: Méthode TDD de Kent Beck — cycle rouge/vert/refactor, Test List,
 
 # TDD — la méthode de Kent Beck
 
-Référence complète : `docs/tdd/` (`01-rules-and-rhythm.md` pour le noyau, `04-patterns.md` pour le catalogue, `05-mastering-and-limits.md` pour les limites).
+Référence complète : `docs/agent-kit/tdd/` (`01-rules-and-rhythm.md` pour le noyau, `04-patterns.md` pour le catalogue, `05-mastering-and-limits.md` pour les limites).
 
 **Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. C'est la **boucle interne** : l'entrée d'une fonctionnalité — test d'acceptation en langage métier, WALKING SKELETON, critère de fin — appartient à `outside-in-tdd`. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
 
