@@ -39,6 +39,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | Situation | Ordre recommandé |
 |---|---|
 | Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `tdd-by-example` → `clean-code` → `refactoring` (pour nettoyer) |
+| Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
 | Relecture d'un dépôt inconnu | `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
 | « Ce code est illisible » | `clean-code` → `refactoring` si une transformation est nécessaire |
 | « Ce test est mauvais / cette suite est lente » | `tdd-by-example` pour le cycle et les stratégies → `clean-code` pour la qualité du test |
@@ -74,7 +75,7 @@ Les agents ne remplacent pas les skills : ils fixent un **rôle**, un **format d
 | Agent | Mode | Il possède | Il délègue |
 |---|---|---|---|
 | `domain-modeler` | primary | la décision de modèle : nature d'un objet, frontière d'agrégat, contexte, coût, test qui prouve | frontière technique → `clean-architecture` ; câblage → `ddd-integrating` ; cycle test-first → `tdd-pair` |
-| `tdd-pair` | primary | le rythme rouge/vert/refactor, le choix du prochain test, la taille des pas | qualité d'un test existant → `clean-code` ; mechanics → `refactoring` ; frontière → `clean-architecture` |
+| `tdd-pair` | primary | le rythme rouge/vert/refactor, le choix du prochain test, la taille des pas, l'entrée par une US (scénarios concrets) et l'intention de design avant le premier test | qualité d'un test existant → `clean-code` ; mechanics → `refactoring` ; frontière → `clean-architecture` ; revue du diff → `code-reviewer` |
 | `code-reviewer` | subagent | la lecture critique : un catalogue à la fois, sévérité, fichier et ligne | l'application du correctif → l'agent appelant ; la transformation → `refactoring` ; le modèle → `domain-modeler` |
 
 Règle de sélection : si la demande porte sur **quoi décider**, prendre `domain-modeler` ; sur **comment progresser**, `tdd-pair` ; sur **ce qui ne va pas**, `code-reviewer`. Un agent qui répond hors de son rôle doit le dire et passer la main.

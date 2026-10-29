@@ -1,10 +1,6 @@
 ---
 description: Models and reviews a business domain with DDD — loads ddd, ddd-tactical, ddd-strategic, ddd-deep-modeling and ddd-implementing as needed, and returns a decision with its cost and the test that proves it. Use when the task involves domain concepts, aggregate boundaries, a context map, or domain code that is hard to change.
 mode: primary
-permission:
-  edit: allow
-  bash: ask
-  webfetch: deny
 ---
 
 # Domain modeler

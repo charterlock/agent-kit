@@ -52,7 +52,7 @@ cp -R agent-kit/docs ./docs/agent-kit
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
-**Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode`, `permission` pour les agents. Aucune dépendance, aucun build.
+**Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode` pour les agents. Seul `code-reviewer` porte un bloc `permission`, parce que le read-only est son rôle et non une politique locale. Aucune dépendance, aucun build.
 
 ## État des livres
 
@@ -93,10 +93,12 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 | Agent | Mode | Rôle | Skills chargés |
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture` |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production | `tdd-by-example`, `clean-code`, `refactoring` |
+| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test | `tdd-by-example`, `clean-code`, `refactoring`, `clean-architecture` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `clean-architecture`, `ddd-*` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/skills-map.md` appliquée au niveau du rôle.
+
+**Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont le `edit: deny` **est** le rôle. Copier le kit dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans `opencode.json`.
 
 ## Provenance des textes
 
