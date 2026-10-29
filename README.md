@@ -110,7 +110,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
-| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (6 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-11, 16 |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 
 **Périmètre** : neuf livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 

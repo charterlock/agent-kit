@@ -1,6 +1,6 @@
 # Le problème du mapping objet-relationnel
 
-Ce fichier couvre le chapitre 3 (PDF 47-69). Il ne catalogue pas les patterns structurels — le chapitre 12 est hors périmètre — il établit **pourquoi** objet et table ne se ressemblent pas, et ce que cette différence impose à l'architecture.
+Ce fichier couvre le chapitre 3 (PDF 47-69). Il ne catalogue pas les patterns structurels — ils sont dans `06-identity-and-links.md`, `07-owned-objects-and-lob.md` et `08-inheritance-mapping.md` — il établit **pourquoi** objet et table ne se ressemblent pas, et ce que cette différence impose à l'architecture.
 
 ## 1. Séparer le SQL de la logique (p. 48)
 
@@ -75,7 +75,7 @@ Deux problèmes de représentation :
 | **Concrete Table Inheritance** | une table par classe concrète | pas de jointure, mais toute modification de la superclasse se répercute partout |
 | **Class Table Inheritance** | une table par classe | relation la plus simple, mais jointures multiples au chargement |
 
-Fowler mélange les patterns dans une même hiérarchie quand c'est utile, et rappelle que le choix se discute avec les DBA (p. 62). Le détail de ces patterns est au chapitre 12, **hors de cette tranche**.
+Fowler mélange les patterns dans une même hiérarchie quand c'est utile, et rappelle que le choix se discute avec les DBA (p. 62). Le détail de ces patterns est dans `08-inheritance-mapping.md`.
 
 ## 6. Construire le mapping (p. 63-65)
 
@@ -107,6 +107,6 @@ Trois situations, trois stratégies :
 
 ## 9. Ce que ce fichier ne donne pas
 
-- **Pas de catalogue structurel.** Les patterns de mapping (Identity Field, Foreign Key Mapping, Inheritance Mappers…) sont nommés pour situer le problème, pas détaillés : c'est le chapitre 12, exclu de la tranche.
+- **Pas de catalogue structurel ici.** Les patterns de mapping (Identity Field, Foreign Key Mapping, Inheritance Mappers…) sont nommés pour situer le problème ; leur détail est dans `06-identity-and-links.md`, `07-owned-objects-and-lob.md` et `08-inheritance-mapping.md`.
 - **Pas de Repository.** La couche d'accès n'est pas le pattern Repository ; celui-ci appartient à `ddd-tactical`.
 - **Pas de choix d'outil.** « For most cases I recommend buying a database-mapping layer rather than building one yourself » (p. 174) : le fichier dit ce que la couche doit faire, pas quelle bibliothèque l'implémente.

@@ -1,13 +1,13 @@
 ---
 name: enterprise-persistence
-description: Choisir où vit la logique métier et comment la persister sans coupler le domaine à un ORM — styles de domaine (Transaction Script, Domain Model, Table Module), mécanismes de mapping (Data Mapper, Unit of Work, Identity Map, Lazy Load), et concurrence hors ligne. Use when deciding whether a domain needs a rich model, when two reads must return one instance, when a transaction spans several requests, or when persistence code leaks into the domain. Pour les invariants d'agrégat, ddd-implementing ; pour la direction des dépendances, clean-architecture.
+description: Choisir où vit la logique métier et comment la persister sans coupler le domaine à un ORM — styles de domaine (Transaction Script, Domain Model, Table Module), mécanismes de mapping (Data Mapper, Unit of Work, Identity Map, Lazy Load), mapping structurel (clés, associations, LOB, héritage) et concurrence hors ligne. Use when deciding whether a domain needs a rich model, when two reads must return one instance, when a transaction spans several requests, when mapping inheritance or many-to-many associations, or when persistence code leaks into the domain. Pour les invariants d'agrégat, ddd-implementing ; pour la direction des dépendances, clean-architecture.
 ---
 
 # Persistance d'entreprise — choisir le style, tenir les mécanismes
 
-Référence complète : `docs/agent-kit/poeaa/` (tranche : ch. 1-3, 5, 9-11, 16). Les pages citées sont celles du **PDF** de travail, pas de l'édition imprimée ; voir `docs/agent-kit/poeaa/00-index.md`.
+Référence complète : `docs/agent-kit/poeaa/` (tranche : ch. 1-3, 5, 9-12, 16). Les pages citées sont celles du **PDF** de travail, pas de l'édition imprimée ; voir `docs/agent-kit/poeaa/00-index.md`.
 
-**Périmètre** : ce skill possède **le choix du style de logique métier** (Transaction Script, Domain Model, Table Module, Service Layer), **les mécanismes de persistance** (Data Mapper, Unit of Work, Identity Map, Lazy Load) et **la concurrence hors ligne** (verrous optimiste et pessimiste). Il ne possède pas : les invariants et la frontière d'agrégat (`ddd-tactical`, `ddd-implementing`), le pattern REPOSITORY (`ddd-tactical`), la direction des dépendances (`clean-architecture`), la qualité du code (`clean-code`). En cas de désaccord, voir `docs/agent-kit/skills-map.md`.
+**Périmètre** : ce skill possède **le choix du style de logique métier** (Transaction Script, Domain Model, Table Module, Service Layer), **les mécanismes de persistance** (Data Mapper, Unit of Work, Identity Map, Lazy Load), **le mapping structurel** (identité, associations, objets possédés, LOB, héritage) et **la concurrence hors ligne** (verrous optimiste et pessimiste). Il ne possède pas : les invariants et la frontière d'agrégat (`ddd-tactical`, `ddd-implementing`), le pattern REPOSITORY (`ddd-tactical`), la direction des dépendances (`clean-architecture`), la qualité du code (`clean-code`). En cas de désaccord, voir `docs/agent-kit/skills-map.md`.
 
 **Postulat de lecture** : les patterns de Fowler sont **conceptuels**. Aucune règle de ce skill ne nomme un langage, un ORM ou une bibliothèque. Un mécanisme sans son coût explicite est une recette ; ce skill n'en donne pas.
 
@@ -21,6 +21,8 @@ Référence complète : `docs/agent-kit/poeaa/` (tranche : ch. 1-3, 5, 9-11, 16)
 6. **Le chargement paresseux est une décision**, pas un défaut. Sans stratégie de chargement, le N+1 est certain (p. 202).
 7. **La concurrence hors ligne se règle par détection ou prévention**, jamais par un verrou global. Un verrou par entité contredit la frontière d'agrégat (p. 421).
 8. **Tout mécanisme vient avec son prix.** Pas de prix nommé, pas de recommandation.
+9. **Une clé est non signifiante et immuable.** Une clé qui porte du sens finit par être fausse (p. 215).
+10. **L'héritage se mappe par un choix de schéma**, pas par une propriété du langage : le choix se mesure en jointures, clés et refactorings (p. 272, 280, 289).
 
 ## 2. Arbre de décision — quel style ?
 
@@ -93,7 +95,63 @@ La transaction métier tient-elle dans une requête ?
 - Le verrou **gros grain** suit la frontière d'agrégat ; verrouiller chaque entité la contredit (p. 420-421).
 - Le verrou doit être **implicite** (framework, layer supertype) : un oubli rend le schéma inutile (p. 429-430).
 
-## 6. Signaux d'alerte
+## 6. Mapping structurel — identité, liens, objets possédés, héritage
+
+```
+L'objet a-t-il besoin d'être retrouvé seul (identité) ?
+├─ oui
+│   ├─ association simple            → Foreign Key Mapping (clé côté enfant)
+│   ├─ plusieurs-à-plusieurs         → Association Table Mapping (table de lien)
+│   └─ hiérarchie d'héritage         → Single / Class / Concrete Table Inheritance
+└─ non — il vit dans un propriétaire
+    ├─ valeur simple, interrogeable en SQL   → Embedded Value
+    ├─ objet possédé, référence externe nulle → Dependent Mapping
+    └─ graphe isolé, jamais interrogé en SQL  → Serialized LOB
+```
+
+### Identité
+
+| Décision | Règle | Page |
+|---|---|---|
+| clé signifiante ou non | non signifiante : l'erreur humaine casse l'unicité et l'immuabilité | 215 |
+| clé simple ou composée | simple par défaut ; composée seulement si le modèle l'impose | 215 |
+| type | entier long ; éviter les dates | 216 |
+| portée d'unicité | base entière, ou **toute la hiérarchie** en cas d'héritage | 216 |
+| génération | séquence ou réservation par blocs ; l'auto-incrément empêche d'insérer des objets liés dans la même transaction | 217 |
+
+La table de clés se lit dans une **transaction séparée** : le verrou dure le temps de la réservation, pas toute la transaction métier (p. 217).
+
+### Associations
+
+- Une collection inverse la direction : la clé étrangère est **côté enfant** (p. 234).
+- Mettre à jour une collection : supprimer/réinsérer (seulement si les enfants sont possédés), pointeur retour, ou différenciation (p. 234-235).
+- Plusieurs-à-plusieurs : table de lien sans identité, clé primaire composée (p. 245). Charger 100 parents coûte 101 requêtes sans jointure (p. 252).
+- Un lien immuable simplifie tout : ajouter = insérer, retirer = supprimer (p. 236).
+- Cycle de chargement : `Lazy Load` ciblé, ou objet vide inscrit immédiatement dans l'`Identity Map` (p. 236).
+
+### Objets possédés
+
+| Pattern | Condition | Piège |
+|---|---|---|
+| `Dependent Mapping` | un seul propriétaire, aucune référence externe | incompatible avec un `Unit of Work` : les dépendants échappent à son contrôle (p. 259) |
+| `Embedded Value` | objet-valeur, ou dépendant simple | un dépendant multiple donne des colonnes numérotées illisibles (p. 264) |
+| `Serialized LOB` | graphe isolé, jamais interrogé en SQL | version des classes, données dupliquées, XML édité à la main (p. 267, 270) |
+
+Une modification d'un dépendant doit **marquer le propriétaire comme modifié** (p. 259). Rendre le dépendant immuable simplifie le mapping.
+
+### Héritage
+
+| Forme | Forces | Faiblesses |
+|---|---|---|
+| `Single Table` | aucune jointure, refactoring gratuit | colonnes vides, table large, un seul espace de noms (p. 272) |
+| `Class Table` | schéma propre, lien direct | jointure ou requêtes multiples, refactoring coûteux (p. 280) |
+| `Concrete Table` | tables autonomes, aucune jointure | clés uniques sur la hiérarchie, pas d'intégrité vers l'abstrait, `find` sur toutes les tables (p. 287-289) |
+
+**Ne pas choisir une seule forme pour toute la hiérarchie** : mixer est explicitement permis (p. 272, 280, 289).
+
+`Inheritance Mappers` organise le code, quel que soit le schéma : un mapper par classe, hooks `load`/`save` en chaîne, et un mapper de façade pour les `find` au niveau abstrait (p. 296-297). Dupliquer le mapping de la superclasse est « a heinous crime » (p. 297).
+
+## 7. Signaux d'alerte
 
 | Signal observé | Diagnostic | Action |
 |---|---|---|
@@ -105,8 +163,14 @@ La transaction métier tient-elle dans une requête ?
 | Un verrou posé par entité sur un agrégat | frontière contredite | Coarse-Grained Lock sur la racine |
 | « Optimiste partout » alors que les conflits sont fréquents | mauvais choix de verrou | Pessimistic Offline Lock, ou revoir la durée de la transaction |
 | Un `Transaction Script` de 800 lignes avec des `if` par type | domaine riche déguisé | refactorer vers un Domain Model (p. 44) |
+| Une clé métier (numéro de sécurité sociale, code client) | clé signifiante : non unique et mutable tôt ou tard | clé technique, la clé métier devient un attribut (p. 215) |
+| Un auto-incrément sur une table d'objets liés insérés dans la même transaction | la clé n'est pas connue avant le commit | séquence ou réservation par blocs (p. 217) |
+| Une collection mise à jour par suppression/réinsertion sans propriétaire unique | `Dependent Mapping` appliqué hors de ses conditions | `Foreign Key Mapping` avec différenciation (p. 234, 259) |
+| Une table par classe concrète, clés non uniques sur la hiérarchie | collision d'identité entre sous-classes | clé globale, ou clé composée avec l'identifiant de table (p. 287) |
+| Un `find` sur la classe mère qui interroge toutes les tables | `Concrete Table Inheritance` sans mesure | accepter le coût, ou passer en `Single Table`/`Class Table` (p. 288) |
+| Un LOB référencé depuis l'extérieur | structure non isolée | `Foreign Key Mapping`, ou schéma de références explicite (p. 267) |
 
-## 7. Checklist de revue
+## 8. Checklist de revue
 
 - [ ] Le style est nommé et justifié par la complexité de la logique, pas par l'outillage.
 - [ ] Aucune règle du code de persistance ne dépend d'un framework nommé.
@@ -116,18 +180,25 @@ La transaction métier tient-elle dans une requête ?
 - [ ] La stratégie de chargement est explicite (eager, batch, paresseux) et mesurée.
 - [ ] Le repository, s'il existe, est une abstraction de collection — pas un gateway renommé.
 - [ ] Le verrou hors ligne est choisi (optimiste/pessimiste) et sa portée suit l'agrégat.
+- [ ] La clé est technique, non signifiante, et unique à l'échelle requise (table, base ou hiérarchie).
+- [ ] La génération de clé permet d'insérer des objets liés dans la même transaction.
+- [ ] Le côté qui porte la clé étrangère est celui de l'enfant, pas du parent.
+- [ ] Chaque objet possédé remplit ses conditions : un propriétaire, aucune référence externe.
+- [ ] Un `Dependent Mapping` n'est pas combiné avec un `Unit of Work`.
+- [ ] La forme d'héritage est nommée, justifiée, et peut varier dans la hiérarchie.
 - [ ] Chaque mécanisme a son coût écrit : ordre des écritures, cache, requêtes, contention.
 
-## 8. Format de réponse attendu
+## 9. Format de réponse attendu
 
 1. **Style proposé** — Transaction Script, Domain Model (simple/riche) ou Table Module, avec le signal qui le justifie.
 2. **Ce que ça implique pour la persistance** — gateway, Active Record ou Data Mapper, et pourquoi.
 3. **Mécanismes nécessaires** — unité de travail, identité, chargement ; chacun avec son prix.
 4. **Frontière transactionnelle** — quel agrégat, qui commit, quelle dérogation éventuelle.
-5. **Concurrence** — transaction courte, longue assumée, ou verrou (lequel, sur quoi).
-6. **Le test qui prouve le choix** — un scénario concret (deux lectures, deux sessions, un commit), pas une intention.
+5. **Schéma de mapping** — identité, côté de la clé étrangère, objets possédés, forme d'héritage ; chacun avec son coût en jointures et en requêtes.
+6. **Concurrence** — transaction courte, longue assumée, ou verrou (lequel, sur quoi).
+7. **Le test qui prouve le choix** — un scénario concret (deux lectures, deux sessions, un commit), pas une intention.
 
-## 9. Refus explicites
+## 10. Refus explicites
 
 | Demande | Réponse |
 |---|---|
@@ -139,3 +210,7 @@ La transaction métier tient-elle dans une requête ?
 | « Charge tout en eager pour éviter le N+1 » | Vérifier le coût : le remède peut être pire que le mal (p. 202). |
 | « Utilise Active Record, c'est plus simple » | Acceptable si le domaine est simple et le schéma isomorphe ; refuser si le domaine est riche (p. 50, 174). |
 | « On verra la concurrence en production » | Refuser : la concurrence est difficile à tester (p. 78) ; l'absence de choix est un choix implicite. |
+| « Utilise le numéro client comme clé primaire » | Refuser : clé signifiante, donc mutable ; garder une clé technique (p. 215). |
+| « Une table par classe, c'est plus propre » | Vérifier : jointure au chargement, refactoring coûteux ; `Single Table` peut suffire (p. 272, 280). |
+| « Sérialise tout le graphe dans une colonne » | Vérifier : le graphe est-il interrogé en SQL, ou référencé depuis l'extérieur ? (p. 267) |
+| « Mets les enfants en `Dependent Mapping` » | Vérifier les deux conditions : un propriétaire, aucune référence externe ; sinon `Foreign Key Mapping` (p. 259). |
