@@ -46,6 +46,7 @@ EXPECTED_BOOKS = {
     "ddd",
     "goos",
     "iddd",
+    "poeaa",
     "refactoring",
     "tdd",
     "user-stories",

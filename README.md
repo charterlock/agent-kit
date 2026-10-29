@@ -13,6 +13,7 @@ agent-kit/
 │   ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
 │   ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
 │   ├── clean-code/   # Clean Code (Robert C. Martin)
+│   ├── poeaa/        # Patterns of Enterprise Application Architecture (tranche)
 │   ├── tdd/          # Test-Driven Development (Kent Beck)
 │   ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │   ├── user-stories/ # User Stories Applied (Mike Cohn)
@@ -101,9 +102,9 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Refactoring* | Martin Fowler | `docs/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
-| *Patterns of Enterprise Application Architecture* | Martin Fowler | — | — | — | Backlog (source disponible dans le dépôt de livres) |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/poeaa/` (1 fichier) | — | — | **Tranche en cours** (ch. 1-3, 5, 9-11, 16) |
 
-**Périmètre figé** : huit livres. Le titre restant du backlog est optionnel et n'engage pas la complétude du kit.
+**Périmètre** : huit livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
