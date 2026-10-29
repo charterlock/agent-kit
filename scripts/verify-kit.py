@@ -198,8 +198,10 @@ def check_frontmatter(r: Report, root: Path) -> None:
         if not path.is_file():
             continue
         meta = frontmatter(path)
-        if meta is None or not meta.get("description"):
-            problems.append(f"[frontmatter] {path.relative_to(root)} : description absente")
+        if meta is None or len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte"
+            )
 
     r.check("frontmatter", problems, f"{len(EXPECTED_SKILLS)} skills, {len(EXPECTED_AGENTS)} agents")
 

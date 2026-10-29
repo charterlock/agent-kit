@@ -217,7 +217,16 @@ class TestFrontmatter(KitFixture):
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/command/refine-us.md : description absente"
+            "[frontmatter] .opencode/command/refine-us.md : description absente ou trop courte"
+        )
+
+    def test_rejects_short_command_description(self) -> None:
+        (self.root / ".opencode/command/refine-us.md").write_text(
+            "---\ndescription: Trop courte.\n---\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/command/refine-us.md : description absente ou trop courte"
         )
 
 
