@@ -42,6 +42,16 @@ EXPECTED_SKILLS = {
     "use-cases",
     "user-stories",
 }
+
+# Skills importés d'un corpus externe (Hamster Skills, MIT). Ils n'ont pas de digest
+# dans `docs/agent-kit/` : leur provenance est `UPSTREAM.md`, qui pointe la source web.
+IMPORTED_SKILLS = {
+    "building-opportunity-solution-trees",
+    "conducting-weekly-customer-interviews",
+    "defining-core-functional-jobs",
+    "mapping-desired-behavior-impacts",
+}
+EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
 EXPECTED_COMMANDS = {"refine-us", "us-from-spec"}
 EXPECTED_BOOKS = {
@@ -96,6 +106,7 @@ SKILL_TOKEN = re.compile(
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"
+README_IMPORTED = "## Skills importés"
 MAP_OWNERS = "## Qui possède quoi"
 ANY_BACKTICKED = re.compile(r"`([a-z][a-z0-9*-]*)`")
 
@@ -159,6 +170,13 @@ def check_structure(r: Report, root: Path) -> None:
     for skill in sorted(skills & EXPECTED_SKILLS):
         if not (root / ".opencode/skill" / skill / "SKILL.md").is_file():
             problems.append(f"[structure] .opencode/skill/{skill}/SKILL.md manquant")
+
+    for skill in sorted(skills & IMPORTED_SKILLS):
+        if not (root / ".opencode/skill" / skill / "UPSTREAM.md").is_file():
+            problems.append(
+                f"[structure] .opencode/skill/{skill}/UPSTREAM.md manquant "
+                f"(provenance obligatoire pour un skill importé)"
+            )
 
     for book in sorted(books & EXPECTED_BOOKS):
         index = root / DOCS_ROOT / book / "00-index.md"
@@ -356,7 +374,7 @@ def check_delegations(r: Report, root: Path) -> None:
                     f"[délégation] {path.relative_to(root)} : « {token} » n'existe pas dans le kit"
                 )
 
-    for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS):
+    for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS - IMPORTED_SKILLS):
         path = root / ".opencode/skill" / skill / "SKILL.md"
         if path.is_file() and "Référence complète" not in read(path):
             problems.append(
@@ -364,6 +382,33 @@ def check_delegations(r: Report, root: Path) -> None:
             )
 
     r.check("délégations", problems, f"{mentions} renvois entre skills et agents")
+
+
+def check_imported(r: Report, root: Path) -> None:
+    """Un skill importé déclare sa source et ne prétend pas être un digest du kit."""
+    problems: list[str] = []
+    upstream_marker = "github.com/gethamster/skills"
+
+    for skill in sorted(IMPORTED_SKILLS):
+        path = root / ".opencode/skill" / skill / "SKILL.md"
+        if not path.is_file():
+            continue
+        text = read(path)
+        if "UPSTREAM.md" not in text:
+            problems.append(
+                f"[import] {path.relative_to(root)} : ne renvoie pas à UPSTREAM.md"
+            )
+        if upstream_marker not in text:
+            problems.append(
+                f"[import] {path.relative_to(root)} : ne nomme pas la source amont"
+            )
+        upstream = path.with_name("UPSTREAM.md")
+        if upstream.is_file() and upstream_marker not in read(upstream):
+            problems.append(
+                f"[import] {upstream.relative_to(root)} : ne nomme pas la source amont"
+            )
+
+    r.check("imports", problems, f"{len(IMPORTED_SKILLS)} skills importés tracés")
 
 
 def readme_agent_skills(text: str) -> dict[str, set[str]]:
@@ -509,6 +554,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_doc_references(report, root)
         check_indexes(report, root)
         check_delegations(report, root)
+        check_imported(report, root)
         check_agent_skills(report, root)
         check_skills_map(report, root)
         check_provenance(report, root)

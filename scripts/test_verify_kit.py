@@ -77,6 +77,13 @@ def declared_in_readme(text: str) -> Declared:
         skills.update(TOKEN.findall(cells[3]))
         agents.update(TOKEN.findall(cells[4]))
 
+    for line in _section(lines, verify_kit.README_IMPORTED):
+        if not line.startswith("|") or "---" in line:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if cells and cells[0].startswith("`"):
+            skills.update(TOKEN.findall(cells[0]))
+
     commands: set[str] = set()
     for line in _section(lines, README_COMMANDS):
         command = COMMAND_CELL.match(line.strip())
@@ -110,6 +117,16 @@ class KitFixture(unittest.TestCase):
         for skill in verify_kit.EXPECTED_SKILLS:
             folder = self.root / ".opencode" / "skill" / skill
             folder.mkdir(parents=True)
+            if skill in verify_kit.IMPORTED_SKILLS:
+                (folder / "SKILL.md").write_text(
+                    f"---\nname: {skill}\ndescription: {DESCRIPTION}\n---\n"
+                    "Source : https://github.com/gethamster/skills — voir UPSTREAM.md.\n",
+                    encoding="utf-8",
+                )
+                (folder / "UPSTREAM.md").write_text(
+                    "https://github.com/gethamster/skills\n", encoding="utf-8"
+                )
+                continue
             (folder / "SKILL.md").write_text(
                 f"---\nname: {skill}\ndescription: {DESCRIPTION}\n---\n"
                 "Référence complète : voir les documents du kit.\n",
@@ -325,6 +342,39 @@ class TestAgentSkills(KitFixture):
         path = self.root / ".opencode/agent/code-reviewer.md"
         path.write_text(path.read_text(encoding="utf-8") + "Charge `ddd-tactical`.\n", encoding="utf-8")
 
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
+
+class TestImportedSkills(KitFixture):
+    """Un skill importé porte sa provenance, et le garde-fou le vérifie."""
+
+    def test_rejects_imported_skill_without_upstream_file(self) -> None:
+        (
+            self.root / ".opencode/skill/defining-core-functional-jobs/UPSTREAM.md"
+        ).unlink()
+
+        self.assert_rejected(
+            "[structure] .opencode/skill/defining-core-functional-jobs/UPSTREAM.md "
+            "manquant (provenance obligatoire pour un skill importé)"
+        )
+
+    def test_rejects_imported_skill_that_does_not_name_its_source(self) -> None:
+        path = self.root / ".opencode/skill/defining-core-functional-jobs/SKILL.md"
+        path.write_text(
+            f"---\nname: defining-core-functional-jobs\ndescription: {DESCRIPTION}\n---\n"
+            "Voir UPSTREAM.md.\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[import] .opencode/skill/defining-core-functional-jobs/SKILL.md : "
+            "ne nomme pas la source amont"
+        )
+
+    def test_accepts_an_imported_skill_with_provenance(self) -> None:
         run = self.run_kit()
 
         self.assertEqual(0, run.status)

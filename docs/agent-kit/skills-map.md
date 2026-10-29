@@ -14,6 +14,10 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `refactoring` | Comment changer la structure **sans changer le comportement** ? | smells de Fowler, mechanics, deux chapeaux, préservation, rythme des petits pas | quand écrire le test → `tdd-by-example` ; qualité unitaire → `clean-code` ; frontière architecturale → `clean-architecture` |
 | `tdd-by-example` | Quel test écrire **maintenant**, et comment rester rouge/vert ? | cycle, Test List, Fake It/Triangulate/Obvious, tailles de pas, doubles, fin de session | qualité d'un test existant → `clean-code` ; mechanics de refactoring → `refactoring` |
 | `user-stories` | Cette story est-elle **prête**, et faut-il la **découper** ? | trois aspects d'une story, INVEST, readiness, slice the cake, compound/complex stories, catalogue des smells de Cohn | test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; qualité du code → `clean-code` |
+| `conducting-weekly-customer-interviews` | Comment garder un **contact client réel**, chaque semaine ? | cadence hebdomadaire, récit d'expérience vécue, snapshot | synthèse en arbre → `building-opportunity-solution-trees` ; travail visé → `defining-core-functional-jobs` |
+| `building-opportunity-solution-trees` | Quel **besoin** sert ce qu'on construit, et quelles hypothèses restent ? | un résultat par arbre, opportunités, trois solutions, hypothèse de foi | formulation du travail → `defining-core-functional-jobs` ; découpe en livrables → `mapping-desired-behavior-impacts` puis `user-stories` |
+| `defining-core-functional-jobs` | Quel **travail** le client cherche-t-il à accomplir, sans nommer de solution ? | statement, exécutant, altitude, périmètre | carte des étapes et énoncés de résultat → hors kit ; découpe en stories → `user-stories` |
+| `mapping-desired-behavior-impacts` | Quel **comportement** doit changer, chez quel acteur, et comment l'observer ? | impacts aidants et bloquants, classement, fourchette | livrables → `user-stories` ; hypothèses à tester → `building-opportunity-solution-trees` |
 | `use-cases` | Comment écrire ce comportement en **scénario complet** — à quel niveau, avec quelles branches ? | niveau de but (bleu, blanc, indigo), portée de conception, scénario nominal, extensions et réparation des échecs, liste acteur-but, tests de qualité | découpe et readiness → `user-stories` ; test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; interface → conception, hors exigences |
 | `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | découpe de la story → `user-stories` ; cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
 | `clean-architecture` | Dans quel sens doivent pointer les dépendances, et **où tracer une frontière** ? | Dependency Rule, composants, SOLID au niveau architecture, Humble Object, détails | SRP de classe → `clean-code` ; modèle/contextes → `ddd` ; couches DDD → `ddd-tactical` |
@@ -26,6 +30,26 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `ddd-strategic` | **Combien de modèles**, et quelle relation entre eux ? | BOUNDED CONTEXT, CONTEXT MAP, relations, distillation, LARGE-SCALE STRUCTURE | câblage/transport → `ddd-integrating` ; frontière de composant → `clean-architecture` |
 | `ddd-integrating` | Comment **câbler deux contextes** ? | REST/messaging, ACL d'implémentation, Domain Events, sagas, CQRS, event sourcing | choix de la relation → `ddd-strategic` ; règles d'agrégat → `ddd-implementing` |
 | `ddd-deep-modeling` | Le modèle **dit-il vraiment quelque chose** ? | knowledge crunching, sources de concepts implicites, percées, contraintes, SPECIFICATION, design souple | définitions de patterns → `ddd-tactical` ; stratégie → `ddd-strategic` ; architecture → `clean-architecture` |
+
+## Frontière produit / fabrication
+
+Les quatre skills importés (voir le README, « Skills importés ») traitent la **décision produit** : quoi construire, pour quel besoin, quel comportement changer. Les skills du kit traitent la **fabrication et sa preuve** : comment découper, écrire, coder, tester, documenter. La frontière se règle par la nature de la question, pas par l'ordre des étapes.
+
+| La question posée | Autorité |
+|---|---|
+| Faut-il construire ceci, pour quel besoin, avec quelle preuve que le besoin existe ? | skills importés |
+| Quel comportement doit changer, chez quel acteur, observé comment ? | skills importés |
+| Cette story est-elle prête, et comment la découper ? | `user-stories` |
+| Quel scénario, à quel niveau, avec quelles branches ? | `use-cases` |
+| Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` |
+| Ce code est-il sain, et cette frontière est-elle au bon endroit ? | `clean-code`, `clean-architecture`, `refactoring` |
+| Quelles structures documenter et comment les évaluer ? | `architecture-practice` |
+
+**Trois règles d'arbitrage.**
+
+1. **La valeur ne se prouve pas par la structure.** Un skill importé ne tranche jamais une question de découpe de code ; un skill du kit ne tranche jamais « faut-il construire ceci ».
+2. **Le régime de preuve diffère.** Le kit cite des pages d'édition ; les skills importés citent des pages web. Un skill importé peut proposer une méthode, jamais établir un fait sur un livre.
+3. **Un seul propriétaire par artefact.** Un PRD appartient au produit (importés + décision du PO) ; un backlog et ses scénarios appartiennent à `user-stories` et `use-cases`. Aucun artefact n'est co-produit par les deux familles.
 
 ## Les frontières chaudes — et l'arbitrage
 

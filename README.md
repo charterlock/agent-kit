@@ -42,7 +42,11 @@ agent-kit/
     │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
-    │   └── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
+    │   ├── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
+    │   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot (importé)
+    │   ├── building-opportunity-solution-trees/   # résultat → opportunités → solutions (importé)
+    │   ├── defining-core-functional-jobs/         # travail visé, sans solution (importé)
+    │   └── mapping-desired-behavior-impacts/      # comportements observables, classés (importé)
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
     │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
@@ -58,6 +62,8 @@ Chaque livre produit deux artefacts, et le kit ajoute des agents transversaux :
 2. **un ou plusieurs skills** (`.opencode/skill/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
 3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
 4. **des commandes** (`.opencode/command/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
+
+Quatre skills font exception : ils sont **importés** d'un corpus externe (voir « Skills importés »), sans digest dans `docs/agent-kit/`. Leur provenance tient dans un `UPSTREAM.md` voisin.
 
 ## Installation
 
@@ -145,6 +151,19 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Faut-il un modèle objet, et comment persister sans coupler le domaine ? | `enterprise-persistence` |
 
 Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md).
+
+## Skills importés
+
+Quatre skills viennent de [Hamster Skills](https://github.com/gethamster/skills) (licence MIT), pas d'un livre du kit. Ils couvrent la décision **produit** — découverte, travail visé, comportements attendus — que les douze livres ne traitent pas. Chacun porte un `UPSTREAM.md` qui nomme sa source et sa date de récupération ; le `SKILL.md` français en est une adaptation opérationnelle, pas une traduction littérale.
+
+| Skill | Question | Méthode amont | Source |
+|---|---|---|---|
+| `conducting-weekly-customer-interviews` | Comment garder un contact client réel, chaque semaine ? | Continuous Discovery Habits (Torres) | [Hamster](https://github.com/gethamster/skills) |
+| `building-opportunity-solution-trees` | Quel besoin sert ce qu'on construit, et quelles hypothèses restent ? | Continuous Discovery Habits (Torres) | [Hamster](https://github.com/gethamster/skills) |
+| `defining-core-functional-jobs` | Quel travail le client cherche-t-il à accomplir, sans nommer de solution ? | Jobs-to-be-Done (Ulwick) | [Hamster](https://github.com/gethamster/skills) |
+| `mapping-desired-behavior-impacts` | Quel comportement doit changer, chez quel acteur, et comment l'observer ? | Impact Mapping (Adzic) | [Hamster](https://github.com/gethamster/skills) |
+
+**Ils ne sont pas au même régime de preuve que le reste du kit.** Les skills du kit citent des pages d'édition (`p. 76`), contrôlées par `verify-kit.py`. Ceux-ci citent des pages web : on peut vérifier qu'une page affirme quelque chose, pas qu'un livre le dit à une page donnée. Ne pas les citer comme une source livresque.
 
 ## Les agents
 
