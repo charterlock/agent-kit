@@ -5,7 +5,7 @@ description: Modèle profond et design souple chez Eric Evans — knowledge crun
 
 # DDD — modèle profond et design souple
 
-Référence complète : `agent-kit/docs/ddd/03-deep-modeling.md` et `agent-kit/docs/ddd/04-supple-design.md`.
+Référence complète : `docs/ddd/03-deep-modeling.md` et `docs/ddd/04-supple-design.md`.
 
 **Périmètre** : ce skill possède la **découverte du modèle** et le **design souple**. La définition d'un pattern précis (ENTITY, AGGREGATE, FACTORY…) est dans `ddd-tactical` ; le choix des contextes et du cœur est dans `ddd-strategic` ; l'implémentation dans du code réel est dans `ddd-implementing`. SPECIFICATION est traité ici ; `ddd-tactical` y renvoie.
 

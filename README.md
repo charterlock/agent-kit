@@ -17,6 +17,9 @@ agent-kit/
 │   ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │   ├── user-stories/ # User Stories Applied (Mike Cohn)
 │   └── refactoring/  # Refactoring (Martin Fowler)
+├── scripts/
+│   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
+│   └── test_verify_kit.py # les tests du garde-fou (fixtures en dossier temporaire)
 └── .opencode/
     ├── skill/
     │   ├── ddd/                # routeur DDD
@@ -59,7 +62,32 @@ cp -R agent-kit/docs ./docs/agent-kit
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
+**Chemins de référence** : les skills, agents et commandes citent les docs par le chemin `docs/<livre>/…`. C'est le chemin du kit lui-même. Une fois installé dans un projet sous `docs/agent-kit/`, il faut lire ce préfixe devant chaque référence — c'est le seul point de couplage entre les skills et l'emplacement des docs, et il est volontairement visible plutôt que résolu à l'exécution.
+
 **Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode` pour les agents. Seul `code-reviewer` porte un bloc `permission`, parce que le read-only est son rôle et non une politique locale. Aucune dépendance, aucun build.
+
+## Vérifier le kit
+
+```bash
+python3 scripts/verify-kit.py            # rapport par contrôle
+python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
+python3 -m unittest discover -s scripts -p 'test_*.py'   # teste le garde-fou
+```
+
+Le script n'a aucune dépendance et vérifie six choses :
+
+| Contrôle | Ce qu'il refuse |
+|---|---|
+| **structure** | un skill, agent, livre ou commande déclaré dans ce README mais absent — et l'inverse |
+| **frontmatter** | `name` différent du dossier, `mode` invalide, description trop courte pour déclencher le skill |
+| **pagination** | une citation `p. N` au-delà des pages PDF déclarées par le livre dans son `00-index.md` |
+| **références** | un chemin `` `docs/…` `` ou un lien Markdown qui ne résout pas |
+| **index** | un `00-index.md` qui cite un fichier absent ou oublie un fichier du dossier |
+| **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
+
+Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
+
+Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel) et la sortie (`--quiet` muet, rapport détaillé). La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. Le test du kit réel est le seul qui dépend de l'état du dépôt : il échoue tant qu'une modification du kit n'est pas cohérente, ce qui est son rôle.
 
 ## État des livres
 
@@ -154,8 +182,8 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 3. **Digérer** chaque partie : structure par chapitre, citations décisives, exemples pas à pas, erreurs et impasses assumées, vocabulaire anglais conservé.
 4. **Écrire** `docs/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
 5. **Écrire** un skill : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse.
-6. **Vérifier** que chaque affirmation du skill est traçable dans la doc, et que chaque page citée existe.
-7. **Mettre à jour** ce README et le tableau d'état.
+6. **Vérifier** la traçabilité de chaque affirmation du skill : `python3 scripts/verify-kit.py` contrôle la mécanique (chemins, index, bornes de pagination, frontmatter), pas le fait que la page citée soutient bien la règle.
+7. **Mettre à jour** ce README et le tableau d'état — puis relancer `verify-kit.py`, qui refuse un livre non déclaré.
 
 Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
 

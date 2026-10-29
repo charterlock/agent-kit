@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+"""Vérifie l'intégrité du kit : structure, frontmatter, chemins, index, pagination.
+
+Le kit n'a aucune dépendance : ce script utilise la bibliothèque standard seule.
+Il applique les étapes 6 et 7 de « Ajouter un livre » du README : chaque
+référence citée existe, chaque fichier est indexé, et aucune page citée ne sort
+des bornes de pagination déclarées par le livre.
+
+Usage :
+    python3 scripts/verify-kit.py            # rapport lisible
+    python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
+
+Code de sortie : 0 si tout passe, 1 sinon.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
+# structure ; leur alignement avec le README n'est pas vérifié automatiquement.
+EXPECTED_SKILLS = {
+    "clean-architecture",
+    "clean-code",
+    "ddd",
+    "ddd-deep-modeling",
+    "ddd-implementing",
+    "ddd-integrating",
+    "ddd-strategic",
+    "ddd-tactical",
+    "outside-in-tdd",
+    "refactoring",
+    "tdd-by-example",
+    "user-stories",
+}
+EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
+EXPECTED_COMMANDS = {"refine-us"}
+EXPECTED_BOOKS = {
+    "clean-architecture",
+    "clean-code",
+    "ddd",
+    "goos",
+    "iddd",
+    "refactoring",
+    "tdd",
+    "user-stories",
+}
+
+# `ddd` est un routeur : il n'a pas de « Référence complète » unique, il renvoie
+# vers les skills spécialisés.
+ROUTER_SKILLS = {"ddd"}
+
+# En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
+MIN_DESCRIPTION_CHARS = 40
+
+MARKDOWN_FILE = re.compile(r"\b\d{2}-[a-z0-9-]+\.md\b")
+DOC_PATH_IN_BACKTICKS = re.compile(r"`(docs/[^`\s]+)`")
+BARE_DOC_REF = re.compile(r"(?<![\w/`])(\d{2}-[a-z0-9-]+\.md)")
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
+DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
+CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
+SKILL_TOKEN = re.compile(
+    r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|tdd-by-example|"
+    r"outside-in-tdd|refactoring|user-stories|code-reviewer|domain-modeler|tdd-pair)`"
+)
+
+
+class Report:
+    def __init__(self, quiet: bool = False) -> None:
+        self.quiet = quiet
+        self.failures: list[str] = []
+
+    def check(self, name: str, problems: list[str], detail: str = "") -> None:
+        if problems:
+            self.failures.extend(problems)
+            if not self.quiet:
+                print(f"  FAIL  {name}{' — ' + detail if detail else ''}")
+        elif not self.quiet:
+            print(f"  ok    {name}{' — ' + detail if detail else ''}")
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
+
+
+def frontmatter(path: Path) -> dict[str, str] | None:
+    """Lit un frontmatter YAML plat (clé: valeur), sans dépendance externe."""
+    text = read(path)
+    if not text.startswith("---\n"):
+        return None
+    end = text.find("\n---\n", 4)
+    if end == -1:
+        return None
+    block, body = text[4:end], text[end + 5 :]
+    values: dict[str, str] = {}
+    for line in block.splitlines():
+        if not line.strip() or line.startswith((" ", "\t", "#")):
+            continue
+        key, sep, value = line.partition(":")
+        if not sep:
+            return None
+        values[key.strip()] = value.strip().strip("'\"")
+    return values
+
+
+def check_structure(r: Report, root: Path) -> None:
+    problems: list[str] = []
+    skills = {p.name for p in (root / ".opencode/skill").iterdir() if p.is_dir()}
+    agents = {p.stem for p in (root / ".opencode/agent").glob("*.md")}
+    commands = {p.stem for p in (root / ".opencode/command").glob("*.md")}
+    books = {p.name for p in (root / "docs").iterdir() if p.is_dir()}
+
+    for label, found, expected in (
+        ("skill", skills, EXPECTED_SKILLS),
+        ("agent", agents, EXPECTED_AGENTS),
+        ("commande", commands, EXPECTED_COMMANDS),
+        ("livre", books, EXPECTED_BOOKS),
+    ):
+        for missing in sorted(expected - found):
+            problems.append(f"[structure] {label} attendu mais absent : {missing}")
+        for extra in sorted(found - expected):
+            problems.append(f"[structure] {label} présent mais non prévu : {extra}")
+
+    for skill in sorted(skills & EXPECTED_SKILLS):
+        if not (root / ".opencode/skill" / skill / "SKILL.md").is_file():
+            problems.append(f"[structure] .opencode/skill/{skill}/SKILL.md manquant")
+
+    for book in sorted(books & EXPECTED_BOOKS):
+        index = root / "docs" / book / "00-index.md"
+        if not index.is_file():
+            problems.append(f"[structure] docs/{book}/00-index.md manquant")
+
+    r.check(
+        "structure",
+        problems,
+        f"{len(skills)} skills, {len(agents)} agents, {len(commands)} commande, {len(books)} livres",
+    )
+
+
+def check_frontmatter(r: Report, root: Path) -> None:
+    problems: list[str] = []
+
+    for skill in sorted(EXPECTED_SKILLS):
+        path = root / ".opencode/skill" / skill / "SKILL.md"
+        if not path.is_file():
+            continue
+        meta = frontmatter(path)
+        if meta is None:
+            problems.append(f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé")
+            continue
+        if meta.get("name") != skill:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : name « {meta.get('name')} » != dossier « {skill} »"
+            )
+        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte pour déclencher le skill"
+            )
+
+    for agent in sorted(EXPECTED_AGENTS):
+        path = root / ".opencode/agent" / f"{agent}.md"
+        if not path.is_file():
+            continue
+        meta = frontmatter(path)
+        if meta is None:
+            problems.append(f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé")
+            continue
+        if meta.get("mode") not in {"primary", "subagent", "all"}:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : mode « {meta.get('mode')} » invalide"
+            )
+        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
+            problems.append(f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte")
+
+    for command in sorted(EXPECTED_COMMANDS):
+        path = root / ".opencode/command" / f"{command}.md"
+        if not path.is_file():
+            continue
+        meta = frontmatter(path)
+        if meta is None or not meta.get("description"):
+            problems.append(f"[frontmatter] {path.relative_to(root)} : description absente")
+
+    r.check("frontmatter", problems, f"{len(EXPECTED_SKILLS)} skills, {len(EXPECTED_AGENTS)} agents")
+
+
+def check_doc_references(r: Report, root: Path) -> None:
+    problems: list[str] = []
+    resolved = 0
+
+    def resolve(base: Path, target: str, where: Path) -> None:
+        nonlocal resolved
+        if target.startswith(("http://", "https://", "mailto:", "#")) or any(c in target for c in "<>…"):
+            return
+        clean = target.split("#", 1)[0]
+        # `docs/agent-kit/` est l'emplacement d'installation documenté : il désigne `docs/`.
+        if clean == "docs/agent-kit" or clean.startswith("docs/agent-kit/"):
+            clean = clean[len("docs/agent-kit") :].lstrip("/")
+        if not clean:
+            return
+        candidate = (base / clean).resolve()
+        if candidate.exists():
+            resolved += 1
+            return
+        problems.append(
+            f"[référence] {where.relative_to(root)} : « {target} » ne résout pas"
+        )
+
+    files = sorted((root / ".opencode").rglob("*.md")) + [root / "README.md"]
+
+    for path in files:
+        text = read(path)
+        for target in DOC_PATH_IN_BACKTICKS.findall(text):
+            resolve(root, target, path)
+        for target in MARKDOWN_LINK.findall(text):
+            resolve(path.parent, target, path)
+
+    for path in sorted((root / "docs").rglob("*.md")):
+        if path.name == "skills-map.md":
+            continue
+        text = read(path)
+        for target in MARKDOWN_LINK.findall(text):
+            resolve(path.parent, target, path)
+        for target in BARE_DOC_REF.findall(text):
+            if target == path.name:
+                continue
+            resolve(path.parent, target, path)
+
+    r.check("références", problems, f"{resolved} chemins résolus")
+
+
+def check_indexes(r: Report, root: Path) -> None:
+    problems: list[str] = []
+    indexed = 0
+
+    for book in sorted(EXPECTED_BOOKS):
+        folder = root / "docs" / book
+        index = folder / "00-index.md"
+        if not index.is_file():
+            continue
+        listing = set(MARKDOWN_FILE.findall(read(index)))
+        actual = {p.name for p in folder.glob("*.md") if p.name != "00-index.md"}
+
+        for missing in sorted(listing - actual):
+            problems.append(f"[index] docs/{book}/00-index.md cite un fichier absent : {missing}")
+        for forgotten in sorted(actual - listing):
+            problems.append(f"[index] docs/{book}/00-index.md n'indexe pas : {forgotten}")
+        indexed += len(listing & actual)
+
+    r.check("index", problems, f"{indexed} fichiers documentés indexés")
+
+
+def check_pagination(r: Report, root: Path) -> int:
+    problems: list[str] = []
+    total = 0
+
+    for book in sorted(EXPECTED_BOOKS):
+        folder = root / "docs" / book
+        index = folder / "00-index.md"
+        if not index.is_file():
+            continue
+        source_line = next(
+            (line for line in read(index).splitlines() if line.startswith("**Source**")), ""
+        )
+        declared = None
+        for first, second in DECLARED_PAGES.findall(source_line):
+            declared = int(first or second)
+            break
+        if declared is None:
+            problems.append(f"[pagination] docs/{book}/00-index.md : nombre de pages du PDF introuvable")
+            continue
+
+        for path in sorted(folder.glob("*.md")):
+            for start, end in CITATION.findall(read(path)):
+                page = int(end or start)
+                total += 1
+                if page > declared:
+                    problems.append(
+                        f"[pagination] {path.relative_to(root)} : p. {page} > {declared} pages déclarées"
+                    )
+
+    r.check("pagination", problems, f"{total} citations dans les bornes déclarées")
+    return total
+
+
+def check_delegations(r: Report, root: Path) -> None:
+    problems: list[str] = []
+    known = EXPECTED_SKILLS | EXPECTED_AGENTS
+    mentions = 0
+
+    for path in sorted((root / ".opencode").rglob("*.md")) + [root / "docs/skills-map.md"]:
+        for token in SKILL_TOKEN.findall(read(path)):
+            mentions += 1
+            if token not in known:
+                problems.append(
+                    f"[délégation] {path.relative_to(root)} : « {token} » n'existe pas dans le kit"
+                )
+
+    for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS):
+        path = root / ".opencode/skill" / skill / "SKILL.md"
+        if path.is_file() and "Référence complète" not in read(path):
+            problems.append(
+                f"[délégation] {path.relative_to(root)} : pas de ligne « Référence complète » vers les docs"
+            )
+
+    r.check("délégations", problems, f"{mentions} renvois entre skills et agents")
+
+
+def run(root: Path = ROOT, quiet: bool = False) -> int:
+    report = Report(quiet=quiet)
+    if not quiet:
+        print(f"verify-kit — {root}\n")
+
+    check_structure(report, root)
+    check_frontmatter(report, root)
+    total = check_pagination(report, root)
+    check_doc_references(report, root)
+    check_indexes(report, root)
+    check_delegations(report, root)
+
+    lines = sum(len(read(p).splitlines()) for p in sorted((root / "docs").rglob("*.md")))
+    lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))
+
+    if report.failures:
+        print("\nProblèmes :")
+        for failure in report.failures:
+            print(f"  - {failure}")
+        print(f"\n{len(report.failures)} problème(s) — {total} citations, {lines} lignes vérifiées")
+        return 1
+
+    if not quiet:
+        print(f"\nTout passe — {total} citations, {lines} lignes vérifiées")
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Vérifie l'intégrité du kit.")
+    parser.add_argument("--quiet", action="store_true", help="n'affiche que les problèmes")
+    args = parser.parse_args()
+    return run(quiet=args.quiet)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

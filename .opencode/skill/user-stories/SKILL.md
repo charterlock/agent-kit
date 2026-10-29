@@ -5,7 +5,7 @@ description: Écrire, évaluer et découper une user story chez Mike Cohn — tr
 
 # User stories — Mike Cohn
 
-Référence complète : `agent-kit/docs/user-stories/` (`01-what-is-a-story.md` pour INVEST, `04-guidelines-and-splitting.md` pour la découpe, `07-story-smells.md` pour le catalogue).
+Référence complète : `docs/user-stories/` (`01-what-is-a-story.md` pour INVEST, `04-guidelines-and-splitting.md` pour la découpe, `07-story-smells.md` pour le catalogue).
 
 **Périmètre** : ce skill possède **l'entrée du flux** — ce qu'est une story, quand elle est prête, comment la découper ou la regrouper. Il ne possède ni le test d'acceptation comme objet de code (`outside-in-tdd`), ni le cycle unitaire (`tdd-by-example`), ni la qualité du code (`clean-code`).
 

@@ -5,9 +5,9 @@ description: Modifier du code existant sans changer son comportement observable 
 
 # Refactoring — la méthode de Martin Fowler
 
-Référence complète : `agent-kit/docs/refactoring/` (`01-principles.md` pour les règles, `03-smells.md` pour le diagnostic, `04` à `06` pour le catalogue, `07` pour les grands chantiers et les outils).
+Référence complète : `docs/refactoring/` (`01-principles.md` pour les règles, `03-smells.md` pour le diagnostic, `04` à `06` pour le catalogue, `07` pour les grands chantiers et les outils).
 
-**Périmètre** : ce skill possède la **transformation qui préserve le comportement** et le catalogue de Fowler (22 smells, mechanics nommées). Les 66 heuristiques de Martin et la qualité unitaire sont dans `clean-code` ; le cycle test-first est dans `tdd-by-example` ; les frontières de composants sont dans `clean-architecture`. Le Boy Scout Rule de `clean-code` ne dispense pas du filet de tests : voir `agent-kit/docs/skills-map.md`.
+**Périmètre** : ce skill possède la **transformation qui préserve le comportement** et le catalogue de Fowler (22 smells, mechanics nommées). Les 66 heuristiques de Martin et la qualité unitaire sont dans `clean-code` ; le cycle test-first est dans `tdd-by-example` ; les frontières de composants sont dans `clean-architecture`. Le Boy Scout Rule de `clean-code` ne dispense pas du filet de tests : voir `docs/skills-map.md`.
 
 **Postulat de lecture** : le refactoring n'est pas du nettoyage esthétique. C'est une technique qui exige un **filet de tests**, un **comportement observable inchangé** et un **rythme** de petits pas. Un agent qui restructure sans pouvoir prouver la préservation du comportement ne refactore pas : il réécrit, ou il improvise.
 

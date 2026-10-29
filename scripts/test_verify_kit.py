@@ -1,0 +1,207 @@
+"""Tests de `verify-kit.py` — le garde-fou est lui-même gardé.
+
+Le script n'a aucune dépendance : ces tests utilisent `unittest` seul.
+
+    python3 -m unittest discover -s scripts -p 'test_*.py'
+"""
+
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+from typing import NamedTuple
+
+SCRIPT = Path(__file__).with_name("verify-kit.py")
+_spec = importlib.util.spec_from_file_location("verify_kit", SCRIPT)
+verify_kit = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(verify_kit)
+
+DESCRIPTION = "Description assez longue pour déclencher le skill correctement."
+BOOK_PAGE_COUNT = 100
+
+
+class Run(NamedTuple):
+    status: int
+    output: str
+    failures: list[str]
+
+
+class KitFixture(unittest.TestCase):
+    """Un kit minimal et conforme, que chaque test dégrade d'un seul cran."""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self._build_valid_kit()
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def _build_valid_kit(self) -> None:
+        (self.root / "README.md").write_text("# Kit\n", encoding="utf-8")
+        docs = self.root / "docs"
+        docs.mkdir()
+        (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
+
+        for book in verify_kit.EXPECTED_BOOKS:
+            (docs / book).mkdir()
+            self.reindex(book)
+
+        for skill in verify_kit.EXPECTED_SKILLS:
+            folder = self.root / ".opencode" / "skill" / skill
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                f"---\nname: {skill}\ndescription: {DESCRIPTION}\n---\n"
+                "Référence complète : voir les documents du kit.\n",
+                encoding="utf-8",
+            )
+
+        for agent in verify_kit.EXPECTED_AGENTS:
+            path = self.root / ".opencode" / "agent" / f"{agent}.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(
+                f"---\nname: {agent}\ndescription: {DESCRIPTION}\nmode: primary\n---\n",
+                encoding="utf-8",
+            )
+
+        for command in verify_kit.EXPECTED_COMMANDS:
+            path = self.root / ".opencode" / "command" / f"{command}.md"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"---\ndescription: {DESCRIPTION}\n---\n", encoding="utf-8")
+
+    def reindex(self, book: str) -> None:
+        """Réécrit l'index d'un livre à partir des fichiers réellement présents."""
+        folder = self.root / "docs" / book
+        names = sorted(p.name for p in folder.glob("*.md") if p.name != "00-index.md")
+        lines = ["# Index", "", f"**Source** : PDF de {BOOK_PAGE_COUNT} pages", ""]
+        lines += [f"- [{name}]({name})" for name in names]
+        (folder / "00-index.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    def add_doc(self, book: str, name: str, content: str) -> None:
+        (self.root / "docs" / book / name).write_text(content, encoding="utf-8")
+        self.reindex(book)
+
+    def run_kit(self, root: Path | None = None, quiet: bool = True) -> Run:
+        buffer = io.StringIO()
+        with contextlib.redirect_stdout(buffer):
+            status = verify_kit.run(root=root or self.root, quiet=quiet)
+        output = buffer.getvalue()
+        failures = [line.strip()[2:] for line in output.splitlines() if line.startswith("  - ")]
+        return Run(status, output, failures)
+
+    def assert_rejected(self, failure: str) -> None:
+        """Le kit est refusé, pour exactement une raison, avec un code de sortie 1."""
+        run = self.run_kit()
+        self.assertEqual(1, run.status)
+        self.assertEqual([failure], run.failures)
+
+
+class TestPagination(KitFixture):
+    def test_rejects_citation_beyond_declared_pages(self) -> None:
+        self.add_doc("tdd", "01-violation.md", "Voir p. 101.\n")
+
+        self.assert_rejected(
+            "[pagination] docs/tdd/01-violation.md : p. 101 > 100 pages déclarées"
+        )
+
+    def test_bounds_a_page_range_by_its_last_page(self) -> None:
+        self.add_doc("tdd", "01-range.md", "Voir p. 99-101.\n")
+
+        self.assert_rejected("[pagination] docs/tdd/01-range.md : p. 101 > 100 pages déclarées")
+
+
+class TestIndex(KitFixture):
+    def test_rejects_unindexed_file(self) -> None:
+        (self.root / "docs" / "tdd" / "01-forgotten.md").write_text("Voir p. 1.\n", encoding="utf-8")
+
+        self.assert_rejected("[index] docs/tdd/00-index.md n'indexe pas : 01-forgotten.md")
+
+
+class TestFrontmatter(KitFixture):
+    def test_rejects_skill_name_not_matching_folder(self) -> None:
+        (self.root / ".opencode/skill/clean-code/SKILL.md").write_text(
+            f"---\nname: clean-codex\ndescription: {DESCRIPTION}\n---\n"
+            "Référence complète : voir les documents du kit.\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/skill/clean-code/SKILL.md : "
+            "name « clean-codex » != dossier « clean-code »"
+        )
+
+    def test_rejects_short_skill_description(self) -> None:
+        (self.root / ".opencode/skill/clean-code/SKILL.md").write_text(
+            "---\nname: clean-code\ndescription: Trop courte.\n---\n"
+            "Référence complète : voir les documents du kit.\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[frontmatter] .opencode/skill/clean-code/SKILL.md : "
+            "description absente ou trop courte pour déclencher le skill"
+        )
+
+
+class TestReferences(KitFixture):
+    def test_rejects_unresolved_doc_path(self) -> None:
+        (self.root / "README.md").write_text("# Kit\n\nVoir `docs/absent/`.\n", encoding="utf-8")
+
+        self.assert_rejected("[référence] README.md : « docs/absent/ » ne résout pas")
+
+
+class TestDelegations(KitFixture):
+    def test_rejects_unknown_delegation(self) -> None:
+        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path.write_text(
+            path.read_text(encoding="utf-8") + "Déléguer à `ddd-ghost`.\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[délégation] .opencode/skill/clean-code/SKILL.md : "
+            "« ddd-ghost » n'existe pas dans le kit"
+        )
+
+
+class TestStructure(KitFixture):
+    def test_rejects_missing_skill(self) -> None:
+        shutil.rmtree(self.root / ".opencode/skill/clean-code")
+
+        self.assert_rejected("[structure] skill attendu mais absent : clean-code")
+
+
+class TestAcceptedKit(KitFixture):
+    def test_accepts_a_conforming_fixture(self) -> None:
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
+    def test_quiet_run_prints_nothing_on_success(self) -> None:
+        self.assertEqual("", self.run_kit().output)
+
+    def test_verbose_run_reports_each_check(self) -> None:
+        run = self.run_kit(quiet=False)
+
+        self.assertEqual(0, run.status)
+        for label in (
+            "structure",
+            "frontmatter",
+            "pagination",
+            "références",
+            "index",
+            "délégations",
+        ):
+            self.assertIn(f"  ok    {label}", run.output)
+
+    def test_accepts_the_real_kit(self) -> None:
+        self.assertEqual(0, self.run_kit(root=verify_kit.ROOT).status)
+
+
+if __name__ == "__main__":
+    unittest.main()

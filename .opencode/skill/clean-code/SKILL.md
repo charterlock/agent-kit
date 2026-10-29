@@ -5,9 +5,9 @@ description: Écrire et relire du code au niveau de l'unité selon Robert C. Mar
 
 # Clean Code — la discipline de l'unité
 
-Référence complète : `agent-kit/docs/clean-code/` (`01` pour la posture, `02`-`06` pour les règles par unité, `07` pour les études de cas, `08` pour le catalogue des 66 smells, `09` pour la concurrence avancée).
+Référence complète : `docs/clean-code/` (`01` pour la posture, `02`-`06` pour les règles par unité, `07` pour les études de cas, `08` pour le catalogue des 66 smells, `09` pour la concurrence avancée).
 
-**Périmètre** : ce skill possède la **qualité au niveau de l'unité** (nom, fonction, classe, commentaire, test comme artefact, concurrence locale). Il ne possède pas : le cycle test-first (`tdd-by-example`), la mécanique des transformations (`refactoring`), les frontières entre composants (`clean-architecture`), le modèle métier (`ddd`). Sa section « frontières » traite des API tierces, pas des frontières architecturales ; sa section « systèmes » traite de la composition (`main`, DI, AOP), pas de la direction des dépendances. En cas de désaccord, voir `agent-kit/docs/skills-map.md`.
+**Périmètre** : ce skill possède la **qualité au niveau de l'unité** (nom, fonction, classe, commentaire, test comme artefact, concurrence locale). Il ne possède pas : le cycle test-first (`tdd-by-example`), la mécanique des transformations (`refactoring`), les frontières entre composants (`clean-architecture`), le modèle métier (`ddd`). Sa section « frontières » traite des API tierces, pas des frontières architecturales ; sa section « systèmes » traite de la composition (`main`, DI, AOP), pas de la direction des dépendances. En cas de désaccord, voir `docs/skills-map.md`.
 
 **Postulat de lecture** : « clean code » n'est pas un style esthétique. C'est le coût de lecture et de modification. Une règle de ce skill se justifie par un lecteur qui comprend plus vite, ou par un changement qui casse moins. Si elle ne fait ni l'un ni l'autre, elle n'est pas une règle : c'est une préférence.
 
