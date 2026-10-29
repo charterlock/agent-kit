@@ -22,6 +22,8 @@ Référence complète : `agent-kit/docs/clean-architecture/` (8 fichiers, ch. 1-
 
 **Articulation avec DDD** : `ddd-strategic` décide quels contextes existent ; `ddd-tactical` décrit les couches du modèle ; ce skill décide dans quel sens les dépendances traversent ces couches. Un modèle DDD qui importe l'infrastructure est un modèle mal implémenté, pas une variante acceptable.
 
+**Articulation avec GOOS** : `outside-in-tdd` nomme cette forme « ports and adapters » (GOOS, p. 48) et l'obtient en écrivant le test d'acceptation avant la structure. La décision de frontière reste ici : GOOS décrit comment la frontière émerge, ce skill juge si elle est au bon endroit et ce qu'elle coûte.
+
 ## 2. Arbre de décision — faut-il tracer une frontière ?
 
 ```

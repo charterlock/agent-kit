@@ -1,13 +1,13 @@
 ---
 name: tdd-by-example
-description: Méthode TDD de Kent Beck — cycle rouge/vert/refactor, Test List, choix du prochain test, stratégies Fake It/Triangulate/Obvious Implementation, taille des pas, tests isolés, doubles de test. Use when writing a new behavior test-first, deciding which test to write next, fixing a red bar, or when a test is too big, flaky, coupled, or depends on an external resource. Pour juger la qualité d'un test existant, clean-code ; pour la mécanique d'un refactoring, refactoring.
+description: Méthode TDD de Kent Beck — cycle rouge/vert/refactor, Test List, choix du prochain test, stratégies Fake It/Triangulate/Obvious Implementation, taille des pas, tests isolés, doubles de test. C'est la boucle interne : l'entrée d'une fonctionnalité (test d'acceptation, WALKING SKELETON, critère de fin) appartient à `outside-in-tdd`. Use when writing a new behavior test-first, deciding which test to write next, fixing a red bar, or when a test is too big, flaky, coupled, or depends on an external resource. Pour juger la qualité d'un test existant, clean-code ; pour la mécanique d'un refactoring, refactoring.
 ---
 
 # TDD — la méthode de Kent Beck
 
 Référence complète : `agent-kit/docs/tdd/` (`01-rules-and-rhythm.md` pour le noyau, `04-patterns.md` pour le catalogue, `05-mastering-and-limits.md` pour les limites).
 
-**Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
+**Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. C'est la **boucle interne** : l'entrée d'une fonctionnalité — test d'acceptation en langage métier, WALKING SKELETON, critère de fin — appartient à `outside-in-tdd`. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
 
 **Postulat de lecture** : TDD gère la **peur** en réduisant l'écart entre décision et feedback (p. 10). Ce n'est ni une garantie de correction, ni une procédure de design. Un agent qui applique ces règles sans savoir dire « ce test n'est pas écrivable » contredit le livre.
 
@@ -107,12 +107,14 @@ Séquence de refactoring sûre :
 
 | Besoin | Outil |
 |---|---|
-| Remplacer une ressource lente/coûteuse | **Mock Object** |
+| Remplacer une ressource interne lente/coûteuse (horloge, système de fichiers) | **Mock Object** |
 | Vérifier qu'un objet communique avec un collaborateur | **Self Shunt** |
 | Vérifier l'**ordre** des appels | **Log String** |
 | Provoquer un chemin d'erreur rare | **Crash Test Dummy** |
 
 **Coût du mock** : il interdit les ressources globales et force à passer les dépendances en paramètre. C'est présenté comme un bénéfice de couplage (p. 112). Le risque est qu'il ne se comporte pas comme le vrai objet : le tester aussi.
+
+**Arbitrage avec GOOS — ce qu'on ne mocke pas.** On ne mocke que ce qu'on **possède** (GOOS, p. 69). Une ressource tierce (bibliothèque, client HTTP, SDK, protocole d'un partenaire) ne se double pas : elle s'adapte derrière une interface mince, et c'est l'interface qu'on remplace. La règle de Beck vise une ressource interne dont on contrôle le comportement ; elle n'autorise pas à simuler un type dont on ne maîtrise ni les règles ni les évolutions.
 
 ## 8. Fin de session
 

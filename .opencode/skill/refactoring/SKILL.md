@@ -34,6 +34,8 @@ Référence complète : `agent-kit/docs/refactoring/` (`01-principles.md` pour l
 
 **Quand ne pas refactorer** (p. 56-57) : quand il faut réécrire, près d'une échéance, ou quand le code ne fonctionne pas. Mais : « Not having enough time usually is a sign that you need to do some refactoring » (p. 57).
 
+**Déclencheur GOOS — le test difficile.** Un test **difficile à écrire** est un signal sur le design du code de production, pas une raison de compliquer le test : « When we find a feature that's difficult to test, we don't just ask ourselves how to test it, but also why is it difficult to test » (GOOS, p. 44). Le refactor se fait **avant** de poursuivre la fonctionnalité, pendant que le problème est frais. Cela ne dispense pas des quatre questions ci-dessus : il faut un test vert qui protège le comportement avant de toucher la structure.
+
 ## 3. Diagnostiquer avant d'opérer
 
 Le smell est une **hypothèse**, pas un verdict : « no set of metrics rivals informed human intuition » (p. 63). Ne jamais refactorer sur la seule base d'un compteur.
