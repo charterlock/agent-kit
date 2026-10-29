@@ -18,6 +18,7 @@ agent-kit/
 │       ├── tdd/          # Test-Driven Development (Kent Beck)
 │       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │       ├── user-stories/ # User Stories Applied (Mike Cohn)
+│       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
 │       └── refactoring/  # Refactoring (Martin Fowler)
 ├── scripts/
 │   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
@@ -35,6 +36,7 @@ agent-kit/
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
+    │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   └── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
     ├── agent/
@@ -64,7 +66,7 @@ cp -R agent-kit/.opencode/* .opencode/
 mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
 ```
 
-Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses neuf dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
+Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
@@ -103,13 +105,14 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/agent-kit/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
 | *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
 | *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
+| *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 fichiers) | `use-cases` | — | **Livré** |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
 | *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (6 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-11, 16 |
 
-**Périmètre** : huit livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : neuf livres complets et une **tranche thématique** (PoEAA), volontairement partielle. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -121,6 +124,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Comment changer la structure sans changer le comportement ? | `refactoring` |
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
+| Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
 | Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |

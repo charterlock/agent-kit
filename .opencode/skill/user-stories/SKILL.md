@@ -159,3 +159,4 @@ Une spécification n'est pas une liste de stories. Pour en extraire des stories 
 2. **Une capacité trop grosse se découpe verticalement** (§ 5, p. 76). Une découpe par couche est refusée, même si la spec est écrite par couches.
 3. **Chaque story extraite reçoit ses scénarios et son verdict** (§ 3, § 10). Un scénario extrait de la spec n'est pas un critère validé : il reste une hypothèse tant que le client ne l'a pas confirmé (p. 69).
 4. **La source est citée** pour chaque story : fichier et section. Sans source, pas de story.
+5. **L'écriture du scénario et de ses branches appartient à `use-cases`** : niveau de but, scénario nominal, extensions, deux sorties. Ce skill décide quelles stories existent et quand elles sont prêtes ; il ne décide pas comment écrire leur comportement.

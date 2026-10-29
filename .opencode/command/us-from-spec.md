@@ -6,7 +6,7 @@ Spec : $ARGUMENTS
 
 Si l'argument est vide, demande le chemin du document de spécification et arrête-toi. Ne lis aucun autre fichier.
 
-Charge le skill `user-stories` avant d'écrire. Tu rédiges des US **candidates**, pas des décisions. Aucun code, aucun test.
+Charge le skill `user-stories` avant d'écrire, et `use-cases` pour le scénario nominal et les extensions. Tu rédiges des US **candidates**, pas des décisions. Aucun code, aucun test.
 
 ## Étapes
 
