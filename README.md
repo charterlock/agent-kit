@@ -70,7 +70,7 @@ cp -R agent-kit/.opencode/* .opencode/
 mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
 ```
 
-Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
+Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses douze dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
@@ -118,7 +118,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 
-**Périmètre** : onze livres complets et deux **tranches thématiques** (PoEAA et *Release It!*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans `docs/agent-kit/poeaa/00-index.md` ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : dix livres complets et deux **tranches thématiques** (PoEAA et *Release It!*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
