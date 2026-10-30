@@ -106,11 +106,11 @@ La décision produit est **sourcée par trois livres** (`docs/agent-kit/continuo
 | Préparer une US avant le dev | `user-stories` (readiness) → `story-slicing` si elle est trop grosse → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` |
 | Cadrer un mandat Scrum (qui décide quoi) | `scrum` (redevabilités, artefacts) → `user-stories` (entrée du travail) → `story-slicing` (découpe) → `outside-in-tdd` (preuve) |
 | Écrire un scénario complet avec ses branches | `use-cases` (niveau, scénario nominal, extensions) → `outside-in-tdd` (test d'acceptation) |
-| Une spec écrite par couches, à transformer en comportements | `user-stories` (capacité, découpe verticale) → `use-cases` (scénario et branches) → `outside-in-tdd` |
+| Une spec écrite par couches, à transformer en comportements | `/backlog` (capacités, epic-placeholders, US du prochain cycle) → `use-cases` (scénario et branches) → `outside-in-tdd` |
 | Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` (boucle unitaire) → `clean-code` → `refactoring` (pour nettoyer) |
 | Premier incrément d'un système, ou système jamais testé de bout en bout | `outside-in-tdd` (WALKING SKELETON) → `clean-architecture` si la forme du squelette engage une frontière |
 | Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
-| Relecture d'un dépôt inconnu | `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
+| Relecture d'un dépôt inconnu | `/survey` (inventaire écrit : dépendances, contextes candidats, points chauds) → `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
 | « Ce code est illisible » | `clean-code` → `refactoring` si une transformation est nécessaire |
 | « Ce code n'a aucun test, et je dois le changer » | `legacy-code` (poser le filet, casser la dépendance) → `refactoring` une fois couvert |
 | « Ce test est mauvais / cette suite est lente » | `tdd-by-example` pour le cycle et les stratégies → `clean-code` pour la qualité du test |

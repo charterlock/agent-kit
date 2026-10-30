@@ -4,7 +4,9 @@ description: Prépare la porte de readiness d'une US — brouillonne les critèr
 
 US : $ARGUMENTS
 
-Si l'US ci-dessus est vide, demande d'abord le rôle, la capacité et le bénéfice visés, puis arrête-toi. Ne rédige rien sans US.
+Si l'entrée ci-dessus est vide, demande d'abord le rôle, la capacité et le bénéfice visés, puis arrête-toi. Ne rédige rien sans US.
+
+Si l'entrée est un chemin (`docs/us/NN-<slug>.md`), lis le fichier en entier : la US est son contenu, pas le chemin. Sa ligne `Verdict` fait foi — une US `PAS PRÊTE` reste `PAS PRÊTE` jusqu'à ce que le PO écrive sa validation.
 
 Tu rédiges des scénarios **candidats**, pas des critères décidés. Aucun code, aucune modification de fichier, aucun test.
 

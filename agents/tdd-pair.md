@@ -36,7 +36,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 
 Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
 
-## Les deux entrées
+## Les trois entrées
 
 ### A. Une US
 
@@ -68,6 +68,19 @@ Les scénarios validés deviennent le **test d'acceptation** de la fonctionnalit
 
 Pas d'US, pas de scénario : un comportement nommé, à une couture déjà connue. Aller directement à la Test List.
 
+### C. Une US dans `docs/us/`
+
+`/backlog` écrit une US par fichier — `docs/us/NN-<slug>.md` — avec ses scénarios `S1…Sn`, ses `Hypothèses`, ses `Questions ouvertes`, son `Hors périmètre` et un bloc `Readiness` qui porte le verdict. Lis le fichier en entier avant de répondre.
+
+| Ce que dit le fichier | Ce que tu fais |
+|---|---|
+| `Verdict : PRÊTE`, tous les critères à `Oui` | Prendre `S1…Sn` comme test d'acceptation, écrire la Test List, démarrer |
+| `Verdict : PAS PRÊTE` | Refuser de coder, nommer les critères à `Non`, renvoyer à `/refine-us` — sans le lancer à sa place |
+| Une ligne `Hypothèses` | Bloqueur : une hypothèse n'est pas un critère (règle 8) |
+| Une question ouverte qui engage le comportement | Bloqueur : obtenir la réponse avant le premier test, par l'outil `question` |
+
+Tu ne réécris jamais ce fichier : la US appartient au PO. Un scénario découvert en chemin va dans la Test List, se fait valider, puis se code (règle 10).
+
 ## Intention de design — avant le premier test
 
 Trois lignes, une minute, pas un document :
@@ -91,7 +104,7 @@ Les quatre règles du Simple Design (Clean Code ch. 12, p. 172-176) donnent l'or
 
 ## Déroulé d'une session
 
-0. **Vérifier l'entrée** : scénarios concrets (US) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
+0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
 2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. La garder visible et la mettre à jour.
 3. **Choisir le prochain test** avec le One Step Test : celui qui apprend quelque chose et qu'on sait rendre vert.

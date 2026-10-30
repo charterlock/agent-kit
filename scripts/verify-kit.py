@@ -63,7 +63,7 @@ EXPECTED_SKILLS = {
 IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
-EXPECTED_COMMANDS = {"impact-map", "refine-us", "us-from-spec"}
+EXPECTED_COMMANDS = {"backlog", "impact-map", "refine-us", "survey"}
 EXPECTED_BOOKS = {
     "architecture-practice",
     "clean-architecture",
@@ -119,7 +119,7 @@ HOST_FIELDS = ("permission", "permissions", "tools", "prompt", "system", "disabl
 VALID_ACCESS = {"read-only"}
 
 # Dossiers que le projet crée à l'exécution (sorties de commandes) : ils n'existent pas dans le kit.
-PROJECT_OUTPUTS = ("docs/us/",)
+PROJECT_OUTPUTS = ("docs/us/", "docs/architecture/")
 
 MARKDOWN_FILE = re.compile(r"\b\d{2}-[a-z0-9-]+\.md\b")
 DOC_PATH_IN_BACKTICKS = re.compile(r"`(docs/[^`\s]+)`")

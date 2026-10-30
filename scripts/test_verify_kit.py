@@ -345,6 +345,16 @@ class TestProjectOutputs(KitFixture):
         self.assertEqual(0, run.status)
         self.assertEqual([], run.failures)
 
+    def test_accepts_a_reference_to_the_architecture_survey(self) -> None:
+        (self.root / "README.md").write_text(
+            "# Kit\n\nÉcrit dans `docs/architecture/survey.md`.\n", encoding="utf-8"
+        )
+
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
 
 class TestDocsLayout(KitFixture):
     """Les docs vivent sous `docs/agent-kit/`, comme dans un projet hôte."""
