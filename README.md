@@ -108,6 +108,8 @@ python3 scripts/build.py --check            # échoue si dist/ dérive de la sou
 
 Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi.
 
+Le workflow `.github/workflows/kit.yml` exécute `verify-kit.py` et les tests sur Python 3.9 et 3.12 ; sur un tag `v*`, il construit les deux zips et les attache à la release. C'est la pièce qui rend `dist/` gitignoré confortable : le binaire reste absent du dépôt et présent dans la release.
+
 ## Installation
 
 Une livraison est un **overlay de racine de projet** : elle contient le dossier d'hôte *et* `docs/agent-kit/`, parce que les skills citent les docs relativement à la racine du projet.

@@ -1,0 +1,50 @@
+name: kit
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Vérifier la source
+        run: python3 scripts/verify-kit.py
+      - name: Tester le garde-fou et le build
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Construire les livraisons
+        run: python3 scripts/build.py --zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-python-${{ matrix.python }}
+          path: dist/*.zip
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Construire les livraisons
+        run: python3 scripts/build.py --zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
