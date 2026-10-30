@@ -17,6 +17,8 @@ Référence de travail pour les agents qui **décident quoi découvrir et contre
 | `05-opportunity-space.md` | 6 | Arbre d'opportunités : parent/enfant/frère, indépendance des branches, inventaire en trois questions, structure juste assez fine, six anti-patterns | 110-137 |
 | `06-prioritizing.md` | 7 | Une cible à la fois, descente jusqu'au nœud feuille, quatre facteurs, refus du scoring, décision réversible, timebox | 138-151 |
 | `07-solutions.md` | 8 | Quantité avant qualité, échec du brainstorming collectif, alternance seul/groupe, 15-20 idées, filtrage et vote à trois | 152-163 |
+| `08-hidden-assumptions.md` | 9 | Biais de confirmation et escalade d'engagement, cinq catégories d'hypothèses, story mapping du solution, pré-mortem, arbre remonté, mal potentiel, carte des hypothèses | 164-191 |
+| `09-testing-assumptions.md` | 10 | Tester un ensemble d'idées, simuler un moment, seuils en personnes, signal précoce, faux positifs et négatifs, triangulation, instruments, anti-patterns | 192-208 |
 
 La suite est prévue chapitre par chapitre, mais **seul ce qui est écrit compte** : un document absent n'est pas un document promis.
 
@@ -68,6 +70,9 @@ La suite est prévue chapitre par chapitre, mais **seul ce qui est écrit compte
 | « Combien d'idées avant de choisir une solution ? » | `07-solutions.md` | 153, 160 |
 | « Pourquoi le brainstorming collectif ne marche-t-il pas ? » | `07-solutions.md` | 154-157 |
 | « Comment passer de 20 idées à 3 ? » | `07-solutions.md` | 160-162 |
+| « Quelles hypothèses cache cette solution ? » | `08-hidden-assumptions.md` | 167-191 |
+| « Quel est le plus petit test de cette hypothèse ? » | `09-testing-assumptions.md` | 194-206 |
+| « Combien de personnes, et quel seuil ? » | `09-testing-assumptions.md` | 196-198 |
 
 ## Ce que le livre répète
 
@@ -89,10 +94,10 @@ La suite est prévue chapitre par chapitre, mais **seul ce qui est écrit compte
 | Comment choisir l'outcome business | Leadership ; le livre suppose qu'il est donné |
 | Comment choisir la branche d'opportunité à travailler | `06-prioritizing.md`, chapitre 7 |
 | Comment générer des solutions | `07-solutions.md`, chapitre 8 |
-| Comment identifier les hypothèses derrière une solution | Chapitre 9, non digéré ici |
-| Comment tester les hypothèses | Chapitre 10, non digéré ici |
+| Comment identifier les hypothèses derrière une solution | `08-hidden-assumptions.md`, chapitre 9 |
+| Comment tester les hypothèses | `09-testing-assumptions.md`, chapitre 10 |
 | Combien d'entretiens suffisent pour un segment | Non traité : le livre donne une cadence, pas un seuil d'échantillonnage |
-| Comment découper en stories | `docs/agent-kit/user-stories/` |
+| Comment découper en stories | `story-slicing` (geste) puis `docs/agent-kit/user-stories/` (readiness) |
 | Comment écrire un scénario complet | `docs/agent-kit/use-cases/` |
 
 **Limite de méthode, dite par l'auteure elle-même** : les recherches sur la fixation d'objectifs sont « limitées et contradictoires » (p. 57), et la plupart portent sur des tâches simples. Torres en tire une règle prudente — apprentissage d'abord — plutôt qu'une loi. Ne pas la citer comme une preuve expérimentale.

@@ -189,8 +189,8 @@ Et une interview peut durer cinq minutes : la barrière de temps n'est pas une e
 
 ## Ce que le chapitre ne dit pas
 
-- **Comment organiser les opportunités** en arbre : chapitre 6, non digéré ici.
-- **Comment tester les hypothèses** : chapitres 9-10, non digérés ici.
+- **Comment organiser les opportunités** en arbre : `05-opportunity-space.md`, chapitre 6.
+- **Comment tester les hypothèses** : `08-hidden-assumptions.md` et `09-testing-assumptions.md`, chapitres 9-10.
 - **Combien d'entretiens suffisent** pour un segment : le livre donne une cadence, pas un seuil
   d'échantillonnage statistique. Ne pas citer un nombre comme s'il était démontré.
 - **La recherche sur les biais** est citée par Torres, pas produite par elle : Gazzaniga et

@@ -45,6 +45,7 @@ agent-kit/
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
     │   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
+    │   ├── testing-assumptions/ # hypothèses, carte, pré-mortem, plus petit test
     │   ├── scrum/              # redevabilités, événements, artefacts, Definition of Done
     │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
@@ -141,7 +142,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Software Architecture in Practice* | Bass, Clements, Kazman | `docs/agent-kit/architecture-practice/` (5 fichiers) | `architecture-practice` | `code-reviewer` | **Livré** — tranche : ch. 1, 3, 19-22 |
 | *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
-| *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (6 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions` | — | **Livré** — tranche : ch. 3, 5-8 |
+| *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Livré** — tranche : ch. 3, 5-10 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
 
 **Périmètre** : dix livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
@@ -166,6 +167,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
+| Quelle hypothèse risque le plus, et quel est le plus petit test ? | `testing-assumptions` |
 | À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
@@ -184,7 +186,7 @@ Le détail — qui possède quoi, les collisions (tests, smells, frontières, cl
 
 Un skill vient de [Hamster Skills](https://github.com/gethamster/skills) (licence MIT), pas d'un livre du kit. Il couvre une décision **produit** — traduire un objectif en comportements observables — qu'aucun livre du kit ne traite encore. Il porte un `UPSTREAM.md` qui nomme sa source et sa date de récupération ; le `SKILL.md` français en est une adaptation opérationnelle, pas une traduction littérale.
 
-**Remplacement presque terminé.** `continuous-discovery/` (ch. 3, 5-8) et `jtbd/` (ch. 1-2, 4, 8) couvrent désormais tout le périmètre produit sauf un skill. `conducting-weekly-customer-interviews`, `mapping-opportunities` et `defining-core-functional-jobs` sont passés au régime page-cité et leurs `UPSTREAM.md` ont été supprimés. Reste importé : `mapping-desired-behavior-impacts`, dont le livre d'Adzic n'est pas disponible.
+**Remplacement presque terminé.** `continuous-discovery/` (ch. 3, 5-10) et `jtbd/` (ch. 1-2, 4, 8) couvrent désormais tout le périmètre produit sauf un skill. `conducting-weekly-customer-interviews`, `mapping-opportunities` et `defining-core-functional-jobs` sont passés au régime page-cité et leurs `UPSTREAM.md` ont été supprimés. Reste importé : `mapping-desired-behavior-impacts`, dont le livre d'Adzic n'est pas disponible.
 
 | Skill | Question | Méthode amont | Source |
 |---|---|---|---|

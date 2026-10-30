@@ -170,9 +170,9 @@ ou un abonnement sans publicité (p. 137).
 
 ## Ce que ce chapitre ne dit pas
 
-- **Comment choisir la branche à travailler** : chapitre 7, non digéré ici.
-- **Comment générer des solutions** : chapitre 8, non digéré ici.
-- **Comment tester les hypothèses** : chapitres 9-10, non digérés ici.
+- **Comment choisir la branche à travailler** : `06-prioritizing.md`, chapitre 7.
+- **Comment générer des solutions** : `07-solutions.md`, chapitre 8.
+- **Comment tester les hypothèses** : `08-hidden-assumptions.md` et `09-testing-assumptions.md`, chapitres 9-10.
 - **Combien d'opportunités suffisent** : le livre ne donne pas de seuil ; il donne des critères de
   qualité (indépendance, spécificité, ancrage dans le résultat).
 - **Sur quoi fonder l'indépendance des branches** : Torres propose l'experience map ou les récits ;

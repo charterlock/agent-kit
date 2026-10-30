@@ -49,6 +49,7 @@ EXPECTED_SKILLS = {
     "scrum",
     "story-slicing",
     "tdd-by-example",
+    "testing-assumptions",
     "use-cases",
     "user-stories",
 }
