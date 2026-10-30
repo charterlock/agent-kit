@@ -1,0 +1,24 @@
+{
+  "name": "opencode-v1",
+  "description": "OpenCode 1 : .opencode/{skill,agent,command}, permissions par outil.",
+  "paths": {
+    "skills": ".opencode/skill/{name}/SKILL.md",
+    "agents": ".opencode/agent/{name}.md",
+    "commands": ".opencode/command/{name}.md",
+    "docs": "docs/agent-kit"
+  },
+  "frontmatter": {
+    "skills": ["name", "description"],
+    "agents": ["description", "mode"],
+    "commands": ["description"]
+  },
+  "access": {
+    "read-only": {
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "webfetch": "deny"
+      }
+    }
+  }
+}

@@ -22,7 +22,7 @@ Référence de travail pour les agents qui écrivent du code piloté par les tes
 | `05-mastering-and-limits.md` | Questions ouvertes de Beck, coût mesuré, diagrammes d'influence, limites revendiquées | 129-137 |
 | `06-glossary.md` | Lexique anglais → français, avec la page où le terme est défini | — |
 
-Le kit opérationnel correspondant est le skill `tdd-by-example` (`.opencode/skill/tdd-by-example/SKILL.md`).
+Le kit opérationnel correspondant est le skill `tdd-by-example`.
 
 ## La structure du livre
 

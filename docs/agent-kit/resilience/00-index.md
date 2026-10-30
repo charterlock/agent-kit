@@ -54,4 +54,4 @@ Un projet qui doit dimensionner une plateforme ou instrumenter ses métriques le
 | **Comportement quand une dépendance tombe** | cette tranche | timeouts, disjoncteur, compartiments, échec rapide, régime permanent |
 | **Découplage temporel** | cette tranche | pourquoi un appel synchrone est un amplificateur de panne (p. 141) |
 
-Le skill opérationnel correspondant est `resilience` (`.opencode/skill/resilience/SKILL.md`).
+Le skill opérationnel correspondant est `resilience`.

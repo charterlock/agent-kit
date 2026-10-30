@@ -2,3 +2,9 @@
 
 # Bibliothèque de référence locale — jamais versionnée (livres sous copyright, binaires lourds)
 _refs/
+
+# Livraisons construites par `scripts/build.py` — jamais versionnées
+/dist/
+
+# Installation locale créée par `python3 scripts/build.py --install`
+/.opencode

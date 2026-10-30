@@ -16,6 +16,7 @@ Code de sortie : 0 si tout passe, 1 sinon.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -91,19 +92,31 @@ ROUTER_SKILLS = {"ddd"}
 # En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
 MIN_DESCRIPTION_CHARS = 40
 
+# La source est neutre : aucun chemin d'hôte. Les livraisons sont construites
+# dans `dist/` par `scripts/build.py`, à partir d'un manifeste par cible.
+SKILLS_ROOT = "skills"
+AGENTS_ROOT = "agents"
+COMMANDS_ROOT = "commands"
+TARGETS_ROOT = "targets"
+
 # Les docs sont installées telles quelles dans un projet (voir « Installation » du README).
 # Le chemin est le même dans le kit et chez l'hôte, donc les skills n'ont pas de préfixe à ajouter.
 DOCS_ROOT = "docs/agent-kit"
 
 # Sans ces chemins, les contrôles lèveraient une exception au lieu de rapporter.
 REQUIRED_PATHS = (
-    ".opencode/skill",
-    ".opencode/agent",
-    ".opencode/command",
+    SKILLS_ROOT,
+    AGENTS_ROOT,
+    COMMANDS_ROOT,
     DOCS_ROOT,
     f"{DOCS_ROOT}/skills-map.md",
     "README.md",
 )
+
+# Champs qui n'appartiennent qu'à un hôte : la source canonique ne doit en porter aucun,
+# sinon la projection d'une cible devient une réécriture.
+HOST_FIELDS = ("permission", "permissions", "tools", "prompt", "system", "disabled", "subtask", "subagent")
+VALID_ACCESS = {"read-only"}
 
 # Dossiers que le projet crée à l'exécution (sorties de commandes) : ils n'existent pas dans le kit.
 PROJECT_OUTPUTS = ("docs/us/",)
@@ -167,9 +180,9 @@ def frontmatter(path: Path) -> dict[str, str] | None:
 
 def check_structure(r: Report, root: Path) -> None:
     problems: list[str] = []
-    skills = {p.name for p in (root / ".opencode/skill").iterdir() if p.is_dir()}
-    agents = {p.stem for p in (root / ".opencode/agent").glob("*.md")}
-    commands = {p.stem for p in (root / ".opencode/command").glob("*.md")}
+    skills = {p.name for p in (root / SKILLS_ROOT).iterdir() if p.is_dir()}
+    agents = {p.stem for p in (root / AGENTS_ROOT).glob("*.md")}
+    commands = {p.stem for p in (root / COMMANDS_ROOT).glob("*.md")}
     books = {p.name for p in (root / DOCS_ROOT).iterdir() if p.is_dir()}
 
     for label, found, expected in (
@@ -184,13 +197,13 @@ def check_structure(r: Report, root: Path) -> None:
             problems.append(f"[structure] {label} présent mais non prévu : {extra}")
 
     for skill in sorted(skills & EXPECTED_SKILLS):
-        if not (root / ".opencode/skill" / skill / "SKILL.md").is_file():
-            problems.append(f"[structure] .opencode/skill/{skill}/SKILL.md manquant")
+        if not (root / SKILLS_ROOT / skill / "SKILL.md").is_file():
+            problems.append(f"[structure] {SKILLS_ROOT}/{skill}/SKILL.md manquant")
 
     for skill in sorted(skills & IMPORTED_SKILLS):
-        if not (root / ".opencode/skill" / skill / "UPSTREAM.md").is_file():
+        if not (root / SKILLS_ROOT / skill / "UPSTREAM.md").is_file():
             problems.append(
-                f"[structure] .opencode/skill/{skill}/UPSTREAM.md manquant "
+                f"[structure] {SKILLS_ROOT}/{skill}/UPSTREAM.md manquant "
                 f"(provenance obligatoire pour un skill importé)"
             )
 
@@ -221,11 +234,21 @@ def _frontmatter_of(path: Path, root: Path, problems: list[str]) -> dict[str, st
 def check_frontmatter(r: Report, root: Path) -> None:
     problems: list[str] = []
 
+    def reject_host_fields(path: Path, meta: dict[str, str]) -> None:
+        """La source est neutre : un champ d'hôte trahit une fuite de cible."""
+        for field in HOST_FIELDS:
+            if field in meta:
+                problems.append(
+                    f"[frontmatter] {path.relative_to(root)} : champ d'hôte « {field} » "
+                    f"dans la source canonique"
+                )
+
     for skill in sorted(EXPECTED_SKILLS):
-        path = root / ".opencode/skill" / skill / "SKILL.md"
+        path = root / SKILLS_ROOT / skill / "SKILL.md"
         meta = _frontmatter_of(path, root, problems)
         if meta is None:
             continue
+        reject_host_fields(path, meta)
         if meta.get("name") != skill:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : name « {meta.get('name')} » != dossier « {skill} »"
@@ -236,22 +259,29 @@ def check_frontmatter(r: Report, root: Path) -> None:
             )
 
     for agent in sorted(EXPECTED_AGENTS):
-        path = root / ".opencode/agent" / f"{agent}.md"
+        path = root / AGENTS_ROOT / f"{agent}.md"
         meta = _frontmatter_of(path, root, problems)
         if meta is None:
             continue
+        reject_host_fields(path, meta)
         if meta.get("mode") not in {"primary", "subagent", "all"}:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : mode « {meta.get('mode')} » invalide"
+            )
+        access = meta.get("access")
+        if access is not None and access not in VALID_ACCESS:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : access « {access} » inconnu"
             )
         if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
             problems.append(f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte")
 
     for command in sorted(EXPECTED_COMMANDS):
-        path = root / ".opencode/command" / f"{command}.md"
+        path = root / COMMANDS_ROOT / f"{command}.md"
         meta = _frontmatter_of(path, root, problems)
         if meta is None:
             continue
+        reject_host_fields(path, meta)
         if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte"
@@ -287,11 +317,20 @@ def _check_targets(
     return resolved
 
 
+def source_files(root: Path) -> list[Path]:
+    """Tous les artefacts canoniques en Markdown : skills, agents, commandes."""
+    return sorted(
+        path
+        for folder in (SKILLS_ROOT, AGENTS_ROOT, COMMANDS_ROOT)
+        for path in (root / folder).rglob("*.md")
+    )
+
+
 def check_doc_references(r: Report, root: Path) -> None:
     problems: list[str] = []
     resolved = 0
 
-    files = sorted((root / ".opencode").rglob("*.md")) + [root / "README.md"]
+    files = source_files(root) + [root / "README.md"]
 
     for path in files:
         text = read(path)
@@ -382,7 +421,7 @@ def check_delegations(r: Report, root: Path) -> None:
     known = EXPECTED_SKILLS | EXPECTED_AGENTS
     mentions = 0
 
-    for path in sorted((root / ".opencode").rglob("*.md")) + [root / DOCS_ROOT / "skills-map.md"]:
+    for path in source_files(root) + [root / DOCS_ROOT / "skills-map.md"]:
         for token in SKILL_TOKEN.findall(read(path)):
             mentions += 1
             if token not in known:
@@ -391,7 +430,7 @@ def check_delegations(r: Report, root: Path) -> None:
                 )
 
     for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS - IMPORTED_SKILLS):
-        path = root / ".opencode/skill" / skill / "SKILL.md"
+        path = root / SKILLS_ROOT / skill / "SKILL.md"
         if path.is_file() and "Référence complète" not in read(path):
             problems.append(
                 f"[délégation] {path.relative_to(root)} : pas de ligne « Référence complète » vers les docs"
@@ -406,7 +445,7 @@ def check_imported(r: Report, root: Path) -> None:
     upstream_marker = "github.com/gethamster/skills"
 
     for skill in sorted(IMPORTED_SKILLS):
-        path = root / ".opencode/skill" / skill / "SKILL.md"
+        path = root / SKILLS_ROOT / skill / "SKILL.md"
         if not path.is_file():
             continue
         text = read(path)
@@ -425,6 +464,40 @@ def check_imported(r: Report, root: Path) -> None:
             )
 
     r.check("imports", problems, f"{len(IMPORTED_SKILLS)} skills importés tracés")
+
+
+def check_targets(r: Report, root: Path) -> None:
+    """Chaque cible déclare où atterrissent les artefacts et quels champs elle lit."""
+    problems: list[str] = []
+    folder = root / TARGETS_ROOT
+    manifests = sorted(folder.glob("*.json")) if folder.is_dir() else []
+
+    if not manifests:
+        problems.append(f"[cibles] aucun manifeste dans {TARGETS_ROOT}/")
+
+    for path in manifests:
+        where = path.relative_to(root)
+        try:
+            data = json.loads(read(path))
+        except json.JSONDecodeError as error:
+            problems.append(f"[cibles] {where} : JSON invalide ({error})")
+            continue
+        for key in ("name", "paths", "frontmatter"):
+            if key not in data:
+                problems.append(f"[cibles] {where} : clé « {key} » absente")
+        paths = data.get("paths", {})
+        frontmatter = data.get("frontmatter", {})
+        for kind in ("skills", "agents", "commands"):
+            if kind not in paths:
+                problems.append(f"[cibles] {where} : chemin « {kind} » absent")
+            elif "{name}" not in paths[kind]:
+                problems.append(f"[cibles] {where} : le chemin « {kind} » doit contenir {{name}}")
+            if kind not in frontmatter:
+                problems.append(f"[cibles] {where} : frontmatter « {kind} » absent")
+        if "docs" not in paths:
+            problems.append(f"[cibles] {where} : chemin « docs » absent")
+
+    r.check("cibles", problems, f"{len(manifests)} manifeste(s) d'hôte")
 
 
 def readme_agent_skills(text: str) -> dict[str, set[str]]:
@@ -478,7 +551,7 @@ def check_agent_skills(r: Report, root: Path) -> None:
     loaded_total = 0
 
     for agent in sorted(EXPECTED_AGENTS):
-        path = root / ".opencode/agent" / f"{agent}.md"
+        path = root / AGENTS_ROOT / f"{agent}.md"
         if not path.is_file():
             continue
         body = without_section(read(path), "## Passage de relais")
@@ -571,12 +644,13 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_indexes(report, root)
         check_delegations(report, root)
         check_imported(report, root)
+        check_targets(report, root)
         check_agent_skills(report, root)
         check_skills_map(report, root)
         check_provenance(report, root)
 
     lines = sum(len(read(p).splitlines()) for p in sorted((root / DOCS_ROOT).rglob("*.md")))
-    lines += sum(len(read(p).splitlines()) for p in sorted((root / ".opencode").rglob("*.md")))
+    lines += sum(len(read(p).splitlines()) for p in source_files(root))
 
     if report.failures:
         print("\nProblèmes :")

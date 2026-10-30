@@ -24,7 +24,7 @@ Référence de travail pour les agents qui doivent **modifier du code existant s
 | `07-big-refactorings-and-tools.md` | Ch. 12-15 : grands refactorings, réalité industrielle, outils, rythme | 293-337 |
 | `08-glossary.md` | Lexique anglais → français, avec la page de définition | — |
 
-Le kit opérationnel correspondant est le skill `refactoring` (`.opencode/skill/refactoring/SKILL.md`).
+Le kit opérationnel correspondant est le skill `refactoring`.
 
 ## La structure du livre
 

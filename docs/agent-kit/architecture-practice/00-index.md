@@ -42,4 +42,4 @@ Trois conséquences qui structurent tout le reste :
 | **Documenter un HLD** | cette tranche | vues, au-delà des vues, rationale |
 | **Évaluer une architecture** | cette tranche | ATAM, évaluation légère, risques et compromis |
 
-Le skill opérationnel correspondant est `architecture-practice` (`.opencode/skill/architecture-practice/SKILL.md`).
+Le skill opérationnel correspondant est `architecture-practice`.

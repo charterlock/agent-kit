@@ -82,4 +82,4 @@ Ces exclusions sont **assumées** : le kit préfère un trou nommé à une couve
 | **Unité de travail, identité, chargement paresseux** | cette tranche | ce que l'ORM fait à ta place, et ce qu'il ne fait pas |
 | **Concurrence hors ligne** | cette tranche | verrou optimiste et pessimiste entre deux requêtes |
 
-Le kit opérationnel correspondant est le skill `enterprise-persistence` (`.opencode/skill/enterprise-persistence/SKILL.md`), écrit après les fichiers thématiques.
+Le kit opérationnel correspondant est le skill `enterprise-persistence`, écrit après les fichiers thématiques.

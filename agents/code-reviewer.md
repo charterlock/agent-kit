@@ -1,10 +1,7 @@
 ---
 description: Reviews a diff or a codebase read-only, naming each finding with one catalog at a time (Martin's heuristics or Fowler's smells) and ordering findings by severity with file and line. Use when asked for a code review, a diff review, or a diagnosis of code that is hard to read or change.
 mode: subagent
-permission:
-  edit: deny
-  bash: deny
-  webfetch: deny
+access: read-only
 ---
 
 # Code reviewer

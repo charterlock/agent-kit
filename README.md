@@ -1,12 +1,49 @@
 # Agent kit — livres de développement
 
-Un kit portable de **documentation de référence** et de **skills** pour agents IA, tiré de livres de développement logiciel et produit. Il n'est lié à aucun projet : copier le dossier tel quel dans un dépôt personnel d'agents.
+Un kit portable de **documentation de référence** et de **skills** pour agents IA, tiré de livres de développement logiciel et produit. Il n'est lié à aucun projet ni à aucun hôte : la source est neutre, et le build produit la livraison attendue par chaque outil.
 
 ## Ce que contient le kit
 
 ```
 agent-kit/
 ├── README.md
+├── skills/           # source neutre : un dossier = un skill
+│   ├── ddd/                # routeur DDD
+│   ├── ddd-tactical/       # ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY…
+│   ├── ddd-deep-modeling/  # concepts implicites, design souple, SPECIFICATION
+│   ├── ddd-strategic/      # BOUNDED CONTEXT, CONTEXT MAP, distillation…
+│   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
+│   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
+│   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
+│   ├── architecture-practice/ # pilotes, vues, HLD, rationale, évaluation
+│   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
+│   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
+│   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
+│   ├── user-stories/       # INVEST, readiness, découpe, smells de story
+│   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
+│   ├── testing-assumptions/ # hypothèses, carte, pré-mortem, plus petit test
+│   ├── scrum/              # redevabilités, événements, artefacts, Definition of Done
+│   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
+│   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
+│   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
+│   ├── legacy-code/        # sans tests : seams, characterization, cassage de dépendance
+│   ├── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
+│   ├── framing-outcomes/   # outcome vs output, leading/lagging, négociation
+│   ├── prioritizing-opportunities/ # une cible, quatre facteurs, porte à double sens
+│   ├── generating-solutions/ # 15-20 idées, seul puis groupe, trois finalistes
+│   ├── defining-core-functional-jobs/ # job statement, trois exécutants, six types
+│   ├── mapping-jobs/       # job map, huit étapes, énoncés d'outcome
+│   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot
+│   ├── mapping-opportunities/   # espace des opportunités, arbre
+│   └── impact-mapping/     # objectif → acteurs → impacts → livrables
+├── agents/           # source neutre : un fichier = un rôle
+│   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
+│   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
+│   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
+├── commands/         # source neutre : un fichier = un prompt nommé
+│   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
+│   ├── refine-us.md        # US -> scénarios candidats, sans coder
+│   └── us-from-spec.md     # spec -> une US candidate par capacité, dans docs/us/
 ├── docs/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
 │       ├── skills-map.md # quel skill charger, et qui possède quoi
@@ -28,74 +65,67 @@ agent-kit/
 │       ├── continuous-discovery/ # Continuous Discovery Habits (tranche)
 │       ├── jtbd/         # Jobs to be Done (Ulwick, tranche)
 │       └── impact-mapping/ # Impact Mapping (Gojko Adzic)
+├── targets/          # un manifeste par hôte : chemins et frontmatter attendus
+│   ├── opencode-v1.json
+│   └── opencode-v2.json
 ├── scripts/
-│   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
-│   └── test_verify_kit.py # les tests du garde-fou (fixtures en dossier temporaire)
-└── .opencode/
-    ├── skill/
-    │   ├── ddd/                # routeur DDD
-    │   ├── ddd-tactical/       # ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY…
-    │   ├── ddd-deep-modeling/  # concepts implicites, design souple, SPECIFICATION
-    │   ├── ddd-strategic/      # BOUNDED CONTEXT, CONTEXT MAP, distillation…
-    │   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
-    │   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
-    │   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
-    │   ├── architecture-practice/ # pilotes, vues, HLD, rationale, évaluation
-    │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
-    │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
-    │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
-    │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
-    │   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
-    │   ├── testing-assumptions/ # hypothèses, carte, pré-mortem, plus petit test
-    │   ├── scrum/              # redevabilités, événements, artefacts, Definition of Done
-    │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
-    │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
-    │   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
-    │   ├── legacy-code/        # sans tests : seams, characterization, cassage de dépendance
-    │   ├── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
-    │   ├── framing-outcomes/   # outcome vs output, leading/lagging, négociation
-    │   ├── prioritizing-opportunities/ # une cible, quatre facteurs, porte à double sens
-    │   ├── generating-solutions/ # 15-20 idées, seul puis groupe, trois finalistes
-    │   ├── defining-core-functional-jobs/ # job statement, trois exécutants, six types
-    │   ├── mapping-jobs/       # job map, huit étapes, énoncés d'outcome
-    │   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot
-    │   ├── mapping-opportunities/   # espace des opportunités, arbre
-    │   └── impact-mapping/     # objectif → acteurs → impacts → livrables
-    ├── agent/
-    │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
-    │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
-    │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
-    └── command/
-        ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
-        ├── refine-us.md        # US -> scénarios candidats, sans coder
-        └── us-from-spec.md     # spec -> une US candidate par capacité, dans docs/us/
+│   ├── build.py      # projette la source vers dist/<cible>/
+│   ├── verify-kit.py # garde-fou de la source : structure, chemins, index, pagination
+│   ├── test_build.py
+│   └── test_verify_kit.py
+└── dist/             # construit par le build, jamais versionné
+    ├── opencode-v1/  # overlay de projet : OpenCode 1
+    └── opencode-v2/  # overlay de projet : OpenCode 2
 ```
 
-Chaque livre produit deux artefacts ; le kit y ajoute des agents de rôle et des commandes transversaux :
+Chaque livre produit deux artefacts ; le kit y ajoute des agents de rôle et des commandes transversaux. **Tout est écrit sans référence à un hôte** :
 
 1. **une documentation de référence** (`docs/agent-kit/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
-2. **un ou plusieurs skills** (`.opencode/skill/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
-3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
-4. **des commandes** (`.opencode/command/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
+2. **un ou plusieurs skills** (`skills/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
+3. **des agents de rôle** (`agents/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
+4. **des commandes** (`commands/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
+
+Aucun de ces chemins n'appartient à un outil. `targets/<hôte>.json` dit où chaque artefact atterrit, quels champs de frontmatter l'hôte lit, et comment une capacité du kit (`access: read-only`) se traduit chez lui.
+
+## Cibles et build
+
+Le dépôt est la **source** ; `dist/` est la **livraison**. Une cible est un manifeste JSON, pas du code.
+
+| Cible | Skills | Agents | Commandes | Read-only |
+|---|---|---|---|---|
+| `opencode-v1` | `.opencode/skill/<nom>/SKILL.md` | `.opencode/agent/<nom>.md` | `.opencode/command/<nom>.md` | `permission: {edit, bash, webfetch: deny}` |
+| `opencode-v2` | `.opencode/skills/<nom>/SKILL.md` | `.opencode/agents/<nom>.md` | `.opencode/commands/<nom>.md` | `permissions: [{action, resource, effect}]` |
+
+OpenCode V2 découvre encore les dossiers V1 : la livraison `opencode-v1` est une **compatibilité**, pas un vestige. Pour une installation neuve, prendre `opencode-v2`.
+
+```bash
+python3 scripts/build.py                    # dist/opencode-v1 + dist/opencode-v2
+python3 scripts/build.py --target opencode-v2
+python3 scripts/build.py --zip              # + un zip par cible
+python3 scripts/build.py --install            # + copie le dossier d'hôte à la racine
+python3 scripts/build.py --check            # échoue si dist/ dérive de la source
+```
+
+Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi.
 
 ## Installation
 
-Le kit suit la convention d'OpenCode : les skills vivent dans `.opencode/skill/<nom>/SKILL.md`, les agents dans `.opencode/agent/<nom>.md`.
+Une livraison est un **overlay de racine de projet** : elle contient le dossier d'hôte *et* `docs/agent-kit/`, parce que les skills citent les docs relativement à la racine du projet.
 
 **Dans un projet** — y compris un projet qui a déjà son propre `docs/` :
 
 ```bash
-cp -R agent-kit/.opencode/* .opencode/
-mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
+python3 scripts/build.py --target opencode-v2
+cp -R dist/opencode-v2/. mon-projet/
 ```
 
 Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix-huit dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
-**Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
+**Comme dépôt personnel d'agents** : `python3 scripts/build.py --install` recopie le dossier d'hôte à la racine du dépôt, à côté de `docs/agent-kit/`. Une copie, pas un lien : un hôte qui rescanne sa configuration remplace un lien symbolique par un dossier vide. Le dossier installé est gitignoré, donc la source reste neutre et le kit s'auto-équipe.
 
-**Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin du kit **et** celui du projet installé — le kit mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
+**Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin de la source **et** celui du projet installé — la source mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
 
-**Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode` pour les agents. Seul `code-reviewer` porte un bloc `permission`, parce que le read-only est son rôle et non une politique locale. Aucune dépendance, aucun build.
+**Vérification** : skills et agents sont de simples Markdown à frontmatter neutre — `name`, `description` pour les skills ; `description`, `mode` et `access` pour les agents. `access: read-only` est une capacité du kit, pas une permission d'hôte : c'est le build qui la traduit. Aucune dépendance ; un build d'une commande.
 
 ## Utiliser le kit
 
@@ -103,29 +133,31 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 |---|---|
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
-| Confier un rôle complet | `.opencode/agent/<nom>.md` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
-| Dérouler une étape nommée | `.opencode/command/<nom>.md` : `/impact-map`, `/refine-us`, `/us-from-spec` |
+| Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/impact-map`, `/refine-us`, `/us-from-spec` |
 
-Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
+Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
 ## Vérifier le kit
 
 ```bash
 python3 scripts/verify-kit.py            # rapport par contrôle
 python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
-python3 -m unittest discover -s scripts -p 'test_*.py'   # teste le garde-fou
+python3 scripts/build.py --check         # dist/ est-il à jour ?
+python3 -m unittest discover -s scripts -p 'test_*.py'   # teste le garde-fou et le build
 ```
 
-Le script n'a aucune dépendance et vérifie dix choses :
+Le script n'a aucune dépendance et vérifie onze choses :
 
 | Contrôle | Ce qu'il refuse |
 |---|---|
 | **structure** | un artefact attendu absent (skill, agent, commande, livre, `docs/agent-kit/`, `README.md`) — et l'inverse ; un kit incomplet est refusé sans traceback, une seule fois par racine manquante |
-| **frontmatter** | `name` différent du dossier, `mode` invalide, frontmatter absent ou illisible, description absente ou trop courte (moins de 40 caractères) — pour les skills, les agents et les commandes |
+| **frontmatter** | `name` différent du dossier, `mode` invalide, `access` inconnu, frontmatter absent ou illisible, description absente ou trop courte (moins de 40 caractères) — pour les skills, les agents et les commandes ; un champ d'hôte (`permission`, `tools`, `prompt`…) dans la source |
 | **pagination** | une citation `p. N` au-delà des pages PDF déclarées par le livre dans son `00-index.md` |
 | **références** | un chemin `` `docs/…` `` backtické ou un lien Markdown qui ne résout pas |
 | **index** | un `00-index.md` qui cite un fichier absent ou oublie un fichier du dossier |
 | **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
+| **cibles** | un manifeste absent de `targets/`, un JSON invalide, un chemin sans `{name}` ou un frontmatter non déclaré |
 | **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
 | **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
 | **imports** | un skill importé sans `UPSTREAM.md` ou sans source amont, cas prévu mais non utilisé |
@@ -133,7 +165,7 @@ Le script n'a aucune dépendance et vérifie dix choses :
 
 Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
 
-Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. Deux tests dépendent de l'état du dépôt — le kit réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
+Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. `scripts/test_build.py` garde la projection : chemins V1/V2, traduction de `access`, refus d'une capacité non traduite, et `--check` qui détecte une `dist/` périmée. Trois tests dépendent de l'état du dépôt — le kit réel, le build réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
 
 ## État des livres
 
@@ -207,7 +239,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
 
-**Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont le `edit: deny` **est** le rôle. Copier le kit dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans `opencode.json`.
+**Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont l'`access: read-only` **est** le rôle. Copier la livraison dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans son propre fichier de configuration.
 
 ## Les commandes
 
@@ -323,7 +355,7 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 4. **Écrire** `docs/agent-kit/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
 5. **Écrire** un ou plusieurs skills : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse. Un skill = une question : si le livre en couvre plusieurs, en écrire plusieurs.
 6. **Vérifier** la traçabilité de chaque affirmation du skill : `python3 scripts/verify-kit.py` contrôle la mécanique (chemins, index, bornes de pagination, frontmatter), pas le fait que la page citée soutient bien la règle.
-7. **Mettre à jour** ce README et le tableau d'état — puis relancer `verify-kit.py`, qui refuse un livre non déclaré.
+7. **Mettre à jour** ce README et le tableau d'état, puis relancer `verify-kit.py` (qui refuse un livre non déclaré) et `build.py --check` après un build.
 
 Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
 

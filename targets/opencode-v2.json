@@ -1,0 +1,24 @@
+{
+  "name": "opencode-v2",
+  "description": "OpenCode 2 : .opencode/{skills,agents,commands}, permissions en liste ordonnée.",
+  "paths": {
+    "skills": ".opencode/skills/{name}/SKILL.md",
+    "agents": ".opencode/agents/{name}.md",
+    "commands": ".opencode/commands/{name}.md",
+    "docs": "docs/agent-kit"
+  },
+  "frontmatter": {
+    "skills": ["name", "description"],
+    "agents": ["description", "mode"],
+    "commands": ["description"]
+  },
+  "access": {
+    "read-only": {
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "webfetch", "resource": "*", "effect": "deny" }
+      ]
+    }
+  }
+}

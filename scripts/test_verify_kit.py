@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import json
 import re
 import shutil
 import tempfile
@@ -110,12 +111,34 @@ class KitFixture(unittest.TestCase):
         docs.mkdir(parents=True)
         (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
 
+        targets = self.root / verify_kit.TARGETS_ROOT
+        targets.mkdir()
+        (targets / "test.json").write_text(
+            json.dumps(
+                {
+                    "name": "test",
+                    "paths": {
+                        "skills": ".opencode/skill/{name}/SKILL.md",
+                        "agents": ".opencode/agent/{name}.md",
+                        "commands": ".opencode/command/{name}.md",
+                        "docs": verify_kit.DOCS_ROOT,
+                    },
+                    "frontmatter": {
+                        "skills": ["name", "description"],
+                        "agents": ["description", "mode"],
+                        "commands": ["description"],
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+
         for book in verify_kit.EXPECTED_BOOKS:
             (docs / book).mkdir()
             self.reindex(book)
 
         for skill in verify_kit.EXPECTED_SKILLS:
-            folder = self.root / ".opencode" / "skill" / skill
+            folder = self.root / "skills" / skill
             folder.mkdir(parents=True)
             if skill in verify_kit.IMPORTED_SKILLS:
                 (folder / "SKILL.md").write_text(
@@ -134,7 +157,7 @@ class KitFixture(unittest.TestCase):
             )
 
         for agent in verify_kit.EXPECTED_AGENTS:
-            path = self.root / ".opencode" / "agent" / f"{agent}.md"
+            path = self.root / "agents" / f"{agent}.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(
                 f"---\nname: {agent}\ndescription: {DESCRIPTION}\nmode: primary\n---\n",
@@ -142,7 +165,7 @@ class KitFixture(unittest.TestCase):
             )
 
         for command in verify_kit.EXPECTED_COMMANDS:
-            path = self.root / ".opencode" / "command" / f"{command}.md"
+            path = self.root / "commands" / f"{command}.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(f"---\ndescription: {DESCRIPTION}\n---\n", encoding="utf-8")
 
@@ -202,63 +225,107 @@ class TestIndex(KitFixture):
 
 class TestFrontmatter(KitFixture):
     def test_rejects_skill_name_not_matching_folder(self) -> None:
-        (self.root / ".opencode/skill/clean-code/SKILL.md").write_text(
+        (self.root / "skills/clean-code/SKILL.md").write_text(
             f"---\nname: clean-codex\ndescription: {DESCRIPTION}\n---\n"
             "Référence complète : voir les documents du kit.\n",
             encoding="utf-8",
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/skill/clean-code/SKILL.md : "
+            "[frontmatter] skills/clean-code/SKILL.md : "
             "name « clean-codex » != dossier « clean-code »"
         )
 
     def test_rejects_short_skill_description(self) -> None:
-        (self.root / ".opencode/skill/clean-code/SKILL.md").write_text(
+        (self.root / "skills/clean-code/SKILL.md").write_text(
             "---\nname: clean-code\ndescription: Trop courte.\n---\n"
             "Référence complète : voir les documents du kit.\n",
             encoding="utf-8",
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/skill/clean-code/SKILL.md : "
+            "[frontmatter] skills/clean-code/SKILL.md : "
             "description absente ou trop courte pour déclencher le skill"
         )
 
     def test_rejects_invalid_agent_mode(self) -> None:
-        (self.root / ".opencode/agent/domain-modeler.md").write_text(
+        (self.root / "agents/domain-modeler.md").write_text(
             f"---\ndescription: {DESCRIPTION}\nmode: sometimes\n---\n", encoding="utf-8"
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/agent/domain-modeler.md : mode « sometimes » invalide"
+            "[frontmatter] agents/domain-modeler.md : mode « sometimes » invalide"
         )
 
     def test_rejects_command_without_description(self) -> None:
-        (self.root / ".opencode/command/refine-us.md").write_text(
+        (self.root / "commands/refine-us.md").write_text(
             "---\nname: refine-us\n---\n", encoding="utf-8"
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/command/refine-us.md : description absente ou trop courte"
+            "[frontmatter] commands/refine-us.md : description absente ou trop courte"
         )
 
     def test_rejects_short_command_description(self) -> None:
-        (self.root / ".opencode/command/refine-us.md").write_text(
+        (self.root / "commands/refine-us.md").write_text(
             "---\ndescription: Trop courte.\n---\n", encoding="utf-8"
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/command/refine-us.md : description absente ou trop courte"
+            "[frontmatter] commands/refine-us.md : description absente ou trop courte"
         )
 
     def test_rejects_command_without_frontmatter(self) -> None:
-        (self.root / ".opencode/command/refine-us.md").write_text(
+        (self.root / "commands/refine-us.md").write_text(
             "Pas de frontmatter.\n", encoding="utf-8"
         )
 
         self.assert_rejected(
-            "[frontmatter] .opencode/command/refine-us.md : frontmatter absent ou non fermé"
+            "[frontmatter] commands/refine-us.md : frontmatter absent ou non fermé"
+        )
+
+
+class TestCanonicalPurity(KitFixture):
+    """La source ne porte aucun champ d'hôte : la projection reste une projection."""
+
+    def test_rejects_a_host_field_in_a_source_agent(self) -> None:
+        (self.root / "agents/code-reviewer.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nmode: subagent\npermission:\n  edit: deny\n---\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[frontmatter] agents/code-reviewer.md : "
+            "champ d'hôte « permission » dans la source canonique"
+        )
+
+    def test_rejects_an_unknown_access_capability(self) -> None:
+        (self.root / "agents/domain-modeler.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nmode: primary\naccess: write-anywhere\n---\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[frontmatter] agents/domain-modeler.md : access « write-anywhere » inconnu"
+        )
+
+
+class TestTargets(KitFixture):
+    """Une cible sans manifeste valide rendrait le build silencieusement vide."""
+
+    def test_rejects_a_kit_without_any_target(self) -> None:
+        shutil.rmtree(self.root / verify_kit.TARGETS_ROOT)
+
+        self.assert_rejected(f"[cibles] aucun manifeste dans {verify_kit.TARGETS_ROOT}/")
+
+    def test_rejects_a_target_without_a_docs_path(self) -> None:
+        path = self.root / verify_kit.TARGETS_ROOT / "test.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        del data["paths"]["docs"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+        self.assert_rejected(
+            f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : chemin « docs » absent"
         )
 
 
@@ -283,7 +350,7 @@ class TestDocsLayout(KitFixture):
     """Les docs vivent sous `docs/agent-kit/`, comme dans un projet hôte."""
 
     def test_accepts_a_reference_to_docs_under_agent_kit(self) -> None:
-        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path = self.root / "skills/clean-code/SKILL.md"
         path.write_text(
             f"---\nname: clean-code\ndescription: {DESCRIPTION}\n---\n"
             "Référence complète : `docs/agent-kit/tdd/`.\n",
@@ -293,7 +360,7 @@ class TestDocsLayout(KitFixture):
         self.assertEqual(0, self.run_kit().status)
 
     def test_rejects_an_unresolved_reference_under_agent_kit(self) -> None:
-        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path = self.root / "skills/clean-code/SKILL.md"
         path.write_text(
             f"---\nname: clean-code\ndescription: {DESCRIPTION}\n---\n"
             "Référence complète : `docs/agent-kit/absent/`.\n",
@@ -301,19 +368,19 @@ class TestDocsLayout(KitFixture):
         )
 
         self.assert_rejected(
-            "[référence] .opencode/skill/clean-code/SKILL.md : « docs/agent-kit/absent/ » ne résout pas"
+            "[référence] skills/clean-code/SKILL.md : « docs/agent-kit/absent/ » ne résout pas"
         )
 
 
 class TestDelegations(KitFixture):
     def test_rejects_unknown_delegation(self) -> None:
-        path = self.root / ".opencode/skill/clean-code/SKILL.md"
+        path = self.root / "skills/clean-code/SKILL.md"
         path.write_text(
             path.read_text(encoding="utf-8") + "Déléguer à `ddd-ghost`.\n", encoding="utf-8"
         )
 
         self.assert_rejected(
-            "[délégation] .opencode/skill/clean-code/SKILL.md : "
+            "[délégation] skills/clean-code/SKILL.md : "
             "« ddd-ghost » n'existe pas dans le kit"
         )
 
@@ -325,11 +392,11 @@ class TestAgentSkills(KitFixture):
             "| `tdd-pair` | primary | Boucle | `tdd-by-example` |\n",
             encoding="utf-8",
         )
-        path = self.root / ".opencode/agent/tdd-pair.md"
+        path = self.root / "agents/tdd-pair.md"
         path.write_text(path.read_text(encoding="utf-8") + "Charge `clean-code`.\n", encoding="utf-8")
 
         self.assert_rejected(
-            "[agents] .opencode/agent/tdd-pair.md charge « clean-code » "
+            "[agents] agents/tdd-pair.md charge « clean-code » "
             "mais le README ne le déclare pas dans « Les agents »"
         )
 
@@ -339,7 +406,7 @@ class TestAgentSkills(KitFixture):
             "| `code-reviewer` | subagent | Relit | `ddd-*` |\n",
             encoding="utf-8",
         )
-        path = self.root / ".opencode/agent/code-reviewer.md"
+        path = self.root / "agents/code-reviewer.md"
         path.write_text(path.read_text(encoding="utf-8") + "Charge `ddd-tactical`.\n", encoding="utf-8")
 
         run = self.run_kit()
@@ -358,16 +425,16 @@ class TestImportedSkills(KitFixture):
 
     def test_rejects_imported_skill_without_upstream_file(self) -> None:
         skill = self.imported_skill()
-        (self.root / f".opencode/skill/{skill}/UPSTREAM.md").unlink()
+        (self.root / f"skills/{skill}/UPSTREAM.md").unlink()
 
         self.assert_rejected(
-            f"[structure] .opencode/skill/{skill}/UPSTREAM.md "
+            f"[structure] skills/{skill}/UPSTREAM.md "
             "manquant (provenance obligatoire pour un skill importé)"
         )
 
     def test_rejects_imported_skill_that_does_not_name_its_source(self) -> None:
         skill = self.imported_skill()
-        path = self.root / f".opencode/skill/{skill}/SKILL.md"
+        path = self.root / f"skills/{skill}/SKILL.md"
         path.write_text(
             f"---\nname: {skill}\ndescription: {DESCRIPTION}\n---\n"
             "Voir UPSTREAM.md.\n",
@@ -375,7 +442,7 @@ class TestImportedSkills(KitFixture):
         )
 
         self.assert_rejected(
-            f"[import] .opencode/skill/{skill}/SKILL.md : "
+            f"[import] skills/{skill}/SKILL.md : "
             "ne nomme pas la source amont"
         )
 
@@ -415,7 +482,7 @@ class TestRegistries(KitFixture):
 
 class TestStructure(KitFixture):
     def test_rejects_missing_skill(self) -> None:
-        shutil.rmtree(self.root / ".opencode/skill/clean-code")
+        shutil.rmtree(self.root / "skills/clean-code")
 
         self.assert_rejected("[structure] skill attendu mais absent : clean-code")
 
@@ -448,6 +515,7 @@ class TestAcceptedKit(KitFixture):
             "références",
             "index",
             "délégations",
+            "cibles",
             "agents",
         ):
             self.assertIn(f"  ok    {label}", run.output)
