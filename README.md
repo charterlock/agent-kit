@@ -26,7 +26,8 @@ agent-kit/
 │       ├── legacy-code/  # Working Effectively with Legacy Code (tranche)
 │       ├── resilience/   # Release It! (Michael T. Nygard)
 │       ├── continuous-discovery/ # Continuous Discovery Habits (tranche)
-│       └── jtbd/         # Jobs to be Done (Ulwick, tranche)
+│       ├── jtbd/         # Jobs to be Done (Ulwick, tranche)
+│       └── impact-mapping/ # Impact Mapping (Gojko Adzic)
 ├── scripts/
 │   ├── verify-kit.py # garde-fou : structure, chemins, index, pagination
 │   └── test_verify_kit.py # les tests du garde-fou (fixtures en dossier temporaire)
@@ -59,7 +60,7 @@ agent-kit/
     │   ├── mapping-jobs/       # job map, huit étapes, énoncés d'outcome
     │   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot
     │   ├── mapping-opportunities/   # espace des opportunités, arbre
-    │   └── mapping-desired-behavior-impacts/      # comportements observables, classés (importé)
+    │   └── impact-mapping/     # objectif → acteurs → impacts → livrables
     ├── agent/
     │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
     │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
@@ -76,8 +77,6 @@ Chaque livre produit deux artefacts ; le kit y ajoute des agents de rôle et des
 3. **des agents de rôle** (`.opencode/agent/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
 4. **des commandes** (`.opencode/command/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
 
-Un skill fait exception : il est **importé** d'un corpus externe (voir « Skills importés »), sans digest dans `docs/agent-kit/`. Sa provenance tient dans un `UPSTREAM.md` voisin.
-
 ## Installation
 
 Le kit suit la convention d'OpenCode : les skills vivent dans `.opencode/skill/<nom>/SKILL.md`, les agents dans `.opencode/agent/<nom>.md`.
@@ -89,13 +88,24 @@ cp -R agent-kit/.opencode/* .opencode/
 mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
 ```
 
-Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix-sept dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
+Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix-huit dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
 **Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin du kit **et** celui du projet installé — le kit mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
 
 **Vérification** : skills et agents sont de simples fichiers Markdown avec un frontmatter YAML — `name`, `description` pour les skills ; `description`, `mode` pour les agents. Seul `code-reviewer` porte un bloc `permission`, parce que le read-only est son rôle et non une politique locale. Aucune dépendance, aucun build.
+
+## Utiliser le kit
+
+| Besoin | Point d'entrée |
+|---|---|
+| Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
+| Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
+| Confier un rôle complet | `.opencode/agent/<nom>.md` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
+| Dérouler une étape nommée | `.opencode/command/<nom>.md` : `/refine-us`, `/us-from-spec` |
+
+Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
 ## Vérifier le kit
 
@@ -117,6 +127,7 @@ Le script n'a aucune dépendance et vérifie dix choses :
 | **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
 | **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
 | **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
+| **imports** | un skill importé sans `UPSTREAM.md` ou sans source amont, cas prévu mais non utilisé |
 | **provenance** | un README qui déclare moins ou plus de sources que le kit ne compte de livres |
 
 Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
@@ -144,8 +155,9 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 | *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Livré** — tranche : ch. 3, 5-10 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
+| *Impact Mapping* | Gojko Adzic | `docs/agent-kit/impact-mapping/` (8 fichiers) | `impact-mapping` | — | **Livré** |
 
-**Périmètre** : dix livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : onze livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -160,7 +172,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Quelle opportunité travailler maintenant ? | `prioritizing-opportunities` |
 | Comment produire trois solutions candidates ? | `generating-solutions` |
 | Comment garder un contact client réel, chaque semaine ? | `conducting-weekly-customer-interviews` |
-| Quel comportement doit changer, chez quel acteur ? | `mapping-desired-behavior-impacts` |
+| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
 | Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
 | Comment changer la structure sans changer le comportement ? | `refactoring` |
 | Comment changer du code qui n'a **pas** de tests ? | `legacy-code` |
@@ -181,18 +193,6 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Faut-il un modèle objet, et comment persister sans coupler le domaine ? | `enterprise-persistence` |
 
 Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md).
-
-## Skills importés
-
-Un skill vient de [Hamster Skills](https://github.com/gethamster/skills) (licence MIT), pas d'un livre du kit. Il couvre une décision **produit** — traduire un objectif en comportements observables — qu'aucun livre du kit ne traite encore. Il porte un `UPSTREAM.md` qui nomme sa source et sa date de récupération ; le `SKILL.md` français en est une adaptation opérationnelle, pas une traduction littérale.
-
-**Remplacement presque terminé.** `continuous-discovery/` (ch. 3, 5-10) et `jtbd/` (ch. 1-2, 4, 8) couvrent désormais tout le périmètre produit sauf un skill. `conducting-weekly-customer-interviews`, `mapping-opportunities` et `defining-core-functional-jobs` sont passés au régime page-cité et leurs `UPSTREAM.md` ont été supprimés. Reste importé : `mapping-desired-behavior-impacts`, dont le livre d'Adzic n'est pas disponible.
-
-| Skill | Question | Méthode amont | Source |
-|---|---|---|---|
-| `mapping-desired-behavior-impacts` | Quel comportement doit changer, chez quel acteur, et comment l'observer ? | Impact Mapping (Adzic) | [Hamster](https://github.com/gethamster/skills) |
-
-**Il n'est pas au même régime de preuve que le reste du kit.** Les skills du kit citent des pages d'édition (`p. 76`), contrôlées par `verify-kit.py`. Celui-ci cite des pages web : on peut vérifier qu'une page affirme quelque chose, pas qu'un livre le dit à une page donnée. Ne pas le citer comme une source livresque.
 
 ## Les agents
 
@@ -246,6 +246,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Continuous Discovery Habits | Traduction zh-CN non officielle, marqueurs de page de l'édition PDF de 271 pages | Page du PDF d'origine ; **non revérifiée** contre l'édition anglaise |
 | Jobs to be Done | PDF de 202 pages, texte extractible | Page imprimée = page PDF |
 | The Scrum Guide | PDF de 14 pages (couverture + 13 pages imprimées), texte extractible | Page imprimée = page PDF − 1 (p. 1 = PDF 2) |
+| Impact Mapping | PDF Leanpub du 4 décembre 2014, 140 pages, figures absentes de l'extraction | Page imprimée = page PDF − 7 (p. 1 = PDF 8) |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
 
@@ -257,24 +258,24 @@ Les fichiers de référence sont téléchargés depuis des dépôts GitHub publi
 
 | Dépôt | Nature | Ce qui en vient | Verdict |
 |---|---|---|---|
-| [ivanarandac/Books](https://github.com/ivanarandac/Books) | 78 PDF, 758 Mo, un seul commit (2018), sans licence | **9 des 15 sources**, dont 7 fidèles à la pagination citée | retenu |
+| [ivanarandac/Books](https://github.com/ivanarandac/Books) | 78 PDF, 758 Mo, un seul commit (2018), sans licence | **9 des 14 sources**, dont 7 fidèles à la pagination citée | retenu |
 | [zhyhy/Awesome-CS-Books-Warehouse](https://github.com/zhyhy/Awesome-CS-Books-Warehouse) | 156 ebooks en Git LFS, 2,56 Go | IDDD (657 p., la source exacte du doc), *Refactoring* 2ᵉ éd., *DDIA*, *GoF* | retenu |
-| [gmoral/Books](https://github.com/gmoral/Books) | 31 fichiers (22 PDF, 9 EPUB), 340 Mo, sans licence | **les deux sources qui manquaient** : Cohn (291 p.) et *SAPI* 4ᵉ éd. (460 p.) — paginations identiques aux docs | retenu |
+| [gmoral/Books](https://github.com/gmoral/Books) | 31 fichiers (22 PDF, 9 EPUB), 340 Mo, sans licence | **Cohn (291 p.) et *SAPI* 4ᵉ éd. (460 p.)** — paginations identiques aux docs | retenu |
 | [sdcuike/Clean-Code-Collection-Books](https://github.com/sdcuike/Clean-Code-Collection-Books) | 36 ebooks, 269 Mo, sans licence | Feathers, *Working Effectively with Legacy Code* (458 p., texte) et *Designing Software Architectures* (Cervantes & Kazman), la source d'ADD | retenu |
 | [sugarac/JS-Books](https://github.com/sugarac/JS-Books) | 40 ebooks, 233 Mo, sans licence | le même Feathers, texte identique, fichier plus lourd (6,9 Mo contre 3,3) | doublon |
 | [Jessinra/READING-general-programming-books](https://github.com/Jessinra/READING-general-programming-books) | 63 ebooks, 436 Mo, sans licence | le même Feathers en EPUB, plus *Implementation Patterns* (Beck) et *Re-Engineering Legacy Software* | doublon |
 | [GunterMueller](https://github.com/GunterMueller?tab=repositories) | 671 dépôts, 55,9 Go — archive de rétro-informatique (Oberon, Prolog, compilateurs de Wirth) | rien : ses 7 collections de livres sont des forks d'`ivanarandac` | écarté |
-| [wx-chevalier/Awesome-Books-Notes](https://github.com/wx-chevalier/Awesome-Books-Notes) | 101 notes en chinois, aucun fichier | rien : catalogue bibliographique ; a seulement révélé Ousterhout et Patton | écarté |
+| [wx-chevalier/Awesome-Books-Notes](https://github.com/wx-chevalier/Awesome-Books-Notes) | 101 notes en chinois, aucun fichier | rien : catalogue bibliographique, sans fichiers | écarté |
 
-**Trois sources ne viennent pas de ces dépôts.** *Continuous Discovery Habits* vient de `MadebyNight/continuous-discovery-habits-zh-cn`, une traduction chinoise non officielle qui conserve les marqueurs de page de l'édition PDF ; *Jobs to be Done* vient d'un PDF récupéré sur `pdfcoffee.com`, sans dépôt ; *The Scrum Guide* vient du PDF officiel publié par les auteurs en novembre 2020 sous licence CC BY-SA 4.0. Les trois restent hors du dépôt git, comme les autres, et leur régime de preuve est déclaré dans le `00-index.md` correspondant.
+**Quatre sources ne viennent pas de ces dépôts.** *Continuous Discovery Habits* vient de `MadebyNight/continuous-discovery-habits-zh-cn`, une traduction chinoise non officielle qui conserve les marqueurs de page de l'édition PDF ; *Jobs to be Done* vient d'un PDF récupéré sur `pdfcoffee.com`, sans dépôt ; *The Scrum Guide* vient du PDF officiel publié par les auteurs en novembre 2020 sous licence CC BY-SA 4.0 ; *Impact Mapping* est la version Leanpub du 4 décembre 2014, fournie hors dépôt. Les quatre restent hors du dépôt git, comme les autres, et leur régime de preuve est déclaré dans le `00-index.md` correspondant.
 
-**Trois constats qui ont servi au kit.**
+**Trois constats de la recherche de sources.**
 
-1. **Un dépôt de livres n'est pas une source.** Quatorze fichiers sur dix-sept correspondent exactement au nombre de pages cité par le doc ; trois en diffèrent (l'édition publiée d'Evans au lieu du manuscrit de 2003, une pagination décalée pour *Clean Architecture*, et une traduction chinoise pour *Continuous Discovery Habits*). Sans vérifier ce nombre, une citation peut sembler juste et renvoyer au mauvais passage — et un fichier peut n'être qu'un extrait : le premier `Building Microservices.pdf` récupéré faisait 102 pages pour un livre qui en compte 473.
+1. **Un dépôt de livres n'est pas une source.** Quinze fichiers sur dix-huit correspondent exactement au nombre de pages cité par le doc ; trois en diffèrent (l'édition publiée d'Evans au lieu du manuscrit de 2003, une pagination décalée pour *Clean Architecture*, et une traduction chinoise pour *Continuous Discovery Habits*). Sans vérifier ce nombre, une citation peut sembler juste et renvoyer au mauvais passage — et un fichier peut n'être qu'un extrait : un `Building Microservices.pdf` de 102 pages pour un livre qui en compte 473 n'est pas une source.
 2. **Les collections de livres sont un petit monde.** Les sept « collections » de GunterMueller ont toutes `ivanarandac` pour parent. Et *Working Effectively with Legacy Code* apparaît dans trois dépôts indépendants (sugarac, sdcuike, Jessinra) : même texte, octets différents, 6,9 Mo contre 3,3 Mo pour le même contenu. Changer de profil ne change pas les livres, et dédoublonner demande de comparer le texte extrait — pas la taille du fichier.
 3. **Les notes ne remplacent pas les livres.** Le dépôt de wx-chevalier est utile comme bibliographie (convention `{année}~{auteur}~《titre》`), pas comme source : pas de pagination, pas d'édition, et des notes d'inégale qualité (72 caractères pour SRE, 193 000 pour DDIA).
 
-**Aucun doc du kit n'est plus sans source** : les dix-sept livres du périmètre ont leur fichier. Trois candidats restent hors kit, faute d'exemplaire :
+**Chaque livre du périmètre a son fichier source.** Trois candidats restent hors kit, faute d'exemplaire :
 
 | Livre | Doc concerné | Statut |
 |---|---|---|
@@ -292,14 +293,13 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 
 | Priorité | Livre | Édition | Ce qu'il débloque |
 |---|---|---|---|
-| 1 | *Impact Mapping* | Gojko Adzic, Provoking Thoughts, 2012 | Supprime le dernier skill importé (`mapping-desired-behavior-impacts`) ; ~90 pages |
-| 2 | *Escaping the Build Trap* | Melissa Perri, O'Reilly, 2018 | Pourquoi la demande est fausse : ce qu'aucun livre du kit ne dit. Ouvre le kit PM |
-| 3 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
-| 4 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
-| 5 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
-| 6 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
-| 7 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
-| 8 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
+| 1 | *Escaping the Build Trap* | Melissa Perri, O'Reilly, 2018 | Pourquoi la demande est fausse : ce qu'aucun livre du kit ne dit. Ouvre le kit PM |
+| 2 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
+| 3 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
+| 4 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
+| 5 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
+| 6 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
+| 7 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
 
 **Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
 

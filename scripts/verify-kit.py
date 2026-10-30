@@ -40,6 +40,7 @@ EXPECTED_SKILLS = {
     "enterprise-persistence",
     "framing-outcomes",
     "generating-solutions",
+    "impact-mapping",
     "legacy-code",
     "mapping-jobs",
     "outside-in-tdd",
@@ -56,9 +57,9 @@ EXPECTED_SKILLS = {
 
 # Skills importés d'un corpus externe (Hamster Skills, MIT). Ils n'ont pas de digest
 # dans `docs/agent-kit/` : leur provenance est `UPSTREAM.md`, qui pointe la source web.
-IMPORTED_SKILLS = {
-    "mapping-desired-behavior-impacts",
-}
+# Le kit n'en contient aucun : chaque skill est adossé à un livre paginé. Le contrôle
+# reste disponible pour un skill repris tel quel.
+IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
 EXPECTED_COMMANDS = {"refine-us", "us-from-spec"}
@@ -70,6 +71,7 @@ EXPECTED_BOOKS = {
     "ddd",
     "goos",
     "iddd",
+    "impact-mapping",
     "jtbd",
     "legacy-code",
     "poeaa",
@@ -115,10 +117,11 @@ CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
-    r"framing-outcomes|code-reviewer|domain-modeler|tdd-pair)`"
+    r"framing-outcomes|impact-mapping|code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"
+# Section optionnelle du README, présente seulement si le kit contient un skill importé.
 README_IMPORTED = "## Skills importés"
 MAP_OWNERS = "## Qui possède quoi"
 ANY_BACKTICKED = re.compile(r"`([a-z][a-z0-9*-]*)`")

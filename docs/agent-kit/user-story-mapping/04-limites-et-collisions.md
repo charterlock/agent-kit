@@ -24,7 +24,7 @@ Et **une interdiction** : ne pas découper d'avance tout ce qui n'entre pas dans
 | Cette story est-elle prête ? | `user-stories` | INVEST, readiness et les smells de Cohn sont des critères de qualité ; Patton ne les donne pas |
 | Faut-il poursuivre cette opportunité ? | `mapping-opportunities` / `prioritizing-opportunities` | Patton dit « go-forward or trash » (p. 144) sans méthode de comparaison |
 | Quel résultat mesurer, et comment ? | `framing-outcomes` | Patton dit « use metrics » (p. 154) sans nommer de métrique |
-| Quel comportement doit changer chez quel acteur ? | `mapping-desired-behavior-impacts` | Patton affirme que derrière un outcome il y a un comportement (p. 30), sans méthode d'impact mapping |
+| Quel comportement doit changer chez quel acteur ? | `impact-mapping` | Patton affirme que derrière un outcome il y a un comportement (p. 30), sans méthode d'impact mapping |
 | Quel scénario complet, avec quelles branches ? | `use-cases` | Patton cite les *three amigos* (p. 159) ; Cockburn possède le scénario et ses extensions |
 | Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` | Le *walking skeleton* de Patton (p. 55) est fonctionnel, pas un test d'acceptation |
 | Comment écrire le prochain test ? | `tdd-by-example` | Aucun contenu de cycle rouge/vert |

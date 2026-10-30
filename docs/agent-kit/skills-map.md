@@ -25,7 +25,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `generating-solutions` | Comment produire **trois candidates** comparables ? | 15 à 20 idées, idéation seule puis partage, filtrage avant vote, vote par points, champions, refus du brainstorming collectif | choix de l'opportunité → `prioritizing-opportunities` ; hypothèses et tests → hors kit (ch. 9-10) |
 | `defining-core-functional-jobs` | Quel **travail** le client cherche-t-il à accomplir ? | trois exécutants, job fonctionnel, six types de besoins, format verbe + objet + contexte, refus du job trop étroit ou trop large | job map et outcomes → `mapping-jobs` ; résultat produit → `framing-outcomes` ; découpe en stories → `user-stories` |
 | `mapping-jobs` | Comment décomposer ce travail en **outcomes mesurables** ? | job map en huit étapes, vue des besoins, structure direction + métrique + objet + contexte, 50-150 outcomes, actif durable | formulation du job → `defining-core-functional-jobs` ; priorisation par opportunité → hors kit |
-| `mapping-desired-behavior-impacts` | Quel **comportement** doit changer, chez quel acteur, et comment l'observer ? | impacts aidants et bloquants, classement, fourchette | livrables → `user-stories` ; hypothèses à tester → `mapping-opportunities` |
+| `impact-mapping` | Quel **impact** doit changer, chez quel acteur, par quel livrable ? | objectif de jalon SMART et mesuré, acteurs primaires/secondaires/hors scène, impacts aidants et bloquants, livrables comme options, budget d'apprentissage, critère d'arrêt, erreurs nommées (Jumper, Astronaut…) | choix du résultat → `framing-outcomes` ; test d'hypothèse → `testing-assumptions` ; readiness → `user-stories` ; découpe → `story-slicing` ; scénario → `use-cases` ; redevabilités → `scrum` |
 | `use-cases` | Comment écrire ce comportement en **scénario complet** — à quel niveau, avec quelles branches ? | niveau de but (bleu, blanc, indigo), portée de conception, scénario nominal, extensions et réparation des échecs, liste acteur-but, tests de qualité | découpe et readiness → `user-stories` ; test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; interface → conception, hors exigences |
 | `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | découpe de la story → `user-stories` ; cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
 | `clean-architecture` | Dans quel sens doivent pointer les dépendances, et **où tracer une frontière** ? | Dependency Rule, composants, SOLID au niveau architecture, Humble Object, détails | SRP de classe → `clean-code` ; modèle/contextes → `ddd` ; couches DDD → `ddd-tactical` |
@@ -41,7 +41,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 ## Frontière produit / fabrication
 
-La découverte produit est désormais **sourcée par deux livres** (`docs/agent-kit/continuous-discovery/`, `docs/agent-kit/jtbd/`) plus un skill importé. La frontière ne sépare donc plus « importé » de « kit » : elle sépare **décider quoi construire** de **construire et le prouver**.
+La décision produit est **sourcée par trois livres** (`docs/agent-kit/continuous-discovery/`, `docs/agent-kit/jtbd/`, `docs/agent-kit/impact-mapping/`). La frontière sépare **décider quoi construire** de **construire et le prouver**.
 
 | La question posée | Autorité |
 |---|---|
@@ -50,7 +50,7 @@ La découverte produit est désormais **sourcée par deux livres** (`docs/agent-
 | Comment structurer l'espace des opportunités ? | `mapping-opportunities` |
 | Quelle opportunité travailler maintenant, et avec quelles solutions ? | `prioritizing-opportunities` puis `generating-solutions` |
 | Quelle hypothèse risque le plus, et quel est le plus petit test ? | `testing-assumptions` |
-| Quel comportement doit changer, chez quel acteur, observé comment ? | `mapping-desired-behavior-impacts` (importé) |
+| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` puis `story-slicing` |
 | Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
 | À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
@@ -62,7 +62,7 @@ La découverte produit est désormais **sourcée par deux livres** (`docs/agent-
 **Trois règles d'arbitrage.**
 
 1. **La valeur ne se prouve pas par la structure.** Un skill de découverte ne tranche jamais une question de découpe de code ; un skill de fabrication ne tranche jamais « faut-il construire ceci ».
-2. **Le régime de preuve diffère encore pour un skill.** Les skills de découverte citent des pages d'édition, comme le reste du kit ; `mapping-desired-behavior-impacts` cite des pages web. Ce dernier peut proposer une méthode, jamais établir un fait sur un livre.
+2. **Tous les skills citent des pages d'un fichier source paginé.** Une règle sans source livresque n'a pas sa place dans un skill : elle serait invérifiable, donc indiscutable.
 3. **Un seul propriétaire par artefact.** Un PRD appartient à la découverte et à la décision du PO ; un backlog et ses scénarios appartiennent à `user-stories` et `use-cases`. Aucun artefact n'est co-produit par les deux familles.
 
 ## Les frontières chaudes — et l'arbitrage
@@ -75,6 +75,10 @@ La découverte produit est désormais **sourcée par deux livres** (`docs/agent-
 | **Opportunité** | `mapping-opportunities`, `prioritizing-opportunities`, `story-slicing` | Patton emploie « opportunity » pour un lot de travail candidat ; Torres pour un besoin non résolu. | `mapping-opportunities` possède la structure de l'espace des besoins ; `prioritizing-opportunities` choisit la branche ; `story-slicing` reçoit une opportunité **déjà choisie** et la découpe. |
 | **Walking skeleton** | `story-slicing`, `outside-in-tdd` | Le même mot désigne deux preuves différentes. | `story-slicing` possède la tranche **planifiée** qui expose un risque technique (Patton p. 55) ; `outside-in-tdd` possède le squelette **testé** qui prouve que la fonctionnalité est branchée (GOOS). Un squelette fonctionnel n'est pas un test d'acceptation. |
 | **Test d'hypothèse et test d'acceptation** | `testing-assumptions`, `outside-in-tdd` | Deux « tests » qui ne prouvent pas la même chose. | `testing-assumptions` mesure un **comportement humain ou un fait de marché avant de construire**, avec un seuil en personnes ; `outside-in-tdd` prouve qu'un **code construit** fait ce qui a été promis, en rouge puis vert. Un test d'acceptation vert ne valide aucune hypothèse produit ; un test d'hypothèse ne remplace aucun test logiciel. |
+| **Carte d'impact et carte d'hypothèses** | `impact-mapping`, `testing-assumptions` | Les deux parlent d'hypothèses et de mesures. | `impact-mapping` possède la **chaîne causale** objectif → acteurs → impacts → livrables : chaque trait est une hypothèse, et le budget d'apprentissage borne l'expérimentation (p. 40, 97). `testing-assumptions` possède la **priorisation du risque** et la conception du plus petit test avec son seuil. Une carte d'impact n'est pas un plan de test ; un test n'est pas une justification de livrable. |
+| **Goal, outcome, impact** | `framing-outcomes`, `impact-mapping` | Trois mots qui se traduisent mal l'un par l'autre. | `framing-outcomes` choisit le résultat business ou produit à poursuivre et négocie sa mesure ; `impact-mapping` possède le **goal de jalon** (résultat business, p. 18-20) et l'**impact** (changement de comportement d'un acteur, p. 24-26). Le *product outcome* de Torres ressemble à un impact d'Adzic ; le goal d'Adzic est un résultat business, pas un outcome. |
+| **Livrable, story, tranche** | `impact-mapping`, `user-stories`, `story-slicing` | Le niveau 3 ressemble à un backlog. | `impact-mapping` possède le **livrable optionnel** de haut niveau et son test d'appartenance (p. 28, 66) ; `user-stories` possède le format et la readiness d'une story ; `story-slicing` possède le geste de découpe. Un livrable cartographié n'est ni une story prête ni une tranche livrable. |
+| **Acteur et exécutant du job** | `impact-mapping`, `defining-core-functional-jobs` | Adzic cite Ulwick au niveau « How? ». | `defining-core-functional-jobs` possède le **travail** que le client cherche à accomplir, indépendant d'un acteur ; `impact-mapping` possède le **changement de comportement d'un acteur nommé** vers un objectif de jalon (p. 21-25). Un job n'est pas un acteur, et un outcome de job n'est pas un impact de carte. |
 | **Niveau de but et découpe** | `user-stories`, `use-cases` | Découper une story et choisir un niveau de but se ressemblent. | `user-stories` découpe un **lot de travail** (INVEST, slice the cake). `use-cases` choisit **l'altitude d'une description** (bleu, blanc, indigo) et refuse de mélanger deux buts dans un cas d'usage. Une story peut demander plusieurs cas d'usage ; un cas d'usage peut servir plusieurs stories. |
 | **TDD interne et TDD externe** | `tdd-by-example`, `outside-in-tdd` | Deux boucles, deux livres, un seul cycle apparent. | `outside-in-tdd` décide **par où entrer** (test d'acceptation, WALKING SKELETON) et **quand la fonctionnalité est finie** ; `tdd-by-example` décide **le prochain test unitaire** et la taille du pas. Ne pas fusionner : un test d'acceptation ne remplace pas un test unitaire (GOOS p. 40), et une Test List unitaire ne dit pas si la fonctionnalité est finie. |
 | **Qualité d'un test** | `clean-code`, `tdd-by-example`, `outside-in-tdd` | Trois grilles de lecture pour un même test. | Répartition stricte : `clean-code` juge le test **comme unité de code** (nom, taille, un concept, duplication, F.I.R.S.T., p. 121-133) ; `tdd-by-example` juge **le pas du cycle** (rouge d'abord, plus petit vert, duplication retirée) ; `outside-in-tdd` juge **la spécification d'une fonctionnalité** (acceptation, suites, diagnostic, critère de fin, GOOS ch. 21). Une seule grille par passe. |
@@ -96,6 +100,8 @@ La découverte produit est désormais **sourcée par deux livres** (`docs/agent-
 |---|---|
 | Cadrer un résultat produit avant de découvrir | `framing-outcomes` → `conducting-weekly-customer-interviews` → `mapping-opportunities` → `prioritizing-opportunities` → `generating-solutions` |
 | Mettre une solution à l'épreuve avant de la construire | `testing-assumptions` (hypothèses, carte, plus petit test) → `story-slicing` une fois le risque réduit |
+| Une roadmap est une liste de fonctionnalités | `framing-outcomes` si l'objectif manque → `impact-mapping` (acteurs, impacts, options) → `story-slicing` pour les tranches |
+| Cadrer un objectif business jusqu'aux livrables | `framing-outcomes` (résultat) → `impact-mapping` (chaîne objectif → impacts → livrables) → `testing-assumptions` (hypothèses) → `user-stories` puis `story-slicing` |
 | Partir du travail du client plutôt que d'une fonctionnalité | `defining-core-functional-jobs` → `mapping-jobs` → `framing-outcomes` |
 | Préparer une US avant le dev | `user-stories` (readiness) → `story-slicing` si elle est trop grosse → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` |
 | Cadrer un mandat Scrum (qui décide quoi) | `scrum` (redevabilités, artefacts) → `user-stories` (entrée du travail) → `story-slicing` (découpe) → `outside-in-tdd` (preuve) |
@@ -138,6 +144,7 @@ Les questions restantes sont nommées pour ne pas être comblées par invention.
 | **Tests d'hypothèses** | **Sourcé pour la méthode.** `testing-assumptions` (Torres ch. 9-10) couvre les cinq catégories, la carte des hypothèses, le pré-mortem, la simulation et les seuils en personnes. **Reste absent** : le catalogue exhaustif des types d'expériences — Torres renvoie à Klein et Bland — et tout seuil statistique, qu'elle laisse à la négociation (p. 197) | Générer les hypothèses, cartographier, tester petit, trianguler | Lire Klein, *UX for Lean Startups*, ou Bland, *Testing Business Ideas*, pour l'encyclopédie des expériences |
 | **Segmentation et quantification JTBD** | **Absent.** Ulwick conditionne la découverte à une recherche quantitative (p. 52-53) et fournit un algorithme d'opportunité (p. 191) | Ne pas prétendre que les outcomes suffisent à segmenter un marché | Digérer le chapitre 4 (sections IV et VIII) et le chapitre 6 |
 | **Mise à l'échelle Scrum** (SAFe, LeSS, Nexus) | **Absent, et volontairement.** Le Guide ne dit que répartir une équipe trop grande en équipes cohésives partageant le même Product Goal, backlog et PO (p. 5) | Ne pas appeler « Scrum » un framework commercial ; le guide ne le décrit pas | Un livre dédié, non retenu |
+| **Impact mapping hors jalon** | **Hors périmètre du livre.** Adzic exclut explicitement les projets en maintenance (p. 38) et ne propose que deux niveaux de cartes pour les grandes organisations : une carte de vision et une carte par jalon (p. 107-108) | Utiliser la carte pour un module produit ou un jalon, jamais pour du run | Un livre de gestion de portefeuille ou de delivery continue |
 
 Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 
@@ -158,7 +165,8 @@ Le kit préfère un trou nommé à une règle inventée : c'est la même règle 
 - Charger `framing-outcomes` pour découper une story : c'est `user-stories`. Charger `framing-outcomes` pour choisir une opportunité : c'est `prioritizing-opportunities`.
 - Charger `prioritizing-opportunities` pour structurer l'espace des opportunités : c'est `mapping-opportunities`. Charger `generating-solutions` pour choisir la branche : c'est `prioritizing-opportunities`.
 - Charger `defining-core-functional-jobs` pour écrire des outcomes : c'est `mapping-jobs`. Charger `mapping-jobs` pour formuler le job : c'est `defining-core-functional-jobs`.
-- Charger `mapping-desired-behavior-impacts` pour choisir un résultat : c'est `framing-outcomes` ou `prioritizing-opportunities`.
+- Charger `impact-mapping` pour choisir un résultat ou une stratégie : c'est `framing-outcomes`. Le charger pour tester une hypothèse : c'est `testing-assumptions`. Le charger pour écrire une story : c'est `user-stories`.
+- Charger `impact-mapping` sur un projet en maintenance : le livre l'exclut explicitement (p. 38).
 - Charger `architecture-practice` pour décider du sens d'une dépendance : c'est `clean-architecture`.
 - Appliquer les 66 heuristiques de `clean-code` comme une checklist de build : ce sont des signaux, pas des règles.
 - Fusionner les catalogues de smells de Fowler et de Martin : ils ne numérotent pas les mêmes choses.

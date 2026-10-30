@@ -123,7 +123,7 @@ Si le cas ne relève pas d'une découpe : le dire en une phrase et renvoyer au s
 | La story est-elle prête, au sens INVEST ? | `user-stories` |
 | Faut-il poursuivre cette opportunité ? | `prioritizing-opportunities` |
 | Quel résultat mesurer, et comment ? | `framing-outcomes` |
-| Quel comportement doit changer, chez quel acteur ? | `mapping-desired-behavior-impacts` |
+| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
 | Quel scénario complet, avec quelles extensions ? | `use-cases` |
 | Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` |
 | Quel test écrire maintenant ? | `tdd-by-example` |

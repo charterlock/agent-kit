@@ -39,7 +39,7 @@ Le remplacement du système de gestion de contenu est l'**output** — ce que l'
 
 > « Behind outcomes are specific behavior changes for specific people engaged in specific activities. » (p. 30)
 
-C'est la phrase qui relie Patton à `mapping-desired-behavior-impacts` et à `framing-outcomes` : un résultat sans acteur ni comportement observable n'est pas un résultat, c'est un slogan.
+C'est la phrase qui relie Patton à `impact-mapping` et à `framing-outcomes` : un résultat sans acteur ni comportement observable n'est pas un résultat, c'est un slogan.
 
 **Conséquence opérationnelle** : choisir un outcome oblige à abandonner des utilisateurs. Globo laisse dehors les amateurs de feuilletons et de sport (p. 30). Une tranche qui prétend servir tous les acteurs à la fois n'est pas une tranche.
 
