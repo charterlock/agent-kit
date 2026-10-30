@@ -58,7 +58,7 @@ Scénario 1 — <comportement>
 | Des scénarios marqués comme hypothèses | Refuser de coder tant qu'ils ne sont pas validés : une hypothèse n'est pas un critère |
 | Des puces vagues (« ça doit marcher ») | Refuser de coder : proposer les scénarios manquants et s'arrêter |
 | Rien | Proposer les scénarios (`/refine-us`), marqués comme hypothèses. Ne pas coder avant validation : ce serait décider du produit |
-| Une US trop grosse pour 5-10 scénarios | Le dire : proposer une découpe en tranches démontrables de bout en bout (`outside-in-tdd`), ou remonter au PO |
+| Une US trop grosse pour 5-10 scénarios | Le dire : proposer une découpe en tranches démontrables de bout en bout (`outside-in-tdd` pour le critère, `story-slicing` pour le geste), ou remonter au PO |
 
 Un scénario couvre **un** comportement observable, avec des valeurs concrètes, y compris les cas d'erreur. Un scénario qui enchaîne trois effets est un scénario cassé : le premier échec ne dira pas lequel a échoué.
 
@@ -156,7 +156,7 @@ Si une étape ne peut pas être faite — test non déterministe, dépendance no
 
 - **Le test révèle une frontière manquante** → `clean-architecture`, puis revenir au cycle.
 - **Le système n'est pas testé de bout en bout, ou le test d'acceptation est introuvable** → `outside-in-tdd` (WALKING SKELETON), puis revenir au cycle.
-- **La story n'est pas prête, ou elle est trop grosse** → `user-stories` (readiness, découpe), puis revenir au cycle.
+- **La story n'est pas prête, ou elle est trop grosse** → `user-stories` (readiness) puis `story-slicing` (découpe), puis revenir au cycle.
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.

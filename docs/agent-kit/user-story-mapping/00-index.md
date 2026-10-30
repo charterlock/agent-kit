@@ -12,10 +12,10 @@ Ce dossier couvre les chapitres qui traitent **la découpe du travail** — la s
 
 | Fichier | Chapitres | Pages | Contenu |
 |---|---|---|---|
-| [01-construire-moins.md](01-construire-moins.md) | 2-3 | 21-50 | « il y a toujours trop à faire », résultat contre fonctionnalité, les trois définitions du MVP, construire moins que le minimum |
-| [02-decouper-par-la-valeur.md](02-decouper-par-la-valeur.md) | 10-12 | 131-166 | gâteau et cupcakes, les trois tailles d'une story, cailloux, epics et thèmes, opportunity → discovery → delivery, ateliers, évaluation |
-| [03-petits-pas-et-juste-a-temps.md](03-petits-pas-et-juste-a-temps.md) | 4, 16-17 | 51-66, 217-246 | walking skeleton, budget de livraison, da Vinci, atelier de story, *split and thin*, Good-Better-Best, astéroïdes |
-| [04-limites-et-collisions.md](04-limites-et-collisions.md) | — | — | ce que le livre ne donne pas, collisions avec Cohn et Torres, dessein du skill |
+| `01-construire-moins.md` | 2-3 | 21-50 | « il y a toujours trop à faire », résultat contre fonctionnalité, les trois définitions du MVP, construire moins que le minimum |
+| `02-decouper-par-la-valeur.md` | 10-12 | 131-166 | gâteau et cupcakes, les trois tailles d'une story, cailloux, epics et thèmes, opportunity → discovery → delivery, ateliers, évaluation |
+| `03-petits-pas-et-juste-a-temps.md` | 4, 16-17 | 51-66, 217-246 | walking skeleton, budget de livraison, da Vinci, atelier de story, *split and thin*, Good-Better-Best, astéroïdes |
+| `04-limites-et-collisions.md` | — | — | ce que le livre ne donne pas, collisions avec Cohn et Torres, dessein du skill |
 
 **Chapitres écartés et pourquoi** : 1 et 5-9 (récit, *backbone*, cartes et conversations) décrivent la fabrication d'une carte, pas la découpe ; ils sont cités ponctuellement quand ils éclairent une règle. 13-15 (opportunités, discovery, apprentissage validé) recouvrent `mapping-opportunities`, `generating-solutions` et `conducting-weekly-customer-interviews` : les digérer ici créerait un second propriétaire. 18 (apprentissage en production) appartient à la mesure, hors kit.
 

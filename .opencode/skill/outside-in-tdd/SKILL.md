@@ -84,7 +84,7 @@ Le test d'acceptation **ne doit pas** connaître la base, le protocole, ni le fr
 - chaque tranche est un « end-to-end slice » à travers les parties concernées du système, pas une couche (p. 4) ;
 - une tranche est finie quand son acceptation est verte et sa liste vide (p. 41).
 
-Une découpe qui produit des tranches non démontrables de bout en bout n'est pas une découpe : c'est un plan de construction. Pour la **méthode** de découpe (story splitting), le kit n'a aucune source. Le dire, ne pas l'inventer.
+Une découpe qui produit des tranches non démontrables de bout en bout n'est pas une découpe : c'est un plan de construction. Pour la **méthode** de découpe (story splitting), charger `story-slicing` : il possède les gestes et leur moment ; ce skill ne garde que le critère de validité de GOOS.
 
 ## 5. Le design qui émerge
 

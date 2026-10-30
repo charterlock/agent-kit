@@ -7,7 +7,7 @@ description: Écrire les impacts d'une carte d'impact : changements observables 
 
 **Texte de référence** : `UPSTREAM.md` (Hamster, licence MIT). Ce fichier en est l'**adaptation opérationnelle française** : refus explicites, format de réponse et signaux d'alerte ajoutés au standard du kit. En cas de divergence, l'original fait foi.
 
-**Périmètre** : ce skill possède le **niveau « comment »** d'une carte d'impact : quels acteurs, quel changement de comportement, classé et borné. Il ne possède ni la définition de l'objectif, ni le choix des acteurs (`identifying-actors-and-stakeholders`), ni la production des livrables (`generating-deliverables-from-impacts`), ni les expériences de validation (`validating-assumptions-with-experiments`).
+**Périmètre** : ce skill possède le **niveau « comment »** d'une carte d'impact : quels acteurs, quel changement de comportement, classé et borné. Il ne possède ni la définition de l'objectif, ni le choix des acteurs ni la production des livrables ni les expériences de validation : ces trois derniers appartiennent à des skills **amont de Hamster**, non repris dans le kit (`identifying-actors-and-stakeholders`, `generating-deliverables-from-impacts`, `validating-assumptions-with-experiments`).
 
 ## 1. Règles dures
 

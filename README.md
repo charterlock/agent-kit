@@ -20,6 +20,7 @@ agent-kit/
 │       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │       ├── user-stories/ # User Stories Applied (Mike Cohn)
 │       ├── user-story-mapping/ # User Story Mapping (Patton, tranche)
+│       ├── scrum/        # The Scrum Guide (Schwaber & Sutherland)
 │       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
 │       ├── refactoring/  # Refactoring (Martin Fowler)
 │       ├── legacy-code/  # Working Effectively with Legacy Code (tranche)
@@ -44,6 +45,7 @@ agent-kit/
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
     │   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
+    │   ├── scrum/              # redevabilités, événements, artefacts, Definition of Done
     │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
@@ -86,7 +88,7 @@ cp -R agent-kit/.opencode/* .opencode/
 mkdir -p docs && cp -R agent-kit/docs/agent-kit docs/
 ```
 
-Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses quinze dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
+Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses dix-sept dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
 
 **Comme dépôt personnel d'agents** : placer `.opencode/` à la racine du dépôt et `docs/agent-kit/` à côté. Les skills se déclenchent par leur `description` ; les agents se sélectionnent par leur nom.
 
@@ -129,6 +131,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
 | *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
 | *User Story Mapping* | Jeff Patton | `docs/agent-kit/user-story-mapping/` (5 fichiers) | `story-slicing` | — | **Livré** — tranche : ch. 2-4, 10-12, 16-17 |
+| *The Scrum Guide* | Ken Schwaber & Jeff Sutherland | `docs/agent-kit/scrum/` (5 fichiers) | `scrum` | — | **Livré** |
 | *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 fichiers) | `use-cases` | — | **Livré** |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
@@ -141,7 +144,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (6 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions` | — | **Livré** — tranche : ch. 3, 5-8 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
 
-**Périmètre** : neuf livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : dix livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -163,6 +166,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
+| À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 | Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
@@ -195,7 +199,7 @@ Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélecti
 | Agent | Mode | Rôle | Skills chargés |
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé | `tdd-by-example`, `outside-in-tdd`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical` |
+| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé | `tdd-by-example`, `outside-in-tdd`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
@@ -239,6 +243,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Release It! | PDF de 350 pages, 1<sup>re</sup> édition (2007) | Celle du fichier ; le corps est paginé comme le PDF |
 | Continuous Discovery Habits | Traduction zh-CN non officielle, marqueurs de page de l'édition PDF de 271 pages | Page du PDF d'origine ; **non revérifiée** contre l'édition anglaise |
 | Jobs to be Done | PDF de 202 pages, texte extractible | Page imprimée = page PDF |
+| The Scrum Guide | PDF de 14 pages (couverture + 13 pages imprimées), texte extractible | Page imprimée = page PDF − 1 (p. 1 = PDF 2) |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
 
@@ -259,15 +264,15 @@ Les fichiers de référence sont téléchargés depuis des dépôts GitHub publi
 | [GunterMueller](https://github.com/GunterMueller?tab=repositories) | 671 dépôts, 55,9 Go — archive de rétro-informatique (Oberon, Prolog, compilateurs de Wirth) | rien : ses 7 collections de livres sont des forks d'`ivanarandac` | écarté |
 | [wx-chevalier/Awesome-Books-Notes](https://github.com/wx-chevalier/Awesome-Books-Notes) | 101 notes en chinois, aucun fichier | rien : catalogue bibliographique ; a seulement révélé Ousterhout et Patton | écarté |
 
-**Deux sources ne viennent pas de ces dépôts.** *Continuous Discovery Habits* vient de `MadebyNight/continuous-discovery-habits-zh-cn`, une traduction chinoise non officielle qui conserve les marqueurs de page de l'édition PDF ; *Jobs to be Done* vient d'un PDF récupéré sur `pdfcoffee.com`, sans dépôt. Les deux restent hors du dépôt git, comme les autres, et leur régime de preuve est déclaré dans le `00-index.md` correspondant.
+**Trois sources ne viennent pas de ces dépôts.** *Continuous Discovery Habits* vient de `MadebyNight/continuous-discovery-habits-zh-cn`, une traduction chinoise non officielle qui conserve les marqueurs de page de l'édition PDF ; *Jobs to be Done* vient d'un PDF récupéré sur `pdfcoffee.com`, sans dépôt ; *The Scrum Guide* vient du PDF officiel publié par les auteurs en novembre 2020 sous licence CC BY-SA 4.0. Les trois restent hors du dépôt git, comme les autres, et leur régime de preuve est déclaré dans le `00-index.md` correspondant.
 
 **Trois constats qui ont servi au kit.**
 
-1. **Un dépôt de livres n'est pas une source.** Douze fichiers sur quinze correspondent exactement au nombre de pages cité par le doc ; trois en diffèrent (l'édition publiée d'Evans au lieu du manuscrit de 2003, une pagination décalée pour *Clean Architecture*, et une traduction chinoise pour *Continuous Discovery Habits*). Sans vérifier ce nombre, une citation peut sembler juste et renvoyer au mauvais passage — et un fichier peut n'être qu'un extrait : le premier `Building Microservices.pdf` récupéré faisait 102 pages pour un livre qui en compte 473.
+1. **Un dépôt de livres n'est pas une source.** Quatorze fichiers sur dix-sept correspondent exactement au nombre de pages cité par le doc ; trois en diffèrent (l'édition publiée d'Evans au lieu du manuscrit de 2003, une pagination décalée pour *Clean Architecture*, et une traduction chinoise pour *Continuous Discovery Habits*). Sans vérifier ce nombre, une citation peut sembler juste et renvoyer au mauvais passage — et un fichier peut n'être qu'un extrait : le premier `Building Microservices.pdf` récupéré faisait 102 pages pour un livre qui en compte 473.
 2. **Les collections de livres sont un petit monde.** Les sept « collections » de GunterMueller ont toutes `ivanarandac` pour parent. Et *Working Effectively with Legacy Code* apparaît dans trois dépôts indépendants (sugarac, sdcuike, Jessinra) : même texte, octets différents, 6,9 Mo contre 3,3 Mo pour le même contenu. Changer de profil ne change pas les livres, et dédoublonner demande de comparer le texte extrait — pas la taille du fichier.
 3. **Les notes ne remplacent pas les livres.** Le dépôt de wx-chevalier est utile comme bibliographie (convention `{année}~{auteur}~《titre》`), pas comme source : pas de pagination, pas d'édition, et des notes d'inégale qualité (72 caractères pour SRE, 193 000 pour DDIA).
 
-**Aucun doc du kit n'est plus sans source** : les seize livres du périmètre ont leur fichier. Trois candidats restent hors kit, faute d'exemplaire :
+**Aucun doc du kit n'est plus sans source** : les dix-sept livres du périmètre ont leur fichier. Trois candidats restent hors kit, faute d'exemplaire :
 
 | Livre | Doc concerné | Statut |
 |---|---|---|
@@ -287,13 +292,12 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 |---|---|---|---|
 | 1 | *Impact Mapping* | Gojko Adzic, Provoking Thoughts, 2012 | Supprime le dernier skill importé (`mapping-desired-behavior-impacts`) ; ~90 pages |
 | 2 | *Escaping the Build Trap* | Melissa Perri, O'Reilly, 2018 | Pourquoi la demande est fausse : ce qu'aucun livre du kit ne dit. Ouvre le kit PM |
-| 3 | *The Scrum Guide* | Schwaber & Sutherland, novembre 2020 | Le seul texte qui définit la redevabilité du PO. 13 pages, gratuit — aucune raison de citer un résumé |
-| 4 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
-| 5 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
-| 6 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
-| 7 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
-| 8 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
-| 9 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
+| 3 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
+| 4 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
+| 5 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
+| 6 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
+| 7 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
+| 8 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
 
 **Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
 

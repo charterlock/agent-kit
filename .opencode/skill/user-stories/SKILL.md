@@ -85,6 +85,8 @@ Elle est prête ?
 
 **Ne pas découper** quand une tranche utile existe déjà : « although not ideal » (p. 76) suffit, tant que la tranche traverse le système.
 
+**Partage avec `story-slicing`** : ces quatre gestes sont ceux de Cohn. Le choix du geste parmi les quatre de Patton — outcome, critère d'acceptation, Good-Better-Best, walking skeleton fonctionnel — appartient à `story-slicing`. Une story prête peut être mal découpée ; une tranche bien découpée peut ne pas être prête.
+
 ## 6. Écrire — les règles du chapitre 7
 
 | Règle | Ce qu'elle interdit | Page |

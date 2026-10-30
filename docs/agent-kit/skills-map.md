@@ -15,8 +15,9 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 | `refactoring` | Comment changer la structure **sans changer le comportement** ? | smells de Fowler, mechanics, deux chapeaux, préservation, rythme des petits pas | quand écrire le test → `tdd-by-example` ; qualité unitaire → `clean-code` ; frontière architecturale → `clean-architecture` |
 | `legacy-code` | Comment changer du code **qui n'a pas de tests** ? | Edit and Pray vs Cover and Modify, sensing/separation, seams et enabling points, Sprout/Wrap, Preserve Signatures, characterization tests, effect sketches, pinch points, 24 techniques de cassage de dépendance | transformation sous filet → `refactoring` ; prochain test unitaire → `tdd-by-example` ; entrée en test-first → `outside-in-tdd` |
 | `tdd-by-example` | Quel test écrire **maintenant**, et comment rester rouge/vert ? | cycle, Test List, Fake It/Triangulate/Obvious, tailles de pas, doubles, fin de session | qualité d'un test existant → `clean-code` ; mechanics de refactoring → `refactoring` |
-| `user-stories` | Cette story est-elle **prête**, et faut-il la **découper** ? | trois aspects d'une story, INVEST, readiness, slice the cake, compound/complex stories, catalogue des smells de Cohn | test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; qualité du code → `clean-code` |
+| `user-stories` | Cette story est-elle **prête**, et faut-il la **découper** ? | trois aspects d'une story, INVEST, readiness, slice the cake, compound/complex stories, catalogue des smells de Cohn | test d'acceptation → `outside-in-tdd` ; geste de découpe → `story-slicing` ; cycle unitaire → `tdd-by-example` ; qualité du code → `clean-code` |
 | `story-slicing` | Ce travail est trop gros : **où et comment le couper** ? | coupe verticale, tranche par outcome, découpe par critère d'acceptation, Good-Better-Best, walking skeleton fonctionnel, découpe juste-à-temps | readiness → `user-stories` ; choix de l'opportunité → `prioritizing-opportunities` ; scénario et branches → `use-cases` ; test d'acceptation → `outside-in-tdd` |
+| `scrum` | À qui revient cette **décision**, et quel artefact ou événement la rend inspectable ? | trois redevabilités (Developers, Product Owner, Scrum Master), cinq événements et leurs timeboxes, trois artefacts et leurs engagements (Product Goal, Sprint Goal, DoD), immutabilité du cadre | readiness → `user-stories` ; découpe → `story-slicing` ; scénario → `use-cases` ; test d'acceptation → `outside-in-tdd` ; résultat produit → `framing-outcomes` ; architecture → `architecture-practice` |
 | `conducting-weekly-customer-interviews` | Comment garder un **contact client réel**, chaque semaine ? | cadence hebdomadaire, récit d'expérience vécue, snapshot | synthèse en arbre → `mapping-opportunities` ; travail visé → `defining-core-functional-jobs` |
 | `mapping-opportunities` | Comment **structurer l'espace des opportunités** ? | opportunité en besoin, relations parent/enfant/frère, indépendance des branches, inventaire en trois questions, juste assez de structure, anti-patterns | résultat poursuivi → `framing-outcomes` ; collecte des récits → `conducting-weekly-customer-interviews` ; priorisation → `prioritizing-opportunities` |
 | `prioritizing-opportunities` | Quelle **branche** travailler maintenant ? | une cible à la fois, comparaison entre sœurs, descente au nœud feuille, quatre facteurs, refus du scoring, décision réversible et timeboxée | structure de l'arbre → `mapping-opportunities` ; génération de solutions → `generating-solutions` ; tests → hors kit |
@@ -39,7 +40,7 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 ## Frontière produit / fabrication
 
-La découverte produit est désormais **sourcée par deux livres** (`continuous-discovery`, `jtbd`) plus un skill importé. La frontière ne sépare donc plus « importé » de « kit » : elle sépare **décider quoi construire** de **construire et le prouver**.
+La découverte produit est désormais **sourcée par deux livres** (`docs/agent-kit/continuous-discovery/`, `docs/agent-kit/jtbd/`) plus un skill importé. La frontière ne sépare donc plus « importé » de « kit » : elle sépare **décider quoi construire** de **construire et le prouver**.
 
 | La question posée | Autorité |
 |---|---|
@@ -50,6 +51,7 @@ La découverte produit est désormais **sourcée par deux livres** (`continuous-
 | Quel comportement doit changer, chez quel acteur, observé comment ? | `mapping-desired-behavior-impacts` (importé) |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` puis `story-slicing` |
 | Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
+| À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
 | Quel scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` |
 | Ce code est-il sain, et cette frontière est-elle au bon endroit ? | `clean-code`, `clean-architecture`, `refactoring` |
@@ -92,6 +94,7 @@ La découverte produit est désormais **sourcée par deux livres** (`continuous-
 | Cadrer un résultat produit avant de découvrir | `framing-outcomes` → `conducting-weekly-customer-interviews` → `mapping-opportunities` → `prioritizing-opportunities` → `generating-solutions` |
 | Partir du travail du client plutôt que d'une fonctionnalité | `defining-core-functional-jobs` → `mapping-jobs` → `framing-outcomes` |
 | Préparer une US avant le dev | `user-stories` (readiness) → `story-slicing` si elle est trop grosse → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` |
+| Cadrer un mandat Scrum (qui décide quoi) | `scrum` (redevabilités, artefacts) → `user-stories` (entrée du travail) → `story-slicing` (découpe) → `outside-in-tdd` (preuve) |
 | Écrire un scénario complet avec ses branches | `use-cases` (niveau, scénario nominal, extensions) → `outside-in-tdd` (test d'acceptation) |
 | Une spec écrite par couches, à transformer en comportements | `user-stories` (capacité, découpe verticale) → `use-cases` (scénario et branches) → `outside-in-tdd` |
 | Nouvelle fonctionnalité dans un domaine existant | `ddd` (si le modèle est en jeu) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` (boucle unitaire) → `clean-code` → `refactoring` (pour nettoyer) |
@@ -128,8 +131,9 @@ Les questions restantes sont nommées pour ne pas être comblées par invention.
 |---|---|---|---|
 | **Comment découper une US trop grosse** | **Sourcé, sans catalogue.** `story-slicing` (Patton, ch. 2-4, 10-12, 16-17) donne quatre gestes — par outcome, par critère d'acceptation, Good-Better-Best, walking skeleton fonctionnel — et un moment : l'atelier avec les builders. Cohn fournit le principe (`slice the cake`, p. 75-76) et quatre gestes différents (p. 24-27, 76). **Aucun des deux livres ne fournit de taxonomie numérotée** | Choisir un geste, vérifier que la tranche est verticale et évaluable seule (Patton p. 134-136, 151), puis la passer à `user-stories` pour la readiness | Rien à acheter : le trou restant est l'absence de catalogue, et un catalogue inventé serait pire qu'un trou nommé |
 | **BDD moderne** (three amigos, Given/When/Then standardisé) | Absent : Cohn date de 2004 et s'appuie sur FIT. Les tests d'acceptation existent, le rituel de collaboration non | Utiliser les tests d'acceptation de Cohn (p. 67-74) et de GOOS (p. 39) | Adzic, *Specification by Example* |
-| **Tests d'hypothèses** | **Absent.** Torres couvre l'identification et le test des hypothèses aux chapitres 9-10 (p. 164-208) ; rien n'est encore digéré | Utiliser les refus de `generating-solutions` (une solution n'est pas un choix) et le snapshot de `conducting-weekly-customer-interviews` | Digérer les chapitres 9-10, puis créer `testing-assumptions` |
+| **Tests d'hypothèses** | **Absent.** Torres couvre l'identification et le test des hypothèses aux chapitres 9-10 (p. 164-208) ; rien n'est encore digéré | Utiliser les refus de `generating-solutions` (une solution n'est pas un choix) et le snapshot de `conducting-weekly-customer-interviews` | Digérer les chapitres 9-10, puis créer un skill de test d'hypothèses |
 | **Segmentation et quantification JTBD** | **Absent.** Ulwick conditionne la découverte à une recherche quantitative (p. 52-53) et fournit un algorithme d'opportunité (p. 191) | Ne pas prétendre que les outcomes suffisent à segmenter un marché | Digérer le chapitre 4 (sections IV et VIII) et le chapitre 6 |
+| **Mise à l'échelle Scrum** (SAFe, LeSS, Nexus) | **Absent, et volontairement.** Le Guide ne dit que répartir une équipe trop grande en équipes cohésives partageant le même Product Goal, backlog et PO (p. 5) | Ne pas appeler « Scrum » un framework commercial ; le guide ne le décrit pas | Un livre dédié, non retenu |
 
 Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 
@@ -143,6 +147,8 @@ Le kit préfère un trou nommé à une règle inventée : c'est la même règle 
 - Charger `tdd-by-example` pour décider si un test existant est lisible : c'est `clean-code`.
 - Charger `use-cases` pour découper un backlog : c'est `user-stories`. Charger `use-cases` pour choisir la forme d'un test : c'est `outside-in-tdd`.
 - Charger `story-slicing` pour juger la readiness d'une story : c'est `user-stories`. Le charger pour choisir quelle opportunité travailler : c'est `prioritizing-opportunities`.
+- Charger `scrum` pour découper une story : c'est `user-stories` ou `story-slicing`. Le charger pour écrire un critère d'acceptation : c'est `outside-in-tdd`.
+- Charger `scrum` pour un plan de release, une vélocité ou des story points : le Guide ne les définit pas (p. 8, 10-11).
 - Découper une story par couche technique (écran / logique / base) en appelant cela des tranches : une tranche n'est pas évaluable, ce n'est pas une tranche (Patton p. 134-136).
 - Charger `framing-outcomes` pour découper une story : c'est `user-stories`. Charger `framing-outcomes` pour choisir une opportunité : c'est `prioritizing-opportunities`.
 - Charger `prioritizing-opportunities` pour structurer l'espace des opportunités : c'est `mapping-opportunities`. Charger `generating-solutions` pour choisir la branche : c'est `prioritizing-opportunities`.
