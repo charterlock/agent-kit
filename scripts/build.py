@@ -33,10 +33,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+# Les scripts ne forment pas un paquet : le module partagé vit à côté, et Python
+# ne l'ajoute pas au chemin quand le script est chargé par les tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kit_layout import DOCS_ROOT, TARGETS_ROOT  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 DIST = "dist"
-TARGETS = "targets"
-DOCS_ROOT = "docs/agent-kit"
 
 # Les artefacts canoniques, dans l'ordre de construction.
 SOURCES = (
@@ -149,9 +152,9 @@ def project(path: Path, target: dict, kind: str) -> str:
 
 
 def load_targets(root: Path) -> dict[str, dict]:
-    folder = root / TARGETS
+    folder = root / TARGETS_ROOT
     if not folder.is_dir():
-        raise BuildError(f"{TARGETS}/ absent : aucune cible à construire")
+        raise BuildError(f"{TARGETS_ROOT}/ absent : aucune cible à construire")
 
     targets: dict[str, dict] = {}
     for path in sorted(folder.glob("*.json")):
@@ -173,7 +176,7 @@ def load_targets(root: Path) -> dict[str, dict]:
         targets[data["name"]] = data
 
     if not targets:
-        raise BuildError(f"{TARGETS}/ ne contient aucun manifeste")
+        raise BuildError(f"{TARGETS_ROOT}/ ne contient aucun manifeste")
     return targets
 
 
@@ -325,7 +328,7 @@ def clean(root: Path = ROOT) -> None:
     if folder.is_dir():
         shutil.rmtree(folder)
     # Ne pas laisser une installation pointer vers une source supprimée.
-    for manifest in (root / TARGETS).glob("*.json") if (root / TARGETS).is_dir() else ():
+    for manifest in (root / TARGETS_ROOT).glob("*.json") if (root / TARGETS_ROOT).is_dir() else ():
         try:
             top = Path(json.loads(manifest.read_text(encoding="utf-8"))["paths"]["skills"]).parts[0]
         except (json.JSONDecodeError, KeyError, IndexError):

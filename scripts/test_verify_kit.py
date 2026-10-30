@@ -328,6 +328,26 @@ class TestTargets(KitFixture):
             f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : chemin « docs » absent"
         )
 
+    def test_rejects_a_manifest_the_readme_does_not_declare(self) -> None:
+        (self.root / "README.md").write_text(
+            "# Kit\n\n## Cibles et build\n\n| Cible | Skills |\n|---|---|\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[cibles] README.md : cible « test » absente du tableau « Cibles et build »"
+        )
+
+    def test_rejects_a_readme_target_without_a_manifest(self) -> None:
+        (self.root / "README.md").write_text(
+            "# Kit\n\n## Cibles et build\n\n| Cible | Skills |\n|---|---|\n"
+            "| `test` | x |\n| `fantome` | y |\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            f"[cibles] README.md : cible « fantome » déclarée sans manifeste dans {verify_kit.TARGETS_ROOT}/"
+        )
+
 
 class TestReferences(KitFixture):
     def test_rejects_unresolved_doc_path(self) -> None:

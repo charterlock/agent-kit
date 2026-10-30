@@ -71,6 +71,7 @@ agent-kit/
 │   └── opencode-v2.json
 ├── scripts/
 │   ├── build.py      # projette la source vers dist/<cible>/
+│   ├── kit_layout.py # arborescence partagée par le build et le garde-fou
 │   ├── verify-kit.py # garde-fou de la source : structure, chemins, index, pagination
 │   ├── test_build.py
 │   └── test_verify_kit.py

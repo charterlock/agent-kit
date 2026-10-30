@@ -21,6 +21,17 @@ import re
 import sys
 from pathlib import Path
 
+# Les scripts ne forment pas un paquet : le module partagé vit à côté, et Python
+# ne l'ajoute pas au chemin quand le script est chargé par les tests.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kit_layout import (  # noqa: E402
+    AGENTS_ROOT,
+    COMMANDS_ROOT,
+    DOCS_ROOT,
+    SKILLS_ROOT,
+    TARGETS_ROOT,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 # Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
@@ -94,14 +105,7 @@ MIN_DESCRIPTION_CHARS = 40
 
 # La source est neutre : aucun chemin d'hôte. Les livraisons sont construites
 # dans `dist/` par `scripts/build.py`, à partir d'un manifeste par cible.
-SKILLS_ROOT = "skills"
-AGENTS_ROOT = "agents"
-COMMANDS_ROOT = "commands"
-TARGETS_ROOT = "targets"
-
-# Les docs sont installées telles quelles dans un projet (voir « Installation » du README).
-# Le chemin est le même dans le kit et chez l'hôte, donc les skills n'ont pas de préfixe à ajouter.
-DOCS_ROOT = "docs/agent-kit"
+# L'arborescence est définie une seule fois, dans `kit_layout.py`.
 
 # Sans ces chemins, les contrôles lèveraient une exception au lieu de rapporter.
 REQUIRED_PATHS = (
@@ -134,6 +138,7 @@ SKILL_TOKEN = re.compile(
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"
+README_TARGETS = "## Cibles et build"
 # Section optionnelle du README, présente seulement si le kit contient un skill importé.
 README_IMPORTED = "## Skills importés"
 MAP_OWNERS = "## Qui possède quoi"
@@ -466,6 +471,28 @@ def check_imported(r: Report, root: Path) -> None:
     r.check("imports", problems, f"{len(IMPORTED_SKILLS)} skills importés tracés")
 
 
+def readme_targets(text: str) -> set[str] | None:
+    """Les cibles que le README déclare sous « Cibles et build », ou None si la section manque."""
+    lines = text.splitlines()
+    if README_TARGETS not in lines:
+        return None
+    section = []
+    for line in lines[lines.index(README_TARGETS) + 1 :]:
+        if line.startswith("## "):
+            break
+        section.append(line)
+
+    names: set[str] = set()
+    for line in section:
+        if not line.startswith("|") or "---" in line:
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        match = re.fullmatch(r"`([a-z0-9-]+)`", cells[0]) if cells else None
+        if match:
+            names.add(match.group(1))
+    return names
+
+
 def check_targets(r: Report, root: Path) -> None:
     """Chaque cible déclare où atterrissent les artefacts et quels champs elle lit."""
     problems: list[str] = []
@@ -475,12 +502,17 @@ def check_targets(r: Report, root: Path) -> None:
     if not manifests:
         problems.append(f"[cibles] aucun manifeste dans {TARGETS_ROOT}/")
 
+    names: set[str] = set()
+
     for path in manifests:
         where = path.relative_to(root)
         try:
             data = json.loads(read(path))
         except json.JSONDecodeError as error:
             problems.append(f"[cibles] {where} : JSON invalide ({error})")
+            continue
+        if not isinstance(data, dict):
+            problems.append(f"[cibles] {where} : un manifeste est un objet JSON")
             continue
         for key in ("name", "paths", "frontmatter"):
             if key not in data:
@@ -497,7 +529,26 @@ def check_targets(r: Report, root: Path) -> None:
         if "docs" not in paths:
             problems.append(f"[cibles] {where} : chemin « docs » absent")
 
-    r.check("cibles", problems, f"{len(manifests)} manifeste(s) d'hôte")
+        name = data.get("name")
+        if isinstance(name, str) and name:
+            names.add(name)
+
+    readme = root / "README.md"
+    declared = readme_targets(read(readme)) if readme.is_file() else None
+    if declared is not None:
+        for missing in sorted(names - declared):
+            problems.append(
+                f"[cibles] README.md : cible « {missing} » absente du tableau « Cibles et build »"
+            )
+        for extra in sorted(declared - names):
+            problems.append(
+                f"[cibles] README.md : cible « {extra} » déclarée sans manifeste dans {TARGETS_ROOT}/"
+            )
+
+    detail = f"{len(manifests)} manifeste(s) d'hôte"
+    if declared is not None:
+        detail += f", {len(declared)} déclarée(s) au README"
+    r.check("cibles", problems, detail)
 
 
 def readme_agent_skills(text: str) -> dict[str, set[str]]:
