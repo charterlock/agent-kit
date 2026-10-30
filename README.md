@@ -107,7 +107,7 @@ python3 scripts/build.py --install            # + copie le dossier d'hôte à la
 python3 scripts/build.py --check            # échoue si dist/ dérive de la source
 ```
 
-Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi.
+Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi. Un champ de frontmatter présent dans la source et non déclaré par une cible est **refusé au build**, jamais supprimé en silence : un champ perdu ne se verrait qu'à l'installation.
 
 Le workflow `.github/workflows/kit.yml` exécute `verify-kit.py` et les tests sur Python 3.9 et 3.12 ; sur un tag `v*`, il construit les deux zips et les attache à la release. C'est la pièce qui rend `dist/` gitignoré confortable : le binaire reste absent du dépôt et présent dans la release.
 

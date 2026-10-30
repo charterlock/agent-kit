@@ -119,6 +119,16 @@ def project(path: Path, target: dict, kind: str) -> str:
     if missing:
         raise BuildError(f"{path}: champ(s) requis par « {target['name']} » absent(s) : {missing}")
 
+    # Un champ de la source que la cible ne projette pas disparaîtrait sans bruit :
+    # le build réussirait, et le champ ne serait absent qu'à l'installation.
+    # `access` est la seule exception : il est traduit, pas recopié.
+    unprojected = [key for key in meta if key not in keys and key != "access"]
+    if unprojected:
+        raise BuildError(
+            f"{path}: champ(s) de source non projeté(s) par « {target['name']} » : {unprojected} "
+            "— déclarer le champ dans targets/*.json, ou le retirer de la source"
+        )
+
     blocks = [f"{key}: {meta[key]}" for key in keys]
 
     access = meta.get("access")

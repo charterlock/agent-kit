@@ -230,6 +230,17 @@ class TestErrors(BuildFixture):
 
         self.assertIn("JSON invalide", str(caught.exception))
 
+    def test_rejects_a_source_field_the_target_does_not_project(self) -> None:
+        (self.root / "commands/refine-us.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nlicense: MIT\n---\n\nUS : $ARGUMENTS\n",
+            encoding="utf-8",
+        )
+
+        with self.assertRaises(build_kit.BuildError) as caught:
+            self.build(names=["opencode-v2"])
+
+        self.assertIn("non projeté(s) par « opencode-v2 »", str(caught.exception))
+
 
 class TestCheck(BuildFixture):
     def test_a_fresh_build_is_up_to_date(self) -> None:
