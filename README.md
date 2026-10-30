@@ -66,6 +66,7 @@ agent-kit/
     │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
     │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
     └── command/
+        ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
         ├── refine-us.md        # US -> scénarios candidats, sans coder
         └── us-from-spec.md     # spec -> une US candidate par capacité, dans docs/us/
 ```
@@ -103,7 +104,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Confier un rôle complet | `.opencode/agent/<nom>.md` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
-| Dérouler une étape nommée | `.opencode/command/<nom>.md` : `/refine-us`, `/us-from-spec` |
+| Dérouler une étape nommée | `.opencode/command/<nom>.md` : `/impact-map`, `/refine-us`, `/us-from-spec` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -212,12 +213,13 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
+| `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
 | `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
 | `/us-from-spec <fichier>` | Lit une spécification, extrait les capacités utilisateur, écrit une US candidate par capacité dans `docs/us/` avec son index ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : capacité = but d'un rôle, découpe verticale (Cohn § 5-7) ; l'extraction elle-même n'a pas de source du kit |
 
-`/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO et un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair` — c'est la même règle dure, vue depuis l'entrée. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
+Les commandes ne décident rien : elles rendent des hypothèses à valider par le PO — une carte d'impact, des scénarios candidats, un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
 
-Flux complet : `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
+Flux complet : `/impact-map` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
 
 Pour une spécification entière : `/us-from-spec <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair`.
 

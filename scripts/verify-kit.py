@@ -62,7 +62,7 @@ EXPECTED_SKILLS = {
 IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
-EXPECTED_COMMANDS = {"refine-us", "us-from-spec"}
+EXPECTED_COMMANDS = {"impact-map", "refine-us", "us-from-spec"}
 EXPECTED_BOOKS = {
     "architecture-practice",
     "clean-architecture",
