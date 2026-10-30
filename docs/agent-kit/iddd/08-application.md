@@ -8,7 +8,7 @@ Vernon refuse d'imposer une architecture. La figure 14.1 « purposely adheres to
 
 Le chapitre répond à cinq questions pratiques : comment rendre les objets du domaine sans livrer leur structure ; comment écrire un service applicatif qui ne vole pas la logique du modèle ; comment découpler la sortie et servir des clients hétérogènes ; comment composer plusieurs modèles ; comment brancher l'infrastructure. Il ne traite pas le modèle lui-même, renvoyé au reste du livre (p. 511).
 
-> Note d'extraction : le fichier fourni s'arrête à la page imprimée 537 (fin du *Wrap-Up*) ; la page 538 annoncée par le titre est absente. Aucune autre lacune de texte n'a été détectée.
+> Note d'extraction : la page 538 (*Wrap-Up*) est présente dans le fichier de référence et résumée en fin de chapitre ; aucune lacune de texte.
 
 ---
 
@@ -249,6 +249,15 @@ Les serveurs d'applications sont devenus une commodité ; l'innovation y est fai
 **Deux fichiers de configuration** : `applicationContext-application.xml` pour les services applicatifs, `applicationContext-domain.xml` pour le modèle. Le bean `tenantIdentityService` peut être injecté dans l'UI ; le bean `applicationServiceRegistry` offre un accès par lookup à tous les services. Le `DomainRegistry` joue le même rôle pour les Repositories et Domain Services (p. 535-537). Les deux voies — Service Factory et injection — sont disponibles ; le choix est renvoyé au chapitre 7 (p. 537).
 
 **Point de vigilance.** Le conteneur ne doit pas dicter le modèle. Les exemples utilisent Spring, mais ils « would easily carry over to other enterprise container platforms » (p. 534) : l'important est la symétrie logique entre conteneurs, pas le choix de l'un d'eux.
+
+### 6.2 Wrap-Up du chapitre (p. 538)
+
+Deux acquis seulement, et ils ferment la boucle ouverte au chapitre 4 :
+
+1. **La DIP appliquée à toute l'application** fait dépendre les clients d'abstractions et non de détails d'implémentation — c'est ce qui rend le modèle indépendant du conteneur, de l'UI et du stockage.
+2. **Les serveurs d'application et conteneurs de composants sont devenus des commodités** : ils donnent des jambes à l'application sans imposer sa structure.
+
+La phrase de clôture est la thèse du livre : on doit désormais être « sur un pied solide pour implémenter du DDD depuis le modèle de domaine soigneusement élaboré jusqu'aux composants de l'application entière » (p. 538). Le chapitre 14 est donc la jonction entre le modèle (ch. 1-12) et l'infrastructure (annexe A incluse) : il ne modélise rien, il branche.
 
 ---
 

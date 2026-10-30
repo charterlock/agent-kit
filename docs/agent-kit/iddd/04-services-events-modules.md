@@ -10,7 +10,7 @@ Ce que ces chapitres ajoutent à Evans :
 
 Fil conducteur : les DOMAIN EVENTS rendent la règle « un seul AGGREGATE modifié par transaction » tenable à l'échelle (p. 287). Sans eux, SERVICE et MODULE restent des questions de style ; avec eux, ils deviennent une architecture.
 
-> **Note sur la source.** Les trois extractions s'arrêtent une page avant la fin annoncée : les pages imprimées **284, 332 et 346** sont absentes (dernière page de chaque chapitre). Tout ce qui suit est vérifié sur p. 265-283, 285-331 et 333-345 ; ces trois pages ne sont donc pas résumées ici.
+> **Note sur la source.** Les pages de fin de chapitre sont présentes dans le fichier de référence (p. 284, 332 et 346) : leurs *Wrap-Up* sont résumés ci-dessous. La page 346 est blanche dans l'édition (« This page intentionally left blank »), il n'y a rien à en tirer.
 
 ---
 
@@ -125,6 +125,27 @@ Les implémentations les plus techniques — intégration, adaptation, traductio
 - Quatre scénarios (p. 281-283) : succès → `UserDescriptor` non nul et champs conformes ; tenant inconnu, username invalide, mauvais mot de passe → `null`.
 - Le repository de test peut être complet, en mémoire ou mocké ; s'il est complet, la transaction doit être annulée en fin de test (p. 282).
 - Aveu méthodologique : « le test-first n'est pas une nécessité absolue », même s'il limite la qualité du travail de modélisation (p. 281).
+
+### 1.9 L'échec est-il une exception ? (p. 284)
+
+Le détail qui tranche : dans tous les scénarios d'échec, le `UserDescriptor` revient à `null`. Ce n'est pas une négligence — c'est un **contrat rendu visible au client**, qui sait exactement quoi attendre quand l'utilisateur n'est pas authentifié.
+
+La règle derrière : **échouer l'authentification n'est pas une erreur exceptionnelle, c'est une possibilité normale du domaine** (p. 284). Si elle était tenue pour exceptionnelle, le Service lèverait une `AuthenticationFailedException`. Choisir `null` ou une exception, c'est décider si l'échec appartient au flot normal ou au flot dégradé — et cette décision se documente dans le test.
+
+Vernon laisse deux scénarios explicitement non écrits : le `Tenant` inactif et l'`User` désactivé (p. 284).
+
+### 1.10 Wrap-Up du chapitre (p. 284)
+
+Six acquis, dans l'ordre où ils se tiennent :
+
+1. **Reconnaître un besoin légitime de Service** est la condition pour ne pas les suremployer — la compétence est dans le refus, pas dans la création.
+2. **L'abus de Domain Services produit un Anemic Domain Model**, anti-pattern nommé.
+3. Les **étapes de mise en œuvre** d'un Service suivent une pratique générale, pas une intuition.
+4. La *Separated Interface* a des **plus et des moins** : elle isole, elle ajoute aussi une indirection à maintenir.
+5. Un **calcul complet** du contexte *Agile Project Management* sert d'exemple filé.
+6. Les **tests** montrent l'usage du modèle par un client, pas seulement sa correction.
+
+L'annonce du chapitre suivant nomme le DOMAIN EVENT comme « l'un des outils tactiques les plus récents » du DDD (p. 284) — c'est la charnière du livre.
 
 ---
 
@@ -394,6 +415,15 @@ Détails qui comptent :
 | **Ressources REST de notification** (pull) | Logs archivés immuables ; ordre décroissant par identité ; le client applique dans l'ordre chronologique et reprend à la dernière notification appliquée | Trafic de polling (mitigé par cache), navigation entre logs, suivi de la dernière notification appliquée côté client | 312-316 |
 | **Middleware de messaging** (push, exchange fanout) | Livraison garantie par le broker ; publication triée par identité croissante ; pas d'attente d'accusé | Middleware à exploiter, tracker de publication, déduplication côté abonné, reconnexions, messages hors ordre | 317, 324-331 |
 | *RPC synchrone* (voie refusée par défaut) | Réponse immédiate ou échec de l'appelant | Couplage temporel ; le risque se multiplie avec chaque dépendance ; réservé au legacy ou aux traductions impossibles | 305-306 |
+
+### 2.12 Wrap-Up du chapitre (p. 332)
+
+Quatre acquis, qui recouvrent exactement les décisions du chapitre :
+
+1. **Qui publie, qui s'abonne** — la carte des composants se dessine avant le code.
+2. **Pourquoi et comment développer un Event Store**, et comment il s'utilise (p. 316-323).
+3. **Deux voies de publication hors du Bounded Context** : notification REST et middleware de messaging — la seconde étant celle qui porte les garanties (p. 324-331).
+4. **Dédupliquer les messages** dans les systèmes abonnés : la livraison est au moins une fois, l'idempotence est le prix (p. 329-331).
 
 ---
 

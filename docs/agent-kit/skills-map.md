@@ -10,14 +10,19 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 | Skill | Question à laquelle il répond | Il possède | Il délègue |
 |---|---|---|---|
+| `framing-outcomes` | Quel **résultat** poursuivre, et comment le mesurer ? | outcome contre output, business/product/usage, leading contre lagging, négociation avec le leadership, objectif d'apprentissage contre objectif de performance, health metrics | découverte des opportunités → `mapping-opportunities` ; découpe en stories → `user-stories` ; instrumentation → hors kit (ch. 11) |
 | `clean-code` | Ce code est-il lisible et sain **au niveau de l'unité** ? | noms, fonctions, commentaires, formatage, classes, erreurs, qualité des tests, smells de Martin, concurrence locale | cycle TDD → `tdd-by-example` ; mechanics → `refactoring` ; frontières de composants → `clean-architecture` ; modèle métier → `ddd` |
 | `refactoring` | Comment changer la structure **sans changer le comportement** ? | smells de Fowler, mechanics, deux chapeaux, préservation, rythme des petits pas | quand écrire le test → `tdd-by-example` ; qualité unitaire → `clean-code` ; frontière architecturale → `clean-architecture` |
+| `legacy-code` | Comment changer du code **qui n'a pas de tests** ? | Edit and Pray vs Cover and Modify, sensing/separation, seams et enabling points, Sprout/Wrap, Preserve Signatures, characterization tests, effect sketches, pinch points, 24 techniques de cassage de dépendance | transformation sous filet → `refactoring` ; prochain test unitaire → `tdd-by-example` ; entrée en test-first → `outside-in-tdd` |
 | `tdd-by-example` | Quel test écrire **maintenant**, et comment rester rouge/vert ? | cycle, Test List, Fake It/Triangulate/Obvious, tailles de pas, doubles, fin de session | qualité d'un test existant → `clean-code` ; mechanics de refactoring → `refactoring` |
 | `user-stories` | Cette story est-elle **prête**, et faut-il la **découper** ? | trois aspects d'une story, INVEST, readiness, slice the cake, compound/complex stories, catalogue des smells de Cohn | test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; qualité du code → `clean-code` |
-| `conducting-weekly-customer-interviews` | Comment garder un **contact client réel**, chaque semaine ? | cadence hebdomadaire, récit d'expérience vécue, snapshot | synthèse en arbre → `building-opportunity-solution-trees` ; travail visé → `defining-core-functional-jobs` |
-| `building-opportunity-solution-trees` | Quel **besoin** sert ce qu'on construit, et quelles hypothèses restent ? | un résultat par arbre, opportunités, trois solutions, hypothèse de foi | formulation du travail → `defining-core-functional-jobs` ; découpe en livrables → `mapping-desired-behavior-impacts` puis `user-stories` |
-| `defining-core-functional-jobs` | Quel **travail** le client cherche-t-il à accomplir, sans nommer de solution ? | statement, exécutant, altitude, périmètre | carte des étapes et énoncés de résultat → hors kit ; découpe en stories → `user-stories` |
-| `mapping-desired-behavior-impacts` | Quel **comportement** doit changer, chez quel acteur, et comment l'observer ? | impacts aidants et bloquants, classement, fourchette | livrables → `user-stories` ; hypothèses à tester → `building-opportunity-solution-trees` |
+| `conducting-weekly-customer-interviews` | Comment garder un **contact client réel**, chaque semaine ? | cadence hebdomadaire, récit d'expérience vécue, snapshot | synthèse en arbre → `mapping-opportunities` ; travail visé → `defining-core-functional-jobs` |
+| `mapping-opportunities` | Comment **structurer l'espace des opportunités** ? | opportunité en besoin, relations parent/enfant/frère, indépendance des branches, inventaire en trois questions, juste assez de structure, anti-patterns | résultat poursuivi → `framing-outcomes` ; collecte des récits → `conducting-weekly-customer-interviews` ; priorisation → `prioritizing-opportunities` |
+| `prioritizing-opportunities` | Quelle **branche** travailler maintenant ? | une cible à la fois, comparaison entre sœurs, descente au nœud feuille, quatre facteurs, refus du scoring, décision réversible et timeboxée | structure de l'arbre → `mapping-opportunities` ; génération de solutions → `generating-solutions` ; tests → hors kit |
+| `generating-solutions` | Comment produire **trois candidates** comparables ? | 15 à 20 idées, idéation seule puis partage, filtrage avant vote, vote par points, champions, refus du brainstorming collectif | choix de l'opportunité → `prioritizing-opportunities` ; hypothèses et tests → hors kit (ch. 9-10) |
+| `defining-core-functional-jobs` | Quel **travail** le client cherche-t-il à accomplir ? | trois exécutants, job fonctionnel, six types de besoins, format verbe + objet + contexte, refus du job trop étroit ou trop large | job map et outcomes → `mapping-jobs` ; résultat produit → `framing-outcomes` ; découpe en stories → `user-stories` |
+| `mapping-jobs` | Comment décomposer ce travail en **outcomes mesurables** ? | job map en huit étapes, vue des besoins, structure direction + métrique + objet + contexte, 50-150 outcomes, actif durable | formulation du job → `defining-core-functional-jobs` ; priorisation par opportunité → hors kit |
+| `mapping-desired-behavior-impacts` | Quel **comportement** doit changer, chez quel acteur, et comment l'observer ? | impacts aidants et bloquants, classement, fourchette | livrables → `user-stories` ; hypothèses à tester → `mapping-opportunities` |
 | `use-cases` | Comment écrire ce comportement en **scénario complet** — à quel niveau, avec quelles branches ? | niveau de but (bleu, blanc, indigo), portée de conception, scénario nominal, extensions et réparation des échecs, liste acteur-but, tests de qualité | découpe et readiness → `user-stories` ; test d'acceptation → `outside-in-tdd` ; cycle unitaire → `tdd-by-example` ; interface → conception, hors exigences |
 | `outside-in-tdd` | **Par où commencer** une fonctionnalité, et **quand est-elle finie** ? | WALKING SKELETON, test d'acceptation en langage métier, double boucle, mocks aux frontières, design qui émerge des messages | découpe de la story → `user-stories` ; cycle unitaire → `tdd-by-example` ; qualité d'un test → `clean-code` ; direction des dépendances → `clean-architecture` |
 | `clean-architecture` | Dans quel sens doivent pointer les dépendances, et **où tracer une frontière** ? | Dependency Rule, composants, SOLID au niveau architecture, Humble Object, détails | SRP de classe → `clean-code` ; modèle/contextes → `ddd` ; couches DDD → `ddd-tactical` |
@@ -33,12 +38,15 @@ Ce fichier ne remplace aucun skill. Il sert à **choisir** le bon skill, à **sa
 
 ## Frontière produit / fabrication
 
-Les quatre skills importés (voir le README, « Skills importés ») traitent la **décision produit** : quoi construire, pour quel besoin, quel comportement changer. Les skills du kit traitent la **fabrication et sa preuve** : comment découper, écrire, coder, tester, documenter. La frontière se règle par la nature de la question, pas par l'ordre des étapes.
+La découverte produit est désormais **sourcée par deux livres** (`continuous-discovery`, `jtbd`) plus un skill importé. La frontière ne sépare donc plus « importé » de « kit » : elle sépare **décider quoi construire** de **construire et le prouver**.
 
 | La question posée | Autorité |
 |---|---|
-| Faut-il construire ceci, pour quel besoin, avec quelle preuve que le besoin existe ? | skills importés |
-| Quel comportement doit changer, chez quel acteur, observé comment ? | skills importés |
+| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` puis `mapping-jobs` |
+| Quel résultat poursuivre, et comment le mesurer ? | `framing-outcomes` |
+| Comment structurer l'espace des opportunités ? | `mapping-opportunities` |
+| Quelle opportunité travailler maintenant, et avec quelles solutions ? | `prioritizing-opportunities` puis `generating-solutions` |
+| Quel comportement doit changer, chez quel acteur, observé comment ? | `mapping-desired-behavior-impacts` (importé) |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
 | Quel scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` |
@@ -47,15 +55,15 @@ Les quatre skills importés (voir le README, « Skills importés ») traitent la
 
 **Trois règles d'arbitrage.**
 
-1. **La valeur ne se prouve pas par la structure.** Un skill importé ne tranche jamais une question de découpe de code ; un skill du kit ne tranche jamais « faut-il construire ceci ».
-2. **Le régime de preuve diffère.** Le kit cite des pages d'édition ; les skills importés citent des pages web. Un skill importé peut proposer une méthode, jamais établir un fait sur un livre.
-3. **Un seul propriétaire par artefact.** Un PRD appartient au produit (importés + décision du PO) ; un backlog et ses scénarios appartiennent à `user-stories` et `use-cases`. Aucun artefact n'est co-produit par les deux familles.
+1. **La valeur ne se prouve pas par la structure.** Un skill de découverte ne tranche jamais une question de découpe de code ; un skill de fabrication ne tranche jamais « faut-il construire ceci ».
+2. **Le régime de preuve diffère encore pour un skill.** Les skills de découverte citent des pages d'édition, comme le reste du kit ; `mapping-desired-behavior-impacts` cite des pages web. Ce dernier peut proposer une méthode, jamais établir un fait sur un livre.
+3. **Un seul propriétaire par artefact.** Un PRD appartient à la découverte et à la décision du PO ; un backlog et ses scénarios appartiennent à `user-stories` et `use-cases`. Aucun artefact n'est co-produit par les deux familles.
 
 ## Les frontières chaudes — et l'arbitrage
 
 | Sujet | Skills concernés | Risque de collision | Arbitrage |
 |---|---|---|---|
-| **Tests** | `clean-code`, `tdd-by-example`, `refactoring` | Trois skills parlent de tests avec des intentions différentes. | `tdd-by-example` décide **quand** écrire le test et **comment** progresser ; `clean-code` décide ce qu'est un **bon test** (nom, F.I.R.S.T., un concept) ; `refactoring` exige une couverture **avant** de changer la structure. |
+| **Tests** | `clean-code`, `tdd-by-example`, `refactoring`, `legacy-code` | Quatre skills parlent de tests avec des intentions différentes. | `tdd-by-example` décide **quand** écrire le test et **comment** progresser ; `clean-code` décide ce qu'est un **bon test** (nom, F.I.R.S.T., un concept) ; `refactoring` exige une couverture **avant** de changer la structure ; `legacy-code` décide **comment obtenir** cette couverture quand elle n'existe pas (caractérisation, cassage de dépendance). |
 | **Story, scénario, test d'acceptation** | `user-stories`, `use-cases`, `outside-in-tdd` | Le mot « scénario » a trois sens. | `user-stories` : le scénario de Cohn est un récit d'interaction, plus large qu'une story (p. 141-143). `use-cases` : le scénario de Cockburn est **une séquence d'interactions sous condition**, membre d'un cas d'usage qui porte toutes les séquences d'un but (p. 17, 42). `outside-in-tdd` : le « scénario » du kit est un test d'acceptation (`Étant donné / Quand / Alors`), ce que Cohn appelle *acceptance test* (p. 67). Ne pas citer le chapitre 12 pour refuser des tests d'acceptation, ni prendre un cas d'usage complet pour un test unique. |
 | **Niveau de but et découpe** | `user-stories`, `use-cases` | Découper une story et choisir un niveau de but se ressemblent. | `user-stories` découpe un **lot de travail** (INVEST, slice the cake). `use-cases` choisit **l'altitude d'une description** (bleu, blanc, indigo) et refuse de mélanger deux buts dans un cas d'usage. Une story peut demander plusieurs cas d'usage ; un cas d'usage peut servir plusieurs stories. |
 | **TDD interne et TDD externe** | `tdd-by-example`, `outside-in-tdd` | Deux boucles, deux livres, un seul cycle apparent. | `outside-in-tdd` décide **par où entrer** (test d'acceptation, WALKING SKELETON) et **quand la fonctionnalité est finie** ; `tdd-by-example` décide **le prochain test unitaire** et la taille du pas. Ne pas fusionner : un test d'acceptation ne remplace pas un test unitaire (GOOS p. 40), et une Test List unitaire ne dit pas si la fonctionnalité est finie. |
@@ -70,12 +78,14 @@ Les quatre skills importés (voir le README, « Skills importés ») traitent la
 | **Défaillance d'un appel** | `resilience`, `ddd-integrating`, `clean-architecture` | Trois skills parlent d'appels entre systèmes : contrat, transport, comportement sous panne. | `ddd-integrating` décide **comment** deux contextes se parlent (REST, messaging, sagas) ; `resilience` décide **ce qui se passe quand l'appel ne répond pas** (timeout, disjoncteur, compartiment) ; `clean-architecture` décide **dans quel sens** va la dépendance. Un message découplé n'est pas un timeout ; une ACL n'est pas un disjoncteur. |
 | **Refactoring et Boy Scout Rule** | `clean-code`, `refactoring` | « Laisser le code plus propre » semble autoriser un nettoyage sans test. | Le Boy Scout Rule donne une **direction**, pas une exemption. Toute transformation qui préserve le comportement suit `refactoring` : test d'abord, petits pas, diff relu. |
 | **TDD et brouillon** | `clean-code`, `tdd-by-example` | Clean Code dit d'écrire d'abord un brouillon, puis de le nettoyer ; TDD dit test d'abord. | Le brouillon de Clean Code porte sur la **forme de la fonction**, pas sur l'absence de test. Le test est écrit d'abord (TDD) ; la fonction peut être laide, puis raffinée. |
-| **Migration legacy** | `clean-architecture`, `refactoring`, `ddd-strategic` | Chacun a une recette partielle ; aucun n'a de méthode complète. | `clean-architecture` nomme l'axe de changement et la frontière ; `refactoring` fournit les petits pas ; `ddd-strategic` fournit ACL et transformations de contextes. Aucun big bang. |
+| **Migration legacy** | `legacy-code`, `clean-architecture`, `refactoring`, `ddd-strategic` | Chacun a une recette partielle ; aucun n'a de méthode complète. | `legacy-code` possède le **changement local sans tests** (poser un filet, casser une dépendance) ; `clean-architecture` nomme l'axe de changement et la frontière ; `refactoring` fournit les petits pas **une fois le filet en place** ; `ddd-strategic` fournit ACL et transformations de contextes. Aucun big bang. |
 
 ## Ordre de chargement
 
 | Situation | Ordre recommandé |
 |---|---|
+| Cadrer un résultat produit avant de découvrir | `framing-outcomes` → `conducting-weekly-customer-interviews` → `mapping-opportunities` → `prioritizing-opportunities` → `generating-solutions` |
+| Partir du travail du client plutôt que d'une fonctionnalité | `defining-core-functional-jobs` → `mapping-jobs` → `framing-outcomes` |
 | Préparer une US avant le dev | `user-stories` (readiness, découpe) → `outside-in-tdd` (test d'acceptation) → `tdd-by-example` |
 | Écrire un scénario complet avec ses branches | `use-cases` (niveau, scénario nominal, extensions) → `outside-in-tdd` (test d'acceptation) |
 | Une spec écrite par couches, à transformer en comportements | `user-stories` (capacité, découpe verticale) → `use-cases` (scénario et branches) → `outside-in-tdd` |
@@ -84,6 +94,7 @@ Les quatre skills importés (voir le README, « Skills importés ») traitent la
 | Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
 | Relecture d'un dépôt inconnu | `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
 | « Ce code est illisible » | `clean-code` → `refactoring` si une transformation est nécessaire |
+| « Ce code n'a aucun test, et je dois le changer » | `legacy-code` (poser le filet, casser la dépendance) → `refactoring` une fois couvert |
 | « Ce test est mauvais / cette suite est lente » | `tdd-by-example` pour le cycle et les stratégies → `clean-code` pour la qualité du test |
 | « Faut-il découper ce service ? » | `clean-architecture` (coût de la frontière) → `ddd-strategic` (contextes) → `ddd-integrating` (câblage) |
 | « Où couper cet agrégat ? » | `ddd-tactical` (invariants) → `ddd-implementing` (code, transaction, identité) |
@@ -101,7 +112,7 @@ Les quatre skills importés (voir le README, « Skills importés ») traitent la
 3. **La transformation appartient à `refactoring`.** `clean-code` peut nommer un smell, pas conduire le diff.
 4. **La frontière appartient à `clean-architecture` ou à `ddd-strategic` selon l'échelle.** Composant technique → `clean-architecture` ; modèle métier → `ddd-strategic`.
 5. **Le modèle appartient à `ddd`.** Mais un modèle qui viole la Dependency Rule est un modèle mal implémenté : les deux skills doivent être convoqués.
-6. **Pas de test, pas de refactoring.** Le Boy Scout Rule ne crée pas d'exception.
+6. **Pas de test, pas de refactoring — c'est `legacy-code` qui décide comment en obtenir un.** Le Boy Scout Rule ne crée pas d'exception.
 7. **Un seul catalogue à la fois.** Citer `G30` (Martin) et `Long Method` (Fowler) dans la même revue est possible, mais il faut dire lequel sert de grille.
 
 ## Ce que le kit ne couvre pas
@@ -112,6 +123,8 @@ Les questions restantes sont nommées pour ne pas être comblées par invention.
 |---|---|---|---|
 | **Comment découper une US trop grosse** | **Partiellement sourcé.** Cohn donne le principe (`slice the cake`, p. 75-76) et quatre gestes : par opération, par frontière de données, investigation puis réalisation (spike timeboxé), ou pas de découpe (p. 24-27, 76). Aucun **catalogue** de patterns n'existe dans le livre | Appliquer un des quatre gestes, puis vérifier que chaque tranche est démontrable de bout en bout (GOOS p. 4, 39-41) | Un catalogue de patterns : Patton, *User Story Mapping*, pour la découpe produit |
 | **BDD moderne** (three amigos, Given/When/Then standardisé) | Absent : Cohn date de 2004 et s'appuie sur FIT. Les tests d'acceptation existent, le rituel de collaboration non | Utiliser les tests d'acceptation de Cohn (p. 67-74) et de GOOS (p. 39) | Adzic, *Specification by Example* |
+| **Tests d'hypothèses** | **Absent.** Torres couvre l'identification et le test des hypothèses aux chapitres 9-10 (p. 164-208) ; rien n'est encore digéré | Utiliser les refus de `generating-solutions` (une solution n'est pas un choix) et le snapshot de `conducting-weekly-customer-interviews` | Digérer les chapitres 9-10, puis créer `testing-assumptions` |
+| **Segmentation et quantification JTBD** | **Absent.** Ulwick conditionne la découverte à une recherche quantitative (p. 52-53) et fournit un algorithme d'opportunité (p. 191) | Ne pas prétendre que les outcomes suffisent à segmenter un marché | Digérer le chapitre 4 (sections IV et VIII) et le chapitre 6 |
 
 Le kit préfère un trou nommé à une règle inventée : c'est la même règle qui a fait refuser à `tdd-pair` de coder une US sans scénarios.
 
@@ -121,8 +134,13 @@ Le kit préfère un trou nommé à une règle inventée : c'est la même règle 
 - Charger `ddd` pour un CRUD sans règles métier : le routeur lui-même le refuse.
 - Charger `clean-architecture` pour renommer une variable : c'est `clean-code`.
 - Charger `refactoring` pour ajouter un comportement : c'est un changement de fonctionnalité, pas un refactoring.
+- Charger `legacy-code` pour un refactoring alors que les tests existent déjà : c'est `refactoring`.
 - Charger `tdd-by-example` pour décider si un test existant est lisible : c'est `clean-code`.
 - Charger `use-cases` pour découper un backlog : c'est `user-stories`. Charger `use-cases` pour choisir la forme d'un test : c'est `outside-in-tdd`.
+- Charger `framing-outcomes` pour découper une story : c'est `user-stories`. Charger `framing-outcomes` pour choisir une opportunité : c'est `prioritizing-opportunities`.
+- Charger `prioritizing-opportunities` pour structurer l'espace des opportunités : c'est `mapping-opportunities`. Charger `generating-solutions` pour choisir la branche : c'est `prioritizing-opportunities`.
+- Charger `defining-core-functional-jobs` pour écrire des outcomes : c'est `mapping-jobs`. Charger `mapping-jobs` pour formuler le job : c'est `defining-core-functional-jobs`.
+- Charger `mapping-desired-behavior-impacts` pour choisir un résultat : c'est `framing-outcomes` ou `prioritizing-opportunities`.
 - Charger `architecture-practice` pour décider du sens d'une dépendance : c'est `clean-architecture`.
 - Appliquer les 66 heuristiques de `clean-code` comme une checklist de build : ce sont des signaux, pas des règles.
 - Fusionner les catalogues de smells de Fowler et de Martin : ils ne numérotent pas les mêmes choses.

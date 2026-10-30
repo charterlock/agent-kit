@@ -26,16 +26,24 @@ ROOT = Path(__file__).resolve().parent.parent
 # structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
 EXPECTED_SKILLS = {
     "architecture-practice",
+    "mapping-opportunities",
     "clean-architecture",
     "clean-code",
+    "conducting-weekly-customer-interviews",
     "ddd",
     "ddd-deep-modeling",
     "ddd-implementing",
     "ddd-integrating",
     "ddd-strategic",
     "ddd-tactical",
+    "defining-core-functional-jobs",
     "enterprise-persistence",
+    "framing-outcomes",
+    "generating-solutions",
+    "legacy-code",
+    "mapping-jobs",
     "outside-in-tdd",
+    "prioritizing-opportunities",
     "refactoring",
     "resilience",
     "tdd-by-example",
@@ -46,9 +54,6 @@ EXPECTED_SKILLS = {
 # Skills importés d'un corpus externe (Hamster Skills, MIT). Ils n'ont pas de digest
 # dans `docs/agent-kit/` : leur provenance est `UPSTREAM.md`, qui pointe la source web.
 IMPORTED_SKILLS = {
-    "building-opportunity-solution-trees",
-    "conducting-weekly-customer-interviews",
-    "defining-core-functional-jobs",
     "mapping-desired-behavior-impacts",
 }
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
@@ -58,9 +63,12 @@ EXPECTED_BOOKS = {
     "architecture-practice",
     "clean-architecture",
     "clean-code",
+    "continuous-discovery",
     "ddd",
     "goos",
     "iddd",
+    "jtbd",
+    "legacy-code",
     "poeaa",
     "refactoring",
     "resilience",
@@ -101,8 +109,8 @@ DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
-    r"outside-in-tdd|refactoring|resilience|user-stories|use-cases|enterprise-persistence|"
-    r"code-reviewer|domain-modeler|tdd-pair)`"
+    r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
+    r"framing-outcomes|code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"

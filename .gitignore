@@ -1,1 +1,4 @@
 .DS_Store
+
+# Bibliothèque de référence locale — jamais versionnée (livres sous copyright, binaires lourds)
+_refs/

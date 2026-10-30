@@ -2,7 +2,7 @@
 
 Un agrégat n'est pas un graphe d'objets réunis sous un parent commun. C'est une **frontière de consistance transactionnelle** : tout ce qu'elle contient doit être cohérent au commit, rien au-dehors ne l'est. Evans avait posé la frontière et l'unité de transaction ; Vernon en tire quatre règles de pouce, un critère d'arbitrage — « à qui revient la cohérence ? » —, quatre raisons documentées d'y déroger et une méthode pour chiffrer le coût d'un agrégat. Le chapitre est un cas d'école : une équipe se trompe, paie l'erreur en échecs de commit, puis refait le modèle. « Parmi tous les conseils tactiques du DDD, ce pattern est l'un des moins bien compris » (p. 347).
 
-> Note d'extraction : le fichier fourni s'arrête à la page imprimée 387 ; la page 388 est absente.
+> Note d'extraction : la page 388 (*Wrap-Up*) est présente dans le fichier de référence et résumée en fin de fichier ; rien ne manque.
 
 ---
 
@@ -292,6 +292,17 @@ Deux impasses nommées : salir la racine à la main « toujours, même quand le 
 Deux arguments : le Disconnected Domain Model est « généralement moins favorable » (p. 387) ; dans un domaine à fort trafic, chaque référence injectée pèse sur la mémoire et le ramasse-miettes (p. 387).
 
 La portée est limitée : l'injection reste « tout à fait appropriée » ailleurs, notamment pour injecter Repository et Domain Service dans les **services applicatifs** (p. 387).
+
+### 8.6 Wrap-Up du chapitre (p. 388)
+
+La conclusion est un test de cohérence du chapitre entier : si les règles sont tenues, on obtient **la consistance là où elle est nécessaire**, des systèmes **performants et scalables**, et un modèle qui capture le langage commun. Les six acquis, dans l'ordre du chapitre :
+
+1. Les **conséquences négatives** des agrégats en gros cluster, vécues avant d'être corrigées (p. 348-351).
+2. Modéliser les **vrais invariants** dans une frontière de consistance (p. 351-353).
+3. Les **avantages des petits agrégats** (p. 355-358).
+4. Référencer les autres agrégats **par identité** (p. 359-360).
+5. La **cohérence éventuelle au-dehors** de la frontière (p. 361-363).
+6. Les techniques de mise en œuvre, dont *Tell, Don't Ask* et la Law of Demeter (p. 363-366, 380-387).
 
 ---
 

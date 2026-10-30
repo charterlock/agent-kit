@@ -19,6 +19,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de con
 |---|---|---|
 | Ce code est-il lisible et sain au niveau unité ? | `clean-code` | 66 heuristiques de Martin (`G`, `N`, `F`, `C`, `T`, `E`…) |
 | Comment changer la structure sans changer le comportement ? | `refactoring` | 22 smells de Fowler + mechanics nommées |
+| Ce code legacy peut-il être changé sans casser l'existant ? | `legacy-code` | seams, characterization tests, 24 techniques de cassage de dépendance |
 | Les dépendances vont-elles dans le bon sens ? | `clean-architecture` | Dependency Rule, principes de composants |
 | Le modèle métier et ses invariants sont-ils tenus ? | `ddd-tactical` puis `ddd-implementing` | ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY |
 | Le modèle dit-il vraiment quelque chose ? | `ddd-deep-modeling` | concepts implicites, design souple |

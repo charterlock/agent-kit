@@ -87,4 +87,6 @@ Bibliographie p. 585, index p. 589.
 
 ## Provenance
 
-PDF de 657 pages, texte extractible (conversion Word/PScript), pagination imprimée présente. Quelques dernières pages de chapitre manquent dans le fichier texte — 284, 332, 346, 388 et 538 — et les digests concernés le signalent en tête. Aucune autre lacune conceptuelle détectée.
+PDF de 657 pages, texte extractible (conversion Word/PScript), pagination imprimée présente. **Aucune lacune de texte** : les cinq pages autrefois signalées comme manquantes (284, 332, 346, 388, 538) sont présentes, sauf la 346 qui est blanche dans l'édition (« This page intentionally left blank »). Les *Wrap-Up* des chapitres 7, 8, 10 et 14 sont donc résumés dans les digests correspondants.
+
+Vérification de la pagination : la page imprimée *n* est la page PDF *n* + 43. Contrôlé sur huit repères — p. 10 (ch. 1), 43 (ch. 2), 62 (UBIQUITOUS LANGUAGE), 138 (CQRS), 354 (« transactional consistency boundary »), 366 (cohérence), 441 (REPOSITORY), 539 (annexe A) — tous concordants.

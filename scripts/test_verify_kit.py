@@ -351,26 +351,31 @@ class TestAgentSkills(KitFixture):
 class TestImportedSkills(KitFixture):
     """Un skill importé porte sa provenance, et le garde-fou le vérifie."""
 
+    def imported_skill(self) -> str:
+        if not verify_kit.IMPORTED_SKILLS:
+            self.skipTest("aucun skill importé : la traçabilité n'a plus d'objet")
+        return sorted(verify_kit.IMPORTED_SKILLS)[0]
+
     def test_rejects_imported_skill_without_upstream_file(self) -> None:
-        (
-            self.root / ".opencode/skill/defining-core-functional-jobs/UPSTREAM.md"
-        ).unlink()
+        skill = self.imported_skill()
+        (self.root / f".opencode/skill/{skill}/UPSTREAM.md").unlink()
 
         self.assert_rejected(
-            "[structure] .opencode/skill/defining-core-functional-jobs/UPSTREAM.md "
+            f"[structure] .opencode/skill/{skill}/UPSTREAM.md "
             "manquant (provenance obligatoire pour un skill importé)"
         )
 
     def test_rejects_imported_skill_that_does_not_name_its_source(self) -> None:
-        path = self.root / ".opencode/skill/defining-core-functional-jobs/SKILL.md"
+        skill = self.imported_skill()
+        path = self.root / f".opencode/skill/{skill}/SKILL.md"
         path.write_text(
-            f"---\nname: defining-core-functional-jobs\ndescription: {DESCRIPTION}\n---\n"
+            f"---\nname: {skill}\ndescription: {DESCRIPTION}\n---\n"
             "Voir UPSTREAM.md.\n",
             encoding="utf-8",
         )
 
         self.assert_rejected(
-            "[import] .opencode/skill/defining-core-functional-jobs/SKILL.md : "
+            f"[import] .opencode/skill/{skill}/SKILL.md : "
             "ne nomme pas la source amont"
         )
 
