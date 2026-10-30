@@ -46,6 +46,7 @@ EXPECTED_SKILLS = {
     "prioritizing-opportunities",
     "refactoring",
     "resilience",
+    "story-slicing",
     "tdd-by-example",
     "use-cases",
     "user-stories",
@@ -75,6 +76,7 @@ EXPECTED_BOOKS = {
     "tdd",
     "use-cases",
     "user-stories",
+    "user-story-mapping",
 }
 
 # `ddd` est un routeur : il n'a pas de « Référence complète » unique, il renvoie

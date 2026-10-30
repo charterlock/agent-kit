@@ -19,6 +19,7 @@ agent-kit/
 │       ├── tdd/          # Test-Driven Development (Kent Beck)
 │       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │       ├── user-stories/ # User Stories Applied (Mike Cohn)
+│       ├── user-story-mapping/ # User Story Mapping (Patton, tranche)
 │       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
 │       ├── refactoring/  # Refactoring (Martin Fowler)
 │       ├── legacy-code/  # Working Effectively with Legacy Code (tranche)
@@ -42,6 +43,7 @@ agent-kit/
     │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
     │   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
     │   ├── user-stories/       # INVEST, readiness, découpe, smells de story
+    │   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
     │   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
     │   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
     │   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
@@ -126,6 +128,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/agent-kit/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
 | *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair` | **Livré** |
 | *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
+| *User Story Mapping* | Jeff Patton | `docs/agent-kit/user-story-mapping/` (5 fichiers) | `story-slicing` | — | **Livré** — tranche : ch. 2-4, 10-12, 16-17 |
 | *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 fichiers) | `use-cases` | — | **Livré** |
 | *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
 | *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
@@ -138,7 +141,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (6 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions` | — | **Livré** — tranche : ch. 3, 5-8 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
 
-**Périmètre** : dix livres complets et cinq **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Continuous Discovery Habits* et *Jobs to be Done*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : neuf livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -159,6 +162,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Comment changer du code qui n'a **pas** de tests ? | `legacy-code` |
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
 | Cette story est-elle prête, et comment la découper ? | `user-stories` |
+| Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 | Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
@@ -202,7 +206,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; pas de catalogue de découpe |
+| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
 | `/us-from-spec <fichier>` | Lit une spécification, extrait les capacités utilisateur, écrit une US candidate par capacité dans `docs/us/` avec son index ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : capacité = but d'un rôle, découpe verticale (Cohn § 5-7) ; l'extraction elle-même n'a pas de source du kit |
 
 `/refine-us` ne décide rien : elle rend des hypothèses à valider par le PO et un verdict de readiness. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair` — c'est la même règle dure, vue depuis l'entrée. C'est la seule étape du flux sans autorité propre — d'où une commande et non un agent.
@@ -226,6 +230,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
 | TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
 | User Stories Applied | PDF de 291 pages, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) |
+| User Story Mapping | PDF de 324 pages, édition O'Reilly anglaise, texte extractible | Page imprimée = page PDF − 46 (p. 1 = PDF 47) ; romain = PDF − 2 |
 | Use Cases (Writing Effective Use Cases) | Manuscrit de pré-publication du 16 septembre 1999, 204 pages | Celle du fichier (« Page N of 204 ») ; l'édition reliée diffère |
 | GOOS | PDF de 385 pages, texte extractible | Page imprimée = page PDF − 25 (p. 1 = PDF 26) |
 | Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
@@ -262,7 +267,7 @@ Les fichiers de référence sont téléchargés depuis des dépôts GitHub publi
 2. **Les collections de livres sont un petit monde.** Les sept « collections » de GunterMueller ont toutes `ivanarandac` pour parent. Et *Working Effectively with Legacy Code* apparaît dans trois dépôts indépendants (sugarac, sdcuike, Jessinra) : même texte, octets différents, 6,9 Mo contre 3,3 Mo pour le même contenu. Changer de profil ne change pas les livres, et dédoublonner demande de comparer le texte extrait — pas la taille du fichier.
 3. **Les notes ne remplacent pas les livres.** Le dépôt de wx-chevalier est utile comme bibliographie (convention `{année}~{auteur}~《titre》`), pas comme source : pas de pagination, pas d'édition, et des notes d'inégale qualité (72 caractères pour SRE, 193 000 pour DDIA).
 
-**Aucun doc du kit n'est plus sans source** : les quinze livres du périmètre ont leur fichier. Trois candidats restent hors kit, faute d'exemplaire :
+**Aucun doc du kit n'est plus sans source** : les seize livres du périmètre ont leur fichier. Trois candidats restent hors kit, faute d'exemplaire :
 
 | Livre | Doc concerné | Statut |
 |---|---|---|
@@ -281,15 +286,14 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 | Priorité | Livre | Édition | Ce qu'il débloque |
 |---|---|---|---|
 | 1 | *Impact Mapping* | Gojko Adzic, Provoking Thoughts, 2012 | Supprime le dernier skill importé (`mapping-desired-behavior-impacts`) ; ~90 pages |
-| 2 | *User Story Mapping* | Jeff Patton, O'Reilly, 2014, **édition anglaise** | Le trou nommé deux fois dans `skills-map.md` : découpe d'une US trop grosse, et charnière PM → PO → backlog. Le fichier local est un scan chinois sans couche texte |
-| 3 | *Escaping the Build Trap* | Melissa Perri, O'Reilly, 2018 | Pourquoi la demande est fausse : ce qu'aucun livre du kit ne dit. Ouvre le kit PM |
-| 4 | *The Scrum Guide* | Schwaber & Sutherland, novembre 2020 | Le seul texte qui définit la redevabilité du PO. 13 pages, gratuit — aucune raison de citer un résumé |
-| 5 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
-| 6 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
-| 7 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
-| 8 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
-| 9 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
-| 10 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
+| 2 | *Escaping the Build Trap* | Melissa Perri, O'Reilly, 2018 | Pourquoi la demande est fausse : ce qu'aucun livre du kit ne dit. Ouvre le kit PM |
+| 3 | *The Scrum Guide* | Schwaber & Sutherland, novembre 2020 | Le seul texte qui définit la redevabilité du PO. 13 pages, gratuit — aucune raison de citer un résumé |
+| 4 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
+| 5 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
+| 6 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
+| 7 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
+| 8 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
+| 9 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
 
 **Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
 
