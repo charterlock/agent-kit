@@ -59,6 +59,16 @@ python3 evals/score.py --compare out/baseline/ out/skill/ \
 
 Huit tâches sur la **famille TDD** : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). C'est volontairement étroit : cette première version valide le gabarit et la rubrique, pas les 31 skills.
 
+## Les runs
+
+Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétions baseline et skill, verdicts des deux conditions, et un `README.md` qui dit les conditions, les scores et ce que le run ne prouve pas.
+
+| Run | Modèle testé | Juge | Tâches | Résultat |
+|---|---|---|---|---|
+| [`2026-11-04-tdd-pilot`](runs/2026-11-04-tdd-pilot/README.md) | `deepseek-v4.1-flash-free` | même modèle, aveugle | `tdd-01`, `tdd-03` | 3/5 → 4/5 ; 3/3 → 3/3 |
+
+Le premier run est un test du pipeline, pas une mesure de la valeur des skills : le quota `opencode-go` avait épuisé `deepseek-v4-pro`, et le juge a dû être le modèle testé. Le README du run détaille cette limite.
+
 ## Ajouter une tâche
 
 1. Écrire `evals/tasks/<id>.json` : un `prompt` qui exige une décision, pas une paraphrase ; une rubrique de 3 à 6 items, chacun une règle **et** sa source.

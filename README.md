@@ -82,7 +82,8 @@ agent-kit/
 │   ├── README.md     # protocole A/B, schéma de tâche, juge
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   └── tasks/        # une tâche = un prompt + une rubrique binaire par règle
+│   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
+│   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
     ├── opencode-v1/  # overlay de projet : OpenCode 1
     └── opencode-v2/  # overlay de projet : OpenCode 2
@@ -193,6 +194,8 @@ python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json
 ```
 
 Le périmètre actuel est **volontairement étroit** : huit tâches sur la famille TDD (`tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`). Le but de cette première version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+
+Le premier run est archivé : [`evals/runs/2026-11-04-tdd-pilot`](evals/runs/2026-11-04-tdd-pilot/README.md). Sur `tdd-01`, la baseline obtient 3/5 et la complétion avec skill 4/5 (`triangulate` et `smallest` gagnés, `red-reason` perdu) ; sur `tdd-03`, 3/3 partout — la tâche ne discrimine pas et doit être resserrée. Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
 ## État des livres
 

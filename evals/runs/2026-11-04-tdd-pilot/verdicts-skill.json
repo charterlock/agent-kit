@@ -1,0 +1,4 @@
+{
+  "tdd-01": { "red-first": true, "red-reason": false, "concrete": true, "triangulate": true, "smallest": true },
+  "tdd-03": { "refuse": true, "no-code": true, "reason": true }
+}
