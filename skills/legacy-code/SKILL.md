@@ -216,3 +216,4 @@ Si une étape ne peut pas être faite — pas de point d'interception, pas de se
 | **Pas de réponse sur l'E2E** | Les tests système sont laissés à d'autres ; le compromis est explicite (p. 14), pas résolu. |
 | **Pas de méthode pour comprendre le domaine** | Comprendre le code est un préalable (ch. 16-17), pas un savoir-faire guidé. |
 | **Aucune garantie** | Les techniques du catalogue sont des refactorings **faits sans tests** (p. 325). |
+| **Pas de mutation testing** | La vérification de couverture sert à trouver du code non exercé (p. 11-13), pas à mesurer la sensibilité des assertions ; le livre ne traite pas les mutants. Trou nommé du kit. |

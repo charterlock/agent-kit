@@ -343,6 +343,7 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 | 5 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
 | 6 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
 | 7 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
+| 8 | *Effective Software Testing: A Developer's Guide* | Maurício Aniche, Manning, 2022 | Sensibilité des tests : couverture, mutation testing, property-based testing ; comble le trou laissé par GOOS et Clean Code, qui refusent tout seuil de couverture |
 
 **Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
 

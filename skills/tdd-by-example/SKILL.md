@@ -146,6 +146,7 @@ Séquence de refactoring sûre :
 - **« J'ai supprimé le test, il était redondant. »** — Nommer la confiance perdue et la structure disparue (p. 38, p. 49).
 - **« TDD garantit que c'est correct. »** — Non : c'est un attracteur, pas une garantie (p. 134).
 - **« TDD couvre la concurrence. »** — Non (p. 11).
+- **« La couverture prouve que la suite est bonne. »** — Non : elle mesure l'exécution, pas la sensibilité des assertions. Le mutation testing n'est couvert par aucun livre du kit ; c'est un trou nommé.
 - **« J'ai écrit du code de modèle sans test, mais c'était évident. »** — Non (p. 46).
 
 ## 11. Format de réponse attendu
