@@ -21,7 +21,7 @@ Référence complète : `docs/agent-kit/goos/` (`02-walking-skeleton.md` pour le
 
 Une revue qui applique les trois grilles dans la même passe produit un rapport illisible. Choisir une grille, nommer les autres comme signaux.
 
-**Trou nommé.** Aucun des trois skills ne mesure la **sensibilité** des assertions : la couverture dit quel code a été exécuté, pas si un défaut serait détecté. Le mutation testing n'est couvert par aucun livre du kit.
+**Limite de source.** Aucun des trois skills ne mesure la **sensibilité** des assertions : la couverture dit quel code a été exécuté, pas si un défaut serait détecté. Cette question appartient à `mutation-testing`.
 
 ## 1. Les règles dures
 
@@ -133,7 +133,7 @@ Ne sont **pas** revus ici : le rouge d'abord et la taille du pas (`tdd-by-exampl
 | « Mocke la classe du fournisseur » | Refuser : on ne mocke que ce qu'on possède ; écrire un adaptateur (p. 69). |
 | « Ce test est trop dur, passe par un outil de manipulation de bytecode » | Signaler que l'outil masque le feedback ; corriger la dépendance (p. 233). |
 | « Un test par méthode, pour la couverture » | Refuser : tester le comportement, pas les méthodes (p. 43). |
-| « La couverture suffit à prouver la suite » | Refuser : une couverture élevée n'est pas un critère de maintenabilité (p. 44-45) ; le mutation testing n'est pas couvert par GOOS. Trou nommé du kit. |
+| « La couverture suffit à prouver la suite » | Refuser : une couverture élevée n'est pas un critère de maintenabilité (p. 44-45) ; la sensibilité des tests est dans `mutation-testing`. |
 | « On verra l'intégration à la fin » | Signaler le coût observé de l'intégration tardive (p. 33). |
 | « La fonctionnalité est finie, le test d'acceptation passera plus tard » | Refuser : vert d'acceptation **et** liste vide (p. 41). |
 

@@ -55,6 +55,7 @@ EXPECTED_SKILLS = {
     "impact-mapping",
     "legacy-code",
     "mapping-jobs",
+    "mutation-testing",
     "outside-in-tdd",
     "prioritizing-opportunities",
     "refactoring",
@@ -90,6 +91,7 @@ EXPECTED_BOOKS = {
     "refactoring",
     "resilience",
     "scrum",
+    "software-testing",
     "tdd",
     "use-cases",
     "user-stories",
@@ -134,7 +136,7 @@ CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
-    r"framing-outcomes|impact-mapping|code-reviewer|domain-modeler|tdd-pair)`"
+    r"framing-outcomes|impact-mapping|mutation-testing|code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"

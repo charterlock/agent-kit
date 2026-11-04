@@ -33,6 +33,7 @@ agent-kit/
 │   ├── generating-solutions/ # 15-20 idées, seul puis groupe, trois finalistes
 │   ├── defining-core-functional-jobs/ # job statement, trois exécutants, six types
 │   ├── mapping-jobs/       # job map, huit étapes, énoncés d'outcome
+│   ├── mutation-testing/   # mutants, score, kill fort/faible, sensibilité des tests
 │   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot
 │   ├── mapping-opportunities/   # espace des opportunités, arbre
 │   └── impact-mapping/     # objectif → acteurs → impacts → livrables
@@ -63,6 +64,7 @@ agent-kit/
 │       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
 │       ├── refactoring/  # Refactoring (Martin Fowler)
 │       ├── legacy-code/  # Working Effectively with Legacy Code (tranche)
+│       ├── software-testing/ # Introduction to Software Testing (Ammann & Offutt, tranche)
 │       ├── resilience/   # Release It! (Michael T. Nygard)
 │       ├── continuous-discovery/ # Continuous Discovery Habits (tranche)
 │       ├── jtbd/         # Jobs to be Done (Ulwick, tranche)
@@ -194,8 +196,9 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Livré** — tranche : ch. 3, 5-10 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
 | *Impact Mapping* | Gojko Adzic | `docs/agent-kit/impact-mapping/` (8 fichiers) | `impact-mapping` | — | **Livré** |
+| *Introduction to Software Testing* | Paul Ammann & Jeff Offutt | `docs/agent-kit/software-testing/` (5 fichiers) | `mutation-testing` | — | **Livré** — tranche : ch. 2, 5, 9 |
 
-**Périmètre** : onze livres complets et sept **tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done* et *User Story Mapping*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : onze livres complets et **huit tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping* et *Introduction to Software Testing*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -212,6 +215,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Comment garder un contact client réel, chaque semaine ? | `conducting-weekly-customer-interviews` |
 | Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
 | Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
+| Mes tests détectent-ils un défaut, ou seulement exécutent-ils le code ? | `mutation-testing` |
 | Comment changer la structure sans changer le comportement ? | `refactoring` |
 | Comment changer du code qui n'a **pas** de tests ? | `legacy-code` |
 | Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
@@ -290,6 +294,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Jobs to be Done | PDF de 202 pages, texte extractible | Page imprimée = page PDF |
 | The Scrum Guide | PDF de 14 pages (couverture + 13 pages imprimées), texte extractible | Page imprimée = page PDF − 1 (p. 1 = PDF 2) |
 | Impact Mapping | PDF Leanpub du 4 décembre 2014, 140 pages, figures absentes de l'extraction | Page imprimée = page PDF − 7 (p. 1 = PDF 8) |
+| Introduction to Software Testing | PDF de 473 pages, EPUB converti par calibre (polices Liberation Serif), sans folio imprimé | Page du PDF ; l'édition reliée compte ~345 pages |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
 
@@ -343,7 +348,6 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 | 5 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
 | 6 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
 | 7 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
-| 8 | *Effective Software Testing: A Developer's Guide* | Maurício Aniche, Manning, 2022 | Sensibilité des tests : couverture, mutation testing, property-based testing ; comble le trou laissé par GOOS et Clean Code, qui refusent tout seuil de couverture |
 
 **Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
 

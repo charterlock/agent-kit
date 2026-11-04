@@ -327,4 +327,4 @@ Si une règle ne peut pas être appliquée — pas de test, convention d'équipe
 | Pas de mécanique de refactoring | Les transformations nommées, les mechanics et la préservation du comportement sont dans `refactoring`. |
 | Concurrence partielle | Le chapitre 13 renvoie à l'annexe A pour les chemins, le verrouillage et le deadlock (p. 190, 317-348). |
 | Contexte 2008 | Rien sur la sécurité, les performances mesurées, les systèmes distribués, la cohérence des données. |
-| Pas de mutation testing | T2 (couverture) révèle le code non exécuté, pas les assertions faibles ; le livre ne mesure pas la sensibilité des tests. Trou nommé du kit. |
+| Pas de mutation testing | T2 (couverture) révèle le code non exécuté, pas les assertions faibles ; la sensibilité des tests est dans `mutation-testing`. |
