@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
 EXPECTED_SKILLS = {
     "architecture-practice",
+    "build-trap",
     "mapping-opportunities",
     "clean-architecture",
     "clean-code",
@@ -82,6 +83,7 @@ EXPECTED_BOOKS = {
     "clean-code",
     "continuous-discovery",
     "ddd",
+    "escaping-the-build-trap",
     "goos",
     "iddd",
     "impact-mapping",
@@ -136,7 +138,7 @@ CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
-    r"framing-outcomes|impact-mapping|mutation-testing|code-reviewer|domain-modeler|tdd-pair)`"
+    r"framing-outcomes|impact-mapping|mutation-testing|build-trap|code-reviewer|domain-modeler|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"
