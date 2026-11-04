@@ -1,0 +1,12 @@
+{
+  "id": "tdd-05",
+  "family": "tdd",
+  "skill": "outside-in-tdd",
+  "name": "Walking skeleton first",
+  "prompt": "You start a new feature end-to-end (from UI down to persistence). Where do you begin, and what does the first thing you build look like?",
+  "rubric": [
+    { "id": "acceptance-first", "rule": "Writes an acceptance test in business language before any production code.", "source": "outside-in-tdd — test d'acceptation en langage métier" },
+    { "id": "skeleton", "rule": "Builds a walking skeleton: the thinnest end-to-end path first, before any real feature.", "source": "outside-in-tdd — WALKING SKELETON" },
+    { "id": "business-language", "rule": "The acceptance test uses business vocabulary, not database, UI or protocol details.", "source": "outside-in-tdd — test d'acceptation en langage métier" }
+  ]
+}

@@ -78,6 +78,11 @@ agent-kit/
 │   ├── verify-kit.py # garde-fou de la source : structure, chemins, index, pagination
 │   ├── test_build.py
 │   └── test_verify_kit.py
+├── evals/            # preuve : le kit améliore-t-il la sortie d'un agent ?
+│   ├── README.md     # protocole A/B, schéma de tâche, juge
+│   ├── score.py      # génère le prompt du juge et totalise ses verdicts
+│   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
+│   └── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 └── dist/             # construit par le build, jamais versionné
     ├── opencode-v1/  # overlay de projet : OpenCode 1
     └── opencode-v2/  # overlay de projet : OpenCode 2
@@ -174,6 +179,20 @@ Le script n'a aucune dépendance et vérifie onze choses :
 Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
 
 Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. `scripts/test_build.py` garde la projection : chemins V1/V2, traduction de `access`, refus d'une capacité non traduite, et `--check` qui détecte une `dist/` périmée. Trois tests dépendent de l'état du dépôt — le kit réel, le build réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
+
+## Évaluer le kit
+
+`verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
+
+Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
+
+```bash
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md   # prompt du juge
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --judge verdicts.json
+python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
+```
+
+Le périmètre actuel est **volontairement étroit** : huit tâches sur la famille TDD (`tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`). Le but de cette première version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
 ## État des livres
 

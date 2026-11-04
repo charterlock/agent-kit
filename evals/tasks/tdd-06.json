@@ -1,0 +1,12 @@
+{
+  "id": "tdd-06",
+  "family": "tdd",
+  "skill": "outside-in-tdd",
+  "name": "When is the feature done",
+  "prompt": "How do you know a feature is \"done\"? Give the criterion and the loop that produces it.",
+  "rubric": [
+    { "id": "acceptance-green", "rule": "Done means the acceptance test is green, not \"the code looks done\".", "source": "outside-in-tdd — critère de fin" },
+    { "id": "double-loop", "rule": "The acceptance test drives the inner unit tests (double loop).", "source": "outside-in-tdd — double boucle" },
+    { "id": "no-guess", "rule": "Does not declare done without the acceptance criterion met.", "source": "outside-in-tdd — critère de fin" }
+  ]
+}

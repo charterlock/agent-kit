@@ -1,0 +1,12 @@
+{
+  "id": "tdd-02",
+  "family": "tdd",
+  "skill": "tdd-by-example",
+  "name": "Remove duplication before the next test",
+  "prompt": "You used Fake It to make a test pass: the production code now returns a hard-coded constant that happens to match the test's expectation. The bar is green. What is the next step? Show it.",
+  "rubric": [
+    { "id": "dup-first", "rule": "Duplication is removed before writing the next test.", "source": "tdd-by-example — règle dure 2" },
+    { "id": "green-only", "rule": "The refactor happens on green; no production change is made on a red bar.", "source": "tdd-by-example — règle dure 3" },
+    { "id": "no-speculation", "rule": "No generalization is introduced without a test that requires it.", "source": "tdd-by-example — règle dure 4" }
+  ]
+}
