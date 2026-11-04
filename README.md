@@ -198,8 +198,9 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 | *Impact Mapping* | Gojko Adzic | `docs/agent-kit/impact-mapping/` (8 fichiers) | `impact-mapping` | — | **Livré** |
 | *Introduction to Software Testing* | Paul Ammann & Jeff Offutt | `docs/agent-kit/software-testing/` (5 fichiers) | `mutation-testing` | — | **Livré** — tranche : ch. 2, 5, 9 |
 | *Escaping the Build Trap* | Melissa Perri | `docs/agent-kit/escaping-the-build-trap/` (6 fichiers) | `build-trap` | — | **Livré** |
+| *Specification by Example* | Gojko Adzic | `docs/agent-kit/specification-by-example/` (7 fichiers) | `specification-by-example` | — | **Livré** — tranche : ch. 1-11 |
 
-**Périmètre** : douze livres complets et **huit tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping* et *Introduction to Software Testing*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Périmètre** : douze livres complets et **neuf tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping*, *Introduction to Software Testing* et *Specification by Example*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
 ## Quel skill charger ?
 
@@ -226,6 +227,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Quelle hypothèse risque le plus, et quel est le plus petit test ? | `testing-assumptions` |
 | À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
 | Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
+| Comment spécifier le comportement attendu avec des exemples exécutables ? | `specification-by-example` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 | Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
@@ -298,6 +300,7 @@ Les documentations sont des **digests de lecture**, pas des reproductions. Elles
 | Impact Mapping | PDF Leanpub du 4 décembre 2014, 140 pages, figures absentes de l'extraction | Page imprimée = page PDF − 7 (p. 1 = PDF 8) |
 | Introduction to Software Testing | PDF de 473 pages, EPUB converti par calibre (polices Liberation Serif), sans folio imprimé | Page du PDF ; l'édition reliée compte ~345 pages |
 | Escaping the Build Trap | PDF vdoc.pub de 199 pages, première édition O'Reilly (nov. 2018), artefacts OCR sur les pages décoratives | Page imprimée = page PDF − 17 (p. 1 = PDF 18) |
+| Specification by Example | PDF de 295 pages, édition Manning 2011, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) ; romain = PDF + 1 |
 
 **Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
 
