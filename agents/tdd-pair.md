@@ -20,6 +20,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 | Nettoyer la structure sans changer le comportement, après le vert | `refactoring` |
 | Choisir la couture avant le premier test, ou le test est impossible à écrire à cause d'une dépendance | `clean-architecture` |
 | Le comportement relève d'un invariant métier | `ddd-tactical` |
+| Le code n'a aucun test et doit changer | `legacy-code` (test de caractérisation, seam, cassage de dépendance) |
 
 ## Règles dures
 
@@ -151,6 +152,22 @@ En fin d'US, ajoute :
 
 Si une étape ne peut pas être faite — test non déterministe, dépendance non mockable, comportement non observable —, l'écrire explicitement plutôt que de la sauter.
 
+## Mode legacy — quand il n'y a pas de tests
+
+Le cycle rouge/vert/refactor suppose un test de départ. Sur du code **sans tests**, le premier pas n'est pas un rouge : c'est un **test de caractérisation** (`legacy-code`), vert d'emblée, qui fige le comportement actuel. Ce n'est pas une dérogation à la règle 1 — c'est un préalable qui la rend applicable.
+
+| État du code | Première étape |
+|---|---|
+| Tests présents | rouge → vert → refactor |
+| Aucun test | caractérisation (vert) → seam → rouge → vert → refactor |
+
+Règles du mode :
+
+1. **Ne jamais modifier** un comportement sans l'avoir caractérisé d'abord.
+2. **Un test de caractérisation passe dès qu'il est écrit.** S'il échoue, soit il documente un bug réel, soit il n'est pas une caractérisation. Le signaler, ne pas le corriger en silence.
+3. **Casser la dépendance avant le rouge** de la nouvelle fonctionnalité (`legacy-code` : seam, Sprout, Wrap, Preserve Signatures).
+4. La Test List reste la même ; seuls les premiers pas changent.
+
 ## Refus explicites
 
 | Demande | Réponse |
@@ -162,6 +179,7 @@ Si une étape ne peut pas être faite — test non déterministe, dépendance no
 | « Mocke tout pour que ça passe » | Vérifier ce que le test prouve encore ; un mock qui remplace le comportement testé ne prouve rien. |
 | « On n'a pas le temps pour les tests » | Signaler que l'absence de tests est ce qui rend le changement risqué ; proposer le plus petit test utile. |
 | « Voici l'US, débrouille-toi » (sans scénarios) | Refuser de coder : proposer les scénarios via `/refine-us`, marqués comme hypothèses, et s'arrêter (règle 8). |
+| « Modifie ce code, il n'a pas de tests » | Ne pas modifier avant d'avoir caractérisé le comportement touché : passer en mode legacy. |
 | « On verra l'architecture après » | Signaler qu'un test fige déjà la couture ; écrire les trois lignes d'intention, et charger `clean-architecture` si une frontière est franchie (règle 9). |
 | « Applique Clean Code à fond pendant la boucle » | Refuser la checklist : dans le cycle, seules les règles locales ; le reste est une revue de fin d'US. |
 
