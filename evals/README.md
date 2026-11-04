@@ -66,8 +66,9 @@ Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétio
 | Run | Modèle testé | Juge | Tâches | Résultat |
 |---|---|---|---|---|
 | [`2026-11-04-tdd-pilot`](runs/2026-11-04-tdd-pilot/README.md) | `deepseek-v4.1-flash-free` | même modèle, aveugle | `tdd-01`, `tdd-03` | 3/5 → 4/5 ; 3/3 → 3/3 |
+| [`2026-11-04-tdd-8`](runs/2026-11-04-tdd-8/README.md) | `deepseek-v4.1-flash-free` | même modèle, aveugle, 2 juges sur `tdd-01` | les 8 | **23/26 → 23/26** |
 
-Le premier run est un test du pipeline, pas une mesure de la valeur des skills : le quota `opencode-go` avait épuisé `deepseek-v4-pro`, et le juge a dû être le modèle testé. Le README du run détaille cette limite.
+Le run complet ne montre **aucun effet mesurable** : six tâches sur huit saturent à 3/3 dès la baseline. Il révèle aussi deux défauts : la rubrique de `tdd-02` contredit Beck, et un item de `tdd-01` a basculé d'un juge à l'autre. Les deux sont détaillés dans le README du run.
 
 ## Ajouter une tâche
 

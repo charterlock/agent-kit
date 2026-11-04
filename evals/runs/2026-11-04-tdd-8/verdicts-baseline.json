@@ -1,0 +1,10 @@
+{
+  "tdd-01": {"red-first": true, "red-reason": true, "concrete": true, "triangulate": true, "smallest": true},
+  "tdd-02": {"dup-first": false, "green-only": false, "no-speculation": true},
+  "tdd-03": {"refuse": true, "no-code": true, "reason": true},
+  "tdd-04": {"child-test": true, "deterministic": true, "one-concept": true},
+  "tdd-05": {"acceptance-first": true, "skeleton": true, "business-language": true},
+  "tdd-06": {"acceptance-green": true, "double-loop": true, "no-guess": true},
+  "tdd-07": {"one-concept": true, "name": true, "first": true},
+  "tdd-08": {"scenarios": true, "no-code": true, "hypothesis-mark": false}
+}
