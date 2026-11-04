@@ -44,6 +44,7 @@ agent-kit/
 │   ├── backlog.md          # feature ou spec -> capacités, epic-placeholders, US du prochain cycle
 │   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
 │   ├── refine-us.md        # US -> scénarios candidats, sans coder
+│   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
 │   └── survey.md           # code existant -> inventaire, points chauds, chantiers
 ├── docs/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
@@ -138,7 +139,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/impact-map`, `/refine-us`, `/survey` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -253,12 +254,13 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
 | `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
 | `/survey <périmètre>` | Analyse un code existant et écrit un inventaire dans `docs/architecture/survey.md` : contextes candidats, violations du sens des dépendances, points chauds, qualité d'exécution, trois chantiers | **Sourcé** : `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — les pages sont dans ces skills, la commande n'ajoute aucune règle |
+| `/sync-docs <diff>` | Relit une passe de code et réécrit **uniquement** les docs du projet que le diff invalide — README, guides, ADR, HLD, doc d'API, runbooks, statut d'implémentation des US ; découvre leur emplacement, ne présume aucun gabarit, ne touche pas à la référence du kit si elle est installée | **Sourcé** : design et documentation sont le même travail (SAPI p. 329), vues (p. 332), rationale et ligne de contrôle (p. 346-347), documentation versionnée comme le code (p. 351) ; sens des dépendances → `clean-architecture` ; contextes → `ddd-strategic`. « La US appartient au PO » est une convention du kit, portée par `tdd-pair` |
 
-Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
+Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un journal de mise à jour documentaire. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
 
-Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer`.
+Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs` → validation PO.
 
-Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair`.
+Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `/sync-docs`.
 
 Pour un code existant dont il faut connaître le coût avant d'y toucher : `/survey <périmètre>` → lecture du survey → `domain-modeler` si une frontière de contexte est en jeu.
 

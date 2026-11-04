@@ -111,6 +111,7 @@ La décision produit est **sourcée par trois livres** (`docs/agent-kit/continuo
 | Premier incrément d'un système, ou système jamais testé de bout en bout | `outside-in-tdd` (WALKING SKELETON) → `clean-architecture` si la forme du squelette engage une frontière |
 | Nouvelle fonctionnalité qui franchit une frontière (BDD, API tierce, UI) | `clean-architecture` (choisir la couture **avant** le test) → `tdd-by-example` → `code-reviewer` en fin d'US |
 | Relecture d'un dépôt inconnu | `/survey` (inventaire écrit : dépendances, contextes candidats, points chauds) → `clean-architecture` (dépendances) → `ddd-strategic` (contextes) → `ddd-tactical`/`ddd-implementing` (domaine) → `clean-code` (unité) |
+| Après une passe de code, remettre les docs du projet à niveau | `/sync-docs` (diff → docs invalidées) → `architecture-practice` (vues, rationale, historique) → `clean-architecture` si une frontière a bougé |
 | « Ce code est illisible » | `clean-code` → `refactoring` si une transformation est nécessaire |
 | « Ce code n'a aucun test, et je dois le changer » | `legacy-code` (poser le filet, casser la dépendance) → `refactoring` une fois couvert |
 | « Ce test est mauvais / cette suite est lente » | `tdd-by-example` pour le cycle et les stratégies → `clean-code` pour la qualité du test |
