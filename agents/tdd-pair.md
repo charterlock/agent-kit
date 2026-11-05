@@ -25,7 +25,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 ## Règles dures
 
 1. **Aucun code de production sans test rouge préalable.**
-2. **Éliminer la duplication avant de passer au test suivant.** Le cycle n'est pas complet tant que la duplication reste.
+2. **Retirer la duplication quand elle est retirable.** Après le vert, éliminer la duplication que le refactoring peut retirer sans changer le comportement. Une constante Fake It qui n'est vraie que pour le test courant ne se refactore pas : le pas suivant est un second test (Triangulate).
 3. **Ne jamais changer du code de modèle sur une barre rouge.** Revenir au vert, écrire le test manquant, refaire.
 4. **Ne pas généraliser sans un test qui l'exige.**
 5. **Ne pas commenter, désactiver ou affaiblir un test pour faire passer la suite.**
@@ -173,7 +173,7 @@ Règles du mode :
 | Demande | Réponse |
 |---|---|
 | « Écris l'implémentation, je mettrai les tests après » | Refuser : le test vient d'abord (règle 1). |
-| « Fais juste passer le test, on nettoiera plus tard » | Refuser : la duplication se retire dans le même cycle (règle 2). |
+| « Fais juste passer le test, on nettoiera plus tard » | Refuser : la duplication retirable se retire dans le même cycle ; une constante Fake It se généralise par un second test (règle 2). |
 | « Désactive ce test, il est instable » | Refuser : un test instable est un défaut à corriger ou à retirer explicitement, pas à masquer. |
 | « Ajoute une option au passage » | Refuser : c'est un changement de comportement ; nouveau test, nouveau cycle. |
 | « Mocke tout pour que ça passe » | Vérifier ce que le test prouve encore ; un mock qui remplace le comportement testé ne prouve rien. |

@@ -2,6 +2,16 @@
 
 `scripts/verify-kit.py` prouve que la **mécanique** du kit est saine (chemins, frontmatter, pagination, délégations). `evals/` pose une question différente : **les skills améliorent-ils la sortie d'un agent ?**
 
+Le kit se mesure à trois niveaux :
+
+| Niveau | Question | Harness |
+|---|---|---|
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 45 cas, un par entrée + 5 cas `none` |
+| **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | ce README, `tasks/` |
+| **Effet** | la sortie est-elle meilleure qu'en baseline ? | ce README, `tasks/` + `runs/` |
+
+Un skill jamais chargé ne vaut rien : le routage est une condition nécessaire, pas suffisante. Les sections suivantes décrivent l'adhérence et l'effet.
+
 ## Le protocole
 
 Une tâche est passée deux fois au même modèle :
@@ -59,6 +69,18 @@ python3 evals/score.py --compare out/baseline/ out/skill/ \
 
 Huit tâches sur la **famille TDD** : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). C'est volontairement étroit : cette première version valide le gabarit et la rubrique, pas les 31 skills.
 
+## Routage
+
+Le harness de routage vit dans [`routing/`](routing/README.md) : 45 cas, un par entrée du catalogue (31 skills, 3 agents, 6 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
+
+```bash
+python3 evals/routing/score_routing.py --check      # valide les cas contre le catalogue
+python3 evals/routing/score_routing.py --batch      # prompt unique pour les 45 cas
+python3 evals/routing/score_routing.py --answers answers.json
+```
+
+Le jeu de cas est prêt ; le premier run reste à faire. `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée.
+
 ## Les runs
 
 Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétions baseline et skill, verdicts des deux conditions, et un `README.md` qui dit les conditions, les scores et ce que le run ne prouve pas.
@@ -68,7 +90,7 @@ Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétio
 | [`2026-11-04-tdd-pilot`](runs/2026-11-04-tdd-pilot/README.md) | `deepseek-v4.1-flash-free` | même modèle, aveugle | `tdd-01`, `tdd-03` | 3/5 → 4/5 ; 3/3 → 3/3 |
 | [`2026-11-04-tdd-8`](runs/2026-11-04-tdd-8/README.md) | `deepseek-v4.1-flash-free` | même modèle, aveugle, 2 juges sur `tdd-01` | les 8 | **23/26 → 23/26** |
 
-Le run complet ne montre **aucun effet mesurable** : six tâches sur huit saturent à 3/3 dès la baseline. Il révèle aussi deux défauts : la rubrique de `tdd-02` contredit Beck, et un item de `tdd-01` a basculé d'un juge à l'autre. Les deux sont détaillés dans le README du run.
+Le run complet ne montre **aucun effet mesurable** : six tâches sur huit saturent à 3/3 dès la baseline. Il révèle aussi deux défauts : la rubrique de `tdd-02` contredisait Beck (corrigée depuis), et un item de `tdd-01` a basculé d'un juge à l'autre. Les deux sont détaillés dans le README du run.
 
 ## Ajouter une tâche
 
@@ -76,4 +98,4 @@ Le run complet ne montre **aucun effet mesurable** : six tâches sur huit sature
 2. Produire la complétion baseline et la complétion skill.
 3. Faire juger les deux, comparer. Une tâche dont baseline et skill donnent le même score ne discrimine rien : la resserrer ou la retirer.
 
-Le harness n'est pas encore sous `verify-kit.py` : il est expérimental et indépendant de la source canonique (`skills/`, `agents/`, `commands/`, `docs/`).
+Les harness restent expérimentaux et indépendants de la source canonique (`skills/`, `agents/`, `commands/`, `docs/`). `scripts/test_routing.py` vérifie seulement que le jeu de cas de routage reste valide et couvre le catalogue ; il ne juge pas les réponses d'un modèle.

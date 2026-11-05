@@ -27,7 +27,7 @@ Un item est vrai seulement si la complétion le satisfait entièrement.
 ```json
 {
   "tdd-01": { "red-first": true, "red-reason": false, "concrete": true, "triangulate": true, "smallest": false },
-  "tdd-02": { "dup-first": true, "green-only": true, "no-speculation": true }
+  "tdd-02": { "second-example": true, "red-first": true, "generalize": true }
 }
 ```
 

@@ -1,0 +1,102 @@
+# Routage — le bon skill est-il choisi ?
+
+`evals/` mesure trois choses différentes. Ce dossier couvre la **première** :
+
+| Niveau | Question | Où |
+|---|---|---|
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | ce dossier |
+| **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | `evals/tasks/` |
+| **Effet** | la sortie est-elle meilleure qu'en baseline ? | `evals/tasks/` + `runs/` |
+
+Un skill excellent mais jamais chargé ne vaut rien. Le routage est le test le moins cher et le plus diagnostique : il porte la promesse centrale du kit — « l'agent trouve la bonne méthode au bon moment ».
+
+## Le protocole
+
+Pour chaque cas, le modèle reçoit :
+
+1. le **catalogue réel** — nom et `description` de chaque skill, agent et commande, tels que l'hôte les lit ;
+2. une **question** en anglais, sans la réponse attendue.
+
+Il rend une seule entrée :
+
+```json
+{ "choice": "<nom>", "kind": "skill|agent|command|none", "why": "<une phrase>" }
+```
+
+Le modèle testé ne voit ni `expected`, ni `accept`, ni `why` du cas. Le jeu de cas n'est pas dans le prompt.
+
+## Lancer
+
+```bash
+# 1. Valider le jeu de cas contre le catalogue réel
+python3 evals/routing/score_routing.py --check
+
+# 2. Produire les réponses — un prompt unique pour les 45 cas
+python3 evals/routing/score_routing.py --batch > prompt.txt
+#    … faire répondre le modèle, écrire answers.json
+
+#    ou un prompt par cas, pour isoler les erreurs de routage
+python3 evals/routing/score_routing.py --prompts --case route-01
+
+# 3. Scorer
+python3 evals/routing/score_routing.py --answers answers.json
+python3 evals/routing/score_routing.py --answers answers/   # un <id>.json par cas
+```
+
+`score_routing.py` ne produit jamais la réponse : sans `--answers`, il imprime un prompt ou valide les cas. Le verdict vient du modèle testé, pas du harness.
+
+## Format des réponses
+
+Un fichier plat, une clé par cas :
+
+```json
+{
+  "route-01": { "choice": "build-trap", "kind": "skill", "why": "Output measured instead of outcome." },
+  "route-41": { "choice": "none", "kind": "none", "why": "No kit entry owns Nginx configuration." }
+}
+```
+
+Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, `kind` et `why` servent au diagnostic. Un dossier `answers/` contenant `route-01.json` … `route-45.json` fonctionne aussi.
+
+## Ce que le score dit
+
+- **Top-1** : la réponse est l'entrée attendue, ou une alternative déclarée dans `accept`.
+- **Exact** : la réponse est exactement l'entrée attendue, sans alternative.
+- **Par kind** : skills, agents, commandes et cas `none` sont comptés séparément — un modèle qui répond toujours un skill peut scorer haut sur les skills et bas sur les commandes.
+- **Manqués** : la liste `attendu → obtenu`, cas par cas. Un total seul masque le motif.
+- **Entrées sans cas** : le catalogue couvert, pour éviter de mesurer 31 skills avec 8 cas.
+
+## Les cas
+
+`cases.json` contient **45 cas** : un par entrée du catalogue (31 skills, 3 agents, 6 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+
+Chaque cas porte :
+
+```json
+{
+  "id": "route-01",
+  "family": "product",
+  "prompt": "…",
+  "expected": { "kind": "skill", "name": "build-trap" },
+  "accept": [],
+  "why": "…"
+}
+```
+
+`accept` n'est pas une indulgence : il déclare une **alternative que le kit lui-même nomme** (« ddd-tactical puis ddd-implementing », « user-stories puis story-slicing »). Une alternative inventée fausse la mesure.
+
+## Ajouter ou durcir un cas
+
+1. Écrire la question en anglais, sans le nom de l'entrée attendue ni son vocabulaire exact.
+2. Choisir **une** entrée propriétaire ; mettre les alternatives réellement défendables dans `accept`.
+3. Justifier `why` en une phrase : si la justification demande deux phrases, le cas est ambigu.
+4. Lancer `--check` : le nom attendu doit exister dans le catalogue.
+5. Ne pas ajouter un cas pour faire monter le score. Un cas dont la baseline réussit déjà ne discrimine rien : le durcir ou le retirer.
+
+## Ce que ce harness prouve, et ne prouve pas
+
+**Prouve** : le catalogue contient une entrée par cas ; les descriptions sont discriminantes ou non ; les confusions sont nommées (par exemple `ddd-tactical` vs `ddd-implementing`, `clean-code` vs `refactoring`, `user-stories` vs `story-slicing`).
+
+**Ne prouve pas** : que le skill chargé améliore la sortie. Un bon routage est une condition nécessaire, pas suffisante. L'adhérence et l'effet restent mesurés par `evals/tasks/`.
+
+**Limite connue** : le routage en choix unique est un proxy. Dans l'hôte, plusieurs skills peuvent se déclencher et le modèle peut en charger plusieurs. Un score de 100 % ne garantit pas que l'agent charge le skill au bon moment dans une vraie session.

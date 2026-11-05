@@ -14,7 +14,7 @@ Référence complète : `docs/agent-kit/tdd/` (`01-rules-and-rhythm.md` pour le 
 ## 1. Les règles dures
 
 1. **Aucun code de production sans test rouge préalable.**
-2. **Éliminer la duplication avant de passer au test suivant.** Le cycle n'est pas complet tant que la duplication reste.
+2. **Retirer la duplication quand elle est retirable.** Après le vert, éliminer la duplication que le refactoring peut retirer sans changer le comportement. Quand la duplication est une constante fausse pour toute autre entrée (Fake It), le refactoring ne peut pas la retirer : le pas suivant est un **second test** (Triangulate), puis la généralisation (p. 25).
 3. **Ne jamais changer du code de modèle sur une barre rouge.** Revenir au vert, écrire le test manquant, refaire.
 4. **Ne pas généraliser sans un test qui l'exige.**
 5. **Ne pas commenter, désactiver ou affaiblir un test pour faire passer la suite.**
@@ -66,6 +66,8 @@ Test List avant de commencer (p. 98) : toutes les opérations connues, leur vers
 
 **Garde-fou** : « Obvious Implementation is second gear. Be prepared to downshift if your brain starts writing checks your fingers can't cash » (p. 104).
 
+**Fake It n'autorise pas à généraliser sans preuve.** Tant que la constante n'est vraie que pour le test courant, elle ne peut pas être retirée par un refactoring : changer sa valeur changerait le comportement. Le pas suivant est un **second test** avec des valeurs différentes (Triangulate), puis la généralisation que les deux exemples imposent (p. 25). Si la solution générale est visible, on peut l'écrire directement — Beck le fait (p. 25).
+
 **Piège de Triangulate** : ses règles créent une boucle infinie (deux assertions → abstraction → suppression d'une assertion → simplification en constante → nouvelle assertion). L'utiliser seulement quand l'abstraction est réellement incertaine (p. 104).
 
 ## 5. Éliminer la duplication
@@ -75,6 +77,8 @@ La duplication n'est pas seulement du code répété. C'est aussi :
 - **de la donnée** entre le test et le code : le `10` qui vient d'un `5 * 2` (p. 20, p. 55) ;
 - **de la logique** : une même condition répétée (p. 20) ;
 - **une dépendance** entre le test et le code, qui empêche d'écrire le test suivant sans modifier le code (p. 19).
+
+Quand la duplication est une **donnée fausse** — la constante du Fake It qui ne vaut que pour le test —, le refactoring ne peut pas l'éliminer sans changer le comportement. Le second test est la preuve qui manque (p. 25).
 
 Séquence de refactoring sûre :
 

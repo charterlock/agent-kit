@@ -79,9 +79,10 @@ agent-kit/
 │   ├── test_build.py
 │   └── test_verify_kit.py
 ├── evals/            # preuve : le kit améliore-t-il la sortie d'un agent ?
-│   ├── README.md     # protocole A/B, schéma de tâche, juge
+│   ├── README.md     # trois niveaux : routage, adhérence, effet
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
+│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (45 cas)
 │   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 │   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
@@ -158,7 +159,7 @@ Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire s
 python3 scripts/verify-kit.py            # rapport par contrôle
 python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
 python3 scripts/build.py --check         # dist/ est-il à jour ?
-python3 -m unittest discover -s scripts -p 'test_*.py'   # teste le garde-fou et le build
+python3 -m unittest discover -s scripts -p 'test_*.py'   # garde-fou, build, cas de routage
 ```
 
 Le script n'a aucune dépendance et vérifie onze choses :
@@ -185,6 +186,8 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 45 cas, un par entrée du catalogue plus cinq cas `none`. Le jeu de cas est prêt ; le premier run reste à faire.
+
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
 ```bash
@@ -195,7 +198,7 @@ python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json
 
 Le périmètre actuel est **volontairement étroit** : huit tâches sur la famille TDD (`tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`). Le but de cette première version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
-Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredit Beck, et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
+Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
 ## État des livres
 

@@ -49,7 +49,9 @@ Les items `dup-first` (« la duplication est éliminée avant le test suivant »
 - `red-first` — Le nouveau test est montré rouge pour la bonne raison (la constante renvoie la mauvaise valeur) avant tout changement de production.
 - `generalize` — La constante n'est remplacée que par la règle que les deux exemples imposent.
 
-Tant que la rubrique n'est pas corrigée, `tdd-02` ne doit pas compter dans un total.
+Tant que la rubrique n'était pas corrigée, `tdd-02` ne comptait pas dans un total.
+
+**Correctif appliqué le 2026-11-05** : la rubrique de `tdd-02` porte désormais ces trois items, et la règle dure 2 de `tdd-by-example` / `tdd-pair` distingue la duplication retirable de la constante Fake It. Les verdicts archivés ci-dessous portent les anciens items (`dup-first`, `green-only`, `no-speculation`) : ce run reste une archive, pas une mesure rejouable de la tâche corrigée.
 
 ### 3. Le juge n'est pas fiable à un seul exemplaire
 
@@ -82,9 +84,11 @@ python3 evals/score.py --compare \
   --judge-skill    evals/runs/2026-11-04-tdd-8/verdicts-skill.json
 ```
 
+La commande reproduit les sept autres tâches ; `tdd-02` est archivée avec l'ancienne rubrique, donc ses verdicts ne s'appliquent plus à la tâche corrigée.
+
 ## Prochains pas
 
-1. Réécrire la rubrique de `tdd-02` (ci-dessus) et rejouer.
+1. Rejouer `tdd-02` avec la rubrique corrigée (les verdicts archivés ne s'appliquent plus).
 2. Durcir les tâches qui saturent : viser une baseline autour de 50 %, pas 100 %.
 3. Deux juges par item, avec adjudication sur le texte en cas de désaccord.
 4. Un juge d'une **autre famille** que le modèle testé, dès que le quota le permet.
