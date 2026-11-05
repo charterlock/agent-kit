@@ -567,6 +567,23 @@ class TestReadmeContract(unittest.TestCase):
         self.assertEqual(verify_kit.EXPECTED_AGENTS, declared.agents)
         self.assertEqual(verify_kit.EXPECTED_COMMANDS, declared.commands)
 
+    def test_readme_flow_keeps_docs_sync_after_code_review(self) -> None:
+        text = (verify_kit.ROOT / "README.md").read_text(encoding="utf-8")
+        flow = next(
+            (line for line in text.splitlines() if line.startswith("Flux complet :")),
+            "",
+        )
+
+        self.assertTrue(flow, "README.md : ligne « Flux complet » absente")
+        self.assertIn("`code-reviewer`", flow)
+        self.assertIn("`/sync-docs`", flow)
+        self.assertLess(flow.index("`code-reviewer`"), flow.index("`/sync-docs`"))
+
+    def test_code_reviewer_hands_off_to_sync_docs(self) -> None:
+        text = (verify_kit.ROOT / "agents" / "code-reviewer.md").read_text(encoding="utf-8")
+
+        self.assertIn("/sync-docs", text)
+
 
 if __name__ == "__main__":
     unittest.main()

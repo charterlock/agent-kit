@@ -191,4 +191,4 @@ Règles du mode :
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.
-- **Tous les scénarios sont verts** → `code-reviewer` sur le diff, puis `/sync-docs <diff>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.
+- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.

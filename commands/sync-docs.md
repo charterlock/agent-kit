@@ -1,12 +1,14 @@
 ---
-description: Réécrit la documentation du projet après une passe de code — lit le diff, découvre les docs qu'il invalide (README, docs/, ADR, HLD, doc d'API, runbooks) et les met à jour. Ne suppose aucun emplacement et ne touche pas la référence du kit.
+description: Réécrit la documentation du projet après une passe de code — lit le diff et, si elle est fournie, la revue qui l'accompagne, découvre les docs invalidées (README, docs/, ADR, HLD, doc d'API, runbooks) et les met à jour. Ne suppose aucun emplacement et ne touche pas la référence du kit.
 ---
 
 Périmètre : $ARGUMENTS
 
-Si le périmètre est vide, demande la **base de comparaison** (`HEAD~1..HEAD`, `staged`, un commit) et, si le projet en a plusieurs, le **périmètre documentaire** à couvrir, puis arrête-toi. Sans diff, il n'y a pas de passe de code : pas de réécriture.
+Le périmètre est un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivi d'une **revue** (`<range> revue.md`) produite par `code-reviewer`. Si le périmètre est vide, demande la **base de comparaison** et, si le projet en a plusieurs, le **périmètre documentaire** à couvrir, puis arrête-toi. Sans diff, il n'y a pas de passe de code : pas de réécriture.
 
 Tu réécris **par différence**, pas par rédaction. Tu ne supposes aucun emplacement, aucun format et aucune convention de nommage : tu découvres les docs du projet.
+
+La revue, si elle est fournie, est une **checklist d'hypothèses** : elle dit quelle doc risque d'être devenue fausse. Elle ne remplace jamais la ligne de diff qui le prouve.
 
 ## Skills à charger
 
@@ -35,7 +37,7 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
 
 ## Étapes
 
-1. **Fixer la base.** Lis le diff du périmètre (`git diff <range>`, `git diff --cached`, `git show <commit>`). S'il est vide, arrête-toi. Lis aussi `git status` pour ne pas rater un fichier non suivi.
+1. **Fixer la base.** Lis le diff du périmètre (`git diff <range>`, `git diff --cached`, `git show <commit>`). S'il est vide, arrête-toi. Lis aussi `git status` pour ne pas rater un fichier non suivi. Si une revue est fournie, lis-la après le diff : elle oriente la recherche, elle ne prouve rien.
 2. **Découvrir les docs du projet.** Depuis le diff, liste les docs existantes qui parlent du code touché : README, `docs/`, ADR, HLD, doc d'API, runbooks, changelog, guides. Ne présume pas qu'elles sont dans `docs/` ni qu'elles suivent un gabarit.
 3. **Lire avant de juger.** Pour chaque doc candidate, note ce qu'elle affirme sur le code touché et où elle le prouve. Une doc absente ne se crée pas ici : signale-la et renvoie à la commande ou à l'outil qui la produit.
 4. **Classer le diff par effet documentaire** — cinq catégories seulement :
@@ -45,10 +47,11 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
    - API ou contrat → doc d'API, exemples, erreurs ;
    - point d'intégration ou mode de défaillance → runbook, doc d'exploitation, `resilience`.
    Un diff qui ne tombe dans aucune des cinq ne réécrit rien.
-5. **Réécrire chaque doc affectée, ligne par ligne.** Conserve le format, le ton et le vocabulaire existants. Chaque affirmation nouvelle ou corrigée porte une preuve : `fichier:ligne`, commit ou test. Une décision d'architecture consigne aussi l'alternative écartée et l'hypothèse (p. 346-347).
-6. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
-7. **Écrire le journal** (gabarit ci-dessous). Il est la sortie de la commande : sans lui, la réécriture n'est pas vérifiable.
-8. **Rendre le rapport** : docs découvertes, docs modifiées, docs laissées telles quelles et pourquoi, ce que le diff ne prouve pas.
+5. **Croiser avec la revue, si elle est fournie.** Chaque ligne de son « Impact documentaire » est une hypothèse à vérifier contre le diff. Si une ligne de diff invalide la doc, la réécrire ; si la revue signale une doc sans ligne de diff, la mettre dans « Docs signalées par la revue, hors diff » — ne pas la réécrire sans preuve.
+6. **Réécrire chaque doc affectée, ligne par ligne.** Conserve le format, le ton et le vocabulaire existants. Chaque affirmation nouvelle ou corrigée porte une preuve : `fichier:ligne`, commit ou test. Une décision d'architecture consigne aussi l'alternative écartée et l'hypothèse (p. 346-347).
+7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
+8. **Écrire le journal** (gabarit ci-dessous). Il est la sortie de la commande : sans lui, la réécriture n'est pas vérifiable.
+9. **Rendre le rapport** : docs découvertes, docs modifiées, docs laissées telles quelles et pourquoi, ce que le diff ne prouve pas.
 
 ## Gabarit du journal
 
@@ -65,6 +68,9 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
 ## Docs laissées telles quelles
 | Doc | Pourquoi le diff ne l'invalide pas |
 
+## Docs signalées par la revue, hors diff
+| Doc | Affirmation | Pourquoi le diff ne la prouve pas | Où la corriger |
+
 ## Ce que le diff ne prouve pas
 | Affirmation | Pourquoi elle reste non prouvée | Où la mesurer |
 
@@ -75,6 +81,7 @@ Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 ## Règles
 
 - **Aucune réécriture sans ligne de diff.** Une phrase que le diff n'invalide pas reste intacte.
+- **Une revue n'est pas un diff.** Elle oriente la recherche ; seule une ligne de diff autorise une réécriture. Une doc signalée sans preuve va dans « Docs signalées par la revue, hors diff ».
 - **Aucune invention.** Une affirmation non prouvée est marquée comme hypothèse ou renvoyée dans « Ce que le diff ne prouve pas ».
 - **Ne suppose aucun emplacement ni format.** Découvre les docs du projet ; ne les range pas dans une arborescence que le projet n'a pas choisie.
 - **La US appartient au PO.** Scénarios, hypothèses, hors-périmètre et verdict ne sont jamais réécrits ; seul le statut d'implémentation est ajouté, avec preuve.
@@ -89,4 +96,4 @@ Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 
 ---
 
-**Provenance** : design et documentation sont le même travail (SAPI p. 329) ; les vues et leur coût (p. 332) ; le rationale, l'alternative écartée et la ligne de contrôle version/date/statut/historique (p. 346-347) ; la documentation se versionne et se publie comme le code (p. 351) — `docs/agent-kit/architecture-practice/`. Le sens des dépendances vient de `clean-architecture` ; les contextes de `ddd-strategic` ; les points d'intégration de `resilience`. Sont des conventions du kit, sans source livresque : le classement du diff en cinq effets documentaires, le gabarit du journal, et la règle « la US appartient au PO » (déjà portée par `tdd-pair`).
+**Provenance** : design et documentation sont le même travail (SAPI p. 329) ; les vues et leur coût (p. 332) ; le rationale, l'alternative écartée et la ligne de contrôle version/date/statut/historique (p. 346-347) ; la documentation se versionne et se publie comme le code (p. 351) — `docs/agent-kit/architecture-practice/`. Le sens des dépendances vient de `clean-architecture` ; les contextes de `ddd-strategic` ; les points d'intégration de `resilience`. Sont des conventions du kit, sans source livresque : le classement du diff en cinq effets documentaires, le gabarit du journal, la revue comme checklist d'impact documentaire, et la règle « la US appartient au PO » (déjà portée par `tdd-pair`).
