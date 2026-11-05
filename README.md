@@ -2,12 +2,24 @@
 
 Un kit portable de **documentation de référence** et de **skills** pour agents IA, tiré de livres de développement logiciel et produit. Il n'est lié à aucun projet ni à aucun hôte : la source est neutre, et le build produit la livraison attendue par chaque outil.
 
+## La particularité : le graphe, et sa vérification
+
+Un skill isolé répond à une question. Il ne dit pas **qui décide du tour suivant**, ni **ce qui prouve qu'une étape est finie**. C'est ce trou que le kit comble :
+
+- `agent-harness` définit le **format d'un graphe d'orchestration** : nœuds, arêtes conditionnelles, portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées ;
+- `loop-engineer` tient le rôle qui transforme un cap en graphe, et refuse un arrêt décidé par le modèle ;
+- `/graph` produit une proposition de graphe à valider ;
+- `scripts/graph_check.py` **refuse** un graphe dont une boucle n'a pas de porte exécutable, dont un arrêt est une appréciation, ou dont une question ouverte n'a pas de décideur.
+
+Le kit ne livre pas d'exécuteur : il livre le contrat, et le vérifie. C'est la partie qui ne se copie pas en une semaine.
+
 ## Ce que contient le kit
 
 ```
 agent-kit/
 ├── README.md
 ├── skills/           # source neutre : un dossier = un skill
+│   ├── agent-harness/      # graphes, boucles bornées, portes exécutables
 │   ├── ddd/                # routeur DDD
 │   ├── ddd-tactical/       # ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY…
 │   ├── ddd-deep-modeling/  # concepts implicites, design souple, SPECIFICATION
@@ -39,10 +51,12 @@ agent-kit/
 │   └── impact-mapping/     # objectif → acteurs → impacts → livrables
 ├── agents/           # source neutre : un fichier = un rôle
 │   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
+│   ├── loop-engineer.md    # cap -> graphe : portes, arrêts, suspensions
 │   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
 │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
 ├── commands/         # source neutre : un fichier = un prompt nommé
 │   ├── backlog.md          # feature ou spec -> capacités, epic-placeholders, US du prochain cycle
+│   ├── graph.md            # cap -> graphe d'orchestration à valider
 │   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
 │   ├── refine-us.md        # US -> scénarios candidats, sans coder
 │   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
@@ -74,15 +88,17 @@ agent-kit/
 │   └── opencode-v2.json
 ├── scripts/
 │   ├── build.py      # projette la source vers dist/<cible>/
+│   ├── graph_check.py # refuse un bloc ```graph qui ne peut pas s'arrêter
 │   ├── kit_layout.py # arborescence partagée par le build et le garde-fou
 │   ├── verify-kit.py # garde-fou de la source : structure, chemins, index, pagination
 │   ├── test_build.py
+│   ├── test_graph_check.py # chaque règle du format est dégradée d'un cran
 │   └── test_verify_kit.py
 ├── evals/            # preuve : le kit améliore-t-il la sortie d'un agent ?
 │   ├── README.md     # trois niveaux : routage, adhérence, effet
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (45 cas)
+│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (48 cas)
 │   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 │   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
@@ -150,8 +166,8 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Ne pas savoir par où entrer | `/route <question>` — aiguille vers le skill, l'agent ou la commande qui répond |
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
-| Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `code-reviewer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs` |
+| Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `code-reviewer`, `loop-engineer` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/graph`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -164,7 +180,7 @@ python3 scripts/build.py --check         # dist/ est-il à jour ?
 python3 -m unittest discover -s scripts -p 'test_*.py'   # garde-fou, build, cas de routage
 ```
 
-Le script n'a aucune dépendance et vérifie onze choses :
+Le script n'a aucune dépendance et vérifie douze choses :
 
 | Contrôle | Ce qu'il refuse |
 |---|---|
@@ -176,6 +192,7 @@ Le script n'a aucune dépendance et vérifie onze choses :
 | **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
 | **cibles** | un manifeste absent de `targets/`, un JSON invalide, un chemin sans `{name}` ou un frontmatter non déclaré |
 | **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
+| **graphes** | un bloc ` ```graph ` livré par le kit qui n'a pas de porte exécutable, d'arrêt observable ou de boucle bornée (`scripts/graph_check.py`) |
 | **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
 | **imports** | un skill importé sans `UPSTREAM.md` ou sans source amont, cas prévu mais non utilisé |
 | **provenance** | un README qui déclare moins ou plus de sources que le kit ne compte de livres |
@@ -188,7 +205,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 45 cas, un par entrée du catalogue plus cinq cas `none`. Avec `deepseek-v4.1-flash-free`, le jeu durci donne **45/45**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 48 cas, un par entrée du catalogue plus cinq cas `none`. Avec `deepseek-v4.1-flash-free`, le jeu durci **d'alors** (45 cas) donne **45/45**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Les trois entrées ajoutées depuis (`agent-harness`, `loop-engineer`, `/graph`) ont leur cas, pas encore de run.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
@@ -198,7 +215,7 @@ python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --j
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : treize tâches en deux familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Le périmètre actuel est **volontairement étroit** : seize tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (trois tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — c'est la famille la plus discriminante, parce que ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
 Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
@@ -227,6 +244,7 @@ Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur le
 | *Introduction to Software Testing* | Paul Ammann & Jeff Offutt | `docs/agent-kit/software-testing/` (5 fichiers) | `mutation-testing` | — | **Livré** — tranche : ch. 2, 5, 9 |
 | *Escaping the Build Trap* | Melissa Perri | `docs/agent-kit/escaping-the-build-trap/` (6 fichiers) | `build-trap` | — | **Livré** |
 | *Specification by Example* | Gojko Adzic | `docs/agent-kit/specification-by-example/` (7 fichiers) | `specification-by-example` | — | **Livré** — tranche : ch. 1-11 |
+| *Synthèse — harnais d'agent* | Nygard, Freeman & Pryce, Adzic, Ammann & Offutt, Martin | — (aucun livre dédié ; cinq digests cités par le skill) | `agent-harness` | `loop-engineer` | **Livré** — synthèse, pas une digestion |
 
 **Périmètre** : douze livres complets et **neuf tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping*, *Introduction to Software Testing* et *Specification by Example*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
 
@@ -236,6 +254,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 
 | Question | Skill |
 |---|---|
+| Qui décide du tour suivant, et qu'est-ce qui prouve que c'est fini ? | `agent-harness` |
 | Est-ce qu'on livre de la valeur, ou juste des features ? | `build-trap` |
 | Quel résultat poursuivre, et comment le mesurer ? | `framing-outcomes` |
 | Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` |
@@ -270,12 +289,13 @@ Le détail — qui possède quoi, les collisions (tests, smells, frontières, cl
 
 ## Les agents
 
-Trois agents de rôle, transversaux aux livres. Un agent **primary** se sélectionne par son nom (`Tab`) ; un **subagent** s'invoque par `@nom` ou par l'agent principal.
+Quatre agents de rôle, transversaux aux livres. Un agent **primary** se sélectionne par son nom (`Tab`) ; un **subagent** s'invoque par `@nom` ou par l'agent principal.
 
 | Agent | Mode | Rôle | Skills chargés |
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
 | `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé ; sur du code sans tests, bascule en mode legacy (caractérisation d'abord) | `tdd-by-example`, `outside-in-tdd`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
+| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration : portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées ; rend une proposition à valider, jamais un arrêt décidé par le modèle | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `resilience`, `mutation-testing`, `clean-architecture` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne, et nomme les docs que le diff invalide | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
@@ -287,6 +307,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | Commande | Rôle | Statut |
 |---|---|---|
 | `/backlog <feature\|spec>` | Transforme une feature, une description ou un fichier de spécification en backlog candidat : capacités, epic-placeholders, US détaillées pour le prochain cycle seulement, écrites dans `docs/us/` ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : epic et ses deux formes (Cohn p. 6, 14, 23-25) ; découpe par opération ou frontière de données (p. 25) ; juste-à-temps et verticalité → `story-slicing` (Patton p. 240, 134-136) ; l'extraction des capacités n'a pas de source du kit |
+| `/graph <cap>` | Transforme un cap en graphe d'orchestration à valider : nœuds, portes exécutables, arrêts sur événement, suspensions, bornes de boucle ; le graphe est vérifié par `scripts/graph_check.py` | **Sourcé** : `agent-harness` (Release It! p. 111-118 pour la borne et le disjoncteur, GOOS p. 39-40 pour le critère de fin), `resilience`, `specification-by-example` ; la commande n'ajoute aucune règle |
 | `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
 | `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
 | `/survey <périmètre>` | Analyse un code existant et écrit un inventaire dans `docs/architecture/survey.md` : contextes candidats, violations du sens des dépendances, points chauds, qualité d'exécution, trois chantiers | **Sourcé** : `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — les pages sont dans ces skills, la commande n'ajoute aucune règle |
@@ -296,6 +317,76 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
 
 Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs` → validation PO.
+
+Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle.
+
+```graph
+graph: feature-to-docs
+cap: livrer une fonctionnalité validée par le PO, du cap au diff documenté
+start: impact-map
+
+node impact-map
+  does: transformer le cap en carte d'impact
+  check: none
+  gate: human:PO
+  sees: mesures, acteurs, impacts, livrables
+  pass: backlog
+  fail: stop:rejected
+
+node backlog
+  does: découper en capacités et en US du prochain cycle
+  check: none
+  gate: human:PO
+  sees: capacités, epic-placeholders, US du prochain cycle
+  pass: refine-us
+  fail: stop:rejected
+
+node refine-us
+  does: préparer la porte de readiness
+  check: none
+  gate: human:PO
+  sees: critères d'acceptation, hypothèses, verdict PRÊTE ou PAS PRÊTE
+  pass: tdd-pair
+  fail: stop:not-ready
+
+node tdd-pair
+  does: écrire un test rouge, puis le code qui le fait passer
+  check: `pytest`
+  gate: auto
+  max: 10
+  pass: code-reviewer
+  fail: tdd-pair
+
+node code-reviewer
+  does: relire le diff, un catalogue à la fois
+  check: none
+  gate: human:dev
+  sees: findings classés par sévérité, avec fichier et ligne
+  pass: sync-docs
+  fail: tdd-pair
+
+node sync-docs
+  does: réécrire les docs que le diff invalide
+  check: none
+  gate: human:PO
+  sees: le diff documentaire
+  pass: stop:done
+  fail: suspend:docs-conflict
+
+stop done
+  event: `pytest` passe et la PR est fusionnée
+
+stop rejected
+  event: human:PO a refusé le cap ou le backlog
+
+stop not-ready
+  event: human:PO a rendu le verdict PAS PRÊTE
+
+suspend docs-conflict
+  asks: la mise à jour documentaire contredit-elle une décision du PO ?
+  owner: PO
+  resume: sync-docs
+```
 
 Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `code-reviewer` → `/sync-docs`.
 
@@ -394,6 +485,7 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 - **Pas un substitut aux livres.** Les digests servent à retrouver une règle, un pattern, une citation ; ils ne remplacent pas la lecture.
 - **Pas un ensemble de recettes.** Les skills donnent des critères de décision et des signaux de revue, pas des procédures à dérouler.
 - **Pas une garantie de qualité.** Un skill appliqué sans jugement produit du code conforme au texte et mauvais pour le problème.
+- **Pas un runtime.** Le kit fournit un format de graphe et un vérificateur de forme (`scripts/graph_check.py`) ; il n'exécute aucun nœud, n'appelle aucun modèle et ne stocke aucun état. L'exécuteur, s'il en faut un, vit dans le projet de l'utilisateur.
 
 ## Ajouter un livre
 

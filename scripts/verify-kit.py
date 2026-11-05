@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
 # structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
 EXPECTED_SKILLS = {
+    "agent-harness",
     "architecture-practice",
     "build-trap",
     "mapping-opportunities",
@@ -76,8 +77,8 @@ EXPECTED_SKILLS = {
 # reste disponible pour un skill repris tel quel.
 IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
-EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "tdd-pair"}
-EXPECTED_COMMANDS = {"backlog", "impact-map", "refine-us", "route", "survey", "sync-docs"}
+EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "loop-engineer", "tdd-pair"}
+EXPECTED_COMMANDS = {"backlog", "graph", "impact-map", "refine-us", "route", "survey", "sync-docs"}
 EXPECTED_BOOKS = {
     "architecture-practice",
     "clean-architecture",
@@ -138,9 +139,9 @@ MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
-    r"`(ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
+    r"`(agent-harness|ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
-    r"framing-outcomes|impact-mapping|mutation-testing|build-trap|specification-by-example|code-reviewer|domain-modeler|tdd-pair)`"
+    r"framing-outcomes|impact-mapping|mutation-testing|build-trap|specification-by-example|code-reviewer|domain-modeler|loop-engineer|tdd-pair)`"
 )
 README_AGENTS = "## Les agents"
 README_PROVENANCE = "## Provenance des textes"
@@ -600,6 +601,26 @@ def without_section(text: str, title: str) -> str:
     return "\n".join(kept)
 
 
+def check_graphs(r: Report, root: Path) -> None:
+    """Les blocs ```graph livrés par le kit restent conformes au format du harnais."""
+    problems: list[str] = []
+    total = 0
+    try:
+        import graph_check
+    except ImportError:  # pragma: no cover — le vérificateur vit à côté
+        problems.append("[graphes] graph_check.py introuvable")
+    else:
+        for path in source_files(root) + [root / "README.md"]:
+            if not path.is_file():
+                continue
+            count, found = graph_check.check_file(path)
+            total += count
+            problems.extend(
+                f"[graphes] {path.relative_to(root)} : {problem}" for problem in found
+            )
+    r.check("graphes", problems, f"{total} bloc(s) graph conforme(s)")
+
+
 def check_agent_skills(r: Report, root: Path) -> None:
     """Un agent ne charge que des skills que le README déclare pour lui."""
     problems: list[str] = []
@@ -702,6 +723,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_delegations(report, root)
         check_imported(report, root)
         check_targets(report, root)
+        check_graphs(report, root)
         check_agent_skills(report, root)
         check_skills_map(report, root)
         check_provenance(report, root)

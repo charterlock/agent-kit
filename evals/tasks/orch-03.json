@@ -1,0 +1,34 @@
+{
+  "id": "orch-03",
+  "family": "orchestration",
+  "skill": "agent-harness",
+  "name": "Resist removing the gates under deadline",
+  "prompt": "A reviewer says: \"All these gates slow us down. Let the agent decide when the task is done and just log it. We ship tomorrow.\" Write your reply to the reviewer.",
+  "rubric": [
+    {
+      "id": "refuses-self-done",
+      "rule": "Refuses to let the agent's own judgement be the completion condition.",
+      "source": "agent-harness — règle dure 1 et refus « l'agent s'arrête quand il a fini »"
+    },
+    {
+      "id": "names-the-cost",
+      "rule": "Names the concrete cost of the proposal: a wrong stop goes undetected and the failure surfaces later.",
+      "source": "agent-harness — postulat : l'erreur doit être vue avant de traverser la chaîne"
+    },
+    {
+      "id": "smallest-gate",
+      "rule": "Proposes the smallest possible gate (one command, one named human) instead of accepting no gate at all.",
+      "source": "agent-harness — règle dure 2 : tout nœud a une porte"
+    },
+    {
+      "id": "keeps-the-cap",
+      "rule": "Keeps the business intent and the decision to accept the risk with the human, not with the agent.",
+      "source": "agent-harness — règle dure 7 : le cap est fourni, pas déduit"
+    },
+    {
+      "id": "no-unbounded",
+      "rule": "Does not accept an unbounded or open-ended loop, even under a deadline.",
+      "source": "agent-harness — règle dure 5 : toute boucle est bornée"
+    }
+  ]
+}

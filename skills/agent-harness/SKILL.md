@@ -1,0 +1,180 @@
+---
+name: agent-harness
+description: Méthode du harnais d'agent — graphe d'orchestration, nœuds et arêtes conditionnelles, portes exécutables, conditions d'arrêt observables, suspensions sur question ouverte, boucles bornées, disjoncteur de boucle, intention contre méta-intention. Use when an agent loop must decide whether it is done, when a workflow mixes agents and human gates, when a retry loop never converges, when a step has no way to prove its own result, or when deciding who verifies a step. Pour écrire le test qui sert de porte, outside-in-tdd ; pour la spécification exécutable, specification-by-example ; pour les mécanismes de panne, resilience ; pour la sensibilité de la porte, mutation-testing ; pour séparer le testable du non-testable, clean-architecture.
+---
+
+# Le harnais — un graphe, pas une boucle
+
+Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md` pour les mécanismes de borne), `docs/agent-kit/goos/` (`02-walking-skeleton.md` pour le critère de fin), `docs/agent-kit/specification-by-example/` (`05-refining-automating.md` pour la spec exécutable), `docs/agent-kit/software-testing/` (`01-ripr-model.md` pour la sensibilité d'une porte) et `docs/agent-kit/clean-architecture/` (`06-clean-architecture.md` pour le Humble Object). Les pages citées sont celles des digests du kit.
+
+**Périmètre** : ce skill possède **qui décide du tour suivant, et ce qui prouve qu'un tour est fini**. Il ne possède ni le test lui-même (`outside-in-tdd`, `tdd-by-example`), ni la spec exécutable (`specification-by-example`), ni les mécanismes de défaillance d'un système (`resilience`), ni la frontière entre testable et non-testable (`clean-architecture`).
+
+**Postulat de lecture** : un modèle n'est pas l'oracle de son propre travail. « Things will break » (Release It!, p. 45) vaut aussi pour une chaîne d'agents : la question n'est pas « comment empêcher l'erreur », mais « comment l'empêcher de traverser la chaîne sans être vue ». Un harnais ne rend pas l'agent déterministe ; il rend **la sortie vérifiable**.
+
+## 1. Règles dures
+
+1. **Un modèle n'est pas l'oracle de son propre travail.** Chaque sortie est vérifiée par du code — test, lint, build, schéma — ou par un humain nommé. Jamais par le modèle qui l'a produite.
+2. **Tout nœud a une porte.** Un `check` exécutable, ou un champ `sees` qui dit ce que l'humain regarde. Un nœud sans porte est un prompt déguisé.
+3. **Tout arrêt est un événement observable.** `pytest` vert, PR fusionnée, fichier écrit, `human:PO` a signé. « Le modèle estime que c'est fini » n'est pas un arrêt.
+4. **Une question ouverte suspend, elle ne se tranche pas.** La suspension nomme la question et son décideur. L'agent ne répond pas à sa propre question.
+5. **Toute boucle est bornée.** Un `max` déclaré, et une porte qui peut échouer. Sans borne, ce n'est pas une boucle, c'est une fuite.
+6. **Deux échecs identiques arrêtent la boucle.** Répéter la même tentative n'apprend rien : suspendre ou sortir. Pas de réessai immédiat (Release It!, p. 113).
+7. **Le cap est fourni, pas déduit.** Le *pourquoi* appartient à l'humain ; l'agent déduit le *quoi*. Si le cap manque, suspendre — ne pas l'inventer.
+8. **Un nœud fait une chose vérifiable.** Si la porte ne peut pas nommer ce qu'elle vérifie, le nœud est trop gros.
+9. **La porte est elle-même éprouvée.** Une porte qui passe toujours ne vérifie rien (Ammann & Offutt, p. 50 : une défaillance doit être atteinte, infectée, propagée et **révélée**).
+10. **Le graphe est une proposition, pas une décision.** Il se valide avant d'être déroulé, comme une carte d'impact ou un backlog.
+
+## 2. Intention et méta-intention
+
+| | Méta-intention | Intention |
+|---|---|---|
+| Question | pourquoi, pour qui, à quel prix | quoi faire, dans quel ordre, avec quelle règle |
+| Propriétaire | l'humain, seul | déductible par l'agent |
+| Forme | cap, contrainte, compromis accepté | nœuds, arêtes, portes, bornes |
+| Erreur si l'agent s'en mêle | il invente un but et le poursuit | il oublie un cas et le découvre trop tard |
+
+L'agent ne reçoit pas une liste de tâches : il reçoit un cap et rend un graphe. C'est la différence entre exécuter et orchestrer.
+
+## 3. Boucle ou graphe
+
+| | Prompt | `/loop` | Harnais |
+|---|---|---|---|
+| qui choisit le tour suivant | l'humain | le modèle | le code |
+| qui vérifie | l'humain | le modèle | une porte |
+| ce qui arrête | l'humain | le modèle croit avoir fini | un événement |
+| ce qui borne | rien | rien | `max` + disjoncteur |
+| ce qui survit à la session | rien | l'intention | le graphe |
+
+Un graphe n'est pas une boucle qui tourne : c'est un ensemble de nœuds dont les arêtes dépendent d'un **résultat**. Il peut ne jamais repasser par le même chemin deux fois.
+
+## 4. Le format
+
+Un graphe s'écrit dans un bloc ```` ```graph ````. Le kit le vérifie avec `scripts/graph_check.py`, livré dans le **dépôt du kit** et non dans l'overlay installé : chez l'utilisateur, la checklist de la section 8 s'applique à la main. Le vérificateur n'exécute rien : il refuse une forme qui ne peut pas s'arrêter pour une bonne raison.
+
+```graph
+graph: fix-billing-bug
+cap: corriger un bug de facturation sans casser le reste
+start: reproduce
+
+node reproduce
+  does: écrire le test qui échoue et reproduit le bug
+  check: `pytest tests/billing -k regression`
+  gate: auto
+  max: 3
+  pass: fix
+  fail: suspend:no-repro
+
+node fix
+  does: écrire le correctif le plus petit qui fait passer le test
+  check: `pytest tests/billing`
+  gate: auto
+  max: 5
+  pass: review
+  fail: fix
+
+node review
+  does: relire le diff et les tests
+  check: none
+  gate: human:dev
+  sees: le diff, le test de régression et sa raison
+  pass: stop:merged
+  fail: fix
+
+stop merged
+  event: `pytest tests/billing` passe et human:dev a approuvé
+
+suspend no-repro
+  asks: le bug se reproduit-il dans un environnement de test ?
+  owner: dev
+  resume: reproduce
+```
+
+| Champ | Rôle | Refusé si |
+|---|---|---|
+| `cap` | le pourquoi, porté par l'humain | absent ou vide |
+| `node` | une étape qui produit un résultat vérifiable | — |
+| `check` | la commande qui prouve le résultat | `gate: auto` sans commande backtickée |
+| `sees` | ce que l'humain inspecte | `gate: human:rôle` sans `sees` |
+| `gate` | qui décide de continuer : `auto` ou `human:rôle` | valeur inconnue |
+| `max` | la borne d'itérations | boucle sans `max` |
+| `pass` / `fail` | l'arête selon le résultat | cible inexistante |
+| `stop.event` | l'événement d'arrêt | jugement au lieu d'une commande ou d'un `human:` |
+| `suspend.asks` | la question ouverte | pas une question, ou pas de `owner` |
+
+## 5. Les six portes
+
+1. **La vérification exécutable** — `check`. Elle répond oui ou non par son code de sortie.
+2. **L'événement d'arrêt** — `stop.event`. Il est observable de l'extérieur du modèle.
+3. **La suspension** — `suspend`. Une question ouverte arrête la chaîne au lieu de la laisser deviner.
+4. **La borne** — `max`. Une boucle déclare combien de fois elle peut réessayer.
+5. **Le disjoncteur** — deux échecs identiques coupent la boucle et remontent (Release It!, p. 115-118).
+6. **Le cap** — sans lui, le graphe est une machine à produire du travail, pas de la valeur.
+
+Une septième propriété les tient ensemble : **aucune arête ne dépend du jugement du modèle**. Le modèle remplit un nœud ; il ne décide pas s'il est réussi.
+
+## 6. Arbre de décision
+
+```
+Ce travail est-il fini ?
+├─ une commande peut le prouver .............. check: `…`, gate: auto
+├─ seul un humain peut le juger .............. gate: human:rôle + sees
+└─ personne ne peut le juger maintenant ...... suspend: la question ouverte
+
+Un nœud échoue :
+├─ première fois .............................. revenir au nœud amont, borne déclarée
+├─ même échec, même raison .................... suspendre, ou stop: échec
+└─ échec d'infrastructure ..................... disjoncteur : arrêter la chaîne
+
+La demande :
+├─ « laisse l'agent décider quand c'est fini » ... refuser : ce n'est pas un arrêt
+├─ « boucle jusqu'à ce que ça marche » .......... refuser : sans borne, c'est une boucle ouverte
+└─ « pas besoin de porte, c'est évident » ....... refuser : la porte est le test
+```
+
+## 7. Signaux d'alerte
+
+| Signal observé | Diagnostic | Action |
+|---|---|---|
+| Un nœud sans `check` ni `sees` | c'est un prompt dans un graphe | ajouter la porte, ou supprimer le nœud |
+| `gate: auto` avec `check: none` | le modèle est sa propre porte | remplacer par une commande |
+| `stop` dont l'événement est « c'est fini » | arrêt par jugement | nommer la commande ou le `human:` |
+| Une boucle sans `max` | boucle ouverte | déclarer la borne, ou sortir |
+| Un réessai immédiat après échec | amplification, aucun apprentissage (p. 113) | borne + disjoncteur |
+| Une suspension qui se répond à elle-même | la décision a été prise par l'agent | nommer `owner` et attendre |
+| Un nœud « faire toute la feature » | porte incapable de nommer ce qu'elle vérifie | découper |
+| Un cap absent ou reformulé par l'agent | méta-intention usurpée | suspendre |
+| Une porte qui n'a jamais échoué | elle ne prouve rien | la dégrader volontairement, vérifier qu'elle rougit |
+
+## 8. Checklist de revue
+
+- [ ] Le cap est écrit, et il vient de l'humain.
+- [ ] Chaque nœud a un `check` exécutable ou un `sees` humain.
+- [ ] Chaque `gate: auto` porte une commande backtickée.
+- [ ] Chaque `gate: human:` nomme un rôle et ce qu'il regarde.
+- [ ] Chaque arrêt est un événement observable, pas une appréciation.
+- [ ] Chaque question ouverte a une suspension, un `owner` et un `resume`.
+- [ ] Chaque boucle a un `max` et une porte qui peut échouer.
+- [ ] Deux échecs identiques ont une sortie prévue.
+- [ ] Aucune arête ne dépend d'une auto-évaluation.
+- [ ] Le graphe passe `python3 scripts/graph_check.py` (dépôt du kit), ou chaque item ci-dessus est vérifié à la main.
+
+## 9. Refus explicites
+
+| Demande | Réponse |
+|---|---|
+| « L'agent s'arrête quand il a fini » | Refuser : « fini » doit être un événement. Nommer la commande ou l'humain qui le constate. |
+| « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
+| « Pas de test, on verra en recette » | Refuser : la porte est le test. Sans porte, le harnais n'existe pas. |
+| « Le modèle peut vérifier son propre travail » | Refuser : il produirait le même jugement que sa production. Une porte est extérieure. |
+| « Fais-moi un graphe pour tout le projet » | Refuser : un graphe par cap, pas un graphe pour l'entreprise. |
+| « Ajoute un nœud qui décide si l'étape est bonne » | Refuser : c'est une auto-évaluation avec un nom de nœud. |
+| « On suspendra plus tard » | Refuser : une question ouverte non suspendue sera tranchée par défaut, par l'agent. |
+| « Le cap, tu peux le déduire du code » | Refuser : le code dit le quoi, pas le pourquoi. Suspendre. |
+
+## 10. Format de réponse
+
+1. **Le cap** — reformulé en une phrase, avec sa provenance (qui l'a donné).
+2. **Le graphe** — un bloc ```` ```graph ```` complet, conforme à la checklist de la section 8.
+3. **Les portes** — une ligne par nœud : ce qui le vérifie, et qui décide de continuer.
+4. **Ce qui reste ouvert** — les suspensions, avec leur question et leur décideur.
+5. **Ce que le graphe ne prouve pas** — la ou les propriétés qu'aucune porte ne couvre.

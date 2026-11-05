@@ -6,7 +6,7 @@ Le kit se mesure à trois niveaux :
 
 | Niveau | Question | Harness |
 |---|---|---|
-| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 45 cas, un par entrée + 5 cas `none` |
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 48 cas, un par entrée + 5 cas `none` |
 | **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | ce README, `tasks/` |
 | **Effet** | la sortie est-elle meilleure qu'en baseline ? | ce README, `tasks/` + `runs/` |
 
@@ -67,27 +67,29 @@ python3 evals/score.py --compare out/baseline/ out/skill/ \
 
 ## Périmètre actuel
 
-Deux familles.
+Trois familles.
 
 **`tdd`** — huit tâches : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). Elles mesurent l'**effet** : la sortie avec skill est-elle meilleure ?
 
 **`adherence`** — cinq tâches sous pression (`adh-01` … `adh-05`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine.
 
-Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 31 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
+**`orchestration`** — trois tâches (`orch-01` … `orch-03`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression. Elles mesurent la thèse du skill `agent-harness`, et ce sont les plus discriminantes du jeu : un arrêt sur événement, une porte exécutable ou une borne se **constatent** dans la sortie, là où « ce test est bien nommé » s'apprécie. Une baseline qui produit « l'agent s'arrête quand il a fini » échoue sans ambiguïté.
 
-**Run d'adhérence : en attente.** Aucun passage n'est archivé pour `adh-01` … `adh-05` : le quota gratuit de `deepseek-v4.1-flash-free` était épuisé après le run de routage. Les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
+Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
+
+**Runs d'adhérence et d'orchestration : en attente.** Aucun passage n'est archivé pour `adh-01` … `adh-05` ni pour `orch-01` … `orch-03` : le quota gratuit de `deepseek-v4.1-flash-free` était épuisé après le run de routage. Les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
 
 ## Routage
 
-Le harness de routage vit dans [`routing/`](routing/README.md) : 45 cas, un par entrée du catalogue (31 skills, 3 agents, 6 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
+Le harness de routage vit dans [`routing/`](routing/README.md) : 48 cas, un par entrée du catalogue (32 skills, 4 agents, 7 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
 
 ```bash
 python3 evals/routing/score_routing.py --check      # valide les cas contre le catalogue
-python3 evals/routing/score_routing.py --batch      # prompt unique pour les 45 cas
+python3 evals/routing/score_routing.py --batch      # prompt unique pour les 48 cas
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 
-Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le premier run, avec `deepseek-v4.1-flash-free`, donne **45/45** sur le jeu durci, et le contrôle négatif (entrée retirée du catalogue) montre que le modèle ne l'invente pas. Détail dans [`routing/runs/2026-11-05-v2-hardened`](routing/runs/2026-11-05-v2-hardened/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
+Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le run archivé, avec `deepseek-v4.1-flash-free`, donne **45/45** sur le jeu durci **d'alors** (45 cas) ; le jeu en compte 48 depuis l'ajout de `agent-harness`, `loop-engineer` et `/graph`, dont les trois cas n'ont pas encore été passés. Le contrôle négatif (entrée retirée du catalogue) montre que le modèle n'invente pas une entrée absente. Détail dans [`routing/runs/2026-11-05-v2-hardened`](routing/runs/2026-11-05-v2-hardened/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
 
 ## Les runs
 

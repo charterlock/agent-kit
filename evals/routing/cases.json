@@ -358,5 +358,29 @@
     "expected": { "kind": "none", "name": "none" },
     "accept": [],
     "why": "CI configuration is outside the kit's scope."
+  },
+  {
+    "id": "route-46",
+    "family": "orchestration",
+    "prompt": "Our agent keeps going until it decides it is done, and nobody can tell whether a step really succeeded. How should the workflow be structured?",
+    "expected": { "kind": "skill", "name": "agent-harness" },
+    "accept": [],
+    "why": "The question is who decides the next turn and what proves a step is finished: the harness skill owns it."
+  },
+  {
+    "id": "route-47",
+    "family": "orchestration",
+    "prompt": "Take this business objective and design the chain of agents and human approvals that gets from it to a merged change, saying what proves each step.",
+    "expected": { "kind": "agent", "name": "loop-engineer" },
+    "accept": [],
+    "why": "The task is to hold the role and produce the chain, not to explain the method."
+  },
+  {
+    "id": "route-48",
+    "family": "orchestration",
+    "prompt": "Turn this objective into a reviewable graph specification for our agent workflow, with exit conditions and the points where a human must decide.",
+    "expected": { "kind": "command", "name": "graph" },
+    "accept": [],
+    "why": "The /graph command produces a graph proposal to validate, without deciding it."
   }
 ]

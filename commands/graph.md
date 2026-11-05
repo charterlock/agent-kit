@@ -1,0 +1,42 @@
+---
+description: Transforme un cap en graphe d'orchestration à valider — nœuds, portes exécutables, arrêts sur événement, suspensions sur question ouverte. Use when someone wants to turn a goal into a chain of agents and human gates, audit an existing loop, or make a workflow's exit condition explicit.
+---
+
+Cap ou intention : $ARGUMENTS
+
+Si l'entrée ci-dessus est vide, demande le cap à transformer en graphe, puis arrête-toi. Sans cap, tu ne sais pas ce que la chaîne doit produire : tu ne l'inventes pas.
+
+Tu produis une **proposition de graphe**, pas une décision : c'est une commande, pas un agent. L'humain valide le cap, les portes et les suspensions avant que la chaîne soit déroulée.
+
+Charge le skill `agent-harness` avant de commencer. Complète avec `outside-in-tdd` si la porte est un test d'acceptation, `resilience` si une boucle doit être bornée, et `mutation-testing` si la porte risque de toujours passer.
+
+## Étapes
+
+1. **Reformuler le cap** en une phrase, en nommant sa provenance (« donné par … »). Si deux lectures sont possibles, tu t'arrêtes et tu poses la question : une phrase, une question, un décideur.
+2. **Lister les résultats** attendus, dans l'ordre où ils deviennent vérifiables. Un résultat = un nœud.
+3. **Donner une porte à chaque nœud** : une commande backtickée si le résultat se prouve automatiquement, sinon `gate: human:rôle` avec un `sees` qui dit ce que l'humain regarde.
+4. **Nommer les arrêts** : un événement observable, jamais une appréciation.
+5. **Nommer les suspensions** : toute question ouverte du cap devient une `suspend` avec `asks`, `owner` et `resume`.
+6. **Borner les boucles** : `max` déclaré, et sortie prévue pour deux échecs identiques.
+7. **Vérifier la forme** : si le script du kit est disponible, `python3 scripts/graph_check.py <fichier>` doit passer ; sinon, reprends la checklist du skill `agent-harness`, item par item. Si la vérification refuse, corrige le graphe — pas la règle.
+
+## Sortie
+
+**Cap** : <une phrase, avec sa provenance>
+
+**Graphe** : un bloc ```` ```graph ```` complet, conforme aux règles du skill.
+
+**Portes** : une ligne par nœud — ce qui le vérifie, et qui décide de continuer.
+
+**Ouvert** : les suspensions, avec leur question et leur `owner` ; « aucune » si tout est tranché.
+
+**Non couvert** : ce qu'aucune porte ne prouve, en une liste courte.
+
+## Refus
+
+| Demande | Réponse |
+|---|---|
+| « L'agent s'arrête quand il a fini » | Refuser : nommer la commande ou l'humain qui constate la fin. |
+| « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
+| « Pas de porte, on verra » | Refuser : sans porte, il n'y a pas de harnais. |
+| « Déduis le cap du code » | Refuser : le code dit le quoi, pas le pourquoi. Demander le cap. |

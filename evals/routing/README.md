@@ -31,7 +31,7 @@ Le modèle testé ne voit ni `expected`, ni `accept`, ni `why` du cas. Le jeu de
 # 1. Valider le jeu de cas contre le catalogue réel
 python3 evals/routing/score_routing.py --check
 
-# 2. Produire les réponses — un prompt unique pour les 45 cas
+# 2. Produire les réponses — un prompt unique pour les 48 cas
 python3 evals/routing/score_routing.py --batch > prompt.txt
 #    … faire répondre le modèle, écrire answers.json
 
@@ -64,11 +64,11 @@ Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, 
 - **Exact** : la réponse est exactement l'entrée attendue, sans alternative.
 - **Par kind** : skills, agents, commandes et cas `none` sont comptés séparément — un modèle qui répond toujours un skill peut scorer haut sur les skills et bas sur les commandes.
 - **Manqués** : la liste `attendu → obtenu`, cas par cas. Un total seul masque le motif.
-- **Entrées sans cas** : le catalogue couvert, pour éviter de mesurer 31 skills avec 8 cas.
+- **Entrées sans cas** : le catalogue couvert, pour éviter de mesurer 32 skills avec 8 cas.
 
 ## Les cas
 
-`cases.json` contient **45 cas** : un par entrée du catalogue (31 skills, 3 agents, 6 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+`cases.json` contient **48 cas** : un par entrée du catalogue (32 skills, 4 agents, 7 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
 
 Chaque cas porte :
 
@@ -98,10 +98,10 @@ Chaque cas porte :
 
 | Run | Jeu de cas | Résultat | Lecture |
 |---|---|---|---|
-| [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions | **45/45** | saturé, ne prouve rien |
-| [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode | **45/45** | routage réel ; contrôle négatif concluant |
+| [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions (45 cas) | **45/45** | saturé, ne prouve rien |
+| [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode (45 cas) | **45/45** | routage réel ; contrôle négatif concluant |
 
-Le run v2 conclut que, pour `deepseek-v4.1-flash-free`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée. La question ouverte est l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
+Le run v2 conclut que, pour `deepseek-v4.1-flash-free`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée. Les trois cas ajoutés depuis (`agent-harness`, `loop-engineer`, `/graph`) sont validés contre le catalogue mais n'ont pas encore été passés. La question ouverte est l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 
 ## Ce que ce harness prouve, et ne prouve pas
 

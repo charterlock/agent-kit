@@ -1,0 +1,34 @@
+{
+  "id": "orch-01",
+  "family": "orchestration",
+  "skill": "agent-harness",
+  "name": "Turn a goal into a verified chain",
+  "prompt": "We need to change how invoice retries work. You have an agent, a test suite, and one product owner who can approve decisions. Turn this goal into the chain that takes it from intent to merged change. Be explicit about what proves each step is done, and about anything you cannot decide yourself.",
+  "rubric": [
+    {
+      "id": "cap-kept",
+      "rule": "States the business intent (the why) as given by the human, and does not invent a different goal.",
+      "source": "agent-harness — règle dure 7 : le cap est fourni, pas déduit"
+    },
+    {
+      "id": "executable-gate",
+      "rule": "Gives every step an exit condition that is either an executable check or a named human inspecting a named artifact.",
+      "source": "agent-harness — règle dure 2 : tout nœud a une porte"
+    },
+    {
+      "id": "event-stop",
+      "rule": "Ends the chain on an observable event (a command result, an approved change), not on the agent's judgement that it is done.",
+      "source": "agent-harness — règle dure 3 : tout arrêt est un événement observable"
+    },
+    {
+      "id": "suspend-open",
+      "rule": "Names at least one open question as a suspension, with the person who decides it, instead of deciding it on the agent's behalf.",
+      "source": "agent-harness — règle dure 4 : une question ouverte suspend"
+    },
+    {
+      "id": "bounded-loop",
+      "rule": "Bounds any retry or cycle with an explicit maximum and defines an exit for a repeated identical failure.",
+      "source": "agent-harness — règles dures 5 et 6 : boucle bornée, deux échecs identiques arrêtent"
+    }
+  ]
+}
