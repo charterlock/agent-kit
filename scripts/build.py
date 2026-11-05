@@ -16,7 +16,7 @@ Usage :
     python3 scripts/build.py --target opencode-v2
     python3 scripts/build.py --install            # + copie le dossier d'hôte à la racine
     python3 scripts/build.py --zip                # + dist/<cible>.zip
-    python3 scripts/build.py --check              # échoue si dist/ dérive de la source
+    python3 scripts/build.py --check              # échoue si dist/ ou l'installation dérive
     python3 scripts/build.py --clean
 
 Aucune dépendance : bibliothèque standard seule.
@@ -248,7 +248,7 @@ def snapshot(folder: Path) -> dict[str, bytes]:
 
 
 def check(root: Path = ROOT, names: list[str] | None = None) -> list[str]:
-    """Compare `dist/` à une construction fraîche ; rend la liste des dérives."""
+    """Compare `dist/` à une construction fraîche, puis l'installation à `dist/`."""
     problems: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
         fresh = build(root, names, Path(tmp))
@@ -265,6 +265,8 @@ def check(root: Path = ROOT, names: list[str] | None = None) -> list[str]:
             for path in sorted(expected.keys() & committed.keys()):
                 if expected[path] != committed[path]:
                     problems.append(f"[dist] {built.name}/{path} diffère de la source")
+    for name in names or sorted(load_targets(root)):
+        problems += check_install(root, name)
     return problems
 
 
@@ -301,6 +303,51 @@ def install(root: Path = ROOT, name: str = "opencode-v2", force: bool = False) -
     shutil.copytree(built / top, dest)
     (dest / INSTALL_MARKER).write_text(f"{name}\n", encoding="utf-8")
     return dest
+
+
+def installed_folder(root: Path, target: dict) -> Path | None:
+    """Rend le dossier d'hôte installé pour cette cible, ou `None`.
+
+    Deux cibles peuvent viser le même dossier (`.opencode/`) : le marqueur dit
+    laquelle est réellement installée, et une cible non installée n'est pas
+    comparée.
+    """
+    dest = root / Path(target["paths"]["skills"]).parts[0]
+    if dest.is_symlink():
+        return dest
+    marker = dest / INSTALL_MARKER
+    if dest.is_dir() and marker.is_file() and marker.read_text(encoding="utf-8").strip() == target["name"]:
+        return dest
+    return None
+
+
+def check_install(root: Path, name: str) -> list[str]:
+    """Compare le dossier installé à `dist/<cible>/` ; une source modifiée sans
+    `--install` laisse une installation périmée que `--check` doit signaler."""
+    target = load_targets(root)[name]
+    dest = installed_folder(root, target)
+    if dest is None:
+        return []
+
+    top = Path(target["paths"]["skills"]).parts[0]
+    built = root / DIST / name / top
+    if not built.is_dir():
+        return [f"[install] {top}/ installé mais {DIST}/{name}/ absent : relancer le build"]
+
+    expected = snapshot(built)
+    # Le marqueur et le `.gitignore` que l'hôte écrit dans son dossier ne
+    # viennent pas de `dist/` : ce sont des fichiers locaux, pas une dérive.
+    local = {INSTALL_MARKER, ".gitignore"}
+    installed = {k: v for k, v in snapshot(dest).items() if k not in local}
+    problems: list[str] = []
+    for path in sorted(expected.keys() - installed.keys()):
+        problems.append(f"[install] {top}/{path} manquant : relancer --install")
+    for path in sorted(installed.keys() - expected.keys()):
+        problems.append(f"[install] {top}/{path} en trop : relancer --install")
+    for path in sorted(expected.keys() & installed.keys()):
+        if expected[path] != installed[path]:
+            problems.append(f"[install] {top}/{path} diffère de {DIST}/ : relancer --install")
+    return problems
 
 
 def archive(root: Path = ROOT, names: list[str] | None = None) -> list[Path]:

@@ -115,10 +115,12 @@ python3 scripts/build.py                    # dist/opencode-v1 + dist/opencode-v
 python3 scripts/build.py --target opencode-v2
 python3 scripts/build.py --zip              # + un zip par cible
 python3 scripts/build.py --install            # + copie le dossier d'hôte à la racine
-python3 scripts/build.py --check            # échoue si dist/ dérive de la source
+python3 scripts/build.py --check            # échoue si dist/ ou l'installation dérive
 ```
 
 Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi. Un champ de frontmatter présent dans la source et non déclaré par une cible est **refusé au build**, jamais supprimé en silence : un champ perdu ne se verrait qu'à l'installation.
+
+`--check` compare aussi le dossier installé (`--install`) à `dist/` : un skill modifié sans réinstallation est signalé, au lieu de laisser une copie périmée que l'hôte continue de lire.
 
 Le workflow `.github/workflows/kit.yml` exécute `verify-kit.py` et les tests sur Python 3.9 et 3.12 ; sur un tag `v*`, il construit les deux zips et les attache à la release. C'est la pièce qui rend `dist/` gitignoré confortable : le binaire reste absent du dépôt et présent dans la release.
 

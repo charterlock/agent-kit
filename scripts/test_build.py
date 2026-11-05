@@ -265,6 +265,38 @@ class TestCheck(BuildFixture):
             build_kit.check(root=self.root),
         )
 
+    def test_a_fresh_install_is_up_to_date(self) -> None:
+        self.build()
+        build_kit.install(root=self.root, name="opencode-v2")
+
+        self.assertEqual([], build_kit.check(root=self.root))
+
+    def test_reports_a_stale_install(self) -> None:
+        self.build()
+        build_kit.install(root=self.root, name="opencode-v2")
+        (self.root / ".opencode/skills/clean-code/SKILL.md").write_text(
+            "---\nname: clean-code\n---\n", encoding="utf-8"
+        )
+
+        self.assertIn(
+            "[install] .opencode/skills/clean-code/SKILL.md diffère de dist/ : relancer --install",
+            build_kit.check(root=self.root),
+        )
+
+    def test_ignores_a_foreign_host_folder(self) -> None:
+        self.build()
+        (self.root / ".opencode").mkdir()
+        (self.root / ".opencode/keep.md").write_text("x\n", encoding="utf-8")
+
+        self.assertEqual([], build_kit.check(root=self.root))
+
+    def test_ignores_the_host_gitignore_inside_the_install(self) -> None:
+        self.build()
+        build_kit.install(root=self.root, name="opencode-v2")
+        (self.root / ".opencode/.gitignore").write_text("node_modules\n", encoding="utf-8")
+
+        self.assertEqual([], build_kit.check(root=self.root))
+
 
 class TestInstall(BuildFixture):
     def test_copies_the_host_folder_to_the_repository_root(self) -> None:
