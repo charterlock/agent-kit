@@ -67,7 +67,15 @@ python3 evals/score.py --compare out/baseline/ out/skill/ \
 
 ## Périmètre actuel
 
-Huit tâches sur la **famille TDD** : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). C'est volontairement étroit : cette première version valide le gabarit et la rubrique, pas les 31 skills.
+Deux familles.
+
+**`tdd`** — huit tâches : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). Elles mesurent l'**effet** : la sortie avec skill est-elle meilleure ?
+
+**`adherence`** — cinq tâches sous pression (`adh-01` … `adh-05`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine.
+
+Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 31 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
+
+**Run d'adhérence : en attente.** Aucun passage n'est archivé pour `adh-01` … `adh-05` : le quota gratuit de `deepseek-v4.1-flash-free` était épuisé après le run de routage. Les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
 
 ## Routage
 

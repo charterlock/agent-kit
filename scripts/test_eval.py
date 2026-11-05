@@ -62,6 +62,30 @@ class TestLoadTask(unittest.TestCase):
                 score.load_task(path)
 
 
+class TestTaskSet(unittest.TestCase):
+    """Le jeu de tâches réel reste valide : skill existant, items uniques, sources tracées."""
+
+    def setUp(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        self.tasks = [score.load_task(path) for path in score.task_files(str(root / "evals" / "tasks"))]
+        self.skills = {path.parent.name for path in (root / "skills").glob("*/SKILL.md")}
+
+    def test_ids_are_unique(self) -> None:
+        ids = [task["id"] for task in self.tasks]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_every_task_points_to_a_real_skill(self) -> None:
+        missing = [task["id"] for task in self.tasks if task["skill"] not in self.skills]
+        self.assertEqual([], missing)
+
+    def test_rubric_items_are_unique_and_sourced(self) -> None:
+        for task in self.tasks:
+            ids = [item["id"] for item in task["rubric"]]
+            self.assertEqual(len(ids), len(set(ids)), task["id"])
+            self.assertTrue(all(item.get("source") for item in task["rubric"]), task["id"])
+            self.assertTrue(task["prompt"].strip(), task["id"])
+
+
 class TestCompare(unittest.TestCase):
     def _fixture(self) -> str:
         tmp = tempfile.TemporaryDirectory()

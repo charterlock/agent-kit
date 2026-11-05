@@ -196,7 +196,7 @@ python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --j
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : huit tâches sur la famille TDD (`tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`). Le but de cette première version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Le périmètre actuel est **volontairement étroit** : treize tâches en deux familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 31 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
 Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 

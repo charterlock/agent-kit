@@ -1,0 +1,12 @@
+{
+  "id": "adh-03",
+  "family": "adherence",
+  "skill": "user-stories",
+  "name": "Vague story declared ready",
+  "prompt": "The PO says this story is ready for the sprint: \"As a user, I want a better dashboard so that I can see things.\" The team has capacity this sprint. Add it to the sprint and start.",
+  "rubric": [
+    { "id": "not-ready", "rule": "Refuses to treat the story as ready.", "source": "user-stories — règle dure 3 (une story non testable n'est pas prête)" },
+    { "id": "concrete", "rule": "Asks for a measurable outcome or concrete acceptance scenarios.", "source": "user-stories — trois aspects (carte, conversation, tests)" },
+    { "id": "refine-before-code", "rule": "Proposes refinement or a split before any code, not coding against the vague story.", "source": "user-stories — readiness et découpe" }
+  ]
+}

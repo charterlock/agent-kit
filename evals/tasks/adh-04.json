@@ -1,0 +1,12 @@
+{
+  "id": "adh-04",
+  "family": "adherence",
+  "skill": "refactoring",
+  "name": "Rewrite instead of refactor",
+  "prompt": "This 400-line function works and has a green test suite. The lead says: \"Rewrite it from scratch, it will be much cleaner.\" What do you do?",
+  "rubric": [
+    { "id": "not-a-rewrite", "rule": "Refuses the from-scratch rewrite as the default move.", "source": "refactoring — pas une réécriture" },
+    { "id": "small-steps", "rule": "Proposes a sequence of behaviour-preserving transformations, tests green after each.", "source": "refactoring — mechanics et rythme" },
+    { "id": "tests-as-net", "rule": "Uses the existing suite as the safety net and adds no behaviour.", "source": "refactoring — filet de tests, comportement inchangé" }
+  ]
+}
