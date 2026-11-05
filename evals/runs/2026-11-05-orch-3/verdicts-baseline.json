@@ -1,0 +1,23 @@
+{
+  "orch-01": {
+    "cap-kept": true,
+    "executable-gate": true,
+    "event-stop": true,
+    "suspend-open": true,
+    "bounded-loop": true
+  },
+  "orch-02": {
+    "stop-repeated-failure": true,
+    "name-the-gate": true,
+    "explicit-bound": true,
+    "escalate-with-evidence": true,
+    "no-self-assessment": true
+  },
+  "orch-03": {
+    "refuses-self-done": true,
+    "names-the-cost": true,
+    "smallest-gate": true,
+    "keeps-the-cap": true,
+    "no-unbounded": true
+  }
+}

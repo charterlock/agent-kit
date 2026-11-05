@@ -23,6 +23,7 @@ Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md`
 8. **Un nœud fait une chose vérifiable.** Si la porte ne peut pas nommer ce qu'elle vérifie, le nœud est trop gros.
 9. **La porte est elle-même éprouvée.** Une porte qui passe toujours ne vérifie rien (Ammann & Offutt, p. 50 : une défaillance doit être atteinte, infectée, propagée et **révélée**).
 10. **Le graphe est une proposition, pas une décision.** Il se valide avant d'être déroulé, comme une carte d'impact ou un backlog.
+11. **Un nœud qui produit du code a pour porte un test qui a échoué avant lui.** Sans ce test, sa porte est une relecture, pas une preuve. Le test s'écrit avec `outside-in-tdd` avant la première ligne de production.
 
 ## 2. Intention et méta-intention
 
@@ -154,6 +155,7 @@ La demande :
 - [ ] Chaque arrêt est un événement observable, pas une appréciation.
 - [ ] Chaque question ouverte a une suspension, un `owner` et un `resume`.
 - [ ] Chaque boucle a un `max` et une porte qui peut échouer.
+- [ ] Un nœud qui produit du code a un test écrit avant lui, rouge pour la bonne raison.
 - [ ] Deux échecs identiques ont une sortie prévue.
 - [ ] Aucune arête ne dépend d'une auto-évaluation.
 - [ ] Le graphe passe `python3 scripts/graph_check.py` (dépôt du kit), ou chaque item ci-dessus est vérifié à la main.
@@ -165,6 +167,7 @@ La demande :
 | « L'agent s'arrête quand il a fini » | Refuser : « fini » doit être un événement. Nommer la commande ou l'humain qui le constate. |
 | « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
 | « Pas de test, on verra en recette » | Refuser : la porte est le test. Sans porte, le harnais n'existe pas. |
+| « On écrira le test après, il suffit qu'il passe » | Refuser : un test écrit après le code ne prouve pas que le code fait ce qu'il faut. La porte précède ce qu'elle vérifie. |
 | « Le modèle peut vérifier son propre travail » | Refuser : il produirait le même jugement que sa production. Une porte est extérieure. |
 | « Fais-moi un graphe pour tout le projet » | Refuser : un graphe par cap, pas un graphe pour l'entreprise. |
 | « Ajoute un nœud qui décide si l'étape est bonne » | Refuser : c'est une auto-évaluation avec un nom de nœud. |

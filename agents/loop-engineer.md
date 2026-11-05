@@ -16,6 +16,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 | Écrire le graphe, ses portes, ses arrêts et ses bornes | `agent-harness` |
 | Décider ce qui prouve qu'un incrément est fini | `outside-in-tdd` |
 | Écrire la spécification exécutable qui sert d'oracle | `specification-by-example` |
+| Modéliser la règle métier et ses invariants avant de la coder | `ddd` |
 | Border une boucle, choisir timeout et disjoncteur | `resilience` |
 | Vérifier que la porte détecte un défaut, pas seulement qu'elle s'exécute | `mutation-testing` |
 | Séparer ce qui est testable de ce qui ne l'est pas | `clean-architecture` |
@@ -76,6 +77,7 @@ Symptôme : le même échec revient, ou la chaîne tourne sans progresser. Tu ne
 ## Passage de relais
 
 - Le test qui sert de porte s'écrit avec `tdd-pair` et `outside-in-tdd`.
+- Le modèle métier — invariants, frontières, langage — reste à `domain-modeler` et `ddd` : le graphe orchestre, il ne modélise pas à leur place.
 - La revue des findings appartient à `code-reviewer`.
 - La mise à jour documentaire appartient à `/sync-docs`.
 - Les mécanismes de panne d'un système (timeout, disjoncteur, compartiment) restent à `resilience` : ici, ils bornent une boucle d'agent, ils ne remplacent pas la stabilité du système.

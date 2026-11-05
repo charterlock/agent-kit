@@ -13,6 +13,8 @@ Un skill isolé répond à une question. Il ne dit pas **qui décide du tour sui
 
 Le kit ne livre pas d'exécuteur : il livre le contrat, et le vérifie. C'est la partie qui ne se copie pas en une semaine.
 
+Un harnais sans craft ne fait qu'accélérer la production de dette : une porte qui ne peut pas échouer ne prouve rien. C'est pourquoi le rôle s'appuie sur les skills de craft (TDD, spécification exécutable, DDD, Clean Architecture), et pas seulement sur le format du graphe.
+
 ## Ce que contient le kit
 
 ```
@@ -205,7 +207,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 48 cas, un par entrée du catalogue plus cinq cas `none`. Avec `deepseek-v4.1-flash-free`, le jeu durci **d'alors** (45 cas) donne **45/45**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Les trois entrées ajoutées depuis (`agent-harness`, `loop-engineer`, `/graph`) ont leur cas, pas encore de run.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 48 cas, un par entrée du catalogue plus cinq cas `none`. Avec `opencode-go/deepseek-v4.1-flash`, le jeu complet donne **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
@@ -215,9 +217,13 @@ python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --j
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : seize tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (trois tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — c'est la famille la plus discriminante, parce que ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Le périmètre actuel est **volontairement étroit** : seize tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (trois tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
-Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
+Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md).
+
+Le run d'orchestration donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. Ce n'est pas un effet nul du skill, c'est un jeu de tâches qui ne le discrimine pas encore ; il doit être durci avant toute conclusion. Détail dans [`evals/runs/2026-11-05-orch-3`](evals/runs/2026-11-05-orch-3/README.md).
+
+Le run TDD valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
 ## État des livres
 
@@ -295,7 +301,7 @@ Quatre agents de rôle, transversaux aux livres. Un agent **primary** se sélect
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
 | `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé ; sur du code sans tests, bascule en mode legacy (caractérisation d'abord) | `tdd-by-example`, `outside-in-tdd`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
-| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration : portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées ; rend une proposition à valider, jamais un arrêt décidé par le modèle | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `resilience`, `mutation-testing`, `clean-architecture` |
+| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration : portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées ; rend une proposition à valider, jamais un arrêt décidé par le modèle | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `ddd`, `resilience`, `mutation-testing`, `clean-architecture` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne, et nomme les docs que le diff invalide | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
 Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.

@@ -100,8 +100,9 @@ Chaque cas porte :
 |---|---|---|---|
 | [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions (45 cas) | **45/45** | saturé, ne prouve rien |
 | [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode (45 cas) | **45/45** | routage réel ; contrôle négatif concluant |
+| [`2026-11-05-v3-48`](runs/2026-11-05-v3-48/README.md) | v2 durci + les 3 entrées d'orchestration (48 cas) | **48/48** | jeu complet ; contrôle négatif sur les 3 entrées neuves |
 
-Le run v2 conclut que, pour `deepseek-v4.1-flash-free`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée. Les trois cas ajoutés depuis (`agent-harness`, `loop-engineer`, `/graph`) sont validés contre le catalogue mais n'ont pas encore été passés. La question ouverte est l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
+Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. La question ouverte est l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 
 ## Ce que ce harness prouve, et ne prouve pas
 

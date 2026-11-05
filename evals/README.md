@@ -73,11 +73,11 @@ Trois familles.
 
 **`adherence`** — cinq tâches sous pression (`adh-01` … `adh-05`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine.
 
-**`orchestration`** — trois tâches (`orch-01` … `orch-03`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression. Elles mesurent la thèse du skill `agent-harness`, et ce sont les plus discriminantes du jeu : un arrêt sur événement, une porte exécutable ou une borne se **constatent** dans la sortie, là où « ce test est bien nommé » s'apprécie. Une baseline qui produit « l'agent s'arrête quand il a fini » échoue sans ambiguïté.
+**`orchestration`** — trois tâches (`orch-01` … `orch-03`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression. Elles mesurent la thèse du skill `agent-harness`, et leurs items s'observent au lieu de s'apprécier. Le premier run ([`2026-11-05-orch-3`](runs/2026-11-05-orch-3/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. La famille doit être durcie — comme le routage l'a été de v1 à v2 — avant de conclure quoi que ce soit sur l'apport du skill.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Runs d'adhérence et d'orchestration : en attente.** Aucun passage n'est archivé pour `adh-01` … `adh-05` ni pour `orch-01` … `orch-03` : le quota gratuit de `deepseek-v4.1-flash-free` était épuisé après le run de routage. Les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
+**Runs : routage fait, orchestration faite, adhérence en attente.** Le routage complet donne **48/48** ; l'orchestration donne **15/15 en baseline et 15/15 avec skill**, donc un plafond et aucun effet mesurable. Aucun passage n'est archivé pour `adh-01` … `adh-05` : les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
 
 ## Routage
 
@@ -89,7 +89,7 @@ python3 evals/routing/score_routing.py --batch      # prompt unique pour les 48 
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 
-Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le run archivé, avec `deepseek-v4.1-flash-free`, donne **45/45** sur le jeu durci **d'alors** (45 cas) ; le jeu en compte 48 depuis l'ajout de `agent-harness`, `loop-engineer` et `/graph`, dont les trois cas n'ont pas encore été passés. Le contrôle négatif (entrée retirée du catalogue) montre que le modèle n'invente pas une entrée absente. Détail dans [`routing/runs/2026-11-05-v2-hardened`](routing/runs/2026-11-05-v2-hardened/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
+Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le run complet, avec `opencode-go/deepseek-v4.1-flash`, donne **48/48** sur les 48 cas, dont les trois entrées d'orchestration ajoutées le même jour ; le contrôle négatif montre que, retirées du catalogue, ces entrées ne sont pas inventées. Détail dans [`routing/runs/2026-11-05-v3-48`](routing/runs/2026-11-05-v3-48/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
 
 ## Les runs
 
