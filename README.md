@@ -186,7 +186,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 45 cas, un par entrée du catalogue plus cinq cas `none`. Le jeu de cas est prêt ; le premier run reste à faire.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 45 cas, un par entrée du catalogue plus cinq cas `none`. Avec `deepseek-v4.1-flash-free`, le jeu durci donne **45/45**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 

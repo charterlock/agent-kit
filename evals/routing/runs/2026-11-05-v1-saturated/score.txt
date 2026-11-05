@@ -1,0 +1,7 @@
+Top-1 : 45/45 (100%)
+Exact : 45/45 (100%)
+Sans réponse : 0
+  skill    31/31
+  agent    3/3
+  command  6/6
+  none     5/5

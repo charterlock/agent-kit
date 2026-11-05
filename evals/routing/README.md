@@ -92,11 +92,21 @@ Chaque cas porte :
 3. Justifier `why` en une phrase : si la justification demande deux phrases, le cas est ambigu.
 4. Lancer `--check` : le nom attendu doit exister dans le catalogue.
 5. Ne pas ajouter un cas pour faire monter le score. Un cas dont la baseline réussit déjà ne discrimine rien : le durcir ou le retirer.
+6. **Mesurer la fuite lexicale avant de lancer.** Compter les mots de quatre lettres ou plus communs entre la question et la `description` de l'entrée attendue. Au-delà de six, la question dicte la réponse : la réécrire.
+
+## Les runs
+
+| Run | Jeu de cas | Résultat | Lecture |
+|---|---|---|---|
+| [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions | **45/45** | saturé, ne prouve rien |
+| [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode | **45/45** | routage réel ; contrôle négatif concluant |
+
+Le run v2 conclut que, pour `deepseek-v4.1-flash-free`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée. La question ouverte est l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 
 ## Ce que ce harness prouve, et ne prouve pas
 
-**Prouve** : le catalogue contient une entrée par cas ; les descriptions sont discriminantes ou non ; les confusions sont nommées (par exemple `ddd-tactical` vs `ddd-implementing`, `clean-code` vs `refactoring`, `user-stories` vs `story-slicing`).
+**Prouve** : le catalogue contient une entrée par cas ; les descriptions sont discriminantes ou non ; les confusions sont nommées (par exemple `ddd-tactical` vs `ddd-implementing`, `clean-code` vs `refactoring`, `user-stories` vs `story-slicing`) ; un score parfait est vérifiable par un contrôle négatif (retirer l'entrée attendue du catalogue).
 
 **Ne prouve pas** : que le skill chargé améliore la sortie. Un bon routage est une condition nécessaire, pas suffisante. L'adhérence et l'effet restent mesurés par `evals/tasks/`.
 
-**Limite connue** : le routage en choix unique est un proxy. Dans l'hôte, plusieurs skills peuvent se déclencher et le modèle peut en charger plusieurs. Un score de 100 % ne garantit pas que l'agent charge le skill au bon moment dans une vraie session.
+**Limite connue** : le routage en choix unique est un proxy. Dans l'hôte, plusieurs skills peuvent se déclencher et le modèle peut en charger plusieurs. Un score de 100 % ne garantit pas que l'agent charge le skill au bon moment dans une vraie session. Le jeu de cas a été écrit par la même famille de modèle que le modèle testé : un auteur d'une autre famille verrait d'autres ambiguïtés.

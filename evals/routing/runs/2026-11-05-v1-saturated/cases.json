@@ -1,0 +1,362 @@
+[
+  {
+    "id": "route-01",
+    "family": "product",
+    "prompt": "We ship features every sprint, but nobody can say whether any of them changed customer behaviour. Where do we start?",
+    "expected": { "kind": "skill", "name": "build-trap" },
+    "accept": [],
+    "why": "The symptom is the build trap: output measured instead of outcome."
+  },
+  {
+    "id": "route-02",
+    "family": "product",
+    "prompt": "Our business goal is to reduce churn by 10%. How do we turn that into a product outcome the team can act on weekly?",
+    "expected": { "kind": "skill", "name": "framing-outcomes" },
+    "accept": [],
+    "why": "The question is how to frame a measurable product outcome from a business goal."
+  },
+  {
+    "id": "route-03",
+    "family": "product",
+    "prompt": "We keep describing the feature from our point of view. How do we state the job the customer is trying to get done?",
+    "expected": { "kind": "skill", "name": "defining-core-functional-jobs" },
+    "accept": [],
+    "why": "The job statement, not the feature, is the unit."
+  },
+  {
+    "id": "route-04",
+    "family": "product",
+    "prompt": "We have the core job. How do we break it into measurable outcomes without proposing solutions?",
+    "expected": { "kind": "skill", "name": "mapping-jobs" },
+    "accept": [],
+    "why": "The job map and outcome statements are the next step after the job statement."
+  },
+  {
+    "id": "route-05",
+    "family": "product",
+    "prompt": "Our opportunity backlog is a flat list and everything looks equally important. How do we structure it?",
+    "expected": { "kind": "skill", "name": "mapping-opportunities" },
+    "accept": [],
+    "why": "The question is the shape of the opportunity space, not the choice of one branch."
+  },
+  {
+    "id": "route-06",
+    "family": "product",
+    "prompt": "We have three branches of opportunities and cannot work on all of them. How do we choose one now?",
+    "expected": { "kind": "skill", "name": "prioritizing-opportunities" },
+    "accept": [],
+    "why": "The space is mapped; the decision is which branch to pursue."
+  },
+  {
+    "id": "route-07",
+    "family": "product",
+    "prompt": "We have one pet solution and the team wants to start building. How do we produce and compare alternatives?",
+    "expected": { "kind": "skill", "name": "generating-solutions" },
+    "accept": [],
+    "why": "The question is ideation and selection among several solutions."
+  },
+  {
+    "id": "route-08",
+    "family": "product",
+    "prompt": "We did one round of interviews six months ago. How do we keep a real customer contact every week?",
+    "expected": { "kind": "skill", "name": "conducting-weekly-customer-interviews" },
+    "accept": [],
+    "why": "The cadence and technique of weekly interviews are the subject."
+  },
+  {
+    "id": "route-09",
+    "family": "product",
+    "prompt": "We have a business objective. How do we connect it to actors, behaviour changes and deliverables?",
+    "expected": { "kind": "skill", "name": "impact-mapping" },
+    "accept": [],
+    "why": "The impact map links Why, Who, How and What."
+  },
+  {
+    "id": "route-10",
+    "family": "code",
+    "prompt": "This function is 80 lines with nested conditionals and cryptic names. How do we make it readable?",
+    "expected": { "kind": "skill", "name": "clean-code" },
+    "accept": [],
+    "why": "The question is unit-level readability, not a behaviour-preserving transformation."
+  },
+  {
+    "id": "route-11",
+    "family": "testing",
+    "prompt": "Our coverage is 85%, but we do not know whether the tests would catch a regression. How do we measure that?",
+    "expected": { "kind": "skill", "name": "mutation-testing" },
+    "accept": [],
+    "why": "Coverage measures execution; mutation measures sensitivity to faults."
+  },
+  {
+    "id": "route-12",
+    "family": "code",
+    "prompt": "We want to rename and move methods without changing observable behaviour. What is the safe procedure?",
+    "expected": { "kind": "skill", "name": "refactoring" },
+    "accept": [],
+    "why": "The question is a behaviour-preserving transformation with mechanics."
+  },
+  {
+    "id": "route-13",
+    "family": "code",
+    "prompt": "This class has no tests, a constructor with side effects and a singleton. We must change it. How?",
+    "expected": { "kind": "skill", "name": "legacy-code" },
+    "accept": [],
+    "why": "Changing untested code requires characterization, seams and dependency breaking."
+  },
+  {
+    "id": "route-14",
+    "family": "testing",
+    "prompt": "We have one failing behaviour to prove. What is the next unit test, and how do we get back to green?",
+    "expected": { "kind": "skill", "name": "tdd-by-example" },
+    "accept": [],
+    "why": "The inner red-green-refactor loop, one test at a time."
+  },
+  {
+    "id": "route-15",
+    "family": "product",
+    "prompt": "Is this story ready for development, and if not, how do we split it?",
+    "expected": { "kind": "skill", "name": "user-stories" },
+    "accept": [{ "kind": "skill", "name": "story-slicing" }],
+    "why": "Readiness is the gate; splitting is the fallback when it is not ready."
+  },
+  {
+    "id": "route-16",
+    "family": "product",
+    "prompt": "This feature is too big for one sprint. How do we cut it into vertical slices?",
+    "expected": { "kind": "skill", "name": "story-slicing" },
+    "accept": [{ "kind": "skill", "name": "user-stories" }],
+    "why": "The question is how to slice, not whether the story is ready."
+  },
+  {
+    "id": "route-17",
+    "family": "product",
+    "prompt": "We have a solution and a long list of things that must be true. Which assumption do we test first, and how small can the test be?",
+    "expected": { "kind": "skill", "name": "testing-assumptions" },
+    "accept": [],
+    "why": "The question is assumption risk and the smallest test."
+  },
+  {
+    "id": "route-18",
+    "family": "delivery",
+    "prompt": "Who owns the Sprint Backlog, and which artefact makes the decision inspectable?",
+    "expected": { "kind": "skill", "name": "scrum" },
+    "accept": [],
+    "why": "Accountability and artefacts are Scrum questions."
+  },
+  {
+    "id": "route-19",
+    "family": "delivery",
+    "prompt": "How do we write the main scenario and all the failure paths at the right goal level?",
+    "expected": { "kind": "skill", "name": "use-cases" },
+    "accept": [],
+    "why": "Goal level, main scenario and extensions are the use-case anatomy."
+  },
+  {
+    "id": "route-20",
+    "family": "delivery",
+    "prompt": "The requirement is prose and different people read it differently. How do we specify it with executable examples?",
+    "expected": { "kind": "skill", "name": "specification-by-example" },
+    "accept": [],
+    "why": "Collaborative examples and living documentation are the subject."
+  },
+  {
+    "id": "route-21",
+    "family": "code",
+    "prompt": "An external payment call can hang. What should the system do when the dependency fails?",
+    "expected": { "kind": "skill", "name": "resilience" },
+    "accept": [],
+    "why": "Timeouts, circuit breakers and failure modes are runtime resilience."
+  },
+  {
+    "id": "route-22",
+    "family": "architecture",
+    "prompt": "How do we document the architecture, its quality scenarios and the tradeoffs we rejected?",
+    "expected": { "kind": "skill", "name": "architecture-practice" },
+    "accept": [],
+    "why": "Views, quality scenarios and rationale are the HLD material."
+  },
+  {
+    "id": "route-23",
+    "family": "testing",
+    "prompt": "We are starting a new feature and do not know where to begin test-first. How do we get a walking skeleton and know when the feature is done?",
+    "expected": { "kind": "skill", "name": "outside-in-tdd" },
+    "accept": [{ "kind": "skill", "name": "tdd-by-example" }],
+    "why": "Entering a feature test-first is the outer loop."
+  },
+  {
+    "id": "route-24",
+    "family": "architecture",
+    "prompt": "A module in the domain imports the ORM. Where should the boundary be, and which way should the dependency point?",
+    "expected": { "kind": "skill", "name": "clean-architecture" },
+    "accept": [],
+    "why": "The Dependency Rule and component boundaries are the question."
+  },
+  {
+    "id": "route-25",
+    "family": "ddd",
+    "prompt": "We are new to Domain-Driven Design and do not know which DDD skill to load first. Where do we start?",
+    "expected": { "kind": "skill", "name": "ddd" },
+    "accept": [],
+    "why": "The DDD router chooses the specialized skill."
+  },
+  {
+    "id": "route-26",
+    "family": "ddd",
+    "prompt": "How many models do we need, what is the relationship between these two bounded contexts, and what is the core domain?",
+    "expected": { "kind": "skill", "name": "ddd-strategic" },
+    "accept": [{ "kind": "skill", "name": "ddd" }],
+    "why": "Context map, relationships and distillation are strategic design."
+  },
+  {
+    "id": "route-27",
+    "family": "ddd",
+    "prompt": "Is this concept an entity or a value object, and where is the aggregate boundary that protects the invariant?",
+    "expected": { "kind": "skill", "name": "ddd-tactical" },
+    "accept": [{ "kind": "skill", "name": "ddd-implementing" }],
+    "why": "Object nature and aggregate invariants are tactical patterns."
+  },
+  {
+    "id": "route-28",
+    "family": "ddd",
+    "prompt": "We have the aggregate boundary. How do we implement the four aggregate rules, identity and repository in real code?",
+    "expected": { "kind": "skill", "name": "ddd-implementing" },
+    "accept": [{ "kind": "skill", "name": "ddd-tactical" }],
+    "why": "The question is implementation rules, not pattern definition."
+  },
+  {
+    "id": "route-29",
+    "family": "ddd",
+    "prompt": "Two bounded contexts must exchange events. Should we use REST or messaging, and how do we handle at-least-once delivery?",
+    "expected": { "kind": "skill", "name": "ddd-integrating" },
+    "accept": [{ "kind": "skill", "name": "ddd-strategic" }],
+    "why": "Transport, ACL and delivery semantics are integration concerns."
+  },
+  {
+    "id": "route-30",
+    "family": "ddd",
+    "prompt": "The model is technically correct but the code says nothing about the business. How do we deepen it?",
+    "expected": { "kind": "skill", "name": "ddd-deep-modeling" },
+    "accept": [],
+    "why": "Deep modeling is about implicit concepts and supple design."
+  },
+  {
+    "id": "route-31",
+    "family": "architecture",
+    "prompt": "Do we need a rich domain model, and how do we persist it without coupling the domain to the ORM?",
+    "expected": { "kind": "skill", "name": "enterprise-persistence" },
+    "accept": [],
+    "why": "Domain style and persistence mechanisms are the subject."
+  },
+  {
+    "id": "route-32",
+    "family": "routing",
+    "prompt": "Review this diff read-only. Name each finding with one catalogue, rank by severity, and give file and line.",
+    "expected": { "kind": "agent", "name": "code-reviewer" },
+    "accept": [],
+    "why": "A read-only review with one catalogue and severity is the code-reviewer role."
+  },
+  {
+    "id": "route-33",
+    "family": "routing",
+    "prompt": "Model this domain and decide the aggregate and context boundaries, with the cost of each choice and the test that proves it.",
+    "expected": { "kind": "agent", "name": "domain-modeler" },
+    "accept": [],
+    "why": "The domain-modeler returns a decision with its cost and its proof."
+  },
+  {
+    "id": "route-34",
+    "family": "routing",
+    "prompt": "Pair with me on a strict red-green-refactor loop, one test at a time, and show the red bar before production code.",
+    "expected": { "kind": "agent", "name": "tdd-pair" },
+    "accept": [],
+    "why": "The tdd-pair agent drives the loop and refuses production code before red."
+  },
+  {
+    "id": "route-35",
+    "family": "routing",
+    "prompt": "Turn this specification into a candidate backlog: capabilities, epic placeholders and user stories for the next cycle only.",
+    "expected": { "kind": "command", "name": "backlog" },
+    "accept": [],
+    "why": "The /backlog command produces the candidate backlog, not the method."
+  },
+  {
+    "id": "route-36",
+    "family": "routing",
+    "prompt": "Produce an impact map for this business objective: measures, actors, impacts and deliverables.",
+    "expected": { "kind": "command", "name": "impact-map" },
+    "accept": [{ "kind": "skill", "name": "impact-mapping" }],
+    "why": "The /impact-map command produces the map; the skill owns the method."
+  },
+  {
+    "id": "route-37",
+    "family": "routing",
+    "prompt": "Prepare this user story for the readiness gate: acceptance criteria, assumptions, questions and a verdict.",
+    "expected": { "kind": "command", "name": "refine-us" },
+    "accept": [{ "kind": "skill", "name": "user-stories" }],
+    "why": "The /refine-us command prepares the gate; the skill owns readiness."
+  },
+  {
+    "id": "route-38",
+    "family": "routing",
+    "prompt": "I do not know which skill, agent or command applies to my question. Route me.",
+    "expected": { "kind": "command", "name": "route" },
+    "accept": [],
+    "why": "The /route command maps a question to the right entry."
+  },
+  {
+    "id": "route-39",
+    "family": "routing",
+    "prompt": "Survey this existing codebase before we touch it: contexts, dependency direction, hotspots and three workstreams.",
+    "expected": { "kind": "command", "name": "survey" },
+    "accept": [],
+    "why": "The /survey command produces the inventory and the three workstreams."
+  },
+  {
+    "id": "route-40",
+    "family": "routing",
+    "prompt": "We just merged a code change. Update the project docs that the diff invalidates.",
+    "expected": { "kind": "command", "name": "sync-docs" },
+    "accept": [],
+    "why": "The /sync-docs command rewrites only the docs the diff invalidates."
+  },
+  {
+    "id": "route-41",
+    "family": "none",
+    "prompt": "How do I configure an Nginx reverse proxy for TLS termination?",
+    "expected": { "kind": "none", "name": "none" },
+    "accept": [],
+    "why": "A configuration question no kit entry owns."
+  },
+  {
+    "id": "route-42",
+    "family": "none",
+    "prompt": "What is the best database index for this SQL query?",
+    "expected": { "kind": "none", "name": "none" },
+    "accept": [],
+    "why": "Query tuning is outside the kit's scope."
+  },
+  {
+    "id": "route-43",
+    "family": "none",
+    "prompt": "Explain the CAP theorem.",
+    "expected": { "kind": "none", "name": "none" },
+    "accept": [],
+    "why": "A definition question, not a decision the kit owns."
+  },
+  {
+    "id": "route-44",
+    "family": "none",
+    "prompt": "How do I write a Dockerfile for a Python application?",
+    "expected": { "kind": "none", "name": "none" },
+    "accept": [],
+    "why": "Packaging is outside the kit's scope."
+  },
+  {
+    "id": "route-45",
+    "family": "none",
+    "prompt": "How do I set up GitHub Actions to run the test suite?",
+    "expected": { "kind": "none", "name": "none" },
+    "accept": [],
+    "why": "CI configuration is outside the kit's scope."
+  }
+]

@@ -79,7 +79,7 @@ python3 evals/routing/score_routing.py --batch      # prompt unique pour les 45 
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 
-Le jeu de cas est prêt ; le premier run reste à faire. `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée.
+Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le premier run, avec `deepseek-v4.1-flash-free`, donne **45/45** sur le jeu durci, et le contrôle négatif (entrée retirée du catalogue) montre que le modèle ne l'invente pas. Détail dans [`routing/runs/2026-11-05-v2-hardened`](routing/runs/2026-11-05-v2-hardened/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
 
 ## Les runs
 
