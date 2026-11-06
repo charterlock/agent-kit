@@ -117,3 +117,11 @@ Une livraison est un **overlay de racine de projet** : copiez son contenu à la 
 Pour retirer le kit, supprimez les fichiers qu'il a ajoutés sous `docs/agent-kit/` et, dans le dossier d'hôte, ceux qui viennent du kit. Ne supprimez pas un dossier `.opencode/` que vous partagez avec d'autres réglages ou d'autres skills.
 
 La documentation de maintenance du kit — build, provenance des textes, état des livres, évals — reste dans le dépôt source et n'est pas livrée avec l'overlay.
+
+## Licence
+
+Les textes livrés ici — skills, agents, commandes, cette documentation et les exemples — sont sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : tu peux les citer, les adapter et les repartager, à condition de nommer la source et de conserver la même licence.
+
+Les digests sont **exclus** de cette licence : ils résument et citent des livres protégés, dont les droits restent à leurs auteurs et éditeurs. Ne rediffuse pas un digest entier sans vérifier les droits auprès de l'éditeur.
+
+Les scripts du dépôt source sont sous MIT, mais ils ne sont pas livrés avec l'overlay.

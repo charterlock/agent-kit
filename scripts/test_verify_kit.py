@@ -107,6 +107,11 @@ class KitFixture(unittest.TestCase):
 
     def _build_valid_kit(self) -> None:
         (self.root / "README.md").write_text("# Kit\n", encoding="utf-8")
+        (self.root / "LICENSE").write_text("MIT License\n", encoding="utf-8")
+        (self.root / "LICENSE-docs").write_text(
+            "CC BY-SA 4.0\nLes digests sont exclus de cette licence.\n",
+            encoding="utf-8",
+        )
         docs = self.root / verify_kit.DOCS_ROOT
         docs.mkdir(parents=True)
         (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
@@ -578,6 +583,15 @@ class TestIncompleteKit(KitFixture):
         self.assert_rejected(f"[structure] {verify_kit.DOCS_ROOT}/README.md absent")
 
 
+class TestLicence(KitFixture):
+    def test_rejects_a_docs_licence_that_covers_the_digests(self) -> None:
+        (self.root / "LICENSE-docs").write_text(
+            "Les textes sont sous CC BY-SA 4.0.\n", encoding="utf-8"
+        )
+
+        self.assert_rejected("[licence] LICENSE-docs : les digests ne sont pas exclus")
+
+
 class TestAcceptedKit(KitFixture):
     def test_accepts_a_conforming_fixture(self) -> None:
         run = self.run_kit()
@@ -606,6 +620,21 @@ class TestAcceptedKit(KitFixture):
 
     def test_accepts_the_real_kit(self) -> None:
         self.assertEqual(0, self.run_kit(root=verify_kit.ROOT).status)
+
+    def test_the_repository_readme_states_the_licence(self) -> None:
+        readme = (verify_kit.ROOT / "README.md").read_text(encoding="utf-8")
+
+        self.assertIn("## Licence", readme)
+        self.assertIn("](LICENSE)", readme)
+        self.assertIn("](LICENSE-docs)", readme)
+
+    def test_the_installed_readme_states_the_licence(self) -> None:
+        readme = (verify_kit.ROOT / verify_kit.DOCS_ROOT / "README.md").read_text(
+            encoding="utf-8"
+        )
+
+        self.assertIn("## Licence", readme)
+        self.assertIn("CC BY-SA 4.0", readme)
 
 
 class TestReadmeContract(unittest.TestCase):

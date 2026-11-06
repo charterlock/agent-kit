@@ -137,6 +137,8 @@ REQUIRED_PATHS = (
     f"{DOCS_ROOT}/skills-map.md",
     f"{DOCS_ROOT}/README.md",
     "README.md",
+    "LICENSE",
+    "LICENSE-docs",
 )
 
 # Champs qui n'appartiennent qu'à un hôte : la source canonique ne doit en porter aucun,
@@ -725,6 +727,26 @@ def check_skills_map(r: Report, root: Path) -> None:
     )
 
 
+def check_licence(r: Report, root: Path) -> None:
+    """Le kit dit sous quelles licences il se réutilise, et ce qu'il exclut."""
+    problems: list[str] = []
+    mit = read(root / "LICENSE") if (root / "LICENSE").is_file() else ""
+    docs = read(root / "LICENSE-docs") if (root / "LICENSE-docs").is_file() else ""
+
+    if "MIT License" not in mit:
+        problems.append("[licence] LICENSE : texte MIT introuvable")
+    if "CC BY-SA 4.0" not in docs:
+        problems.append("[licence] LICENSE-docs : CC BY-SA 4.0 absente")
+    if "digest" not in docs.lower():
+        problems.append("[licence] LICENSE-docs : les digests ne sont pas exclus")
+
+    r.check(
+        "licence",
+        problems,
+        "MIT pour le code, CC BY-SA 4.0 pour les textes, digests exclus",
+    )
+
+
 def check_provenance(r: Report, root: Path) -> None:
     """Le README déclare une source par livre du kit."""
     problems: list[str] = []
@@ -775,6 +797,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
         check_graphs(report, root)
         check_agent_skills(report, root)
         check_skills_map(report, root)
+        check_licence(report, root)
         check_provenance(report, root)
 
     lines = sum(len(read(p).splitlines()) for p in sorted((root / DOCS_ROOT).rglob("*.md")))

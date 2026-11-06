@@ -522,3 +522,17 @@ Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
 - **Noms de patterns en MAJUSCULES** (AGGREGATE, VALUE OBJECT, BOUNDED CONTEXT) dans les skills et les docs.
 - **Pagination toujours référencée** au fichier source utilisé.
 - **Aucune invention** : une règle non présente dans le livre est signalée comme une interprétation.
+
+## Licence
+
+Trois régimes, parce qu'ils ne protègent pas la même chose :
+
+| Contenu | Licence |
+|---|---|
+| `scripts/`, `targets/`, `evals/*.py` | [MIT](LICENSE) |
+| skills, agents, commandes, README, carte des skills, exemples | [CC BY-SA 4.0](LICENSE-docs) |
+| les 21 digests et leurs citations | **hors licence du kit** — droits conservés par leurs auteurs et éditeurs |
+
+La licence du kit ne couvre pas les digests : ils résument et citent des livres protégés. Un texte adapté se repartage sous CC BY-SA 4.0 ; un digest entier ne se rediffuse pas sans vérifier les droits auprès de l'éditeur.
+
+Le kit est fourni sans garantie, y compris celle qu'un skill appliqué produise un bon résultat.
