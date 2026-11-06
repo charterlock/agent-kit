@@ -6,7 +6,7 @@ Le kit se mesure à trois niveaux :
 
 | Niveau | Question | Harness |
 |---|---|---|
-| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 49 cas, un par entrée + 5 cas `none` |
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 50 cas, un par entrée + 5 cas `none` |
 | **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | ce README, `tasks/` |
 | **Effet** | la sortie est-elle meilleure qu'en baseline ? | ce README, `tasks/` + `runs/` |
 
@@ -81,11 +81,11 @@ Le périmètre reste volontairement étroit : il valide le gabarit et la rubriqu
 
 ## Routage
 
-Le harness de routage vit dans [`routing/`](routing/README.md) : 49 cas, un par entrée du catalogue (32 skills, 4 agents, 8 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
+Le harness de routage vit dans [`routing/`](routing/README.md) : 50 cas, un par entrée du catalogue (32 skills, 4 agents, 9 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
 
 ```bash
 python3 evals/routing/score_routing.py --check      # valide les cas contre le catalogue
-python3 evals/routing/score_routing.py --batch      # prompt unique pour les 49 cas
+python3 evals/routing/score_routing.py --batch      # prompt unique pour les 50 cas
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 

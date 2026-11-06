@@ -31,7 +31,7 @@ Le modèle testé ne voit ni `expected`, ni `accept`, ni `why` du cas. Le jeu de
 # 1. Valider le jeu de cas contre le catalogue réel
 python3 evals/routing/score_routing.py --check
 
-# 2. Produire les réponses — un prompt unique pour les 49 cas
+# 2. Produire les réponses — un prompt unique pour les 50 cas
 python3 evals/routing/score_routing.py --batch > prompt.txt
 #    … faire répondre le modèle, écrire answers.json
 
@@ -68,7 +68,7 @@ Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, 
 
 ## Les cas
 
-`cases.json` contient **49 cas** : un par entrée du catalogue (32 skills, 4 agents, 8 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+`cases.json` contient **50 cas** : un par entrée du catalogue (32 skills, 4 agents, 9 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
 
 Chaque cas porte :
 
@@ -101,7 +101,7 @@ Chaque cas porte :
 | [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions (45 cas) | **45/45** | saturé, ne prouve rien |
 | [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode (45 cas) | **45/45** | routage réel ; contrôle négatif concluant |
 | [`2026-11-05-v3-48`](runs/2026-11-05-v3-48/README.md) | v2 durci + les 3 entrées d'orchestration (48 cas) | **48/48** | jeu complet ; contrôle négatif sur les 3 entrées neuves |
-| [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` seul, l'entrée `/discover` | **1/1** | l'entrée neuve est routable ; les 49 cas n'ont pas été reposés ensemble |
+| [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` seul, l'entrée `/discover` | **1/1** | l'entrée neuve est routable ; les 49 cas d'alors n'ont pas été reposés ensemble |
 
 Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 

@@ -110,6 +110,7 @@ class KitFixture(unittest.TestCase):
         docs = self.root / verify_kit.DOCS_ROOT
         docs.mkdir(parents=True)
         (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
+        (docs / "README.md").write_text("# Kit installé\n", encoding="utf-8")
 
         targets = self.root / verify_kit.TARGETS_ROOT
         targets.mkdir()
@@ -220,6 +221,25 @@ class TestIndex(KitFixture):
 
         self.assert_rejected(
             f"[index] {verify_kit.DOCS_ROOT}/tdd/00-index.md n'indexe pas : 01-forgotten.md"
+        )
+
+
+class TestSkillsMap(KitFixture):
+    def test_rejects_agent_missing_from_map(self) -> None:
+        (self.root / verify_kit.DOCS_ROOT / "skills-map.md").write_text(
+            "# Carte\n\n"
+            "## Agents fournis\n\n"
+            "| Agent | Mode | Il possède |\n"
+            "|---|---|---|\n"
+            "| `domain-modeler` | primary | |\n"
+            "| `tdd-pair` | primary | |\n"
+            "| `code-reviewer` | subagent | |\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            f"[carte] {verify_kit.DOCS_ROOT}/skills-map.md : "
+            "« loop-engineer » absent de « Agents fournis »"
         )
 
 
@@ -522,6 +542,11 @@ class TestIncompleteKit(KitFixture):
         shutil.rmtree(self.root / verify_kit.DOCS_ROOT)
 
         self.assert_rejected(f"[structure] {verify_kit.DOCS_ROOT} absent")
+
+    def test_reports_missing_installed_readme_without_crashing(self) -> None:
+        (self.root / verify_kit.DOCS_ROOT / "README.md").unlink()
+
+        self.assert_rejected(f"[structure] {verify_kit.DOCS_ROOT}/README.md absent")
 
 
 class TestAcceptedKit(KitFixture):

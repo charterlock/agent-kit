@@ -390,5 +390,13 @@
     "expected": { "kind": "command", "name": "discover" },
     "accept": [],
     "why": "The /discover command produces the discovery dossier; the skills own the methods it applies."
+  },
+  {
+    "id": "route-50",
+    "family": "product",
+    "prompt": "We have an idea, a rough outcome and some customer notes, but we are not sure whether to start with discovery, write stories, or inspect the code we already have. Where should we begin, and what is the single first step?",
+    "expected": { "kind": "command", "name": "start" },
+    "accept": [],
+    "why": "The /start command chooses one of the kit's three paths and returns a one-page plan, without deciding the product."
   }
 ]

@@ -85,6 +85,7 @@ EXPECTED_COMMANDS = {
     "impact-map",
     "refine-us",
     "route",
+    "start",
     "survey",
     "sync-docs",
 }
@@ -130,6 +131,7 @@ REQUIRED_PATHS = (
     COMMANDS_ROOT,
     DOCS_ROOT,
     f"{DOCS_ROOT}/skills-map.md",
+    f"{DOCS_ROOT}/README.md",
     "README.md",
 )
 
@@ -236,7 +238,7 @@ def check_structure(r: Report, root: Path) -> None:
     r.check(
         "structure",
         problems,
-        f"{len(skills)} skills, {len(agents)} agents, {len(commands)} commande, {len(books)} livres",
+        f"{len(skills)} skills, {len(agents)} agents, {len(commands)} commandes, {len(books)} livres",
     )
 
 
@@ -351,7 +353,11 @@ def check_doc_references(r: Report, root: Path) -> None:
     problems: list[str] = []
     resolved = 0
 
-    files = source_files(root) + [root / "README.md"]
+    files = source_files(root) + [
+        root / "README.md",
+        root / DOCS_ROOT / "README.md",
+    ]
+    files = [path for path in files if path.is_file()]
 
     for path in files:
         text = read(path)
@@ -366,7 +372,9 @@ def check_doc_references(r: Report, root: Path) -> None:
         )
 
     for path in sorted((root / DOCS_ROOT).rglob("*.md")):
-        if path.name == "skills-map.md":
+        # Ces deux fichiers sont déjà lus ci-dessus : les relire doublerait
+        # chaque lien cassé dans le rapport.
+        if path in {root / DOCS_ROOT / "skills-map.md", root / DOCS_ROOT / "README.md"}:
             continue
         text = read(path)
         resolved += _check_targets(
@@ -666,10 +674,11 @@ def section_after(lines: list[str], title: str) -> list[str] | None:
 
 
 def check_skills_map(r: Report, root: Path) -> None:
-    """Chaque skill attendu possède sa ligne dans la carte des skills."""
+    """Chaque skill attendu possède sa ligne dans la carte, et chaque agent aussi."""
     problems: list[str] = []
     path = root / DOCS_ROOT / "skills-map.md"
-    section = section_after(read(path).splitlines(), MAP_OWNERS) if path.is_file() else None
+    text = read(path) if path.is_file() else ""
+    section = section_after(text.splitlines(), MAP_OWNERS)
     if section is not None:
         listed = {
             token
@@ -682,7 +691,26 @@ def check_skills_map(r: Report, root: Path) -> None:
             problems.append(
                 f"[carte] {DOCS_ROOT}/skills-map.md : « {missing} » absent de « Qui possède quoi »"
             )
-    r.check("carte", problems, f"{len(EXPECTED_SKILLS)} skills déclarés comme propriétaires")
+
+    agents_section = section_after(text.splitlines(), "## Agents fournis")
+    if agents_section is not None:
+        listed_agents = {
+            token
+            for line in agents_section
+            if line.startswith("|")
+            for token in [line.strip("|").split("|")[0].strip().strip("`")]
+            if token in EXPECTED_AGENTS
+        }
+        for missing in sorted(EXPECTED_AGENTS - listed_agents):
+            problems.append(
+                f"[carte] {DOCS_ROOT}/skills-map.md : « {missing} » absent de « Agents fournis »"
+            )
+
+    r.check(
+        "carte",
+        problems,
+        f"{len(EXPECTED_SKILLS)} skills et {len(EXPECTED_AGENTS)} agents déclarés comme propriétaires",
+    )
 
 
 def check_provenance(r: Report, root: Path) -> None:

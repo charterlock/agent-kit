@@ -97,6 +97,7 @@ class BuildFixture(unittest.TestCase):
 
         (self.root / "docs/agent-kit/tdd").mkdir(parents=True)
         (self.root / "docs/agent-kit/tdd/00-index.md").write_text("# Index\n", encoding="utf-8")
+        (self.root / "docs/agent-kit/README.md").write_text("# Kit installé\n", encoding="utf-8")
 
         (self.root / "targets").mkdir()
         for target in (V1, V2):
@@ -132,6 +133,15 @@ class TestPaths(BuildFixture):
         self.build()
 
         self.assertTrue((self.root / "dist/opencode-v2/docs/agent-kit/tdd/00-index.md").is_file())
+        self.assertTrue((self.root / "dist/opencode-v2/docs/agent-kit/README.md").is_file())
+
+    def test_does_not_ship_the_repository_readme(self) -> None:
+        (self.root / "README.md").write_text("# Dépôt\n", encoding="utf-8")
+
+        self.build()
+
+        self.assertFalse((self.root / "dist/opencode-v2/README.md").exists())
+        self.assertEqual("# Kit installé\n", self.read("opencode-v2/docs/agent-kit/README.md"))
 
     def test_copies_supporting_files_of_a_skill(self) -> None:
         self.build()
@@ -375,6 +385,7 @@ class TestArchive(BuildFixture):
             names = set(bundle.namelist())
         self.assertIn(".opencode/skills/clean-code/SKILL.md", names)
         self.assertIn("docs/agent-kit/tdd/00-index.md", names)
+        self.assertIn("docs/agent-kit/README.md", names)
 
 
 class TestRealKit(unittest.TestCase):
@@ -386,7 +397,10 @@ class TestRealKit(unittest.TestCase):
             self.assertTrue((built[0] / ".opencode/skill/ddd/SKILL.md").is_file())
             self.assertTrue((built[1] / ".opencode/skills/ddd/SKILL.md").is_file())
             self.assertTrue((built[1] / ".opencode/agents/code-reviewer.md").is_file())
+            self.assertTrue((built[0] / ".opencode/command/start.md").is_file())
+            self.assertTrue((built[1] / ".opencode/commands/start.md").is_file())
             self.assertTrue((built[1] / "docs/agent-kit/skills-map.md").is_file())
+            self.assertTrue((built[1] / "docs/agent-kit/README.md").is_file())
 
 
 if __name__ == "__main__":

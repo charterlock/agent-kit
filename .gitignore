@@ -8,3 +8,6 @@ _refs/
 
 # Installation locale créée par `python3 scripts/build.py --install`
 /.opencode
+
+# Cache local des tests
+.pytest_cache/
