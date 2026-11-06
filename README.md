@@ -62,11 +62,15 @@ agent-kit/
 │   ├── graph.md            # cap -> graphe d'orchestration à valider
 │   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
 │   ├── refine-us.md        # US -> scénarios candidats, sans coder
+│   ├── route.md            # question -> skill, agent ou commande qui la possède
+│   ├── start.md            # situation -> un parcours, une première étape
 │   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
 │   └── survey.md           # code existant -> inventaire, points chauds, chantiers
 ├── docs/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
+│       ├── README.md     # documentation livrée : parcours, commandes, limites
 │       ├── skills-map.md # quel skill charger, et qui possède quoi
+│       ├── examples/     # trois artefacts remplis : carte d'impact, US, graphe
 │       ├── ddd/          # Domain-Driven Design (Eric Evans)
 │       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
 │       ├── clean-architecture/  # Clean Architecture (Robert C. Martin)

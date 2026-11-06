@@ -224,6 +224,35 @@ class TestIndex(KitFixture):
         )
 
 
+class TestGraphs(KitFixture):
+    def test_rejects_an_invalid_graph_in_the_delivered_docs(self) -> None:
+        (self.root / verify_kit.DOCS_ROOT / "broken.md").write_text(
+            "```graph\n"
+            "graph: x\n"
+            "cap: y\n"
+            "start: a\n"
+            "\n"
+            "node a\n"
+            "  does: faire\n"
+            "  check: none\n"
+            "  gate: human:dev\n"
+            "  sees: le résultat\n"
+            "  pass: stop:fini\n"
+            "  fail: stop:fini\n"
+            "\n"
+            "stop fini\n"
+            "  event: le résultat semble bon\n"
+            "```\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            f"[graphes] {verify_kit.DOCS_ROOT}/broken.md : [x] arrêt « fini » : "
+            "l'événement doit être une commande backtickée ou human:rôle, "
+            "pas « le résultat semble bon »"
+        )
+
+
 class TestSkillsMap(KitFixture):
     def test_rejects_agent_missing_from_map(self) -> None:
         (self.root / verify_kit.DOCS_ROOT / "skills-map.md").write_text(

@@ -80,6 +80,16 @@ Quelques entrées fréquentes :
 | Comment changer du code qui n'a pas de tests ? | `legacy-code` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 
+## Voir un artefact rempli
+
+Trois exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
+
+- [une carte d'impact](examples/01-impact-map.md), produite par `/impact-map` ;
+- [une US prête](examples/02-user-story.md), produite par `/backlog` puis `/refine-us` ;
+- [un graphe d'orchestration](examples/03-graph.md), produit par `/graph`.
+
+Ce sont des **instances, pas des gabarits** : le gabarit vit dans la commande qui produit l'artefact. Les noms, montants et validations sont fictifs, et aucun exemple n'ajoute une règle. Si un exemple contredit un skill, c'est le skill qui fait foi.
+
 ## Les livres
 
 Le kit contient **21 digests**, dont **9 tranches assumées** : les chapitres exclus et leur raison sont écrits dans l'index de chaque livre. Un digest sert à retrouver une règle, un pattern ou une citation ; il ne remplace pas la lecture du livre.

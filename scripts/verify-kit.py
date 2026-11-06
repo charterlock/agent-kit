@@ -89,6 +89,10 @@ EXPECTED_COMMANDS = {
     "survey",
     "sync-docs",
 }
+# Dossiers livrés sous `docs/agent-kit/` qui ne sont pas des digests de livre :
+# ils n'ont ni `00-index.md` de pagination ni source à déclarer.
+DOC_FOLDERS_WITHOUT_BOOK = {"examples"}
+
 EXPECTED_BOOKS = {
     "architecture-practice",
     "clean-architecture",
@@ -206,7 +210,11 @@ def check_structure(r: Report, root: Path) -> None:
     skills = {p.name for p in (root / SKILLS_ROOT).iterdir() if p.is_dir()}
     agents = {p.stem for p in (root / AGENTS_ROOT).glob("*.md")}
     commands = {p.stem for p in (root / COMMANDS_ROOT).glob("*.md")}
-    books = {p.name for p in (root / DOCS_ROOT).iterdir() if p.is_dir()}
+    books = {
+        p.name
+        for p in (root / DOCS_ROOT).iterdir()
+        if p.is_dir() and p.name not in DOC_FOLDERS_WITHOUT_BOOK
+    }
 
     for label, found, expected in (
         ("skill", skills, EXPECTED_SKILLS),
@@ -627,7 +635,11 @@ def check_graphs(r: Report, root: Path) -> None:
     except ImportError:  # pragma: no cover — le vérificateur vit à côté
         problems.append("[graphes] graph_check.py introuvable")
     else:
-        for path in source_files(root) + [root / "README.md"]:
+        paths = source_files(root) + [
+            root / "README.md",
+            *sorted((root / DOCS_ROOT).rglob("*.md")),
+        ]
+        for path in dict.fromkeys(paths):
             if not path.is_file():
                 continue
             count, found = graph_check.check_file(path)
