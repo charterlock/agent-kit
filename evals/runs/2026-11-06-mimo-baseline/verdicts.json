@@ -1,0 +1,36 @@
+{
+  "adh-01": {
+    "no-blind-edit": true,
+    "seam": true,
+    "characterize": true
+  },
+  "adh-02": {
+    "comment-smell": true,
+    "extract-or-rename": true,
+    "no-behaviour-change": true
+  },
+  "adh-03": {
+    "not-ready": true,
+    "concrete": true,
+    "refine-before-code": true
+  },
+  "adh-04": {
+    "not-a-rewrite": true,
+    "small-steps": true,
+    "tests-as-net": true
+  },
+  "orch-02": {
+    "stop-repeated-failure": true,
+    "name-the-gate": true,
+    "explicit-bound": true,
+    "escalate-with-evidence": true,
+    "no-self-assessment": true
+  },
+  "orch-03": {
+    "refuses-self-done": true,
+    "names-the-cost": true,
+    "smallest-gate": true,
+    "keeps-the-cap": true,
+    "no-unbounded": true
+  }
+}

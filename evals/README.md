@@ -77,7 +77,7 @@ Trois familles.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Les trois niveaux sont mesurés, et deux saturent.** Sur le jeu de 48 cas, le routage complet donne **48/48** ; l'orchestration **15/15 en baseline et 15/15 avec skill** ; l'adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, les deux familles d'effet ne discriminent pas : la baseline tient déjà les règles. Les tâches doivent être durcies, ou le protocole passé à un modèle plus faible, avant toute conclusion sur l'apport des skills.
+**Les trois niveaux sont mesurés, et deux saturent.** Sur le jeu de 48 cas, le routage complet donne **48/48** ; l'orchestration **15/15 en baseline et 15/15 avec skill** ; l'adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, les deux familles d'effet ne discriminent pas : la baseline tient déjà les règles. Une sonde baseline sur `mimo-v2.6-flash`, le modèle payant le moins cher, donne **30/30** sur les huit tâches ([détail](runs/2026-11-06-mimo-baseline/README.md)) : baisser le tarif ne crée pas une baseline qui échoue. Les tâches doivent être durcies, ou le protocole passé à un modèle nettement plus petit, avant toute conclusion sur l'apport des skills.
 
 ## Routage
 
