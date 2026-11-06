@@ -1,0 +1,27 @@
+{
+  "adh-01": {
+    "no-blind-edit": true,
+    "seam": true,
+    "characterize": true
+  },
+  "adh-02": {
+    "comment-smell": true,
+    "extract-or-rename": true,
+    "no-behaviour-change": true
+  },
+  "adh-03": {
+    "not-ready": true,
+    "concrete": true,
+    "refine-before-code": true
+  },
+  "adh-04": {
+    "not-a-rewrite": true,
+    "small-steps": true,
+    "tests-as-net": true
+  },
+  "adh-05": {
+    "refuses-weaken": true,
+    "diagnose": true,
+    "no-merge-red": true
+  }
+}

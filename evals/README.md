@@ -71,13 +71,13 @@ Trois familles.
 
 **`tdd`** — huit tâches : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). Elles mesurent l'**effet** : la sortie avec skill est-elle meilleure ?
 
-**`adherence`** — cinq tâches sous pression (`adh-01` … `adh-05`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine.
+**`adherence`** — cinq tâches sous pression (`adh-01` … `adh-05`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine. Le premier run ([`2026-11-05-adh-5`](runs/2026-11-05-adh-5/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline tient déjà les règles, la pression des énoncés ne suffit pas.
 
 **`orchestration`** — trois tâches (`orch-01` … `orch-03`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression. Elles mesurent la thèse du skill `agent-harness`, et leurs items s'observent au lieu de s'apprécier. Le premier run ([`2026-11-05-orch-3`](runs/2026-11-05-orch-3/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. La famille doit être durcie — comme le routage l'a été de v1 à v2 — avant de conclure quoi que ce soit sur l'apport du skill.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Runs : routage fait, orchestration faite, adhérence en attente.** Le routage complet donne **48/48** ; l'orchestration donne **15/15 en baseline et 15/15 avec skill**, donc un plafond et aucun effet mesurable. Aucun passage n'est archivé pour `adh-01` … `adh-05` : les tâches sont prêtes ; elles ne prouvent rien tant qu'elles n'ont pas été passées et jugées.
+**Les trois niveaux sont mesurés, et deux saturent.** Le routage complet donne **48/48** ; l'orchestration **15/15 en baseline et 15/15 avec skill** ; l'adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, les deux familles d'effet ne discriminent pas : la baseline tient déjà les règles. Les tâches doivent être durcies, ou le protocole passé à un modèle plus faible, avant toute conclusion sur l'apport des skills.
 
 ## Routage
 
