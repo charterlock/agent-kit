@@ -102,8 +102,9 @@ Chaque cas porte :
 | [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode (45 cas) | **45/45** | routage réel ; contrôle négatif concluant |
 | [`2026-11-05-v3-48`](runs/2026-11-05-v3-48/README.md) | v2 durci + les 3 entrées d'orchestration (48 cas) | **48/48** | jeu complet ; contrôle négatif sur les 3 entrées neuves |
 | [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` seul, l'entrée `/discover` | **1/1** | l'entrée neuve est routable ; les 49 cas d'alors n'ont pas été reposés ensemble |
+| [`2026-11-06-route-50`](runs/2026-11-06-route-50/README.md) | `route-50` seul, l'entrée `/start` | **1/1** | routable face à `/discover`, `/refine-us` et `/survey` ; mesuré sur la variante gratuite du modèle, pas sur `opencode-go` |
 
-Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
+Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. Le run `route-50` fait de même pour `/start`, mais sur `opencode/deepseek-v4.1-flash-free` : il ne transfère pas au modèle Go, et les 50 cas n'ont toujours pas été reposés ensemble. La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 
 ## Ce que ce harness prouve, et ne prouve pas
 

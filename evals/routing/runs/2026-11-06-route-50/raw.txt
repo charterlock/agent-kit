@@ -1,0 +1,4 @@
+[0m
+> build · deepseek-v4.1-flash-free
+[0m
+{"choice": "start", "kind": "command", "why": "Cette commande ouvre un cycle à partir d'une idée, d'un outcome et de notes clients, choisit entre les trois parcours (découverte, stories, code existant) et rend un plan d'une page avec le premier pas."}

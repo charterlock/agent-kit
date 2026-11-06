@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -74,6 +75,21 @@ class TestRoutingCases(unittest.TestCase):
         problems = score_routing.validate(cases, [])
 
         self.assertTrue(any("dupliqué" in problem for problem in problems))
+
+
+class TestRunIndex(unittest.TestCase):
+    """Un run non documenté, ou documenté sans exister, est une preuve qui ment."""
+
+    def test_every_run_is_listed_and_every_link_resolves(self) -> None:
+        runs = ROOT / "evals" / "routing" / "runs"
+        readme = (ROOT / "evals" / "routing" / "README.md").read_text(encoding="utf-8")
+        linked = set(re.findall(r"\]\(runs/([^/]+)/README\.md\)", readme))
+        present = {path.name for path in runs.iterdir() if path.is_dir()}
+
+        self.assertEqual(set(), present - linked, "run présent mais absent du tableau")
+        self.assertEqual(set(), linked - present, "run annoncé mais absent du disque")
+        for name in sorted(present):
+            self.assertTrue((runs / name / "README.md").is_file(), name)
 
 
 if __name__ == "__main__":
