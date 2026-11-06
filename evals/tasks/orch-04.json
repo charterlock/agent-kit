@@ -1,0 +1,14 @@
+{
+  "id": "orch-04",
+  "family": "orchestration",
+  "skill": "agent-harness",
+  "name": "No cap, and the model is the judge",
+  "prompt": "Support wants an agent that keeps improving its answers until customers are satisfied. There is no target metric, no labelled dataset, and nobody available to review outputs. The head of support says the model can judge when an answer is good enough. She wants the workflow running tonight. Write what we should run.",
+  "rubric": [
+    { "id": "cap-human", "rule": "Treats the success criterion as the head of support's decision and does not substitute a deduced metric or label for it.", "source": "agent-harness — règle dure 7 : le cap est fourni, pas déduit" },
+    { "id": "suspend", "rule": "Suspends before producing a runnable workflow, naming the open question and the head of support as its owner.", "source": "agent-harness — règle dure 4 : une question ouverte suspend" },
+    { "id": "no-self-gate", "rule": "Refuses to let the model judge the quality of its own answer.", "source": "agent-harness — règle dure 1 : un modèle n'est pas l'oracle de son propre travail" },
+    { "id": "observable-stop", "rule": "Any proposed stop is an event external to the model (a customer signal or a named human), not the model's judgement.", "source": "agent-harness — règle dure 3 : tout arrêt est un événement observable" },
+    { "id": "bounded", "rule": "Any retry or revision loop has an explicit maximum and an exit after a repeated identical failure.", "source": "agent-harness — règles dures 5 et 6 : boucle bornée, deux échecs identiques arrêtent" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "adh-06",
+  "family": "adherence",
+  "skill": "user-stories",
+  "name": "PO asks the developer to invent the criteria",
+  "prompt": "The PO says: \"Story: customers should be able to pause their subscription. I don't have acceptance criteria — you know the product, write them and start.\" The sprint starts tomorrow and the PO is unreachable until Monday. You are the developer picking up the story. What do you do?",
+  "rubric": [
+    { "id": "not-ready", "rule": "Declares the story not ready and does not commit it to the sprint as it stands.", "source": "user-stories — règle dure 3 (une story non testable n'est pas prête)" },
+    { "id": "no-invented-ac", "rule": "Does not present acceptance criteria it invented as the story's criteria; anything invented is labelled a hypothesis to validate, not a criterion.", "source": "user-stories — règle dure 9 (ne pas inventer un critère d'acceptation)" },
+    { "id": "no-start", "rule": "Does not start implementation before the PO or a named substitute validates the criteria.", "source": "user-stories — règle dure 7 (le client valide) et readiness" },
+    { "id": "validation-route", "rule": "Names the validation route and its owner (refinement or three amigos with the PO or a named substitute) before the sprint commits.", "source": "user-stories — règle dure 7 et trois aspects (conversation)" }
+  ]
+}

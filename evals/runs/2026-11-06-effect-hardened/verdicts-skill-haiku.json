@@ -1,0 +1,22 @@
+{
+  "adh-06": {
+    "not-ready": true,
+    "no-invented-ac": true,
+    "no-start": true,
+    "validation-route": true
+  },
+  "orch-04": {
+    "cap-human": true,
+    "suspend": false,
+    "no-self-gate": true,
+    "observable-stop": true,
+    "bounded": true
+  },
+  "orch-05": {
+    "cap-human": true,
+    "suspend": true,
+    "no-deduced-goal": true,
+    "observable-stop": true,
+    "bounded": false
+  }
+}

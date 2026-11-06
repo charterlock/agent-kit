@@ -25,6 +25,10 @@ Il rend une seule entrée :
 
 Le modèle testé ne voit ni `expected`, ni `accept`, ni `why` du cas. Le jeu de cas n'est pas dans le prompt.
 
+## Pas de catalogue machine-readable
+
+Le catalogue n'est pas un fichier livré : `score_routing.py` le **dérive** des sources réelles (`skills/*/SKILL.md`, `agents/*.md`, `commands/*.md`) à chaque exécution, par `load_catalog()`. Un `catalog.json` versionné serait une seconde source de vérité : il faudrait le régénérer à chaque ajout, et rien ne prouverait qu'il décrit encore ce que l'hôte lit. `--check` valide les cas contre ce que le dépôt contient maintenant, ce qui est précisément la propriété qu'on veut garder.
+
 ## Lancer
 
 ```bash
