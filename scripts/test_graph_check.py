@@ -153,8 +153,8 @@ class TestStructure(unittest.TestCase):
 class TestKitGraphs(unittest.TestCase):
     """Les graphes livrés dans le kit restent conformes."""
 
-    def test_the_readme_graph_passes(self) -> None:
-        count, found = graph_check.check_file(ROOT / "README.md")
+    def test_the_delivered_graphs_pass(self) -> None:
+        count, found = graph_check.check_file(ROOT / "docs" / "agent-kit" / "graphs.md")
         self.assertGreaterEqual(count, 1)
         self.assertEqual([], found)
 

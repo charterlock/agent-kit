@@ -70,6 +70,7 @@ agent-kit/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
 │       ├── README.md     # documentation livrée : parcours, commandes, limites
 │       ├── skills-map.md # quel skill charger, et qui possède quoi
+│       ├── graphs.md     # les graphes réutilisables : feature-to-docs, tdd-microcycle
 │       ├── examples/     # trois artefacts remplis : carte d'impact, US, graphe
 │       ├── ddd/          # Domain-Driven Design (Eric Evans)
 │       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
@@ -223,13 +224,15 @@ python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --j
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : seize tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (cinq tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (trois tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Le périmètre actuel est **volontairement étroit** : dix-neuf tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (six tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (cinq tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
 Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
 Le run d'orchestration donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. Ce n'est pas un effet nul du skill, c'est un jeu de tâches qui ne le discrimine pas encore ; il doit être durci avant toute conclusion. Détail dans [`evals/runs/2026-11-05-orch-3`](evals/runs/2026-11-05-orch-3/README.md).
 
 Le run d'adhérence donne **15/15 en baseline et 15/15 avec skill** : sous pression (« on livre vendredi », « on corrigera au prochain sprint »), le modèle nu refuse déjà de modifier l'assertion, d'éditer une classe sans filet ou de coder une story vague. Même plafond, même conclusion. Détail dans [`evals/runs/2026-11-05-adh-5`](evals/runs/2026-11-05-adh-5/README.md).
+
+Le run durci du 2026-11-06 prend le problème par l'autre bout : trois tâches (`adh-06`, `orch-04`, `orch-05`) écrites pour faire **échouer** la baseline, parce qu'elle y invente ce que l'humain n'a pas fourni — des critères d'acceptation, un cap, une cible — là où le skill suspend. Le score passe de **4–6/14 à 12–14/14 (+8)** selon le juge, avec `opencode-go/deepseek-v4.1-flash` comme modèle testé et deux juges distincts (`deepseek-v4-pro`, `claude-haiku-5-5`). C'est le premier signal d'effet du kit, et il reste étroit : trois tâches sélectionnées, des juges qui divergent sur cinq verdicts, des complétions avec skill plus longues. Détail dans [`evals/runs/2026-11-06-effect-hardened`](evals/runs/2026-11-06-effect-hardened/README.md).
 
 ## État des livres
 
@@ -334,75 +337,7 @@ Flux de découverte, en amont de la livraison : `/discover <outcome|récits>` �
 
 Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs` → validation PO.
 
-Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle.
-
-```graph
-graph: feature-to-docs
-cap: livrer une fonctionnalité validée par le PO, du cap au diff documenté
-start: impact-map
-
-node impact-map
-  does: transformer le cap en carte d'impact
-  check: none
-  gate: human:PO
-  sees: mesures, acteurs, impacts, livrables
-  pass: backlog
-  fail: stop:rejected
-
-node backlog
-  does: découper en capacités et en US du prochain cycle
-  check: none
-  gate: human:PO
-  sees: capacités, epic-placeholders, US du prochain cycle
-  pass: refine-us
-  fail: stop:rejected
-
-node refine-us
-  does: préparer la porte de readiness
-  check: none
-  gate: human:PO
-  sees: critères d'acceptation, hypothèses, verdict PRÊTE ou PAS PRÊTE
-  pass: tdd-pair
-  fail: stop:not-ready
-
-node tdd-pair
-  does: écrire un test rouge, puis le code qui le fait passer
-  check: `pytest`
-  gate: auto
-  max: 10
-  pass: code-reviewer
-  fail: tdd-pair
-
-node code-reviewer
-  does: relire le diff, un catalogue à la fois
-  check: none
-  gate: human:dev
-  sees: findings classés par sévérité, avec fichier et ligne
-  pass: sync-docs
-  fail: tdd-pair
-
-node sync-docs
-  does: réécrire les docs que le diff invalide
-  check: none
-  gate: human:PO
-  sees: le diff documentaire
-  pass: stop:done
-  fail: suspend:docs-conflict
-
-stop done
-  event: `pytest` passe et la PR est fusionnée
-
-stop rejected
-  event: human:PO a refusé le cap ou le backlog
-
-stop not-ready
-  event: human:PO a rendu le verdict PAS PRÊTE
-
-suspend docs-conflict
-  asks: la mise à jour documentaire contredit-elle une décision du PO ?
-  owner: PO
-  resume: sync-docs
-```
+Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md`, avec `tdd-microcycle` — le détail du nœud `tdd-pair`, une porte et une frontière d'écriture par phase.
 
 Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `code-reviewer` → `/sync-docs`.
 

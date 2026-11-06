@@ -35,6 +35,8 @@ Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à constr
 
 Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`.
 
+Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) réunissent `feature-to-docs` (le parcours ci-dessus) et `tdd-microcycle` (la boucle interne de `tdd-pair`).
+
 ## Les commandes
 
 | Commande | Ce qu'elle produit |
@@ -54,7 +56,7 @@ Chaque étape produit une **proposition** ou un **constat**, pas une décision :
 | Agent | Mode | Rôle |
 |---|---|---|
 | `domain-modeler` | primary | Modélise le domaine et tranche les frontières : agrégat, contexte, coût du choix, test qui le prouve |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, et montre le rouge avant tout code de production |
+| `tdd-pair` | primary | Conduit la boucle rouge/vert/refactor du graphe `tdd-microcycle` (une porte par phase), un test à la fois, et montre le rouge avant tout code de production |
 | `loop-engineer` | primary | Transforme un cap en graphe d'orchestration vérifiable ; rend une proposition, jamais un arrêt décidé par le modèle |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, et classe les findings par sévérité avec fichier et ligne |
 
