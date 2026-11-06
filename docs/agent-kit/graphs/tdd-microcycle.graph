@@ -1,0 +1,38 @@
+graph: tdd-microcycle
+version: 1
+cap: rendre vert un scénario ou un finding à la fois, chaque phase vérifiée par sa propre porte et bornée
+inputs: scenario, test-command, test-path, src-path
+outputs: test, red, green, files
+start: red
+
+node red
+  does: écrire le test de ${scenario}, le voir échouer sur une assertion, ne toucher que ${test-path}
+  check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^${test-path}')"`
+  gate: auto
+  max: 3
+  pass: green
+  fail: suspend:test-design
+
+node green
+  does: écrire dans ${src-path} le plus petit code qui fait passer le test
+  check: `${test-command}` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^${src-path}')"`
+  gate: auto
+  max: 5
+  pass: refactor
+  fail: green
+
+node refactor
+  does: retirer la duplication introduite ; la suite reste verte
+  check: `${test-command}`
+  gate: auto
+  max: 5
+  pass: stop:done
+  fail: refactor
+
+stop done
+  event: `${test-command}` passe et la Test List de ${scenario} est vide
+
+suspend test-design
+  asks: quel comportement observable le test doit-il figer, et la couture est-elle choisie ?
+  owner: dev
+  resume: red

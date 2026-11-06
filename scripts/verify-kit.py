@@ -77,7 +77,7 @@ EXPECTED_SKILLS = {
 # reste disponible pour un skill repris tel quel.
 IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
-EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "loop-engineer", "tdd-pair"}
+EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "loop-engineer", "tdd-pair", "tdd-worker"}
 EXPECTED_COMMANDS = {
     "backlog",
     "discover",
@@ -91,7 +91,7 @@ EXPECTED_COMMANDS = {
 }
 # Dossiers livrés sous `docs/agent-kit/` qui ne sont pas des digests de livre :
 # ils n'ont ni `00-index.md` de pagination ni source à déclarer.
-DOC_FOLDERS_WITHOUT_BOOK = {"examples"}
+DOC_FOLDERS_WITHOUT_BOOK = {"examples", "graphs"}
 
 EXPECTED_BOOKS = {
     "architecture-practice",
@@ -637,14 +637,19 @@ def check_graphs(r: Report, root: Path) -> None:
     except ImportError:  # pragma: no cover — le vérificateur vit à côté
         problems.append("[graphes] graph_check.py introuvable")
     else:
+        registry_paths = graph_check.default_graph_paths(root)
+        registry, registry_problems = graph_check.load_registry(registry_paths)
+        problems.extend(f"[graphes] {problem}" for problem in registry_problems)
+        total = len(registry)
+        known = {path.resolve() for path in registry_paths}
         paths = source_files(root) + [
             root / "README.md",
             *sorted((root / DOCS_ROOT).rglob("*.md")),
         ]
         for path in dict.fromkeys(paths):
-            if not path.is_file():
+            if not path.is_file() or path.resolve() in known:
                 continue
-            count, found = graph_check.check_file(path)
+            count, found = graph_check.check_file(path, registry)
             total += count
             problems.extend(
                 f"[graphes] {path.relative_to(root)} : {problem}" for problem in found

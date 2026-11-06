@@ -7,11 +7,20 @@ vérification exécutable (ou un humain qui regarde), chaque arrêt est un
 bornée. Ce script refuse les graphes qui n'ont pas ces propriétés ; il ne lance
 aucun nœud, n'appelle aucun modèle et ne produit aucun état.
 
+Depuis la version « composition », un graphe peut appeler un sous-graphe
+versionné avec `uses: nom@version`. L'appel déclare ses entrées (`with`), lie
+ses sorties (`out`) et borne sa profondeur (`max-depth`). Le sous-graphe est un
+contrat : un seul arrêt, au moins une porte exécutable, pas de porte propre sur
+le nœud d'appel, pas de cycle d'appels.
+
 Le format est un bloc Markdown :
 
     ```graph
     graph: nom
+    version: 1
     cap: à quoi sert la chaîne
+    inputs: a, b
+    outputs: resultat
     start: premier-noeud
 
     node premier-noeud
@@ -23,6 +32,14 @@ Le format est un bloc Markdown :
       pass: noeud-suivant
       fail: stop:rejete
 
+    node appel
+      uses: tdd-microcycle@1
+      with: scenario=S1, test-command=`pytest -q`
+      out: preuve
+      max: 3
+      pass: noeud-suivant
+      fail: suspend:bloque
+
     stop fini
       event: `commande` et `autre-commande`
       after: dernier-noeud
@@ -33,8 +50,12 @@ Le format est un bloc Markdown :
       resume: noeud-a-reprendre
     ```
 
+Un fichier `.graph` contient le même contenu sans les clôtures Markdown. Le
+registre par défaut est `docs/agent-kit/graphs/*.graph`.
+
 Usage :
     python3 scripts/graph_check.py README.md skills/agent-harness/SKILL.md
+    python3 scripts/graph_check.py --registry docs/agent-kit/graphs docs/agent-kit/graphs.md
     python3 scripts/graph_check.py --quiet README.md
 
 Code de sortie : 0 si tous les blocs sont conformes, 1 sinon.
@@ -49,15 +70,38 @@ from pathlib import Path
 
 BLOCK = re.compile(r"```graph\n(.*?)```", re.S)
 HEADER = re.compile(r"^(node|stop|suspend)\s+([A-Za-z0-9_.-]+)\s*$")
-TOP = re.compile(r"^([a-z]+):\s*(.*)$")
-FIELD = re.compile(r"^ {2}([a-z]+):\s*(.*)$")
+TOP = re.compile(r"^([a-z][a-z-]*):\s*(.*)$")
+FIELD = re.compile(r"^ {2}([a-z][a-z-]*):\s*(.*)$")
 TARGET = re.compile(r"^(?:(stop|suspend):)?([A-Za-z0-9_.-]+)$")
 COMMAND = re.compile(r"`([^`]+)`")
+USES = re.compile(r"^([a-z0-9][a-z0-9-]*)@(\d+)$")
+PARAM_KEY = re.compile(r"^[a-z][a-z0-9-]*$")
 
 REQUIRED_HEADER = ("graph", "cap")
 REQUIRED_NODE_FIELDS = ("does", "check", "gate", "pass", "fail")
+CALL_NODE_FIELDS = ("uses", "pass", "fail")
 STOP_FIELDS = ("event",)
 SUSPEND_FIELDS = ("asks", "owner", "resume")
+KNOWN_HEADER = {"graph", "cap", "start", "version", "inputs", "outputs"}
+KNOWN_NODE = {
+    "does",
+    "check",
+    "gate",
+    "sees",
+    "max",
+    "pass",
+    "fail",
+    "uses",
+    "with",
+    "out",
+    "max-depth",
+}
+KNOWN_STOP = {"event", "after"}
+KNOWN_SUSPEND = {"asks", "owner", "resume"}
+MAX_DEPTH = 8
+
+ROOT = Path(__file__).resolve().parent.parent
+GRAPHS_DIR = ROOT / "docs" / "agent-kit" / "graphs"
 
 
 def _targets(value: str) -> list[str]:
@@ -82,6 +126,59 @@ def _resolve(graph: dict, target: str) -> tuple[str, str] | None:
     if name in graph["suspends"]:
         return ("suspend", name)
     return None
+
+
+def _split_top_level(value: str, sep: str = ",") -> list[str]:
+    """Découpe sur `sep` hors des backticks : une commande peut contenir une virgule."""
+    parts: list[str] = []
+    buffer: list[str] = []
+    in_command = False
+    for char in value:
+        if char == "`":
+            in_command = not in_command
+        if char == sep and not in_command:
+            parts.append("".join(buffer).strip())
+            buffer = []
+            continue
+        buffer.append(char)
+    parts.append("".join(buffer).strip())
+    return [part for part in parts if part]
+
+
+def _parse_list(value: str) -> list[str]:
+    """Une liste `a, b, c` ; les espaces sont ignorés."""
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
+def _parse_with(value: str) -> tuple[dict[str, str], list[str]]:
+    """`clé=valeur, clé=`commande`` → dictionnaire, problèmes de forme."""
+    params: dict[str, str] = {}
+    problems: list[str] = []
+    for part in _split_top_level(value):
+        if "=" not in part:
+            problems.append(f"paramètre sans « = » : {part!r}")
+            continue
+        key, raw = part.split("=", 1)
+        key, raw = key.strip(), raw.strip()
+        if not PARAM_KEY.match(key):
+            problems.append(f"clé de paramètre invalide : {key!r}")
+            continue
+        if not raw:
+            problems.append(f"paramètre « {key} » vide")
+            continue
+        if key in params:
+            problems.append(f"paramètre « {key} » déclaré deux fois")
+            continue
+        params[key] = raw
+    return params, problems
+
+
+def _parse_uses(value: str) -> tuple[str, int] | None:
+    """`nom@version` → (nom, version), ou None."""
+    match = USES.match(value.strip())
+    if not match:
+        return None
+    return match.group(1), int(match.group(2))
 
 
 def parse(text: str) -> tuple[dict, list[str]]:
@@ -129,7 +226,7 @@ def parse(text: str) -> tuple[dict, list[str]]:
             continue
 
         top_match = TOP.match(line)
-        if top_match and (current is None or top_match.group(1) in ("graph", "cap", "start")):
+        if top_match and current is None:
             key, value = top_match.groups()
             header[key] = value.strip()
             continue
@@ -203,7 +300,71 @@ def _reachable(graph: dict, start: str) -> set[str]:
     return seen
 
 
-def check(graph: dict) -> list[str]:
+def _has_executable(graph: dict, registry: dict | None, seen: set | None = None) -> bool:
+    """Une porte exécutable, directement ou dans un sous-graphe appelé."""
+    seen = seen or set()
+    for node in graph["nodes"].values():
+        if node.get("gate") == "auto" and COMMAND.search(node.get("check", "")):
+            return True
+        uses = _parse_uses(node.get("uses", ""))
+        if uses and registry and uses in registry and uses not in seen:
+            if _has_executable(registry[uses], registry, seen | {uses}):
+                return True
+    return False
+
+
+def _node_is_executable(node: dict, registry: dict | None) -> bool:
+    if node.get("gate") == "auto" and COMMAND.search(node.get("check", "")):
+        return True
+    uses = _parse_uses(node.get("uses", ""))
+    if uses and registry and uses in registry:
+        return _has_executable(registry[uses], registry, {uses})
+    return False
+
+
+def _depth(key: tuple[str, int], registry: dict, seen: set | None = None) -> int:
+    """Profondeur d'appel sous ce sous-graphe (0 s'il n'appelle personne)."""
+    seen = seen or set()
+    if key in seen:
+        return MAX_DEPTH + 1
+    graph = registry.get(key)
+    if not graph:
+        return 0
+    depth = 0
+    for node in graph["nodes"].values():
+        uses = _parse_uses(node.get("uses", ""))
+        if uses and uses in registry:
+            depth = max(depth, 1 + _depth(uses, registry, seen | {key}))
+    return depth
+
+
+def _registry_cycles(registry: dict) -> list[str]:
+    """Refuse les cycles d'appels : un sous-graphe ne peut pas se rappeler lui-même."""
+    problems: list[str] = []
+    state: dict[tuple[str, int], int] = {}
+
+    def visit(key: tuple[str, int], stack: list[tuple[str, int]]) -> None:
+        state[key] = 1
+        for node in registry[key]["nodes"].values():
+            uses = _parse_uses(node.get("uses", ""))
+            if not uses or uses not in registry:
+                continue
+            if state.get(uses) == 1:
+                start = stack.index(uses)
+                cycle = stack[start:] + [uses]
+                rendered = " → ".join(f"{name}@{version}" for name, version in cycle)
+                problems.append(f"cycle d'appels : {rendered}")
+            elif state.get(uses, 0) == 0:
+                visit(uses, stack + [uses])
+        state[key] = 2
+
+    for key in registry:
+        if state.get(key, 0) == 0:
+            visit(key, [key])
+    return problems
+
+
+def check(graph: dict, registry: dict | None = None, callable_graph: bool = False) -> list[str]:
     """Vérifie les propriétés du graphe ; rend les problèmes, jamais un verdict."""
     problems: list[str] = []
     header, nodes, stops, suspends = (
@@ -216,6 +377,28 @@ def check(graph: dict) -> list[str]:
     for key in REQUIRED_HEADER:
         if not header.get(key):
             problems.append(f"en-tête : « {key} » absent")
+
+    for key in sorted(set(header) - KNOWN_HEADER):
+        problems.append(f"en-tête : champ inconnu « {key} »")
+
+    version = header.get("version")
+    if version is not None and not version.isdigit():
+        problems.append(f"en-tête : « version: {version} » n'est pas un entier")
+
+    inputs = _parse_list(header.get("inputs", ""))
+    outputs = _parse_list(header.get("outputs", ""))
+    for label, names in (("inputs", inputs), ("outputs", outputs)):
+        duplicates = {name for name in names if names.count(name) > 1}
+        for name in sorted(duplicates):
+            problems.append(f"en-tête : « {label} » déclare deux fois « {name} »")
+
+    if callable_graph:
+        if not version or not version.isdigit():
+            problems.append("un sous-graphe appelé doit déclarer une « version » entière")
+        if len(stops) != 1:
+            problems.append("un sous-graphe appelé doit avoir exactement un arrêt")
+        if not _has_executable(graph, registry or {}):
+            problems.append("un sous-graphe appelé doit avoir au moins une porte exécutable")
 
     names = list(nodes) + list(stops) + list(suspends)
     for name in sorted({name for name in names if names.count(name) > 1}):
@@ -231,27 +414,91 @@ def check(graph: dict) -> list[str]:
         problems.append(f"« start: {start} » ne désigne aucun nœud")
 
     for name, node in nodes.items():
-        for field in REQUIRED_NODE_FIELDS:
-            if not node.get(field):
-                problems.append(f"nœud « {name} » : champ « {field} » absent")
-
-        gate = node.get("gate", "")
-        check_value = node.get("check", "")
-        commands = COMMAND.findall(check_value)
-
-        if gate == "auto":
-            if not commands:
+        for field in sorted(set(node) - KNOWN_NODE):
+            problems.append(f"nœud « {name} » : champ inconnu « {field} »")
+        uses = node.get("uses")
+        if uses:
+            for field in CALL_NODE_FIELDS:
+                if not node.get(field):
+                    problems.append(f"nœud « {name} » : champ « {field} » absent")
+            for forbidden in ("check", "gate", "sees"):
+                if node.get(forbidden):
+                    problems.append(
+                        f"nœud « {name} » : un nœud d'appel n'a pas de porte propre "
+                        f"(champ « {forbidden} » interdit ; la porte est celle du sous-graphe)"
+                    )
+            key = _parse_uses(uses)
+            if key is None:
                 problems.append(
-                    f"nœud « {name} » : gate auto sans commande backtickée dans « check » "
-                    f"(le modèle ne peut pas être sa propre porte)"
+                    f"nœud « {name} » : « uses: {uses} » doit être de la forme « nom@version »"
                 )
-        elif gate.startswith("human:"):
-            if not gate.removeprefix("human:").strip():
-                problems.append(f"nœud « {name} » : gate human: sans rôle")
-            if not node.get("sees"):
-                problems.append(f"nœud « {name} » : gate humaine sans champ « sees »")
-        elif gate:
-            problems.append(f"nœud « {name} » : gate « {gate} » inconnue (auto | human:rôle)")
+            elif registry is None or key not in registry:
+                problems.append(f"nœud « {name} » : sous-graphe « {uses} » introuvable")
+            else:
+                subgraph = registry[key]
+                sub_inputs = set(_parse_list(subgraph["header"].get("inputs", "")))
+                sub_outputs = set(_parse_list(subgraph["header"].get("outputs", "")))
+                params, param_problems = _parse_with(node.get("with", ""))
+                for problem in param_problems:
+                    problems.append(f"nœud « {name} » : {problem}")
+                missing = sorted(sub_inputs - set(params))
+                extra = sorted(set(params) - sub_inputs)
+                if missing:
+                    problems.append(
+                        f"nœud « {name} » : entrée(s) manquante(s) pour « {uses} » : "
+                        + ", ".join(missing)
+                    )
+                if extra:
+                    problems.append(
+                        f"nœud « {name} » : entrée(s) inconnue(s) pour « {uses} » : "
+                        + ", ".join(extra)
+                    )
+                out = node.get("out")
+                if sub_outputs and not out:
+                    problems.append(
+                        f"nœud « {name} » : sortie non liée (champ « out » absent)"
+                    )
+                if out and not sub_outputs:
+                    problems.append(
+                        f"nœud « {name} » : « out: {out} » sans sortie déclarée par « {uses} »"
+                    )
+                if out and not PARAM_KEY.match(out):
+                    problems.append(f"nœud « {name} » : « out: {out} » n'est pas un nom valide")
+                max_depth = node.get("max-depth", str(MAX_DEPTH))
+                if not max_depth.isdigit() or not 1 <= int(max_depth) <= MAX_DEPTH:
+                    problems.append(
+                        f"nœud « {name} » : « max-depth: {max_depth} » doit être un entier "
+                        f"entre 1 et {MAX_DEPTH}"
+                    )
+                else:
+                    required_depth = 1 + _depth(key, registry)
+                    if required_depth > int(max_depth):
+                        problems.append(
+                            f"nœud « {name} » : « max-depth: {max_depth} » trop petit "
+                            f"pour une profondeur de {required_depth}"
+                        )
+        else:
+            for field in REQUIRED_NODE_FIELDS:
+                if not node.get(field):
+                    problems.append(f"nœud « {name} » : champ « {field} » absent")
+
+            gate = node.get("gate", "")
+            check_value = node.get("check", "")
+            commands = COMMAND.findall(check_value)
+
+            if gate == "auto":
+                if not commands:
+                    problems.append(
+                        f"nœud « {name} » : gate auto sans commande backtickée dans « check » "
+                        f"(le modèle ne peut pas être sa propre porte)"
+                    )
+            elif gate.startswith("human:"):
+                if not gate.removeprefix("human:").strip():
+                    problems.append(f"nœud « {name} » : gate human: sans rôle")
+                if not node.get("sees"):
+                    problems.append(f"nœud « {name} » : gate humaine sans champ « sees »")
+            elif gate:
+                problems.append(f"nœud « {name} » : gate « {gate} » inconnue (auto | human:rôle)")
 
         for field in ("pass", "fail"):
             for target in _targets(node.get(field, "")):
@@ -263,6 +510,8 @@ def check(graph: dict) -> list[str]:
             problems.append(f"nœud « {name} » : « max: {max_value} » n'est pas un entier")
 
     for name, stop in stops.items():
+        for field in sorted(set(stop) - KNOWN_STOP):
+            problems.append(f"arrêt « {name} » : champ inconnu « {field} »")
         for field in STOP_FIELDS:
             if not stop.get(field):
                 problems.append(f"arrêt « {name} » : champ « {field} » absent")
@@ -276,6 +525,8 @@ def check(graph: dict) -> list[str]:
             problems.append(f"arrêt « {name} » : « after: {stop['after']} » ne désigne rien")
 
     for name, suspend in suspends.items():
+        for field in sorted(set(suspend) - KNOWN_SUSPEND):
+            problems.append(f"suspension « {name} » : champ inconnu « {field} »")
         for field in SUSPEND_FIELDS:
             if not suspend.get(field):
                 problems.append(f"suspension « {name} » : champ « {field} » absent")
@@ -291,8 +542,7 @@ def check(graph: dict) -> list[str]:
         auto = [
             name
             for name in component
-            if graph["nodes"][name].get("gate") == "auto"
-            and COMMAND.search(graph["nodes"][name].get("check", ""))
+            if _node_is_executable(graph["nodes"][name], registry)
         ]
         if not auto:
             problems.append(
@@ -321,43 +571,137 @@ def blocks(text: str) -> list[str]:
     return BLOCK.findall(text)
 
 
-def check_text(text: str) -> list[str]:
+def _file_blocks(path: Path) -> list[str]:
+    """Un `.graph` est un bloc nu ; un `.md` porte ses blocs clôturés."""
+    text = path.read_text(encoding="utf-8")
+    if path.suffix == ".graph":
+        return [text]
+    return BLOCK.findall(text)
+
+
+def _report(name: str, syntax: list[str], problems: list[str]) -> list[str]:
+    return [f"[{name}] {problem}" for problem in syntax + problems]
+
+
+def check_text(text: str, registry: dict | None = None) -> list[str]:
     """Vérifie tous les blocs ```graph d'un texte ; rend les problèmes numérotés."""
+    if registry is None:
+        registry, _ = load_registry(default_graph_paths())
     problems: list[str] = []
     for position, block in enumerate(blocks(text), 1):
         graph, syntax = parse(block)
         name = graph["header"].get("graph", f"bloc {position}")
-        for problem in syntax + check(graph):
-            problems.append(f"[{name}] {problem}")
+        problems.extend(_report(name, syntax, check(graph, registry)))
     return problems
 
 
-def check_file(path: Path) -> tuple[int, list[str]]:
-    """(nombre de blocs, problèmes) pour un fichier Markdown."""
-    text = path.read_text(encoding="utf-8")
-    found = blocks(text)
-    return len(found), check_text(text)
+def check_file(path: Path, registry: dict | None = None) -> tuple[int, list[str]]:
+    """(nombre de blocs, problèmes) pour un fichier Markdown ou `.graph`."""
+    if registry is None:
+        registry, _ = load_registry(default_graph_paths())
+    found = _file_blocks(path)
+    problems: list[str] = []
+    for position, block in enumerate(found, 1):
+        graph, syntax = parse(block)
+        name = graph["header"].get("graph", f"bloc {position}")
+        problems.extend(_report(name, syntax, check(graph, registry)))
+    return len(found), problems
+
+
+def default_graph_paths(root: Path = ROOT) -> list[Path]:
+    """Le registre livré : un fichier `.graph` par sous-graphe."""
+    return sorted((root / "docs" / "agent-kit" / "graphs").glob("*.graph"))
+
+
+def _blocks_from_text(text: str) -> list[str]:
+    return BLOCK.findall(text) if "```graph" in text else [text]
+
+
+def load_registry_text(texts: list[str]) -> tuple[dict, list[str]]:
+    """Construit un registre à partir de textes de graphes ; rend (registre, problèmes)."""
+    registry: dict[tuple[str, int], dict] = {}
+    problems: list[str] = []
+    for text in texts:
+        for block in _blocks_from_text(text):
+            graph, syntax = parse(block)
+            name = graph["header"].get("graph", "<sans nom>")
+            problems.extend(_report(name, syntax, []))
+            graph_id = graph["header"].get("graph")
+            version = graph["header"].get("version")
+            if not graph_id:
+                problems.append("[registre] graphe sans « graph »")
+                continue
+            if not version or not version.isdigit():
+                problems.append(f"[{graph_id}] « version » absente ou non entière")
+                continue
+            key = (graph_id, int(version))
+            if key in registry:
+                problems.append(f"[{graph_id}@{version}] déclaré deux fois")
+                continue
+            registry[key] = graph
+
+    for key, graph in registry.items():
+        graph_id, version = key
+        for problem in check(graph, registry, callable_graph=True):
+            problems.append(f"[{graph_id}@{version}] {problem}")
+    problems.extend(f"[registre] {problem}" for problem in _registry_cycles(registry))
+    return registry, problems
+
+
+def load_registry(paths: list[Path]) -> tuple[dict, list[str]]:
+    """Lit les fichiers du registre ; rend (registre, problèmes)."""
+    texts: list[str] = []
+    problems: list[str] = []
+    for path in paths:
+        if not path.is_file():
+            problems.append(f"{path} : fichier de registre absent")
+            continue
+        texts.append(path.read_text(encoding="utf-8"))
+    registry, found = load_registry_text(texts)
+    return registry, problems + found
+
+
+def check_paths(
+    paths: list[Path], registry_paths: list[Path] | None = None
+) -> tuple[int, list[str]]:
+    """Vérifie un ensemble de fichiers avec un registre unique ; rend (blocs, problèmes)."""
+    registry_paths = list(registry_paths if registry_paths is not None else default_graph_paths())
+    registry, problems = load_registry(registry_paths)
+    known = {path.resolve() for path in registry_paths}
+    total = len(registry)
+    for path in paths:
+        if path.resolve() in known:
+            continue
+        count, found = check_file(path, registry)
+        total += count
+        problems.extend(f"{path} : {problem}" for problem in found)
+    return total, problems
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Vérifie des graphes d'orchestration.")
-    parser.add_argument("paths", nargs="+", help="fichiers Markdown contenant un bloc ```graph")
+    parser.add_argument("paths", nargs="+", help="fichiers Markdown ou `.graph` à vérifier")
+    parser.add_argument(
+        "--registry",
+        action="append",
+        default=None,
+        help="fichier ou dossier du registre (défaut : docs/agent-kit/graphs)",
+    )
     parser.add_argument("--quiet", action="store_true", help="n'affiche que les problèmes")
     args = parser.parse_args(argv)
 
-    total = 0
-    problems: list[str] = []
-    for raw in args.paths:
+    registry_paths: list[Path] = []
+    for raw in args.registry or []:
         path = Path(raw)
-        if not path.is_file():
-            problems.append(f"{path} : fichier absent")
-            continue
-        count, found = check_file(path)
-        total += count
-        if count == 0:
-            problems.append(f"{path} : aucun bloc ```graph")
-        problems.extend(f"{path} : {problem}" for problem in found)
+        if path.is_dir():
+            registry_paths.extend(sorted(path.glob("*.graph")))
+        else:
+            registry_paths.append(path)
 
+    total, problems = check_paths(
+        [Path(raw) for raw in args.paths],
+        registry_paths or default_graph_paths(),
+    )
     if problems:
         print("\n".join(problems))
         print(f"\n{len(problems)} problème(s) — {total} bloc(s) vérifié(s)")

@@ -9,7 +9,7 @@ Le kit ne décide pas à votre place. Il fournit quatre choses :
 - des **commandes** : des étapes nommées qui produisent des hypothèses à valider ;
 - des **digests de livres** : la référence, avec les citations et les pages.
 
-Au total : **32 skills, 4 agents, 9 commandes et 21 digests**.
+Au total : **32 skills, 5 agents, 9 commandes et 21 digests**.
 
 ## Démarrer
 
@@ -35,7 +35,7 @@ Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à constr
 
 Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`.
 
-Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) réunissent `feature-to-docs` (le parcours ci-dessus) et `tdd-microcycle` (la boucle interne de `tdd-pair`).
+Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
 
 ## Les commandes
 
@@ -57,7 +57,8 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 |---|---|---|
 | `domain-modeler` | primary | Modélise le domaine et tranche les frontières : agrégat, contexte, coût du choix, test qui le prouve |
 | `tdd-pair` | primary | Conduit la boucle rouge/vert/refactor du graphe `tdd-microcycle` (une porte par phase), un test à la fois, et montre le rouge avant tout code de production |
-| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration vérifiable ; rend une proposition, jamais un arrêt décidé par le modèle |
+| `tdd-worker` | subagent | Exécute un seul scénario ou un seul finding, et rend la preuve (test, rouge, vert, fichiers) à l'agent appelant |
+| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration vérifiable, compose des sous-graphes versionnés (`uses`) ; rend une proposition, jamais un arrêt décidé par le modèle |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, et classe les findings par sévérité avec fichier et ligne |
 
 Un agent **primary** se sélectionne par son nom ; un **subagent** s'invoque par `@nom`. Un agent qui répond hors de son rôle doit le dire et passer la main.

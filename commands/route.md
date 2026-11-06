@@ -22,7 +22,7 @@ Un routage est un **constat** à valider, pas une décision : c'est une commande
 **Skills complémentaires** : dans l'ordre de chargement, chacun justifié en une ligne. « Aucun » si le principal suffit. Jamais plus de trois au total.
 
 **Rôle** :
-- un **agent** (`domain-modeler`, `tdd-pair`, `code-reviewer`) si la demande porte sur une **décision à trancher ou un rôle à tenir** ;
+- un **agent** (`domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`) si la demande porte sur une **décision à trancher ou un rôle à tenir** ;
 - une **commande** (`/backlog`, `/discover`, `/impact-map`, `/refine-us`, `/start`, `/survey`, `/sync-docs`) si l'étape produit une **hypothèse à valider** par le PO ;
 - « aucun » si un skill suffit.
 

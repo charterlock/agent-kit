@@ -2,9 +2,11 @@
 
 Le kit livre deux graphes : des **contrats**, pas des exemples à recopier. Chacun nomme les nœuds, les portes exécutables, les arrêts et les suspensions d'un parcours. Ils suivent le format du skill `agent-harness` ; le dépôt source les vérifie avec `scripts/graph_check.py` (non livré) — un graphe dont une boucle n'a pas de porte exécutable, dont un arrêt est une appréciation, ou dont une question ouverte n'a pas de décideur, est refusé.
 
+Le micro-cycle TDD est un **sous-graphe versionné** : il vit dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph) et s'appelle avec `uses: tdd-microcycle@1`. Le nœud d'appel ne porte pas sa propre porte : la preuve est celle des phases du sous-graphe, et le contrat d'entrée/sortie est vérifié (`with`, `out`, `max-depth`).
+
 ## 1. `feature-to-docs` — de la feature au diff documenté
 
-Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` est la seule porte exécutable, bornée par `max`.
+Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la seule porte exécutable au sous-graphe `tdd-microcycle@1`, borné par `max`.
 
 ```graph
 graph: feature-to-docs
@@ -36,10 +38,11 @@ node refine-us
   fail: stop:not-ready
 
 node tdd-pair
-  does: écrire un test rouge, puis le code qui le fait passer
-  check: `pytest`
-  gate: auto
-  max: 10
+  does: faire exécuter la boucle TDD par tdd-worker, un scénario à la fois
+  uses: tdd-microcycle@1
+  with: scenario=<US>, test-command=`<commande du projet>`, test-path=<chemin des tests>, src-path=<chemin du code>
+  out: tdd-proof
+  max: 3
   pass: code-reviewer
   fail: tdd-pair
 
@@ -76,6 +79,21 @@ suspend docs-conflict
 
 ## 2. `tdd-microcycle` — la boucle interne de TDD
 
-Le nœud `tdd-pair` ci-dessus est lui-même un graphe : trois phases (`red`, `green`, `refactor`), chacune avec sa porte et sa frontière d'écriture. Il est embarqué dans l'agent `tdd-pair` (section « Le micro-cycle en graphe »), à côté des règles qu'il contractualise — il ne vit qu'à un seul endroit, pour ne pas être recopié en deux exemplaires.
+Le micro-cycle n'est plus recopié dans ce document : il est livré comme sous-graphe du registre, dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph). Trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`.
+
+Un graphe parent l'appelle ainsi :
+
+```text
+node s3
+  does: faire exécuter S3 par tdd-worker
+  uses: tdd-microcycle@1
+  with: scenario=S3, test-command=`pnpm --filter @portail/bff exec vitest run src/review.test.ts -t "S3"`, test-path=src/review.test.ts, src-path=src/
+  out: s3-proof
+  max: 2
+  pass: s4
+  fail: suspend:dev-stuck
+```
+
+Le nœud d'appel n'a ni `check` ni `gate` : la porte est celle du sous-graphe. `with` doit fournir toutes les entrées déclarées par le sous-graphe, `out` lie ses sorties, `max-depth` borne la profondeur d'appel. Un sous-graphe appelé déclare une `version`, exactement un arrêt, et au moins une porte exécutable. Les cycles d'appels sont refusés : un sous-graphe ne se rappelle pas lui-même.
 
 Les commandes de porte (`pytest`, `mutmut`, `git diff`) illustrent des vérifications ; elles ne viennent pas du kit — le runner et les chemins dépendent du projet. Ce qui ne dépend pas du projet, c'est l'inversion de la porte `red` : le rouge est un succès.

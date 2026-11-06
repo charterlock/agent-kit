@@ -267,6 +267,7 @@ class TestSkillsMap(KitFixture):
             "|---|---|---|\n"
             "| `domain-modeler` | primary | |\n"
             "| `tdd-pair` | primary | |\n"
+            "| `tdd-worker` | subagent | |\n"
             "| `code-reviewer` | subagent | |\n",
             encoding="utf-8",
         )

@@ -24,6 +24,7 @@ Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md`
 9. **La porte est elle-même éprouvée.** Une porte qui passe toujours ne vérifie rien (Ammann & Offutt, p. 50 : une défaillance doit être atteinte, infectée, propagée et **révélée**).
 10. **Le graphe est une proposition, pas une décision.** Il se valide avant d'être déroulé, comme une carte d'impact ou un backlog.
 11. **Un nœud qui produit du code a pour porte un test qui a échoué avant lui.** Sans ce test, sa porte est une relecture, pas une preuve. Le test s'écrit avec `outside-in-tdd` avant la première ligne de production.
+12. **Une porte déjà verte à l'entrée ne peut pas prouver le nœud.** Un nœud qui corrige un comportement entre par un test rouge — un test qui échoue sur le code d'avant le correctif ; un nœud qui corrige une structure entre par un refactoring sous filet. Si le `check` est satisfait avant le nœud, il ne distingue pas « corrigé » de « rien fait ».
 
 ## 2. Intention et méta-intention
 
@@ -102,6 +103,41 @@ suspend no-repro
 | `stop.event` | l'événement d'arrêt | jugement au lieu d'une commande ou d'un `human:` |
 | `suspend.asks` | la question ouverte | pas une question, ou pas de `owner` |
 
+## 4 bis. Composer : embed ou call
+
+Un graphe peut appeler un sous-graphe versionné. La distinction est celle de BPMN : un **embedded subprocess** partage l'identité et la portée du parent ; un **call activity** crée une instance séparée, avec son état, sa version et ses propres portes.
+
+| Le sous-graphe… | Forme |
+|---|---|
+| a son propre cycle de vie, sa propre suspension, sa propre version | **call** (`uses: nom@version`) |
+| est une simple abréviation de contrôle, sans état propre | embed, ou pas de nœud |
+| est réutilisé par plusieurs graphes | **call versionné** |
+| n'a aucune porte exécutable propre | refuser |
+
+Le contrat d'appel :
+
+```text
+node s3
+  does: faire exécuter S3 par tdd-worker
+  uses: tdd-microcycle@1
+  with: scenario=S3, test-command=`pytest -q -k S3`, test-path=tests/, src-path=src/
+  out: s3-proof
+  max: 2
+  max-depth: 2
+  pass: s4
+  fail: suspend:dev-stuck
+```
+
+1. `uses` est de la forme `nom@version` ; le registre `docs/agent-kit/graphs/` résout la version.
+2. `with` fournit toutes les entrées déclarées par le sous-graphe, et rien d'autre.
+3. `out` lie les sorties ; il est requis dès que le sous-graphe en déclare.
+4. Le nœud d'appel n'a **ni `check`, ni `gate`, ni `sees`** : la porte est celle du sous-graphe. Deux portes peuvent se contredire.
+5. Le sous-graphe a **exactement un `stop`**, **au moins une porte exécutable** et une `version`.
+6. `max-depth` borne la profondeur ; un cycle d'appels est refusé.
+7. L'hôte préfixe les suspensions de l'enfant (`s3.test-design`), mappe son échec sur `fail` et conserve son histoire comme preuve.
+
+Le call ne rend pas le sous-graphe plus honnête : si sa porte `red` est faible, l'appel hérite de la faiblesse. La preuve externe reste le rejeu du test sur le code d'avant le correctif.
+
 ## 5. Les six portes
 
 1. **La vérification exécutable** — `check`. Elle répond oui ou non par son code de sortie.
@@ -145,6 +181,7 @@ La demande :
 | Un nœud « faire toute la feature » | porte incapable de nommer ce qu'elle vérifie | découper |
 | Un cap absent ou reformulé par l'agent | méta-intention usurpée | suspendre |
 | Une porte qui n'a jamais échoué | elle ne prouve rien | la dégrader volontairement, vérifier qu'elle rougit |
+| Une porte verte avant et après le nœud | elle ne prouve pas le nœud | exiger un rouge à l'entrée, ou une porte qui échoue avant le correctif |
 
 ## 8. Checklist de revue
 
@@ -156,6 +193,9 @@ La demande :
 - [ ] Chaque question ouverte a une suspension, un `owner` et un `resume`.
 - [ ] Chaque boucle a un `max` et une porte qui peut échouer.
 - [ ] Un nœud qui produit du code a un test écrit avant lui, rouge pour la bonne raison.
+- [ ] Une arête `fail` ne renvoie pas vers un nœud dont la porte est déjà verte à l'entrée.
+- [ ] Un sous-graphe appelé est versionné, avec un seul arrêt et au moins une porte exécutable.
+- [ ] Un nœud d'appel ne porte ni `check`, ni `gate`, ni `sees` ; ses entrées et sorties sont liées.
 - [ ] Deux échecs identiques ont une sortie prévue.
 - [ ] Aucune arête ne dépend d'une auto-évaluation.
 - [ ] Le graphe passe `python3 scripts/graph_check.py` (dépôt du kit), ou chaque item ci-dessus est vérifié à la main.
@@ -168,9 +208,13 @@ La demande :
 | « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
 | « Pas de test, on verra en recette » | Refuser : la porte est le test. Sans porte, le harnais n'existe pas. |
 | « On écrira le test après, il suffit qu'il passe » | Refuser : un test écrit après le code ne prouve pas que le code fait ce qu'il faut. La porte précède ce qu'elle vérifie. |
+| « Corrige les findings, la suite est déjà verte » | Refuser : un test qui n'a jamais échoué ne prouve pas le correctif. Rouge d'abord pour un comportement, refactoring sous filet pour une structure. |
 | « Le modèle peut vérifier son propre travail » | Refuser : il produirait le même jugement que sa production. Une porte est extérieure. |
 | « Fais-moi un graphe pour tout le projet » | Refuser : un graphe par cap, pas un graphe pour l'entreprise. |
 | « Ajoute un nœud qui décide si l'étape est bonne » | Refuser : c'est une auto-évaluation avec un nom de nœud. |
+| « Copie le sous-graphe dans le parent » | Refuser : un sous-graphe réutilisable est un call versionné, pas une copie. |
+| « Appelle un sous-graphe sans version » | Refuser : `uses` exige `nom@version` ; sinon le parent change sous ses pieds. |
+| « Ajoute une porte sur le nœud d'appel » | Refuser : la porte est celle du sous-graphe ; deux portes peuvent se contredire. |
 | « On suspendra plus tard » | Refuser : une question ouverte non suspendue sera tranchée par défaut, par l'agent. |
 | « Le cap, tu peux le déduire du code » | Refuser : le code dit le quoi, pas le pourquoi. Suspendre. |
 
@@ -178,6 +222,7 @@ La demande :
 
 1. **Le cap** — reformulé en une phrase, avec sa provenance (qui l'a donné).
 2. **Le graphe** — un bloc ```` ```graph ```` complet, conforme à la checklist de la section 8.
-3. **Les portes** — une ligne par nœud : ce qui le vérifie, et qui décide de continuer.
-4. **Ce qui reste ouvert** — les suspensions, avec leur question et leur décideur.
-5. **Ce que le graphe ne prouve pas** — la ou les propriétés qu'aucune porte ne couvre.
+3. **Les portes** — une ligne par nœud : ce qui le vérifie, et qui décide de continuer. Pour un nœud d'appel, la porte est celle du sous-graphe.
+4. **La composition** — les sous-graphes appelés (`nom@version`), les entrées fournies, les sorties liées ; « aucun » si le graphe est plat.
+5. **Ce qui reste ouvert** — les suspensions, avec leur question et leur décideur.
+6. **Ce que le graphe ne prouve pas** — la ou les propriétés qu'aucune porte ne couvre.

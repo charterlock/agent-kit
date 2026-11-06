@@ -168,3 +168,176 @@ class TestKitGraphs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+MICRO = """\
+graph: micro
+version: 1
+cap: un cycle borné pour un scénario
+inputs: scenario, test-command
+outputs: proof
+start: red
+
+node red
+  does: écrire le test du scénario
+  check: `test-command`
+  gate: auto
+  max: 3
+  pass: green
+  fail: suspend:blocked
+
+node green
+  does: écrire le code qui fait passer le test
+  check: `test-command`
+  gate: auto
+  max: 5
+  pass: stop:done
+  fail: green
+
+stop done
+  event: `test-command` passe
+
+suspend blocked
+  asks: le scénario est-il clair ?
+  owner: dev
+  resume: red
+"""
+
+CALLER = """\
+```graph
+graph: caller
+cap: appeler un sous-graphe borné
+start: call
+
+node call
+  uses: micro@1
+  with: scenario=S1, test-command=`pytest -q`
+  out: proof
+  max: 2
+  pass: stop:done
+  fail: stop:done
+
+stop done
+  event: `pytest -q` passe
+```
+"""
+
+
+def micro_registry() -> dict:
+    registry, found = graph_check.load_registry_text([MICRO])
+    assert found == [], found
+    return registry
+
+
+class TestComposition(unittest.TestCase):
+    def test_a_valid_call_passes(self) -> None:
+        self.assertEqual([], graph_check.check_text(CALLER, micro_registry()))
+
+    def test_a_call_without_version_is_refused(self) -> None:
+        text = CALLER.replace("uses: micro@1", "uses: micro")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("nom@version" in p for p in found), found)
+
+    def test_an_unknown_subgraph_is_refused(self) -> None:
+        text = CALLER.replace("uses: micro@1", "uses: micro@2")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("introuvable" in p for p in found), found)
+
+    def test_a_missing_input_is_refused(self) -> None:
+        text = CALLER.replace(", test-command=`pytest -q`", "")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("entrée(s) manquante(s)" in p for p in found), found)
+
+    def test_an_unknown_input_is_refused(self) -> None:
+        text = CALLER.replace("scenario=S1", "scenario=S1, other=x")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("entrée(s) inconnue(s)" in p for p in found), found)
+
+    def test_a_missing_output_binding_is_refused(self) -> None:
+        text = CALLER.replace("  out: proof\n", "")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("sortie non liée" in p for p in found), found)
+
+    def test_a_call_node_cannot_declare_its_own_gate(self) -> None:
+        text = CALLER.replace(
+            "  uses: micro@1\n",
+            "  uses: micro@1\n  check: `pytest`\n  gate: auto\n",
+        )
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("porte propre" in p for p in found), found)
+
+    def test_a_callable_subgraph_needs_exactly_one_stop(self) -> None:
+        text = MICRO.replace(
+            "suspend blocked",
+            "stop autre\n  event: `test-command` passe\n\nsuspend blocked",
+        )
+        _, found = graph_check.load_registry_text([text])
+        self.assertTrue(any("exactement un arrêt" in p for p in found), found)
+
+    def test_a_callable_subgraph_needs_an_executable_gate(self) -> None:
+        text = MICRO.replace("  check: `test-command`\n  gate: auto", "  check: none\n  gate: human:dev\n  sees: le test", 2)
+        _, found = graph_check.load_registry_text([text])
+        self.assertTrue(any("au moins une porte exécutable" in p for p in found), found)
+
+    def test_a_registry_cycle_is_refused(self) -> None:
+        second = MICRO.replace("graph: micro", "graph: other").replace(
+            "start: red", "start: call"
+        )
+        second = second.replace(
+            "node red\n  does: écrire le test du scénario\n  check: `test-command`\n  gate: auto\n  max: 3\n  pass: green\n  fail: suspend:blocked",
+            "node call\n  uses: micro@1\n  with: scenario=S1, test-command=`pytest`\n  out: proof\n  max: 2\n  pass: stop:done\n  fail: stop:done",
+        )
+        first = MICRO.replace(
+            "node green\n  does: écrire le code qui fait passer le test\n  check: `test-command`\n  gate: auto\n  max: 5\n  pass: stop:done\n  fail: green",
+            "node call\n  uses: other@1\n  with: scenario=S1, test-command=`pytest`\n  out: proof\n  max: 2\n  pass: stop:done\n  fail: stop:done",
+        )
+        _, found = graph_check.load_registry_text([first, second])
+        self.assertTrue(any("cycle d'appels" in p for p in found), found)
+
+    def test_max_depth_must_be_bounded(self) -> None:
+        text = CALLER.replace("  out: proof\n", "  out: proof\n  max-depth: 0\n")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("max-depth" in p for p in found), found)
+
+    def test_a_comma_inside_a_command_does_not_split_the_params(self) -> None:
+        text = CALLER.replace(
+            "test-command=`pytest -q`",
+            'test-command=`pytest -k "a,b"`',
+        )
+        self.assertEqual([], graph_check.check_text(text, micro_registry()))
+
+    def test_a_dot_graph_file_is_read_as_one_block(self) -> None:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "micro.graph"
+            path.write_text(MICRO, encoding="utf-8")
+            count, found = graph_check.check_file(path, micro_registry())
+        self.assertEqual(1, count)
+        self.assertEqual([], found)
+
+    def test_the_delivered_microcycle_passes(self) -> None:
+        count, found = graph_check.check_file(
+            ROOT / "docs" / "agent-kit" / "graphs" / "tdd-microcycle.graph"
+        )
+        self.assertEqual(1, count)
+        self.assertEqual([], found)
+
+    def test_a_call_node_in_a_cycle_counts_as_executable(self) -> None:
+        text = CALLER.replace("  fail: stop:done", "  fail: call")
+        self.assertEqual([], graph_check.check_text(text, micro_registry()))
+
+    def test_a_registry_graph_without_version_is_refused(self) -> None:
+        text = MICRO.replace("version: 1\n", "")
+        _, found = graph_check.load_registry_text([text])
+        self.assertTrue(any("version" in p for p in found), found)
+
+    def test_an_unknown_node_field_is_refused(self) -> None:
+        text = CALLER.replace("  max: 2\n", "  max: 2\n  maxdepth: 2\n")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("champ inconnu" in p for p in found), found)
+
+    def test_a_call_node_without_fail_is_refused(self) -> None:
+        text = CALLER.replace("  fail: stop:done\n", "")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("champ « fail » absent" in p for p in found), found)

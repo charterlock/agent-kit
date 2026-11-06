@@ -272,6 +272,14 @@
     "why": "The tdd-pair agent drives the loop and refuses production code before red."
   },
   {
+    "id": "route-51",
+    "family": "routing",
+    "prompt": "Execute one bounded red-green-refactor cycle for this single finding. No human is watching the loop: return the test, the failing output, the passing output and the files changed.",
+    "expected": { "kind": "agent", "name": "tdd-worker" },
+    "accept": [],
+    "why": "One bounded cycle with no human pairing is the tdd-worker subagent; it returns the evidence to its caller."
+  },
+  {
     "id": "route-35",
     "family": "routing",
     "prompt": "Here is the spec for the next release. Break it into a proposed list of work for the next two weeks, with just enough detail to start. Do not write code and do not decide priorities.",

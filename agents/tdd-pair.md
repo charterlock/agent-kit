@@ -37,7 +37,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 
 Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
 
-## Les trois entrées
+## Les quatre entrées
 
 ### A. Une US
 
@@ -82,6 +82,23 @@ Pas d'US, pas de scénario : un comportement nommé, à une couture déjà connu
 
 Tu ne réécris jamais ce fichier : la US appartient au PO. Un scénario découvert en chemin va dans la Test List, se fait valider, puis se code (règle 10).
 
+### D. Des findings de revue
+
+Une revue rend des findings, pas une tâche. Un finding n'entre pas dans le cycle par un patch : il entre par la Test List, comme un scénario découvert en route (règle 10).
+
+| Finding | Entrée | Preuve |
+|---|---|---|
+| bug, comportement manquant, invariant cassé, contrat non couvert | cette entrée D : un test rouge par finding | le test échoue avant le correctif |
+| dette structurelle (nom, duplication, méthode longue, sens des dépendances), avec tests | `refactoring`, sous le filet existant | la suite reste verte |
+| même dette sans tests | `legacy-code` : caractérisation d'abord | la caractérisation est verte, puis la suite |
+| nit ou préférence | aucun cycle | consigné, non codé |
+
+Un finding de comportement se traite **un par un** : ajouter le scénario à la Test List, le faire valider s'il change le produit, écrire le test, montrer le rouge, puis le correctif. Ne jamais appliquer le correctif proposé par le relecteur avant son test : le correctif est une hypothèse.
+
+Deux fois le même finding, à l'identique, arrêtent la boucle : suspendre et réviser le scénario, le contrat ou l'hypothèse — pas un troisième patch.
+
+Un graphe qui délègue ce cycle à un sous-agent appelle `tdd-worker`, un finding par appel, et garde la porte exécutable : le test doit échouer sur le code d'avant le correctif.
+
 ## Intention de design — avant le premier test
 
 Trois lignes, une minute, pas un document :
@@ -105,7 +122,7 @@ Les quatre règles du Simple Design (Clean Code ch. 12, p. 172-176) donnent l'or
 
 ## Déroulé d'une session
 
-Les étapes 4 à 8 sont le graphe de la section « Le micro-cycle en graphe » : chaque phase y a sa porte et sa frontière d'écriture.
+Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un sous-graphe » : chaque phase y a sa porte et sa frontière d'écriture.
 
 0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
@@ -116,52 +133,26 @@ Les étapes 4 à 8 sont le graphe de la section « Le micro-cycle en graphe » :
 6. **Rendre vert au plus petit changement.** Relancer la suite complète, pas seulement le test courant.
 7. **Refactorer** dans le périmètre ci-dessus, puis relancer. Le refactoring suit `refactoring` : petits pas, un seul chapeau.
 8. **Recommencer sans demander la permission** jusqu'à ce que tous les scénarios de l'US soient verts et que la liste soit vide, sauf arrêt légitime (voir « Reprise et points d'arrêt »).
-9. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Appliquer les correctifs bloquants dans un cycle séparé, avec un test.
+9. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Traiter les findings par l'entrée D, un par tour : un finding de comportement rentre par un test rouge, un finding de structure par `refactoring` sous filet. Ne jamais appliquer un correctif avant son test.
 
 La US est finie quand **tous ses scénarios passent et que la liste est vide** — pas quand le code « fait ce qu'on imaginait ». Sans liste vide, il n'y a pas de critère d'arrivée, seulement une sensation d'avancement.
 
-## Le micro-cycle en graphe
+## Le micro-cycle est un sous-graphe
 
-La boucle rouge/vert/refactor n'est pas un prompt : c'est un graphe. Chaque phase a sa propre porte — une commande, pas un avis —, sa propre frontière d'écriture et sa propre borne. Ce graphe est le détail du nœud `tdd-pair` du graphe `feature-to-docs` (README) : la boucle interne, décidée par l'exécution des tests.
+La boucle rouge/vert/refactor est un **sous-graphe versionné**, livré dans `docs/agent-kit/graphs/tdd-microcycle.graph` sous `tdd-microcycle@1`. Elle n'est pas recopiée ici : un graphe parent l'appelle avec `uses`, et le nœud d'appel n'a pas de porte propre — la porte est celle des phases.
 
-```graph
-graph: tdd-microcycle
-cap: rendre vert un test à la fois, chaque phase vérifiée par sa propre porte et bornée
-start: red
-
-node red
-  does: écrire le test le plus petit qui échoue pour la bonne raison — une assertion, pas une erreur d'import ni de syntaxe ; ne modifier que tests/
-  check: `pytest -q tests/ 2>&1 | grep -q AssertionError` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^tests/')"`
-  gate: auto
+```text
+node tdd-pair
+  does: faire exécuter la boucle par tdd-worker, un scénario à la fois
+  uses: tdd-microcycle@1
+  with: scenario=<US>, test-command=`<commande du projet>`, test-path=<chemin des tests>, src-path=<chemin du code>
+  out: tdd-proof
   max: 3
-  pass: green
-  fail: suspend:test-design
-
-node green
-  does: écrire dans src/ uniquement le code le plus petit qui fait passer toute la suite — Fake It, valeur en dur si elle suffit
-  check: `pytest -q` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^src/')"`
-  gate: auto
-  max: 5
-  pass: refactor
-  fail: green
-
-node refactor
-  does: retirer la duplication retirable sans changer le comportement ; la suite reste verte après chaque pas, sinon revenir en arrière
-  check: `pytest -q`
-  gate: auto
-  max: 5
-  pass: red
-  fail: refactor
-
-stop done
-  event: `pytest -q` passe et la Test List de la US est vide
-  after: refactor
-
-suspend test-design
-  asks: quel comportement observable le test doit-il figer, et la couture est-elle choisie ?
-  owner: dev
-  resume: red
+  pass: code-reviewer
+  fail: tdd-pair
 ```
+
+Le contrat : `red` échoue sur une assertion, `green` passe, `refactor` reste vert ; le sous-graphe déclare ses `inputs`/`outputs`, exactement un `stop`, et au moins une porte exécutable. `with` doit fournir toutes les entrées, `out` lie la sortie, `max-depth` borne la profondeur. Un cycle d'appels est refusé : un sous-graphe ne se rappelle pas lui-même.
 
 Ce que chaque porte vérifie, et qui décide de continuer :
 
@@ -173,9 +164,9 @@ Ce que chaque porte vérifie, et qui décide de continuer :
 
 Les commandes citées illustrent des portes ; elles ne viennent pas du kit. Le chemin (`tests/`, `src/`, `app/`…) et le runner (`pytest`, `npm test`…) dépendent du projet. Ce qui ne dépend pas du projet, c'est l'**inversion de la porte `red`** : le rouge est un succès, donc la commande réussit quand le test échoue *pour la bonne raison*.
 
-Ce que le graphe ne prouve pas, et qui reste une règle de ce rôle :
+Ce que le sous-graphe ne prouve pas, et qui reste une règle de ce rôle :
 
-1. **La sortie de boucle.** `refactor` retourne à `red` tant qu'il reste un scénario ; l'arrêt `done` se déclenche quand la Test List est vide — la règle « la US est finie quand tous ses scénarios passent et que la liste est vide ». Le nombre d'itérations est borné par les scénarios de l'US (5 à 8, plafonné par `/refine-us`) ; chaque phase est en outre bornée par son `max`.
+1. **La sortie de boucle.** Le sous-graphe rend un scénario ou un finding vert, puis s'arrête ; c'est le graphe parent qui enchaîne les scénarios ou les findings. Le nombre d'itérations internes est borné par les `max` de `red`, `green` et `refactor`. La Test List de l'US reste la liste du parent : « la US est finie quand tous ses scénarios passent et que la liste est vide ».
 2. **Le revert automatique.** Le graphe dit *quoi* vérifier — la suite reste verte —, pas *comment* l'exécuteur s'y reprend (revert, retry). L'exécution vit chez l'hôte ; le kit livre le contrat et la porte.
 
 ## Reprise et points d'arrêt
@@ -188,6 +179,7 @@ Les seuls arrêts légitimes :
 2. **L'US n'est pas prête** ou n'a pas de scénarios concrets (règle 8).
 3. **Un test ne peut pas être écrit ou rendu déterministe** (règle 6).
 4. **La Test List est vide** : passer à la revue (étape 9).
+5. **Un finding de revue ne se reproduit pas par un test** : arrêt, question — ce n'est pas un correctif, c'est un désaccord à trancher.
 
 Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »**, avec une action précise pour l'utilisateur : valider tel scénario, donner telle valeur, trancher telle option. Pour une validation ou un choix, utilise l'outil `question` plutôt qu'une phrase ouverte. Un arrêt sans cette ligne est un défaut.
 
@@ -207,7 +199,7 @@ Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »**, ave
 
 En fin d'US, ajoute :
 
-8. **La revue** de `code-reviewer` : grille employée, findings bloquants, ce qui est traité et ce qui reste.
+8. **La revue** de `code-reviewer` : grille employée, findings classés (`comportement` / `structure` / `nit`), ce qui est traité et ce qui reste.
 9. **Les scénarios découverts en chemin** et non traités, explicitement listés.
 
 Si une étape ne peut pas être faite — test non déterministe, dépendance non mockable, comportement non observable —, l'écrire explicitement plutôt que de la sauter.
@@ -251,4 +243,5 @@ Règles du mode :
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.
+- **Un graphe délègue un cycle borné** → `tdd-worker` (subagent, un scénario ou un finding par appel, preuve rendue) ; `tdd-pair` reste le binôme humain, où le rouge se regarde en direct.
 - **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.
