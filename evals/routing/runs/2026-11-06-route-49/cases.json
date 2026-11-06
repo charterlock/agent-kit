@@ -1,0 +1,13 @@
+[
+  {
+    "id": "route-49",
+    "family": "product",
+    "prompt": "Here is our outcome and the notes from this week's customer conversations. Work out which need to pursue, propose a few genuinely different answers, and tell us the cheapest way to test what worries us most. Write the dossier.",
+    "expected": {
+      "kind": "command",
+      "name": "discover"
+    },
+    "accept": [],
+    "why": "The /discover command produces the discovery dossier; the skills own the methods it applies."
+  }
+]

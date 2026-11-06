@@ -23,7 +23,7 @@ Un routage est un **constat** à valider, pas une décision : c'est une commande
 
 **Rôle** :
 - un **agent** (`domain-modeler`, `tdd-pair`, `code-reviewer`) si la demande porte sur une **décision à trancher ou un rôle à tenir** ;
-- une **commande** (`/backlog`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs`) si l'étape produit une **hypothèse à valider** par le PO ;
+- une **commande** (`/backlog`, `/discover`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs`) si l'étape produit une **hypothèse à valider** par le PO ;
 - « aucun » si un skill suffit.
 
 **Arbitrage** : si deux skills se recouvrent, citer la ligne de la carte qui tranche, mot pour mot.

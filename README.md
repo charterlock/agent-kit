@@ -58,6 +58,7 @@ agent-kit/
 │   └── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
 ├── commands/         # source neutre : un fichier = un prompt nommé
 │   ├── backlog.md          # feature ou spec -> capacités, epic-placeholders, US du prochain cycle
+│   ├── discover.md         # outcome + récits -> opportunité cible, solutions, plus petit test
 │   ├── graph.md            # cap -> graphe d'orchestration à valider
 │   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
 │   ├── refine-us.md        # US -> scénarios candidats, sans coder
@@ -100,7 +101,7 @@ agent-kit/
 │   ├── README.md     # trois niveaux : routage, adhérence, effet
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (48 cas)
+│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (49 cas)
 │   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 │   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
@@ -169,7 +170,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `code-reviewer`, `loop-engineer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/graph`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/survey`, `/sync-docs` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -207,7 +208,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 48 cas, un par entrée du catalogue plus cinq cas `none`. Avec `opencode-go/deepseek-v4.1-flash`, le jeu complet donne **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 49 cas, un par entrée du catalogue plus cinq cas `none`. Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; les 49 cas n'ont pas été reposés ensemble.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
@@ -312,6 +313,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
+| `/discover <outcome\|récits>` | Mène un cycle de découverte produit et écrit un dossier dans `docs/discovery/` : outcome mesuré, snapshots d'entretiens, arbre d'opportunités, une cible comparée à ses sœurs, trois solutions finalistes, hypothèse la plus risquée et plus petit test avec son seuil en nombre de personnes. Chaque ligne reste à ratifier par le PO | **Sourcé** : `framing-outcomes` (Torres p. 54-71), `conducting-weekly-customer-interviews` (p. 83-109), `mapping-opportunities` (p. 110-137), `prioritizing-opportunities` (p. 138-151), `generating-solutions` (p. 152-163), `testing-assumptions` (p. 164-208) ; la frontière avec la carte d'impact et le test d'acceptation est explicite, la commande n'ajoute aucune règle |
 | `/backlog <feature\|spec>` | Transforme une feature, une description ou un fichier de spécification en backlog candidat : capacités, epic-placeholders, US détaillées pour le prochain cycle seulement, écrites dans `docs/us/` ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : epic et ses deux formes (Cohn p. 6, 14, 23-25) ; découpe par opération ou frontière de données (p. 25) ; juste-à-temps et verticalité → `story-slicing` (Patton p. 240, 134-136) ; l'extraction des capacités n'a pas de source du kit |
 | `/graph <cap>` | Transforme un cap en graphe d'orchestration à valider : nœuds, portes exécutables, arrêts sur événement, suspensions, bornes de boucle ; le graphe est vérifié par `scripts/graph_check.py` | **Sourcé** : `agent-harness` (Release It! p. 111-118 pour la borne et le disjoncteur, GOOS p. 39-40 pour le critère de fin), `resilience`, `specification-by-example` ; la commande n'ajoute aucune règle |
 | `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
@@ -320,7 +322,9 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | `/sync-docs <diff> [revue]` | Relit une passe de code — et, si elle est fournie, la revue qui l'accompagne — et réécrit **uniquement** les docs du projet que le diff invalide — README, guides, ADR, HLD, doc d'API, runbooks, statut d'implémentation des US ; découvre leur emplacement, ne présume aucun gabarit, ne touche pas à la référence du kit si elle est installée | **Sourcé** : design et documentation sont le même travail (SAPI p. 329), vues (p. 332), rationale et ligne de contrôle (p. 346-347), documentation versionnée comme le code (p. 351) ; sens des dépendances → `clean-architecture` ; contextes → `ddd-strategic`. « La US appartient au PO » est une convention du kit, portée par `tdd-pair` |
 | `/route <question>` | Aiguille une question vers le bon skill, agent ou commande — lit la carte des skills et rend un constat de routage, jamais une décision | **Sourcé** : `docs/agent-kit/skills-map.md` (propriétaires, arbitrages, ordre de chargement) et le tableau « Quel skill charger ? » du README — la commande n'ajoute aucune règle |
 
-Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
+Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — un dossier de découverte, une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
+
+Flux de découverte, en amont de la livraison : `/discover <outcome|récits>` → validation PO de la cible et du test → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog`.
 
 Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs` → validation PO.
 

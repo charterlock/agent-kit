@@ -6,7 +6,7 @@ Le kit se mesure à trois niveaux :
 
 | Niveau | Question | Harness |
 |---|---|---|
-| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 48 cas, un par entrée + 5 cas `none` |
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 49 cas, un par entrée + 5 cas `none` |
 | **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | ce README, `tasks/` |
 | **Effet** | la sortie est-elle meilleure qu'en baseline ? | ce README, `tasks/` + `runs/` |
 
@@ -77,15 +77,15 @@ Trois familles.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Les trois niveaux sont mesurés, et deux saturent.** Le routage complet donne **48/48** ; l'orchestration **15/15 en baseline et 15/15 avec skill** ; l'adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, les deux familles d'effet ne discriminent pas : la baseline tient déjà les règles. Les tâches doivent être durcies, ou le protocole passé à un modèle plus faible, avant toute conclusion sur l'apport des skills.
+**Les trois niveaux sont mesurés, et deux saturent.** Sur le jeu de 48 cas, le routage complet donne **48/48** ; l'orchestration **15/15 en baseline et 15/15 avec skill** ; l'adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, les deux familles d'effet ne discriminent pas : la baseline tient déjà les règles. Les tâches doivent être durcies, ou le protocole passé à un modèle plus faible, avant toute conclusion sur l'apport des skills.
 
 ## Routage
 
-Le harness de routage vit dans [`routing/`](routing/README.md) : 48 cas, un par entrée du catalogue (32 skills, 4 agents, 7 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
+Le harness de routage vit dans [`routing/`](routing/README.md) : 49 cas, un par entrée du catalogue (32 skills, 4 agents, 8 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
 
 ```bash
 python3 evals/routing/score_routing.py --check      # valide les cas contre le catalogue
-python3 evals/routing/score_routing.py --batch      # prompt unique pour les 48 cas
+python3 evals/routing/score_routing.py --batch      # prompt unique pour les 49 cas
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 

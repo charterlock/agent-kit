@@ -1,0 +1,5 @@
+[0m
+> build · deepseek-v4.1-flash
+[0m⚙ [0mexecute {"code":"return \"ok\""} 
+> build · deepseek-v4.1-flash
+{"choice":"discover","kind":"command","why":"Cette commande prend un outcome et des récits clients pour cibler l'opportunité, proposer plusieurs solutions candidates, nommer l'hypothèse la plus risquée avec son plus petit test, et écrire le dossier dans docs/discovery/."}

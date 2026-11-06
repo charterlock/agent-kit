@@ -1,0 +1,49 @@
+Top-1 : 1/1 (100%)
+Exact : 1/1 (100%)
+Sans réponse : 0
+  command  1/1
+
+Entrées sans cas :
+  skill/agent-harness
+  skill/architecture-practice
+  skill/build-trap
+  skill/clean-architecture
+  skill/clean-code
+  skill/conducting-weekly-customer-interviews
+  skill/ddd
+  skill/ddd-deep-modeling
+  skill/ddd-implementing
+  skill/ddd-integrating
+  skill/ddd-strategic
+  skill/ddd-tactical
+  skill/defining-core-functional-jobs
+  skill/enterprise-persistence
+  skill/framing-outcomes
+  skill/generating-solutions
+  skill/impact-mapping
+  skill/legacy-code
+  skill/mapping-jobs
+  skill/mapping-opportunities
+  skill/mutation-testing
+  skill/outside-in-tdd
+  skill/prioritizing-opportunities
+  skill/refactoring
+  skill/resilience
+  skill/scrum
+  skill/specification-by-example
+  skill/story-slicing
+  skill/tdd-by-example
+  skill/testing-assumptions
+  skill/use-cases
+  skill/user-stories
+  agent/code-reviewer
+  agent/domain-modeler
+  agent/loop-engineer
+  agent/tdd-pair
+  command/backlog
+  command/graph
+  command/impact-map
+  command/refine-us
+  command/route
+  command/survey
+  command/sync-docs
