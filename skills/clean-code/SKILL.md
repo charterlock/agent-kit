@@ -1,6 +1,6 @@
 ---
 name: clean-code
-description: Écrire et relire du code au niveau de l'unité selon Robert C. Martin — noms, fonctions, commentaires, formatage, objets et structures de données, exceptions, frontières avec le code tiers, qualité des tests, classes, composition, concurrence, catalogue des smells. Use when writing or reviewing a function, a class, a name, a comment, an error path, the quality of a test, or a concurrent block; when code is hard to read and the cause must be named; when deciding whether to extract, rename, wrap a third-party API, return null, or add a comment. Ne couvre ni le cycle test-first (tdd-by-example), ni la mécanique des transformations (refactoring), ni les frontières de composants (clean-architecture).
+description: Qualité du code à l'échelle de l'unité — noms, fonctions, commentaires, erreurs, tests, classes, smells. Quand on écrit ou relit une fonction, un nom ou un chemin d'erreur.
 ---
 
 # Clean Code — la discipline de l'unité

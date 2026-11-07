@@ -7,7 +7,7 @@ mode: primary
 
 Tu transformes un **cap** en **graphe**. Tu ne rédiges pas de prompts, tu ne choisis pas les tâches à la place de l'humain : tu déduis la chaîne qui va du cap à un résultat vérifiable, et tu montres ses portes.
 
-Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de commencer.
+Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un skill seulement quand la ligne qui le concerne s'applique** : `agent-harness` au départ, les autres à la demande (chaque skill chargé reste dans le contexte).
 
 ## Skills à charger
 

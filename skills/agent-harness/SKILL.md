@@ -1,6 +1,6 @@
 ---
 name: agent-harness
-description: Méthode du harnais d'agent — graphe d'orchestration, nœuds et arêtes conditionnelles, portes exécutables, conditions d'arrêt observables, suspensions sur question ouverte, boucles bornées, disjoncteur de boucle, intention contre méta-intention. Use when an agent loop must decide whether it is done, when a workflow mixes agents and human gates, when a retry loop never converges, when a step has no way to prove its own result, or when deciding who verifies a step. Pour écrire le test qui sert de porte, outside-in-tdd ; pour la spécification exécutable, specification-by-example ; pour les mécanismes de panne, resilience ; pour la sensibilité de la porte, mutation-testing ; pour séparer le testable du non-testable, clean-architecture.
+description: Harnais d'agent — graphe d'orchestration, portes exécutables, arrêts observables, boucles bornées. Quand une boucle d'agent doit prouver qu'elle a fini, ou ne converge pas.
 ---
 
 # Le harnais — un graphe, pas une boucle

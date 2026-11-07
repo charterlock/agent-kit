@@ -1,6 +1,6 @@
 ---
 name: prioritizing-opportunities
-description: Choisir la branche d'opportunité à travailler — une cible à la fois, comparaison entre sœurs plutôt que question binaire, descente jusqu'à un nœud feuille, quatre facteurs (taille, marché, entreprise, client), refus du scoring, décision réversible et timeboxée. Use when a team wants to work on several opportunities at once, when priority is set by a feature list, when a scoring formula is proposed, or when the choice keeps being postponed for more data.
+description: Choix de la branche d'opportunité à travailler — une cible à la fois, comparée à ses sœurs. Quand une équipe veut tout traiter en parallèle ou propose une formule de scoring.
 ---
 
 # Prioriser les opportunités — Teresa Torres

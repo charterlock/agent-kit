@@ -1,6 +1,6 @@
 ---
 name: ddd-integrating
-description: Intégration entre Bounded Contexts selon Vaughn Vernon — choix du mode d'intégration (REST ou messaging), ANTICORRUPTION LAYER en pratique, Domain Events comme contrat public, processus longs et sagas, CQRS et event sourcing avec leurs conditions d'emploi. Use when wiring two bounded contexts, choosing a transport, designing a long-running process or saga, dealing with at-least-once delivery, or deciding whether CQRS or event sourcing is justified. Pour le choix de la relation entre contextes, ddd-strategic ; pour les règles d'agrégat, ddd-implementing.
+description: Intégration entre Bounded Contexts (Vernon) — REST ou messaging, ANTICORRUPTION LAYER, Domain Events, sagas, CQRS. Quand on câble deux contextes ou conçoit un processus long.
 ---
 
 # DDD intégré — faire parler deux contextes

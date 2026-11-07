@@ -1,6 +1,6 @@
 ---
 name: generating-solutions
-description: Produire et évaluer plusieurs solutions pour une opportunité cible — 15 à 20 idées, idéation individuelle puis partage, filtrage avant vote, vote par points jusqu'à trois candidates, chacune avec un champion ; refus du brainstorming collectif et de la solution unique. Use when a team jumps to the first idea, when brainstorming produces one pet solution, when a feature request is the only option on the table, or when a team wants to pick one solution before comparing three.
+description: Plusieurs solutions pour une opportunité cible — 15 à 20 idées, filtrage, trois finalistes avec champion. Quand une équipe saute sur la première idée.
 ---
 
 # Générer des solutions — Teresa Torres

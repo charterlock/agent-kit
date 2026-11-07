@@ -1,6 +1,6 @@
 ---
 name: ddd-tactical
-description: Patterns tactiques d'Eric Evans — ENTITY, VALUE OBJECT, SERVICE, MODULES, AGGREGATE (frontière et invariants), FACTORY, REPOSITORY, SPECIFICATION, et architecture en couches. Use when deciding what an object is, which invariants an aggregate carries, how to create or retrieve domain objects, or when reviewing domain code for broken invariants and leaked persistence. Pour la découpe et la persistance dans du code réel, ddd-implementing ; pour le modèle profond, ddd-deep-modeling.
+description: Patterns tactiques (Evans) — ENTITY, VALUE OBJECT, SERVICE, AGGREGATE, FACTORY, REPOSITORY. Quand on décide ce qu'est un objet ou quels invariants porte un agrégat.
 ---
 
 # DDD tactic — les building blocks

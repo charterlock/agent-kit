@@ -1,6 +1,6 @@
 ---
 name: enterprise-persistence
-description: Choisir où vit la logique métier et comment la persister sans coupler le domaine à un ORM — styles de domaine (Transaction Script, Domain Model, Table Module), mécanismes de mapping (Data Mapper, Unit of Work, Identity Map, Lazy Load), mapping structurel (clés, associations, LOB, héritage) et concurrence hors ligne. Use when deciding whether a domain needs a rich model, when two reads must return one instance, when a transaction spans several requests, when mapping inheritance or many-to-many associations, or when persistence code leaks into the domain. Pour les invariants d'agrégat, ddd-implementing ; pour la direction des dépendances, clean-architecture.
+description: Logique métier et persistance sans couplage à l'ORM — Transaction Script, Domain Model, Data Mapper, Unit of Work. Quand on choisit un style de domaine ou que la persistance fuit dans le domaine.
 ---
 
 # Persistance d'entreprise — choisir le style, tenir les mécanismes

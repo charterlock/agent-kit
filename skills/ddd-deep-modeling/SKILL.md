@@ -1,6 +1,6 @@
 ---
 name: ddd-deep-modeling
-description: Modèle profond et design souple chez Eric Evans — knowledge crunching, quatre sources de concepts implicites (langage, gêne, contradictions, littérature), percées, contraintes explicites, SPECIFICATION, INTENTION-REVEALING INTERFACES, SIDE-EFFECT-FREE FUNCTIONS, ASSERTIONS, CONCEPTUAL CONTOURS, STANDALONE CLASSES, CLOSURE OF OPERATIONS, design déclaratif. Use when a model is technically correct but says nothing, when code is painful to change, when a domain word is missing from the code, or when deciding whether to introduce a deeper model or a design pattern. Pour la définition d'un pattern précis, ddd-tactical ; pour la stratégie, ddd-strategic.
+description: Modèle profond et design souple (Evans) — concepts implicites, contraintes explicites, interfaces révélatrices. Quand le modèle est correct mais muet, ou qu'un mot du domaine manque dans le code.
 ---
 
 # DDD — modèle profond et design souple

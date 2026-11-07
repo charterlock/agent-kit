@@ -68,7 +68,7 @@ Un agent **primary** se sélectionne par son nom ; un **subagent** s'invoque par
 
 La règle est **un skill = une question**. Ne chargez pas tous les skills : deux ou trois suffisent — un pour la décision principale, un pour la méthode, un pour la revue.
 
-Pour le routage complet — qui possède quoi, les frontières chaudes, l'ordre de chargement et les collisions — ouvrez [la carte des skills](skills-map.md).
+La table de routage tient en une page : [routing.md](routing.md). Pour arbitrer une collision — qui possède quoi, les frontières chaudes, l'ordre de chargement — ouvrez [la carte des skills](skills-map.md), section « Les frontières chaudes » ; elle est longue, ne la chargez pas en entier sans raison.
 
 Quelques entrées fréquentes :
 

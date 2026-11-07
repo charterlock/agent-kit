@@ -1,6 +1,6 @@
 ---
 name: resilience
-description: Concevoir et relire le comportement d'un système quand une dépendance tombe — points d'intégration, threads bloqués, cascades, timeouts, circuit breaker, bulkheads, régime permanent, échec rapide, poignée de main, middleware découplant. Use when an external call can hang, when a failure spreads between services, when deciding timeouts and retries, when sizing pools, or when reviewing production readiness. Pour la direction des dépendances, clean-architecture ; pour le câblage entre contextes, ddd-integrating ; pour la qualité du code, clean-code.
+description: Comportement d'un système quand une dépendance tombe — timeouts, circuit breaker, bulkheads, échec rapide. Quand un appel externe peut bloquer ou qu'une panne se propage.
 ---
 
 # Stabilité en production — Michael T. Nygard

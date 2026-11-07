@@ -1,6 +1,6 @@
 ---
 name: use-cases
-description: Écrire et relire un cas d'usage chez Alistair Cockburn — niveau de but (bleu, blanc, indigo), acteurs et parties prenantes, portée de conception, scénario nominal, extensions et réparation des échecs, tests de qualité. Use when writing a scenario with alternatives and failure paths, deciding at which goal level to describe a behavior, judging whether a use case is complete, or turning a requirement into a fully dressed use case. Pour découper ou juger une story, user-stories ; pour le test d'acceptation et la double boucle, outside-in-tdd ; pour coder test par test, tdd-by-example.
+description: Cas d'usage (Cockburn) — niveau de but, acteurs, scénario nominal, extensions et échecs. Quand on écrit un scénario avec alternatives ou juge la complétude d'un cas d'usage.
 ---
 
 # Cas d'usage — Alistair Cockburn

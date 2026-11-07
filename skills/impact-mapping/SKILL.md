@@ -1,6 +1,6 @@
 ---
 name: impact-mapping
-description: Relier un objectif business à des livrables par une carte d'impact (Why/Who/How/What) — écrire l'objectif mesurable, nommer les acteurs, formuler les changements de comportement, choisir les livrables et décider quand arrêter. Use when a roadmap is a feature list, when nobody can say which behaviour must change, or when a sponsor asks "what do we get for this cost?".
+description: Carte d'impact (Why/Who/How/What) reliant un objectif mesurable à des livrables. Quand une roadmap est une liste de features ou que le comportement à changer n'est pas nommé.
 ---
 
 # Impact mapping — de l'objectif au livrable, et retour

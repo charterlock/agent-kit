@@ -1,15 +1,14 @@
 ---
-description: Aiguille une question vers le bon skill, agent ou commande du kit — lit docs/agent-kit/skills-map.md et le tableau « Quel skill charger ? » du README, et rend un constat de routage, jamais une décision. Use when someone does not know which skill, agent or command applies to a need.
+description: Aiguille une question vers le bon skill, agent ou commande du kit — lit docs/agent-kit/routing.md et rend un constat de routage, jamais une décision. Use when someone does not know which skill, agent or command applies to a need.
 ---
 
 Question : $ARGUMENTS
 
 Si l'entrée ci-dessus est vide, demande la question ou le besoin à aiguiller, puis arrête-toi. Sans question, tu ne sais pas quoi router.
 
-Tu n'appliques **aucune** méthode : tu dis qui l'applique. Avant de répondre, lis :
+Tu n'appliques **aucune** méthode : tu dis qui l'applique. Avant de répondre, lis `docs/agent-kit/routing.md` (une page : skills, agents, commandes).
 
-1. `docs/agent-kit/skills-map.md` — « Qui possède quoi », « Les frontières chaudes », « Ordre de chargement », « Agents fournis » ;
-2. le `README.md` — le tableau « Quel skill charger ? » et les sections « Les agents » et « Les commandes ».
+Ne lis `docs/agent-kit/skills-map.md` que si deux skills se recouvrent, et alors seulement la section « Les frontières chaudes » (cherche son titre, ne charge pas le fichier en entier) : c'est elle qui fournit la ligne d'arbitrage à citer.
 
 Un routage est un **constat** à valider, pas une décision : c'est une commande, pas un agent.
 

@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: Dependency Rule et frontières de composants selon Robert C. Martin — dans quel sens vont les dépendances, vocabulaire hexagonal (domaine, application, adaptateurs, ports), preuves de frontière observables dans un diff, REP, CCP, CRP, ADP, SDP, SAP, SOLID au niveau architecture, Screaming Architecture, Humble Object, base et frameworks comme détails. Use when judging a dependency direction, deciding where to draw a component boundary in code, naming domain/application/adapter layers, proving a boundary in a diff, reviewing a project structure, or when a change is blocked because a module depends on a detail. Pour le code au niveau classe et fonction, clean-code ; pour le HLD et sa documentation, architecture-practice ; pour les contextes métier, ddd-strategic.
+description: Dependency Rule et frontières de composants — sens des dépendances, vocabulaire hexagonal, preuves de frontière dans un diff. Quand on trace une frontière ou qu'un module dépend d'un détail.
 ---
 
 # Clean Architecture — décider des dépendances

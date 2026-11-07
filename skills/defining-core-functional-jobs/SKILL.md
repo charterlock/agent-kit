@@ -1,6 +1,6 @@
 ---
 name: defining-core-functional-jobs
-description: Formuler le job fonctionnel central qu'un client cherche à accomplir — trois exécutants (utilisateur, support cycle de vie, acheteur), six types de besoins, refus du job trop étroit ou trop large, exclusion de l'émotion et des outcomes, distinction job/situation, format verbe + objet + contexte. Use when a feature is described as a need, when a job is defined from the product's point of view, when emotion or metrics are mixed into the job statement, or when the executor is vaguely "the user".
+description: Job fonctionnel central du client — exécutants, types de besoins, format verbe + objet + contexte. Quand une feature est décrite comme un besoin ou que l'exécutant est un vague « utilisateur ».
 ---
 
 # Le job fonctionnel central — Tony Ulwick

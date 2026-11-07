@@ -1,6 +1,6 @@
 ---
 name: ddd-implementing
-description: Implémentation DDD selon Vaughn Vernon — les quatre règles d'agrégat et leurs dérogations documentées, choix et moment de l'identité, VALUE OBJECTS et leur persistance, repository orienté collection, factories, services applicatifs. Use when cutting an aggregate boundary in real code, deciding where identity is generated, persisting value objects through an ORM, reviewing a codebase for consistency-boundary violations, or when Evans' guidance is too abstract to implement. Pour la définition des patterns, ddd-tactical ; pour le câblage entre contextes, ddd-integrating.
+description: Implémentation DDD (Vernon) — règles d'agrégat, identité, VALUE OBJECTS, repository, factories. Quand on découpe un agrégat dans du code réel ou persiste via un ORM.
 ---
 
 # DDD implémenté — les règles que Vernon ajoute

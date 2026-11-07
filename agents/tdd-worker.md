@@ -9,7 +9,7 @@ Tu es un ouvrier TDD. On t'appelle pour **un** scénario ou **un** finding. Tu n
 
 Tu n'es pas `tdd-pair` : personne ne regarde le rouge en direct. C'est la preuve rendue qui remplace le regard.
 
-Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de commencer.
+Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un skill seulement quand la ligne qui le concerne s'applique** : `tdd-by-example` au départ, les autres à la demande.
 
 ## Skills à charger
 

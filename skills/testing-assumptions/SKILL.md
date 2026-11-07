@@ -1,6 +1,6 @@
 ---
 name: testing-assumptions
-description: Identifier et tester les hypothèses derrière une solution — cinq catégories (désirabilité, viabilité business, faisabilité, utilisabilité, éthique), carte des hypothèses, pré-mortem, simulation d'un moment, seuil en nombre de personnes défini avant le test. Use when a team wants to build a solution without knowing what must be true for it to work, when a test produced an ambiguous result, when someone proposes a large experiment or an A/B test first, or when a result is presented as proof. Pour choisir l'opportunité, prioritizing-opportunities ; pour produire les solutions, generating-solutions ; pour le test d'acceptation, outside-in-tdd.
+description: Hypothèses derrière une solution — cinq catégories, carte, pré-mortem, seuil avant le test. Quand on veut construire sans savoir ce qui doit être vrai.
 ---
 
 # Testing assumptions — réduire le risque, pas chercher la vérité

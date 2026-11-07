@@ -12,7 +12,7 @@ Si l'entrée est vide, demande exactement ces trois choses, puis arrête-toi :
 
 Ne choisis aucun parcours avant les réponses. Sans la situation, tu ne peux pas distinguer une idée d'une feature ; sans le résultat, tu ne peux pas dire si le parcours est adapté ; sans la matière, tu ne peux pas savoir quelle première étape est possible.
 
-Lis `docs/agent-kit/README.md` et `docs/agent-kit/skills-map.md` avant de répondre. Tu ne remplaces ni `/route` ni les commandes : tu choisis le **point d'entrée**, puis tu passes la main.
+Lis `docs/agent-kit/routing.md` avant de répondre (les parcours détaillés sont dans `docs/agent-kit/README.md`, à ouvrir seulement si le parcours reste ambigu). Tu ne remplaces ni `/route` ni les commandes : tu choisis le **point d'entrée**, puis tu passes la main.
 
 ## Les trois parcours
 
@@ -63,4 +63,4 @@ Deux ou trois refus explicites : je ne code rien, je ne décide pas du backlog, 
 - **Aucune matière inventée.** Un récit client absent s'écrit `à recueillir`, jamais reconstitué.
 - **Aucune décision produit.** Le cap, la cible et le verdict de readiness appartiennent au PO.
 - **Aucun code, aucun test, aucune modification de fichier.**
-- **Deux skills au maximum** : un pour la décision, un pour la méthode. Le détail du routage est dans `docs/agent-kit/skills-map.md`.
+- **Deux skills au maximum** : un pour la décision, un pour la méthode. Le routage est dans `docs/agent-kit/routing.md` ; la carte complète `docs/agent-kit/skills-map.md` ne sert qu'à arbitrer une collision.

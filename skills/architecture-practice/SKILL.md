@@ -1,6 +1,6 @@
 ---
 name: architecture-practice
-description: High-level design (HLD) — architecture de système : pilotes architecturaux, scénarios de qualité en six parties, structures module/C&C/allocation, vues, rationale, ADD, ATAM, évaluation légère. Use when producing a high-level design document from requirements, choosing which views to document, running an architecture review, or justifying a structural decision with its tradeoffs. Pour la direction des dépendances et les frontières dans le code, clean-architecture ; pour le modèle métier, ddd ; pour les mécanismes de résilience à l'exécution, resilience.
+description: Architecture de système (HLD) — pilotes, scénarios de qualité, vues, rationale, ATAM. Quand on écrit un design de haut niveau, choisit des vues ou revoit une architecture.
 ---
 
 # Architecture en pratique — Bass, Clements, Kazman

@@ -11,3 +11,6 @@ _refs/
 
 # Cache local des tests
 .pytest_cache/
+
+# Config OpenCode locale du mainteneur (MCP globaux coupés pour ce dépôt)
+/opencode.jsonc

@@ -1,6 +1,6 @@
 ---
 name: scrum
-description: Décider à qui revient une décision Scrum et par quel artefact ou événement elle devient inspectable — redevabilités Developers/Product Owner/Scrum Master, Sprint, cinq événements, Product Backlog/Product Goal, Sprint Backlog/Sprint Goal, Increment/Definition of Done. Use when a team asks who owns a decision, whether an event or artifact is mandatory, whether a partial adoption still counts as Scrum, or when a ritual is corrupted into a status meeting or a release gate. Pour découper une story, story-slicing ; pour le test d'acceptation, outside-in-tdd ; pour le résultat produit, framing-outcomes.
+description: Scrum Guide — redevabilités, événements, artefacts, Definition of Done. Quand on demande à qui revient une décision ou si un rituel est obligatoire.
 ---
 
 # Scrum — Schwaber & Sutherland (Guide 2020)

@@ -1,6 +1,6 @@
 ---
 name: ddd-strategic
-description: Design stratégique d'Eric Evans — BOUNDED CONTEXT, CONTEXT MAP, relations entre contextes (SHARED KERNEL, CUSTOMER/SUPPLIER, CONFORMIST, ANTICORRUPTION LAYER, SEPARATE WAYS, OPEN HOST SERVICE, PUBLISHED LANGUAGE), distillation (CORE DOMAIN, GENERIC SUBDOMAINS, SEGREGATED CORE) et LARGE-SCALE STRUCTURE. Use when deciding whether to split a model, choosing the relationship with a legacy or third-party system, identifying what is core to a product, or diagnosing an architecture that is too rigid. Pour le câblage/transport, ddd-integrating ; pour les frontières de composants, clean-architecture.
+description: Design stratégique (Evans) — BOUNDED CONTEXT, CONTEXT MAP, relations entre contextes, CORE DOMAIN. Quand on décide de scinder un modèle ou de se positionner face à un legacy.
 ---
 
 # DDD stratégique — frontières, cœur, structure

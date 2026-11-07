@@ -1,6 +1,6 @@
 ---
 name: mutation-testing
-description: Mutation testing — mes tests détectent-ils un défaut, ou seulement exécutent-ils le code ? Mutants, kill fort/faible, mutant équivalent, score de mutation, opérateurs par langage, mutation sélective, subsumption. Use when asking whether a test suite is sensitive to faults, when interpreting a coverage number, when a mutant survives, or when choosing a mutation tool. Pour le cycle TDD, tdd-by-example ; pour la qualité d'un test, clean-code ; pour le test d'acceptation, outside-in-tdd.
+description: Mutation testing — mes tests détectent-ils un défaut ? Mutants, score, mutants équivalents. Quand on interprète un chiffre de couverture ou qu'un mutant survit.
 ---
 
 # Mutation testing — Ammann & Offutt

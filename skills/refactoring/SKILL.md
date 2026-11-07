@@ -1,6 +1,6 @@
 ---
 name: refactoring
-description: Modifier du code existant sans changer son comportement observable — choix du refactoring, smells de Fowler, mechanics, préservation du comportement, tests avant et après, limite entre refactoring et ajout de fonctionnalité, revue d'une proposition de refactoring. Use when restructuring working code, when a Fowler smell blocks a feature, when renaming or moving methods and classes, when replacing conditionals with polymorphism, when deciding whether to refactor or rewrite, or when reviewing a diff that claims to be a refactoring. Pour les 66 heuristiques de Martin et la qualité unitaire, clean-code ; pour le cycle test-first, tdd-by-example.
+description: Changer la structure sans changer le comportement — smells de Fowler, mechanics, tests avant et après. Quand on restructure du code qui marche ou revoit un diff « refactoring ».
 ---
 
 # Refactoring — la méthode de Martin Fowler

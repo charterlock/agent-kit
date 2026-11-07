@@ -1,6 +1,6 @@
 ---
 name: specification-by-example
-description: Specification by Example et BDD — comment spécifier le comportement attendu avec des exemples exécutables, en collaboration ? Dériver le scope des objectifs, trois amigos, illustrer par des exemples, raffiner (Given-When-Then, langage métier), automatiser sans changer la spec, living documentation. Use when a requirement arrives as a solution, when a specification is prose that different people read differently, when acceptance tests are written in isolation, or when building a living documentation system. Pour le test d'acceptation comme définition de « fini » en TDD, outside-in-tdd ; pour la découpe de la story, user-stories/story-slicing ; pour relier but→acteurs→livrables, impact-mapping.
+description: Specification by Example et BDD — exemples exécutables, trois amigos, Given-When-Then, living documentation. Quand une exigence arrive comme une solution ou une spec se lit de plusieurs façons.
 ---
 
 # Specification by Example — Gojko Adzic

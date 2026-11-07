@@ -1,6 +1,6 @@
 ---
 name: outside-in-tdd
-description: Développement piloté par les tests chez Freeman & Pryce — WALKING SKELETON, test d'acceptation en langage métier, double boucle extérieur/intérieur, mocks aux frontières, design qui émerge des messages. Use when entering a feature or a project test-first and you do not know where to start, when choosing between acceptance and unit tests, when the acceptance test is hard to write, or when you must decide when the feature is done. Pour le prochain test unitaire d'un comportement déjà choisi, tdd-by-example ; pour la qualité d'un test existant, clean-code ; pour la direction des dépendances, clean-architecture.
+description: TDD outside-in (Freeman & Pryce) — WALKING SKELETON, test d'acceptation, double boucle. Quand on entre dans une fonctionnalité test-first ou décide quand elle est finie.
 ---
 
 # Outside-in TDD — Freeman & Pryce

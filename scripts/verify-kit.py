@@ -125,6 +125,24 @@ ROUTER_SKILLS = {"ddd"}
 # En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
 MIN_DESCRIPTION_CHARS = 40
 
+# Budgets de contexte. Les descriptions de skills sont annoncées au modèle à chaque
+# requête ; un SKILL.md ou un agent est rechargé dans le contexte à chaque usage.
+# Les plafonds individuels (CEILINGS) sont un cliquet : une dette connue ne grossit
+# pas, et la retirer de la table est le seul moyen de la solder.
+MAX_SKILL_DESCRIPTION_CHARS = 200
+MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS = 6_500
+MAX_SKILL_BYTES = 16_000
+SKILL_BYTES_CEILINGS = {
+    "clean-code": 29_000,
+    "enterprise-persistence": 19_000,
+    "legacy-code": 19_000,
+    "clean-architecture": 17_500,
+}
+MAX_AGENT_BYTES = 12_000
+AGENT_BYTES_CEILINGS = {"tdd-pair": 16_500}
+MAX_ROUTING_BYTES = 5_000
+ROUTING_DOC = f"{DOCS_ROOT}/routing.md"
+
 # La source est neutre : aucun chemin d'hôte. Les livraisons sont construites
 # dans `dist/` par `scripts/build.py`, à partir d'un manifeste par cible.
 # L'arborescence est définie une seule fois, dans `kit_layout.py`.
@@ -137,6 +155,7 @@ REQUIRED_PATHS = (
     DOCS_ROOT,
     f"{DOCS_ROOT}/skills-map.md",
     f"{DOCS_ROOT}/README.md",
+    ROUTING_DOC,
     "README.md",
     "LICENSE",
     "LICENSE-docs",
@@ -206,6 +225,68 @@ def frontmatter(path: Path) -> dict[str, str] | None:
             return None
         values[key.strip()] = value.strip().strip("'\"")
     return values
+
+
+def check_budgets(r: Report, root: Path) -> None:
+    """Le coût en contexte est une propriété du kit : il a un plafond observable."""
+    problems: list[str] = []
+    total = 0
+
+    for skill in sorted(EXPECTED_SKILLS):
+        path = root / SKILLS_ROOT / skill / "SKILL.md"
+        if not path.is_file():
+            continue
+        meta = frontmatter(path) or {}
+        length = len(meta.get("description", ""))
+        total += length
+        if length > MAX_SKILL_DESCRIPTION_CHARS:
+            problems.append(
+                f"[budget] {path.relative_to(root)} : description de {length} caractères "
+                f"(plafond {MAX_SKILL_DESCRIPTION_CHARS}) ; les renvois vont dans la carte des skills"
+            )
+        size = len(path.read_bytes())
+        ceiling = SKILL_BYTES_CEILINGS.get(skill, MAX_SKILL_BYTES)
+        if size > ceiling:
+            problems.append(
+                f"[budget] {path.relative_to(root)} : {size} octets (plafond {ceiling}) ; "
+                f"déplacer le détail vers la documentation du livre"
+            )
+
+    if total > MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS:
+        problems.append(
+            f"[budget] descriptions de skills : {total} caractères au total "
+            f"(plafond {MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS}), annoncés à chaque requête"
+        )
+
+    for agent in sorted(EXPECTED_AGENTS):
+        path = root / AGENTS_ROOT / f"{agent}.md"
+        if not path.is_file():
+            continue
+        size = len(path.read_bytes())
+        ceiling = AGENT_BYTES_CEILINGS.get(agent, MAX_AGENT_BYTES)
+        if size > ceiling:
+            problems.append(
+                f"[budget] {path.relative_to(root)} : {size} octets (plafond {ceiling}) ; "
+                f"le corps d'un agent est renvoyé à chaque tour"
+            )
+
+    routing = root / ROUTING_DOC
+    if routing.is_file():
+        text = read(routing)
+        size = len(text.encode("utf-8"))
+        if size > MAX_ROUTING_BYTES:
+            problems.append(f"[budget] {ROUTING_DOC} : {size} octets (plafond {MAX_ROUTING_BYTES})")
+        named = set(ANY_BACKTICKED.findall(text))
+        for label, expected in (
+            ("skill", EXPECTED_SKILLS),
+            ("agent", EXPECTED_AGENTS),
+            ("commande", {f"/{c}" for c in EXPECTED_COMMANDS}),
+        ):
+            for name in sorted(expected):
+                if name not in named and f"`{name}`" not in text:
+                    problems.append(f"[routage] {ROUTING_DOC} : {label} « {name} » absent")
+
+    r.check("budgets", problems, f"{total} caractères de descriptions de skills")
 
 
 def check_structure(r: Report, root: Path) -> None:
@@ -794,6 +875,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
     else:
         check_structure(report, root)
         check_frontmatter(report, root)
+        check_budgets(report, root)
         total = check_pagination(report, root)
         check_doc_references(report, root)
         check_indexes(report, root)

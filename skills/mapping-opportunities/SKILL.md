@@ -1,6 +1,6 @@
 ---
 name: mapping-opportunities
-description: Cartographier l'espace des opportunités en arbre — opportunité formulée en besoin, relations parent/enfant/frère, branches indépendantes, inventaire en trois questions, structure juste assez fine, anti-patterns (solution déguisée, perspective d'entreprise, empilement vertical). Use when a flat opportunity backlog cannot be prioritized, when opportunities overlap, when a need is too broad to act on, or when a feature request must be reframed as a need.
+description: Arbre des opportunités formulées en besoins — parent, enfant, frère. Quand un backlog d'opportunités à plat ne se priorise pas ou qu'un besoin est trop large.
 ---
 
 # L'espace des opportunités — Teresa Torres

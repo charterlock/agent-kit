@@ -1,6 +1,6 @@
 ---
 name: legacy-code
-description: Modifier du code existant sans tests — définition du legacy code, Edit and Pray contre Cover and Modify, sensing et separation, seams et enabling points, Sprout Method/Class, Wrap Method/Class, Preserve Signatures, characterization tests, effect sketches, pinch points, et les 24 techniques du catalogue de cassage de dépendance. Use when changing code that has no tests, when a class cannot be instantiated in a test harness, when a private or hidden method must be exercised, when the constructor has side effects, when a singleton or global blocks testing, when choosing where to write the first test in tangled code, or when deciding between Sprout, Wrap and a dependency-breaking refactoring. Pour la transformation qui préserve le comportement avec un filet déjà en place, refactoring ; pour choisir le prochain test unitaire, tdd-by-example ; pour entrer dans une fonctionnalité en test-first, outside-in-tdd.
+description: Changer du code sans tests — seams, Sprout et Wrap, tests de caractérisation, cassage de dépendance. Quand une classe est impossible à instancier en test ou qu'aucun filet n'existe.
 ---
 
 # Legacy Code — la méthode de Michael Feathers

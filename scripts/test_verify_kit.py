@@ -116,6 +116,7 @@ class KitFixture(unittest.TestCase):
         docs.mkdir(parents=True)
         (docs / "skills-map.md").write_text("# Carte\n", encoding="utf-8")
         (docs / "README.md").write_text("# Kit installé\n", encoding="utf-8")
+        self.write_routing()
 
         targets = self.root / verify_kit.TARGETS_ROOT
         targets.mkdir()
@@ -174,6 +175,16 @@ class KitFixture(unittest.TestCase):
             path = self.root / "commands" / f"{command}.md"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(f"---\ndescription: {DESCRIPTION}\n---\n", encoding="utf-8")
+
+    def write_routing(self, omit: str | None = None) -> None:
+        """La table de routage cite chaque skill, agent et commande attendus."""
+        names = (
+            sorted(verify_kit.EXPECTED_SKILLS)
+            + sorted(verify_kit.EXPECTED_AGENTS)
+            + [f"/{c}" for c in sorted(verify_kit.EXPECTED_COMMANDS)]
+        )
+        lines = ["# Routage", ""] + [f"- `{n}`" for n in names if n != omit]
+        (self.root / verify_kit.ROUTING_DOC).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     def reindex(self, book: str) -> None:
         """Réécrit l'index d'un livre à partir des fichiers réellement présents."""
@@ -570,6 +581,61 @@ class TestStructure(KitFixture):
         shutil.rmtree(self.root / "skills/clean-code")
 
         self.assert_rejected("[structure] skill attendu mais absent : clean-code")
+
+
+class TestBudgets(KitFixture):
+    def _skill(self, name: str, description: str = DESCRIPTION, body: str = "") -> None:
+        (self.root / "skills" / name / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {description}\n---\n"
+            f"Référence complète : voir les documents du kit.\n{body}",
+            encoding="utf-8",
+        )
+
+    def test_rejects_a_skill_description_over_the_budget(self) -> None:
+        long = "x" * (verify_kit.MAX_SKILL_DESCRIPTION_CHARS + 1)
+        self._skill("clean-code", long)
+
+        self.assert_rejected(
+            f"[budget] skills/clean-code/SKILL.md : description de {len(long)} caractères "
+            f"(plafond {verify_kit.MAX_SKILL_DESCRIPTION_CHARS}) ; les renvois vont dans la carte des skills"
+        )
+
+    def test_rejects_a_skill_over_its_size_ceiling(self) -> None:
+        self._skill("resilience", body="x" * verify_kit.MAX_SKILL_BYTES)
+
+        run = self.run_kit()
+        self.assertEqual(1, run.status)
+        self.assertEqual(1, len(run.failures))
+        self.assertIn("[budget] skills/resilience/SKILL.md", run.failures[0])
+
+    def test_a_known_debt_keeps_its_own_ceiling(self) -> None:
+        self._skill("clean-code", body="x" * (verify_kit.MAX_SKILL_BYTES + 100))
+
+        self.assertEqual(0, self.run_kit().status)
+
+    def test_rejects_an_agent_over_the_budget(self) -> None:
+        (self.root / "agents/loop-engineer.md").write_text(
+            f"---\nname: loop-engineer\ndescription: {DESCRIPTION}\nmode: primary\n---\n"
+            + "x" * verify_kit.MAX_AGENT_BYTES,
+            encoding="utf-8",
+        )
+
+        run = self.run_kit()
+        self.assertEqual(1, run.status)
+        self.assertIn("[budget] agents/loop-engineer.md", run.failures[0])
+
+    def test_rejects_a_routing_table_that_forgets_a_skill(self) -> None:
+        self.write_routing(omit="resilience")
+
+        self.assert_rejected(f"[routage] {verify_kit.ROUTING_DOC} : skill « resilience » absent")
+
+    def test_rejects_a_routing_table_over_the_budget(self) -> None:
+        with (self.root / verify_kit.ROUTING_DOC).open("a", encoding="utf-8") as handle:
+            handle.write("x" * verify_kit.MAX_ROUTING_BYTES)
+
+        run = self.run_kit()
+        self.assertEqual(1, run.status)
+        self.assertIn(f"[budget] {verify_kit.ROUTING_DOC}", run.failures[0])
 
 
 class TestIncompleteKit(KitFixture):

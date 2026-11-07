@@ -11,10 +11,14 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Commit de référence : `a04000c` — *Make boundaries observable before code review*. Tout est
+Commit de référence : `3e6a291` — *Record the axe 3 commit as the new reference*. Tout est
 vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 
 ## Prochaine action
+
+0. **Axe 5 — coût en contexte** : audit du 2026-11-07, lot 1 livré et commité (le commit qui
+   porte ce fichier). Reste à trancher le point 1 de « Reste à faire » : noyau « livraison » +
+   extensions, ou kit complet. Voir « Axe 5 » plus bas.
 
 1. **Axe 4** : en attente de mesure, voir plus bas.
 2. **Ne pas lancer les runs d'évals.** L'utilisateur les a différés le 2026-11-07 : ils
@@ -165,6 +169,49 @@ Protocole et attentes :
 Reste aussi à mesurer, hors de ce lot : l'effet de `/verify-us` lui-même — un modèle qui
 reçoit la commande refuse-t-il un vert auto-déclaré ?
 
+## Axe 5 — Coût en contexte
+
+Constat : tout est lu par le modèle, donc tout se paie en tokens. Estimation à 3,3 octets
+par token, jamais mesurée dans OpenCode.
+
+### Livré (lot 1)
+
+- Descriptions des 32 skills : 18,5 → 5,7 Ko, une phrase, sans renvois.
+- `docs/agent-kit/routing.md` (≤ 5 Ko) : lu par `/route` et `/start` à la place du README
+  et de `skills-map.md` (`/route` ~31 k → ~1,9 k tokens). `skills-map.md` ne sert qu'à arbitrer.
+- Agents : chargement des skills à la demande ; `tdd-pair` 24,5 → 16 Ko (numérotation des
+  règles conservée : `adh-09` cite « règle 11 »).
+- `verify-kit` : contrôle `budgets` (description ≤ 200 car., total ≤ 6 500, `SKILL.md` ≤ 16 Ko,
+  agent ≤ 12 Ko, `routing.md` ≤ 5 Ko et complet). Plafonds propres, à ne faire que baisser :
+  `clean-code` 29 Ko, `enterprise-persistence` 19 Ko, `legacy-code` 19 Ko,
+  `clean-architecture` 17,5 Ko, `tdd-pair` 16,5 Ko.
+- Local, gitignoré : `opencode.jsonc` coupe les MCP globaux (`alphavantage`, `fred`,
+  `fiscalite`) pour ce dépôt. `.opencode/` a été supprimé par l'utilisateur : pour travailler
+  *sur* le kit sans payer ses 32 skills, ne pas le réinstaller.
+
+### Reste à faire — chaque point demande une décision ou une mesure
+
+1. **Décider : noyau « livraison » + extensions, ou kit complet ?** Il conditionne le point 2.
+2. **Profils de build** (`delivery` ≈ 10 skills / 2 agents / 4 commandes, `discovery`, `full`)
+   dans `targets/*.json` et `scripts/build.py`. Le noyau livraison probable : `user-stories`,
+   `story-slicing`, `specification-by-example`, `outside-in-tdd`, `tdd-by-example`,
+   `clean-code`, `refactoring`, `clean-architecture`, `legacy-code`, `mutation-testing`.
+   Prévoir `verify-kit` (skills attendus par profil) et `routing.md` par profil.
+3. **Digests hors du projet utilisateur** : 3,6 Mo copiés dans `docs/agent-kit/` et
+   versionnés, ce qui pollue les `grep` de l'agent. Choisir : ignorer, ou installer ailleurs.
+4. **Scinder les gros `SKILL.md`** en noyau (règles + arbre, ≤ 5 Ko) et références lues à la
+   demande. Commencer par `clean-code`, `enterprise-persistence`, `legacy-code`,
+   `clean-architecture`. **À faire après les runs d'évals** : ils joignent le `SKILL.md`
+   entier, donc le retirer change ce qui est mesuré.
+5. **Rejouer les 52 cas de `evals/routing/`** avec un modèle : les descriptions ont été
+   réécrites et leur effet sur le routage n'est pas mesuré (`score_routing --check` ne
+   contrôle que la forme). Ajouter une colonne « tokens » à chaque complétion.
+6. **`/verify-us`** : l'exécuter en contexte isolé (subagent) et ajouter un contrôle du
+   « rouge d'abord » (test rouge sur le commit de base) et des assertions sur les valeurs du
+   scénario. Aujourd'hui un test `S1` qui n'asserte rien ressort « signal », pas échec.
+7. **Mesurer les tokens réels** d'une session OpenCode (ouverture, `/route`, `tdd-pair`) pour
+   remplacer les estimations ci-dessus.
+
 ## Contraintes à respecter dans toute reprise
 
 - Toute nouvelle commande doit être ajoutée à `EXPECTED_COMMANDS` dans `scripts/verify-kit.py`
@@ -172,7 +219,9 @@ reçoit la commande refuse-t-il un vert auto-déclaré ?
 - `docs/us/`, `docs/architecture/`, `docs/discovery/` sont des sorties projet acceptées
   par le vérificateur de références.
 - `dist/` et `.opencode/` sont générés et ignorés par git : après toute modification,
-  lancer `python3 scripts/build.py --install` puis `python3 scripts/build.py --check`.
+  lancer `python3 scripts/build.py` puis `python3 scripts/build.py --check` ; `--install` recrée
+  `.opencode/` et recharge les 32 skills dans ce dépôt (voir axe 5).
+- Toute nouvelle skill, agent ou commande doit figurer dans `docs/agent-kit/routing.md`.
 - Le kit reste **agnostique** du langage et du framework de test.
 - Une absence de preuve ne devient jamais un succès : `NON PROUVÉ`, jamais `CONFORME`.
 

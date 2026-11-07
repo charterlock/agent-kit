@@ -1,6 +1,6 @@
 ---
 name: mapping-jobs
-description: Décomposer un job fonctionnel en job map et en énoncés d'outcome — huit étapes universelles, vue des besoins et non des actions, distinction avec le parcours client, structure direction + métrique + objet + contexte, 50 à 150 outcomes sans solution. Use when a team lists features instead of needs, when an outcome statement contains a solution or a number without a metric, when a customer journey is mistaken for a job map, or when priorities are set on outcomes that were never written as metrics.
+description: Job map et énoncés d'outcome (direction + métrique + objet + contexte). Quand une équipe liste des features au lieu de besoins ou qu'un outcome contient une solution.
 ---
 
 # Job map et outcomes désirés — Tony Ulwick

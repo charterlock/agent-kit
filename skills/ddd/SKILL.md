@@ -1,6 +1,6 @@
 ---
 name: ddd
-description: Routeur Domain-Driven Design fondé sur le livre d'Eric Evans — invariants non négociables, arbre de décision, format de réponse attendu, checklists et refus explicites. Use when a task involves modeling a business domain, deciding between tactical patterns, reviewing domain code for DDD compliance, or when the correct DDD move is unclear and you must choose which specialized skill to load.
+description: Routeur Domain-Driven Design — invariants, arbre de décision, refus. Quand une tâche touche au modèle métier et qu'il faut choisir quel skill DDD charger.
 ---
 
 # DDD — point d'entrée

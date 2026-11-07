@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: Écrire, évaluer et découper une user story chez Mike Cohn — trois aspects (carte, conversation, tests), INVEST, slice the cake, stories fermées, stories composées ou complexes, catalogue des smells. Use when preparing a story before development, deciding whether it is ready, splitting a story that is too big, merging stories that are too small, or reviewing a backlog item. Pour le test d'acceptation et la double boucle, outside-in-tdd ; pour coder test par test, tdd-by-example ; pour la mécanique d'un refactoring, refactoring.
+description: User story (Cohn) — trois aspects, INVEST, readiness, découpe. Quand on prépare une story avant développement, la juge prête ou la découpe.
 ---
 
 # User stories — Mike Cohn

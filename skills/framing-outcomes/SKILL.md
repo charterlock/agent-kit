@@ -1,6 +1,6 @@
 ---
 name: framing-outcomes
-description: Formuler un résultat produit mesurable à partir d'un objectif business — outcome contre output, business outcome / product outcome / usage metric, leading contre lagging, négociation avec le leadership, objectif d'apprentissage avant objectif de performance, health metrics. Use when someone brings a feature to build, when a business metric must become something a team can act on weekly, when a team chases five goals at once, or when a usage metric is disguised as an outcome.
+description: Résultat produit mesurable à partir d'un objectif business — outcome contre output, métriques avancées. Quand une métrique business doit devenir actionnable chaque semaine.
 ---
 
 # Cadrer un outcome — Teresa Torres

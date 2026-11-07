@@ -1,6 +1,6 @@
 ---
 name: conducting-weekly-customer-interviews
-description: Mener un entretien client hebdomadaire fondé sur le récit d'une expérience vécue, et en tirer un snapshot exploitable — question de recherche contre question narrative, relances de récit, cadence, recrutement automatisé, entretien à trois. Use when discovery stops after a one-off research campaign, when interviews produce opinions instead of stories, when the weekly slot is empty, or when a single person has become the voice of the customer.
+description: Entretien client hebdomadaire fondé sur le récit d'une expérience vécue. Quand la découverte s'arrête après une campagne unique ou que les entretiens donnent des opinions, pas des histoires.
 ---
 
 # Entretiens client hebdomadaires — Teresa Torres

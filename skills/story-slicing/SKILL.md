@@ -1,6 +1,6 @@
 ---
 name: story-slicing
-description: Découper un travail trop gros en tranches verticales livrables — couper par résultat, par critère d'acceptation ou par Good-Better-Best, choisir le bon moment pour découper, et refuser la découpe par couche technique ou la découpe de tout le backlog d'avance.
+description: Découper un travail trop gros en tranches verticales livrables — par résultat, critère d'acceptation ou Good-Better-Best. Quand une story ou une feature est trop grosse.
 ---
 
 # Story slicing — découper par la valeur

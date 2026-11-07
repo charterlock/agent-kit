@@ -1,6 +1,6 @@
 ---
 name: build-trap
-description: Build trap et stratégie produit — est-ce qu'on livre de la valeur, ou juste des features ? Output contre outcome, les quatre modes d'organisation (sales-led, visionary-led, technology-led, product-led), cadre stratégique en quatre niveaux (vision → intention stratégique → initiative produit → option), product kata. Use when a feature request arrives without an outcome, when a roadmap is a list of features, when leadership measures progress by features shipped, or when deciding whether and why to build something. Pour formuler la métrique, framing-outcomes ; pour relier but→acteurs→livrables, impact-mapping ; pour le cycle TDD, tdd-by-example.
+description: Build trap et stratégie produit — output contre outcome, modes d'organisation, niveaux de stratégie. Quand une demande de feature n'a pas d'outcome ou qu'une roadmap n'est qu'une liste.
 ---
 
 # Build trap — Melissa Perri

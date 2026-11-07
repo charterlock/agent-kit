@@ -71,7 +71,8 @@ agent-kit/
 ├── docs/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
 │       ├── README.md     # documentation livrée : parcours, commandes, limites
-│       ├── skills-map.md # quel skill charger, et qui possède quoi
+│       ├── routing.md    # table de routage d'une page, lue par /route et /start
+│       ├── skills-map.md # qui possède quoi, collisions et arbitrages (lu pour arbitrer seulement)
 │       ├── graphs.md     # feature-to-docs ; le registre des sous-graphes versionnés
 │       ├── graphs/       # tdd-microcycle.graph : appelé par uses: tdd-microcycle@1
 │       ├── scenarios-executables.md # contrat scénario -> test nommé ou .feature + step
@@ -210,6 +211,7 @@ Le script n'a aucune dépendance et vérifie douze choses :
 | **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
 | **graphes** | un bloc ` ```graph ` livré par le kit qui n'a pas de porte exécutable, d'arrêt observable ou de boucle bornée (`scripts/graph_check.py`) |
 | **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
+| **budgets** | une description de skill de plus de 200 caractères (6 500 au total), un `SKILL.md` ou un agent au-delà de son plafond (les dettes connues ont un plafond propre, qui ne peut que baisser), une table `docs/agent-kit/routing.md` de plus de 5 Ko ou qui oublie un skill, un agent ou une commande |
 | **imports** | un skill importé sans `UPSTREAM.md` ou sans source amont, cas prévu mais non utilisé |
 | **provenance** | un README qui déclare moins ou plus de sources que le kit ne compte de livres |
 
@@ -338,7 +340,7 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | `/survey <périmètre>` | Analyse un code existant et écrit un inventaire dans `docs/architecture/survey.md` : contextes candidats, violations du sens des dépendances, points chauds, qualité d'exécution, trois chantiers | **Sourcé** : `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — les pages sont dans ces skills, la commande n'ajoute aucune règle |
 | `/verify-us <US> <diff>` | Vérifie qu'un diff livré couvre les scénarios de la US : localise la liaison exécutable de chaque scénario (test nommé ou `.feature` + step definition), exécute la suite, rend une preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` ; ne modifie ni la US, ni le code, ni les tests | **Sourcé** : test d'acceptation comme définition de « fini » (`outside-in-tdd`, GOOS p. 39-41), spec exécutable = test (`specification-by-example`, Adzic p. 20-23), automatisation sans changer la spec (p. 136-160), porte exécutable et arrêt sur événement (`agent-harness`) ; la chaîne `US → S → liaison → test`, les deux liaisons, le bloc `## Exécution`, la colonne `Type`, le tableau de preuve et les trois verdicts sont des **conventions du kit** |
 | `/sync-docs <diff> [revue]` | Relit une passe de code — et, si elle est fournie, la revue qui l'accompagne — et réécrit **uniquement** les docs du projet que le diff invalide — README, guides, ADR, HLD, doc d'API, runbooks, statut d'implémentation des US ; découvre leur emplacement, ne présume aucun gabarit, ne touche pas à la référence du kit si elle est installée | **Sourcé** : design et documentation sont le même travail (SAPI p. 329), vues (p. 332), rationale et ligne de contrôle (p. 346-347), documentation versionnée comme le code (p. 351) ; sens des dépendances → `clean-architecture` ; contextes → `ddd-strategic`. « La US appartient au PO » est une convention du kit, portée par `tdd-pair` |
-| `/route <question>` | Aiguille une question vers le bon skill, agent ou commande — lit la carte des skills et rend un constat de routage, jamais une décision | **Sourcé** : `docs/agent-kit/skills-map.md` (propriétaires, arbitrages, ordre de chargement) et le tableau « Quel skill charger ? » du README — la commande n'ajoute aucune règle |
+| `/route <question>` | Aiguille une question vers le bon skill, agent ou commande — lit la table `docs/agent-kit/routing.md` et rend un constat de routage, jamais une décision | **Sourcé** : `docs/agent-kit/routing.md` ; la ligne d'arbitrage vient de la section « Les frontières chaudes » de `docs/agent-kit/skills-map.md`, lue seulement en cas de collision — la commande n'ajoute aucune règle |
 
 Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — un point d'entrée, un dossier de découverte, une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un rapport de conformité scénario → liaison exécutable, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
 
@@ -455,7 +457,7 @@ Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre
 4. **Écrire** `docs/agent-kit/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
 5. **Écrire** un ou plusieurs skills : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse. Un skill = une question : si le livre en couvre plusieurs, en écrire plusieurs.
 6. **Vérifier** la traçabilité de chaque affirmation du skill : `python3 scripts/verify-kit.py` contrôle la mécanique (chemins, index, bornes de pagination, frontmatter), pas le fait que la page citée soutient bien la règle.
-7. **Mettre à jour** ce README et le tableau d'état, puis relancer `verify-kit.py` (qui refuse un livre non déclaré) et `build.py --check` après un build.
+7. **Mettre à jour** ce README et le tableau d'état, ajouter une ligne à `docs/agent-kit/routing.md` pour chaque skill créé, puis relancer `verify-kit.py` (qui refuse un livre non déclaré, une description trop longue ou un skill absent du routage) et `build.py --check` après un build.
 
 Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
 
