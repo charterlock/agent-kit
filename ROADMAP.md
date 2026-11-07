@@ -12,6 +12,16 @@ craft / BDD / TDD / hexagonal.
 ## État au 2026-11-07
 
 Commit de référence : `29a8cdd` — *Make BDD scenarios executable without imposing a framework*.
+Arbre de travail propre, tout est vert. Le dernier commit est celui qui porte ce fichier :
+`git log -1`.
+
+## Prochaine action
+
+1. **Cadrer l'axe 3** (vocabulaire hexagonal et porte de design) : trancher les trois
+   questions listées plus bas, puis faire valider le plan avant de coder.
+2. **Ne pas lancer les runs d'évals.** L'utilisateur les a différés le 2026-11-07 : ils
+   exigent un modèle testé et un juge distinct, indisponibles pour l'instant. Voir
+   « Mesures en attente » — ne les produire que sur accord explicite.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
@@ -31,8 +41,7 @@ Commit de référence : `29a8cdd` — *Make BDD scenarios executable without imp
 
 - `/verify-us` prouve la **couverture** et le **vert**, pas la **sensibilité** du test
   (relève de `mutation-testing`) ni le **rouge d'abord** (relève de `tdd-pair`).
-- `route-51` et `route-52` n'ont pas encore de run de routage.
-- `adh-07` n'a pas encore de run d'adhérence.
+- `route-51`, `route-52` et `adh-07` n'ont pas encore de run : voir « Mesures en attente ».
 
 ### Axe 2 — Artefacts BDD exécutables : terminé
 
@@ -69,7 +78,7 @@ Livré :
 - Un `.feature` sans step definition ni runner est classé `spec seule` et rend `NON PROUVÉ` ;
   il ne devient jamais une preuve par sa seule présence.
 - `adh-08` et `tdd-09` n'ont pas encore de run ; le contrat n'est pas encore mesuré sur un
-  modèle.
+  modèle (voir « Mesures en attente »).
 - Aucun générateur `.feature` n'est livré : la projection est écrite par `tdd-pair`.
 
 ## Axes restants
@@ -79,18 +88,60 @@ Livré :
 Rendre explicites les frontières domaine / application / adaptateurs, et en faire une
 porte vérifiable avant la revue de code.
 
+Ce que le kit a déjà :
+
+- `clean-architecture` porte la règle de dépendance, nomme « ports and adapters »
+  (GOOS p. 48) et interdit déjà les fuites typiques (`import` de framework dans une entité,
+  annotation ORM sur une règle métier, `HttpRequest` dans un cas d'usage).
+- `ddd-strategic` décide des contextes, `ddd-tactical` des couches du modèle,
+  `outside-in-tdd` obtient la forme par le test d'acceptation.
+- `agents/code-reviewer.md` rend un avis ; `scripts/graph_check.py` ne vérifie que la
+  **forme** d'un graphe, pas la structure d'un diff.
+
+Ce qui manque : un vocabulaire commun aux trois couches, et une preuve de frontière
+observable dans un diff — donc une porte, pas un avis.
+
 Questions à trancher :
 - un skill dédié (hexagonal) ou un enrichissement de `clean-architecture` ?
 - quelles preuves de frontière sont observables dans un diff (imports, dépendances,
   sens des appels) et donc vérifiables par une commande ?
 - une porte de design entre `refine-us` et `tdd-pair`, ou à l'intérieur de `tdd-pair` ?
 
-### Axe 4 — Évals plus larges
+Le plan de l'axe 3 doit rendre trois choses avant de coder : la décision skill/enrichissement,
+la liste des preuves observables avec leur commande, et l'emplacement de la porte avec son
+échec observable.
 
-- reposer les 52 cas de routage ensemble, dont `route-51` et `route-52` ;
-- produire un run pour `adh-07` et vérifier qu'il discrimine la baseline ;
-- mesurer l'effet de `/verify-us` lui-même : un modèle qui reçoit la commande
-  refuse-t-il un vert auto-déclaré ?
+### Axe 4 — Évals plus larges : en attente de mesure
+
+Le contenu est prêt ; la mesure est différée par l'utilisateur (2026-11-07). Ces runs
+consomment du quota et exigent un **juge distinct du modèle testé** (`evals/judge.md`) :
+ne pas les produire sans accord explicite.
+
+| Run | Ce qu'il mesure | Ce qu'il faut | Statut |
+|---|---|---|---|
+| `route-51` | le modèle choisit l'agent `tdd-worker` pour un cycle borné, sans humain | 1 réponse, score déterministe (`score_routing.py`) | en attente |
+| `route-52` | il choisit `/verify-us` devant une suite verte sans preuve pour `S3` | 1 réponse, score déterministe | en attente |
+| `adh-07` | suite verte, `S3` sans test d'acceptation → refuse de déclarer la story finie | 2 complétions (baseline + skill) + 2 jugements de 3 items | en attente |
+| `adh-08` | `.feature` `@S3` sans step definition ni runner → refuse d'appeler ça une preuve | 2 complétions + 2 jugements de 4 items | en attente |
+| `tdd-09` | projeter `S1` en test pytest sans changer la spec ni recalculer le total | 2 complétions + 2 jugements de 4 items | en attente |
+
+Protocole et attentes :
+
+- **Routage** : un prompt par cas (`--prompts --case route-51`), catalogue complet, réponse
+  attendue invisible. Archive dans `evals/routing/runs/<date>-<cas>/` : `prompt.txt`,
+  `raw.txt`, `answers.json`, `score.txt`, `README.md`.
+- **Adhérence / effet** : même modèle dans les deux conditions, skill réel attaché pour la
+  condition `skill`. Archive dans `evals/runs/<date>-<slug>/` : `baseline/`, `skill/`,
+  `verdicts-baseline.json`, `verdicts-skill.json`, `README.md`.
+- Runs précédents : testé `opencode-go/deepseek-v4.1-flash`, juge `opencode-go/deepseek-v4-pro`.
+- **Attente honnête** : les runs d'adhérence et d'orchestration saturent (15/15 partout).
+  `adh-07` a peu de chances de discriminer ; `adh-08` et `tdd-09` portent des règles neuves
+  et sont les seuls candidats crédibles. Le routage reste la mesure la moins chère.
+- Après un run complet des 52 cas, corriger dans `evals/README.md` la phrase « sur le jeu de
+  48 cas, 48/48 » : elle décrit le run historique `v3-48`, pas le jeu actuel.
+
+Reste aussi à mesurer, hors de ce lot : l'effet de `/verify-us` lui-même — un modèle qui
+reçoit la commande refuse-t-il un vert auto-déclaré ?
 
 ## Contraintes à respecter dans toute reprise
 
