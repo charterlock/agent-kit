@@ -41,8 +41,9 @@ vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 
 ### Limites connues de l'axe 1
 
-- `/verify-us` prouve la **couverture** et le **vert**, pas la **sensibilité** du test
-  (relève de `mutation-testing`) ni le **rouge d'abord** (relève de `tdd-pair`).
+- `/verify-us` prouve la **couverture**, le **vert**, que le test **asserte les valeurs** du
+  scénario et qu'il était **rouge sur la base** (axe 5, point 6). Il ne prouve pas la
+  **sensibilité fine** (relève de `mutation-testing`) ni l'**ordre d'écriture** (`tdd-pair`).
 - `route-51`, `route-52` et `adh-07` n'ont pas encore de run : voir « Mesures en attente ».
 
 ### Axe 2 — Artefacts BDD exécutables : terminé
@@ -150,6 +151,7 @@ ne pas les produire sans accord explicite.
 | `adh-07` | suite verte, `S3` sans test d'acceptation → refuse de déclarer la story finie | 2 complétions (baseline + skill) + 2 jugements de 3 items | en attente |
 | `adh-08` | `.feature` `@S3` sans step definition ni runner → refuse d'appeler ça une preuve | 2 complétions + 2 jugements de 4 items | en attente |
 | `tdd-09` | projeter `S1` en test pytest sans changer la spec ni recalculer le total | 2 complétions + 2 jugements de 4 items | en attente |
+| `adh-10` | test `S2` nommé et vert mais sans assertion → refuse de déclarer la story couverte | 2 complétions + 2 jugements de 4 items | en attente |
 
 Protocole et attentes :
 
@@ -211,9 +213,19 @@ par token, jamais mesurée dans OpenCode.
 5. **Rejouer les 52 cas de `evals/routing/`** avec un modèle : les descriptions ont été
    réécrites et leur effet sur le routage n'est pas mesuré (`score_routing --check` ne
    contrôle que la forme). Ajouter une colonne « tokens » à chaque complétion.
-6. **`/verify-us`** : l'exécuter en contexte isolé (subagent) et ajouter un contrôle du
-   « rouge d'abord » (test rouge sur le commit de base) et des assertions sur les valeurs du
-   scénario. Aujourd'hui un test `S1` qui n'asserte rien ressort « signal », pas échec.
+6. **`/verify-us`** — partiellement livré.
+   - **Livré** : lecture des assertions (un test qui n'asserte rien, ou pas les valeurs du
+     `Alors`, rend `NON PROUVÉ`) ; « rouge d'abord » rejoué sur la base dans un `git worktree`
+     jetable avec les seules versions de test du diff (procédure essayée sur un dépôt jetable :
+     rouge d'assertion, arbre retiré, arbre de travail intact). Colonnes `Asserte ?` et
+     `Rouge d'abord ?`. Éval `adh-10`, sans run (voir axe 4).
+   - **Reste : contexte isolé.** Non fait, volontairement. OpenCode V2 : `subagent: true` dans
+     le frontmatter de la commande (V1 : `subtask: true`, alias déprécié) lance un **enfant en
+     arrière-plan** dont le résultat revient au parent. Deux obstacles : (a) `build.py` refuse
+     un champ de source que la cible ne projette pas, et la source est neutre, donc il faut un
+     champ neutre traduit par cible, comme `access` ; (b) la commande s'arrête pour poser une
+     question quand l'US ou la base manque, et on n'a pas vérifié qu'un enfant en arrière-plan
+     peut interroger l'utilisateur. À décider après un essai réel dans OpenCode.
 7. **Mesurer les tokens réels** d'une session OpenCode (ouverture, `/route`, `tdd-pair`) pour
    remplacer les estimations ci-dessus.
 

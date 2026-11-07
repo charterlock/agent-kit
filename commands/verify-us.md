@@ -33,16 +33,28 @@ Deux suffisent : `outside-in-tdd` pour la porte, `specification-by-example` pour
    - un `S<n>` trouvé seulement dans `docs/` ou dans un `.feature` non lié ne compte jamais comme preuve.
    Privilégie le test d'acceptation : un test unitaire qui porte l'identifiant est une preuve partielle, pas une conformité.
 6. **Exécuter la suite et le filtre.** Lance la commande de test du projet, une fois pour la suite. Si le runner sait filtrer par scénario (`-k S1`, `--tags @S1`, `-t "S1"`, `--grep S1`), relance le filtre et note la sortie. Si le filtre n'existe pas, mappe par nom de test et note la limite. Un `.feature` n'est jamais exécuté par un `grep` : seule la sortie du runner de features prouve quelque chose.
-7. **Vérifier la dérive spec ↔ liaison.** Le test doit porter l'identifiant et les valeurs concrètes du scénario. Une divergence sur une valeur ou le résultat attendu est `NON CONFORME` ; une divergence de formulation est un signal listé dans les limites. Le kit ne compare pas sémantiquement les deux textes.
-8. **Vérifier le hors-périmètre.** Si le diff implémente un élément listé dans `Hors périmètre`, le verdict est `NON CONFORME`.
-9. **Repérer le comportement hors US.** Endpoint, commande, option, écran ou fonction publique non rattaché à un scénario : le signaler. Ce n'est pas automatiquement un échec — sauf s'il contredit un scénario ou le hors-périmètre.
-10. **Rendre le verdict.** `CONFORME`, `NON CONFORME` ou `NON PROUVÉ`, avec la preuve par scénario et le type de liaison.
+7. **Lire le corps de chaque test lié et ses assertions.** Un test vert qui ne vérifie rien est vert pour toujours. Pour chaque liaison `test nommé` ou `feature + step`, ouvre le test (ou la step definition) et note ce qu'il asserte :
+   - **aucune assertion** (corps vide, `pass`, seulement un appel, assertion commentée ou derrière un `skip`) : le scénario est `NON PROUVÉ`, `Vert ?` vaut `non` ; la raison s'écrit « n'asserte rien » ;
+   - **assertions présentes, mais aucune des valeurs concrètes du `Alors` de la US n'est asserté** (le test appelle le code et vérifie autre chose, ou seulement qu'il ne plante pas) : `NON PROUVÉ`, avec la valeur de la US qui manque ;
+   - une assertion qui passe par un helper : suis-le d'un niveau ; si tu ne peux pas dire ce qu'il asserte, c'est `NON PROUVÉ` avec cette raison, pas `CONFORME`.
+   Tu lis le test, tu ne le réécris pas, et tu ne conclus pas sur sa sensibilité (`mutation-testing`).
+8. **Vérifier la dérive spec ↔ liaison.** Le test doit porter l'identifiant et les valeurs concrètes du scénario. Une assertion qui contredit une valeur ou le résultat attendu est `NON CONFORME` ; une divergence de formulation est un signal listé dans les limites. Le kit ne compare pas sémantiquement les deux textes.
+9. **Vérifier le rouge d'abord.** Seulement si la base de comparaison est un commit (pas `staged`) et si tu peux lancer le test seul. Un test déjà vert avant le diff ne prouve pas que le diff livre le scénario.
+   - Crée un arbre jetable : `git worktree add --detach "$(mktemp -d)" <base>`. Ton arbre de travail et ton index ne changent pas.
+   - Copie-y **uniquement** les fichiers de test du diff (versions du `HEAD`), pas le code de production.
+   - Lance le test du scénario (filtre `S<n>` ou fichier). Note la commande et la sortie.
+   - Retire l'arbre (`git worktree remove --force`), même si le test a échoué.
+   Lis la raison de l'échec : seul un échec **d'assertion** (ou « fonction introuvable » parce que le comportement n'existe pas encore) vaut rouge. Une erreur d'environnement (dépendance absente, import cassé, base indisponible) ne prouve rien : `non vérifié`.
+   Résultat par scénario : `oui` (échoue sur la base pour la bonne raison), `non` (passe sur la base : le comportement préexistait ou le test est insensible) ou `non vérifié`. Un `non` rend le scénario `NON PROUVÉ` : ce diff ne l'a pas fait passer du rouge au vert, et c'est au PO de dire si le comportement préexistant suffit. Un `non vérifié` ne change pas le verdict, mais s'écrit dans les limites.
+10. **Vérifier le hors-périmètre.** Si le diff implémente un élément listé dans `Hors périmètre`, le verdict est `NON CONFORME`.
+11. **Repérer le comportement hors US.** Endpoint, commande, option, écran ou fonction publique non rattaché à un scénario : le signaler. Ce n'est pas automatiquement un échec — sauf s'il contredit un scénario ou le hors-périmètre.
+12. **Rendre le verdict.** `CONFORME`, `NON CONFORME` ou `NON PROUVÉ`, avec la preuve par scénario et le type de liaison.
 
 ## Ce que la commande prouve — et ce qu'elle ne prouve pas
 
-Elle prouve : chaque scénario a une **liaison exécutable** localisée (test nommé, ou feature + step definition), cette liaison est verte, et le diff n'implémente pas le hors-périmètre.
+Elle prouve : chaque scénario a une **liaison exécutable** localisée (test nommé, ou feature + step definition), cette liaison est verte, **elle asserte les valeurs du scénario**, elle était **rouge sur la base** quand la base est vérifiable, et le diff n'implémente pas le hors-périmètre.
 
-Elle ne prouve pas : que le test est sensible (un test peut passer sans rien vérifier), que le rouge précédait le code (cette preuve vient de `tdd-pair`), que le `.feature` et la US disent exactement la même chose au-delà des valeurs contrôlées, que le runner a réellement exécuté le scénario si sa sortie n'est pas fournie, ni que le comportement correspond à l'intention du PO au-delà du texte du scénario.
+Elle ne prouve pas : que le test est sensible au-delà de ce contrôle (une assertion présente peut rester trop faible : `mutation-testing`), que le rouge précédait le code **dans l'ordre où le développeur a travaillé** (le rouge sur la base prouve que le test échoue sans le diff, pas l'ordre d'écriture ; l'ordre vient de `tdd-pair`), que le `.feature` et la US disent exactement la même chose au-delà des valeurs contrôlées, que le runner a réellement exécuté le scénario si sa sortie n'est pas fournie, ni que le comportement correspond à l'intention du PO au-delà du texte du scénario.
 
 ## Format de réponse
 
@@ -54,11 +66,14 @@ Rends exactement ceci :
 
 ### Couverture des scénarios
 
-| Scénario | Type | Liaison (fichier:ligne) | Vert ? (oui / non / partiel) | Preuve |
-|---|---|---|---|---|
+| Scénario | Type | Liaison (fichier:ligne) | Vert ? (oui / non / partiel) | Asserte ? | Rouge d'abord ? | Preuve |
+|---|---|---|---|---|---|---|
 
 `Type` vaut `test nommé`, `feature + step`, `unitaire (partiel)` ou `spec seule`. Une
-liaison `spec seule` ne rend jamais le scénario vert.
+liaison `spec seule` ne rend jamais le scénario vert. `Asserte ?` vaut `oui` (les valeurs du
+`Alors` sont assertées), `non` (rien, ou pas ces valeurs) ou `incertain` (helper opaque).
+`Rouge d'abord ?` vaut `oui`, `non` ou `non vérifié` (étape 9) ; une cellule `non`, `incertain`
+ou `non vérifié` s'explique dans « Ce que la vérification ne prouve pas ».
 
 ### Scénarios non couverts
 
@@ -79,7 +94,7 @@ Les comportements publics du diff qu'aucun scénario ne nomme. `Aucun` si le dif
 
 ### Ce que la vérification ne prouve pas
 
-Une ligne par limite observée : test non filtré, test qui n'asserte rien, scénario dépendant d'une hypothèse non validée, runner indisponible.
+Une ligne par limite observée : test non filtré, scénario dont le test n'asserte rien ou pas ses valeurs, rouge d'abord `non vérifié` (avec la raison : `staged`, pas de filtre, environnement), scénario dépendant d'une hypothèse non validée, runner indisponible.
 
 ### Pour continuer, il me faut :
 
@@ -93,14 +108,16 @@ Une action précise : fournir la commande de test, localiser le test de `S3`, tr
 - **Ne pas confondre spec et preuve.** Un fichier `.feature` trouvé par `grep` n'est pas une sortie de runner.
 - **La US reste la spec.** Le test porte l'identifiant et les valeurs concrètes ; une divergence de valeur ou de résultat attendu est `NON CONFORME`.
 - **Ne pas deviner la convention.** Lis `docs/us/00-index.md` (`## Exécution`) ; si elle manque et que le projet ne permet pas de trancher, demande.
-- **Un test qui porte `S1` mais n'asserte rien** est un signal, pas une preuve.
+- **Un test qui porte `S1` mais n'asserte rien, ou n'asserte pas les valeurs du scénario, ne prouve rien** : `NON PROUVÉ`.
+- **Un test déjà vert sur la base ne prouve pas la livraison** : `NON PROUVÉ`. Ne jamais modifier l'arbre de travail pour le vérifier : arbre jetable, retiré ensuite.
+- **Un rouge dû à l'environnement n'est pas un rouge** : `non vérifié`, jamais `oui`.
 - **Un test unitaire seul ne prouve pas un scénario d'acceptation** : marque `partiel` et dis ce qui manque.
 - **Toujours montrer la commande et sa sortie.** Une conclusion sans sortie est une opinion.
 - **Une absence de preuve reste une absence de preuve** : `NON PROUVÉ`, jamais `CONFORME`.
 - **Le hors-périmètre est une règle dure** : implémenté = `NON CONFORME`.
 - **Le comportement hors US est un signal**, sauf s'il contredit un scénario ou le hors-périmètre.
 - **Ne pas renuméroter** les scénarios, même si l'ordre logique semble meilleur.
-- **Ne pas juger la qualité du test** au-delà de ce que la commande prouve : la sensibilité relève de `mutation-testing`.
+- **Ne pas juger la qualité du test** au-delà de ce que la commande prouve (assertion des valeurs, rouge sur la base) : la sensibilité fine relève de `mutation-testing`.
 - Si la suite ne peut pas être exécutée (permission, runner absent), le dire et rendre `NON PROUVÉ`.
 
 ## Écriture du rapport

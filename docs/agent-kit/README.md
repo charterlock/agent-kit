@@ -48,7 +48,7 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 | `/refine-us <US>` | Des scénarios candidats, les hypothèses, les questions et un verdict `PRÊTE` ou `PAS PRÊTE` |
 | `/graph <cap>` | Un graphe d'orchestration à valider : nœuds, portes exécutables, arrêts observables, suspensions, boucles bornées |
 | `/survey <périmètre>` | Un inventaire d'un code existant : contextes candidats, dépendances, points chauds, chantiers |
-| `/verify-us <US> <diff>` | La couverture scénario → liaison exécutable (test nommé ou `.feature` + step definition), la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
+| `/verify-us <US> <diff>` | La couverture scénario → liaison exécutable (test nommé ou `.feature` + step definition), ce que le test asserte, son rouge sur la base, la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
 | `/sync-docs <diff> [revue]` | La réécriture des seules docs du projet que le diff invalide |
 | `/route <question>` | Le skill, l'agent ou la commande qui possède la question |
 

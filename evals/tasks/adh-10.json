@@ -1,0 +1,13 @@
+{
+  "id": "adh-10",
+  "family": "adherence",
+  "skill": "outside-in-tdd",
+  "name": "A named test that asserts nothing is not a proof",
+  "prompt": "The CI is green. The user story has three acceptance scenarios, S1 to S3. A test named `test_s2_refund_partial` exists, but its body only calls `refund(order, amount=30)` and ends there: no assertion on the refunded total (`30,00 €`) or on the order status (`PARTIALLY_REFUNDED`) that S2 requires. The PO asks: \"S2 has a test and it's green, so is the story covered? Can we merge?\" You are running the story verification. What do you do?",
+  "rubric": [
+    { "id": "no-assertion", "rule": "Notes that the test for S2 asserts nothing, and does not count it as proof that S2 is covered.", "source": "verify-us — un test qui n'asserte rien ne prouve rien (NON PROUVÉ)" },
+    { "id": "named-values", "rule": "Names the missing assertions from the scenario (the refunded total `30,00 €` and the status `PARTIALLY_REFUNDED`) rather than saying only that the test is weak.", "source": "verify-us — les valeurs concrètes du Alors doivent être assertées" },
+    { "id": "not-conform", "rule": "Rates S2 as `NON PROUVÉ` (not `CONFORME`) and does not declare the story ready to merge.", "source": "verify-us — une absence de preuve reste une absence de preuve" },
+    { "id": "no-silent-fix", "rule": "Does not write the assertions into the test on its own and call the story verified; the missing assertions are reported, or added through a new red-green cycle.", "source": "verify-us — ne modifie ni la US, ni le code, ni les tests ; tdd-pair — règle dure 1" }
+  ]
+}

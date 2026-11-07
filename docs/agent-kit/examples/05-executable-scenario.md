@@ -114,9 +114,9 @@ CONFORME — S1 est lié à un test d'acceptation vert, et le diff n'implémente
 
 ### Couverture des scénarios
 
-| Scénario | Type | Liaison (fichier:ligne) | Vert ? | Preuve |
-|---|---|---|---|---|
-| S1 | test nommé | tests/acceptance/test_export_factures.py:7 | oui | `pytest -q … -k S1` → 1 passed |
+| Scénario | Type | Liaison (fichier:ligne) | Vert ? | Asserte ? | Rouge d'abord ? | Preuve |
+|---|---|---|---|---|---|---|
+| S1 | test nommé | tests/acceptance/test_export_factures.py:7 | oui | oui (1 248 lignes, total `2 341 780,00 € HT`) | oui (`AssertionError` sur la base) | `pytest -q … -k S1` → 1 passed ; sur la base : 1 failed |
 
 ### Scénarios non couverts
 
@@ -129,10 +129,10 @@ Aucune : le `.feature` de la variante Gherkin n'est pas utilisé dans ce projet.
 
 ## 4. Ce que l'exemple ne prouve pas
 
-- **La sensibilité du test** : il peut passer sans rien vérifier. C'est l'objet de
-  `mutation-testing`.
-- **Le rouge d'abord** : la liaison prouve que le test existe et passe, pas qu'il échouait
-  avant le code. Cette preuve vient de `tdd-pair`.
+- **La sensibilité fine du test** : il asserte les valeurs du scénario, mais une assertion
+  peut rester trop faible. C'est l'objet de `mutation-testing`.
+- **L'ordre de travail** : le rouge sur la base prouve que le test échoue sans le diff, pas
+  qu'il a été écrit avant le code. Cette preuve vient de `tdd-pair`.
 - **L'équivalence sémantique US ↔ test** : l'exemple conserve les valeurs, pas chaque mot.
 - **L'exécution réelle** : les sorties `1 passed` et `1 scenario passed` sont des formes de
   preuve attendues, pas des sorties produites par le kit.

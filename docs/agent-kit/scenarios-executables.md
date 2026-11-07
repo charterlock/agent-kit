@@ -107,8 +107,19 @@ puis demande ce qu'il ne peut pas déduire. Il ne devine jamais un framework.
 | `S<n>` seulement dans `docs/` | `spec seule` | `NON PROUVÉ` |
 | aucune occurrence | — | `NON PROUVÉ` |
 
-Un test qui porte `S1` mais n'asserte rien reste un signal, pas une preuve. Un `.feature`
-qui contient `@S1` n'est pas une sortie de runner.
+Deux contrôles s'ajoutent à la classification, scénario par scénario :
+
+- **Il asserte.** `/verify-us` lit le corps du test. Un test qui porte `S1` mais n'asserte
+  rien, ou n'asserte pas les valeurs du `Alors` de la US, est `NON PROUVÉ` : il est vert
+  sans avoir rien vérifié.
+- **Il était rouge sur la base.** Quand la base est un commit, `/verify-us` rejoue le test
+  seul sur un arbre jetable de la base, avec les seules versions de test du diff. Un échec
+  d'assertion est un rouge (`oui`). Un test vert sur la base est `non` : le comportement
+  préexistait ou le test est insensible, donc `NON PROUVÉ`. Une erreur d'environnement ou
+  une base `staged` donne `non vérifié`, qui ne change pas le verdict mais s'écrit dans les
+  limites.
+
+Un `.feature` qui contient `@S1` n'est pas une sortie de runner.
 
 ## 5. La dérive entre la US et sa projection
 
@@ -127,10 +138,10 @@ valeurs, pas l'intention.
 
 - **L'équivalence sémantique.** Deux phrases différentes peuvent décrire le même
   comportement, et deux phrases identiques peuvent cacher des assertions différentes.
-- **La sensibilité du test.** Un test vert peut n'avoir rien vérifié ; c'est l'objet de
-  `mutation-testing`.
-- **Le rouge d'abord.** La liaison prouve que le test existe et passe, pas qu'il échouait
-  avant le code ; cette preuve vient de `tdd-pair`.
+- **La sensibilité fine du test.** Une assertion des bonnes valeurs peut rester trop
+  faible (une borne, un cas voisin) ; c'est l'objet de `mutation-testing`.
+- **L'ordre de travail.** Le rouge sur la base prouve que le test échoue sans le diff, pas
+  que le développeur l'a écrit avant le code ; cette preuve vient de `tdd-pair`.
 - **L'exécution réelle.** `/verify-us` lit la sortie du runner ; si le runner n'a pas été
   lancé, le rapport doit le dire et rendre `NON PROUVÉ`.
 - **La propriété du scénario.** Le contrat dit qui valide quoi, pas qui a le dernier mot
