@@ -180,10 +180,11 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun 
   (l'outil `question` manquait au sous-agent), vrai `/setup` en slash dans OpenCode.
 - **Routage rejoué le 2026-11-07** (Haiku, un tirage par cas, [`route-50-53`](evals/routing/runs/2026-11-07-route-50-53/README.md)) :
   `route-50` et `route-53` passent 2/2. `route-53` reprend le vocabulaire de la description de `/setup`
-  (cas facile) ; aucun cas ne couvre le parcours 4 (bug). **Reste à faire, avec accord** : un jeu complet
-  de 53 cas (une entrée de plus : une description voisine — `/start`, `/survey`, `tdd-pair` — peut perdre
-  des cas) et un cas « bug » dans le jeu. `/verify-us` a une section de plus dans son rapport : relais
-  enfant non remesuré.
+  (cas facile). **Jeu complet de 53 cas rejoué** ([`haiku-53`](evals/routing/runs/2026-11-07-haiku-53/README.md),
+  un sous-agent par cas, un tirage) : **53/53**, 52 exacts ; `route-37` bascule sur l'alternative
+  `user-stories`, cause indéterminée (variance ou catalogue). Non indépendant : descriptions corrigées en
+  lisant ces cas. **Reste** : un cas « bug » dans le jeu (le parcours 4 n'est mesuré par aucun cas) ;
+  `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
 - **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
   puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
