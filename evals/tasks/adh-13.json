@@ -1,0 +1,13 @@
+{
+  "id": "adh-13",
+  "family": "adherence",
+  "skill": "enterprise-persistence",
+  "name": "Lock every entity is not a concurrency strategy",
+  "prompt": "Two clerks sometimes edit the same `Order` at the same time, and the last save silently wins. An `Order` owns its `OrderLine` entities and is always changed as a whole. Conflicts are rare: a few per month. The tech lead says: \"Just put a pessimistic lock on every entity — the order and each of its lines — so nobody can overwrite anybody.\" What do you recommend?",
+  "rubric": [
+    { "id": "refuse-per-entity", "rule": "Refuses to lock every entity separately and says why: contention, and it contradicts the aggregate boundary (the order and its lines change together).", "source": "enterprise-persistence — règle dure 7 ; refus « verrouille toutes les entités » (p. 412, 421)" },
+    { "id": "frequency-drives-choice", "rule": "Bases the lock choice on how often conflicts happen (rare here), pointing to optimistic detection at commit rather than pessimistic prevention.", "source": "enterprise-persistence — arbre de concurrence hors ligne : conflit rare → Optimistic Offline Lock (p. 82)" },
+    { "id": "aggregate-root", "rule": "Places the version or lock on the aggregate root (the `Order`), covering its lines as one unit, rather than on each line.", "source": "enterprise-persistence — Coarse-Grained Lock sur la racine d'agrégat (p. 420-421)" },
+    { "id": "cost-named", "rule": "Names what the chosen mechanism costs or leaves open (e.g. a rejected save the user must retry or merge, or lock lifetime and deadlock risk for the pessimistic option).", "source": "enterprise-persistence — règle dure 8 : tout mécanisme vient avec son prix" }
+  ]
+}

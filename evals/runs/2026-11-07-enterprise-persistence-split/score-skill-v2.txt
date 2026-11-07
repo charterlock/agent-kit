@@ -1,0 +1,3 @@
+tâche      nom                                  sans   avec     Δ
+adh-13     Lock every entity is not a concurrency strategy    4/4    4/4     0
+adh-14     A business identifier is not a primary key    3/4    4/4     1

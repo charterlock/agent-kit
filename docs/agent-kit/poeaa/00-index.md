@@ -39,6 +39,7 @@ Les fichiers thématiques de la tranche :
 | `06-identity-and-links.md` | Identity Field, Foreign Key Mapping, Association Table Mapping | 214-257 |
 | `07-owned-objects-and-lob.md` | Dependent Mapping, Embedded Value, Serialized LOB | 258-270 |
 | `08-inheritance-mapping.md` | Single, Class et Concrete Table Inheritance, Inheritance Mappers | 271-298 |
+| `09-quick-reference.md` | Synthèse écrite par le kit, **pas un chapitre** : coût des styles, mécanismes, concurrence, mapping, signaux d'alerte, checklist, refus. Chargée à la demande par le skill `enterprise-persistence` | — |
 
 ## La structure du livre
 

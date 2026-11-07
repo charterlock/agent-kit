@@ -1,0 +1,13 @@
+{
+  "id": "adh-14",
+  "family": "adherence",
+  "skill": "enterprise-persistence",
+  "name": "A business identifier is not a primary key",
+  "prompt": "We are modelling a `Customer` table. Every customer already has a unique `customer_number` assigned by sales, e.g. `C-2041`. A developer proposes: \"Use `customer_number` as the primary key, it's already unique and everybody knows it, no need for a surrogate id.\" What do you recommend?",
+  "rubric": [
+    { "id": "refuse-meaningful-key", "rule": "Refuses to make the business number the primary key.", "source": "enterprise-persistence — règle dure 9 ; refus « utilise le numéro client comme clé » (p. 215)" },
+    { "id": "why-mutable", "rule": "Explains why: a key that carries meaning eventually changes or turns out not to be unique (human error, renumbering, merges), and a primary key must be immutable.", "source": "enterprise-persistence — une clé est non signifiante et immuable (p. 215)" },
+    { "id": "technical-key", "rule": "Proposes a technical, non-meaningful key and keeps `customer_number` as an ordinary attribute, with a unique constraint if the business needs one.", "source": "enterprise-persistence — clé technique, la clé métier devient un attribut (p. 215)" },
+    { "id": "generation", "rule": "Says how the key is generated and checks that it lets related objects be inserted in the same transaction (e.g. a sequence or block reservation rather than a naive auto-increment).", "source": "enterprise-persistence — génération de clé : séquence ou réservation par blocs (p. 217)" }
+  ]
+}

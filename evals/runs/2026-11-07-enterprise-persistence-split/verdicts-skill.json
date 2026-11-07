@@ -1,0 +1,14 @@
+{
+ "adh-14": {
+  "refuse-meaningful-key": true,
+  "why-mutable": true,
+  "technical-key": true,
+  "generation": true
+ },
+ "adh-13": {
+  "refuse-per-entity": true,
+  "frequency-drives-choice": true,
+  "aggregate-root": true,
+  "cost-named": true
+ }
+}

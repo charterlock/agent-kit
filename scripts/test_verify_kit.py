@@ -16,6 +16,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from typing import NamedTuple
 
 SCRIPT = Path(__file__).with_name("verify-kit.py")
@@ -611,7 +612,11 @@ class TestBudgets(KitFixture):
     def test_a_known_debt_keeps_its_own_ceiling(self) -> None:
         self._skill("enterprise-persistence", body="x" * (verify_kit.MAX_SKILL_BYTES + 100))
 
-        self.assertEqual(0, self.run_kit().status)
+        with mock.patch.dict(
+            verify_kit.SKILL_BYTES_CEILINGS,
+            {"enterprise-persistence": verify_kit.MAX_SKILL_BYTES + 1_000},
+        ):
+            self.assertEqual(0, self.run_kit().status)
 
     def test_rejects_an_agent_over_the_budget(self) -> None:
         (self.root / "agents/loop-engineer.md").write_text(
