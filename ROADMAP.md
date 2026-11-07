@@ -18,12 +18,13 @@ les quatre gros `SKILL.md` sont scindés et commités, chacun mesuré avant/apr�
 ## Prochaine action
 
 0. **Mesures 1 à 5 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
-   Restent trois travaux, avec le modèle **décidé le 2026-11-07 par l'utilisateur** :
+   Restent des travaux, avec le modèle **décidé le 2026-11-07 par l'utilisateur** (le premier
+   tableau est mis à jour, voir la ligne sur la traduction V1) :
 
    | Travail | Qui le fait | Pourquoi |
    |---|---|---|
    | Alléger `tdd-pair` (`agents/tdd-pair.md`, 16 Ko, +6,3 k tokens, plus gros poste) sans perdre de comportement | **Sonnet** (`anthropic/claude-sonnet-5-5`), session courante | réécriture de jugement : Sonnet se trompe moins qu'un petit modèle, et une erreur coûte cher sur le plus gros poste |
-   | Traduction V1 de `isolation: child` (`subtask: true`) : touche `scripts/build.py` et ses tests | **Sonnet**, session courante | même raison |
+   | Traduction V1 de `isolation: child` (`subtask: true`) : **déjà écrite et testée au niveau du build** (`test_v1_translates_isolation_to_a_subtask`, `dist/opencode-v1/.../verify-us.md`). Reste un **essai manuel dans une session OpenCode V1** (même protocole que la mesure 4 : `subtask: true` + appel à `question`, relais du rapport) | **Manuel**, à faire quand un OpenCode V1 est disponible ; pas de code à écrire | le comportement de V1 n'est pas mesuré, seule la sortie du build l'est |
    | Mesures : test C (contexte économisé par l'isolement) et tout re-test de `tdd-pair` | **Haiku** (`anthropic/claude-haiku-5-5`) via `subagent`, juge **Sonnet** (`evals/judge.md`) | Haiku est le modèle testé dans tout le plan : en changer rendrait les comparaisons inutilisables |
 
    **Allègement de `tdd-pair` (2026-11-07, non commité)** : réécrit 16 091 → 13 973 octets
@@ -355,9 +356,10 @@ reprise, demander l'accord pour les runs, puis :
 - **Mesures 1 à 5 : faites le 2026-11-07.** Mesure 1 : [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md).
   `/verify-us` en enfant : test A relayé en entier (2 tirages sur 2 après correction), test B
   relayé en entier (3 tirages sur 3 après correction ; un tirage sur deux avait résumé avant).
-  Le kit est committé (`ad96b38`). Restent, si on les veut : le test C (contexte économisé
-  par l'isolement), la traduction V1 de `isolation: child` (non essayée), et l'allègement de
-  `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement. **Répartition des modèles :
+  Le kit est committé (`ad96b38`). **Non prioritaires** (options, pas des étapes du plan) : le
+  test C (contexte économisé par l'isolement, sans protocole lancé), l'essai manuel de la
+  traduction V1 de `isolation: child` (la sortie du build est testée). L'allègement de
+  `tdd-pair` est fait (`2c7696a`, 16 091 → 13 973 octets). **Répartition des modèles :
   « Prochaine action », point 0** (Sonnet pour réécrire et pour `build.py`, Haiku pour mesurer,
   Sonnet pour juger).
 
