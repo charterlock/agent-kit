@@ -11,19 +11,15 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Commit de référence de l'axe 2 : `29a8cdd` — *Make BDD scenarios executable without imposing a
-framework*. L'axe 3 est livré dans l'arbre de travail ; le commit qui le portera reste à
-faire. Tout est vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
+Commit de référence : `a04000c` — *Make boundaries observable before code review*. Tout est
+vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 
 ## Prochaine action
 
-1. **Committer l'axe 3** : le contrat `docs/agent-kit/boundaries.md`, la porte `design-gate`,
-   l'exemple et `adh-09` sont écrits ; les cinq vérifications sont vertes. Relire le contrat
-   avant de le modifier.
+1. **Axe 4** : en attente de mesure, voir plus bas.
 2. **Ne pas lancer les runs d'évals.** L'utilisateur les a différés le 2026-11-07 : ils
    exigent un modèle testé et un juge distinct, indisponibles pour l'instant. Voir
    « Mesures en attente » — ne les produire que sur accord explicite.
-3. **Axe 4** : en attente de mesure, voir plus bas.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
