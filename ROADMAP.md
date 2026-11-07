@@ -161,9 +161,9 @@ Limites connues de l'axe 3 :
 - `adh-09` : 4/5 → 5/5 (seul `gate-run` discrimine), un tirage ; le contrat est peu mesuré.
 - Le nœud `design-gate` est un contrat de graphe : le kit ne l'exécute pas.
 
-## Chantier UX du flux — état au 2026-11-07 (non commité)
+## Chantier UX du flux — état au 2026-11-07 (commit 027b0c3)
 
-Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun run d'éval lancé.**
+Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. Runs de routage et essais de `/setup` et `/start` faits (détail ci-dessous) ; **rien n'est mesuré pour F2, F3, F6 et F7**.
 
 - **Lot 1 fait** : « Prochaine étape » sur 8 commandes (F1) ; parcours 4 « bug, dette, ajustement
   sans décision métier » dans `/start`, README et `routing.md` (F4) ; flux aligné sur le graphe
