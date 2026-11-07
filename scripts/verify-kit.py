@@ -160,6 +160,7 @@ REQUIRED_PATHS = (
 # sinon la projection d'une cible devient une réécriture.
 HOST_FIELDS = ("permission", "permissions", "tools", "prompt", "system", "disabled", "subtask", "subagent")
 VALID_ACCESS = {"read-only"}
+VALID_ISOLATION = {"child"}
 
 # Dossiers que le projet crée à l'exécution (sorties de commandes) : ils n'existent pas dans le kit.
 PROJECT_OUTPUTS = ("docs/us/", "docs/architecture/", "docs/discovery/")
@@ -392,6 +393,11 @@ def check_frontmatter(r: Report, root: Path) -> None:
         if meta is None:
             continue
         reject_host_fields(path, meta)
+        isolation = meta.get("isolation")
+        if isolation is not None and isolation not in VALID_ISOLATION:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : isolation « {isolation} » inconnue"
+            )
         if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte"

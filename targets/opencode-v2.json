@@ -20,5 +20,10 @@
         { "action": "webfetch", "resource": "*", "effect": "deny" }
       ]
     }
+  },
+  "isolation": {
+    "child": {
+      "subagent": "true"
+    }
   }
 }

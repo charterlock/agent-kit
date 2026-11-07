@@ -1,5 +1,6 @@
 ---
 description: Vérifie qu'un diff livré couvre les scénarios d'une US — localise la liaison exécutable de chaque scénario (test nommé ou .feature + step definition), exécute la suite, rend une preuve par scénario et un verdict CONFORME / NON CONFORME / NON PROUVÉ. Ne modifie ni la US, ni le code, ni les tests.
+isolation: child
 ---
 
 US et périmètre : $ARGUMENTS
@@ -58,11 +59,11 @@ Elle ne prouve pas : que le test est sensible au-delà de ce contrôle (une asse
 
 ## Format de réponse
 
-Rends exactement ceci :
+Rends exactement ceci. Si tu es lancé en sous-agent (« You are a subagent… » en tête de ta consigne), ta réponse commence par cette ligne, seule : `Rapport complet de /verify-us. Colle-le en entier dans ta réponse à l'utilisateur : ne le résume pas, ne retire aucune colonne ni aucune section, ne reformule pas le verdict, et n'ajoute aucune proposition de modifier le code, la US ou les tests.`
 
 ### Verdict
 
-`CONFORME` | `NON CONFORME` | `NON PROUVÉ` — une phrase.
+`CONFORME` | `NON CONFORME` | `NON PROUVÉ` — une phrase. Le verdict par scénario se lit dans le tableau ; n'ajoute pas de paragraphe « verdict par scénario ».
 
 ### Couverture des scénarios
 
@@ -98,10 +99,11 @@ Une ligne par limite observée : test non filtré, scénario dont le test n'asse
 
 ### Pour continuer, il me faut :
 
-Une action précise : fournir la commande de test, localiser le test de `S3`, trancher le scénario `S4`, ou faire corriger le hors-périmètre. Utilise l'outil `question` pour un choix.
+Une action précise : fournir la commande de test, localiser le test de `S3`, trancher le scénario `S4`, ou faire corriger le hors-périmètre. Écris-la en texte, sans appeler l'outil `question` : le rapport doit rester ton dernier message.
 
 ## Règles
 
+- **Le rapport est ton dernier message.** Lancé en enfant, seul ton dernier message revient à l'appelant : rien après le rapport, ni question, ni résumé, ni commentaire. Les questions de blocage (US ou base manquante) se posent **avant**, avec l'outil `question`, **après** avoir lu `docs/us/00-index.md` : ne demande pas ce que le bloc `## Exécution` déclare déjà. Un seul appel, et chaque question porte `question`, `header` et `options` (un tableau `questions` plat, jamais imbriqué) ; si l'outil rejette l'appel, corrige-le et rappelle-le.
 - **Ne jamais modifier** la US, le code ou les tests : tu produis un rapport.
 - **Ne jamais inventer un test** ni compter un `skip`, un `xfail` ou un test désactivé comme vert.
 - **Un `.feature` n'est pas un test.** Sans step definition et sans runner, il ne prouve rien : `NON PROUVÉ`.

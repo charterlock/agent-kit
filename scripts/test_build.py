@@ -38,6 +38,7 @@ V1 = {
     "access": {
         "read-only": {"permission": {"edit": "deny", "bash": "deny", "webfetch": "deny"}}
     },
+    "isolation": {"child": {"subtask": "true"}},
 }
 
 V2 = {
@@ -61,6 +62,7 @@ V2 = {
             ]
         }
     },
+    "isolation": {"child": {"subagent": "true"}},
 }
 
 
@@ -92,6 +94,11 @@ class BuildFixture(unittest.TestCase):
         (self.root / "commands").mkdir()
         (self.root / "commands/refine-us.md").write_text(
             f"---\ndescription: {DESCRIPTION}\n---\n\nUS : $ARGUMENTS\n",
+            encoding="utf-8",
+        )
+
+        (self.root / "commands/verify-us.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nisolation: child\n---\n\nUS : $ARGUMENTS\n",
             encoding="utf-8",
         )
 
@@ -192,6 +199,30 @@ class TestProjection(BuildFixture):
         self.assertNotIn("permissions:", self.read("opencode-v2/.opencode/agents/writer.md"))
         self.assertNotIn("permission:", self.read("opencode-v2/.opencode/agents/writer.md"))
 
+    def test_v2_translates_isolation_to_a_background_child(self) -> None:
+        self.build()
+
+        text = self.read("opencode-v2/.opencode/commands/verify-us.md")
+
+        self.assertIn("subagent: true\n---", text)
+        self.assertNotIn("isolation:", text)
+
+    def test_v1_translates_isolation_to_a_subtask(self) -> None:
+        self.build()
+
+        text = self.read("opencode-v1/.opencode/command/verify-us.md")
+
+        self.assertIn("subtask: true\n---", text)
+        self.assertNotIn("isolation:", text)
+
+    def test_a_command_without_isolation_runs_in_the_current_session(self) -> None:
+        self.build()
+
+        text = self.read("opencode-v2/.opencode/commands/refine-us.md")
+
+        self.assertNotIn("subagent", text)
+        self.assertNotIn("subtask", text)
+
     def test_the_body_is_copied_verbatim(self) -> None:
         self.build()
 
@@ -223,6 +254,16 @@ class TestErrors(BuildFixture):
             self.build(names=["opencode-v2"])
 
         self.assertIn("access « read-only » non traduit", str(caught.exception))
+
+    def test_rejects_an_isolation_the_target_does_not_translate(self) -> None:
+        data = json.loads((self.root / "targets/opencode-v2.json").read_text())
+        del data["isolation"]
+        (self.root / "targets/opencode-v2.json").write_text(json.dumps(data), encoding="utf-8")
+
+        with self.assertRaises(build_kit.BuildError) as caught:
+            self.build(names=["opencode-v2"])
+
+        self.assertIn("isolation « child » non traduit", str(caught.exception))
 
     def test_rejects_a_missing_required_field(self) -> None:
         (self.root / "commands/refine-us.md").write_text("---\nname: refine-us\n---\n")

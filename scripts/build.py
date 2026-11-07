@@ -6,7 +6,7 @@ Une cible est un manifeste JSON dans `targets/` qui déclare trois choses :
 
 1. où chaque artefact atterrit chez l'hôte (`paths`) ;
 2. quels champs de frontmatter l'hôte attend (`frontmatter`) ;
-3. comment traduire une capacité canonique (`access`) en configuration d'hôte.
+3. comment traduire une capacité canonique (`access`, `isolation`) en configuration d'hôte.
 
 Le contenu n'est jamais réécrit : seuls le chemin et le frontmatter sont projetés.
 Le corps Markdown est recopié à l'identique.
@@ -49,6 +49,8 @@ SOURCES = (
 )
 
 REQUIRED_TARGET_KEYS = ("name", "paths", "frontmatter")
+# Champs neutres de la source : traduits par la cible, jamais recopiés.
+CAPABILITIES = ("access", "isolation")
 SAFE_SCALAR = re.compile(r"^[A-Za-z0-9_./-]+$")
 IGNORED = shutil.ignore_patterns(".DS_Store")
 
@@ -124,8 +126,8 @@ def project(path: Path, target: dict, kind: str) -> str:
 
     # Un champ de la source que la cible ne projette pas disparaîtrait sans bruit :
     # le build réussirait, et le champ ne serait absent qu'à l'installation.
-    # `access` est la seule exception : il est traduit, pas recopié.
-    unprojected = [key for key in meta if key not in keys and key != "access"]
+    # Les capacités sont les seules exceptions : elles sont traduites, pas recopiées.
+    unprojected = [key for key in meta if key not in keys and key not in CAPABILITIES]
     if unprojected:
         raise BuildError(
             f"{path}: champ(s) de source non projeté(s) par « {target['name']} » : {unprojected} "
@@ -134,14 +136,16 @@ def project(path: Path, target: dict, kind: str) -> str:
 
     blocks = [f"{key}: {meta[key]}" for key in keys]
 
-    access = meta.get("access")
-    if access:
-        bundle = target.get("access", {}).get(access)
+    for capability in CAPABILITIES:
+        value = meta.get(capability)
+        if not value:
+            continue
+        bundle = target.get(capability, {}).get(value)
         if bundle is None:
             raise BuildError(
-                f"{path}: access « {access} » non traduit par la cible « {target['name']} »"
+                f"{path}: {capability} « {value} » non traduit par la cible « {target['name']} »"
             )
-        blocks += [yaml_block(key, value) for key, value in bundle.items()]
+        blocks += [yaml_block(key, item) for key, item in bundle.items()]
 
     return render_frontmatter(blocks, body)
 

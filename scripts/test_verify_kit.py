@@ -376,6 +376,22 @@ class TestCanonicalPurity(KitFixture):
             "[frontmatter] agents/domain-modeler.md : access « write-anywhere » inconnu"
         )
 
+    def test_rejects_an_unknown_isolation_capability(self) -> None:
+        (self.root / "commands/refine-us.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nisolation: sandbox\n---\n", encoding="utf-8"
+        )
+
+        self.assert_rejected(
+            "[frontmatter] commands/refine-us.md : isolation « sandbox » inconnue"
+        )
+
+    def test_accepts_the_child_isolation_capability(self) -> None:
+        (self.root / "commands/refine-us.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nisolation: child\n---\n", encoding="utf-8"
+        )
+
+        self.assertEqual(0, verify_kit.run(self.root, quiet=True))
+
 
 class TestTargets(KitFixture):
     """Une cible sans manifeste valide rendrait le build silencieusement vide."""

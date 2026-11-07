@@ -20,5 +20,10 @@
         "webfetch": "deny"
       }
     }
+  },
+  "isolation": {
+    "child": {
+      "subtask": "true"
+    }
   }
 }

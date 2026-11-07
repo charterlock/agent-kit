@@ -127,7 +127,7 @@ Chaque livre produit deux artefacts ; le kit y ajoute des agents de rôle et des
 3. **des agents de rôle** (`agents/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
 4. **des commandes** (`commands/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
 
-Aucun de ces chemins n'appartient à un outil. `targets/<hôte>.json` dit où chaque artefact atterrit, quels champs de frontmatter l'hôte lit, et comment une capacité du kit (`access: read-only`) se traduit chez lui.
+Aucun de ces chemins n'appartient à un outil. `targets/<hôte>.json` dit où chaque artefact atterrit, quels champs de frontmatter l'hôte lit, et comment une capacité du kit (`access: read-only`, `isolation: child`) se traduit chez lui.
 
 ## Cibles et build
 
@@ -173,7 +173,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 
 **Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin de la source **et** celui du projet installé — la source mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
 
-**Vérification** : skills et agents sont de simples Markdown à frontmatter neutre — `name`, `description` pour les skills ; `description`, `mode` et `access` pour les agents. `access: read-only` est une capacité du kit, pas une permission d'hôte : c'est le build qui la traduit. Aucune dépendance ; un build d'une commande.
+**Vérification** : skills et agents sont de simples Markdown à frontmatter neutre — `name`, `description` pour les skills ; `description`, `mode` et `access` pour les agents. `access: read-only` est une capacité du kit, pas une permission d'hôte : c'est le build qui la traduit. De même `isolation: child` sur une commande (aujourd'hui `/verify-us`) : elle tourne dans un enfant en arrière-plan, traduit en `subagent: true` (V2) ou `subtask: true` (V1). Aucune dépendance ; un build d'une commande.
 
 ## Utiliser le kit
 
@@ -219,7 +219,7 @@ Le script n'a aucune dépendance et vérifie douze choses :
 
 Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
 
-Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. `scripts/test_build.py` garde la projection : chemins V1/V2, traduction de `access`, refus d'une capacité non traduite, et `--check` qui détecte une `dist/` périmée. Trois tests dépendent de l'état du dépôt — le kit réel, le build réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
+Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. `scripts/test_build.py` garde la projection : chemins V1/V2, traduction de `access` et de `isolation`, refus d'une capacité non traduite, et `--check` qui détecte une `dist/` périmée. Trois tests dépendent de l'état du dépôt — le kit réel, le build réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
 
 ## Évaluer le kit
 
