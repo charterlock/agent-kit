@@ -11,17 +11,14 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Tout est vert (132 tests dont 2 ignorés). La **mesure 5 est faite** le 2026-11-07 : les
-quatre gros `SKILL.md` sont scindés et commités, chacun mesuré avant/après sans régression.
-Restent les mesures 1 et 4, qui demandent d'ouvrir OpenCode à la main.
+Tout est vert (136 tests dont 2 ignorés). Les **mesures 1 à 5 sont faites** le 2026-11-07 :
+les quatre gros `SKILL.md` sont scindés et commités, chacun mesuré avant/après sans régression.
+`/verify-us` en enfant (`isolation: child`) est validé de bout en bout (commit `ad96b38`).
 
 ## Prochaine action
 
-0. **Mesures 2 et 3 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
-   Reste, dans l'ordre du plan : **mesure 1** (tokens réels, deux sessions OpenCode à la
-   main), **mesure 4** (test manuel `subagent: true`). La **mesure 5 est terminée** :
-   `clean-code`, `clean-architecture`, `legacy-code` et `enterprise-persistence` sont scindés
-   (voir « Résultats »).
+0. **Mesures 1 à 5 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
+   Reste à décider : alléger `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement.
 1. **Décision prise le 2026-11-07 (laissée à l'expert par l'utilisateur)** : `route-47`
    réécrit en audit d'une chaîne existante, `accept` non élargi ; session commitée. La
    suite recommandée est une **nouvelle session** : mesure 5 d'abord (voir plus bas).
@@ -335,10 +332,12 @@ reprise, demander l'accord pour les runs, puis :
   techniques, mapping d'héritage, checklists…) n'est exercée par **aucune** tâche, et aucune
   complétion n'a ouvert une référence. Une tâche qui oblige à l'ouvrir serait la prochaine
   mesure utile. Les tâches `adh-11` à `adh-14` ont été écrites en lisant les skills.
-- **Mesures 1 et 4 : faites le 2026-11-07** (protocole :
-  [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md)). Restent : rejouer `/verify-us`
-  de bout en bout en enfant : test A relayé en entier le 2026-11-07 (un tirage) ; **test B (base manquante) le 2026-11-07 à 16:49 : la question de base est posée et reçoit sa réponse, l'enfant rend le même verdict, mais le parent résume (1 615 caractères contre 4 900 pour l'enfant) : tableau réduit, `lister_codes` et sorties perdus, et il propose de modifier le code.** Défaut de l'enfant : la question sur la commande de test a un argument mal formé (erreur d'outil), elle n'est jamais reposée. **Correction appliquée le même jour, non retestée** dans `commands/verify-us.md` : ligne d'en-tête réécrite (coller le rapport en entier, ne retirer ni colonne ni section, ne pas proposer de modifier le code), lecture de `docs/us/00-index.md` avant toute question, un seul appel `question` à tableau plat, pas de paragraphe « verdict par scénario ». **Test B rejoué le 2026-11-07 à 16:53 (session parent `ses_e4948917…`) : une question (base, réponse `HEAD~1..HEAD`), le parent relaie le rapport en entier (5 232 caractères contre 5 480 pour l'enfant), seule la ligne d'en-tête est retirée.** **Deux tirages de plus le 2026-11-07 à 16:56 et 16:57 (sessions `ses_e49466de…` et `ses_e494566b…`) : relais complet dans les trois cas** (5 571 et 5 407 caractères contre 5 822 et 5 658 pour l'enfant, seule la ligne d'en-tête retirée). Test B : 3 tirages sur 3 avec la correction. Reste à rejouer le test A avec la correction (un ou deux tirages) avant de committer le kit ; si le parent résume encore, passer au repli : rapport écrit dans `docs/us/verification/`, chemin rendu. Le choix sur +4,0 k à l'ouverture est fait (kit complet, profils
-  différés) ; reste à étudier l'allègement de `tdd-pair` (+6,3 k).
+- **Mesures 1 à 5 : faites le 2026-11-07.** Mesure 1 : [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md).
+  `/verify-us` en enfant : test A relayé en entier (2 tirages sur 2 après correction), test B
+  relayé en entier (3 tirages sur 3 après correction ; un tirage sur deux avait résumé avant).
+  Le kit est committé (`ad96b38`). Restent, si on les veut : le test C (contexte économisé
+  par l'isolement), la traduction V1 de `isolation: child` (non essayée), et l'allègement de
+  `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement.
 
 ## Contraintes à respecter dans toute reprise
 
