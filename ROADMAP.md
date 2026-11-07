@@ -231,13 +231,40 @@ par token, jamais mesurée dans OpenCode.
      jetable avec les seules versions de test du diff (procédure essayée sur un dépôt jetable :
      rouge d'assertion, arbre retiré, arbre de travail intact). Colonnes `Asserte ?` et
      `Rouge d'abord ?`. Éval `adh-10`, sans run (voir axe 4).
-   - **Reste : contexte isolé.** Non fait, volontairement. OpenCode V2 : `subagent: true` dans
-     le frontmatter de la commande (V1 : `subtask: true`, alias déprécié) lance un **enfant en
-     arrière-plan** dont le résultat revient au parent. Deux obstacles : (a) `build.py` refuse
-     un champ de source que la cible ne projette pas, et la source est neutre, donc il faut un
-     champ neutre traduit par cible, comme `access` ; (b) la commande s'arrête pour poser une
-     question quand l'US ou la base manque, et on n'a pas vérifié qu'un enfant en arrière-plan
-     peut interroger l'utilisateur. À décider après un essai réel dans OpenCode.
+   - **Contexte isolé : livré le 2026-11-07.** `isolation: child` dans le frontmatter de
+     `/verify-us` (champ neutre, traduit par cible comme `access` : V2 `subagent: true`, V1
+     `subtask: true`) lance un **enfant en arrière-plan** dont le résultat revient au parent.
+     Mesure 4 : l'enfant peut poser sa question (US ou base manquante). **Limites** : testé
+     avec Haiku, V2 seulement, depuis l'agent `build` ; la traduction V1 n'est pas essayée ;
+     aucun agent n'est imposé, donc un enfant sans l'outil `question` (agent `general`)
+     s'arrêterait sans pouvoir demander.
+   - **Essai de bout en bout (2026-11-07, `test-verify-us`, Haiku) : le rapport de l'enfant est
+     juste, le relais a échoué.** L'enfant a rendu le rapport attendu (verdict `NON CONFORME`,
+     5 lignes exactes, hors-périmètre `livraison.py`, `lister_codes`, commandes et sorties), puis
+     a appelé `question` (« Pour continuer ») et rédigé un court message final. Le parent n'a reçu
+     que **ce dernier message** : il n'a ni vu le rapport ni le tableau, a jugé le résultat
+     incohérent avec l'arbre et a proposé de modifier le code. **Règle apprise : l'appelant reçoit
+     le dernier message de l'enfant, pas le rapport.** Correction : `verify-us` impose que le
+     rapport soit le dernier message, sans `question` après lui. **Rejoué deux fois** : le parent
+     reçoit désormais le rapport, mais **le résume** (tableau réduit à 3-4 colonnes : `Asserte ?`,
+     `Rouge d'abord ?`, commandes et sorties, `lister_codes` et limites perdus ; S1 et S2 passent de
+     « conforme sous réserve » à « Prouvé »). Verdict et cinq lignes justes dans les trois runs.
+     Correction suivante : l'enfant commence par une ligne demandant de relayer sans résumer.
+     **Un essai : le parent relaie le rapport à ~99 % (4 524 contre 4 631 caractères), tableau à
+     7 colonnes, commandes, `lister_codes` et limites compris**, en retirant seulement la ligne
+     d'en-tête. **Second tirage (base manquante, test B) : le parent résume** (1 013 caractères
+     contre 5 664 : verdict, trois blocages, points secondaires ; tableau, commandes et sorties
+     perdus). Avec la ligne d'en-tête : 1 relais sur 2, donc **non fiable**. **Tirage du 2026-11-07 à 16:43 (test A, base fournie) : relais complet**, le message du parent reprend le rapport de l'enfant mot pour mot, sans la première ligne (« à transmettre tel quel »). Un seul tirage de plus : ce n'est pas une preuve de fiabilité. Test B, côté enfant :
+     la question de blocage est posée **avant** le rapport, sans question après, et la réponse
+     est reçue ; l'enfant a aussi demandé la commande de test, déjà déclarée dans
+     `docs/us/00-index.md` (question inutile). Ambiguïté de la commande : un `ImportError` sur un
+     module créé par le diff vaut « rouge » (fonction introuvable) ou « non vérifié » (import
+     cassé) selon le tirage. Repli à retenir :
+     écrire le rapport dans `docs/us/verification/` et rendre son chemin. Variance de l'enfant
+     sur ce run : S5 absent de la phrase de verdict et de « Pour continuer » alors que son rouge
+     d'abord vaut `non` ; S3 `Vert ? oui` alors que la règle dit `non`. Second défaut,
+     bénin : l'enfant a lancé `git checkout HEAD -- tests/…` dans l'arbre principal (sans effet,
+     arbre propre) et l'a signalé lui-même.
 7. **Mesurer les tokens réels** d'une session OpenCode (ouverture, `/route`, `tdd-pair`) pour
    remplacer les estimations ci-dessus.
 
@@ -274,8 +301,8 @@ sous-agents d'une session OpenCode (pas de `--pure`, un tirage, jetons non relev
 |---|---|---|
 | 2. Routage, 52 cas | **47/52** puis **51/52** après six descriptions corrigées ([`v1`](evals/routing/runs/2026-11-07-haiku-52-v1/README.md), [`v2`](evals/routing/runs/2026-11-07-haiku-52-v2/README.md)) | seuil du plan (≥ 50) atteint **après** correction, pas avant ; la correction a été faite en lisant ces cas : pas une validation indépendante |
 | 3. Adhérence, 5 tâches | baseline 18/21, skill 17/21 ; `adh-07/08/10` saturent ; `tdd-09` 2/4 → 1/4, skill corrigé, puis 4/4 ([détail](evals/runs/2026-11-07-adh-haiku/README.md)) | règle 9 ajoutée à `specification-by-example` |
-| 1. Tokens réels | **non fait** : demande deux sessions OpenCode lancées à la main | à faire ; sans elle, les profils de build restent différés |
-| 4. `subagent: true` | **non fait** : test manuel dans OpenCode | à faire |
+| 1. Tokens réels | **fait à la main le 2026-11-07** (Haiku, contexte affiché par le TUI, arrondi à 0,1 k, entrée/cache non séparés) : `kit-off` 8,0 k, `kit-on` 12,0 k (**+4,0 k**), `/route` 16,0 k (+4,0 k), `tdd-pair` 18,3 k (+6,3 k) | +4,0 k est dans la zone grise (2,5-5 k). **Décidé le 2026-11-07, confirmé par l'utilisateur : kit complet maintenu, profils différés ; alléger `tdd-pair` (16 Ko) est la piste, à mesurer.** Les estimations (~1,7 k ouverture, ~1,9 k `/route`) étaient basses de plus de moitié. Plus gros poste : `tdd-pair` (16 Ko) |
+| 4. `subagent: true` | **fait à la main le 2026-11-07** : un enfant lancé par `subagent: true` peut interroger l'utilisateur et reçoit la réponse, avec l'agent `build` et **sans champ `agent`** (réponse « poire » revenue, boîte de question affichée). L'agent `general` n'a pas l'outil `question`, même en session courante | champ neutre `isolation: child` implémenté dans `build.py` (V2 : `subagent: true` ; V1 : `subtask: true`, non mesuré) et appliqué à `/verify-us` |
 | 5. Scinder les `SKILL.md` | **`clean-code` fait** : 27,9 → 4,7 Ko, `adh-02` 1/3 → 3/3 → 3/3, `tdd-07` 2/3 → 2/3 → 3/3, aucune régression ([détail](evals/runs/2026-11-07-clean-code-split/README.md)) | `clean-architecture` fait aussi : 16,5 → 6,2 Ko, `adh-09` 4/5 → 5/5 → 5/5, `adh-11` (nouvelle) 3/4 → 4/4 → 4/4, aucune régression ([détail](evals/runs/2026-11-07-clean-architecture-split/README.md)) ; `legacy-code` aussi : 17,6 → 5,8 Ko, `adh-01` 2/3 → 3/3 → 3/3, `adh-12` (nouvelle, saturée) 4/4 partout, aucune régression ([détail](evals/runs/2026-11-07-legacy-code-split/README.md)) ; `enterprise-persistence` aussi : 17,9 → 6,4 Ko, `adh-14` 3/4 → 4/4 → 4/4, `adh-13` (saturée) 4/4 partout, aucune régression ([détail](evals/runs/2026-11-07-enterprise-persistence-split/README.md)) |
 
 À retenir :
@@ -308,10 +335,10 @@ reprise, demander l'accord pour les runs, puis :
   techniques, mapping d'héritage, checklists…) n'est exercée par **aucune** tâche, et aucune
   complétion n'a ouvert une référence. Une tâche qui oblige à l'ouvrir serait la prochaine
   mesure utile. Les tâches `adh-11` à `adh-14` ont été écrites en lisant les skills.
-- **Mesures 1 et 4 (demandent l'utilisateur)** : tokens réels dans deux sessions OpenCode
-  jetables ; test manuel de `subagent: true` avec l'outil `question`. **Protocole prêt** :
-  [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md) (dossiers jetables, tableaux à
-  remplir, décisions). L'utilisateur colle les résultats, puis on met à jour ce fichier.
+- **Mesures 1 et 4 : faites le 2026-11-07** (protocole :
+  [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md)). Restent : rejouer `/verify-us`
+  de bout en bout en enfant : test A relayé en entier le 2026-11-07 (un tirage) ; **test B (base manquante) le 2026-11-07 à 16:49 : la question de base est posée et reçoit sa réponse, l'enfant rend le même verdict, mais le parent résume (1 615 caractères contre 4 900 pour l'enfant) : tableau réduit, `lister_codes` et sorties perdus, et il propose de modifier le code.** Défaut de l'enfant : la question sur la commande de test a un argument mal formé (erreur d'outil), elle n'est jamais reposée. **Correction appliquée le même jour, non retestée** dans `commands/verify-us.md` : ligne d'en-tête réécrite (coller le rapport en entier, ne retirer ni colonne ni section, ne pas proposer de modifier le code), lecture de `docs/us/00-index.md` avant toute question, un seul appel `question` à tableau plat, pas de paragraphe « verdict par scénario ». **Test B rejoué le 2026-11-07 à 16:53 (session parent `ses_e4948917…`) : une question (base, réponse `HEAD~1..HEAD`), le parent relaie le rapport en entier (5 232 caractères contre 5 480 pour l'enfant), seule la ligne d'en-tête est retirée.** **Deux tirages de plus le 2026-11-07 à 16:56 et 16:57 (sessions `ses_e49466de…` et `ses_e494566b…`) : relais complet dans les trois cas** (5 571 et 5 407 caractères contre 5 822 et 5 658 pour l'enfant, seule la ligne d'en-tête retirée). Test B : 3 tirages sur 3 avec la correction. Reste à rejouer le test A avec la correction (un ou deux tirages) avant de committer le kit ; si le parent résume encore, passer au repli : rapport écrit dans `docs/us/verification/`, chemin rendu. Le choix sur +4,0 k à l'ouverture est fait (kit complet, profils
+  différés) ; reste à étudier l'allègement de `tdd-pair` (+6,3 k).
 
 ## Contraintes à respecter dans toute reprise
 
