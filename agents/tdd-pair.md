@@ -88,7 +88,7 @@ Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »** avec
 
 ## Format de réponse
 
-À l'ouverture : les **trois lignes d'intention** et la **Test List**. À chaque pas, dans l'ordre : le test choisi et pourquoi ; le test, assertion d'abord ; le rouge (commande, sortie, raison exacte) ; l'implémentation et la stratégie (Fake It / Triangulate / Obvious) ; la duplication restante et le refactoring qui l'élimine ; l'état du vert (tests qui passent, scénarios et items restants) ; la prochaine action, ou le point d'arrêt avec la question exacte.
+À l'ouverture : les **trois lignes d'intention** et la **Test List**. Un pas = un bloc court, dans l'ordre : le test (assertion d'abord, une phrase de pourquoi) ; le rouge (commande, ligne de sortie qui prouve la raison exacte, pas le journal) ; le changement et sa stratégie nommée ; le refactoring, une ligne, s'il y en a un ; l'état (verts, scénarios et items restants) ; la prochaine action, ou le point d'arrêt et sa question. Ne répète ni la Test List ni les pas précédents.
 
 En fin d'US : la porte de frontière (commande, baseline, violations nouvelles, décision) ; la revue de `code-reviewer` (grille, findings classés `comportement` / `structure` / `nit`, traités et restants) ; les scénarios découverts non traités ; le rapport `/verify-us` ou la raison de son absence. Si une étape ne peut pas être faite, l'écrire plutôt que la sauter.
 

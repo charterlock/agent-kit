@@ -196,7 +196,7 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. Runs de 
   `**Validé par** : <nom>, <date>`, que les commandes ne remplissent jamais (`/backlog`, `/refine-us`,
   exemple 02). Deux tests de contrat. `tdd-pair` non touché (plafond). **Risque** : l'`Étape` est
   mise à jour à la main, donc peut dériver ; aucun essai sur un projet jetable.
-- **Reste** : Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
+- **Lot 3 (2026-11-07)** : F6 — `/verify-us` écrit son rapport dans `docs/us/verification/` par défaut : **3 tirages sur 3** conformes à la grille, rapport relayé en entier ([détail](evals/runs/2026-11-07-ux-f6-f7/README.md)). **Non fait** : le relais dans une vraie session OpenCode avec `subagent: true` (tests A et B de `test-verify-us/PROTOCOLE.md`), tirages faits en sous-agents. F7 — resserrement de la section « Format de réponse » de `tdd-pair` : **non concluant**, aucune régression mesurée (45/54 → 47/54, longueur −3 %), gardé.
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
   `/setup` demande de l'alléger d'abord.
 

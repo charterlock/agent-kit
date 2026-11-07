@@ -63,7 +63,7 @@ Rends exactement ceci. Si tu es lancé en sous-agent (« You are a subagent… �
 
 ### Verdict
 
-`CONFORME` | `NON CONFORME` | `NON PROUVÉ` — une phrase. Le verdict par scénario se lit dans le tableau ; n'ajoute pas de paragraphe « verdict par scénario ».
+`CONFORME` | `NON CONFORME` | `NON PROUVÉ` — une phrase. Le verdict par scénario se lit dans le tableau ; n'ajoute pas de paragraphe « verdict par scénario ». Puis la ligne `Rapport écrit : docs/us/verification/NN-<slug>.md` (voir « Écriture du rapport »).
 
 ### Couverture des scénarios
 
@@ -101,7 +101,7 @@ Une ligne par limite observée : test non filtré, scénario dont le test n'asse
 
 Une ligne, celle du verdict :
 
-- `CONFORME` → `Étape` de l'US à `/sync-docs` dans l'index (cette commande n'écrit pas), puis `/sync-docs <diff>`, avec ce rapport si un fichier a été demandé ; le PO décide ensuite de fusionner.
+- `CONFORME` → `Étape` de l'US à `/sync-docs` dans l'index (cette commande n'écrit pas), puis `/sync-docs <diff>`, avec le fichier du rapport ; le PO décide ensuite de fusionner.
 - `NON CONFORME` → faire corriger les lignes en échec par `tdd-pair` (entrée D, une par tour) ; un hors-périmètre implémenté se retire ou le PO le tranche.
 - `NON PROUVÉ` → apporter la preuve manquante (test lié, commande, runner), puis relancer `/verify-us`. Un comportement préexistant (`Rouge d'abord ? non`) reste au PO.
 
@@ -112,7 +112,7 @@ Une action précise : fournir la commande de test, localiser le test de `S3`, tr
 ## Règles
 
 - **Le rapport est ton dernier message.** Lancé en enfant, seul ton dernier message revient à l'appelant : rien après le rapport, ni question, ni résumé, ni commentaire. Les questions de blocage (US ou base manquante) se posent **avant**, avec l'outil `question`, **après** avoir lu `docs/us/00-index.md` : ne demande pas ce que le bloc `## Exécution` déclare déjà. Un seul appel, et chaque question porte `question`, `header` et `options` (un tableau `questions` plat, jamais imbriqué) ; si l'outil rejette l'appel, corrige-le et rappelle-le.
-- **Ne jamais modifier** la US, le code ou les tests : tu produis un rapport.
+- **Ne jamais modifier** la US, le code ou les tests : tu produis un rapport, et ton seul écrit est `docs/us/verification/`.
 - **Ne jamais inventer un test** ni compter un `skip`, un `xfail` ou un test désactivé comme vert.
 - **Un `.feature` n'est pas un test.** Sans step definition et sans runner, il ne prouve rien : `NON PROUVÉ`.
 - **Ne pas confondre spec et preuve.** Un fichier `.feature` trouvé par `grep` n'est pas une sortie de runner.
@@ -132,7 +132,7 @@ Une action précise : fournir la commande de test, localiser le test de `S3`, tr
 
 ## Écriture du rapport
 
-Si l'utilisateur demande un fichier, écris `docs/us/verification/NN-<slug>.md` — jamais dans la US. Le rapport contient le verdict, le tableau de couverture et les limites. Il ne remplace pas la section `## Implémentation` de la US, que `/sync-docs` écrit.
+**Par défaut**, écris le rapport complet dans `docs/us/verification/NN-<slug>.md` (même `NN-<slug>` que la US), avant ton dernier message ; une relance le remplace. Le fichier reprend le rapport tel que tu vas le rendre : verdict, toutes les sections, avec les commandes et sorties. Ton message final le reprend aussi en entier et la ligne `Rapport écrit : <chemin>` suit le verdict : si l'appelant le résume, le fichier garde tout. C'est le seul fichier que tu écris : jamais dans la US. Il ne remplace pas la section `## Implémentation` de la US, que `/sync-docs` écrit. Écriture impossible : le dire dans « Ce que la vérification ne prouve pas ».
 
 ---
 

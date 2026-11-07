@@ -771,6 +771,13 @@ class TestReadmeContract(unittest.TestCase):
             text = (commands / f"{name}.md").read_text(encoding="utf-8")
             self.assertIn("`Étape`", text, f"/{name} : ne dit pas quelle valeur d'Étape écrire")
 
+    def test_verify_us_writes_its_report_by_default_and_points_to_it(self) -> None:
+        text = (verify_kit.ROOT / verify_kit.COMMANDS_ROOT / "verify-us.md").read_text(encoding="utf-8")
+
+        self.assertIn("**Par défaut**, écris le rapport complet dans `docs/us/verification/NN-<slug>.md`", text)
+        self.assertIn("Rapport écrit :", text)
+        self.assertNotIn("Si l'utilisateur demande un fichier", text)
+
     def test_po_validation_is_a_named_and_dated_gesture(self) -> None:
         commands = verify_kit.ROOT / verify_kit.COMMANDS_ROOT
         for name in ("backlog", "refine-us"):
