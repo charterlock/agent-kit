@@ -1,6 +1,6 @@
 ---
 name: clean-architecture
-description: Dependency Rule et frontières de composants selon Robert C. Martin — dans quel sens vont les dépendances, REP, CCP, CRP, ADP, SDP, SAP, SOLID au niveau architecture, Screaming Architecture, Humble Object, base et frameworks comme détails. Use when judging a dependency direction, deciding where to draw a component boundary in code, reviewing a project structure, or when a change is blocked because a module depends on a detail. Pour le code au niveau classe et fonction, clean-code ; pour le HLD et sa documentation, architecture-practice ; pour les contextes métier, ddd-strategic.
+description: Dependency Rule et frontières de composants selon Robert C. Martin — dans quel sens vont les dépendances, vocabulaire hexagonal (domaine, application, adaptateurs, ports), preuves de frontière observables dans un diff, REP, CCP, CRP, ADP, SDP, SAP, SOLID au niveau architecture, Screaming Architecture, Humble Object, base et frameworks comme détails. Use when judging a dependency direction, deciding where to draw a component boundary in code, naming domain/application/adapter layers, proving a boundary in a diff, reviewing a project structure, or when a change is blocked because a module depends on a detail. Pour le code au niveau classe et fonction, clean-code ; pour le HLD et sa documentation, architecture-practice ; pour les contextes métier, ddd-strategic.
 ---
 
 # Clean Architecture — décider des dépendances
@@ -142,32 +142,69 @@ Regarder l'arborescence et se demander : **que crie-t-elle ?**
 | Le découpage en services est présenté comme l'architecture | « the architecture of a service is not an architecture » | 224-232 |
 | La logique métier est dans le contrôleur ou la vue | Humble Object inversé | 202-205 |
 
-## 10. Checklist de revue
+## 10. Vocabulaire hexagonal et preuves de frontière
+
+**Trois couches, un seul sens.** Le **domaine** (entités, VALUE OBJECTS, invariants, ports
+du domaine) et l'**application** (cas d'usage, orchestration, ports de sortie) forment
+l'**inside** ; les **adaptateurs** (HTTP, CLI, UI, base, messaging, API tierce) forment
+l'**outside**. Un **port** est possédé par l'intérieur ; un **adaptateur** l'implémente et
+traduit entre le modèle et la technologie. Un adaptateur **primaire** (*driving*) appelle
+l'application ; un adaptateur **secondaire** (*driven*) est appelé par elle. La
+**composition root** (`main`, `bootstrap`, `container`) est le seul endroit qui connaît les
+deux côtés et câble les adaptateurs aux ports.
+
+**Ce que cela change dans une revue** : un `import` d'adaptateur dans le domaine est une
+Dependency Rule inversée, même si le test passe. Un port déclaré dans l'adaptateur est une
+interface au mauvais propriétaire (p. 99-104). Un domaine qui ne compile pas sans
+l'infrastructure n'a pas de frontière : il a un dossier.
+
+**Quatre preuves observables dans un diff** — contrat complet dans
+`docs/agent-kit/boundaries.md` :
+
+| Preuve | Commande | Échec observable |
+|---|---|---|
+| Sens des imports | `<boundary-command>` du projet (`lint-imports`, `depcruise`, ArchUnit, `deptrac`, `go-arch-lint`…) | arête intérieur → extérieur, `fichier:ligne` |
+| Provenance du port | règle « port owner » du même outil, ou chemin + import | port dans l'adaptateur, ou adaptateur importé par le domaine |
+| Cœur sans infrastructure | `<core-test-command>` avec adaptateurs absents ou non démarrés | import error, ou test rouge sur un domaine qui atteint l'infra |
+| Périmètre du diff | `git diff --name-only --diff-filter=ACM` + denylist déclarée | un fichier interne modifié contient un symbole d'infra |
+
+**Une porte, pas un avis.** Le nœud `design-gate` s'exécute entre `tdd-pair` et
+`code-reviewer` ; il compare le diff à la **baseline** capturée avant le premier rouge. Une
+violation nouvelle renvoie au cycle, pas à la revue. La porte ne prouve pas que la frontière
+est bien choisie — c'est la décision de ce skill : nommer l'axe de changement et son coût.
+
+## 11. Checklist de revue
 
 - [ ] Chaque dépendance de code source pointe-t-elle vers une politique de plus haut niveau (p. 197) ?
 - [ ] L'axe de changement protégé par chaque frontière est-il nommé ?
 - [ ] La forme de la frontière est-elle la moins chère possible (code source avant service) (p. 174-179) ?
 - [ ] Le domaine compile-t-il sans l'infrastructure ?
+- [ ] Chaque port est-il déclaré dans la couche qui l'utilise, et implémenté par l'adaptateur (pas l'inverse) (p. 99-104) ?
+- [ ] Le cœur compile-t-il et teste-t-il sans les adaptateurs, et pas seulement sans réseau ?
+- [ ] La porte de frontière (`design-gate`) a-t-elle été exécutée sur le diff, avec sa baseline ?
 - [ ] Aucun cycle entre composants (p. 119) ?
 - [ ] Les composants stables sont-ils abstraits, les instables concrets (p. 132-136) ?
 - [ ] La structure crie-t-elle le métier, et non le framework (p. 191-194) ?
 - [ ] Chaque test unitaire s'exécute-t-il sans base, sans réseau, sans navigateur (p. 202-205) ?
 - [ ] La base, le web et les frameworks sont-ils en périphérie (p. 255-268) ?
 
-## 11. Format de réponse attendu
+## 12. Format de réponse attendu
 
 1. **Dépendance en cause** — la ligne de code ou la flèche de composant qui pose problème, avec le fichier.
 2. **Axe de changement** — ce qu'on veut pouvoir changer, et sa probabilité.
 3. **Frontière proposée** — sa forme (code source, composant, processus, service) et qui possède l'interface.
 4. **Coût** — indirections, câblage, tests à écrire, temps de build ou de déploiement.
 5. **Ce qui reste un détail** — ce qu'on refuse explicitement de laisser entrer.
-6. **Le test qui prouve la frontière** — un test qui compile ou s'exécute sans l'infrastructure.
+6. **La preuve de frontière** — la commande qui échoue sur une arête inversée (`<boundary-command>`), le test qui compile ou s'exécute sans l'infrastructure, et le delta par rapport à la baseline.
 
-## 12. Refus explicites
+## 13. Refus explicites
 
 | Demande | Réponse |
 |---|---|
 | « Mets les annotations ORM sur les entités du domaine » | Fuite d'un détail dans la politique (p. 255-260) |
+| « Mets l'interface dans l'adaptateur, c'est plus simple » | Le port appartient au côté stable (p. 99-104) ; l'adaptateur l'importe, jamais l'inverse |
+| « Le test passe, donc la frontière est respectée » | Un test vert ne prouve pas le sens d'un import ; exécuter `design-gate` sur le diff |
+| « La frontière est propre, le diagramme le montre » | Un diagramme n'est pas une preuve ; la preuve est une commande qui échoue sur une arête inversée |
 | « Commence par découper en microservices » | Un service n'est pas une architecture ; commencer par la frontière la moins chère (p. 174-179, 224-232) |
 | « Ajoute une interface partout, au cas où » | Une abstraction sans second implémenteur ni test est une dette (p. 206-209) |
 | « Le framework est notre architecture » | Le framework est un détail ; l'adopter dans le domaine, c'est l'épouser (p. 265-268) |

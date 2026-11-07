@@ -28,7 +28,7 @@ agent-kit/
 │   ├── ddd-strategic/      # BOUNDED CONTEXT, CONTEXT MAP, distillation…
 │   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
 │   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
-│   ├── clean-architecture/ # Dependency Rule, frontières, composants, détails
+│   ├── clean-architecture/ # Dependency Rule, frontières, ports/adaptateurs, preuves
 │   ├── architecture-practice/ # pilotes, vues, HLD, rationale, évaluation
 │   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
 │   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
@@ -75,7 +75,8 @@ agent-kit/
 │       ├── graphs.md     # feature-to-docs ; le registre des sous-graphes versionnés
 │       ├── graphs/       # tdd-microcycle.graph : appelé par uses: tdd-microcycle@1
 │       ├── scenarios-executables.md # contrat scénario -> test nommé ou .feature + step
-│       ├── examples/     # cinq artefacts remplis : carte, US, graphes, scénario exécutable
+│       ├── boundaries.md # contrat frontière -> déclaration, quatre preuves, porte
+│       ├── examples/     # six artefacts remplis : carte, US, graphes, scénario, porte de frontière
 │       ├── ddd/          # Domain-Driven Design (Eric Evans)
 │       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
 │       ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
@@ -180,6 +181,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Relier un scénario à un test exécutable | `docs/agent-kit/scenarios-executables.md` — test nommé par défaut, `.feature` + step definition en option |
+| Prouver une frontière dans un diff | `docs/agent-kit/boundaries.md` — déclaration des couches et ports, quatre preuves, baseline et porte `design-gate` |
 | Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
 | Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
 
@@ -298,7 +300,7 @@ Les skills se recouvrent volontairement sur les sujets voisins. La règle est **
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 | Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
 | Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
-| Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
+| Où tracer une frontière, dans quel sens vont les dépendances, et comment la prouver dans un diff ? | `clean-architecture` |
 | Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
 | Comment câbler deux contextes ? | `ddd-strategic` puis `ddd-integrating` |
 | Comment tenir un agrégat dans du code réel ? | `ddd-tactical` puis `ddd-implementing` |
@@ -314,7 +316,7 @@ Cinq agents de rôle, transversaux aux livres. Un agent **primary** se sélectio
 | Agent | Mode | Rôle | Skills chargés |
 |---|---|---|---|
 | `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US et l'intention de design avant le premier test ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé ; sur du code sans tests, bascule en mode legacy (caractérisation d'abord) | `tdd-by-example`, `outside-in-tdd`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
+| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US, l'intention de design et la baseline de frontière avant le premier test ; exécute `design-gate` sur le diff avant la revue ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé ; sur du code sans tests, bascule en mode legacy (caractérisation d'abord) | `tdd-by-example`, `outside-in-tdd`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
 | `tdd-worker` | subagent | Exécute un seul scénario ou un seul finding de revue, rouge montré avant le code, et rend la preuve (test, sortie rouge, sortie verte, fichiers) à l'appelant ; `bloqué` + question si l'entrée manque, sans dialogue avec l'humain | `tdd-by-example`, `outside-in-tdd`, `clean-code`, `refactoring`, `legacy-code` |
 | `loop-engineer` | primary | Transforme un cap en graphe d'orchestration : portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées, sous-graphes versionnés (`uses`, `with`, `out`) ; rend une proposition à valider, jamais un arrêt décidé par le modèle | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `ddd`, `resilience`, `mutation-testing`, `clean-architecture`, `refactoring` |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne, et nomme les docs que le diff invalide | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
@@ -342,11 +344,11 @@ Les commandes ne décident rien : elles rendent des hypothèses ou des constats 
 
 Flux de découverte, en amont de la livraison : `/discover <outcome|récits>` → validation PO de la cible et du test → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog`.
 
-Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO.
+Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO.
 
-Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md`, avec la porte de conformité `verify-us` entre la revue et la mise à jour documentaire ; la boucle TDD est un **sous-graphe versionné** (`docs/agent-kit/graphs/tdd-microcycle.graph`), appelé par `uses: tdd-microcycle@1` — une porte et une frontière d'écriture par phase, un seul arrêt, aucun cycle d'appels.
+Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md`, avec la porte de frontière `design-gate` entre la boucle TDD et la revue, puis la porte de conformité `verify-us` entre la revue et la mise à jour documentaire ; la boucle TDD est un **sous-graphe versionné** (`docs/agent-kit/graphs/tdd-microcycle.graph`), appelé par `uses: tdd-microcycle@1` — une porte et une frontière d'écriture par phase, un seul arrêt, aucun cycle d'appels.
 
-Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 Pour un code existant dont il faut connaître le coût avant d'y toucher : `/survey <périmètre>` → lecture du survey → `domain-modeler` si une frontière de contexte est en jeu.
 

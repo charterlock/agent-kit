@@ -6,7 +6,7 @@ Le micro-cycle TDD est un **sous-graphe versionné** : il vit dans [`graphs/tdd-
 
 ## 1. `feature-to-docs` — de la feature au diff documenté
 
-Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la boucle au sous-graphe `tdd-microcycle@1`, borné par `max`, et le nœud `verify-us` ajoute la porte de conformité scénario → liaison exécutable avant la mise à jour documentaire.
+Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la boucle au sous-graphe `tdd-microcycle@1`, borné par `max` ; le nœud `design-gate` vérifie que le diff ne traverse aucune frontière à l'envers avant la revue ; le nœud `verify-us` ajoute la porte de conformité scénario → liaison exécutable avant la mise à jour documentaire.
 
 ```graph
 graph: feature-to-docs
@@ -43,8 +43,16 @@ node tdd-pair
   with: scenario=<US>, test-command=`<commande du projet>`, test-path=<chemin des tests>, src-path=<chemin du code>
   out: tdd-proof
   max: 3
-  pass: code-reviewer
+  pass: design-gate
   fail: tdd-pair
+
+node design-gate
+  does: vérifier que le diff ne traverse aucune frontière à l'envers, par rapport à la baseline
+  check: `<boundary-command>` et `<core-test-command>` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -E '^(<domain-path>|<application-path>)/' | xargs grep -lE '<denylist>')"`
+  gate: auto
+  max: 2
+  pass: code-reviewer
+  fail: tdd-pair, suspend:boundary-decision
 
 node code-reviewer
   does: relire le diff, un catalogue à la fois
@@ -72,7 +80,7 @@ node sync-docs
   fail: suspend:docs-conflict
 
 stop done
-  event: `<commande de test>` passe, `/verify-us` rend CONFORME, et human:PO a fusionné la PR
+  event: `<commande de test>` passe, `design-gate` ne rend aucune violation nouvelle, `/verify-us` rend CONFORME, et human:PO a fusionné la PR
 
 stop rejected
   event: human:PO a refusé le cap ou le backlog
@@ -84,7 +92,21 @@ suspend docs-conflict
   asks: la mise à jour documentaire contredit-elle une décision du PO ?
   owner: PO
   resume: sync-docs
+
+suspend boundary-decision
+  asks: la frontière est-elle au bon endroit, ou faut-il assumer une dette ?
+  owner: dev
+  resume: design-gate
 ```
+
+La porte `design-gate` s'exécute sur le diff, jamais sur l'intention : la baseline est
+capturée par `tdd-pair` avant le premier rouge, et la porte ne compare que les violations
+nouvelles. La commande de frontière est donc exécutée en **mode delta** — mode natif de
+l'outil, ou script du projet qui compare les listes triées ; la commande brute ne sert qu'à
+capturer la baseline, sinon la porte échouerait sur la dette existante. Une violation
+nouvelle renvoie à `tdd-pair` — on corrige dans le cycle, pas dans la revue. Deux échecs identiques épuisent `max: 2` et suspendent sur `boundary-decision` :
+la question n'est plus « comment passer » mais « la frontière est-elle au bon endroit ».
+Le contrat des quatre preuves est dans [`boundaries.md`](boundaries.md).
 
 La porte `verify-us` cherche le marqueur `S<n>` dans le dossier de tests, jamais dans
 `docs/us/` ni dans un `.feature` seul. Si le projet utilise Gherkin, la seconde commande

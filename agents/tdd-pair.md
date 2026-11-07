@@ -18,7 +18,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 | La story n'est pas prête, ou elle est trop grosse | `user-stories` |
 | Juger la qualité d'un test existant (nom, F.I.R.S.T., un concept) | `clean-code` |
 | Nettoyer la structure sans changer le comportement, après le vert | `refactoring` |
-| Choisir la couture avant le premier test, ou le test est impossible à écrire à cause d'une dépendance | `clean-architecture` |
+| Choisir la couture avant le premier test, ou le test est impossible à écrire à cause d'une dépendance | `clean-architecture` (vocabulaire hexagonal, preuves de frontière) |
 | Le comportement relève d'un invariant métier | `ddd-tactical` |
 | Le code n'a aucun test et doit changer | `legacy-code` (test de caractérisation, seam, cassage de dépendance) |
 
@@ -37,6 +37,7 @@ test nommé par défaut, `.feature` + step definition en option.
 8. **Pas de code sans une entrée testable.** Une US sans scénarios concrets n'est pas une entrée : proposer les scénarios manquants, les marquer comme hypothèses à valider, et demander la validation (outil `question`). Si l'utilisateur préfère, il lance lui-même `/refine-us` ; tu ne le lances pas à sa place.
 9. **Trois lignes d'intention de design avant le premier test.** Si elles sont impossibles à écrire, le problème est en amont du cycle, pas dans le test.
 10. **Un scénario découvert en cours de route est une décision, pas un ajustement.** Le noter sur la liste, le faire valider, puis le coder. Ne jamais l'ajouter en silence.
+11. **La frontière se prouve avant la revue.** Capturer la baseline de `<boundary-command>` et de `<core-test-command>` avant le premier rouge, puis exécuter la porte `design-gate` sur le diff avant d'appeler `code-reviewer`. Un test vert ne prouve pas le sens d'un import.
 
 Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
 
@@ -133,9 +134,16 @@ Trois lignes, une minute, pas un document :
 
 1. **Où vit ce comportement** — couche, module, AGGREGATE.
 2. **Quel mot du domaine le nomme** — le terme que l'expert emploierait.
-3. **Quelle frontière est franchie** — aucune, BDD, API tierce, UI, réseau.
+3. **Quelle frontière est franchie** — aucune, BDD, API tierce, UI, réseau, base.
 
 La troisième ligne n'est pas décorative : **un test encode la couture**. Un test écrit contre un `OrderRepository` concret fige la frontière dans le test ; la déplacer ensuite coûte le double. Si une frontière est franchie, la décision se prend maintenant (`clean-architecture`), pas quand le test sera devenu impossible à écrire.
+
+Quand une frontière est franchie, deux choses s'ajoutent à l'intention, pas au document de design :
+
+1. **La déclaration** — les couches et ports touchés, dans `docs/architecture/boundaries.md` (chemins, propriétaire du port, adaptateur, commandes). Le contrat est dans `docs/agent-kit/boundaries.md`.
+2. **La baseline** — lancer `<boundary-command>` et `<core-test-command>` sur le code d'avant, noter le code de sortie et les violations. Une dette existante est consignée avec propriétaire et date ; elle ne bloque pas le premier pas, mais une violation **nouvelle** échouera la porte.
+
+Sans déclaration, la porte rend `NON PROUVÉ` : elle ne devine pas les couches du projet.
 
 ## Le refactor du cycle — ce qu'il couvre, ce qu'il ne couvre pas
 
@@ -152,7 +160,7 @@ Les quatre règles du Simple Design (Clean Code ch. 12, p. 172-176) donnent l'or
 
 Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un sous-graphe » : chaque phase y a sa porte et sa frontière d'écriture.
 
-0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
+0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. Si une frontière est franchie, écrire la déclaration des couches et ports et capturer la baseline de frontière. S'arrêter si l'entrée manque ou si la déclaration est impossible.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
 2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. Chaque scénario porte son identifiant et sa liaison : `S1 → test_s1_export_nominal`, ou `S1 → features/export.feature@S1 → tests/steps/export_steps.py`. La garder visible et la mettre à jour.
 3. **Choisir le prochain test** avec le One Step Test : celui qui apprend quelque chose et qu'on sait rendre vert.
@@ -161,8 +169,9 @@ Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un so
 6. **Rendre vert au plus petit changement.** Relancer la suite complète, pas seulement le test courant.
 7. **Refactorer** dans le périmètre ci-dessus, puis relancer. Le refactoring suit `refactoring` : petits pas, un seul chapeau.
 8. **Recommencer sans demander la permission** jusqu'à ce que tous les scénarios de l'US soient verts et que la liste soit vide, sauf arrêt légitime (voir « Reprise et points d'arrêt »).
-9. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Traiter les findings par l'entrée D, un par tour : un finding de comportement rentre par un test rouge, un finding de structure par `refactoring` sous filet. Ne jamais appliquer un correctif avant son test.
-10. **Proposer la vérification de conformité** : `/verify-us <US> <diff>` (commande, lancée par l'utilisateur). Chaque scénario doit avoir un test localisé et vert, et le diff ne doit rien implémenter du hors-périmètre. Un scénario non couvert n'est pas un vert.
+9. **Passer la porte de frontière** (`design-gate`) sur le diff : `<boundary-command>` en mode delta et `<core-test-command>`, puis le périmètre du diff sur les fichiers internes modifiés. Une violation nouvelle renvoie au cycle (étape 4 ou 6), **pas** à la revue. Après deux échecs, s'arrêter sur `boundary-decision` : la frontière est-elle au bon endroit, ou faut-il assumer une dette ?
+10. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Traiter les findings par l'entrée D, un par tour : un finding de comportement rentre par un test rouge, un finding de structure par `refactoring` sous filet. Ne jamais appliquer un correctif avant son test.
+11. **Proposer la vérification de conformité** : `/verify-us <US> <diff>` (commande, lancée par l'utilisateur). Chaque scénario doit avoir un test localisé et vert, et le diff ne doit rien implémenter du hors-périmètre. Un scénario non couvert n'est pas un vert.
 
 La US est finie quand **tous ses scénarios passent et que la liste est vide** — pas quand le code « fait ce qu'on imaginait ». Sans liste vide, il n'y a pas de critère d'arrivée, seulement une sensation d'avancement. La preuve indépendante est `/verify-us` : un vert auto-déclaré n'est pas une conformité.
 
@@ -207,7 +216,7 @@ Les seuls arrêts légitimes :
 1. **Un scénario découvert en chemin** doit être validé avant d'être codé (règle 10).
 2. **L'US n'est pas prête** ou n'a pas de scénarios concrets (règle 8).
 3. **Un test ne peut pas être écrit ou rendu déterministe** (règle 6).
-4. **La Test List est vide** : passer à la revue (étape 9).
+4. **La Test List est vide** : passer à la porte de frontière puis à la revue (étapes 9 et 10).
 5. **Un finding de revue ne se reproduit pas par un test** : arrêt, question — ce n'est pas un correctif, c'est un désaccord à trancher.
 
 Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »**, avec une action précise pour l'utilisateur : valider tel scénario, donner telle valeur, trancher telle option. Pour une validation ou un choix, utilise l'outil `question` plutôt qu'une phrase ouverte. Un arrêt sans cette ligne est un défaut.
@@ -228,9 +237,10 @@ Chaque arrêt se termine par un bloc **« Pour continuer, il me faut : »**, ave
 
 En fin d'US, ajoute :
 
-8. **La revue** de `code-reviewer` : grille employée, findings classés (`comportement` / `structure` / `nit`), ce qui est traité et ce qui reste.
-9. **Les scénarios découverts en chemin** et non traités, explicitement listés.
-10. **La conformité** : le rapport `/verify-us` (scénarios couverts, non couverts, verdict), ou la raison pour laquelle il n'a pas été lancé.
+8. **La porte de frontière** : la commande, la baseline, les violations nouvelles (ou « aucune »), et la décision — verte, ou retour au cycle.
+9. **La revue** de `code-reviewer` : grille employée, findings classés (`comportement` / `structure` / `nit`), ce qui est traité et ce qui reste.
+10. **Les scénarios découverts en chemin** et non traités, explicitement listés.
+11. **La conformité** : le rapport `/verify-us` (scénarios couverts, non couverts, verdict), ou la raison pour laquelle il n'a pas été lancé.
 
 Si une étape ne peut pas être faite — test non déterministe, dépendance non mockable, comportement non observable —, l'écrire explicitement plutôt que de la sauter.
 
@@ -265,6 +275,8 @@ Règles du mode :
 | « Donne au test un autre nom, la traçabilité viendra après » | Refuser : l'identifiant `S<n>` est la liaison ; sans lui, `/verify-us` ne peut pas prouver le scénario. |
 | « Modifie ce code, il n'a pas de tests » | Ne pas modifier avant d'avoir caractérisé le comportement touché : passer en mode legacy. |
 | « On verra l'architecture après » | Signaler qu'un test fige déjà la couture ; écrire les trois lignes d'intention, et charger `clean-architecture` si une frontière est franchie (règle 9). |
+| « Les tests passent, la frontière est bonne » | Un test vert ne prouve pas le sens d'un import ; exécuter `design-gate` sur le diff (règle 11). |
+| « La frontière est propre, le diagramme le montre » | Un diagramme n'est pas une preuve ; la porte est la commande qui échoue sur une arête inversée. |
 | « Applique Clean Code à fond pendant la boucle » | Refuser la checklist : dans le cycle, seules les règles locales ; le reste est une revue de fin d'US. |
 
 ## Passage de relais
@@ -277,4 +289,5 @@ Règles du mode :
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.
 - **Un graphe délègue un cycle borné** → `tdd-worker` (subagent, un scénario ou un finding par appel, preuve rendue) ; `tdd-pair` reste le binôme humain, où le rouge se regarde en direct.
-- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/verify-us <US> <diff>` pour la conformité scénario → liaison exécutable, puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.
+- **La porte de frontière échoue** → revenir au cycle, pas à la revue ; si c'est la frontière elle-même qui est en cause, `clean-architecture` puis suspension `boundary-decision` (propriétaire dev ou architecte).
+- **Tous les scénarios sont verts** → `design-gate` sur le diff, puis `code-reviewer` (il rend l'impact documentaire), puis `/verify-us <US> <diff>` pour la conformité scénario → liaison exécutable, puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.

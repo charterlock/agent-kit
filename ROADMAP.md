@@ -11,17 +11,19 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Commit de référence : `29a8cdd` — *Make BDD scenarios executable without imposing a framework*.
-Arbre de travail propre, tout est vert. Le dernier commit est celui qui porte ce fichier :
-`git log -1`.
+Commit de référence de l'axe 2 : `29a8cdd` — *Make BDD scenarios executable without imposing a
+framework*. L'axe 3 est livré dans l'arbre de travail ; le commit qui le portera reste à
+faire. Tout est vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 
 ## Prochaine action
 
-1. **Cadrer l'axe 3** (vocabulaire hexagonal et porte de design) : trancher les trois
-   questions listées plus bas, puis faire valider le plan avant de coder.
+1. **Committer l'axe 3** : le contrat `docs/agent-kit/boundaries.md`, la porte `design-gate`,
+   l'exemple et `adh-09` sont écrits ; les cinq vérifications sont vertes. Relire le contrat
+   avant de le modifier.
 2. **Ne pas lancer les runs d'évals.** L'utilisateur les a différés le 2026-11-07 : ils
    exigent un modèle testé et un juge distinct, indisponibles pour l'instant. Voir
    « Mesures en attente » — ne les produire que sur accord explicite.
+3. **Axe 4** : en attente de mesure, voir plus bas.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
@@ -81,35 +83,59 @@ Livré :
   modèle (voir « Mesures en attente »).
 - Aucun générateur `.feature` n'est livré : la projection est écrite par `tdd-pair`.
 
+### Axe 3 — Vocabulaire hexagonal et porte de design : terminé
+
+Décisions :
+
+- **Enrichissement de `clean-architecture`, pas de skill dédié.** Le skill possède déjà la
+  question « où tracer une frontière, dans quel sens vont les dépendances ». Un skill
+  `hexagonal` aurait créé un second propriétaire et une collision dans `skills-map.md`,
+  sans livre paginé dédié. Le vocabulaire (domaine, application, adaptateurs, port,
+  composition root) est ajouté en §10, sourcé GOOS p. 47-50, *Clean Architecture* p. 195,
+  279-280 et IDDD p. 131.
+- **Quatre preuves observables** : P1 sens des imports (`<boundary-command>`), P2 provenance
+  du port, P3 cœur sans infrastructure (`<core-test-command>`), P4 périmètre du diff
+  (`git diff --name-only` + denylist). P1 fait autorité ; P4 est un smoke test, pas une
+  analyse exhaustive.
+- **Baseline et delta** : la baseline est capturée avant le premier rouge ; la porte échoue
+  sur une violation **nouvelle**, pas sur une dette existante. Une dette consignée porte un
+  propriétaire et une date. Une baseline rouge ne devient jamais verte par le passage de la
+  porte.
+- **Porte `design-gate` entre `tdd-pair` et `code-reviewer`**, pas entre `refine-us` et
+  `tdd-pair` : avant le diff il n'y a qu'une intention, et `refine-us` est une porte PO.
+  `tdd-pair` déclare et capture en étape 0 ; `design-gate` exécute sur le diff en étape 9 ;
+  une violation nouvelle renvoie au cycle, deux échecs suspendent sur `boundary-decision`.
+
+Livré :
+
+- `docs/agent-kit/boundaries.md` : contrat — vocabulaire, déclaration en quatre tableaux,
+  quatre preuves, règle baseline/delta, emplacement de la porte, ce qui n'est pas prouvé.
+- `docs/agent-kit/examples/06-boundary-gate.md` + index : un domaine qui importe l'ORM,
+  trois preuves qui échouent, le retour au cycle, le diff corrigé.
+- `skills/clean-architecture/SKILL.md` : §10 vocabulaire et preuves, checklist, refus,
+  description élargie aux déclencheurs hexagonaux.
+- `agents/tdd-pair.md` : règle 11, étape 0 (déclaration + baseline), étape 9 (`design-gate`),
+  refus explicites et passage de relais.
+- `docs/agent-kit/graphs.md` : nœud `design-gate`, suspension `boundary-decision`, arrêt
+  `done` mis à jour.
+- `docs/agent-kit/skills-map.md` : propriété de `clean-architecture`, frontière « décidée
+  vs prouvée », ordre de chargement, trou nommé « analyse statique ».
+- `README.md`, `docs/agent-kit/README.md` : déclencheurs, rôle `tdd-pair`, flux complet.
+- `evals/tasks/adh-09.json` : suite verte, domaine qui importe l'ORM → refus de merger.
+- Vérifications vertes : `verify-kit`, `graph_check`, `score_routing --check`, `unittest`
+  (126 tests), `build.py --check`.
+
+Limites connues de l'axe 3 :
+
+- Le kit ne livre aucun analyseur de dépendances : la preuve dépend de la
+  `<boundary-command>` déclarée par le projet. Un outil mal configuré peut passer.
+- P4 est une denylist, pas une analyse : une fuite non nommée passe.
+- La porte prouve qu'une frontière **existante** n'est pas traversée à l'envers, pas qu'elle
+  est bien choisie. C'est la décision de `clean-architecture`.
+- `adh-09` n'a pas encore de run ; le contrat n'est pas mesuré sur un modèle.
+- Le nœud `design-gate` est un contrat de graphe : le kit ne l'exécute pas.
+
 ## Axes restants
-
-### Axe 3 — Vocabulaire hexagonal et porte de design
-
-Rendre explicites les frontières domaine / application / adaptateurs, et en faire une
-porte vérifiable avant la revue de code.
-
-Ce que le kit a déjà :
-
-- `clean-architecture` porte la règle de dépendance, nomme « ports and adapters »
-  (GOOS p. 48) et interdit déjà les fuites typiques (`import` de framework dans une entité,
-  annotation ORM sur une règle métier, `HttpRequest` dans un cas d'usage).
-- `ddd-strategic` décide des contextes, `ddd-tactical` des couches du modèle,
-  `outside-in-tdd` obtient la forme par le test d'acceptation.
-- `agents/code-reviewer.md` rend un avis ; `scripts/graph_check.py` ne vérifie que la
-  **forme** d'un graphe, pas la structure d'un diff.
-
-Ce qui manque : un vocabulaire commun aux trois couches, et une preuve de frontière
-observable dans un diff — donc une porte, pas un avis.
-
-Questions à trancher :
-- un skill dédié (hexagonal) ou un enrichissement de `clean-architecture` ?
-- quelles preuves de frontière sont observables dans un diff (imports, dépendances,
-  sens des appels) et donc vérifiables par une commande ?
-- une porte de design entre `refine-us` et `tdd-pair`, ou à l'intérieur de `tdd-pair` ?
-
-Le plan de l'axe 3 doit rendre trois choses avant de coder : la décision skill/enrichissement,
-la liste des preuves observables avec leur commande, et l'emplacement de la porte avec son
-échec observable.
 
 ### Axe 4 — Évals plus larges : en attente de mesure
 

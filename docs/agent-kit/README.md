@@ -35,7 +35,7 @@ Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à constr
 
 Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → liaison exécutable ; le PO décide de fusionner.
 
-Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
+Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte de frontière `design-gate` entre la boucle TDD et la revue, puis la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
 
 ## Les commandes
 
@@ -57,7 +57,7 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 | Agent | Mode | Rôle |
 |---|---|---|
 | `domain-modeler` | primary | Modélise le domaine et tranche les frontières : agrégat, contexte, coût du choix, test qui le prouve |
-| `tdd-pair` | primary | Conduit la boucle rouge/vert/refactor du graphe `tdd-microcycle` (une porte par phase), un test à la fois, et montre le rouge avant tout code de production |
+| `tdd-pair` | primary | Conduit la boucle rouge/vert/refactor du graphe `tdd-microcycle` (une porte par phase), un test à la fois, montre le rouge avant tout code de production, puis exécute `design-gate` sur le diff avant la revue |
 | `tdd-worker` | subagent | Exécute un seul scénario ou un seul finding, et rend la preuve (test, rouge, vert, fichiers) à l'agent appelant |
 | `loop-engineer` | primary | Transforme un cap en graphe d'orchestration vérifiable, compose des sous-graphes versionnés (`uses`) ; rend une proposition, jamais un arrêt décidé par le modèle |
 | `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, et classe les findings par sévérité avec fichier et ligne |
@@ -80,23 +80,24 @@ Quelques entrées fréquentes :
 | Comment découper ce travail trop gros ? | `story-slicing` |
 | Quel résultat produit poursuivre, et comment le mesurer ? | `framing-outcomes` |
 | Quelle opportunité travailler maintenant ? | `prioritizing-opportunities` |
-| Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
+| Où tracer une frontière, dans quel sens vont les dépendances, et comment la prouver dans un diff ? | `clean-architecture` |
 | Comment changer du code qui n'a pas de tests ? | `legacy-code` |
 | Que fait le système quand une dépendance tombe ? | `resilience` |
 
 ## Voir un artefact rempli
 
-Cinq exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
+Six exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
 
 - [une carte d'impact](examples/01-impact-map.md), produite par `/impact-map` ;
 - [une US prête](examples/02-user-story.md), produite par `/backlog` puis `/refine-us` ;
 - [un graphe d'orchestration](examples/03-graph.md), produit par `/graph` ;
 - [un sous-graphe](examples/04-subgraph.md), appelé par un graphe parent ;
-- [un scénario exécutable](examples/05-executable-scenario.md), lié à un test nommé puis projeté en Gherkin.
+- [un scénario exécutable](examples/05-executable-scenario.md), lié à un test nommé puis projeté en Gherkin ;
+- [une porte de frontière](examples/06-boundary-gate.md), qui refuse un domaine qui importe l'ORM et renvoie au cycle.
 
 Ce sont des **instances, pas des gabarits** : le gabarit vit dans la commande qui produit l'artefact. Les noms, montants et validations sont fictifs, et aucun exemple n'ajoute une règle. Si un exemple contredit un skill, c'est le skill qui fait foi.
 
-Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve.
+Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve. Le contrat qui relie une frontière à sa preuve est dans [Frontières de code](boundaries.md) : quatre preuves, une baseline, une porte `design-gate`.
 
 ## Les livres
 

@@ -1,6 +1,6 @@
 # Exemples travaillés
 
-Cinq artefacts remplis, sur le même fil produit : ramener de 6,2 à 3 jours ouvrés la clôture mensuelle d'un cabinet comptable.
+Six artefacts remplis, sur le même fil produit : ramener de 6,2 à 3 jours ouvrés la clôture mensuelle d'un cabinet comptable.
 
 | Exemple | Produit par | Ce qu'il montre |
 |---|---|---|
@@ -9,6 +9,7 @@ Cinq artefacts remplis, sur le même fil produit : ramener de 6,2 à 3 jours ouv
 | [Graphe d'orchestration](03-graph.md) | `/graph` | des portes exécutables, un arrêt observable, une suspension, une boucle bornée |
 | [Sous-graphe](04-subgraph.md) | `tdd-pair`, `loop-engineer` | un scénario appelé par un graphe parent, une porte par phase, une suspension |
 | [Scénario exécutable](05-executable-scenario.md) | `tdd-pair` | la US canonique, un test nommé, une projection Gherkin, le rapport `/verify-us` |
+| [Porte de frontière](06-boundary-gate.md) | `tdd-pair`, `design-gate` | un domaine qui importe l'ORM, la déclaration, quatre preuves qui échouent, le retour au cycle |
 
 **Ce sont des instances, pas des gabarits.** Le gabarit vit dans la commande qui produit l'artefact. Ces fichiers montrent à quoi ressemble une sortie acceptable — pas ce qu'il faut copier, et pas une règle de plus.
 
