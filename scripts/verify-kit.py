@@ -135,7 +135,6 @@ MAX_SKILL_BYTES = 16_000
 SKILL_BYTES_CEILINGS = {
     "enterprise-persistence": 19_000,
     "legacy-code": 19_000,
-    "clean-architecture": 17_500,
 }
 MAX_AGENT_BYTES = 12_000
 AGENT_BYTES_CEILINGS = {"tdd-pair": 16_500}

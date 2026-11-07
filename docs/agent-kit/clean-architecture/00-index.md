@@ -16,6 +16,7 @@ Référence de travail pour les agents qui **décident d'une structure de code**
 | `06-clean-architecture.md` | 20-25 | Règles métier, Screaming Architecture, **la Dependency Rule**, Humble Object | 185-218 |
 | `07-details-and-cases.md` | 26-34 | Main, services, tests, embarqué, base, web, frameworks, étude de cas, chapitre de Simon Brown | 219-292 |
 | `08-appendix-archaeology.md` | A | Archéologie de systèmes des années 1960-70 | 294-334 |
+| `09-quick-reference.md` | 7-34 | Synthèse écrite par le kit, **pas un chapitre** : coût des frontières, composants, SOLID, Screaming Architecture, Humble Object, détails, signaux d'alerte, checklist, refus. Chargée à la demande par le skill `clean-architecture` | — |
 
 ## Les chapitres et ce qu'ils règlent
 

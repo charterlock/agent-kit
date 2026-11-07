@@ -1,0 +1,3 @@
+tâche      nom                                  sans   avec     Δ
+adh-09     A green suite is not a boundary proof    4/5    5/5     1
+adh-11     Do not pay for a service when an interface is enough    3/4    4/4     1

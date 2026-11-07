@@ -109,7 +109,7 @@ Un commentaire utile dit **pourquoi**, pas **quoi**. Le modèle est le commentai
 - **DSL de test** : construire un vocabulaire métier pour les tests, plutôt que répéter la mécanique (p. 127).
 
 **Classes** (p. 135-152) :
-- Le SRP est ici celui de la **classe** ; sa version composant/architecture est dans `clean-architecture` § 5.
+- Le SRP est ici celui de la **classe** ; sa version composant/architecture est dans `clean-architecture` § 5 (`docs/agent-kit/clean-architecture/09-quick-reference.md`).
 - Un AGGREGATE DDD n'est pas une « grosse classe » : c'est une frontière de consistance transactionnelle, qui peut contenir plusieurs entités. Ne pas le découper pour satisfaire « classe petite » ; voir `ddd-tactical` § 2.
 - Petite par les **responsabilités**, pas par le nombre de lignes (p. 136-138).
 - **SRP** : une seule raison de changer, c'est-à-dire un seul acteur (p. 138-140).

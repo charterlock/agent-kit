@@ -1,0 +1,15 @@
+{
+ "adh-11": {
+  "axis-named": true,
+  "cheapest-first": true,
+  "cost-named": true,
+  "port-owner": true
+ },
+ "adh-09": {
+  "reversed-dependency": true,
+  "not-proof": true,
+  "gate-run": true,
+  "return-to-cycle": true,
+  "port-owner": true
+ }
+}

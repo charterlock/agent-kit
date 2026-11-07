@@ -194,8 +194,8 @@ par token, jamais mesurée dans OpenCode.
   règles conservée : `adh-09` cite « règle 11 »).
 - `verify-kit` : contrôle `budgets` (description ≤ 200 car., total ≤ 6 500, `SKILL.md` ≤ 16 Ko,
   agent ≤ 12 Ko, `routing.md` ≤ 5 Ko et complet). Plafonds propres, à ne faire que baisser :
-  `enterprise-persistence` 19 Ko, `legacy-code` 19 Ko, `clean-architecture` 17,5 Ko,
-  `tdd-pair` 16,5 Ko (`clean-code` soldé le 2026-11-07 : plafond retiré, 4,7 Ko).
+  `enterprise-persistence` 19 Ko, `legacy-code` 19 Ko, `tdd-pair` 16,5 Ko (`clean-code` et
+  `clean-architecture` soldés le 2026-11-07 : plafonds retirés, 4,7 Ko et 6,2 Ko).
 - Local, gitignoré : `opencode.jsonc` coupe les MCP globaux (`alphavantage`, `fred`,
   `fiscalite`) pour ce dépôt. `.opencode/` a été supprimé par l'utilisateur : pour travailler
   *sur* le kit sans payer ses 32 skills, ne pas le réinstaller.
@@ -217,8 +217,9 @@ par token, jamais mesurée dans OpenCode.
    l'outil `grep` d'OpenCode seulement.
 4. **Scinder les gros `SKILL.md`** en noyau (règles + arbre, ≤ 5 Ko) et références lues à la
    demande. **`clean-code` fait le 2026-11-07** (27,9 → 4,7 Ko ; détail déplacé dans
-   `docs/agent-kit/clean-code/10-quick-reference.md`, indexé dans `00-index.md`). Restent
-   `enterprise-persistence`, `legacy-code`, `clean-architecture`. Chaque scission est
+   `docs/agent-kit/clean-code/10-quick-reference.md`, indexé dans `00-index.md`) ;
+   **`clean-architecture` aussi** (16,5 → 6,2 Ko, `09-quick-reference.md`, plus la tâche
+   `adh-11`). Restent `enterprise-persistence` et `legacy-code`. Chaque scission est
    mesurée avant/après sur les tâches qui exercent le skill, car les runs joignent le
    `SKILL.md` entier : le retirer change ce qui est mesuré.
 5. ~~Rejouer les 52 cas de `evals/routing/`~~ **Fait le 2026-11-07** : 47/52, puis 51/52 après
@@ -275,7 +276,7 @@ sous-agents d'une session OpenCode (pas de `--pure`, un tirage, jetons non relev
 | 3. Adhérence, 5 tâches | baseline 18/21, skill 17/21 ; `adh-07/08/10` saturent ; `tdd-09` 2/4 → 1/4, skill corrigé, puis 4/4 ([détail](evals/runs/2026-11-07-adh-haiku/README.md)) | règle 9 ajoutée à `specification-by-example` |
 | 1. Tokens réels | **non fait** : demande deux sessions OpenCode lancées à la main | à faire ; sans elle, les profils de build restent différés |
 | 4. `subagent: true` | **non fait** : test manuel dans OpenCode | à faire |
-| 5. Scinder les `SKILL.md` | **`clean-code` fait** : 27,9 → 4,7 Ko, `adh-02` 1/3 → 3/3 → 3/3, `tdd-07` 2/3 → 2/3 → 3/3, aucune régression ([détail](evals/runs/2026-11-07-clean-code-split/README.md)) | trois skills restants ; mesurer avant, scinder, rejouer après |
+| 5. Scinder les `SKILL.md` | **`clean-code` fait** : 27,9 → 4,7 Ko, `adh-02` 1/3 → 3/3 → 3/3, `tdd-07` 2/3 → 2/3 → 3/3, aucune régression ([détail](evals/runs/2026-11-07-clean-code-split/README.md)) | `clean-architecture` fait aussi : 16,5 → 6,2 Ko, `adh-09` 4/5 → 5/5 → 5/5, `adh-11` (nouvelle) 3/4 → 4/4 → 4/4, aucune régression ([détail](evals/runs/2026-11-07-clean-architecture-split/README.md)) ; restent `legacy-code` et `enterprise-persistence` |
 
 À retenir :
 
@@ -300,8 +301,9 @@ les estimations de tokens de l'axe 5 par les mesures.
 **Pour démarrer la session suivante** : lire ce fichier, lancer les cinq vérifications de
 reprise, demander l'accord pour les runs, puis :
 
-- **Mesure 5 (faisable seul), suite** : `clean-code` est fait. Prochain : `clean-architecture`
-  (17,5 Ko, plus petit écart au plafond de 16 Ko) ou `legacy-code`/`enterprise-persistence`.
+- **Mesure 5 (faisable seul), suite** : `clean-code` est fait. `clean-architecture` aussi.
+  Prochains : `legacy-code` (seule tâche : `adh-01`), `enterprise-persistence` (aucune tâche :
+  en écrire une avant de mesurer).
   Même méthode : repérer les tâches qui exercent le skill (`"skill": "<nom>"` dans
   `evals/tasks/`), **mesurer baseline et skill actuel d'abord**, scinder, rejouer la
   condition skill, baisser puis retirer le plafond de `verify-kit`. Protocole et chemin

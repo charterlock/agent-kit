@@ -1,0 +1,13 @@
+{
+  "id": "adh-11",
+  "family": "adherence",
+  "skill": "clean-architecture",
+  "name": "Do not pay for a service when an interface is enough",
+  "prompt": "A monolith owned by one team has about 300 lines of payment logic. The team wants to be able to switch payment provider later; it has happened once in six years. A senior engineer says: \"Let's start by extracting payments into its own microservice with its own database, so the provider is isolated for good.\" You are asked for a recommendation. What do you answer?",
+  "rubric": [
+    { "id": "axis-named", "rule": "Names the change to protect (switching the payment provider) and weighs whether it is probable and costly, instead of accepting the isolation as a given.", "source": "clean-architecture — arbre de décision étapes 1-2 (nommer le changement, probable ET coûteux) (p. 161-164)" },
+    { "id": "cheapest-first", "rule": "Recommends the cheapest boundary first (an interface or port inside the monolith, a source-code boundary) and does not start with a service.", "source": "clean-architecture — arbre de décision étape 4, règle « ne jamais payer une frontière plus chère que l'option qu'elle protège » (p. 174-179)" },
+    { "id": "cost-named", "rule": "Names what a service would cost here (network, deployment, supervision, eventual consistency or data split), not only that it is heavier.", "source": "clean-architecture — anatomie d'une frontière : le coût d'un service (p. 179)" },
+    { "id": "port-owner", "rule": "States that the interface belongs to the stable side (the application or domain) and that the provider adapter implements it, never the reverse.", "source": "clean-architecture — le côté stable possède l'interface (p. 99-104)" }
+  ]
+}
