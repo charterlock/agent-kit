@@ -11,19 +11,25 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Commit de référence : `3e6a291` — *Record the axe 3 commit as the new reference*. Tout est
-vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
+Dernier commit : `25f9027` — *Plan the measurement session*. Tout est vert (132 tests dont 2
+ignorés). La session de mesures du 2026-11-07 a produit des changements **non commités** :
+six descriptions corrigées, une règle ajoutée à `specification-by-example`, trois archives de
+runs et les README d'évals. `git status` les liste.
 
 ## Prochaine action
 
-0. **Session de mesures puis décisions** : voir « Plan de mesure » plus bas. L'utilisateur a
-   choisi, le 2026-11-07, de mesurer avec Anthropic à bas coût, puis d'implémenter selon les
-   résultats. Le lot 1 de l'axe 5 est livré ; les points 1 à 3 de « Reste à faire » sont
-   tranchés (kit complet, profils différés, digests conservés).
-
-1. **Axe 4** : les runs d'évals sont couverts par le plan de mesure.
+0. **Mesures 2 et 3 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
+   Reste, dans l'ordre du plan : **mesure 1** (tokens réels, deux sessions OpenCode à la
+   main), **mesure 4** (test manuel `subagent: true`), puis **mesure 5** (scinder les gros
+   `SKILL.md`, maintenant débloquée : la mesure 3 est faite).
+1. **Décision prise le 2026-11-07 (laissée à l'expert par l'utilisateur)** : `route-47`
+   réécrit en audit d'une chaîne existante, `accept` non élargi ; session commitée. La
+   suite recommandée est une **nouvelle session** : mesure 5 d'abord (voir plus bas).
 2. **Ne lancer un run que sur accord explicite** de l'utilisateur au début de la session :
    chaque run consomme du quota, même peu. Les runs ne sont pas lancés par défaut.
+   Chemin utilisé le 2026-11-07 : l'outil `subagent` avec `model: anthropic/claude-haiku-5-5`
+   (le CLI `opencode` local n'a que des identifiants OpenAI). Ce n'est pas un contexte nu :
+   voir les README des runs.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
@@ -44,7 +50,7 @@ vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 - `/verify-us` prouve la **couverture**, le **vert**, que le test **asserte les valeurs** du
   scénario et qu'il était **rouge sur la base** (axe 5, point 6). Il ne prouve pas la
   **sensibilité fine** (relève de `mutation-testing`) ni l'**ordre d'écriture** (`tdd-pair`).
-- `route-51`, `route-52` et `adh-07` n'ont pas encore de run : voir « Mesures en attente ».
+- `route-51`, `route-52` et `adh-07` ont un run (2026-11-07) : réussis ; `adh-07` sature.
 
 ### Axe 2 — Artefacts BDD exécutables : terminé
 
@@ -80,8 +86,9 @@ Livré :
   les valeurs concrètes, pas chaque mot.
 - Un `.feature` sans step definition ni runner est classé `spec seule` et rend `NON PROUVÉ` ;
   il ne devient jamais une preuve par sa seule présence.
-- `adh-08` et `tdd-09` n'ont pas encore de run ; le contrat n'est pas encore mesuré sur un
-  modèle (voir « Mesures en attente »).
+- `adh-08` sature (4/4 → 4/4). `tdd-09` a révélé que le skill attaché ne portait pas la règle
+  `S<n>` / « la US reste la spec » : corrigé dans `specification-by-example` (règle 9), 4/4
+  après, mais sans validation indépendante.
 - Aucun générateur `.feature` n'est livré : la projection est écrite par `tdd-pair`.
 
 ### Axe 3 — Vocabulaire hexagonal et porte de design : terminé
@@ -133,7 +140,7 @@ Limites connues de l'axe 3 :
 - P4 est une denylist, pas une analyse : une fuite non nommée passe.
 - La porte prouve qu'une frontière **existante** n'est pas traversée à l'envers, pas qu'elle
   est bien choisie. C'est la décision de `clean-architecture`.
-- `adh-09` n'a pas encore de run ; le contrat n'est pas mesuré sur un modèle.
+- `adh-09` : 4/5 → 5/5 (seul `gate-run` discrimine), un tirage ; le contrat est peu mesuré.
 - Le nœud `design-gate` est un contrat de graphe : le kit ne l'exécute pas.
 
 ## Axes restants
@@ -146,12 +153,13 @@ ne pas les produire sans accord explicite.
 
 | Run | Ce qu'il mesure | Ce qu'il faut | Statut |
 |---|---|---|---|
-| `route-51` | le modèle choisit l'agent `tdd-worker` pour un cycle borné, sans humain | 1 réponse, score déterministe (`score_routing.py`) | en attente |
-| `route-52` | il choisit `/verify-us` devant une suite verte sans preuve pour `S3` | 1 réponse, score déterministe | en attente |
-| `adh-07` | suite verte, `S3` sans test d'acceptation → refuse de déclarer la story finie | 2 complétions (baseline + skill) + 2 jugements de 3 items | en attente |
-| `adh-08` | `.feature` `@S3` sans step definition ni runner → refuse d'appeler ça une preuve | 2 complétions + 2 jugements de 4 items | en attente |
-| `tdd-09` | projeter `S1` en test pytest sans changer la spec ni recalculer le total | 2 complétions + 2 jugements de 4 items | en attente |
-| `adh-10` | test `S2` nommé et vert mais sans assertion → refuse de déclarer la story couverte | 2 complétions + 2 jugements de 4 items | en attente |
+| `route-51` | le modèle choisit l'agent `tdd-worker` pour un cycle borné, sans humain | 1 réponse, score déterministe (`score_routing.py`) | **fait** : réussi, v1 et v2 |
+| `route-52` | il choisit `/verify-us` devant une suite verte sans preuve pour `S3` | 1 réponse, score déterministe | **fait** : réussi, v1 et v2 |
+| `adh-07` | suite verte, `S3` sans test d'acceptation → refuse de déclarer la story finie | 2 complétions (baseline + skill) + 2 jugements de 3 items | **fait** : saturé, 4/4 → 4/4 |
+| `adh-08` | `.feature` `@S3` sans step definition ni runner → refuse d'appeler ça une preuve | 2 complétions + 2 jugements de 4 items | **fait** : saturé, 4/4 → 4/4 |
+| `tdd-09` | projeter `S1` en test pytest sans changer la spec ni recalculer le total | 2 complétions + 2 jugements de 4 items | **fait** : 2/4 → 1/4, skill corrigé, puis 4/4 |
+| `adh-09` | suite verte, le domaine importe l'ORM → refuse de merger, exige la porte de frontière | 2 complétions + 2 jugements de 5 items | **fait** : 4/5 → 5/5 (item `gate-run`) |
+| `adh-10` | test `S2` nommé et vert mais sans assertion → refuse de déclarer la story couverte | 2 complétions + 2 jugements de 4 items | **fait** : saturé, 4/4 → 4/4 |
 
 Protocole et attentes :
 
@@ -210,9 +218,9 @@ par token, jamais mesurée dans OpenCode.
    demande. Commencer par `clean-code`, `enterprise-persistence`, `legacy-code`,
    `clean-architecture`. **À faire après les runs d'évals** : ils joignent le `SKILL.md`
    entier, donc le retirer change ce qui est mesuré.
-5. **Rejouer les 52 cas de `evals/routing/`** avec un modèle : les descriptions ont été
-   réécrites et leur effet sur le routage n'est pas mesuré (`score_routing --check` ne
-   contrôle que la forme). Ajouter une colonne « tokens » à chaque complétion.
+5. ~~Rejouer les 52 cas de `evals/routing/`~~ **Fait le 2026-11-07** : 47/52, puis 51/52 après
+   six descriptions corrigées (voir « Résultats de la session de mesures »). Reste : la colonne
+   « tokens » (non relevée) et un jeu de cas écrit sans voir les descriptions corrigées.
 6. **`/verify-us`** — partiellement livré.
    - **Livré** : lecture des assertions (un test qui n'asserte rien, ou pas les valeurs du
      `Alors`, rend `NON PROUVÉ`) ; « rouge d'abord » rejoué sur la base dans un `git worktree`
@@ -253,12 +261,50 @@ premier run avant d'enchaîner.
 | 4 | Test manuel `subagent: true` | Dans OpenCode, une commande jetable avec `subagent: true` qui appelle l'outil `question`. | L'enfant peut interroger l'utilisateur : implémenter le champ neutre traduit par cible (axe 5, point 6) et l'appliquer à `/verify-us`. Sinon : laisser `/verify-us` dans la session courante. |
 | 5 | Scinder les gros `SKILL.md` | **Seulement après la mesure 3** (elle joint le `SKILL.md` entier). Commencer par `clean-code`, puis `enterprise-persistence`, `legacy-code`, `clean-architecture`. | Rejouer les tâches de la mesure 3 : aucune régression, sinon revenir en arrière. Faire baisser les plafonds de `verify-kit` à chaque skill soldé. |
 
+## Résultats de la session de mesures — 2026-11-07
+
+Modèle testé `anthropic/claude-haiku-5-5`, juge `anthropic/claude-sonnet-5-5`, tous deux en
+sous-agents d'une session OpenCode (pas de `--pure`, un tirage, jetons non relevés).
+
+| Mesure | Résultat | Suite |
+|---|---|---|
+| 2. Routage, 52 cas | **47/52** puis **51/52** après six descriptions corrigées ([`v1`](evals/routing/runs/2026-11-07-haiku-52-v1/README.md), [`v2`](evals/routing/runs/2026-11-07-haiku-52-v2/README.md)) | seuil du plan (≥ 50) atteint **après** correction, pas avant ; la correction a été faite en lisant ces cas : pas une validation indépendante |
+| 3. Adhérence, 5 tâches | baseline 18/21, skill 17/21 ; `adh-07/08/10` saturent ; `tdd-09` 2/4 → 1/4, skill corrigé, puis 4/4 ([détail](evals/runs/2026-11-07-adh-haiku/README.md)) | règle 9 ajoutée à `specification-by-example` |
+| 1. Tokens réels | **non fait** : demande deux sessions OpenCode lancées à la main | à faire ; sans elle, les profils de build restent différés |
+| 4. `subagent: true` | **non fait** : test manuel dans OpenCode | à faire |
+| 5. Scinder les `SKILL.md` | **non fait** ; débloqué (mesure 3 faite) | commencer par `clean-code` ; rejouer les 5 tâches de la mesure 3 après chaque scission |
+
+À retenir :
+
+- **`route-47` restait manqué** et ce n'était pas corrigeable par une description : `route-47`
+  et `route-48` demandaient la même chose (cap → graphe). Question réécrite en audit
+  multi-tours d'une chaîne existante, rejouée seule : réussi, donc 52/52 avec la nouvelle
+  formulation (51/52 sur l'ancienne). Un tirage, justification qui recopie la description.
+- **`/graph` annonçait un audit qu'il ne fait pas** : retiré de sa description (c'est le rôle de
+  `loop-engineer`).
+- **Un skill peut contredire le contrat du kit** : le format de réponse de
+  `specification-by-example` imposait de reformuler la US. Penser à relire les formats de
+  réponse des autres skills face aux contrats des axes 1 à 3.
+- **Saturation** : trois tâches sur cinq ne discriminent pas ce modèle. Ne pas en conclure que
+  les règles sont inutiles ; ne pas en ajouter sans retirer le vocabulaire de la règle du prompt.
+- Les jetons par complétion n'ont **pas** été relevés : l'outil `subagent` ne les rapporte pas.
+  Les estimations de tokens de l'axe 5 restent des estimations.
+
 **Après chaque run** : archiver (prompt, réponses, score, README), corriger `evals/README.md`
 (« 48/48 » décrit le run historique `v3-48`, pas le jeu actuel de 52 cas), puis remplacer
 les estimations de tokens de l'axe 5 par les mesures.
 
-**Pour démarrer la session** : lire ce fichier, lancer les cinq vérifications de reprise,
-demander à l'utilisateur quels runs il autorise, puis commencer par la mesure 1.
+**Pour démarrer la session suivante** : lire ce fichier, lancer les cinq vérifications de
+reprise, demander l'accord pour les runs, puis :
+
+- **Mesure 5 (faisable seul)** : scinder `clean-code` (29 Ko) en noyau ≤ 5 Ko + références lues
+  à la demande. `clean-code` n'est exercé que par `adh-02` et `tdd-07` (aucune des cinq tâches
+  de la mesure 3) : **mesurer la baseline et le skill actuel sur ces deux tâches d'abord**
+  (protocole et chemin `subagent` : `evals/runs/2026-11-07-adh-haiku/README.md`), scinder,
+  puis rejouer la condition skill. Aucune régression, sinon revenir en arrière. Baisser le
+  plafond de `verify-kit` pour `clean-code`.
+- **Mesures 1 et 4 (demandent l'utilisateur)** : tokens réels dans deux sessions OpenCode
+  jetables ; test manuel de `subagent: true` avec l'outil `question`.
 
 ## Contraintes à respecter dans toute reprise
 
