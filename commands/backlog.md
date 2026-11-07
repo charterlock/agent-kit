@@ -16,7 +16,7 @@ Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu p
 4. **Placer chaque capacité sur un horizon** : `prochain cycle` ou `plus tard`. Si l'horizon n'a pas été donné, tout est `plus tard` et tu n'écris aucune US.
 5. **N'écrire un fichier que pour les stories du prochain cycle.** Un epic n'a pas de fichier : une ligne d'index et une phrase de but suffisent. Ne pas écraser un fichier existant : le signaler.
 6. **Découper seulement ce qui entre dans le prochain cycle** et dépasse 8 scénarios : par opération ou par frontière de données (Cohn p. 25). Jamais par couche. Un epic hors du prochain cycle ne se découpe pas (Patton p. 240), il attend.
-7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Si l'index existe déjà (créé par `/setup`), conserve son bloc `## Exécution` tel quel et écris le reste autour. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
+7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / étape / verdict (colonne `Étape` : voir ci-dessous), la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Si l'index existe déjà (créé par `/setup`), conserve son bloc `## Exécution` tel quel et écris le reste autour. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
 8. **Rendre le rapport.**
 
 ## Gabarit d'une US
@@ -29,6 +29,7 @@ En tant que <rôle>, je veux <capacité>, afin de <bénéfice>.
 **Cap** : C<n> — <libellé de la capacité>
 **Impact** : I<n> — <impact soutenu, ou `non tracé` si la US ne vient pas d'une carte>
 **Source** : <feature, fichier de spec, section>
+**Validé par** : <à écrire par le PO : son nom et la date, AAAA-MM-JJ>
 
 ## Scénarios
 
@@ -59,6 +60,12 @@ Q1 — ...
 
 **Verdict** : `PAS PRÊTE` tant que la dernière ligne n'est pas `Oui`.
 ```
+
+## Colonne `Étape` de l'index
+
+`Étape` nomme **la prochaine commande du flux** pour cette US. Vocabulaire fermé : `/refine-us`, `tdd-pair`, `/verify-us`, `/sync-docs`, `livrée`, et `—` pour un epic ou une capacité `plus tard`. Tu écris `/refine-us` pour chaque US écrite ; tu ne l'avances jamais, et tu conserves la valeur d'une ligne déjà présente.
+
+C'est une **vue** : le `Verdict` et la section `## Implémentation` du fichier de la US font foi. Si l'index et le fichier divergent, le fichier gagne et l'écart se signale. Chaque commande suivante dit, dans sa « Prochaine étape », quelle valeur écrire ; c'est le PO ou le dev qui la change.
 
 ## Bloc d'exécution de l'index
 
@@ -134,7 +141,7 @@ Termine par les compteurs : nombre de capacités, d'epics, d'US écrites, de que
 - Une capacité bloquée par une règle inconnue reste un epic-placeholder, même dans le prochain cycle : nommer la question, pas la tranche.
 - Ne pas traiter « c'est un epic » comme un reproche : c'est une information d'horizon (`story-slicing`).
 - Ne pas nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas.
-- Une US écrite reste `PAS PRÊTE` tant que la ligne « Le PO a validé dans ce fichier » n'est pas à `Oui`.
+- Une US écrite reste `PAS PRÊTE` tant que la ligne « Le PO a validé dans ce fichier » n'est pas à `Oui` **et** que la ligne `**Validé par**` ne porte pas un nom et une date. Ces deux écritures sont le geste de validation : elles appartiennent au PO, tu ne les remplis jamais, même si on te dit « c'est validé ».
 - **Les identifiants sont stables** : une capacité `C1` et un scénario `S1` ne se renumérotent jamais, même après une découpe. Un nouvel élément prend le prochain numéro.
 - **Un identifiant de scénario est une poignée exécutable** : `S1` est ce que le test portera (`test_s1_…` ou `@S1`). Le changer casse la liaison.
 - **Ne pas inventer un impact** : si la US ne vient pas d'une carte d'impact, écrire `**Impact** : non tracé` — c'est une information, pas un défaut.

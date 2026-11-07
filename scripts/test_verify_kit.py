@@ -760,6 +760,26 @@ class TestReadmeContract(unittest.TestCase):
 
             self.assertRegex(text, next_step, f"/{name} : aucune « Prochaine étape »")
 
+    def test_us_index_carries_a_stage_column_that_later_commands_update(self) -> None:
+        commands = verify_kit.ROOT / verify_kit.COMMANDS_ROOT
+        backlog = (commands / "backlog.md").read_text(encoding="utf-8")
+
+        self.assertIn("ID / capacité / niveau / horizon / étape / verdict", backlog)
+        for value in ("`/refine-us`", "`tdd-pair`", "`/verify-us`", "`/sync-docs`", "`livrée`"):
+            self.assertIn(value, backlog)
+        for name in ("refine-us", "verify-us", "sync-docs"):
+            text = (commands / f"{name}.md").read_text(encoding="utf-8")
+            self.assertIn("`Étape`", text, f"/{name} : ne dit pas quelle valeur d'Étape écrire")
+
+    def test_po_validation_is_a_named_and_dated_gesture(self) -> None:
+        commands = verify_kit.ROOT / verify_kit.COMMANDS_ROOT
+        for name in ("backlog", "refine-us"):
+            text = (commands / f"{name}.md").read_text(encoding="utf-8")
+            self.assertIn("**Validé par**", text, f"/{name} : geste de validation absent")
+
+        example = (verify_kit.ROOT / verify_kit.DOCS_ROOT / "examples" / "02-user-story.md").read_text(encoding="utf-8")
+        self.assertRegex(example, r"\*\*Validé par\*\* : .+, \d{4}-\d{2}-\d{2}")
+
     def test_flow_lines_follow_the_feature_to_docs_graph(self) -> None:
         graphs = (verify_kit.ROOT / verify_kit.DOCS_ROOT / "graphs.md").read_text(encoding="utf-8")
         block = graphs.split("graph: feature-to-docs", 1)[1].split("```", 1)[0]

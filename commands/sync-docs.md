@@ -78,7 +78,7 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
 ## Prochaine étape
 - Une doc contredit une décision du PO → le PO tranche avant toute fusion (suspension `docs-conflict`).
 - Des docs sont signalées hors diff, ou des affirmations restent non prouvées → le dev nomme qui les corrige ou les mesure.
-- Aucune contradiction → le PO relit le diff documentaire, puis fusionne.
+- Aucune contradiction → le PO relit le diff documentaire, puis fusionne ; après la fusion, `Étape` passe à `livrée` dans `docs/us/00-index.md` (tu ne la changes pas toi-même).
 
 ## Conclusion
 Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.

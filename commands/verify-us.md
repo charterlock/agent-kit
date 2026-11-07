@@ -101,7 +101,7 @@ Une ligne par limite observée : test non filtré, scénario dont le test n'asse
 
 Une ligne, celle du verdict :
 
-- `CONFORME` → `/sync-docs <diff>`, avec ce rapport si un fichier a été demandé ; le PO décide ensuite de fusionner.
+- `CONFORME` → `Étape` de l'US à `/sync-docs` dans l'index (cette commande n'écrit pas), puis `/sync-docs <diff>`, avec ce rapport si un fichier a été demandé ; le PO décide ensuite de fusionner.
 - `NON CONFORME` → faire corriger les lignes en échec par `tdd-pair` (entrée D, une par tour) ; un hors-périmètre implémenté se retire ou le PO le tranche.
 - `NON PROUVÉ` → apporter la preuve manquante (test lié, commande, runner), puis relancer `/verify-us`. Un comportement préexistant (`Rouge d'abord ? non`) reste au PO.
 

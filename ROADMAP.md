@@ -190,8 +190,13 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. Runs de 
   corrigé deux fois (critère « règle décidée → bug » plutôt que « les montants changent »), puis parcours 4
   sans condition sur 2 tirages, `/setup` placé avant `tdd-pair` sur projet vierge, changement de seuil
   routé en parcours 2 (4 sur 4) ; écrit en lisant ces échecs. **Reste** : `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
-- **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
-  puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
+- **F2 et F3 faits, non mesurés** : colonne `Étape` dans l'index des US (vocabulaire fermé = prochaine
+  commande du flux ; `/backlog` écrit `/refine-us`, les autres commandes disent la valeur à écrire
+  mais n'écrivent pas ; le fichier de la US fait foi) ; geste de validation PO = ligne `Oui` **et**
+  `**Validé par** : <nom>, <date>`, que les commandes ne remplissent jamais (`/backlog`, `/refine-us`,
+  exemple 02). Deux tests de contrat. `tdd-pair` non touché (plafond). **Risque** : l'`Étape` est
+  mise à jour à la main, donc peut dériver ; aucun essai sur un projet jetable.
+- **Reste** : Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
   `/setup` demande de l'alléger d'abord.
 

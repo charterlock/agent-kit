@@ -7,6 +7,7 @@ En tant qu'expert-comptable responsable de mission, je veux exporter en une fois
 **Cap** : C1 — Exporter les factures d'un mois avec leur total
 **Impact** : I1 — clôturer sans recomposer le grand livre dans un tableur
 **Source** : carte d'impact du 2026-05-12, livrable 1.
+**Validé par** : Claire Maury, 2026-05-20
 
 ## Scénarios
 

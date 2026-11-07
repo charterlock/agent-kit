@@ -74,7 +74,7 @@ Rends un verdict binaire, et justifie-le en une ligne par critère.
 | 3 à 6 critères d'acceptation concrets, avec des valeurs réelles | |
 | Au moins un cas d'erreur ou limite | |
 | Le hors-périmètre est écrit | |
-| Le PO a validé explicitement, validation écrite dans le texte de l'US — une hypothèse non validée fait échouer ce critère | |
+| Le PO a validé explicitement : ligne « Le PO a validé dans ce fichier » à `Oui` **et** ligne `**Validé par**` avec un nom et une date, écrites dans le texte de l'US — une hypothèse non validée, ou un `Oui` sans nom ni date, fait échouer ce critère | |
 
 **Verdict** : `PRÊTE` seulement si les cinq critères sont à oui. Sinon `PAS PRÊTE`, avec la liste de ce qui manque. Une US `PAS PRÊTE` ne doit pas entrer dans `tdd-pair`.
 
@@ -82,15 +82,15 @@ Rends un verdict binaire, et justifie-le en une ligne par critère.
 
 Termine par la ligne qui correspond au verdict :
 
-- `PAS PRÊTE`, validation du PO absente → le PO écrit sa validation dans le texte de la US (ligne « Le PO a validé dans ce fichier » à `Oui`), puis relancer `/refine-us <chemin>`.
+- `PAS PRÊTE`, validation du PO absente → le PO fait lui-même le geste de validation dans le fichier de la US : ligne « Le PO a validé dans ce fichier » à `Oui`, et ligne `**Validé par** : <nom>, <AAAA-MM-JJ>`. Puis relancer `/refine-us <chemin>`.
 - `PAS PRÊTE`, question ouverte ou hypothèse → le PO répond, la US est mise à jour, puis relancer `/refine-us <chemin>`.
 - Découpe proposée → le PO choisit les tranches ; chaque tranche repasse par `/refine-us`.
-- `PRÊTE` → `tdd-pair` (agent primary, `Tab`) avec le chemin de la US. Le bloc `## Exécution` de `docs/us/00-index.md` doit être rempli avant le premier rouge : `/setup` le détecte.
+- `PRÊTE` → mettre `Étape` à `tdd-pair` dans `docs/us/00-index.md` (cette commande n'écrit pas), puis `tdd-pair` (agent primary, `Tab`) avec le chemin de la US. Le bloc `## Exécution` de `docs/us/00-index.md` doit être rempli avant le premier rouge : `/setup` le détecte.
 
 ## Règles
 
 - Ne jamais présenter une hypothèse comme un critère validé.
-- Cette commande ne sait pas si le PO a validé : elle rend `PAS PRÊTE` tant que la validation n'est pas écrite dans l'US. L'utilisateur ajoute la validation au texte de l'US et relance la commande, ou passe directement à `tdd-pair` avec les scénarios validés.
+- Cette commande ne sait pas si le PO a validé : elle rend `PAS PRÊTE` tant que le geste de validation (ligne `Oui` + `**Validé par**` avec nom et date) n'est pas écrit dans l'US. Un « c'est validé » dit dans la conversation n'est pas ce geste : ne jamais remplir ces deux lignes à la place du PO. L'utilisateur les écrit et relance la commande, ou passe directement à `tdd-pair` avec les scénarios validés.
 - Ne pas inventer une règle métier : la mettre en question ouverte.
 - Ne pas écrire de test ni de code : la sortie validée repart vers `tdd-pair`, qui la prendra comme Test List de niveau US.
 - Si l'US est trop grosse pour 5 à 8 scénarios, le dire et remplir « Découpe proposée » plutôt que de comprimer.
