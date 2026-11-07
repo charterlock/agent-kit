@@ -169,6 +169,8 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 
 **Comme dépôt personnel d'agents** : `python3 scripts/build.py --install` recopie le dossier d'hôte à la racine du dépôt, à côté de `docs/agent-kit/`. Une copie, pas un lien : un hôte qui rescanne sa configuration remplace un lien symbolique par un dossier vide. Le dossier installé est gitignoré, donc la source reste neutre et le kit s'auto-équipe.
 
+**Garder les `grep` du projet propres (recommandé)** : les 3,6 Mo de digests remontent dans une recherche sans chemin. Ajoutez une ligne `docs/agent-kit/` à un fichier `.ignore` à la racine du projet : ripgrep n'y descend plus par défaut, mais les skills citent un chemin explicite (`docs/agent-kit/<livre>/…`) et lisent donc toujours les digests. Testé avec l'outil `grep` d'OpenCode seulement ; le kit n'écrit pas ce fichier, c'est un fichier de votre projet.
+
 **Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin de la source **et** celui du projet installé — la source mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
 
 **Vérification** : skills et agents sont de simples Markdown à frontmatter neutre — `name`, `description` pour les skills ; `description`, `mode` et `access` pour les agents. `access: read-only` est une capacité du kit, pas une permission d'hôte : c'est le build qui la traduit. Aucune dépendance ; un build d'une commande.

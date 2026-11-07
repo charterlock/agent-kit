@@ -191,14 +191,19 @@ par token, jamais mesurée dans OpenCode.
 
 ### Reste à faire — chaque point demande une décision ou une mesure
 
-1. **Décider : noyau « livraison » + extensions, ou kit complet ?** Il conditionne le point 2.
-2. **Profils de build** (`delivery` ≈ 10 skills / 2 agents / 4 commandes, `discovery`, `full`)
-   dans `targets/*.json` et `scripts/build.py`. Le noyau livraison probable : `user-stories`,
-   `story-slicing`, `specification-by-example`, `outside-in-tdd`, `tdd-by-example`,
-   `clean-code`, `refactoring`, `clean-architecture`, `legacy-code`, `mutation-testing`.
-   Prévoir `verify-kit` (skills attendus par profil) et `routing.md` par profil.
-3. **Digests hors du projet utilisateur** : 3,6 Mo copiés dans `docs/agent-kit/` et
-   versionnés, ce qui pollue les `grep` de l'agent. Choisir : ignorer, ou installer ailleurs.
+1. ~~Noyau « livraison » ou kit complet ?~~ **Décidé le 2026-11-07 : kit complet.** Le coût
+   fixe restant est ~1,7 k tokens (descriptions) ; les profils ne gagneraient que quelques
+   centaines de tokens, pour trois builds, trois `routing.md` et un `verify-kit` par profil.
+   À rouvrir seulement si la mesure du point 7 montre un coût gênant.
+2. ~~Profils de build~~ **Différés** (suite du point 1). Noyau livraison probable, si rouvert :
+   `user-stories`, `story-slicing`, `specification-by-example`, `outside-in-tdd`,
+   `tdd-by-example`, `clean-code`, `refactoring`, `clean-architecture`, `legacy-code`,
+   `mutation-testing`.
+3. ~~Digests hors du projet~~ **Conservés** : les skills les citent par `docs/agent-kit/<livre>/…`
+   et `verify-kit` contrôle ces chemins ; les déplacer casserait la traçabilité. Les digests ne
+   coûtent rien tant qu'on ne les ouvre pas. Remède livré : une ligne `.ignore` recommandée dans
+   le README (un `grep` sans chemin les saute, un chemin explicite les trouve). Testé avec
+   l'outil `grep` d'OpenCode seulement.
 4. **Scinder les gros `SKILL.md`** en noyau (règles + arbre, ≤ 5 Ko) et références lues à la
    demande. Commencer par `clean-code`, `enterprise-persistence`, `legacy-code`,
    `clean-architecture`. **À faire après les runs d'évals** : ils joignent le `SKILL.md`
