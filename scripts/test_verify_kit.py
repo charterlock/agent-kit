@@ -750,6 +750,45 @@ class TestReadmeContract(unittest.TestCase):
         self.assertIn("`/sync-docs`", flow)
         self.assertLess(flow.index("`code-reviewer`"), flow.index("`/sync-docs`"))
 
+    def test_every_command_names_its_next_step(self) -> None:
+        next_step = re.compile(r"^(#{2,3} |\*\*)(Prochaine étape|Première étape)", re.M)
+        exempt = {"route"}
+
+        for name in sorted(verify_kit.EXPECTED_COMMANDS - exempt):
+            path = verify_kit.ROOT / verify_kit.COMMANDS_ROOT / f"{name}.md"
+            text = path.read_text(encoding="utf-8")
+
+            self.assertRegex(text, next_step, f"/{name} : aucune « Prochaine étape »")
+
+    def test_flow_lines_follow_the_feature_to_docs_graph(self) -> None:
+        graphs = (verify_kit.ROOT / verify_kit.DOCS_ROOT / "graphs.md").read_text(encoding="utf-8")
+        block = graphs.split("graph: feature-to-docs", 1)[1].split("```", 1)[0]
+        nodes = re.findall(r"^node (\S+)", block, re.M)
+        self.assertIn("design-gate", nodes)
+
+        chain = re.compile(r"`/?([a-z][a-z0-9-]*)`")
+        for relative in (
+            "README.md",
+            f"{verify_kit.DOCS_ROOT}/routing.md",
+            f"{verify_kit.DOCS_ROOT}/README.md",
+        ):
+            text = (verify_kit.ROOT / relative).read_text(encoding="utf-8")
+            flows = [
+                sentence
+                for line in text.splitlines()
+                for sentence in re.split(r"(?<=\.)\s+", line)
+                if "→" in sentence and "`tdd-pair`" in sentence and "`code-reviewer`" in sentence
+            ]
+            self.assertTrue(flows, f"{relative} : aucune ligne de flux")
+            for line in flows:
+                seen = [name for name in chain.findall(line) if name in nodes]
+                self.assertIn("design-gate", seen, f"{relative} : design-gate absent de « {line[:60]} »")
+                self.assertEqual(
+                    sorted(dict.fromkeys(seen), key=nodes.index),
+                    list(dict.fromkeys(seen)),
+                    f"{relative} : ordre différent du graphe dans « {line[:60]} »",
+                )
+
     def test_code_reviewer_hands_off_to_sync_docs(self) -> None:
         text = (verify_kit.ROOT / "agents" / "code-reviewer.md").read_text(encoding="utf-8")
 

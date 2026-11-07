@@ -75,6 +75,11 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
 ## Ce que le diff ne prouve pas
 | Affirmation | Pourquoi elle reste non prouvée | Où la mesurer |
 
+## Prochaine étape
+- Une doc contredit une décision du PO → le PO tranche avant toute fusion (suspension `docs-conflict`).
+- Des docs sont signalées hors diff, ou des affirmations restent non prouvées → le dev nomme qui les corrige ou les mesure.
+- Aucune contradiction → le PO relit le diff documentaire, puis fusionne.
+
 ## Conclusion
 Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 ```

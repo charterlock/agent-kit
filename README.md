@@ -64,6 +64,7 @@ agent-kit/
 │   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
 │   ├── refine-us.md        # US -> scénarios candidats, sans coder
 │   ├── route.md            # question -> skill, agent ou commande qui la possède
+│   ├── setup.md            # projet -> bloc Exécution et déclaration de frontières candidate, détectés
 │   ├── start.md            # situation -> un parcours, une première étape
 │   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
 │   ├── survey.md           # code existant -> inventaire, points chauds, chantiers
@@ -112,7 +113,7 @@ agent-kit/
 │   ├── README.md     # trois niveaux : routage, adhérence, effet
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (52 cas)
+│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (53 cas)
 │   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 │   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
@@ -179,14 +180,15 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 
 | Besoin | Point d'entrée |
 |---|---|
-| Ne pas savoir quel parcours prendre | `/start <situation>` — choisit entre découverte, feature et code existant, et rend un plan d'une page |
+| Préparer un projet avant le premier `tdd-pair` | `/setup` — détecte la commande de test, le dossier des tests et les couches candidates, écrit le bloc `## Exécution` et une déclaration de frontières à valider ; une fois par projet |
+| Ne pas savoir quel parcours prendre | `/start <situation>` — choisit entre découverte, feature, code existant et bug ou ajustement sans décision métier, et rend un plan d'une page |
 | Ne pas savoir par où entrer | `/route <question>` — aiguille vers le skill, l'agent ou la commande qui répond |
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Relier un scénario à un test exécutable | `docs/agent-kit/scenarios-executables.md` — test nommé par défaut, `.feature` + step definition en option |
 | Prouver une frontière dans un diff | `docs/agent-kit/boundaries.md` — déclaration des couches et ports, quatre preuves, baseline et porte `design-gate` |
 | Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/setup`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -225,7 +227,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 52 cas, un par entrée du catalogue plus cinq cas `none`. Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; le cas `route-50`, ajouté avec `/start`, passe seul **1/1** le même jour sur `opencode/deepseek-v4.1-flash-free`, la variante gratuite — et non sur le modèle Go des runs précédents. Le cas `route-51`, ajouté avec `tdd-worker`, et le cas `route-52`, ajouté avec `/verify-us`, n'ont pas encore de run. Les 52 cas n'ont pas été reposés ensemble.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 53 cas, un par entrée du catalogue plus cinq cas `none`. Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; le cas `route-50`, ajouté avec `/start`, passe seul **1/1** le même jour sur `opencode/deepseek-v4.1-flash-free`, la variante gratuite — et non sur le modèle Go des runs précédents. Le cas `route-53`, ajouté avec `/setup`, n'a pas encore de run : le catalogue gagne une entrée, pas un résultat, et les 53 cas n'ont pas été reposés ensemble. Les cas `route-51` (`tdd-worker`) et `route-52` (`/verify-us`) ont un run du 2026-11-07.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
@@ -333,7 +335,8 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 
 | Commande | Rôle | Statut |
 |---|---|---|
-| `/start <idée\|feature\|code>` | Ouvre un cycle de travail : pose trois questions — situation, résultat visé, matière disponible — choisit l'un des trois parcours du kit et rend un plan d'une page avec une seule première étape | **Convention du kit** : l'enchaînement des commandes et des portes est celui du flux ci-dessous ; la commande n'ajoute aucune règle métier et ne choisit aucun contenu à la place du PO |
+| `/setup [périmètre]` | Prépare le projet à `tdd-pair`, une fois : détecte la commande de test, le dossier des tests, un éventuel runner de features, les couches candidates et l'outil de frontière ; écrit le bloc `## Exécution` de `docs/us/00-index.md` et, seulement si une couche ou un outil est détecté, `docs/architecture/boundaries.md` au statut `candidat`. Chaque valeur cite sa source, le reste est `à fournir` ; rien n'est écrasé, rien n'est lancé, la baseline reste à `tdd-pair` | **Convention du kit** : remplit les gabarits de `scenarios-executables.md` (§3) et `boundaries.md` (§2) sans y ajouter de règle ; la validation des couches appartient au dev ou à l'architecte |
+| `/start <idée\|feature\|code\|bug>` | Ouvre un cycle de travail : pose trois questions — situation, résultat visé, matière disponible — choisit l'un des quatre parcours du kit et rend un plan d'une page avec une seule première étape | **Convention du kit** : l'enchaînement des commandes et des portes est celui du flux ci-dessous ; la commande n'ajoute aucune règle métier et ne choisit aucun contenu à la place du PO |
 | `/discover <outcome\|récits>` | Mène un cycle de découverte produit et écrit un dossier dans `docs/discovery/` : outcome mesuré, snapshots d'entretiens, arbre d'opportunités, une cible comparée à ses sœurs, trois solutions finalistes, hypothèse la plus risquée et plus petit test avec son seuil en nombre de personnes. Chaque ligne reste à ratifier par le PO | **Sourcé** : `framing-outcomes` (Torres p. 54-71), `conducting-weekly-customer-interviews` (p. 83-109), `mapping-opportunities` (p. 110-137), `prioritizing-opportunities` (p. 138-151), `generating-solutions` (p. 152-163), `testing-assumptions` (p. 164-208) ; la frontière avec la carte d'impact et le test d'acceptation est explicite, la commande n'ajoute aucune règle |
 | `/backlog <feature\|spec>` | Transforme une feature, une description ou un fichier de spécification en backlog candidat : capacités, epic-placeholders, US détaillées pour le prochain cycle seulement, écrites dans `docs/us/` avec le bloc `## Exécution` de l'index ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : epic et ses deux formes (Cohn p. 6, 14, 23-25) ; découpe par opération ou frontière de données (p. 25) ; juste-à-temps et verticalité → `story-slicing` (Patton p. 240, 134-136) ; l'extraction des capacités n'a pas de source du kit |
 | `/graph <cap>` | Transforme un cap en graphe d'orchestration à valider : nœuds, portes exécutables, arrêts sur événement, suspensions, bornes de boucle ; le graphe est vérifié par `scripts/graph_check.py` | **Sourcé** : `agent-harness` (Release It! p. 111-118 pour la borne et le disjoncteur, GOOS p. 39-40 pour le critère de fin), `resilience`, `specification-by-example` ; la commande n'ajoute aucune règle |
@@ -355,6 +358,10 @@ Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont
 Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 Pour un code existant dont il faut connaître le coût avant d'y toucher : `/survey <périmètre>` → lecture du survey → `domain-modeler` si une frontière de contexte est en jeu.
+
+Pour un bug, une dette ou un ajustement **sans décision métier nouvelle** : `/start` → `tdd-pair` (entrée B ou D) → `design-gate` → `code-reviewer` → `/sync-docs`. Il n'y a pas de US, donc pas de `/verify-us` : `tdd-pair` écrit la raison de son absence. Une correction qui change une règle, un droit ou un montant n'est plus un bug : elle passe par la US, donc par le PO.
+
+Chaque commande se termine par une section « Prochaine étape » (`/route` exceptée : son rendu est déjà un aiguillage) : la commande ou l'agent à lancer ensuite, et qui valide avant. Un utilisateur n'a pas à connaître la chaîne par cœur.
 
 ## Provenance des textes
 

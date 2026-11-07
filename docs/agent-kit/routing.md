@@ -56,6 +56,7 @@ Table d'entrée, à lire en premier. Elle tient en une page pour ne pas coûter 
 | Commande | À lancer quand |
 |---|---|
 | `/start` | on ne sait pas par où entrer |
+| `/setup` | le projet n'a jamais été préparé à `tdd-pair` : commande de test, couches |
 | `/discover` | on part d'un outcome et de récits clients |
 | `/impact-map` | il manque la chaîne objectif → acteurs → livrables |
 | `/backlog` | on transforme une feature ou une spec en US |
@@ -66,4 +67,6 @@ Table d'entrée, à lire en premier. Elle tient en une page pour ne pas coûter 
 | `/graph` | un cap doit devenir un graphe d'orchestration |
 | `/route` | on ne sait pas quel skill, agent ou commande applique |
 
-Flux de livraison : `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`. En amont : `/discover` → `/impact-map` → `/backlog`.
+Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO. En amont : `/discover`.
+
+Bug, dette ou ajustement sans décision métier, sans US : `tdd-pair` (entrée B ou D) → `design-gate` → `code-reviewer` → `/sync-docs`. Une correction qui change une règle passe par la US.

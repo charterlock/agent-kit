@@ -97,6 +97,14 @@ Les comportements publics du diff qu'aucun scénario ne nomme. `Aucun` si le dif
 
 Une ligne par limite observée : test non filtré, scénario dont le test n'asserte rien ou pas ses valeurs, rouge d'abord `non vérifié` (avec la raison : `staged`, pas de filtre, environnement), scénario dépendant d'une hypothèse non validée, runner indisponible.
 
+### Prochaine étape
+
+Une ligne, celle du verdict :
+
+- `CONFORME` → `/sync-docs <diff>`, avec ce rapport si un fichier a été demandé ; le PO décide ensuite de fusionner.
+- `NON CONFORME` → faire corriger les lignes en échec par `tdd-pair` (entrée D, une par tour) ; un hors-périmètre implémenté se retire ou le PO le tranche.
+- `NON PROUVÉ` → apporter la preuve manquante (test lié, commande, runner), puis relancer `/verify-us`. Un comportement préexistant (`Rouge d'abord ? non`) reste au PO.
+
 ### Pour continuer, il me faut :
 
 Une action précise : fournir la commande de test, localiser le test de `S3`, trancher le scénario `S4`, ou faire corriger le hors-périmètre. Écris-la en texte, sans appeler l'outil `question` : le rapport doit rester ton dernier message.

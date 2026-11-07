@@ -66,7 +66,7 @@ Une tranche qui échoue au critère 2 est un plan de construction déguisé, pas
 
 ## Verdict de readiness
 
-Termine par un verdict binaire, et justifie-le en une ligne par critère.
+Rends un verdict binaire, et justifie-le en une ligne par critère.
 
 | Critère | Oui / Non |
 |---|---|
@@ -77,6 +77,15 @@ Termine par un verdict binaire, et justifie-le en une ligne par critère.
 | Le PO a validé explicitement, validation écrite dans le texte de l'US — une hypothèse non validée fait échouer ce critère | |
 
 **Verdict** : `PRÊTE` seulement si les cinq critères sont à oui. Sinon `PAS PRÊTE`, avec la liste de ce qui manque. Une US `PAS PRÊTE` ne doit pas entrer dans `tdd-pair`.
+
+## Prochaine étape
+
+Termine par la ligne qui correspond au verdict :
+
+- `PAS PRÊTE`, validation du PO absente → le PO écrit sa validation dans le texte de la US (ligne « Le PO a validé dans ce fichier » à `Oui`), puis relancer `/refine-us <chemin>`.
+- `PAS PRÊTE`, question ouverte ou hypothèse → le PO répond, la US est mise à jour, puis relancer `/refine-us <chemin>`.
+- Découpe proposée → le PO choisit les tranches ; chaque tranche repasse par `/refine-us`.
+- `PRÊTE` → `tdd-pair` (agent primary, `Tab`) avec le chemin de la US. Le bloc `## Exécution` de `docs/us/00-index.md` doit être rempli avant le premier rouge : `/setup` le détecte.
 
 ## Règles
 

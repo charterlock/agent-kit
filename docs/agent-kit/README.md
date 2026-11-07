@@ -9,31 +9,36 @@ Le kit ne décide pas à votre place. Il fournit quatre choses :
 - des **commandes** : des étapes nommées qui produisent des hypothèses à valider ;
 - des **digests de livres** : la référence, avec les citations et les pages.
 
-Au total : **32 skills, 5 agents, 10 commandes et 21 digests**.
+Au total : **32 skills, 5 agents, 11 commandes et 21 digests**.
 
 ## Démarrer
 
 1. Ouvrez votre projet dans OpenCode.
 2. Si vous ne savez pas par où entrer : `/start <votre situation>` pour choisir un parcours, ou `/route <votre question>` pour aiguiller une question précise.
-3. Sinon, choisissez l'un des trois parcours ci-dessous.
+3. Sinon, choisissez l'un des quatre parcours ci-dessous.
+4. Une fois par projet, avant le premier `tdd-pair` : `/setup`. Il détecte la commande de test, le dossier des tests et les couches candidates, et laisse `à fournir` ce qu'il ne trouve pas.
 
 Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à construire et à vérifier le kit, pas à l'utiliser dans votre projet.
 
-## Trois parcours
+## Quatre parcours
 
 ### 1. Une idée, un nouveau produit
 
-`/discover` → validation PO → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+`/discover` → validation PO → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 ### 2. Une feature dans un produit existant
 
-`/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+`/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 ### 3. Un code existant à reprendre
 
 `/survey` → `domain-modeler` si une frontière de contexte est en jeu → parcours 2.
 
-Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → liaison exécutable ; le PO décide de fusionner.
+### 4. Un bug, une dette ou un ajustement sans décision métier
+
+`tdd-pair` (entrée B : un comportement nommé ; entrée D : des findings) → `design-gate` → `code-reviewer` → `/sync-docs`. Le test rouge est le cas qui reproduit le bug. Il n'y a pas de US, donc pas de `/verify-us` : `tdd-pair` écrit la raison de son absence. Si la correction change une règle, un droit ou un montant, ce n'est plus un bug : parcours 2, et le PO décide.
+
+Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Chaque commande se termine par une « Prochaine étape » : la commande ou l'agent à lancer ensuite, et qui valide avant. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → liaison exécutable ; le PO décide de fusionner.
 
 Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte de frontière `design-gate` entre la boucle TDD et la revue, puis la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
 
@@ -41,7 +46,8 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 
 | Commande | Ce qu'elle produit |
 |---|---|
-| `/start <idée\|feature\|code>` | Un point d'entrée : la situation, le parcours recommandé, une seule première étape et ce qui manque |
+| `/setup [périmètre]` | Le bloc `## Exécution` de `docs/us/00-index.md` et, si une couche ou un outil de frontière est détecté, une déclaration `docs/architecture/boundaries.md` candidate, chaque valeur avec sa source |
+| `/start <idée\|feature\|code\|bug>` | Un point d'entrée : la situation, le parcours recommandé, une seule première étape et ce qui manque |
 | `/discover <outcome\|récits>` | Un dossier de découverte : outcome mesuré, récits, arbre d'opportunités, cible, solutions candidates, hypothèse la plus risquée et plus petit test |
 | `/impact-map <objectif>` | Une carte objectif → acteurs → impacts → livrables, avec les hypothèses et le budget d'apprentissage |
 | `/backlog <feature\|spec>` | Des capacités, des epic-placeholders, les US du prochain cycle et le bloc d'exécution de l'index |

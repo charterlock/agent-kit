@@ -161,6 +161,31 @@ Limites connues de l'axe 3 :
 - `adh-09` : 4/5 → 5/5 (seul `gate-run` discrimine), un tirage ; le contrat est peu mesuré.
 - Le nœud `design-gate` est un contrat de graphe : le kit ne l'exécute pas.
 
+## Chantier UX du flux — état au 2026-11-07 (non commité)
+
+Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun run d'éval lancé.**
+
+- **Lot 1 fait** : « Prochaine étape » sur 8 commandes (F1) ; parcours 4 « bug, dette, ajustement
+  sans décision métier » dans `/start`, README et `routing.md` (F4) ; flux aligné sur le graphe
+  `feature-to-docs`, `design-gate` compris, avec deux tests de contrat (F8).
+- **`/setup` fait** (F5) : détecte commande de test, dossier des tests, couches candidates, outil de
+  frontière ; écrit le bloc `## Exécution` et `docs/architecture/boundaries.md` au statut `candidat`
+  (seulement si une couche ou un outil est détecté) ; ne lance rien, la baseline reste à `tdd-pair`.
+  Cas `route-53` ajouté, **sans run**. **Essai 2026-11-07** (Haiku en sous-agent, projet Python jetable
+  en couches avec `.importlinter`, 3 tirages) : détection correcte avec `fichier:ligne` vérifiés, `utils`
+  non retenu comme couche, rien lancé ni écrit hors des deux fichiers ; un défaut corrigé (sources
+  collées dans les cellules lues par `/verify-us`, désormais en liste `**Sources**`) ; relance sur
+  index partiellement rempli : valeur de l'utilisateur gardée et signalée, `boundaries.md` identique.
+  **Non essayé** : monorepo, aucune couche détectée (fichier non écrit), runner BDD, question bloquante
+  (l'outil `question` manquait au sous-agent), vrai `/setup` en slash dans OpenCode.
+- **À rejouer avec accord** : `route-50` (description de `/start` : « trois » retiré), `route-53`, et
+  un jeu complet de 53 cas (le catalogue a une entrée de plus : une description voisine peut perdre
+  des cas). `/verify-us` a une section de plus dans son rapport : relais enfant non remesuré.
+- **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
+  puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
+- `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
+  `/setup` demande de l'alléger d'abord.
+
 ## Axes restants
 
 ### Axe 4 — Évals plus larges : en attente de mesure

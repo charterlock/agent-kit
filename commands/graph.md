@@ -34,6 +34,8 @@ Charge le skill `agent-harness` avant de commencer. Complète avec `outside-in-t
 
 **Non couvert** : ce qu'aucune porte ne prouve, en une liste courte.
 
+**Prochaine étape** : l'humain nommé dans chaque `gate: human:…` valide le cap, les portes et les suspensions ; une suspension ouverte attend d'abord son `owner`. Le kit ne livre pas d'exécuteur : le graphe validé se confie à celui du projet, et `loop-engineer` l'audite ou le fait évoluer.
+
 ## Refus
 
 | Demande | Réponse |

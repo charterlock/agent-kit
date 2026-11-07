@@ -85,6 +85,7 @@ EXPECTED_COMMANDS = {
     "impact-map",
     "refine-us",
     "route",
+    "setup",
     "start",
     "survey",
     "sync-docs",

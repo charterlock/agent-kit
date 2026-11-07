@@ -29,7 +29,7 @@ Deux ou trois suffisent pour commencer. Ne pas charger `ddd-tactical` avant d'av
 5. **Qualité d'exécution.** Points d'intégration sans timeout, absence de disjoncteur, files ou pools sans borne, travail synchrone dans le chemin critique (`resilience`).
 6. **Choisir trois chantiers maximum**, ordonnés par coût d'inaction — pas par élégance.
 7. **Écrire `docs/architecture/survey.md`.**
-8. **Rendre le rapport** : fichiers lus, constats par sévérité, ce qui n'a pas été lu, ce qu'il faudrait mesurer.
+8. **Rendre le rapport** : fichiers lus, constats par sévérité, ce qui n'a pas été lu, ce qu'il faudrait mesurer, la prochaine étape.
 
 ## Gabarit du fichier
 
@@ -54,6 +54,12 @@ Deux ou trois suffisent pour commencer. Ne pas charger `ddd-tactical` avant d'av
 
 ## Chantiers proposés
 1. <chantier> — <coût d'inaction>
+
+## Prochaine étape
+- Une frontière de contexte est en jeu → `domain-modeler` : le survey la propose, il ne la tranche pas.
+- Le PO retient un chantier → `/backlog <chantier>` pour en faire des US.
+- Le chantier touche du code sans tests → `tdd-pair`, mode legacy : caractérisation d'abord.
+- Rien n'est retenu → s'arrêter : l'inventaire n'engage aucun travail.
 
 ## Conclusion
 Une phrase : ce qui coûte, et ce que cet inventaire ne peut pas dire.

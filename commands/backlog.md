@@ -16,7 +16,7 @@ Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu p
 4. **Placer chaque capacité sur un horizon** : `prochain cycle` ou `plus tard`. Si l'horizon n'a pas été donné, tout est `plus tard` et tu n'écris aucune US.
 5. **N'écrire un fichier que pour les stories du prochain cycle.** Un epic n'a pas de fichier : une ligne d'index et une phrase de but suffisent. Ne pas écraser un fichier existant : le signaler.
 6. **Découper seulement ce qui entre dans le prochain cycle** et dépasse 8 scénarios : par opération ou par frontière de données (Cohn p. 25). Jamais par couche. Un epic hors du prochain cycle ne se découpe pas (Patton p. 240), il attend.
-7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
+7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Si l'index existe déjà (créé par `/setup`), conserve son bloc `## Exécution` tel quel et écris le reste autour. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
 8. **Rendre le rapport.**
 
 ## Gabarit d'une US
@@ -113,6 +113,15 @@ Les exigences techniques, décisions d'interface et règles sans acteur, avec le
 ### Questions ouvertes
 
 Une question par ligne, préfixée `Q1`, `Q2`… Sans réponse inventée.
+
+### Prochaine étape
+
+Une ligne par cas rencontré, jamais plus de quatre :
+
+- Questions ouvertes → le PO répond d'abord ; aucune US n'avance avec une règle inventée.
+- Aucun horizon donné (tout est `plus tard`) → le PO nomme ce qui entre dans le prochain cycle, puis relancer `/backlog`.
+- Backlog relu par le PO → `/refine-us docs/us/NN-<slug>.md`, sur **une** US du prochain cycle.
+- Bloc `## Exécution` encore en placeholders → `/setup` le détecte, ou le dev le remplit, avant `tdd-pair` ; `/verify-us` le lit.
 
 Termine par les compteurs : nombre de capacités, d'epics, d'US écrites, de questions.
 
