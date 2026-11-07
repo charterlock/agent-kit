@@ -1,6 +1,6 @@
 ---
 name: user-stories
-description: User story (Cohn) — trois aspects, INVEST, readiness, découpe. Quand on prépare une story avant développement, la juge prête ou la découpe.
+description: User story (Cohn) — trois aspects, INVEST, readiness, découpe. Quand on prépare une story avant développement, décide si elle peut entrer dans un sprint ou la découpe.
 ---
 
 # User stories — Mike Cohn

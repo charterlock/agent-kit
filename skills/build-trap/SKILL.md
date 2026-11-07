@@ -1,6 +1,6 @@
 ---
 name: build-trap
-description: Build trap et stratégie produit — output contre outcome, modes d'organisation, niveaux de stratégie. Quand une demande de feature n'a pas d'outcome ou qu'une roadmap n'est qu'une liste.
+description: Build trap et stratégie produit — output contre outcome, niveaux de stratégie. Quand on livre sans qu'aucun chiffre ne bouge, qu'une feature n'a pas d'outcome ou qu'une roadmap n'est qu'une liste.
 ---
 
 # Build trap — Melissa Perri

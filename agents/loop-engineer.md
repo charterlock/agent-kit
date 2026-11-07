@@ -1,5 +1,5 @@
 ---
-description: Transforme un cap en graphe d'orchestration vérifiable — nœuds, arêtes conditionnelles, portes exécutables, suspensions sur question ouverte, boucles bornées. Produit une proposition à valider, jamais un arrêt décidé par le modèle. Use when a goal must become a chain of agents and human gates, when a loop never converges, or when nobody can say what proves a step is done.
+description: Transforme un cap en graphe d'orchestration vérifiable — nœuds, arêtes conditionnelles, portes exécutables, suspensions sur question ouverte, boucles bornées. Produit une proposition à valider, jamais un arrêt décidé par le modèle. Use for a working session on a graph: turning a goal into a chain of agents and human gates, auditing an existing graph, or diagnosing a loop that never converges.
 mode: primary
 ---
 

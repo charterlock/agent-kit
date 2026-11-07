@@ -1,5 +1,5 @@
 ---
-description: Transforme un cap en graphe d'orchestration à valider — nœuds, portes exécutables, arrêts sur événement, suspensions sur question ouverte. Use when someone wants to turn a goal into a chain of agents and human gates, audit an existing loop, or make a workflow's exit condition explicit.
+description: Transforme un cap en graphe d'orchestration à valider — nœuds, portes exécutables, arrêts sur événement, suspensions sur question ouverte. Use when someone wants a one-shot, reviewable graph specification from a goal: a chain of agents and human gates, with the exit condition made explicit.
 ---
 
 Cap ou intention : $ARGUMENTS

@@ -21,6 +21,7 @@ Référence complète : `docs/agent-kit/specification-by-example/` (`01-getting-
 6. **Ne pas répliquer la logique métier dans la couche de test**, ni vérifier la logique métier à travers l'UI (p. 147, 149). Automatiser sous la peau de l'application, le long des frontières.
 7. **La living documentation est un artefact de livraison**, aussi vital que le code (p. 35). Elle va en version control, reste en langage métier, et sa clarté n'est pas de la dette technique.
 8. **Attendre les événements, pas le temps écoulé** (p. 170). Les `sleep` fixes produisent des tests instables.
+9. **Une US du kit reste la spec canonique.** Quand le scénario arrive avec un identifiant `S<n>` (US de `docs/us/`), le test le *projette* : son nom porte `S<n>`, il reprend les valeurs concrètes, et le scénario n'est ni reformulé, ni renuméroté, ni complété. Un changement de comportement passe par le PO. Contrat : `docs/agent-kit/scenarios-executables.md`.
 
 ## 2. Arbre de décision — par où commencer ?
 
@@ -86,11 +87,14 @@ Ces étapes ne s'enchaînent pas d'un coup : elles sont **just-in-time**, au dé
 | « Je copie la logique métier dans le test » | Refuser : répliquer la logique, c'est deux sources de vérité (p. 147) ; automatiser sous la peau. |
 | « Je valide la logique en cliquant dans l'UI » | Refuser : la logique métier ne se vérifie pas à travers l'UI (p. 149) ; l'UI ne vérifie que la fonctionnalité UI. |
 | « On documentera plus tard, une fois le code fini » | Refuser : la living documentation est un artefact de livraison, produit au fil de l'eau (p. 35), pas un post-traitement. |
+| « Je reformule le scénario `S1` en l'automatisant » | Refuser : la US reste la spec ; le test la projette sous le même `S<n>`, sans la réécrire (`docs/agent-kit/scenarios-executables.md`). |
 | « Je remplace le test d'acceptation par ces specs » | Refuser : la spec exécutable est le *quoi* ; le test d'acceptation comme définition de « fini » en TDD est ailleurs (`outside-in-tdd`). |
 
 ## 7. Format de réponse
 
 Quand tu appliques ce skill, montre :
+
+*Si le scénario arrive déjà avec son `S<n>` (règle 9), saute les points 1 et 4 : montre le test, la commande qui le prouve, et ce que tu n'as pas changé.*
 
 1. **L'exigence** reformulée en objectif → problème → comportement, ou le refus motivé.
 2. **Le modèle de collaboration** choisi (workshop, trois amigos, pair-writing) et pourquoi.

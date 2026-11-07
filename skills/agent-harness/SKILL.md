@@ -1,6 +1,6 @@
 ---
 name: agent-harness
-description: Harnais d'agent — graphe d'orchestration, portes exécutables, arrêts observables, boucles bornées. Quand une boucle d'agent doit prouver qu'elle a fini, ou ne converge pas.
+description: Harnais d'agent — graphe d'orchestration, portes exécutables, arrêts observables, boucles bornées. Quand un agent s'arrête de lui-même ou qu'on ne sait pas si une étape a réussi.
 ---
 
 # Le harnais — un graphe, pas une boucle

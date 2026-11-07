@@ -1,6 +1,6 @@
 ---
 name: tdd-by-example
-description: TDD de Kent Beck — rouge/vert/refactor, Test List, Fake It, Triangulate. Quand on cherche le prochain test unitaire, corrige une barre rouge ou qu'un test est instable.
+description: TDD de Kent Beck — rouge/vert/refactor, Test List, Fake It, Triangulate. Quand on cherche le prochain test ou le premier pas test-first, corrige une barre rouge ou qu'un test est instable.
 ---
 
 # TDD — la méthode de Kent Beck
