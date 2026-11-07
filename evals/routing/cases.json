@@ -378,10 +378,10 @@
   {
     "id": "route-47",
     "family": "orchestration",
-    "prompt": "Take this business objective and design the chain of agents and human approvals that gets from it to a merged change, saying what proves each step.",
+    "prompt": "We already run a chain of agents and human approvals from a ticket to a merged change. Work through it with me, round by round: which steps have no way to prove they succeeded, and which one could loop forever?",
     "expected": { "kind": "agent", "name": "loop-engineer" },
     "accept": [],
-    "why": "The task is to hold the role and produce the chain, not to explain the method."
+    "why": "The task is a working session on an existing chain (audit, diagnosis), which the role holds; the /graph command only produces a graph from a goal, in one pass."
   },
   {
     "id": "route-48",

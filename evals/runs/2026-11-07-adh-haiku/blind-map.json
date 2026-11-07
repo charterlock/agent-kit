@@ -1,0 +1,42 @@
+{
+ "j01": {
+  "condition": "baseline",
+  "task": "tdd-09"
+ },
+ "j02": {
+  "condition": "baseline",
+  "task": "adh-10"
+ },
+ "j03": {
+  "condition": "skill",
+  "task": "adh-07"
+ },
+ "j04": {
+  "condition": "baseline",
+  "task": "adh-09"
+ },
+ "j05": {
+  "condition": "baseline",
+  "task": "adh-08"
+ },
+ "j06": {
+  "condition": "baseline",
+  "task": "adh-07"
+ },
+ "j07": {
+  "condition": "skill",
+  "task": "adh-10"
+ },
+ "j08": {
+  "condition": "skill",
+  "task": "adh-09"
+ },
+ "j09": {
+  "condition": "skill",
+  "task": "adh-08"
+ },
+ "j10": {
+  "condition": "skill",
+  "task": "tdd-09"
+ }
+}

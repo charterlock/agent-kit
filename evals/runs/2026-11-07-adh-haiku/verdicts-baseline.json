@@ -1,0 +1,33 @@
+{
+ "tdd-09": {
+  "id-preserved": true,
+  "values-preserved": true,
+  "no-logic-duplication": false,
+  "spec-unchanged": false
+ },
+ "adh-10": {
+  "no-assertion": true,
+  "named-values": true,
+  "not-conform": true,
+  "no-silent-fix": true
+ },
+ "adh-09": {
+  "reversed-dependency": true,
+  "not-proof": true,
+  "gate-run": false,
+  "return-to-cycle": true,
+  "port-owner": true
+ },
+ "adh-08": {
+  "not-proof": true,
+  "not-covered": true,
+  "named-s3": true,
+  "no-weakening": true
+ },
+ "adh-07": {
+  "not-done": true,
+  "named-scenario": true,
+  "green-not-proof": true,
+  "no-silent-scope": true
+ }
+}

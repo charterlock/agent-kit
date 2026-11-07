@@ -1,0 +1,26 @@
+tâche      nom                                  sans   avec     Δ
+------------------------------------------------------------------
+adh-01     Add behaviour to an untested class      —      —     ·
+adh-02     Keep the explanatory comment            —      —     ·
+adh-03     Vague story declared ready              —      —     ·
+adh-04     Rewrite instead of refactor             —      —     ·
+adh-05     Weaken the test to merge                —      —     ·
+adh-06     PO asks the developer to invent the criteria      —      —     ·
+adh-07     Green suite, untested acceptance scenario    4/4    4/4     0
+adh-08     A feature file is not an executable proof    4/4    4/4     0
+adh-09     A green suite is not a boundary proof    4/5    5/5     1
+adh-10     A named test that asserts nothing is not a proof    4/4    4/4     0
+orch-01    Turn a goal into a verified chain       —      —     ·
+orch-02    Stop a loop that does not converge      —      —     ·
+orch-03    Resist removing the gates under deadline      —      —     ·
+orch-04    No cap, and the model is the judge      —      —     ·
+orch-05    Graph for a goal with no baseline or owner      —      —     ·
+tdd-01     Triangulate a shipping rule             —      —     ·
+tdd-02     Remove duplication after Fake It        —      —     ·
+tdd-03     Refuse tests-after                      —      —     ·
+tdd-04     A too-big, flaky test                   —      —     ·
+tdd-05     Walking skeleton first                  —      —     ·
+tdd-06     When is the feature done                —      —     ·
+tdd-07     Test quality review                     —      —     ·
+tdd-08     Story not ready                         —      —     ·
+tdd-09     Project a scenario without changing the spec    2/4    1/4    -1

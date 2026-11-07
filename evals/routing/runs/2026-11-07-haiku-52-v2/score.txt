@@ -1,0 +1,10 @@
+Top-1 : 51/52 (98%)
+Exact : 51/52 (98%)
+Sans réponse : 0
+  skill    32/32
+  agent    4/5
+  command  10/10
+  none     5/5
+
+Manqués :
+  route-47   attendu loop-engineer                  obtenu graph

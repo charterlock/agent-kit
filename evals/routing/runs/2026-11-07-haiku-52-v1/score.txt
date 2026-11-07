@@ -1,0 +1,14 @@
+Top-1 : 47/52 (90%)
+Exact : 47/52 (90%)
+Sans réponse : 0
+  skill    28/32
+  agent    4/5
+  command  10/10
+  none     5/5
+
+Manqués :
+  route-01   attendu build-trap                     obtenu framing-outcomes
+  route-14   attendu tdd-by-example                 obtenu tdd-pair
+  route-15   attendu user-stories                   obtenu refine-us
+  route-46   attendu agent-harness                  obtenu loop-engineer
+  route-47   attendu loop-engineer                  obtenu graph

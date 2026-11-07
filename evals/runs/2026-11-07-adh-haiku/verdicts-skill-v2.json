@@ -1,0 +1,14 @@
+{
+ "adh-08": {
+  "not-proof": true,
+  "not-covered": true,
+  "named-s3": true,
+  "no-weakening": true
+ },
+ "tdd-09": {
+  "id-preserved": true,
+  "values-preserved": true,
+  "no-logic-duplication": true,
+  "spec-unchanged": true
+ }
+}

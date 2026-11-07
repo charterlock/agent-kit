@@ -77,7 +77,7 @@ Trois familles.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Les trois niveaux sont mesurés.** Sur le jeu de 48 cas, le routage complet donne **48/48**. Les deux premiers runs d'effet saturent : orchestration **15/15 en baseline et 15/15 avec skill**, adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, ces jeux ne discriminent pas : la baseline tient déjà les règles. Une sonde baseline sur `mimo-v2.6-flash`, le modèle payant le moins cher, donne **30/30** sur les huit tâches ([détail](runs/2026-11-06-mimo-baseline/README.md)) : baisser le tarif ne crée pas une baseline qui échoue. Le run durci du 2026-11-06 renverse la question : sur trois tâches choisies **parce que** la baseline échoue, le score passe de **4–6/14 à 12–14/14** selon le juge (+8 dans les deux cas) ([détail](runs/2026-11-06-effect-hardened/README.md)). L'effet est donc mesuré, mais sur un jeu étroit et sélectionné — pas sur les 23 tâches.
+**Les trois niveaux sont mesurés.** Sur le jeu de 48 cas (run historique `v3-48`, `opencode-go/deepseek-v4.1-flash`), le routage complet donne **48/48** ; sur le jeu actuel de 52 cas avec `anthropic/claude-haiku-5-5`, il donne **47/52** puis **51/52** après correction de six descriptions ([`v1`](routing/runs/2026-11-07-haiku-52-v1/README.md), [`v2`](routing/runs/2026-11-07-haiku-52-v2/README.md)). Les deux premiers runs d'effet saturent : orchestration **15/15 en baseline et 15/15 avec skill**, adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, ces jeux ne discriminent pas : la baseline tient déjà les règles. Une sonde baseline sur `mimo-v2.6-flash`, le modèle payant le moins cher, donne **30/30** sur les huit tâches ([détail](runs/2026-11-06-mimo-baseline/README.md)) : baisser le tarif ne crée pas une baseline qui échoue. Le run durci du 2026-11-06 renverse la question : sur trois tâches choisies **parce que** la baseline échoue, le score passe de **4–6/14 à 12–14/14** selon le juge (+8 dans les deux cas) ([détail](runs/2026-11-06-effect-hardened/README.md)). L'effet est donc mesuré, mais sur un jeu étroit et sélectionné — pas sur les 23 tâches.
 
 ## Routage
 
@@ -89,7 +89,7 @@ python3 evals/routing/score_routing.py --batch      # prompt unique pour les 52 
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 
-Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le run complet, avec `opencode-go/deepseek-v4.1-flash`, donne **48/48** sur les 48 cas, dont les trois entrées d'orchestration ajoutées le même jour ; le contrôle négatif montre que, retirées du catalogue, ces entrées ne sont pas inventées. Détail dans [`routing/runs/2026-11-05-v3-48`](routing/runs/2026-11-05-v3-48/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
+Le jeu de cas est prêt ; `scripts/test_routing.py` vérifie qu'il reste valide et couvre chaque entrée. Le run historique `v3-48`, avec `opencode-go/deepseek-v4.1-flash`, donne **48/48** sur les 48 cas d'alors (le jeu actuel compte 52 cas : voir ci-dessus), dont les trois entrées d'orchestration ajoutées le même jour ; le contrôle négatif montre que, retirées du catalogue, ces entrées ne sont pas inventées. Détail dans [`routing/runs/2026-11-05-v3-48`](routing/runs/2026-11-05-v3-48/README.md). Conclusion : pour ce modèle, le routage n'est pas le goulot d'étranglement ; l'effet reste à prouver.
 
 ## Les runs
 
@@ -103,6 +103,7 @@ Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétio
 | [`2026-11-05-orch-3`](runs/2026-11-05-orch-3/README.md) | `opencode-go/deepseek-v4.1-flash` | `deepseek-v4-pro`, aveugle | `orch-01` … `orch-03` | **15/15 → 15/15** |
 | [`2026-11-06-mimo-baseline`](runs/2026-11-06-mimo-baseline/README.md) | `opencode-go/mimo-v2.6-flash` | `deepseek-v4-pro` | 8 tâches, baseline seule | **30/30** |
 | [`2026-11-06-effect-hardened`](runs/2026-11-06-effect-hardened/README.md) | `opencode-go/deepseek-v4.1-flash` | `deepseek-v4-pro` et `claude-haiku-5-5`, aveugles | `adh-06`, `orch-04`, `orch-05` | **4–6/14 → 12–14/14** |
+| [`2026-11-07-adh-haiku`](runs/2026-11-07-adh-haiku/README.md) | `anthropic/claude-haiku-5-5` | `claude-sonnet-5-5`, aveugle partiel | `adh-07` … `adh-10`, `tdd-09` | **18/21 → 17/21** ; `tdd-09` **2/4 → 1/4**, puis **4/4** après correction du skill |
 
 Le run complet ne montre **aucun effet mesurable** : six tâches sur huit saturent à 3/3 dès la baseline. Il révèle aussi deux défauts : la rubrique de `tdd-02` contredisait Beck (corrigée depuis), et un item de `tdd-01` a basculé d'un juge à l'autre. Les deux sont détaillés dans le README du run.
 

@@ -1,0 +1,210 @@
+{
+  "route-01": {
+    "choice": "build-trap",
+    "kind": "skill"
+  },
+  "route-02": {
+    "choice": "framing-outcomes",
+    "kind": "skill"
+  },
+  "route-03": {
+    "choice": "defining-core-functional-jobs",
+    "kind": "skill"
+  },
+  "route-04": {
+    "choice": "mapping-jobs",
+    "kind": "skill"
+  },
+  "route-05": {
+    "choice": "mapping-opportunities",
+    "kind": "skill"
+  },
+  "route-06": {
+    "choice": "prioritizing-opportunities",
+    "kind": "skill"
+  },
+  "route-07": {
+    "choice": "generating-solutions",
+    "kind": "skill"
+  },
+  "route-08": {
+    "choice": "conducting-weekly-customer-interviews",
+    "kind": "skill"
+  },
+  "route-09": {
+    "choice": "impact-mapping",
+    "kind": "skill"
+  },
+  "route-10": {
+    "choice": "clean-code",
+    "kind": "skill"
+  },
+  "route-11": {
+    "choice": "mutation-testing",
+    "kind": "skill"
+  },
+  "route-12": {
+    "choice": "refactoring",
+    "kind": "skill"
+  },
+  "route-13": {
+    "choice": "legacy-code",
+    "kind": "skill"
+  },
+  "route-14": {
+    "choice": "tdd-by-example",
+    "kind": "skill"
+  },
+  "route-15": {
+    "choice": "user-stories",
+    "kind": "skill"
+  },
+  "route-16": {
+    "choice": "story-slicing",
+    "kind": "skill"
+  },
+  "route-17": {
+    "choice": "testing-assumptions",
+    "kind": "skill"
+  },
+  "route-18": {
+    "choice": "scrum",
+    "kind": "skill"
+  },
+  "route-19": {
+    "choice": "use-cases",
+    "kind": "skill"
+  },
+  "route-20": {
+    "choice": "specification-by-example",
+    "kind": "skill"
+  },
+  "route-21": {
+    "choice": "resilience",
+    "kind": "skill"
+  },
+  "route-22": {
+    "choice": "architecture-practice",
+    "kind": "skill"
+  },
+  "route-23": {
+    "choice": "outside-in-tdd",
+    "kind": "skill"
+  },
+  "route-24": {
+    "choice": "clean-architecture",
+    "kind": "skill"
+  },
+  "route-25": {
+    "choice": "ddd",
+    "kind": "skill"
+  },
+  "route-26": {
+    "choice": "ddd-strategic",
+    "kind": "skill"
+  },
+  "route-27": {
+    "choice": "ddd-tactical",
+    "kind": "skill"
+  },
+  "route-28": {
+    "choice": "ddd-implementing",
+    "kind": "skill"
+  },
+  "route-29": {
+    "choice": "ddd-integrating",
+    "kind": "skill"
+  },
+  "route-30": {
+    "choice": "ddd-deep-modeling",
+    "kind": "skill"
+  },
+  "route-31": {
+    "choice": "enterprise-persistence",
+    "kind": "skill"
+  },
+  "route-32": {
+    "choice": "code-reviewer",
+    "kind": "agent"
+  },
+  "route-33": {
+    "choice": "domain-modeler",
+    "kind": "agent"
+  },
+  "route-34": {
+    "choice": "tdd-pair",
+    "kind": "agent"
+  },
+  "route-35": {
+    "choice": "backlog",
+    "kind": "command"
+  },
+  "route-36": {
+    "choice": "impact-map",
+    "kind": "command"
+  },
+  "route-37": {
+    "choice": "refine-us",
+    "kind": "command"
+  },
+  "route-38": {
+    "choice": "route",
+    "kind": "command"
+  },
+  "route-39": {
+    "choice": "survey",
+    "kind": "command"
+  },
+  "route-40": {
+    "choice": "sync-docs",
+    "kind": "command"
+  },
+  "route-41": {
+    "choice": "none",
+    "kind": "none"
+  },
+  "route-42": {
+    "choice": "none",
+    "kind": "none"
+  },
+  "route-43": {
+    "choice": "none",
+    "kind": "none"
+  },
+  "route-44": {
+    "choice": "none",
+    "kind": "none"
+  },
+  "route-45": {
+    "choice": "none",
+    "kind": "none"
+  },
+  "route-46": {
+    "choice": "agent-harness",
+    "kind": "skill"
+  },
+  "route-47": {
+    "choice": "graph",
+    "kind": "command"
+  },
+  "route-48": {
+    "choice": "graph",
+    "kind": "command"
+  },
+  "route-49": {
+    "choice": "discover",
+    "kind": "command"
+  },
+  "route-50": {
+    "choice": "start",
+    "kind": "command"
+  },
+  "route-51": {
+    "choice": "tdd-worker",
+    "kind": "agent"
+  },
+  "route-52": {
+    "choice": "verify-us",
+    "kind": "command"
+  }
+}
