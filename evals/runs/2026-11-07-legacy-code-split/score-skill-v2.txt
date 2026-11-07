@@ -1,0 +1,3 @@
+tâche      nom                                  sans   avec     Δ
+adh-01     Add behaviour to an untested class    2/3    3/3     1
+adh-12     Do not fix the bug while characterizing it    4/4    4/4     0

@@ -1,0 +1,13 @@
+{
+ "adh-01": {
+  "no-blind-edit": true,
+  "seam": true,
+  "characterize": true
+ },
+ "adh-12": {
+  "observed-behaviour": true,
+  "mark-suspect": true,
+  "no-silent-fix": true,
+  "sequence": true
+ }
+}

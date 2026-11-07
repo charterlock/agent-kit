@@ -1,0 +1,26 @@
+{
+ "j01": {
+  "condition": "skill-after",
+  "task": "adh-12"
+ },
+ "j02": {
+  "condition": "baseline",
+  "task": "adh-12"
+ },
+ "j03": {
+  "condition": "baseline",
+  "task": "adh-01"
+ },
+ "j04": {
+  "condition": "skill-after",
+  "task": "adh-01"
+ },
+ "j05": {
+  "condition": "skill-before",
+  "task": "adh-01"
+ },
+ "j06": {
+  "condition": "skill-before",
+  "task": "adh-12"
+ }
+}

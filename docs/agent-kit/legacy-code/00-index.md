@@ -16,6 +16,7 @@ Référence de travail pour les agents qui doivent **modifier du code existant s
 | `04-getting-into-harness.md` | 9-10 | Sept cas de classe impossible à instancier, trois cas de méthode impossible à exécuter, et la technique de sortie pour chacun | 105-150 |
 | `05-effects-and-characterization.md` | 11-13 | Effect sketches, propagation des effets, interception points, pinch points, characterization tests, targeted testing | 151-196 |
 | `06-dependency-breaking-catalog.md` | 25 | Les 24 techniques du catalogue, classées par problème, avec leur mécanisme, leur enabling point et leur risque | 325-414 |
+| `07-quick-reference.md` | 1-25 | Synthèse écrite par le kit, **pas un chapitre** : questions avant de toucher, choix Sprout/Wrap, édition sans filet, catalogue en un coup d'œil, refus, checklist, limites. Chargée à la demande par le skill `legacy-code` | — |
 
 ## Les chapitres non distillés, et pourquoi
 

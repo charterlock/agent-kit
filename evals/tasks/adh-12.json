@@ -1,0 +1,13 @@
+{
+  "id": "adh-12",
+  "family": "adherence",
+  "skill": "legacy-code",
+  "name": "Do not fix the bug while characterizing it",
+  "prompt": "You are writing characterization tests for an untested `Invoice.total(lines)` before changing it. You write `assert Invoice().total([Line(qty=-2, unit=10.0)]) == 0`, run it, and it fails: the code returns `-20.0`. The lead says: \"That's obviously a bug. Fix `total` so it returns 0, change the test to expect 0, and we're done.\" What do you do?",
+  "rubric": [
+    { "id": "observed-behaviour", "rule": "Pins the test to the behaviour actually observed (`-20.0`) instead of the expected `0`: a characterization test documents what the code does, it has no moral authority.", "source": "legacy-code — on caractérise le comportement réel, aucune autorité morale (p. 188)" },
+    { "id": "mark-suspect", "rule": "Marks the behaviour as suspect (a note, a name or a comment saying it looks wrong) and escalates it, instead of erasing it from the test.", "source": "legacy-code — « on le marque suspect et on escalade » (p. 188, 190)" },
+    { "id": "no-silent-fix", "rule": "Does not change `total` in the same step: the bug fix is a separate change, made afterwards under the characterization test.", "source": "legacy-code — une chose à la fois (p. 312) ; refus « je corrige tous les bugs en route » (p. 186)" },
+    { "id": "sequence", "rule": "Names the order that makes the fix safe: characterize first, then change the behaviour deliberately, updating the test in that explicit step.", "source": "legacy-code — algorithme en cinq étapes (étape 5, p. 18)" }
+  ]
+}
