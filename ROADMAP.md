@@ -309,7 +309,9 @@ reprise, demander l'accord pour les runs, puis :
   complétion n'a ouvert une référence. Une tâche qui oblige à l'ouvrir serait la prochaine
   mesure utile. Les tâches `adh-11` à `adh-14` ont été écrites en lisant les skills.
 - **Mesures 1 et 4 (demandent l'utilisateur)** : tokens réels dans deux sessions OpenCode
-  jetables ; test manuel de `subagent: true` avec l'outil `question`.
+  jetables ; test manuel de `subagent: true` avec l'outil `question`. **Protocole prêt** :
+  [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md) (dossiers jetables, tableaux à
+  remplir, décisions). L'utilisateur colle les résultats, puis on met à jour ce fichier.
 
 ## Contraintes à respecter dans toute reprise
 
