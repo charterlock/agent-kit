@@ -66,7 +66,8 @@ agent-kit/
 │   ├── route.md            # question -> skill, agent ou commande qui la possède
 │   ├── start.md            # situation -> un parcours, une première étape
 │   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
-│   └── survey.md           # code existant -> inventaire, points chauds, chantiers
+│   ├── survey.md           # code existant -> inventaire, points chauds, chantiers
+│   └── verify-us.md        # US + diff -> couverture scénario → test, verdict de conformité
 ├── docs/
 │   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
 │       ├── README.md     # documentation livrée : parcours, commandes, limites
@@ -108,7 +109,7 @@ agent-kit/
 │   ├── README.md     # trois niveaux : routage, adhérence, effet
 │   ├── score.py      # génère le prompt du juge et totalise ses verdicts
 │   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (51 cas)
+│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (52 cas)
 │   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
 │   └── runs/         # un passage réel : complétions, verdicts, scores, limites
 └── dist/             # construit par le build, jamais versionné
@@ -178,7 +179,7 @@ Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du proj
 | Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
 | Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
 | Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/start`, `/survey`, `/sync-docs` |
+| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
 
 Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
 
@@ -216,7 +217,7 @@ Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` con
 
 `verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 51 cas, un par entrée du catalogue plus cinq cas `none`. Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; le cas `route-50`, ajouté avec `/start`, passe seul **1/1** le même jour sur `opencode/deepseek-v4.1-flash-free`, la variante gratuite — et non sur le modèle Go des runs précédents. Le cas `route-51`, ajouté avec `tdd-worker`, n'a pas encore de run. Les 51 cas n'ont pas été reposés ensemble.
+Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 52 cas, un par entrée du catalogue plus cinq cas `none`. Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; le cas `route-50`, ajouté avec `/start`, passe seul **1/1** le même jour sur `opencode/deepseek-v4.1-flash-free`, la variante gratuite — et non sur le modèle Go des runs précédents. Le cas `route-51`, ajouté avec `tdd-worker`, et le cas `route-52`, ajouté avec `/verify-us`, n'ont pas encore de run. Les 52 cas n'ont pas été reposés ensemble.
 
 Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
 
@@ -226,7 +227,7 @@ python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --j
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : dix-neuf tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (six tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (cinq tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Le périmètre actuel est **volontairement étroit** : vingt tâches en trois familles. La famille `tdd` (huit tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`) mesure l'effet ; la famille `adherence` (sept tâches sous pression) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (cinq tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
 
 Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
 
@@ -331,18 +332,19 @@ Chaque agent porte ses règles dures, ses refus explicites et son format de rép
 | `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
 | `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
 | `/survey <périmètre>` | Analyse un code existant et écrit un inventaire dans `docs/architecture/survey.md` : contextes candidats, violations du sens des dépendances, points chauds, qualité d'exécution, trois chantiers | **Sourcé** : `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — les pages sont dans ces skills, la commande n'ajoute aucune règle |
+| `/verify-us <US> <diff>` | Vérifie qu'un diff livré couvre les scénarios de la US : localise chaque test par son identifiant `S1…Sn`, exécute la suite, rend une preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` ; ne modifie ni la US, ni le code, ni les tests | **Sourcé** : test d'acceptation comme définition de « fini » (`outside-in-tdd`, GOOS p. 39-41), spec exécutable = test (`specification-by-example`, Adzic p. 20-23), porte exécutable et arrêt sur événement (`agent-harness`) ; la chaîne `US → S → test`, le tableau de preuve et les trois verdicts sont des **conventions du kit** |
 | `/sync-docs <diff> [revue]` | Relit une passe de code — et, si elle est fournie, la revue qui l'accompagne — et réécrit **uniquement** les docs du projet que le diff invalide — README, guides, ADR, HLD, doc d'API, runbooks, statut d'implémentation des US ; découvre leur emplacement, ne présume aucun gabarit, ne touche pas à la référence du kit si elle est installée | **Sourcé** : design et documentation sont le même travail (SAPI p. 329), vues (p. 332), rationale et ligne de contrôle (p. 346-347), documentation versionnée comme le code (p. 351) ; sens des dépendances → `clean-architecture` ; contextes → `ddd-strategic`. « La US appartient au PO » est une convention du kit, portée par `tdd-pair` |
 | `/route <question>` | Aiguille une question vers le bon skill, agent ou commande — lit la carte des skills et rend un constat de routage, jamais une décision | **Sourcé** : `docs/agent-kit/skills-map.md` (propriétaires, arbitrages, ordre de chargement) et le tableau « Quel skill charger ? » du README — la commande n'ajoute aucune règle |
 
-Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — un point d'entrée, un dossier de découverte, une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
+Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — un point d'entrée, un dossier de découverte, une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un rapport de conformité scénario → test, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
 
 Flux de découverte, en amont de la livraison : `/discover <outcome|récits>` → validation PO de la cible et du test → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog`.
 
-Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs` → validation PO.
+Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO.
 
-Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md` ; la boucle TDD est un **sous-graphe versionné** (`docs/agent-kit/graphs/tdd-microcycle.graph`), appelé par `uses: tdd-microcycle@1` — une porte et une frontière d'écriture par phase, un seul arrêt, aucun cycle d'appels.
+Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md`, avec la porte de conformité `verify-us` entre la revue et la mise à jour documentaire ; la boucle TDD est un **sous-graphe versionné** (`docs/agent-kit/graphs/tdd-microcycle.graph`), appelé par `uses: tdd-microcycle@1` — une porte et une frontière d'écriture par phase, un seul arrêt, aucun cycle d'appels.
 
-Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `code-reviewer` → `/sync-docs`.
+Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 Pour un code existant dont il faut connaître le coût avant d'y toucher : `/survey <périmètre>` → lecture du survey → `domain-modeler` si une frontière de contexte est en jeu.
 

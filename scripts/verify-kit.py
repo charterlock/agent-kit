@@ -88,6 +88,7 @@ EXPECTED_COMMANDS = {
     "start",
     "survey",
     "sync-docs",
+    "verify-us",
 }
 # Dossiers livrés sous `docs/agent-kit/` qui ne sont pas des digests de livre :
 # ils n'ont ni `00-index.md` de pagination ni source à déclarer.

@@ -14,9 +14,10 @@ Rends exactement ceci :
 
 ## Scénarios proposés
 
-5 à 8 scénarios. Pour chacun un titre et un bloc :
+5 à 8 scénarios. Chacun garde l'identifiant `S1…Sn` de la US ; un scénario ajouté prend le prochain numéro. Pour chacun un titre et un bloc :
 
 ```text
+S<n> — <titre>
 Étant donné <contexte concret>
 Quand <action>
 Alors <résultat observable>
@@ -84,7 +85,8 @@ Termine par un verdict binaire, et justifie-le en une ligne par critère.
 - Si l'US est trop grosse pour 5 à 8 scénarios, le dire et remplir « Découpe proposée » plutôt que de comprimer.
 - Ne jamais nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas ; les quatre gestes de Patton sont sourcés mais ne forment pas un catalogue (`story-slicing`).
 - Si l'US contient déjà des scénarios, ne pas les réécrire : signaler ceux qui sont ambigus, non testables ou multi-comportements, et proposer la correction.
+- **Ne jamais renuméroter un scénario existant.** Un scénario validé garde son identifiant, même si l'ordre logique change ; un nouveau scénario prend le prochain numéro. C'est ce qui permet à `/verify-us` de retrouver le test de chaque scénario.
 
 ---
 
-**Provenance** : les critères de readiness sont sourcés — INVEST (Cohn, p. 17-30), testabilité (p. 27), story fermée (p. 76-77), le client spécifie les tests (p. 69). Le format `Étant donné / Quand / Alors` est une notation du kit, pas de Cohn. Le principe de découpe est sourcé (p. 75-76) ; le catalogue de patterns ne l'est pas. Les gestes de découpe et la coupe verticale viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 134-136, 228-232) ; le critère de validité d'une tranche vient de GOOS (p. 4, 39-41).
+**Provenance** : les critères de readiness sont sourcés — INVEST (Cohn, p. 17-30), testabilité (p. 27), story fermée (p. 76-77), le client spécifie les tests (p. 69). Le format `Étant donné / Quand / Alors` est une notation du kit, pas de Cohn. Le principe de découpe est sourcé (p. 75-76) ; le catalogue de patterns ne l'est pas. Les gestes de découpe et la coupe verticale viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 134-136, 228-232) ; le critère de validité d'une tranche vient de GOOS (p. 4, 39-41). La stabilité des identifiants `S1…Sn` est une **convention du kit**, pas une règle de Cohn : elle rend la couverture vérifiable par `/verify-us`.

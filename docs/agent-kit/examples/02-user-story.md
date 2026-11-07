@@ -4,6 +4,8 @@
 
 En tant qu'expert-comptable responsable de mission, je veux exporter en une fois les factures d'un mois avec leur total, afin de clôturer sans recomposer le grand livre dans un tableur.
 
+**Cap** : C1 — Exporter les factures d'un mois avec leur total
+**Impact** : I1 — clôturer sans recomposer le grand livre dans un tableur
 **Source** : carte d'impact du 2026-05-12, livrable 1.
 
 ## Scénarios
@@ -78,3 +80,7 @@ Aucune. Q1 — « un avoir rattaché à une facture de février compte-t-il en f
 | Le PO a validé dans ce fichier | Oui |
 
 **Verdict** : `PRÊTE`
+
+## Traçabilité attendue au dev
+
+Chaque scénario `S1…S6` doit être localisé par un test qui porte son identifiant. `/verify-us docs/us/01-export-factures-csv.md HEAD~1..HEAD` rend alors un tableau `scénario → test → preuve` et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ`. La section `## Implémentation` est écrite par `/sync-docs`, jamais par le PO.

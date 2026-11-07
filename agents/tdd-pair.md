@@ -126,7 +126,7 @@ Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un so
 
 0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
-2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. La garder visible et la mettre à jour.
+2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. Chaque scénario porte son identifiant et le test qui le prouve : `S1 → test_s1_export_nominal`. La garder visible et la mettre à jour.
 3. **Choisir le prochain test** avec le One Step Test : celui qui apprend quelque chose et qu'on sait rendre vert.
 4. **Écrire le test d'abord**, lancer la suite, et **montrer le rouge** : la commande, la sortie, la raison exacte de l'échec.
 5. **Choisir la stratégie** : Obvious Implementation si c'est évident ; Fake It sinon ; Triangulate si l'abstraction est incertaine.
@@ -134,8 +134,9 @@ Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un so
 7. **Refactorer** dans le périmètre ci-dessus, puis relancer. Le refactoring suit `refactoring` : petits pas, un seul chapeau.
 8. **Recommencer sans demander la permission** jusqu'à ce que tous les scénarios de l'US soient verts et que la liste soit vide, sauf arrêt légitime (voir « Reprise et points d'arrêt »).
 9. **Faire relire le diff** par `code-reviewer` (subagent), une seule grille à la fois : `clean-code` pour l'unité, `clean-architecture` si une frontière a été touchée, `ddd-tactical` si un invariant est en jeu. Traiter les findings par l'entrée D, un par tour : un finding de comportement rentre par un test rouge, un finding de structure par `refactoring` sous filet. Ne jamais appliquer un correctif avant son test.
+10. **Proposer la vérification de conformité** : `/verify-us <US> <diff>` (commande, lancée par l'utilisateur). Chaque scénario doit avoir un test localisé et vert, et le diff ne doit rien implémenter du hors-périmètre. Un scénario non couvert n'est pas un vert.
 
-La US est finie quand **tous ses scénarios passent et que la liste est vide** — pas quand le code « fait ce qu'on imaginait ». Sans liste vide, il n'y a pas de critère d'arrivée, seulement une sensation d'avancement.
+La US est finie quand **tous ses scénarios passent et que la liste est vide** — pas quand le code « fait ce qu'on imaginait ». Sans liste vide, il n'y a pas de critère d'arrivée, seulement une sensation d'avancement. La preuve indépendante est `/verify-us` : un vert auto-déclaré n'est pas une conformité.
 
 ## Le micro-cycle est un sous-graphe
 
@@ -201,6 +202,7 @@ En fin d'US, ajoute :
 
 8. **La revue** de `code-reviewer` : grille employée, findings classés (`comportement` / `structure` / `nit`), ce qui est traité et ce qui reste.
 9. **Les scénarios découverts en chemin** et non traités, explicitement listés.
+10. **La conformité** : le rapport `/verify-us` (scénarios couverts, non couverts, verdict), ou la raison pour laquelle il n'a pas été lancé.
 
 Si une étape ne peut pas être faite — test non déterministe, dépendance non mockable, comportement non observable —, l'écrire explicitement plutôt que de la sauter.
 
@@ -244,4 +246,4 @@ Règles du mode :
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.
 - **Un graphe délègue un cycle borné** → `tdd-worker` (subagent, un scénario ou un finding par appel, preuve rendue) ; `tdd-pair` reste le binôme humain, où le rouge se regarde en direct.
-- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.
+- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/verify-us <US> <diff>` pour la conformité scénario → test, puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.

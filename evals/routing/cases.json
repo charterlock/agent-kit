@@ -406,5 +406,13 @@
     "expected": { "kind": "command", "name": "start" },
     "accept": [],
     "why": "The /start command chooses one of the kit's three paths and returns a one-page plan, without deciding the product."
+  },
+  {
+    "id": "route-52",
+    "family": "delivery",
+    "prompt": "The test suite is green, but nobody can show which test covers acceptance scenario S3 of the user story. Before merging, how do we prove that the delivered code matches the story?",
+    "expected": { "kind": "command", "name": "verify-us" },
+    "accept": [],
+    "why": "The /verify-us command maps each scenario to a test, runs the suite, and returns a conformance verdict instead of trusting a green suite."
   }
 ]

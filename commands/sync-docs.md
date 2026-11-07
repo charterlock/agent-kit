@@ -4,7 +4,7 @@ description: Réécrit la documentation du projet après une passe de code — l
 
 Périmètre : $ARGUMENTS
 
-Le périmètre est un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivi d'une **revue** (`<range> revue.md`) produite par `code-reviewer`. Si le périmètre est vide, demande la **base de comparaison** et, si le projet en a plusieurs, le **périmètre documentaire** à couvrir, puis arrête-toi. Sans diff, il n'y a pas de passe de code : pas de réécriture.
+Le périmètre est un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivi d'une **revue** (`<range> revue.md`) produite par `code-reviewer` et d'un **rapport `/verify-us`** (`<range> verification.md`). Si le périmètre est vide, demande la **base de comparaison** et, si le projet en a plusieurs, le **périmètre documentaire** à couvrir, puis arrête-toi. Sans diff, il n'y a pas de passe de code : pas de réécriture.
 
 Tu réécris **par différence**, pas par rédaction. Tu ne supposes aucun emplacement, aucun format et aucune convention de nommage : tu découvres les docs du projet.
 
@@ -49,7 +49,7 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
    Un diff qui ne tombe dans aucune des cinq ne réécrit rien.
 5. **Croiser avec la revue, si elle est fournie.** Chaque ligne de son « Impact documentaire » est une hypothèse à vérifier contre le diff. Si une ligne de diff invalide la doc, la réécrire ; si la revue signale une doc sans ligne de diff, la mettre dans « Docs signalées par la revue, hors diff » — ne pas la réécrire sans preuve.
 6. **Réécrire chaque doc affectée, ligne par ligne.** Conserve le format, le ton et le vocabulaire existants. Chaque affirmation nouvelle ou corrigée porte une preuve : `fichier:ligne`, commit ou test. Une décision d'architecture consigne aussi l'alternative écartée et l'hypothèse (p. 346-347).
-7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
+7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Si un rapport `/verify-us` est fourni, reprends sa table de couverture ; sinon, écris `couverture non vérifiée` — n'invente pas qu'un scénario est couvert. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
 8. **Écrire le journal** (gabarit ci-dessous). Il est la sortie de la commande : sans lui, la réécriture n'est pas vérifiable.
 9. **Rendre le rapport** : docs découvertes, docs modifiées, docs laissées telles quelles et pourquoi, ce que le diff ne prouve pas.
 
@@ -85,6 +85,7 @@ Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 - **Aucune invention.** Une affirmation non prouvée est marquée comme hypothèse ou renvoyée dans « Ce que le diff ne prouve pas ».
 - **Ne suppose aucun emplacement ni format.** Découvre les docs du projet ; ne les range pas dans une arborescence que le projet n'a pas choisie.
 - **La US appartient au PO.** Scénarios, hypothèses, hors-périmètre et verdict ne sont jamais réécrits ; seul le statut d'implémentation est ajouté, avec preuve.
+- **Un scénario n'est `couvert` que si un rapport `/verify-us` ou un test localisé le prouve.** Sinon il est `non vérifié` : une suite verte ne prouve pas la couverture d'un scénario.
 - **Si le kit est installé, ne touche jamais `docs/agent-kit/`.** C'est la documentation de référence des livres, pas celle du projet.
 - **Ne réécris pas une doc générée à la main.** Régénère-la avec son outil, ou signale-le.
 - **Ne reformate pas une doc que le diff n'invalide pas.** Une passe de code n'est pas une passe de style.
@@ -96,4 +97,4 @@ Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 
 ---
 
-**Provenance** : design et documentation sont le même travail (SAPI p. 329) ; les vues et leur coût (p. 332) ; le rationale, l'alternative écartée et la ligne de contrôle version/date/statut/historique (p. 346-347) ; la documentation se versionne et se publie comme le code (p. 351) — `docs/agent-kit/architecture-practice/`. Le sens des dépendances vient de `clean-architecture` ; les contextes de `ddd-strategic` ; les points d'intégration de `resilience`. Sont des conventions du kit, sans source livresque : le classement du diff en cinq effets documentaires, le gabarit du journal, la revue comme checklist d'impact documentaire, et la règle « la US appartient au PO » (déjà portée par `tdd-pair`).
+**Provenance** : design et documentation sont le même travail (SAPI p. 329) ; les vues et leur coût (p. 332) ; le rationale, l'alternative écartée et la ligne de contrôle version/date/statut/historique (p. 346-347) ; la documentation se versionne et se publie comme le code (p. 351) — `docs/agent-kit/architecture-practice/`. Le sens des dépendances vient de `clean-architecture` ; les contextes de `ddd-strategic` ; les points d'intégration de `resilience`. Sont des conventions du kit, sans source livresque : le classement du diff en cinq effets documentaires, le gabarit du journal, la revue comme checklist d'impact documentaire, le rapport `/verify-us` comme preuve de couverture, et la règle « la US appartient au PO » (déjà portée par `tdd-pair`).

@@ -11,12 +11,12 @@ Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu p
 ## Étapes
 
 1. **Lire l'entrée.** Un chemin → lire le fichier en entier. Une description → la prendre telle quelle, sans la compléter par déduction. Ce qui n'est pas écrit devient une question, jamais une règle.
-2. **Extraire les capacités.** Une capacité est un but qu'un rôle atteint, observable de l'extérieur. Ne sont pas des capacités : les exigences techniques (performance, sécurité, format), les décisions d'interface, les règles sans acteur. Les lister dans « Hors backlog ».
+2. **Extraire les capacités.** Une capacité est un but qu'un rôle atteint, observable de l'extérieur. Ne sont pas des capacités : les exigences techniques (performance, sécurité, format), les décisions d'interface, les règles sans acteur. Les lister dans « Hors backlog ». Chaque capacité reçoit un identifiant stable `C1`, `C2`… : il ne se renumérote jamais.
 3. **Juger la taille, sans découper.** Une capacité qui tient en 3 à 8 scénarios concrets est une story — seuil du kit, pas de Cohn. Au-delà, c'est un epic : un placeholder, pas une story mal formée (Cohn p. 23-24). Ne jamais estimer en jours ni en points — la taille est relative à l'équipe (p. 23). Une capacité peut aussi rester un epic pour une autre raison, même dans le prochain cycle : ses règles ne sont pas données. La taille n'est pas le seul motif de ne pas découper — découper sans les règles produit des tranches inventées.
 4. **Placer chaque capacité sur un horizon** : `prochain cycle` ou `plus tard`. Si l'horizon n'a pas été donné, tout est `plus tard` et tu n'écris aucune US.
 5. **N'écrire un fichier que pour les stories du prochain cycle.** Un epic n'a pas de fichier : une ligne d'index et une phrase de but suffisent. Ne pas écraser un fichier existant : le signaler.
 6. **Découper seulement ce qui entre dans le prochain cycle** et dépasse 8 scénarios : par opération ou par frontière de données (Cohn p. 25). Jamais par couche. Un epic hors du prochain cycle ne se découpe pas (Patton p. 240), il attend.
-7. **Écrire `docs/us/00-index.md`** : un tableau capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
+7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
 8. **Rendre le rapport.**
 
 ## Gabarit d'une US
@@ -26,6 +26,8 @@ Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu p
 
 En tant que <rôle>, je veux <capacité>, afin de <bénéfice>.
 
+**Cap** : C<n> — <libellé de la capacité>
+**Impact** : I<n> — <impact soutenu, ou `non tracé` si la US ne vient pas d'une carte>
 **Source** : <feature, fichier de spec, section>
 
 ## Scénarios
@@ -64,7 +66,7 @@ Rends exactement ceci :
 
 ### Capacités
 
-| # | Capacité | Rôle | Niveau (story / epic) | Horizon | Pourquoi ce niveau |
+| ID | Capacité | Rôle | Niveau (story / epic) | Horizon | Pourquoi ce niveau |
 |---|---|---|---|---|---|
 
 ### Découpes proposées
@@ -101,8 +103,10 @@ Termine par les compteurs : nombre de capacités, d'epics, d'US écrites, de que
 - Ne pas traiter « c'est un epic » comme un reproche : c'est une information d'horizon (`story-slicing`).
 - Ne pas nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas.
 - Une US écrite reste `PAS PRÊTE` tant que la ligne « Le PO a validé dans ce fichier » n'est pas à `Oui`.
+- **Les identifiants sont stables** : une capacité `C1` et un scénario `S1` ne se renumérotent jamais, même après une découpe. Un nouvel élément prend le prochain numéro.
+- **Ne pas inventer un impact** : si la US ne vient pas d'une carte d'impact, écrire `**Impact** : non tracé` — c'est une information, pas un défaut.
 - N'écrire que dans `docs/us/`. Ne rien coder, ne rien tester.
 
 ---
 
-**Provenance** : l'epic comme story trop grande et comme placeholder, et ses deux formes COMPOUND / COMPLEX, viennent de Cohn (p. 6, 14, 23-25) ; la découpe par opération ou par frontière de données aussi (p. 25) ; le principe `slice the cake` également (p. 75-76). Le juste-à-temps et la verticalité d'une tranche viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). L'extraction des capacités elle-même n'a pas de source dans le kit.
+**Provenance** : l'epic comme story trop grande et comme placeholder, et ses deux formes COMPOUND / COMPLEX, viennent de Cohn (p. 6, 14, 23-25) ; la découpe par opération ou par frontière de données aussi (p. 25) ; le principe `slice the cake` également (p. 75-76). Le juste-à-temps et la verticalité d'une tranche viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). L'extraction des capacités elle-même n'a pas de source dans le kit. Les identifiants `C1`, `I1`, `US-NN` et `S1…Sn`, et la règle de stabilité, sont des **conventions du kit** : elles rendent la chaîne US → scénario → test vérifiable par `/verify-us`.

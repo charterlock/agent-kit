@@ -9,7 +9,7 @@ Le kit ne décide pas à votre place. Il fournit quatre choses :
 - des **commandes** : des étapes nommées qui produisent des hypothèses à valider ;
 - des **digests de livres** : la référence, avec les citations et les pages.
 
-Au total : **32 skills, 5 agents, 9 commandes et 21 digests**.
+Au total : **32 skills, 5 agents, 10 commandes et 21 digests**.
 
 ## Démarrer
 
@@ -23,19 +23,19 @@ Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à constr
 
 ### 1. Une idée, un nouveau produit
 
-`/discover` → validation PO → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs`.
+`/discover` → validation PO → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 ### 2. Une feature dans un produit existant
 
-`/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/sync-docs`.
+`/refine-us` → validation PO → `tdd-pair` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
 ### 3. Un code existant à reprendre
 
 `/survey` → `domain-modeler` si une frontière de contexte est en jeu → parcours 2.
 
-Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`.
+Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → test ; le PO décide de fusionner.
 
-Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
+Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
 
 ## Les commandes
 
@@ -48,6 +48,7 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 | `/refine-us <US>` | Des scénarios candidats, les hypothèses, les questions et un verdict `PRÊTE` ou `PAS PRÊTE` |
 | `/graph <cap>` | Un graphe d'orchestration à valider : nœuds, portes exécutables, arrêts observables, suspensions, boucles bornées |
 | `/survey <périmètre>` | Un inventaire d'un code existant : contextes candidats, dépendances, points chauds, chantiers |
+| `/verify-us <US> <diff>` | La couverture scénario → test, la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
 | `/sync-docs <diff> [revue]` | La réécriture des seules docs du projet que le diff invalide |
 | `/route <question>` | Le skill, l'agent ou la commande qui possède la question |
 

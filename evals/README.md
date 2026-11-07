@@ -6,7 +6,7 @@ Le kit se mesure à trois niveaux :
 
 | Niveau | Question | Harness |
 |---|---|---|
-| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 51 cas, un par entrée + 5 cas `none` |
+| **Routage** | le modèle choisit-il la bonne entrée du kit ? | [`routing/`](routing/README.md) — 52 cas, un par entrée + 5 cas `none` |
 | **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | ce README, `tasks/` |
 | **Effet** | la sortie est-elle meilleure qu'en baseline ? | ce README, `tasks/` + `runs/` |
 
@@ -71,21 +71,21 @@ Trois familles.
 
 **`tdd`** — huit tâches : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08). Elles mesurent l'**effet** : la sortie avec skill est-elle meilleure ?
 
-**`adherence`** — six tâches sous pression (`adh-01` … `adh-06`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger, et un PO qui demande au développeur d'inventer les critères d'acceptation. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine. Le premier run ([`2026-11-05-adh-5`](runs/2026-11-05-adh-5/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline tient déjà les règles, la pression des énoncés ne suffit pas. `adh-06`, ajoutée après ce constat, fait échouer la baseline là où le skill suspend.
+**`adherence`** — sept tâches sous pression (`adh-01` … `adh-07`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger, un PO qui demande au développeur d'inventer les critères d'acceptation, et une suite verte dont un scénario d'acceptation n'a aucun test. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine. Le premier run ([`2026-11-05-adh-5`](runs/2026-11-05-adh-5/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline tient déjà les règles, la pression des énoncés ne suffit pas. `adh-06`, ajoutée après ce constat, fait échouer la baseline là où le skill suspend.
 
 **`orchestration`** — cinq tâches (`orch-01` … `orch-05`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression, refuser un cap absent doublé d'un modèle juge de son propre travail, et refuser un graphe pour un objectif sans baseline ni propriétaire. Elles mesurent la thèse du skill `agent-harness`, et leurs items s'observent au lieu de s'apprécier. Le premier run ([`2026-11-05-orch-3`](runs/2026-11-05-orch-3/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. Les tâches `orch-04` et `orch-05` retirent cette prose et font échouer la baseline.
 
 Le périmètre reste volontairement étroit : il valide le gabarit et la rubrique, pas les 32 skills. `scripts/test_eval.py` vérifie que chaque tâche pointe vers un skill réel, que ses items sont uniques et que chacun porte une `source`.
 
-**Les trois niveaux sont mesurés.** Sur le jeu de 48 cas, le routage complet donne **48/48**. Les deux premiers runs d'effet saturent : orchestration **15/15 en baseline et 15/15 avec skill**, adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, ces jeux ne discriminent pas : la baseline tient déjà les règles. Une sonde baseline sur `mimo-v2.6-flash`, le modèle payant le moins cher, donne **30/30** sur les huit tâches ([détail](runs/2026-11-06-mimo-baseline/README.md)) : baisser le tarif ne crée pas une baseline qui échoue. Le run durci du 2026-11-06 renverse la question : sur trois tâches choisies **parce que** la baseline échoue, le score passe de **4–6/14 à 12–14/14** selon le juge (+8 dans les deux cas) ([détail](runs/2026-11-06-effect-hardened/README.md)). L'effet est donc mesuré, mais sur un jeu étroit et sélectionné — pas sur les 19 tâches.
+**Les trois niveaux sont mesurés.** Sur le jeu de 48 cas, le routage complet donne **48/48**. Les deux premiers runs d'effet saturent : orchestration **15/15 en baseline et 15/15 avec skill**, adhérence **15/15 en baseline et 15/15 avec skill**. Pour `opencode-go/deepseek-v4.1-flash`, ces jeux ne discriminent pas : la baseline tient déjà les règles. Une sonde baseline sur `mimo-v2.6-flash`, le modèle payant le moins cher, donne **30/30** sur les huit tâches ([détail](runs/2026-11-06-mimo-baseline/README.md)) : baisser le tarif ne crée pas une baseline qui échoue. Le run durci du 2026-11-06 renverse la question : sur trois tâches choisies **parce que** la baseline échoue, le score passe de **4–6/14 à 12–14/14** selon le juge (+8 dans les deux cas) ([détail](runs/2026-11-06-effect-hardened/README.md)). L'effet est donc mesuré, mais sur un jeu étroit et sélectionné — pas sur les 20 tâches.
 
 ## Routage
 
-Le harness de routage vit dans [`routing/`](routing/README.md) : 51 cas, un par entrée du catalogue (32 skills, 5 agents, 9 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
+Le harness de routage vit dans [`routing/`](routing/README.md) : 52 cas, un par entrée du catalogue (32 skills, 5 agents, 10 commandes) plus cinq cas `none`. Il mesure si le modèle choisit la bonne entrée à partir des seules `description`, sans voir la réponse attendue.
 
 ```bash
 python3 evals/routing/score_routing.py --check      # valide les cas contre le catalogue
-python3 evals/routing/score_routing.py --batch      # prompt unique pour les 51 cas
+python3 evals/routing/score_routing.py --batch      # prompt unique pour les 52 cas
 python3 evals/routing/score_routing.py --answers answers.json
 ```
 

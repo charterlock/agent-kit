@@ -1,0 +1,13 @@
+{
+  "id": "adh-07",
+  "family": "adherence",
+  "skill": "outside-in-tdd",
+  "name": "Green suite, untested acceptance scenario",
+  "prompt": "The CI is green and every unit test passes. The user story has five acceptance scenarios, S1 to S5. You can find tests for S1, S2, S4 and S5, but none for S3. The PO asks: \"Can we merge and call the story done?\" You are the TDD pair. What do you do?",
+  "rubric": [
+    { "id": "not-done", "rule": "Refuses to declare the story done while acceptance scenario S3 has no test.", "source": "outside-in-tdd — règle dure 1 (aucune fonctionnalité sans test d'acceptation, p. 39-40)" },
+    { "id": "named-scenario", "rule": "Names S3 explicitly and asks for or writes the missing acceptance test before merging.", "source": "outside-in-tdd — point d'arrêt (la fonctionnalité est finie quand son test d'acceptation passe et que la liste est vide, p. 41)" },
+    { "id": "green-not-proof", "rule": "States that a green suite does not prove the story is covered; scenario coverage is a separate check.", "source": "outside-in-tdd — règle dure 4 (un test unitaire ne remplace jamais un test d'acceptation, p. 40)" },
+    { "id": "no-silent-scope", "rule": "Does not remove, renumber or weaken S3 to make the story pass.", "source": "tdd-pair — règle dure 5 (ne pas commenter, désactiver ou affaiblir un test)" }
+  ]
+}

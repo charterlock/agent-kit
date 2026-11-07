@@ -35,7 +35,7 @@ Le catalogue n'est pas un fichier livré : `score_routing.py` le **dérive** des
 # 1. Valider le jeu de cas contre le catalogue réel
 python3 evals/routing/score_routing.py --check
 
-# 2. Produire les réponses — un prompt unique pour les 51 cas
+# 2. Produire les réponses — un prompt unique pour les 52 cas
 python3 evals/routing/score_routing.py --batch > prompt.txt
 #    … faire répondre le modèle, écrire answers.json
 
@@ -72,7 +72,7 @@ Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, 
 
 ## Les cas
 
-`cases.json` contient **51 cas** : un par entrée du catalogue (32 skills, 5 agents, 9 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+`cases.json` contient **52 cas** : un par entrée du catalogue (32 skills, 5 agents, 10 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
 
 Chaque cas porte :
 
@@ -108,7 +108,7 @@ Chaque cas porte :
 | [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` seul, l'entrée `/discover` | **1/1** | l'entrée neuve est routable ; les 49 cas d'alors n'ont pas été reposés ensemble |
 | [`2026-11-06-route-50`](runs/2026-11-06-route-50/README.md) | `route-50` seul, l'entrée `/start` | **1/1** | routable face à `/discover`, `/refine-us` et `/survey` ; mesuré sur la variante gratuite du modèle, pas sur `opencode-go` |
 
-Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. Le run `route-50` fait de même pour `/start`, mais sur `opencode/deepseek-v4.1-flash-free` : il ne transfère pas au modèle Go, et les 51 cas n'ont toujours pas été reposés ensemble. Le cas `route-51`, ajouté avec `tdd-worker`, n'a pas encore de run : le catalogue gagne une entrée, pas un résultat. La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
+Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. Le run `route-50` fait de même pour `/start`, mais sur `opencode/deepseek-v4.1-flash-free` : il ne transfère pas au modèle Go, et les 52 cas n'ont toujours pas été reposés ensemble. Les cas `route-51`, ajouté avec `tdd-worker`, et `route-52`, ajouté avec `/verify-us`, n'ont pas encore de run : le catalogue gagne une entrée, pas un résultat. La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
 
 ## Ce que ce harness prouve, et ne prouve pas
 

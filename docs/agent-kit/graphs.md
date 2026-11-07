@@ -6,7 +6,7 @@ Le micro-cycle TDD est un **sous-graphe versionné** : il vit dans [`graphs/tdd-
 
 ## 1. `feature-to-docs` — de la feature au diff documenté
 
-Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la seule porte exécutable au sous-graphe `tdd-microcycle@1`, borné par `max`.
+Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la boucle au sous-graphe `tdd-microcycle@1`, borné par `max`, et le nœud `verify-us` ajoute la porte de conformité scénario → test avant la mise à jour documentaire.
 
 ```graph
 graph: feature-to-docs
@@ -51,6 +51,15 @@ node code-reviewer
   check: none
   gate: human:dev
   sees: findings classés par sévérité, avec fichier et ligne
+  pass: verify-us
+  fail: tdd-pair
+
+node verify-us
+  does: vérifier que chaque scénario de l'US a un test localisé et vert, et que le diff n'implémente rien hors périmètre
+  check: `<commande de test>` et `grep -rn "S[0-9]" <test-path>`
+  gate: human:PO
+  sees: tableau scénario → test → preuve, verdict CONFORME / NON CONFORME / NON PROUVÉ
+  max: 2
   pass: sync-docs
   fail: tdd-pair
 
@@ -63,7 +72,7 @@ node sync-docs
   fail: suspend:docs-conflict
 
 stop done
-  event: `pytest` passe et la PR est fusionnée
+  event: `<commande de test>` passe, `/verify-us` rend CONFORME, et human:PO a fusionné la PR
 
 stop rejected
   event: human:PO a refusé le cap ou le backlog
