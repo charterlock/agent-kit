@@ -183,8 +183,10 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun 
   (cas facile). **Jeu complet de 53 cas rejoué** ([`haiku-53`](evals/routing/runs/2026-11-07-haiku-53/README.md),
   un sous-agent par cas, un tirage) : **53/53**, 52 exacts ; `route-37` bascule sur l'alternative
   `user-stories`, cause indéterminée (variance ou catalogue). Non indépendant : descriptions corrigées en
-  lisant ces cas. **Reste** : un cas « bug » dans le jeu (le parcours 4 n'est mesuré par aucun cas) ;
-  `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
+  lisant ces cas. **`route-54` (bug) ajouté**, 3 tirages sur 3 vers `tdd-pair` ([détail](evals/routing/runs/2026-11-07-route-54/README.md)) :
+  il garde le routage vers `tdd-pair` mais ne mesure pas la ligne ajoutée à `/start` (la description de
+  `tdd-pair` couvre déjà « fixing a red bar »). **Reste** : un test du comportement de `/start` sur une
+  situation « bug » ; `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
 - **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
   puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer

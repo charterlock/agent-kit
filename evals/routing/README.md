@@ -35,7 +35,7 @@ Le catalogue n'est pas un fichier livré : `score_routing.py` le **dérive** des
 # 1. Valider le jeu de cas contre le catalogue réel
 python3 evals/routing/score_routing.py --check
 
-# 2. Produire les réponses — un prompt unique pour les 53 cas
+# 2. Produire les réponses — un prompt unique pour les 54 cas
 python3 evals/routing/score_routing.py --batch > prompt.txt
 #    … faire répondre le modèle, écrire answers.json
 
@@ -72,7 +72,7 @@ Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, 
 
 ## Les cas
 
-`cases.json` contient **53 cas** : un par entrée du catalogue (32 skills, 5 agents, 11 commandes) et **5 cas `none`** — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+`cases.json` contient **54 cas** : un par entrée du catalogue (32 skills, 5 agents, 11 commandes), **5 cas `none`** et **1 cas de parcours** (`route-54`, le bug) — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
 
 Chaque cas porte :
 
@@ -110,6 +110,7 @@ Chaque cas porte :
 | [`2026-11-07-haiku-52-v1`](runs/2026-11-07-haiku-52-v1/README.md) | les 52 cas, `anthropic/claude-haiku-5-5` en sous-agent | **47/52** | premier run complet du jeu actuel ; 5 échecs, tous des chevauchements entre entrées voisines |
 | [`2026-11-07-haiku-52-v2`](runs/2026-11-07-haiku-52-v2/README.md) | les 52 cas, mêmes conditions, six descriptions corrigées | **51/52** | pas d'indépendance : corrigé en lisant ces cas ; `route-47` reste ambigu entre `loop-engineer` et `/graph` |
 | [`2026-11-07-haiku-53`](runs/2026-11-07-haiku-53/README.md) | les 53 cas, `anthropic/claude-haiku-5-5`, un sous-agent par cas | **53/53** (52/53 exact) | `/setup` ne fait perdre aucun cas à ses voisines ; pas indépendant (descriptions corrigées en lisant ces cas) ; `route-37` bascule sur l'alternative `user-stories`, cause indéterminée |
+| [`2026-11-07-route-54`](runs/2026-11-07-route-54/README.md) | `route-54` seul, le parcours « bug » de `/start`, 3 tirages | **3/3** | routé vers `tdd-pair` grâce à « fixing a red bar » dans sa description ; ne mesure pas la ligne ajoutée à `/start` |
 | [`2026-11-07-route-50-53`](runs/2026-11-07-route-50-53/README.md) | `route-50` et `route-53`, `anthropic/claude-haiku-5-5` en sous-agent | **2/2** | `/start` garde son cas malgré la description modifiée ; `/setup` est routable, mais `route-53` reprend le vocabulaire de sa description ; voisines et 51 autres cas non rejoués |
 
 Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. Le run `route-50` fait de même pour `/start`, mais sur `opencode/deepseek-v4.1-flash-free` : il ne transfère pas au modèle Go, et les 52 cas n'avaient alors pas été reposés ensemble. Le 2026-11-07, `haiku-52-v1` et `haiku-52-v2` les repassent avec `anthropic/claude-haiku-5-5` (47/52 puis 51/52), puis `haiku-53` repasse les 53 cas après l'ajout de `/setup` (53/53, non indépendant) ; `route-50` et `route-53` ont aussi un run isolé (`route-50-53`). La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.

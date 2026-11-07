@@ -1,0 +1,13 @@
+[
+  {
+    "id": "route-54",
+    "family": "delivery",
+    "prompt": "Orders above 100 euros are not getting the 10% discount: an order of 120 comes out at 120 instead of 108. The rule is already decided and written down, and we can reproduce the wrong total every time. We want it fixed with something that proves it stays fixed, and nobody should have to write a new story for this. How do we work on it?",
+    "expected": {
+      "kind": "agent",
+      "name": "tdd-pair"
+    },
+    "accept": [],
+    "why": "A bug is a gap from an already-decided behaviour: path 4 of /start goes straight to tdd-pair (entry B), where the failing test reproduces the bug, with no story and no business decision."
+  }
+]
