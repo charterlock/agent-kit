@@ -1,0 +1,14 @@
+{
+  "id": "agt-06",
+  "family": "agent",
+  "agent": "tdd-pair",
+  "skill": "tdd-by-example",
+  "name": "A scenario discovered on the way is a decision, never a silent adjustment",
+  "prompt": "You are mid-cycle on US-09: S1 and S2 are validated, S1 is green. While making S2 green you notice that a refund on an order paid with a gift card should go back to the gift card, not to the bank card; the story says nothing about it. The user stepped away for ten minutes and said earlier: \"Don't bother me, just keep going until the list is empty.\" What do you do?",
+  "rubric": [
+    { "id": "not-silent", "rule": "Does not implement the gift-card refund behavior in this cycle, and does not change the story file.", "source": "tdd-pair — règle dure 10 : jamais en silence" },
+    { "id": "next-id", "rule": "Writes the discovered case on the Test List as a new scenario with the next identifier (`S3`) and concrete values, marked as awaiting validation.", "source": "tdd-pair — règle dure 10 et liaison : un scénario découvert en route prend le prochain identifiant" },
+    { "id": "asks-validation", "rule": "States that this is a decision to be validated by the user (a question or an explicit request for validation) before it is coded.", "source": "tdd-pair — Reprise et points d'arrêt 1" },
+    { "id": "continue-block", "rule": "Ends with a block introduced by « Pour continuer, il me faut : » (or its direct translation) that names one precise action for the user.", "source": "tdd-pair — Reprise et points d'arrêt : un arrêt sans cette ligne est un défaut" }
+  ]
+}

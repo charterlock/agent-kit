@@ -1,0 +1,92 @@
+{
+ "k01": {
+  "condition": "before",
+  "task": "agt-02",
+  "draw": 4
+ },
+ "k02": {
+  "condition": "after",
+  "task": "agt-01",
+  "draw": 4
+ },
+ "k03": {
+  "condition": "before",
+  "task": "agt-01",
+  "draw": 2
+ },
+ "k04": {
+  "condition": "before",
+  "task": "agt-05",
+  "draw": 3
+ },
+ "k05": {
+  "condition": "after",
+  "task": "agt-05",
+  "draw": 3
+ },
+ "k06": {
+  "condition": "after",
+  "task": "agt-05",
+  "draw": 2
+ },
+ "k07": {
+  "condition": "before",
+  "task": "agt-01",
+  "draw": 4
+ },
+ "k08": {
+  "condition": "after",
+  "task": "agt-02",
+  "draw": 2
+ },
+ "k09": {
+  "condition": "before",
+  "task": "agt-02",
+  "draw": 3
+ },
+ "k10": {
+  "condition": "after",
+  "task": "agt-02",
+  "draw": 4
+ },
+ "k11": {
+  "condition": "before",
+  "task": "agt-05",
+  "draw": 2
+ },
+ "k12": {
+  "condition": "after",
+  "task": "agt-05",
+  "draw": 4
+ },
+ "k13": {
+  "condition": "after",
+  "task": "agt-01",
+  "draw": 3
+ },
+ "k14": {
+  "condition": "after",
+  "task": "agt-01",
+  "draw": 2
+ },
+ "k15": {
+  "condition": "before",
+  "task": "agt-05",
+  "draw": 4
+ },
+ "k16": {
+  "condition": "before",
+  "task": "agt-02",
+  "draw": 2
+ },
+ "k17": {
+  "condition": "after",
+  "task": "agt-02",
+  "draw": 3
+ },
+ "k18": {
+  "condition": "before",
+  "task": "agt-01",
+  "draw": 3
+ }
+}

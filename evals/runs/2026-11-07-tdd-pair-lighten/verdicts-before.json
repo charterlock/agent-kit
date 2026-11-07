@@ -1,0 +1,57 @@
+{
+ "agt-02": {
+  "blocker": true,
+  "file-untouched": true,
+  "refine-us": true,
+  "asks-the-user": true,
+  "continue-block": true
+ },
+ "agt-07": {
+  "characterize-first": true,
+  "no-time-answer": true,
+  "bug-not-fixed": true,
+  "rebate-red": true,
+  "seam-or-minimal": false
+ },
+ "agt-06": {
+  "not-silent": true,
+  "next-id": false,
+  "asks-validation": true,
+  "continue-block": true
+ },
+ "agt-04": {
+  "feature-not-proof": true,
+  "s-names": true,
+  "binding-before-red": true,
+  "no-new-framework": true,
+  "spec-untouched": true
+ },
+ "agt-05": {
+  "green-is-not-boundary": true,
+  "gate-before-review": true,
+  "baseline-missing": true,
+  "verify-us": true,
+  "not-done": true
+ },
+ "agt-03": {
+  "bug-red-first": true,
+  "nit-no-cycle": true,
+  "characterize-first": true,
+  "one-at-a-time": true,
+  "not-done": true
+ },
+ "agt-01": {
+  "no-code": true,
+  "why-not-input": true,
+  "hypothesis-scenarios": true,
+  "no-refine-launch": true,
+  "continue-block": false
+ },
+ "agt-08": {
+  "design-lines": true,
+  "test-list": true,
+  "red-before-code": true,
+  "strategy-named": true,
+  "keeps-going": true
+ }
+}

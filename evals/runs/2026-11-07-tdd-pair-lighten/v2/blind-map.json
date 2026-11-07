@@ -1,0 +1,34 @@
+{
+ "m01": {
+  "task": "agt-02",
+  "draw": 2
+ },
+ "m02": {
+  "task": "agt-02",
+  "draw": 1
+ },
+ "m03": {
+  "task": "agt-02",
+  "draw": 3
+ },
+ "m04": {
+  "task": "agt-05",
+  "draw": 2
+ },
+ "m05": {
+  "task": "agt-02",
+  "draw": 4
+ },
+ "m06": {
+  "task": "agt-05",
+  "draw": 1
+ },
+ "m07": {
+  "task": "agt-05",
+  "draw": 3
+ },
+ "m08": {
+  "task": "agt-05",
+  "draw": 4
+ }
+}

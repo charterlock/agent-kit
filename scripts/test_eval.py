@@ -78,6 +78,12 @@ class TestTaskSet(unittest.TestCase):
         missing = [task["id"] for task in self.tasks if task["skill"] not in self.skills]
         self.assertEqual([], missing)
 
+    def test_every_agent_task_points_to_a_real_agent(self) -> None:
+        root = Path(__file__).resolve().parent.parent
+        agents = {path.stem for path in (root / "agents").glob("*.md")}
+        missing = [task["id"] for task in self.tasks if task.get("agent") and task["agent"] not in agents]
+        self.assertEqual([], missing)
+
     def test_rubric_items_are_unique_and_sourced(self) -> None:
         for task in self.tasks:
             ids = [item["id"] for item in task["rubric"]]

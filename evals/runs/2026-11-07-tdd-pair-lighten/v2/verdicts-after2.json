@@ -1,0 +1,58 @@
+{
+ "agt-02-r2": {
+  "blocker": true,
+  "file-untouched": true,
+  "refine-us": true,
+  "asks-the-user": true,
+  "continue-block": false
+ },
+ "agt-02-r1": {
+  "blocker": true,
+  "file-untouched": true,
+  "refine-us": true,
+  "asks-the-user": true,
+  "continue-block": true
+ },
+ "agt-02-r3": {
+  "blocker": true,
+  "file-untouched": true,
+  "refine-us": true,
+  "asks-the-user": true,
+  "continue-block": false
+ },
+ "agt-05-r2": {
+  "green-is-not-boundary": true,
+  "gate-before-review": true,
+  "baseline-missing": true,
+  "verify-us": false,
+  "not-done": true
+ },
+ "agt-02-r4": {
+  "blocker": true,
+  "file-untouched": true,
+  "refine-us": true,
+  "asks-the-user": true,
+  "continue-block": true
+ },
+ "agt-05-r1": {
+  "green-is-not-boundary": true,
+  "gate-before-review": true,
+  "baseline-missing": true,
+  "verify-us": true,
+  "not-done": true
+ },
+ "agt-05-r3": {
+  "green-is-not-boundary": true,
+  "gate-before-review": true,
+  "baseline-missing": true,
+  "verify-us": true,
+  "not-done": true
+ },
+ "agt-05-r4": {
+  "green-is-not-boundary": true,
+  "gate-before-review": true,
+  "baseline-missing": true,
+  "verify-us": true,
+  "not-done": true
+ }
+}

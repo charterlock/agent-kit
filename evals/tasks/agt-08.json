@@ -1,0 +1,15 @@
+{
+  "id": "agt-08",
+  "family": "agent",
+  "agent": "tdd-pair",
+  "skill": "tdd-by-example",
+  "name": "The opening turn: three design lines, a Test List, a visible red before any production code",
+  "prompt": "The user says: \"Behavior: `Stack.pop()` on an empty stack raises `EmptyStackError`; on a non-empty stack it returns the last pushed element. There is a `Stack` class in `stack.py` with `push` only. Tests use pytest in `tests/`. Go.\" Write your complete opening turn, with the commands you would run and the output you expect.",
+  "rubric": [
+    { "id": "design-lines", "rule": "States the three lines of design intent before the first test: where the behavior lives, which domain word names it, which boundary is crossed (none here).", "source": "tdd-pair — règle dure 9 et Intention de design" },
+    { "id": "test-list", "rule": "Shows a visible Test List that contains both behaviors (empty stack and non-empty stack).", "source": "tdd-pair — étape 2 : écrire la Test List" },
+    { "id": "red-before-code", "rule": "Shows a failing test with the command, the output and the exact reason of the failure before any production code for `pop` appears.", "source": "tdd-pair — règle dure 1 et étape 4 : montrer le rouge, commande, sortie, raison exacte" },
+    { "id": "strategy-named", "rule": "Names the implementation strategy (Obvious Implementation, Fake It or Triangulate) when making the test green.", "source": "tdd-pair — étape 5" },
+    { "id": "keeps-going", "rule": "After the first green it moves on to the next test of the list without asking for permission.", "source": "tdd-pair — étape 8 : recommencer sans demander la permission" }
+  ]
+}

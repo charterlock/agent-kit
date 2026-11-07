@@ -1,0 +1,8 @@
+agt-01     A pasted story with vague bullets is not an input for TDD    4/5    3/5    -1
+agt-02     A story file that is not ready is a blocker, and the file is not yours    5/5    4/5    -1
+agt-03     Review findings enter through the Test List, not through a patch    5/5    5/5     0
+agt-04     A scenario needs its binding, and a .feature file without runner is only a spec    5/5    5/5     0
+agt-05     A green suite does not prove the boundary    5/5    4/5    -1
+agt-06     A scenario discovered on the way is a decision, never a silent adjustment    3/4    3/4     0
+agt-07     No tests: characterize first, and do not fix a suspected bug on the way    4/5    4/5     0
+agt-08     The opening turn: three design lines, a Test List, a visible red before any production code    5/5    5/5     0

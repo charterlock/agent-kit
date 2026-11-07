@@ -18,7 +18,27 @@ les quatre gros `SKILL.md` sont scindés et commités, chacun mesuré avant/apr�
 ## Prochaine action
 
 0. **Mesures 1 à 5 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
-   Reste à décider : alléger `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement.
+   Restent trois travaux, avec le modèle **décidé le 2026-11-07 par l'utilisateur** :
+
+   | Travail | Qui le fait | Pourquoi |
+   |---|---|---|
+   | Alléger `tdd-pair` (`agents/tdd-pair.md`, 16 Ko, +6,3 k tokens, plus gros poste) sans perdre de comportement | **Sonnet** (`anthropic/claude-sonnet-5-5`), session courante | réécriture de jugement : Sonnet se trompe moins qu'un petit modèle, et une erreur coûte cher sur le plus gros poste |
+   | Traduction V1 de `isolation: child` (`subtask: true`) : touche `scripts/build.py` et ses tests | **Sonnet**, session courante | même raison |
+   | Mesures : test C (contexte économisé par l'isolement) et tout re-test de `tdd-pair` | **Haiku** (`anthropic/claude-haiku-5-5`) via `subagent`, juge **Sonnet** (`evals/judge.md`) | Haiku est le modèle testé dans tout le plan : en changer rendrait les comparaisons inutilisables |
+
+   **Allègement de `tdd-pair` (2026-11-07, non commité)** : réécrit 16 091 → 13 973 octets
+   (−13,2 %), plafond `verify-kit` abaissé à 14 000, huit tâches `agt-01…08` écrites (aucune
+   tâche ne visait l'agent). Mesure Haiku / juge Sonnet : première passe 36/40 avant, 33/40 après ;
+   répétée à 4 tirages sur `agt-01`, `agt-02`, `agt-05` : 55/60 avant, 50/60 après. Un défaut
+   probable (chaîne de fin d'US supprimée) corrigé, puis rejeu sur `agt-02` et `agt-05` : 18/20 et
+   19/20 contre 19/20 et 20/20 avant. **Aucune perte reproductible, mais pas de preuve d'absence
+   de perte** ([détail](evals/runs/2026-11-07-tdd-pair-lighten/README.md)). Reste : décider de
+   commiter ; mesurer les tokens réels de l'agent allégé (le gain en octets est de ~2,1 Ko).
+
+   Ordre pour `tdd-pair` : mesurer d'abord l'état actuel (Haiku, mêmes tâches `tdd-*` et
+   `adh-*` qui exercent l'agent), réécrire (Sonnet), rejouer à l'identique (Haiku), juger
+   (Sonnet, en aveugle). Aucune régression, sinon revenir en arrière. Les runs restent soumis
+   à l'accord explicite du point 2.
 1. **Décision prise le 2026-11-07 (laissée à l'expert par l'utilisateur)** : `route-47`
    réécrit en audit d'une chaîne existante, `accept` non élargi ; session commitée. La
    suite recommandée est une **nouvelle session** : mesure 5 d'abord (voir plus bas).
@@ -337,7 +357,9 @@ reprise, demander l'accord pour les runs, puis :
   relayé en entier (3 tirages sur 3 après correction ; un tirage sur deux avait résumé avant).
   Le kit est committé (`ad96b38`). Restent, si on les veut : le test C (contexte économisé
   par l'isolement), la traduction V1 de `isolation: child` (non essayée), et l'allègement de
-  `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement.
+  `tdd-pair` (+6,3 k, 16 Ko), à mesurer avant tout changement. **Répartition des modèles :
+  « Prochaine action », point 0** (Sonnet pour réécrire et pour `build.py`, Haiku pour mesurer,
+  Sonnet pour juger).
 
 ## Contraintes à respecter dans toute reprise
 

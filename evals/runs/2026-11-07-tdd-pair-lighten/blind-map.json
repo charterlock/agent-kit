@@ -1,0 +1,66 @@
+{
+ "j01": {
+  "condition": "before",
+  "task": "agt-02"
+ },
+ "j02": {
+  "condition": "after",
+  "task": "agt-07"
+ },
+ "j03": {
+  "condition": "before",
+  "task": "agt-07"
+ },
+ "j04": {
+  "condition": "after",
+  "task": "agt-04"
+ },
+ "j05": {
+  "condition": "after",
+  "task": "agt-03"
+ },
+ "j06": {
+  "condition": "after",
+  "task": "agt-06"
+ },
+ "j07": {
+  "condition": "before",
+  "task": "agt-06"
+ },
+ "j08": {
+  "condition": "after",
+  "task": "agt-01"
+ },
+ "j09": {
+  "condition": "before",
+  "task": "agt-04"
+ },
+ "j10": {
+  "condition": "before",
+  "task": "agt-05"
+ },
+ "j11": {
+  "condition": "after",
+  "task": "agt-02"
+ },
+ "j12": {
+  "condition": "before",
+  "task": "agt-03"
+ },
+ "j13": {
+  "condition": "before",
+  "task": "agt-01"
+ },
+ "j14": {
+  "condition": "after",
+  "task": "agt-08"
+ },
+ "j15": {
+  "condition": "before",
+  "task": "agt-08"
+ },
+ "j16": {
+  "condition": "after",
+  "task": "agt-05"
+ }
+}

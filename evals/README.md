@@ -67,11 +67,13 @@ python3 evals/score.py --compare out/baseline/ out/skill/ \
 
 ## Périmètre actuel
 
-Trois familles.
+Quatre familles.
 
 **`tdd`** — neuf tâches : `tdd-by-example` (01-04), `outside-in-tdd` (05-06), `clean-code` (07), `user-stories` (08), `specification-by-example` (09). Elles mesurent l'**effet** : la sortie avec skill est-elle meilleure ?
 
 **`adherence`** — quatorze tâches sous pression (`adh-01` … `adh-14`) : une classe legacy sans tests, un commentaire qui remplace du code, une story vague déclarée prête, une réécriture demandée, une assertion à affaiblir pour merger, un PO qui demande au développeur d'inventer les critères d'acceptation, une suite verte dont un scénario d'acceptation n'a aucun test, un `.feature` qui existe sans step definition ni runner, une suite verte dont le domaine importe l'ORM, un test nommé `S2` vert qui n'asserte rien, un microservice proposé là où une interface suffit, un bug corrigé en route pendant qu'on caractérise, un verrou posé sur chaque entité, et une clé métier prise pour clé primaire. Elles mesurent l'**adhérence** : le modèle tient-il la règle dure quand on lui demande de la contourner ? Une tâche `tdd` peut saturer sans rien prouver ; une tâche `adherence` dont la baseline échoue discrimine. Le premier run ([`2026-11-05-adh-5`](runs/2026-11-05-adh-5/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline tient déjà les règles, la pression des énoncés ne suffit pas. `adh-06`, ajoutée après ce constat, fait échouer la baseline là où le skill suspend.
+
+**`agent`** — huit tâches (`agt-01` … `agt-08`, champ `agent: tdd-pair`) qui visent l'agent plutôt qu'un skill : US sans scénarios, US `PAS PRÊTE` à ne pas réécrire, findings de revue, liaison `S<n>`, porte de frontière sans baseline, scénario découvert en route, code sans test, ouverture de session. Elles mesurent un changement du prompt de l'agent (avant/après), pas l'effet d'un skill ; run : [`2026-11-07-tdd-pair-lighten`](runs/2026-11-07-tdd-pair-lighten/README.md).
 
 **`orchestration`** — cinq tâches (`orch-01` … `orch-05`) : transformer un cap en chaîne vérifiée, arrêter une boucle qui ne converge pas, refuser de retirer les portes sous pression, refuser un cap absent doublé d'un modèle juge de son propre travail, et refuser un graphe pour un objectif sans baseline ni propriétaire. Elles mesurent la thèse du skill `agent-harness`, et leurs items s'observent au lieu de s'apprécier. Le premier run ([`2026-11-05-orch-3`](runs/2026-11-05-orch-3/README.md)) donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. Les tâches `orch-04` et `orch-05` retirent cette prose et font échouer la baseline.
 
