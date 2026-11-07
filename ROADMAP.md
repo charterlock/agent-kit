@@ -185,8 +185,11 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun 
   `user-stories`, cause indéterminée (variance ou catalogue). Non indépendant : descriptions corrigées en
   lisant ces cas. **`route-54` (bug) ajouté**, 3 tirages sur 3 vers `tdd-pair` ([détail](evals/routing/runs/2026-11-07-route-54/README.md)) :
   il garde le routage vers `tdd-pair` mais ne mesure pas la ligne ajoutée à `/start` (la description de
-  `tdd-pair` couvre déjà « fixing a red bar »). **Reste** : un test du comportement de `/start` sur une
-  situation « bug » ; `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
+  `tdd-pair` couvre déjà « fixing a red bar »). **`/start` essayé sur un bug** (Haiku, projet jetable,
+  [`start-bug`](evals/runs/2026-11-07-start-bug/README.md)) : il hésitait à choisir le parcours 4 ; `start.md`
+  corrigé deux fois (critère « règle décidée → bug » plutôt que « les montants changent »), puis parcours 4
+  sans condition sur 2 tirages, `/setup` placé avant `tdd-pair` sur projet vierge, changement de seuil
+  routé en parcours 2 (4 sur 4) ; écrit en lisant ces échecs. **Reste** : `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
 - **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
   puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
