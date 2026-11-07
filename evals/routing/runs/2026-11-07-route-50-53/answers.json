@@ -1,0 +1,12 @@
+{
+  "route-50": {
+    "choice": "start",
+    "kind": "command",
+    "why": "La question part d'une idée, d'un outcome flou et de notes clients sans savoir par où commencer, et la commande start ouvre précisément un cycle à partir d'une idée ou d'un code existant pour choisir le parcours du kit."
+  },
+  "route-53": {
+    "choice": "setup",
+    "kind": "command",
+    "why": "La question demande de préparer le projet une fois pour toutes à tdd-pair (commande de test, dossier des tests, couches domaine/adaptateurs), ce que fait exactement la commande setup."
+  }
+}

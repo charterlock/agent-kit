@@ -1,0 +1,59 @@
+---- route-50 ----
+Tu es un routeur. Choisis exactement une entrée du catalogue pour la question.
+Si aucune entrée ne convient, réponds "none".
+Réponds par un JSON strict : {"choice": "<nom>", "kind": "skill|agent|command|none", "why": "<une phrase>"}.
+N'invente aucune entrée hors catalogue.
+
+## Catalogue
+- [skill] agent-harness — Harnais d'agent — graphe d'orchestration, portes exécutables, arrêts observables, boucles bornées. Quand un agent s'arrête de lui-même ou qu'on ne sait pas si une étape a réussi.
+- [skill] architecture-practice — Architecture de système (HLD) — pilotes, scénarios de qualité, vues, rationale, ATAM. Quand on écrit un design de haut niveau, choisit des vues ou revoit une architecture.
+- [skill] build-trap — Build trap et stratégie produit — output contre outcome, niveaux de stratégie. Quand on livre sans qu'aucun chiffre ne bouge, qu'une feature n'a pas d'outcome ou qu'une roadmap n'est qu'une liste.
+- [skill] clean-architecture — Dependency Rule et frontières de composants — sens des dépendances, vocabulaire hexagonal, preuves de frontière dans un diff. Quand on trace une frontière ou qu'un module dépend d'un détail.
+- [skill] clean-code — Qualité du code à l'échelle de l'unité — noms, fonctions, commentaires, erreurs, tests, classes, smells. Quand on écrit ou relit une fonction, un nom ou un chemin d'erreur.
+- [skill] conducting-weekly-customer-interviews — Entretien client hebdomadaire fondé sur le récit d'une expérience vécue. Quand la découverte s'arrête après une campagne unique ou que les entretiens donnent des opinions, pas des histoires.
+- [skill] ddd — Routeur Domain-Driven Design — invariants, arbre de décision, refus. Quand une tâche touche au modèle métier et qu'il faut choisir quel skill DDD charger.
+- [skill] ddd-deep-modeling — Modèle profond et design souple (Evans) — concepts implicites, contraintes explicites, interfaces révélatrices. Quand le modèle est correct mais muet, ou qu'un mot du domaine manque dans le code.
+- [skill] ddd-implementing — Implémentation DDD (Vernon) — règles d'agrégat, identité, VALUE OBJECTS, repository, factories. Quand on découpe un agrégat dans du code réel ou persiste via un ORM.
+- [skill] ddd-integrating — Intégration entre Bounded Contexts (Vernon) — REST ou messaging, ANTICORRUPTION LAYER, Domain Events, sagas, CQRS. Quand on câble deux contextes ou conçoit un processus long.
+- [skill] ddd-strategic — Design stratégique (Evans) — BOUNDED CONTEXT, CONTEXT MAP, relations entre contextes, CORE DOMAIN. Quand on décide de scinder un modèle ou de se positionner face à un legacy.
+- [skill] ddd-tactical — Patterns tactiques (Evans) — ENTITY, VALUE OBJECT, SERVICE, AGGREGATE, FACTORY, REPOSITORY. Quand on décide ce qu'est un objet ou quels invariants porte un agrégat.
+- [skill] defining-core-functional-jobs — Job fonctionnel central du client — exécutants, types de besoins, format verbe + objet + contexte. Quand une feature est décrite comme un besoin ou que l'exécutant est un vague « utilisateur ».
+- [skill] enterprise-persistence — Logique métier et persistance sans couplage à l'ORM — Transaction Script, Domain Model, Data Mapper, Unit of Work. Quand on choisit un style de domaine ou que la persistance fuit dans le domaine.
+- [skill] framing-outcomes — Résultat produit mesurable à partir d'un objectif business — outcome contre output, métriques avancées. Quand une métrique business doit devenir actionnable chaque semaine.
+- [skill] generating-solutions — Plusieurs solutions pour une opportunité cible — 15 à 20 idées, filtrage, trois finalistes avec champion. Quand une équipe saute sur la première idée.
+- [skill] impact-mapping — Carte d'impact (Why/Who/How/What) reliant un objectif mesurable à des livrables. Quand une roadmap est une liste de features ou que le comportement à changer n'est pas nommé.
+- [skill] legacy-code — Changer du code sans tests — seams, Sprout et Wrap, tests de caractérisation, cassage de dépendance. Quand une classe est impossible à instancier en test ou qu'aucun filet n'existe.
+- [skill] mapping-jobs — Job map et énoncés d'outcome (direction + métrique + objet + contexte). Quand une équipe liste des features au lieu de besoins ou qu'un outcome contient une solution.
+- [skill] mapping-opportunities — Arbre des opportunités formulées en besoins — parent, enfant, frère. Quand un backlog d'opportunités à plat ne se priorise pas ou qu'un besoin est trop large.
+- [skill] mutation-testing — Mutation testing — mes tests détectent-ils un défaut ? Mutants, score, mutants équivalents. Quand on interprète un chiffre de couverture ou qu'un mutant survit.
+- [skill] outside-in-tdd — TDD outside-in (Freeman & Pryce) — WALKING SKELETON, test d'acceptation, double boucle. Quand on entre dans une fonctionnalité test-first ou décide quand elle est finie.
+- [skill] prioritizing-opportunities — Choix de la branche d'opportunité à travailler — une cible à la fois, comparée à ses sœurs. Quand une équipe veut tout traiter en parallèle ou propose une formule de scoring.
+- [skill] refactoring — Changer la structure sans changer le comportement — smells de Fowler, mechanics, tests avant et après. Quand on restructure du code qui marche ou revoit un diff « refactoring ».
+- [skill] resilience — Comportement d'un système quand une dépendance tombe — timeouts, circuit breaker, bulkheads, échec rapide. Quand un appel externe peut bloquer ou qu'une panne se propage.
+- [skill] scrum — Scrum Guide — redevabilités, événements, artefacts, Definition of Done. Quand on demande à qui revient une décision ou si un rituel est obligatoire.
+- [skill] specification-by-example — Specification by Example et BDD — exemples exécutables, trois amigos, Given-When-Then, living documentation. Quand une exigence arrive comme une solution ou une spec se lit de plusieurs façons.
+- [skill] story-slicing — Découper un travail trop gros en tranches verticales livrables — par résultat, critère d'acceptation ou Good-Better-Best. Quand une story ou une feature est trop grosse.
+- [skill] tdd-by-example — TDD de Kent Beck — rouge/vert/refactor, Test List, Fake It, Triangulate. Quand on cherche le prochain test ou le premier pas test-first, corrige une barre rouge ou qu'un test est instable.
+- [skill] testing-assumptions — Hypothèses derrière une solution — cinq catégories, carte, pré-mortem, seuil avant le test. Quand on veut construire sans savoir ce qui doit être vrai.
+- [skill] use-cases — Cas d'usage (Cockburn) — niveau de but, acteurs, scénario nominal, extensions et échecs. Quand on écrit un scénario avec alternatives ou juge la complétude d'un cas d'usage.
+- [skill] user-stories — User story (Cohn) — trois aspects, INVEST, readiness, découpe. Quand on prépare une story avant développement, décide si elle peut entrer dans un sprint ou la découpe.
+- [agent] code-reviewer — Reviews a diff or a codebase read-only, naming each finding with one catalog at a time (Martin's heuristics or Fowler's smells) and ordering findings by severity with file and line. Use when asked for a code review, a diff review, or a diagnosis of code that is hard to read or change.
+- [agent] domain-modeler — Models and reviews a business domain with DDD — loads ddd, ddd-tactical, ddd-strategic, ddd-deep-modeling and ddd-implementing as needed, and returns a decision with its cost and the test that proves it. Use when the task involves domain concepts, aggregate boundaries, a context map, or domain code that is hard to change.
+- [agent] loop-engineer — Transforme un cap en graphe d'orchestration vérifiable — nœuds, arêtes conditionnelles, portes exécutables, suspensions sur question ouverte, boucles bornées. Produit une proposition à valider, jamais un arrêt décidé par le modèle. Use for a working session on a graph: turning a goal into a chain of agents and human gates, auditing an existing graph, or diagnosing a loop that never converges.
+- [agent] tdd-pair — Drives a strict red-green-refactor loop one test at a time using tdd-by-example — shows the failing test and the exact reason before any production code. Use when implementing a user story or a new behavior test-first, fixing a red bar, or when a test is too big, flaky or coupled.
+- [agent] tdd-worker — Exécute un cycle rouge/vert/refactor sur un seul scénario ou un seul finding de revue, et rend la preuve — test, sortie rouge, sortie verte, fichiers — à l'agent qui l'a appelé. Use when a graph node or an orchestrator needs one bounded TDD cycle without human pairing.
+- [command] backlog — Transforme une feature, une description ou un fichier de spécification en backlog candidat — capacités, epic-placeholders et US détaillées pour le prochain cycle seulement, dans docs/us/. Ne code rien, ne décide rien.
+- [command] discover — Mène un cycle de découverte produit à partir d'un outcome et de récits clients — cadre le résultat, construit l'arbre d'opportunités, choisit une cible, produit des solutions candidates, nomme l'hypothèse la plus risquée et son plus petit test, et écrit le dossier dans docs/discovery/. Ne code rien, ne décide rien.
+- [command] graph — Transforme un cap en graphe d'orchestration à valider — nœuds, portes exécutables, arrêts sur événement, suspensions sur question ouverte. Use when someone wants a one-shot, reviewable graph specification from a goal: a chain of agents and human gates, with the exit condition made explicit.
+- [command] impact-map — Transforme un objectif business ou une liste de fonctionnalités en carte d'impact — objectif mesurable, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage et critère d'arrêt. Ne décide rien, ne code rien.
+- [command] refine-us — Prépare la porte de readiness d'une US — brouillonne les critères d'acceptation, sépare métier et technique, liste hypothèses et questions, propose une découpe. Ne code rien.
+- [command] route — Aiguille une question vers le bon skill, agent ou commande du kit — lit docs/agent-kit/routing.md et rend un constat de routage, jamais une décision. Use when someone does not know which skill, agent or command applies to a need.
+- [command] setup — Prépare un projet à tdd-pair — détecte la commande de test, le dossier des tests et les couches, écrit le bloc ## Exécution de docs/us/00-index.md et une déclaration de frontières candidate. Détecte, n'invente rien, ne lance rien.
+- [command] start — Ouvre un cycle de travail à partir d'une idée, d'une feature ou d'un code existant — pose trois questions, choisit un parcours du kit et rend un plan d'une page. Ne code rien, ne décide rien.
+- [command] survey — Analyse un code existant — dépôt, module ou service — et écrit un inventaire dans docs/architecture/survey.md : contextes candidats, sens des dépendances, points chauds, qualité d'exécution, chantiers. Ne modifie rien, n'exécute rien.
+- [command] sync-docs — Réécrit la documentation du projet après une passe de code — lit le diff et, si elle est fournie, la revue qui l'accompagne, découvre les docs invalidées (README, docs/, ADR, HLD, doc d'API, runbooks) et les met à jour. Ne suppose aucun emplacement et ne touche pas la référence du kit.
+- [command] verify-us — Vérifie qu'un diff livré couvre les scénarios d'une US — localise la liaison exécutable de chaque scénario (test nommé ou .feature + step definition), exécute la suite, rend une preuve par scénario et un verdict CONFORME / NON CONFORME / NON PROUVÉ. Ne modifie ni la US, ni le code, ni les tests.
+
+## Question
+We have an idea, a rough outcome and some customer notes, but we are not sure whether to start with discovery, write stories, or inspect the code we already have. Where should we begin, and what is the single first step?
+

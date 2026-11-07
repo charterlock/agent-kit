@@ -178,9 +178,12 @@ Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. **Aucun 
   index partiellement rempli : valeur de l'utilisateur gardée et signalée, `boundaries.md` identique.
   **Non essayé** : monorepo, aucune couche détectée (fichier non écrit), runner BDD, question bloquante
   (l'outil `question` manquait au sous-agent), vrai `/setup` en slash dans OpenCode.
-- **À rejouer avec accord** : `route-50` (description de `/start` : « trois » retiré), `route-53`, et
-  un jeu complet de 53 cas (le catalogue a une entrée de plus : une description voisine peut perdre
-  des cas). `/verify-us` a une section de plus dans son rapport : relais enfant non remesuré.
+- **Routage rejoué le 2026-11-07** (Haiku, un tirage par cas, [`route-50-53`](evals/routing/runs/2026-11-07-route-50-53/README.md)) :
+  `route-50` et `route-53` passent 2/2. `route-53` reprend le vocabulaire de la description de `/setup`
+  (cas facile) ; aucun cas ne couvre le parcours 4 (bug). **Reste à faire, avec accord** : un jeu complet
+  de 53 cas (une entrée de plus : une description voisine — `/start`, `/survey`, `tdd-pair` — peut perdre
+  des cas) et un cas « bug » dans le jeu. `/verify-us` a une section de plus dans son rapport : relais
+  enfant non remesuré.
 - **Reste** : F2 (colonne `Étape` dans l'index des US), F3 (geste de validation PO explicite),
   puis Lot 3 à mesurer : F6 (rapport `/verify-us` écrit par défaut), F7 (sortie compacte de `tdd-pair`).
 - `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer

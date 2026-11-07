@@ -1,0 +1,24 @@
+[
+  {
+    "id": "route-50",
+    "family": "product",
+    "prompt": "We have an idea, a rough outcome and some customer notes, but we are not sure whether to start with discovery, write stories, or inspect the code we already have. Where should we begin, and what is the single first step?",
+    "expected": {
+      "kind": "command",
+      "name": "start"
+    },
+    "accept": [],
+    "why": "The /start command chooses one of the kit's paths and returns a one-page plan, without deciding the product."
+  },
+  {
+    "id": "route-53",
+    "family": "delivery",
+    "prompt": "We are about to start test-first work on our first user story in a repository that has never been prepared for this. Nobody has written down our test command, where the tests live, or which folders are domain and which are adapters, and the pairing agent keeps asking us for all of it. How do we set the project up once, without anyone guessing?",
+    "expected": {
+      "kind": "command",
+      "name": "setup"
+    },
+    "accept": [],
+    "why": "The /setup command detects the test command, test folder and candidate layers from the project, writes the execution block and a candidate boundary declaration, and leaves anything undetected as 'to provide'."
+  }
+]
