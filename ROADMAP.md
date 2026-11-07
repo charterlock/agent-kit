@@ -11,8 +11,7 @@ craft / BDD / TDD / hexagonal.
 
 ## État au 2026-11-07
 
-Commit de référence : `732d2ef` — *Prove story coverage with /verify-us and stable scenario ids*.
-L'axe 2 est livré dans le commit qui suit.
+Commit de référence : `29a8cdd` — *Make BDD scenarios executable without imposing a framework*.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
