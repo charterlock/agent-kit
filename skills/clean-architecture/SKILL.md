@@ -77,7 +77,7 @@ Le triangle est une **tension** : on en privilégie deux selon la maturité du p
 
 ## 5. SOLID — les questions de revue
 
-**Niveau de lecture** : ici, SOLID sert à juger des **composants et des directions de dépendance**. Le SRP de classe — une classe, un acteur, une raison de changer — est dans `clean-code` § 9. Les deux versions ne se contredisent pas : la classe peut être petite et le composant mal découpé, ou l'inverse.
+**Niveau de lecture** : ici, SOLID sert à juger des **composants et des directions de dépendance**. Le SRP de classe — une classe, un acteur, une raison de changer — est dans `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`). Les deux versions ne se contredisent pas : la classe peut être petite et le composant mal découpé, ou l'inverse.
 
 | Principe | Question à poser au code | Violation typique | Page |
 |---|---|---|---|

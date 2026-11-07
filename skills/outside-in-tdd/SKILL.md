@@ -15,7 +15,7 @@ Référence complète : `docs/agent-kit/goos/` (`02-walking-skeleton.md` pour le
 
 | La question posée | Skill |
 |---|---|
-| Ce test est-il bien écrit comme **unité de code** ? (nom, taille, un concept, duplication, F.I.R.S.T.) | `clean-code` § 9 |
+| Ce test est-il bien écrit comme **unité de code** ? (nom, taille, un concept, duplication, F.I.R.S.T.) | `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`) |
 | Ce test est-il le **bon pas du cycle** ? (rouge d'abord, plus petit vert, duplication retirée) | `tdd-by-example` |
 | Ce test est-il la **spécification d'une fonctionnalité** ? (acceptation, suites, diagnostic, critère de fin) | ce skill |
 

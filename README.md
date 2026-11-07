@@ -262,7 +262,7 @@ Le run durci du 2026-11-06 prend le problème par l'autre bout : trois tâches (
 | *Release It!* | Michael T. Nygard | `docs/agent-kit/resilience/` (4 fichiers) | `resilience` | `code-reviewer` | **Livré** — tranche : ch. 4-5 |
 | *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (9 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
 | *Software Architecture in Practice* | Bass, Clements, Kazman | `docs/agent-kit/architecture-practice/` (5 fichiers) | `architecture-practice` | `code-reviewer` | **Livré** — tranche : ch. 1, 3, 19-22 |
-| *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (10 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
+| *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (11 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
 | *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (9 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
 | *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Livré** — tranche : ch. 3, 5-10 |
 | *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |

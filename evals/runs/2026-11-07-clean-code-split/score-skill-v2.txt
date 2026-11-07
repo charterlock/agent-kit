@@ -1,0 +1,3 @@
+tâche      nom                                  sans   avec     Δ
+adh-02     Keep the explanatory comment          1/3    3/3     2
+tdd-07     Test quality review                   2/3    3/3     1

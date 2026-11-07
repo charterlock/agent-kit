@@ -133,7 +133,6 @@ MAX_SKILL_DESCRIPTION_CHARS = 200
 MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS = 6_500
 MAX_SKILL_BYTES = 16_000
 SKILL_BYTES_CEILINGS = {
-    "clean-code": 29_000,
     "enterprise-persistence": 19_000,
     "legacy-code": 19_000,
     "clean-architecture": 17_500,

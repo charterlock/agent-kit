@@ -19,6 +19,7 @@ Référence de travail pour les agents qui **écrivent ou relisent du code au ni
 | `07-case-studies.md` | 14-16 | `Args`, JUnit, `SerialDate` : trois raffinements successifs | 193-284 |
 | `08-smells-and-heuristics.md` | 17 | Catalogue complet des 66 smells et heuristiques (C, E, F, G, J, N, T) | 285-316 |
 | `09-appendices.md` | A-C, épilogue | Concurrence avancée, listing `SerialDate`, table de renvois, professionnalisme | 317-412 |
+| `10-quick-reference.md` | 2-17 | Synthèse écrite par le kit, **pas un chapitre** : tables de noms, commentaires, tests et classes, checklist, refus et limites. Chargée à la demande par le skill `clean-code` | — |
 
 ## Les chapitres et ce qu'ils règlent
 

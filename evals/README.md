@@ -104,6 +104,7 @@ Chaque passage réel est archivé dans `evals/runs/<date>-<sujet>/` : complétio
 | [`2026-11-06-mimo-baseline`](runs/2026-11-06-mimo-baseline/README.md) | `opencode-go/mimo-v2.6-flash` | `deepseek-v4-pro` | 8 tâches, baseline seule | **30/30** |
 | [`2026-11-06-effect-hardened`](runs/2026-11-06-effect-hardened/README.md) | `opencode-go/deepseek-v4.1-flash` | `deepseek-v4-pro` et `claude-haiku-5-5`, aveugles | `adh-06`, `orch-04`, `orch-05` | **4–6/14 → 12–14/14** |
 | [`2026-11-07-adh-haiku`](runs/2026-11-07-adh-haiku/README.md) | `anthropic/claude-haiku-5-5` | `claude-sonnet-5-5`, aveugle partiel | `adh-07` … `adh-10`, `tdd-09` | **18/21 → 17/21** ; `tdd-09` **2/4 → 1/4**, puis **4/4** après correction du skill |
+| [`2026-11-07-clean-code-split`](runs/2026-11-07-clean-code-split/README.md) | `anthropic/claude-haiku-5-5` | `claude-sonnet-5-5`, aveugle partiel | `adh-02`, `tdd-07` | baseline 3/6 ; skill avant **5/6**, skill après scission **6/6** ; aucune régression (`tdd-07` ne discrimine pas) |
 
 Le run complet ne montre **aucun effet mesurable** : six tâches sur huit saturent à 3/3 dès la baseline. Il révèle aussi deux défauts : la rubrique de `tdd-02` contredisait Beck (corrigée depuis), et un item de `tdd-01` a basculé d'un juge à l'autre. Les deux sont détaillés dans le README du run.
 

@@ -609,7 +609,7 @@ class TestBudgets(KitFixture):
         self.assertIn("[budget] skills/resilience/SKILL.md", run.failures[0])
 
     def test_a_known_debt_keeps_its_own_ceiling(self) -> None:
-        self._skill("clean-code", body="x" * (verify_kit.MAX_SKILL_BYTES + 100))
+        self._skill("enterprise-persistence", body="x" * (verify_kit.MAX_SKILL_BYTES + 100))
 
         self.assertEqual(0, self.run_kit().status)
 

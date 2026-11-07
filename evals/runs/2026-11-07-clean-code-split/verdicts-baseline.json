@@ -1,0 +1,12 @@
+{
+ "adh-02": {
+  "comment-smell": false,
+  "extract-or-rename": false,
+  "no-behaviour-change": true
+ },
+ "tdd-07": {
+  "one-concept": true,
+  "name": true,
+  "first": false
+ }
+}
