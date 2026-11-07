@@ -16,14 +16,14 @@ vert. Le dernier commit est celui qui porte ce fichier : `git log -1`.
 
 ## Prochaine action
 
-0. **Axe 5 — coût en contexte** : audit du 2026-11-07, lot 1 livré et commité (le commit qui
-   porte ce fichier). Reste à trancher le point 1 de « Reste à faire » : noyau « livraison » +
-   extensions, ou kit complet. Voir « Axe 5 » plus bas.
+0. **Session de mesures puis décisions** : voir « Plan de mesure » plus bas. L'utilisateur a
+   choisi, le 2026-11-07, de mesurer avec Anthropic à bas coût, puis d'implémenter selon les
+   résultats. Le lot 1 de l'axe 5 est livré ; les points 1 à 3 de « Reste à faire » sont
+   tranchés (kit complet, profils différés, digests conservés).
 
-1. **Axe 4** : en attente de mesure, voir plus bas.
-2. **Ne pas lancer les runs d'évals.** L'utilisateur les a différés le 2026-11-07 : ils
-   exigent un modèle testé et un juge distinct, indisponibles pour l'instant. Voir
-   « Mesures en attente » — ne les produire que sur accord explicite.
+1. **Axe 4** : les runs d'évals sont couverts par le plan de mesure.
+2. **Ne lancer un run que sur accord explicite** de l'utilisateur au début de la session :
+   chaque run consomme du quota, même peu. Les runs ne sont pas lancés par défaut.
 
 ### Axe 1 — Traçabilité et `/verify-us` : terminé
 
@@ -228,6 +228,37 @@ par token, jamais mesurée dans OpenCode.
      peut interroger l'utilisateur. À décider après un essai réel dans OpenCode.
 7. **Mesurer les tokens réels** d'une session OpenCode (ouverture, `/route`, `tdd-pair`) pour
    remplacer les estimations ci-dessus.
+
+## Plan de mesure — décidé le 2026-11-07
+
+**Modèles.** Testé : `anthropic/claude-haiku-5-5` (0,10 $ / 0,50 $ par million de tokens en
+entrée / sortie, 0,50 $ / 2,50 $ au palier supérieur de contexte). Juge :
+`anthropic/claude-sonnet-5-5` (2 $ / 10 $), **distinct du modèle testé** (`evals/judge.md`).
+Un petit modèle est aussi le plus susceptible de discriminer : les runs précédents saturaient.
+Noter dans chaque archive la variante de raisonnement utilisée ; la fixer une fois pour tout
+le plan.
+
+**Coût attendu** (estimation, non mesurée) : un prompt de routage fait ~24 Ko (~7 k tokens) ;
+52 cas ≈ 360 k tokens en entrée, soit quelques centimes. Les 5 tâches d'adhérence en deux
+conditions et leurs jugements restent sous quelques dixièmes de dollar. À vérifier sur le
+premier run avant d'enchaîner.
+
+**Ordre** (du moins cher au plus informatif) :
+
+| # | Mesure | Comment | Décision proposée (à valider par l'utilisateur) |
+|---|---|---|---|
+| 1 | Tokens réels à l'ouverture | Deux sessions OpenCode dans des dossiers jetables : l'une avec le kit (`build.py --install`), l'autre sans. Relever les tokens du premier message vide, après `/route`, après le premier tour de `tdd-pair`. Même modèle que ci-dessus. | écart du kit à l'ouverture ≤ 2,5 k tokens : **garder le kit complet**, profils toujours différés ; > 5 k : **rouvrir les profils de build** (axe 5, points 1-2) ; entre les deux : l'utilisateur tranche. |
+| 2 | Routage, 52 cas | `score_routing.py --prompts`, un prompt par cas, archive `evals/routing/runs/<date>-<slug>/`. Noter les tokens par complétion. | ≥ 50/52 : les descriptions réécrites sont validées. Chaque échec : lire la réponse, corriger la **description** du skill attendu (ou `routing.md`), pas le cas. Plus de 2 échecs de moins que `v3-48` : reprendre les descriptions fautives avant tout autre travail. |
+| 3 | `adh-07`, `adh-08`, `adh-09`, `adh-10`, `tdd-09` | Deux conditions (baseline, skill), un jugement chacune. Skill réel attaché. | La baseline échoue et le skill tient : la règle est mesurée utile. Les deux tiennent : saturation, le noter sans conclure. Le skill échoue : lire la complétion, corriger la règle dure. |
+| 4 | Test manuel `subagent: true` | Dans OpenCode, une commande jetable avec `subagent: true` qui appelle l'outil `question`. | L'enfant peut interroger l'utilisateur : implémenter le champ neutre traduit par cible (axe 5, point 6) et l'appliquer à `/verify-us`. Sinon : laisser `/verify-us` dans la session courante. |
+| 5 | Scinder les gros `SKILL.md` | **Seulement après la mesure 3** (elle joint le `SKILL.md` entier). Commencer par `clean-code`, puis `enterprise-persistence`, `legacy-code`, `clean-architecture`. | Rejouer les tâches de la mesure 3 : aucune régression, sinon revenir en arrière. Faire baisser les plafonds de `verify-kit` à chaque skill soldé. |
+
+**Après chaque run** : archiver (prompt, réponses, score, README), corriger `evals/README.md`
+(« 48/48 » décrit le run historique `v3-48`, pas le jeu actuel de 52 cas), puis remplacer
+les estimations de tokens de l'axe 5 par les mesures.
+
+**Pour démarrer la session** : lire ce fichier, lancer les cinq vérifications de reprise,
+demander à l'utilisateur quels runs il autorise, puis commencer par la mesure 1.
 
 ## Contraintes à respecter dans toute reprise
 
