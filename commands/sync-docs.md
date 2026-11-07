@@ -31,6 +31,7 @@ Deux ou trois suffisent, et seulement si la doc concernée pose la question. Un 
 | API et contrats | OpenAPI, `api/`, exemples de requêtes | signatures, erreurs, exemples — ou renvoi vers le générateur |
 | Opérations | runbooks, `ops/`, alerting | procédures, timeouts, dépendances, modes de défaillance |
 | Produit et US | backlog de stories, par exemple `docs/us/` si `/backlog` est utilisé | section « Implémentation » ; jamais le verdict de readiness |
+| Tests et scénarios exécutables | `.feature`, step definitions, tests d'acceptation | **rien** : ce sont des artefacts de test, pas des docs de projet ; leur mise à jour appartient à `tdd-pair` |
 | Référence du kit, si installé | `docs/agent-kit/` | **rien** : c'est la documentation des livres, pas celle du projet |
 
 Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas à la main : régénère-la avec son outil, ou signale la commande qui le fait.
@@ -49,7 +50,7 @@ Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas �
    Un diff qui ne tombe dans aucune des cinq ne réécrit rien.
 5. **Croiser avec la revue, si elle est fournie.** Chaque ligne de son « Impact documentaire » est une hypothèse à vérifier contre le diff. Si une ligne de diff invalide la doc, la réécrire ; si la revue signale une doc sans ligne de diff, la mettre dans « Docs signalées par la revue, hors diff » — ne pas la réécrire sans preuve.
 6. **Réécrire chaque doc affectée, ligne par ligne.** Conserve le format, le ton et le vocabulaire existants. Chaque affirmation nouvelle ou corrigée porte une preuve : `fichier:ligne`, commit ou test. Une décision d'architecture consigne aussi l'alternative écartée et l'hypothèse (p. 346-347).
-7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Si un rapport `/verify-us` est fourni, reprends sa table de couverture ; sinon, écris `couverture non vérifiée` — n'invente pas qu'un scénario est couvert. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
+7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Si un rapport `/verify-us` est fourni, reprends sa table de couverture, y compris la colonne `Type` ; sinon, écris `couverture non vérifiée` — n'invente pas qu'un scénario est couvert. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
 8. **Écrire le journal** (gabarit ci-dessous). Il est la sortie de la commande : sans lui, la réécriture n'est pas vérifiable.
 9. **Rendre le rapport** : docs découvertes, docs modifiées, docs laissées telles quelles et pourquoi, ce que le diff ne prouve pas.
 
@@ -86,6 +87,9 @@ Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
 - **Ne suppose aucun emplacement ni format.** Découvre les docs du projet ; ne les range pas dans une arborescence que le projet n'a pas choisie.
 - **La US appartient au PO.** Scénarios, hypothèses, hors-périmètre et verdict ne sont jamais réécrits ; seul le statut d'implémentation est ajouté, avec preuve.
 - **Un scénario n'est `couvert` que si un rapport `/verify-us` ou un test localisé le prouve.** Sinon il est `non vérifié` : une suite verte ne prouve pas la couverture d'un scénario.
+- **Un `.feature` est un artefact de test.** Ne le réécris pas ici : sa mise à jour appartient à `tdd-pair`, et la US reste la spec.
+- **Un `.feature` sans step definition ni runner ne prouve pas un scénario.** Il ne le rend pas `couvert`.
+- **Le bloc `## Exécution` de `docs/us/00-index.md`** peut être mis à jour si le diff change la commande ou le chemin de test, avec la ligne de diff qui le prouve.
 - **Si le kit est installé, ne touche jamais `docs/agent-kit/`.** C'est la documentation de référence des livres, pas celle du projet.
 - **Ne réécris pas une doc générée à la main.** Régénère-la avec son outil, ou signale-le.
 - **Ne reformate pas une doc que le diff n'invalide pas.** Une passe de code n'est pas une passe de style.

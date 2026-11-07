@@ -6,7 +6,7 @@ Le micro-cycle TDD est un **sous-graphe versionné** : il vit dans [`graphs/tdd-
 
 ## 1. `feature-to-docs` — de la feature au diff documenté
 
-Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la boucle au sous-graphe `tdd-microcycle@1`, borné par `max`, et le nœud `verify-us` ajoute la porte de conformité scénario → test avant la mise à jour documentaire.
+Le parcours complet : chaque étape produit une proposition validée par un humain (`human:PO`, `human:dev`) avant la suivante ; le nœud `tdd-pair` délègue la boucle au sous-graphe `tdd-microcycle@1`, borné par `max`, et le nœud `verify-us` ajoute la porte de conformité scénario → liaison exécutable avant la mise à jour documentaire.
 
 ```graph
 graph: feature-to-docs
@@ -58,7 +58,7 @@ node verify-us
   does: vérifier que chaque scénario de l'US a un test localisé et vert, et que le diff n'implémente rien hors périmètre
   check: `<commande de test>` et `grep -rn "S[0-9]" <test-path>`
   gate: human:PO
-  sees: tableau scénario → test → preuve, verdict CONFORME / NON CONFORME / NON PROUVÉ
+  sees: tableau scénario → liaison → preuve, verdict CONFORME / NON CONFORME / NON PROUVÉ
   max: 2
   pass: sync-docs
   fail: tdd-pair
@@ -85,6 +85,12 @@ suspend docs-conflict
   owner: PO
   resume: sync-docs
 ```
+
+La porte `verify-us` cherche le marqueur `S<n>` dans le dossier de tests, jamais dans
+`docs/us/` ni dans un `.feature` seul. Si le projet utilise Gherkin, la seconde commande
+devient `<runner> --tags @S<n>` et le `grep` porte sur les step definitions ; un `.feature`
+sans step definition ne prouve rien. Le contrat des deux liaisons est dans
+[`scenarios-executables.md`](scenarios-executables.md).
 
 ## 2. `tdd-microcycle` — la boucle interne de TDD
 

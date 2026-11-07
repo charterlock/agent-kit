@@ -1,5 +1,5 @@
 ---
-description: Vérifie qu'un diff livré couvre les scénarios d'une US — localise chaque test par son identifiant de scénario, exécute la suite, rend une preuve par scénario et un verdict CONFORME / NON CONFORME / NON PROUVÉ. Ne modifie ni la US, ni le code, ni les tests.
+description: Vérifie qu'un diff livré couvre les scénarios d'une US — localise la liaison exécutable de chaque scénario (test nommé ou .feature + step definition), exécute la suite, rend une preuve par scénario et un verdict CONFORME / NON CONFORME / NON PROUVÉ. Ne modifie ni la US, ni le code, ni les tests.
 ---
 
 US et périmètre : $ARGUMENTS
@@ -7,6 +7,8 @@ US et périmètre : $ARGUMENTS
 Le périmètre est une **US** (`docs/us/NN-<slug>.md`) et un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivis d'une **commande de test**. Si l'US ou la base de comparaison manque, demande-les puis arrête-toi. Sans US, il n'y a pas de scénario ; sans diff, il n'y a pas de livraison.
 
 Tu produis un **constat de conformité**, pas une décision : le verdict final reste au PO. Tu ne modifies ni la US, ni le code, ni les tests.
+
+Un scénario est lié de deux façons : un **test nommé** qui porte `S<n>` (défaut), ou un **`.feature`** `@S<n>` avec sa **step definition** (option Gherkin). Le contrat est dans `docs/agent-kit/scenarios-executables.md`. Un `.feature` sans step definition ni runner est une spécification, pas une preuve.
 
 ## Skills à charger
 
@@ -22,19 +24,25 @@ Deux suffisent : `outside-in-tdd` pour la porte, `specification-by-example` pour
 ## Étapes
 
 1. **Lire la US en entier.** Le fichier est la US, pas son chemin. Vérifie le bloc `Readiness` : si le verdict n'est pas `PRÊTE`, arrête-toi — une US non prête n'est pas vérifiable.
-2. **Extraire les scénarios.** Chaque `S1…Sn` est une ligne de la vérification. Ne pas en ajouter, ne pas en fusionner, ne pas en renuméroter.
-3. **Lire le diff.** `git diff <range>`, `git diff --cached` ou `git show <commit>`. Lis aussi `git status` pour les fichiers non suivis. Si le diff est vide, arrête-toi.
-4. **Localiser un test par scénario.** Cherche l'identifiant `S1`, `S2`… dans les tests du projet (`grep -rn`, ou l'outil du projet). Privilégie le test d'acceptation : un test unitaire qui porte l'identifiant est une preuve partielle, pas une conformité. Un scénario sans test localisé est `NON PROUVÉ`, pas `CONFORME`.
-5. **Exécuter la suite.** Lance la commande de test du projet, une fois pour la suite. Si le runner sait filtrer par scénario (`-k S1`, tag, annotation), relance le filtre et note la sortie. Si le filtre n'existe pas, mappe par nom de test.
-6. **Vérifier le hors-périmètre.** Si le diff implémente un élément listé dans `Hors périmètre`, le verdict est `NON CONFORME`.
-7. **Repérer le comportement hors US.** Endpoint, commande, option, écran ou fonction publique non rattaché à un scénario : le signaler. Ce n'est pas automatiquement un échec — sauf s'il contredit un scénario ou le hors-périmètre.
-8. **Rendre le verdict.** `CONFORME`, `NON CONFORME` ou `NON PROUVÉ`, avec la preuve par scénario.
+2. **Extraire les scénarios.** Chaque `S1…Sn` est une ligne de la vérification. Ne pas en ajouter, ne pas en fusionner, ne pas en renuméroter. L'identifiant est la clé de la liaison exécutable.
+3. **Lire la convention d'exécution.** Ouvre `docs/us/00-index.md` et son bloc `## Exécution` : commande de test, dossier des tests, liaison par défaut, dossier et runner des features, filtre par scénario. Si le bloc manque, détecte la commande et le dossier de tests dans le projet ; si tu ne peux pas trancher, demande et arrête-toi. Ne devine jamais un framework.
+4. **Lire le diff.** `git diff <range>`, `git diff --cached` ou `git show <commit>`. Lis aussi `git status` pour les fichiers non suivis. Si le diff est vide, arrête-toi.
+5. **Localiser une preuve par scénario.** Cherche dans cet ordre :
+   - un **test nommé** qui porte `S<n>` dans le dossier de tests (`grep -rn`, ou l'outil du projet) ;
+   - sinon, un **`.feature`** `@S<n>` **et** la step definition qui le lie. Si la step definition existe, la liaison est `feature + step` ; si elle manque, le scénario est `spec seule` et `NON PROUVÉ` ;
+   - un `S<n>` trouvé seulement dans `docs/` ou dans un `.feature` non lié ne compte jamais comme preuve.
+   Privilégie le test d'acceptation : un test unitaire qui porte l'identifiant est une preuve partielle, pas une conformité.
+6. **Exécuter la suite et le filtre.** Lance la commande de test du projet, une fois pour la suite. Si le runner sait filtrer par scénario (`-k S1`, `--tags @S1`, `-t "S1"`, `--grep S1`), relance le filtre et note la sortie. Si le filtre n'existe pas, mappe par nom de test et note la limite. Un `.feature` n'est jamais exécuté par un `grep` : seule la sortie du runner de features prouve quelque chose.
+7. **Vérifier la dérive spec ↔ liaison.** Le test doit porter l'identifiant et les valeurs concrètes du scénario. Une divergence sur une valeur ou le résultat attendu est `NON CONFORME` ; une divergence de formulation est un signal listé dans les limites. Le kit ne compare pas sémantiquement les deux textes.
+8. **Vérifier le hors-périmètre.** Si le diff implémente un élément listé dans `Hors périmètre`, le verdict est `NON CONFORME`.
+9. **Repérer le comportement hors US.** Endpoint, commande, option, écran ou fonction publique non rattaché à un scénario : le signaler. Ce n'est pas automatiquement un échec — sauf s'il contredit un scénario ou le hors-périmètre.
+10. **Rendre le verdict.** `CONFORME`, `NON CONFORME` ou `NON PROUVÉ`, avec la preuve par scénario et le type de liaison.
 
 ## Ce que la commande prouve — et ce qu'elle ne prouve pas
 
-Elle prouve : chaque scénario a un test localisé, ce test est vert, et le diff n'implémente pas le hors-périmètre.
+Elle prouve : chaque scénario a une **liaison exécutable** localisée (test nommé, ou feature + step definition), cette liaison est verte, et le diff n'implémente pas le hors-périmètre.
 
-Elle ne prouve pas : que le test est sensible (un test peut passer sans rien vérifier), que le rouge précédait le code (cette preuve vient de `tdd-pair`), ni que le comportement correspond à l'intention du PO au-delà du texte du scénario.
+Elle ne prouve pas : que le test est sensible (un test peut passer sans rien vérifier), que le rouge précédait le code (cette preuve vient de `tdd-pair`), que le `.feature` et la US disent exactement la même chose au-delà des valeurs contrôlées, que le runner a réellement exécuté le scénario si sa sortie n'est pas fournie, ni que le comportement correspond à l'intention du PO au-delà du texte du scénario.
 
 ## Format de réponse
 
@@ -46,12 +54,20 @@ Rends exactement ceci :
 
 ### Couverture des scénarios
 
-| Scénario | Test (fichier:ligne) | Vert ? (oui / non / partiel) | Preuve |
-|---|---|---|---|
+| Scénario | Type | Liaison (fichier:ligne) | Vert ? (oui / non / partiel) | Preuve |
+|---|---|---|---|---|
+
+`Type` vaut `test nommé`, `feature + step`, `unitaire (partiel)` ou `spec seule`. Une
+liaison `spec seule` ne rend jamais le scénario vert.
 
 ### Scénarios non couverts
 
-Une ligne par scénario sans test localisé, avec la recherche effectuée.
+Une ligne par scénario sans liaison exécutable, avec la recherche effectuée.
+
+### Spécifications sans preuve exécutable
+
+Une ligne par `.feature` ou scénario Markdown qui existe sans step definition ni runner,
+avec la recherche effectuée et la mention `spec seule`.
 
 ### Hors périmètre implémenté
 
@@ -73,6 +89,10 @@ Une action précise : fournir la commande de test, localiser le test de `S3`, tr
 
 - **Ne jamais modifier** la US, le code ou les tests : tu produis un rapport.
 - **Ne jamais inventer un test** ni compter un `skip`, un `xfail` ou un test désactivé comme vert.
+- **Un `.feature` n'est pas un test.** Sans step definition et sans runner, il ne prouve rien : `NON PROUVÉ`.
+- **Ne pas confondre spec et preuve.** Un fichier `.feature` trouvé par `grep` n'est pas une sortie de runner.
+- **La US reste la spec.** Le test porte l'identifiant et les valeurs concrètes ; une divergence de valeur ou de résultat attendu est `NON CONFORME`.
+- **Ne pas deviner la convention.** Lis `docs/us/00-index.md` (`## Exécution`) ; si elle manque et que le projet ne permet pas de trancher, demande.
 - **Un test qui porte `S1` mais n'asserte rien** est un signal, pas une preuve.
 - **Un test unitaire seul ne prouve pas un scénario d'acceptation** : marque `partiel` et dis ce qui manque.
 - **Toujours montrer la commande et sa sortie.** Une conclusion sans sortie est une opinion.
@@ -89,4 +109,4 @@ Si l'utilisateur demande un fichier, écris `docs/us/verification/NN-<slug>.md` 
 
 ---
 
-**Provenance** : le test d'acceptation comme définition de « fini » (GOOS p. 39-41), la spec exécutable comme test et living documentation (Adzic p. 20-23), la porte exécutable et l'arrêt sur événement (`agent-harness`). La chaîne d'identifiants `US → S → test`, le tableau de preuve et les trois verdicts sont des **conventions du kit**, pas des règles de ces livres. Le kit préfère `NON PROUVÉ` à une conformité inventée.
+**Provenance** : le test d'acceptation comme définition de « fini » (GOOS p. 39-41), la spec exécutable comme test et living documentation (Adzic p. 20-23), l'automatisation sans changer la spec (Adzic p. 136-160), la porte exécutable et l'arrêt sur événement (`agent-harness`). La chaîne d'identifiants `US → S → liaison → test`, les deux liaisons, le bloc `## Exécution`, la colonne `Type`, le tableau de preuve et les trois verdicts sont des **conventions du kit**, pas des règles de ces livres. Le kit préfère `NON PROUVÉ` à une conformité inventée.

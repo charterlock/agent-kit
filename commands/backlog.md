@@ -16,7 +16,7 @@ Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu p
 4. **Placer chaque capacité sur un horizon** : `prochain cycle` ou `plus tard`. Si l'horizon n'a pas été donné, tout est `plus tard` et tu n'écris aucune US.
 5. **N'écrire un fichier que pour les stories du prochain cycle.** Un epic n'a pas de fichier : une ligne d'index et une phrase de but suffisent. Ne pas écraser un fichier existant : le signaler.
 6. **Découper seulement ce qui entre dans le prochain cycle** et dépasse 8 scénarios : par opération ou par frontière de données (Cohn p. 25). Jamais par couche. Un epic hors du prochain cycle ne se découpe pas (Patton p. 240), il attend.
-7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
+7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / verdict, la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
 8. **Rendre le rapport.**
 
 ## Gabarit d'une US
@@ -59,6 +59,29 @@ Q1 — ...
 
 **Verdict** : `PAS PRÊTE` tant que la dernière ligne n'est pas `Oui`.
 ```
+
+## Bloc d'exécution de l'index
+
+`docs/us/00-index.md` porte aussi la convention qui relie chaque scénario à son test. Ce
+bloc est un emplacement : le dev le remplit, `/verify-us` le lit. Ne choisis aucun
+framework à la place du projet.
+
+```text
+## Exécution
+
+| Champ | Valeur |
+|---|---|
+| Commande de test | `<commande>` |
+| Dossier des tests | `<chemin>` |
+| Liaison par défaut | `test-nommé` ou `gherkin` |
+| Dossier des features | `<chemin>` (si Gherkin) |
+| Runner des features | `<commande>` (si Gherkin) |
+| Filtre par scénario | `<gabarit>` |
+```
+
+Le contrat des deux liaisons est dans `docs/agent-kit/scenarios-executables.md`. Une US
+peut surcharger la convention avec une ligne `**Test** : <commande>` si son scénario
+demande un runner différent.
 
 ## Format de réponse
 
@@ -104,9 +127,11 @@ Termine par les compteurs : nombre de capacités, d'epics, d'US écrites, de que
 - Ne pas nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas.
 - Une US écrite reste `PAS PRÊTE` tant que la ligne « Le PO a validé dans ce fichier » n'est pas à `Oui`.
 - **Les identifiants sont stables** : une capacité `C1` et un scénario `S1` ne se renumérotent jamais, même après une découpe. Un nouvel élément prend le prochain numéro.
+- **Un identifiant de scénario est une poignée exécutable** : `S1` est ce que le test portera (`test_s1_…` ou `@S1`). Le changer casse la liaison.
 - **Ne pas inventer un impact** : si la US ne vient pas d'une carte d'impact, écrire `**Impact** : non tracé` — c'est une information, pas un défaut.
+- **Le bloc `## Exécution` ne choisit aucun framework** : il nomme la commande et le dossier que le projet utilise déjà, ou laisse le placeholder. Le dev le remplit.
 - N'écrire que dans `docs/us/`. Ne rien coder, ne rien tester.
 
 ---
 
-**Provenance** : l'epic comme story trop grande et comme placeholder, et ses deux formes COMPOUND / COMPLEX, viennent de Cohn (p. 6, 14, 23-25) ; la découpe par opération ou par frontière de données aussi (p. 25) ; le principe `slice the cake` également (p. 75-76). Le juste-à-temps et la verticalité d'une tranche viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). L'extraction des capacités elle-même n'a pas de source dans le kit. Les identifiants `C1`, `I1`, `US-NN` et `S1…Sn`, et la règle de stabilité, sont des **conventions du kit** : elles rendent la chaîne US → scénario → test vérifiable par `/verify-us`.
+**Provenance** : l'epic comme story trop grande et comme placeholder, et ses deux formes COMPOUND / COMPLEX, viennent de Cohn (p. 6, 14, 23-25) ; la découpe par opération ou par frontière de données aussi (p. 25) ; le principe `slice the cake` également (p. 75-76). Le juste-à-temps et la verticalité d'une tranche viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). L'extraction des capacités elle-même n'a pas de source dans le kit. Les identifiants `C1`, `I1`, `US-NN` et `S1…Sn`, et la règle de stabilité, sont des **conventions du kit** : elles rendent la chaîne US → scénario → liaison → test vérifiable par `/verify-us`.

@@ -25,6 +25,8 @@ Alors <résultat observable>
 
 Valeurs concrètes — montants, devises, états, dates, identifiants. Jamais « valide », « correct » ou « normal ». Un scénario = un comportement observable. Les cas d'erreur et les cas limites sont obligatoires : ce sont eux qui portent les invariants.
 
+L'identifiant `S<n>` est la **poignée de la liaison exécutable** : c'est lui que le test portera (`test_s1_…` ou `@S1`). Un scénario sans identifiant stable ou sans résultat observable n'est pas exécutable, donc pas prêt.
+
 ## Séparation
 
 | # | Scénario | Métier — à valider par le PO | Technique — décision dev |
@@ -86,6 +88,8 @@ Termine par un verdict binaire, et justifie-le en une ligne par critère.
 - Ne jamais nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas ; les quatre gestes de Patton sont sourcés mais ne forment pas un catalogue (`story-slicing`).
 - Si l'US contient déjà des scénarios, ne pas les réécrire : signaler ceux qui sont ambigus, non testables ou multi-comportements, et proposer la correction.
 - **Ne jamais renuméroter un scénario existant.** Un scénario validé garde son identifiant, même si l'ordre logique change ; un nouveau scénario prend le prochain numéro. C'est ce qui permet à `/verify-us` de retrouver le test de chaque scénario.
+- **Un scénario sans résultat observable n'est pas exécutable.** Le reformuler ou le renvoyer en question ouverte ; ne pas le déclarer prêt parce qu'il « se comprend ».
+- **Ne pas choisir le framework de test.** La liaison exécutable est une décision du dev ; cette commande vérifie seulement que le scénario peut être lié.
 
 ---
 

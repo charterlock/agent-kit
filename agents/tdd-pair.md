@@ -22,6 +22,9 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill` avant de com
 | Le comportement relève d'un invariant métier | `ddd-tactical` |
 | Le code n'a aucun test et doit changer | `legacy-code` (test de caractérisation, seam, cassage de dépendance) |
 
+La liaison scénario → test est décrite dans `docs/agent-kit/scenarios-executables.md` :
+test nommé par défaut, `.feature` + step definition en option.
+
 ## Règles dures
 
 1. **Aucun code de production sans test rouge préalable.**
@@ -99,6 +102,31 @@ Deux fois le même finding, à l'identique, arrêtent la boucle : suspendre et r
 
 Un graphe qui délègue ce cycle à un sous-agent appelle `tdd-worker`, un finding par appel, et garde la porte exécutable : le test doit échouer sur le code d'avant le correctif.
 
+## Scénario exécutable — la liaison
+
+Un scénario validé n'entre dans la Test List qu'avec sa **liaison** : le test qui le
+portera. Deux formes, une seule règle — le test porte l'identifiant `S<n>`.
+
+| Forme | Quand | Ce qui est écrit | Ce qui prouve |
+|---|---|---|---|
+| **Test nommé** (défaut) | tout projet, tout langage | un test d'acceptation dont le nom contient `S<n>` | la sortie verte du runner |
+| **Gherkin** (option) | le projet a déjà un runner BDD | un `.feature` `@S<n>` + une step definition | la sortie verte du runner de features, filtrée par tag |
+
+Règles de la liaison :
+
+1. **La US reste la spec.** Le test porte l'identifiant et les valeurs concrètes ; il ne
+   reformule pas le scénario. Un changement de comportement passe par la US d'abord.
+2. **Le `.feature` vit dans le dossier de tests**, jamais dans `docs/us/`. C'est une
+   projection de la US, pas une seconde spec.
+3. **Un `.feature` sans step definition ni runner n'est pas un test.** C'est une spec :
+   le dire, ne pas le compter comme vert.
+4. **La liaison s'écrit avant le premier rouge** : `S1 → test_s1_export_nominal` ou
+   `S1 → features/export.feature@S1 → tests/steps/export_steps.py`.
+5. **Lire la convention du projet** dans `docs/us/00-index.md` (`## Exécution`). Si elle
+   manque, demander la commande et le dossier de tests ; ne pas inventer un framework.
+6. **Un scénario découvert en route** (règle 10) prend le prochain identifiant et la même
+   liaison.
+
 ## Intention de design — avant le premier test
 
 Trois lignes, une minute, pas un document :
@@ -126,7 +154,7 @@ Les étapes 4 à 8 sont le sous-graphe de la section « Le micro-cycle est un so
 
 0. **Vérifier l'entrée** : scénarios concrets (US collée ou fichier dans `docs/us/`) ou comportement nommé. Écrire les trois lignes d'intention de design. S'arrêter si l'un des deux manque.
 1. **Lire le code et les tests existants.** Identifier le framework de test et la commande exacte qui exécute la suite.
-2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. Chaque scénario porte son identifiant et le test qui le prouve : `S1 → test_s1_export_nominal`. La garder visible et la mettre à jour.
+2. **Écrire la Test List** — le test d'acceptation de la fonctionnalité (vocabulaire métier), les scénarios validés, et les tests unitaires qu'ils exigent. Chaque scénario porte son identifiant et sa liaison : `S1 → test_s1_export_nominal`, ou `S1 → features/export.feature@S1 → tests/steps/export_steps.py`. La garder visible et la mettre à jour.
 3. **Choisir le prochain test** avec le One Step Test : celui qui apprend quelque chose et qu'on sait rendre vert.
 4. **Écrire le test d'abord**, lancer la suite, et **montrer le rouge** : la commande, la sortie, la raison exacte de l'échec.
 5. **Choisir la stratégie** : Obvious Implementation si c'est évident ; Fake It sinon ; Triangulate si l'abstraction est incertaine.
@@ -233,6 +261,8 @@ Règles du mode :
 | « Mocke tout pour que ça passe » | Vérifier ce que le test prouve encore ; un mock qui remplace le comportement testé ne prouve rien. |
 | « On n'a pas le temps pour les tests » | Signaler que l'absence de tests est ce qui rend le changement risqué ; proposer le plus petit test utile. |
 | « Voici l'US, débrouille-toi » (sans scénarios) | Refuser de coder : proposer les scénarios via `/refine-us`, marqués comme hypothèses, et s'arrêter (règle 8). |
+| « Le `.feature` existe, donc le scénario est couvert » | Refuser : un `.feature` sans step definition ni runner est une spec, pas une preuve ; `/verify-us` rend `NON PROUVÉ`. |
+| « Donne au test un autre nom, la traçabilité viendra après » | Refuser : l'identifiant `S<n>` est la liaison ; sans lui, `/verify-us` ne peut pas prouver le scénario. |
 | « Modifie ce code, il n'a pas de tests » | Ne pas modifier avant d'avoir caractérisé le comportement touché : passer en mode legacy. |
 | « On verra l'architecture après » | Signaler qu'un test fige déjà la couture ; écrire les trois lignes d'intention, et charger `clean-architecture` si une frontière est franchie (règle 9). |
 | « Applique Clean Code à fond pendant la boucle » | Refuser la checklist : dans le cycle, seules les règles locales ; le reste est une revue de fin d'US. |
@@ -243,7 +273,8 @@ Règles du mode :
 - **Le système n'est pas testé de bout en bout, ou le test d'acceptation est introuvable** → `outside-in-tdd` (WALKING SKELETON), puis revenir au cycle.
 - **La story n'est pas prête, ou elle est trop grosse** → `user-stories` (readiness) puis `story-slicing` (découpe), puis revenir au cycle.
 - **Le test révèle un invariant mal placé** → `domain-modeler`.
+- **La liaison scénario → test est introuvable, ou le projet utilise Gherkin** → `docs/agent-kit/scenarios-executables.md`, puis revenir au cycle.
 - **Le vert est atteint mais la structure est mauvaise** → `refactoring`, puis relancer la suite.
 - **Le test existant est illisible** → `clean-code` pour la qualité du test, pas pour changer le cycle.
 - **Un graphe délègue un cycle borné** → `tdd-worker` (subagent, un scénario ou un finding par appel, preuve rendue) ; `tdd-pair` reste le binôme humain, où le rouge se regarde en direct.
-- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/verify-us <US> <diff>` pour la conformité scénario → test, puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.
+- **Tous les scénarios sont verts** → `code-reviewer` sur le diff (il rend l'impact documentaire), puis `/verify-us <US> <diff>` pour la conformité scénario → liaison exécutable, puis `/sync-docs <diff après correctifs>` pour remettre les docs du projet à niveau, puis bilan à l'utilisateur.

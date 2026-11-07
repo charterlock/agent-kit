@@ -33,7 +33,7 @@ Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à constr
 
 `/survey` → `domain-modeler` si une frontière de contexte est en jeu → parcours 2.
 
-Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → test ; le PO décide de fusionner.
+Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → liaison exécutable ; le PO décide de fusionner.
 
 Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
 
@@ -44,11 +44,11 @@ Le flux complet — de la feature au diff documenté — est aussi un **graphe l
 | `/start <idée\|feature\|code>` | Un point d'entrée : la situation, le parcours recommandé, une seule première étape et ce qui manque |
 | `/discover <outcome\|récits>` | Un dossier de découverte : outcome mesuré, récits, arbre d'opportunités, cible, solutions candidates, hypothèse la plus risquée et plus petit test |
 | `/impact-map <objectif>` | Une carte objectif → acteurs → impacts → livrables, avec les hypothèses et le budget d'apprentissage |
-| `/backlog <feature\|spec>` | Des capacités, des epic-placeholders et les US du prochain cycle seulement |
+| `/backlog <feature\|spec>` | Des capacités, des epic-placeholders, les US du prochain cycle et le bloc d'exécution de l'index |
 | `/refine-us <US>` | Des scénarios candidats, les hypothèses, les questions et un verdict `PRÊTE` ou `PAS PRÊTE` |
 | `/graph <cap>` | Un graphe d'orchestration à valider : nœuds, portes exécutables, arrêts observables, suspensions, boucles bornées |
 | `/survey <périmètre>` | Un inventaire d'un code existant : contextes candidats, dépendances, points chauds, chantiers |
-| `/verify-us <US> <diff>` | La couverture scénario → test, la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
+| `/verify-us <US> <diff>` | La couverture scénario → liaison exécutable (test nommé ou `.feature` + step definition), la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
 | `/sync-docs <diff> [revue]` | La réécriture des seules docs du projet que le diff invalide |
 | `/route <question>` | Le skill, l'agent ou la commande qui possède la question |
 
@@ -86,13 +86,17 @@ Quelques entrées fréquentes :
 
 ## Voir un artefact rempli
 
-Trois exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
+Cinq exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
 
 - [une carte d'impact](examples/01-impact-map.md), produite par `/impact-map` ;
 - [une US prête](examples/02-user-story.md), produite par `/backlog` puis `/refine-us` ;
-- [un graphe d'orchestration](examples/03-graph.md), produit par `/graph`.
+- [un graphe d'orchestration](examples/03-graph.md), produit par `/graph` ;
+- [un sous-graphe](examples/04-subgraph.md), appelé par un graphe parent ;
+- [un scénario exécutable](examples/05-executable-scenario.md), lié à un test nommé puis projeté en Gherkin.
 
 Ce sont des **instances, pas des gabarits** : le gabarit vit dans la commande qui produit l'artefact. Les noms, montants et validations sont fictifs, et aucun exemple n'ajoute une règle. Si un exemple contredit un skill, c'est le skill qui fait foi.
+
+Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve.
 
 ## Les livres
 

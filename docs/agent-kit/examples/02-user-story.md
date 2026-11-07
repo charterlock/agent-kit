@@ -83,4 +83,4 @@ Aucune. Q1 — « un avoir rattaché à une facture de février compte-t-il en f
 
 ## Traçabilité attendue au dev
 
-Chaque scénario `S1…S6` doit être localisé par un test qui porte son identifiant. `/verify-us docs/us/01-export-factures-csv.md HEAD~1..HEAD` rend alors un tableau `scénario → test → preuve` et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ`. La section `## Implémentation` est écrite par `/sync-docs`, jamais par le PO.
+Chaque scénario `S1…S6` doit être localisé par un test qui porte son identifiant. `/verify-us docs/us/01-export-factures-csv.md HEAD~1..HEAD` rend alors un tableau `scénario → liaison → preuve` et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ`. La section `## Implémentation` est écrite par `/sync-docs`, jamais par le PO.
