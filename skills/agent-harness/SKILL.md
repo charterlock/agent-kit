@@ -98,6 +98,7 @@ suspend no-repro
 | `check` | la commande qui prouve le résultat | `gate: auto` sans commande backtickée |
 | `sees` | ce que l'humain inspecte | `gate: human:rôle` sans `sees` |
 | `gate` | qui décide de continuer : `auto` ou `human:rôle` | valeur inconnue |
+| `agent` | `true` : un agent exécute le `does` avant que la porte ne soit évaluée | autre valeur que `true` ; interdit sur un nœud d'appel |
 | `max` | la borne d'itérations | boucle sans `max` |
 | `pass` / `fail` | l'arête selon le résultat | cible inexistante |
 | `stop.event` | l'événement d'arrêt | jugement au lieu d'une commande ou d'un `human:` |

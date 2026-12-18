@@ -79,6 +79,14 @@ class TestNodes(unittest.TestCase):
         found = variant("  sees: le diff et les findings\n", "")
         self.assertTrue(any("sans champ « sees »" in p for p in found), found)
 
+    def test_agent_true_is_accepted(self) -> None:
+        found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: true\n  gate: auto")
+        self.assertEqual([], found)
+
+    def test_agent_value_must_be_true(self) -> None:
+        found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: oui\n  gate: auto")
+        self.assertTrue(any("doit valoir « true »" in p for p in found), found)
+
     def test_unknown_gate_is_refused(self) -> None:
         found = variant("  gate: human:dev", "  gate: model")
         self.assertTrue(any("inconnue" in p for p in found), found)

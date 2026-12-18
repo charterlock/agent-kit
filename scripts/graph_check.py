@@ -27,6 +27,7 @@ Le format est un bloc Markdown :
       does: ce que fait le nœud
       check: `commande` | none
       gate: auto | human:role
+      agent: true                          # optionnel : un agent exécute le nœud avant la porte
       sees: ce que l'humain regarde        # requis si gate est human:
       max: 10                              # requis dans une boucle
       pass: noeud-suivant
@@ -87,6 +88,7 @@ KNOWN_NODE = {
     "does",
     "check",
     "gate",
+    "agent",
     "sees",
     "max",
     "pass",
@@ -421,7 +423,7 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
             for field in CALL_NODE_FIELDS:
                 if not node.get(field):
                     problems.append(f"nœud « {name} » : champ « {field} » absent")
-            for forbidden in ("check", "gate", "sees"):
+            for forbidden in ("check", "gate", "sees", "agent"):
                 if node.get(forbidden):
                     problems.append(
                         f"nœud « {name} » : un nœud d'appel n'a pas de porte propre "
@@ -485,6 +487,12 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
             gate = node.get("gate", "")
             check_value = node.get("check", "")
             commands = COMMAND.findall(check_value)
+
+            agent_value = node.get("agent")
+            if agent_value is not None and agent_value != "true":
+                problems.append(
+                    f"nœud « {name} » : « agent: {agent_value} » doit valoir « true »"
+                )
 
             if gate == "auto":
                 if not commands:
