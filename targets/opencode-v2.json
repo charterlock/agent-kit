@@ -25,5 +25,9 @@
     "child": {
       "subagent": "true"
     }
+  },
+  "capabilities": {
+    "agent": null,
+    "review:code": "code-reviewer"
   }
 }

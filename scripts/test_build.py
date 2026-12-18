@@ -443,6 +443,21 @@ class TestRealKit(unittest.TestCase):
             self.assertTrue((built[1] / "docs/agent-kit/skills-map.md").is_file())
             self.assertTrue((built[1] / "docs/agent-kit/README.md").is_file())
 
+    def test_targets_declare_the_review_and_agent_capabilities(self) -> None:
+        for name in ("opencode-v1", "opencode-v2"):
+            with self.subTest(target=name):
+                target = json.loads(
+                    (build_kit.ROOT / "targets" / f"{name}.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                capabilities = target.get("capabilities", {})
+                self.assertEqual(
+                    capabilities.get("review:code"), "code-reviewer"
+                )
+                self.assertIn("agent", capabilities)
+                self.assertIsNone(capabilities["agent"])
+
 
 if __name__ == "__main__":
     unittest.main()

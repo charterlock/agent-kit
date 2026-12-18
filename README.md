@@ -153,6 +153,8 @@ Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatte
 
 `--check` compare aussi le dossier installé (`--install`) à `dist/` : un skill modifié sans réinstallation est signalé, au lieu de laisser une copie périmée que l'hôte continue de lire.
 
+Chaque manifeste de cible peut déclarer une table `capabilities` : elle associe une capacité canonique utilisée par un graphe à l'agent qui la porte dans l'hôte, ou à `null` quand l'agent par défaut de l'hôte suffit. Les deux cibles livrent ainsi `"agent": null` (nœud `agent: true`, agent par défaut de l'hôte) et `"review:code": "code-reviewer"` (revue outillée `review: code`). Le runner lit cette table avant d'exécuter un graphe : une capacité absente ou un agent requis manquant dans le bundle construit est refusé explicitement, jamais remplacé en silence.
+
 Le workflow `.github/workflows/kit.yml` exécute `verify-kit.py` et les tests sur Python 3.9 et 3.12 ; sur un tag `v*`, il construit les deux zips et les attache à la release. C'est la pièce qui rend `dist/` gitignoré confortable : le binaire reste absent du dépôt et présent dans la release.
 
 ## Installation

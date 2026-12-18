@@ -411,6 +411,39 @@ class TestTargets(KitFixture):
             f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : chemin « docs » absent"
         )
 
+    def test_rejects_non_object_capabilities(self) -> None:
+        path = self.root / verify_kit.TARGETS_ROOT / "test.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["capabilities"] = ["agent"]
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+        self.assert_rejected(
+            f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : "
+            "« capabilities » doit être un objet JSON"
+        )
+
+    def test_rejects_an_empty_capability_name(self) -> None:
+        path = self.root / verify_kit.TARGETS_ROOT / "test.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["capabilities"] = {"": None}
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+        self.assert_rejected(
+            f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : "
+            "capacité invalide dans « capabilities »"
+        )
+
+    def test_rejects_a_capability_agent_that_is_neither_string_nor_null(self) -> None:
+        path = self.root / verify_kit.TARGETS_ROOT / "test.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["capabilities"] = {"review:code": 42}
+        path.write_text(json.dumps(data), encoding="utf-8")
+
+        self.assert_rejected(
+            f"[cibles] {verify_kit.TARGETS_ROOT}/test.json : "
+            "« capabilities.review:code » doit nommer un agent ou valoir null"
+        )
+
     def test_rejects_a_manifest_the_readme_does_not_declare(self) -> None:
         (self.root / "README.md").write_text(
             "# Kit\n\n## Cibles et build\n\n| Cible | Skills |\n|---|---|\n", encoding="utf-8"

@@ -646,6 +646,23 @@ def check_targets(r: Report, root: Path) -> None:
                 problems.append(f"[cibles] {where} : frontmatter « {kind} » absent")
         if "docs" not in paths:
             problems.append(f"[cibles] {where} : chemin « docs » absent")
+        if "capabilities" in data:
+            capabilities = data.get("capabilities")
+            if not isinstance(capabilities, dict):
+                problems.append(
+                    f"[cibles] {where} : « capabilities » doit être un objet JSON"
+                )
+            else:
+                for capability, agent in capabilities.items():
+                    if not isinstance(capability, str) or not capability:
+                        problems.append(
+                            f"[cibles] {where} : capacité invalide dans « capabilities »"
+                        )
+                    if agent is not None and not isinstance(agent, str):
+                        problems.append(
+                            f"[cibles] {where} : « capabilities.{capability} » "
+                            "doit nommer un agent ou valoir null"
+                        )
 
         name = data.get("name")
         if isinstance(name, str) and name:
