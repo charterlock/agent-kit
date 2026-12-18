@@ -47,7 +47,7 @@ On me donne une exigence. Qu'en faire ?
 1. **Dériver le scope des objectifs** — partir du but business, pas de la solution suggérée.
 2. **Spécifier en collaboration** — business, dev et test ensemble.
 3. **Illustrer par des exemples** — précis, complets, réalistes, lisibles.
-4. **Raffiner la spec** — ce que fait le logiciel, pas comment ; Given-When-Then.
+4. **Raffiner la spec** — ce que fait le logiciel, pas comment ; Given-When-Then (Given contexte, When action, Then résultat observable).
 5. **Automatiser sans changer la spec** — pas de traduction, une seule source de vérité.
 6. **Valider fréquemment** — la spec reste synchrone avec le code.
 7. **Faire évoluer la documentation** — organiser, nommer en personas, écouter la doc.

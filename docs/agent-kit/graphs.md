@@ -118,7 +118,7 @@ sans step definition ne prouve rien. Le contrat des deux liaisons est dans
 
 Le micro-cycle n'est plus recopié dans ce document : il est livré comme sous-graphe du registre, dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph). Trois phases (`red`, `green`, `refactor`) exécutées par un agent, une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. `red` enregistre l'empreinte des fichiers de `${test-path}` dans `.agentkit/tdd/${scenario}.sha256` et refuse que `${src-path}` ait bougé depuis le dernier `green`/`refactor` ; `green` et `refactor` refusent toute modification de l'empreinte du test et toute écriture hors de `${src-path}` (ou du test rouge déjà là), puis enregistrent l'empreinte de `${src-path}` dans `.agentkit/tdd/src.sha256` pour le cycle suivant.
 
-**TDD = plusieurs appels courts, un comportement par appel.** Un graphe parent qui implémente une fonctionnalité enchaîne `s1`, `s2`, `s3`… ; chaque appel fait émerger le design par `red → green → refactor`. Un unique nœud `red` qui écrit tous les tests d'acceptation puis un nœud `implement` global n'est pas du TDD : c'est du **test-first par lot**. Les gates doivent aussi empêcher `green` et `refactor` de réécrire le test rouge (frontière de fichiers et verrou de test).
+**TDD = plusieurs appels courts, un comportement par appel.** Un graphe parent qui implémente une fonctionnalité enchaîne `s1`, `s2`, `s3`… ; chaque appel part d'un scénario formulé en **Given-When-Then** (Given contexte, When action, Then résultat observable) et fait émerger le design par `red → green → refactor`. Un unique nœud `red` qui écrit tous les tests d'acceptation puis un nœud `implement` global n'est pas du TDD : c'est du **test-first par lot**. Les gates doivent aussi empêcher `green` et `refactor` de réécrire le test rouge (frontière de fichiers et verrou de test).
 
 Un graphe parent l'appelle ainsi, un appel par comportement :
 
@@ -145,3 +145,46 @@ node s2
 Le nœud d'appel n'a ni `check` ni `gate` : la porte est celle du sous-graphe. `with` doit fournir toutes les entrées déclarées par le sous-graphe, `out` lie ses sorties, `max-depth` borne la profondeur d'appel. Un sous-graphe appelé déclare une `version`, exactement un arrêt, et au moins une porte exécutable. Les cycles d'appels sont refusés : un sous-graphe ne se rappelle pas lui-même.
 
 Les commandes de porte (`pytest`, `mutmut`, `git diff`) illustrent des vérifications ; elles ne viennent pas du kit — le runner et les chemins dépendent du projet. Ce qui ne dépend pas du projet, c'est l'inversion de la porte `red` : le rouge est un succès.
+
+## 3. Boucle revue → corrections — `foreach` sur les findings
+
+Une revue outillée produit des findings structurés ; chaque finding se corrige par **son propre** cycle TDD. Le nœud de revue porte `review: code`, `grid: clean-code` et une gate humaine `human:dev` ; le nœud d'appel `foreach: review` parcourt les findings validés du rapport et appelle `tdd-microcycle@1` une fois par finding. Le contrat du bloc `findings` et du fichier `evidence/<revue>.<essai>.findings.json` est dans [`review-findings.md`](review-findings.md).
+
+```graph
+graph: review-fix-loop
+cap: corriger chaque finding d'une revue par un cycle TDD borné, puis relire le diff
+start: review
+
+node review
+  does: relire le diff avec une seule grille et produire le rapport avec son bloc findings
+  review: code
+  grid: clean-code
+  check: none
+  gate: human:dev
+  sees: le rapport, son verdict et son bloc findings structuré
+  pass: stop:done
+  fail: fix
+
+node fix
+  does: corriger chaque finding de la revue, un finding par appel de tdd-microcycle
+  uses: tdd-microcycle@1
+  foreach: review
+  with: scenario=${finding.id}, test-command=`<commande de test>`, test-path=<chemin des tests>, src-path=<chemin du code>
+  out: fix-proof
+  max: 3
+  max-depth: 2
+  pass: review
+  fail: suspend:review-stuck
+
+stop done
+  event: `<commande de test>` passe et human:dev a approuvé la revue
+
+suspend review-stuck
+  asks: le finding résiste-t-il au cycle TDD, ou faut-il réviser le test ou le contrat ?
+  owner: dev
+  resume: review
+```
+
+**Bornage.** `foreach` exige un `max` entier strictement positif : il borne le nombre d'itérations et de réessais du nœud d'appel, finding par finding. `max-depth` borne la profondeur d'appel — ici `2` autorise l'appel au sous-graphe `tdd-microcycle@1` sans récursion supplémentaire ; `graph_check` refuse une profondeur trop petite ou hors `1..8`. Chaque finding est un appel court : un nœud qui corrigerait tous les findings en un seul appel n'est pas la forme attendue — un appel par finding. Un budget épuisé emprunte l'arête `fail` vers la suspension `review-stuck` ; on ne relance pas indéfiniment.
+
+**Reprise.** Le runner conserve le rapport structuré dans `evidence/<revue>.<essai>.findings.json` et les preuves de chaque appel enfant (suspension préfixée, par exemple `fix.test-design`). Après une suspension, `resume: review` relance la revue sur le diff corrigé : les findings déjà corrigés disparaissent du nouveau rapport, les findings restants ou régressés reviennent avec de nouveaux identifiants d'essai. La reprise repart donc de l'état prouvé, pas d'un compteur en mémoire. Dans `with`, ${finding.<champ>} expose chaque champ du finding et ${finding.location} vaut `fichier:ligne` (ou `fichier` quand `line` est `null`) ; un placeholder inconnu est refusé par `graph_check`. Un rapport sans bloc `findings` reste non structuré et ne fournit aucun finding à parcourir : le bloc absent est accepté, un bloc présent invalide est une erreur explicite.

@@ -7,7 +7,7 @@ description: TDD de Kent Beck — rouge/vert/refactor, Test List, Fake It, Trian
 
 Référence complète : `docs/agent-kit/tdd/` (`01-rules-and-rhythm.md` pour le noyau, `04-patterns.md` pour le catalogue, `05-mastering-and-limits.md` pour les limites).
 
-**Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. C'est la **boucle interne** : l'entrée d'une fonctionnalité — test d'acceptation en langage métier, WALKING SKELETON, critère de fin — appartient à `outside-in-tdd`. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
+**Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. C'est la **boucle interne** : l'entrée d'une fonctionnalité — test d'acceptation en langage métier, WALKING SKELETON, critère de fin — appartient à `outside-in-tdd` ; le raffinement du scénario en **Given-When-Then** appartient à `specification-by-example`. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
 
 **Postulat de lecture** : TDD gère la **peur** en réduisant l'écart entre décision et feedback (p. 10). Ce n'est ni une garantie de correction, ni une procédure de design. Un agent qui applique ces règles sans savoir dire « ce test n'est pas écrivable » contredit le livre.
 
@@ -51,7 +51,7 @@ Ordre recommandé :
 2. **Données évidentes** (Evident Data, p. 101) : l'assertion doit montrer le calcul, pas une constante magique. `100 / 2 * (1 - 0.0015)` plutôt que `49.25`.
 3. **Données minimales** (Test Data, p. 100) : si 1 et 2 n'ont pas de différence conceptuelle, utiliser 1. Ne pas disperser des valeurs sans signification.
 4. **API désirée** : écrire le test comme on voudrait lire l'API, pas comme l'implémentation existante la contraint (p. 17).
-5. **Un seul comportement par test**, nommé par le comportement.
+5. **Un seul comportement par test**, nommé par le comportement, et formulé en **Given-When-Then** : Given le contexte et les valeurs concrètes, When l'action, Then le résultat observable.
 
 Test List avant de commencer (p. 98) : toutes les opérations connues, leur version nulle, et les refactorings prévus. Usage unique : ne pas perdre le fil, ne pas tout traiter d'un coup.
 
@@ -131,7 +131,7 @@ Séquence de refactoring sûre :
 
 ## 9. Checklist de revue d'une suite de tests
 
-- [ ] Chaque test a-t-il un nom qui décrit un comportement observable ?
+- [ ] Chaque test a-t-il un nom qui décrit un comportement observable, et est-il formulé en Given-When-Then (Given contexte, When action, Then résultat observable) ?
 - [ ] Chaque test peut-il échouer pour une raison précise, et échoue-t-il pour cette raison ?
 - [ ] Les tests sont-ils indépendants de l'ordre et de l'état global ?
 - [ ] Les assertions sont-elles spécifiques (`assertEquals` sur la valeur exacte, pas `assertNotNull`) ?
@@ -159,7 +159,7 @@ Séquence de refactoring sûre :
 Quand tu appliques ce skill, montre :
 
 1. **Le test choisi** et pourquoi il est le prochain pas (One Step Test).
-2. **Le test**, avec l'assertion d'abord.
+2. **Le test**, précédé du scénario en Given-When-Then, avec l'assertion d'abord.
 3. **Le rouge** : la raison exacte de l'échec.
 4. **L'implémentation** et la stratégie employée (Fake It / Triangulate / Obvious).
 5. **La duplication restante** et le refactoring qui l'élimine.

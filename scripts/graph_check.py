@@ -114,6 +114,7 @@ KNOWN_NODE = {
     "uses",
     "with",
     "out",
+    "foreach",
     "max-depth",
     "max_cost",
     "max_tokens",
@@ -123,6 +124,22 @@ KNOWN_NODE = {
 }
 REVIEW_KINDS = ("code",)
 GRID_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+FINDING_FIELDS = (
+    "id",
+    "severity",
+    "kind",
+    "title",
+    "file",
+    "line",
+    "symptom",
+    "fix",
+    "rule",
+    "impact",
+    "test",
+    "skill",
+)
+FINDING_PLACEHOLDERS = FINDING_FIELDS + ("location",)
+PLACEHOLDER = re.compile(r"\$\{([^}]+)\}")
 KNOWN_STOP = {"event", "after"}
 KNOWN_SUSPEND = {"asks", "owner", "resume"}
 MAX_DEPTH = 8
@@ -281,15 +298,21 @@ def parse(text: str) -> tuple[dict, list[str]]:
     )
 
 
+def _node_targets(graph: dict, name: str) -> list[str]:
+    """Cibles brutes des arêtes `pass`/`fail` d'un nœud."""
+    data = graph["nodes"][name]
+    return _targets(data.get("pass", "")) + _targets(data.get("fail", ""))
+
+
 def _cycle_nodes(graph: dict) -> list[set[str]]:
     """Composantes fortement connexes qui contiennent une boucle."""
     adjacency = {
-        name: [t for t in _targets(node.get("pass", "")) + _targets(node.get("fail", ""))]
-        for name, node in graph["nodes"].items()
-    }
-    adjacency = {
-        name: [target for target in targets if _resolve(graph, target) == ("node", target)]
-        for name, targets in adjacency.items()
+        name: [
+            target
+            for target in _node_targets(graph, name)
+            if _resolve(graph, target) == ("node", target)
+        ]
+        for name in graph["nodes"]
     }
 
     index: dict[str, int] = {}
@@ -327,19 +350,30 @@ def _cycle_nodes(graph: dict) -> list[set[str]]:
     return cycles
 
 
-def _reachable(graph: dict, start: str) -> set[str]:
-    seen: set[str] = set()
+def _reachability(graph: dict, start: str) -> tuple[set[str], set[str]]:
+    """Nœuds atteignables depuis `start` et arrêts qu'ils peuvent cibler (ou via `after`)."""
+    nodes: set[str] = set()
+    stops: set[str] = set()
     pending = [start]
     while pending:
-        node = pending.pop()
-        if node in seen or node not in graph["nodes"]:
+        name = pending.pop()
+        if name in nodes or name not in graph["nodes"]:
             continue
-        seen.add(node)
-        data = graph["nodes"][node]
-        for target in _targets(data.get("pass", "")) + _targets(data.get("fail", "")):
-            if _resolve(graph, target) == ("node", target):
-                pending.append(target)
-    return seen
+        nodes.add(name)
+        for target in _node_targets(graph, name):
+            resolved = _resolve(graph, target)
+            if resolved is None:
+                continue
+            kind, ident = resolved
+            if kind == "node":
+                pending.append(ident)
+            elif kind == "stop":
+                stops.add(ident)
+    for name, stop in graph["stops"].items():
+        after = stop.get("after")
+        if after and _resolve(graph, after) == ("node", after) and after in nodes:
+            stops.add(name)
+    return nodes, stops
 
 
 def _has_executable(graph: dict, registry: dict | None, seen: set | None = None) -> bool:
@@ -362,6 +396,50 @@ def _node_is_executable(node: dict, registry: dict | None) -> bool:
     if uses and registry and uses in registry:
         return _has_executable(registry[uses], registry, {uses})
     return False
+
+
+def _foreach_placeholder_problems(name: str, with_value: str) -> list[str]:
+    """Refuse les placeholders `${finding.X}` dont X n'est pas un champ connu."""
+    problems: list[str] = []
+    for placeholder in PLACEHOLDER.findall(with_value):
+        if not placeholder.startswith("finding."):
+            continue
+        field = placeholder.removeprefix("finding.")
+        if field in FINDING_PLACEHOLDERS:
+            continue
+        problems.append(
+            f"nœud « {name} » : placeholder « ${{{placeholder}}} » désigne un champ "
+            f"finding inconnu (champs : {', '.join(FINDING_FIELDS)})"
+        )
+    return problems
+
+
+def _foreach_problems(name: str, node: dict, nodes: dict) -> list[str]:
+    """Contraintes du champ « foreach » : réservé aux appels, vers un nœud de revue."""
+    foreach_value = node.get("foreach")
+    if foreach_value is None:
+        return []
+    if not node.get("uses"):
+        return [f"nœud « {name} » : champ « foreach » réservé aux nœuds d'appel"]
+
+    problems: list[str] = []
+    target = nodes.get(foreach_value)
+    if target is None:
+        problems.append(
+            f"nœud « {name} » : « foreach: {foreach_value} » ne désigne aucun nœud"
+        )
+    elif not target.get("review"):
+        problems.append(
+            f"nœud « {name} » : « foreach: {foreach_value} » doit désigner "
+            "un nœud de revue (champ « review »)"
+        )
+    max_value = node.get("max", "")
+    if not (max_value.isdigit() and int(max_value) > 0):
+        problems.append(
+            f"nœud « {name} » : « foreach » exige un « max » entier strictement positif"
+        )
+    problems.extend(_foreach_placeholder_problems(name, node.get("with", "")))
+    return problems
 
 
 def _depth(key: tuple[str, int], registry: dict, seen: set | None = None) -> int:
@@ -594,6 +672,8 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
             elif gate:
                 problems.append(f"nœud « {name} » : gate « {gate} » inconnue (auto | human:rôle)")
 
+        problems.extend(_foreach_problems(name, node, nodes))
+
         for field in ("pass", "fail"):
             for target in _targets(node.get(field, "")):
                 if _resolve(graph, target) is None:
@@ -659,9 +739,11 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
             )
 
     if start and nodes:
-        reachable = _reachable(graph, start)
+        reachable, reachable_stops = _reachability(graph, start)
         for name in sorted(set(nodes) - reachable):
             problems.append(f"nœud « {name} » : inatteignable depuis « {start} »")
+        for name in sorted(set(stops) - reachable_stops):
+            problems.append(f"arrêt « {name} » : inatteignable depuis « {start} »")
 
     return problems
 

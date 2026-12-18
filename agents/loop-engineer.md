@@ -99,6 +99,7 @@ Ce que le graphe vérifie :
 5. Le sous-graphe a **exactement un `stop`**, au moins une porte exécutable, et une `version`.
 6. `max-depth` borne la profondeur ; un cycle d'appels est refusé (v1).
 7. L'hôte préfixe les suspensions de l'enfant (`s3.test-design`), mappe l'échec de l'enfant sur `fail`, et conserve l'histoire de l'enfant comme preuve.
+8. `foreach: <revue>` réserve au nœud d'appel la boucle sur les findings d'un nœud `review: code` : un appel par finding, `max` entier strictement positif, `${finding.<champ>}` et `${finding.location}` connus dans `with` ; un placeholder inconnu est refusé.
 
 ### Ce que le graphe ne prouve pas
 

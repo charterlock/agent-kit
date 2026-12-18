@@ -6,7 +6,7 @@ outputs: test, red, green, files
 start: red
 
 node red
-  does: écrire le test de ${scenario}, le voir échouer sur une assertion, ne toucher que ${test-path}
+  does: écrire le test de ${scenario} formulé en Given-When-Then (Given contexte, When action, Then résultat observable), le voir échouer sur une assertion, ne toucher que ${test-path}
   agent: true
   check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `if test -f ".agentkit/tdd/src.sha256"; then test "$(git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/src.sha256")"; else test -z "$(git status --porcelain -- "${src-path}" | grep -v ' ${test-path}')"; fi` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/${scenario}.sha256"`
   gate: auto

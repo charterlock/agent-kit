@@ -149,6 +149,22 @@ class TestStops(unittest.TestCase):
         )
         self.assertTrue(any("commande backtickée" in p for p in found), found)
 
+    def test_f1_unreachable_stop_is_refused(self) -> None:
+        text = VALID.replace(
+            "stop done\n",
+            "stop orphan\n  event: `pytest` passe\n\nstop done\n",
+            1,
+        )
+        self.assertNotEqual(VALID, text)
+        found = problems(text)
+        self.assertTrue(
+            any(
+                "inatteignable" in p and "arrêt" in p and "orphan" in p
+                for p in found
+            ),
+            found,
+        )
+
 
 class TestSuspends(unittest.TestCase):
     def test_asks_must_be_a_question(self) -> None:
@@ -492,3 +508,183 @@ class TestReviewNode(unittest.TestCase):
                 text = CALLER.replace("  uses: micro@1\n", "  uses: micro@1\n" + extra, 1)
                 found = graph_check.check_text(text, micro_registry())
                 self.assertTrue(any("nœud d'appel" in p for p in found), found)
+
+
+FOREACH_REVIEW = """\
+```graph
+graph: foreach-review
+cap: rejouer une correction par finding issu d'une revue outillée
+start: fix
+
+node fix
+  uses: micro@1
+  foreach: review
+  with: scenario=${finding.id}, test-command=`pytest -q`
+  out: proof
+  max: 3
+  max-depth: 2
+  pass: review
+  fail: review
+
+node review
+  does: relire le diff et produire les findings structurés
+  review: code
+  grid: clean-code
+  check: none
+  gate: human:dev
+  sees: le diff et les findings classés par sévérité
+  pass: stop:done
+  fail: stop:done
+
+stop done
+  event: `pytest -q` passe et human:dev a approuvé
+```
+"""
+
+
+class TestForeach(unittest.TestCase):
+    """Un nœud d'appel peut itérer sur les findings d'un nœud de revue."""
+
+    def test_k1_foreach_call_on_review_node_is_accepted(self) -> None:
+        found = graph_check.check_text(FOREACH_REVIEW, micro_registry())
+        self.assertEqual([], found)
+
+    def test_f3_finding_location_placeholder_is_accepted(self) -> None:
+        text = FOREACH_REVIEW.replace(
+            "scenario=${finding.id}", "scenario=${finding.location}", 1
+        )
+        self.assertNotEqual(FOREACH_REVIEW, text)
+        found = graph_check.check_text(text, micro_registry())
+        self.assertEqual([], found)
+
+    def test_f3_every_documented_finding_placeholder_is_accepted(self) -> None:
+        documented = (
+            "id",
+            "severity",
+            "kind",
+            "title",
+            "file",
+            "line",
+            "symptom",
+            "fix",
+            "rule",
+            "impact",
+            "test",
+            "skill",
+            "location",
+        )
+        self.assertEqual(documented, graph_check.FINDING_PLACEHOLDERS)
+        for field in documented:
+            with self.subTest(field=field):
+                placeholder = f"${{finding.{field}}}"
+                text = FOREACH_REVIEW.replace(
+                    "scenario=${finding.id}", f"scenario={placeholder}", 1
+                )
+                self.assertIn(f"scenario={placeholder}", text)
+                found = graph_check.check_text(text, micro_registry())
+                self.assertEqual([], found)
+
+    def test_f4_unknown_field_message_lists_only_contract_fields(self) -> None:
+        text = FOREACH_REVIEW.replace(
+            "scenario=${finding.id}", "scenario=${finding.inconnu}", 1
+        )
+        found = graph_check.check_text(text, micro_registry())
+        unknown = [problem for problem in found if "finding" in problem]
+        self.assertEqual(1, len(unknown), found)
+        declared = unknown[0].split("champs : ", 1)[1].rstrip(")")
+        self.assertEqual(list(graph_check.FINDING_FIELDS), declared.split(", "))
+        self.assertNotIn("location", graph_check.FINDING_FIELDS)
+
+    def test_f2_empty_foreach_on_non_call_node_is_refused(self) -> None:
+        text = VALID.replace(
+            "  does: relire le diff\n",
+            "  does: relire le diff\n  foreach:\n",
+            1,
+        )
+        self.assertNotEqual(VALID, text)
+        found = problems(text)
+        self.assertTrue(
+            any("foreach" in p.lower() and "appel" in p.lower() for p in found),
+            found,
+        )
+
+    def test_k2_foreach_invalid_forms_are_refused(self) -> None:
+        cases = (
+            (
+                "foreach sans uses",
+                FOREACH_REVIEW.replace(
+                    "  review: code\n", "  foreach: review\n  review: code\n", 1
+                ),
+                ("foreach", "appel"),
+            ),
+            (
+                "foreach vers un nœud inexistant",
+                FOREACH_REVIEW.replace("  foreach: review\n", "  foreach: ghost\n", 1),
+                ("foreach", "ne désigne aucun nœud"),
+            ),
+            (
+                "foreach vers un nœud sans review",
+                FOREACH_REVIEW.replace("  foreach: review\n", "  foreach: fix\n", 1),
+                ("foreach", "revue"),
+            ),
+            (
+                "foreach sans max",
+                FOREACH_REVIEW.replace("  max: 3\n", "", 1),
+                ("foreach", "max", "positif"),
+            ),
+            (
+                "foreach avec max zéro",
+                FOREACH_REVIEW.replace("  max: 3\n", "  max: 0\n", 1),
+                ("foreach", "max", "positif"),
+            ),
+            (
+                "placeholder finding inconnu",
+                FOREACH_REVIEW.replace(
+                    "scenario=${finding.id}", "scenario=${finding.inconnu}", 1
+                ),
+                ("finding", "inconnu"),
+            ),
+        )
+        for label, text, expected in cases:
+            with self.subTest(case=label):
+                self.assertNotEqual(FOREACH_REVIEW, text, label)
+                found = graph_check.check_text(text, micro_registry())
+                self.assertTrue(
+                    any(all(word in p.lower() for word in expected) for p in found),
+                    f"{label} : {found}",
+                )
+
+
+class TestGwtMethodContract(unittest.TestCase):
+    """La méthode TDD grave le format Given-When-Then et le skill specification-by-example."""
+
+    def test_k3_gwt_method_contract_is_declared(self) -> None:
+        required_gwt = (
+            "agents/tdd-worker.md",
+            "skills/tdd-by-example/SKILL.md",
+            "docs/agent-kit/graphs/tdd-microcycle.graph",
+            "docs/agent-kit/graphs.md",
+            "docs/agent-kit/review-findings.md",
+            "agents/code-reviewer.md",
+        )
+        for rel in required_gwt:
+            with self.subTest(file=rel):
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                self.assertIn("Given-When-Then", text, rel)
+
+        for rel in (
+            "agents/tdd-worker.md",
+            "agents/tdd-pair.md",
+            "skills/tdd-by-example/SKILL.md",
+        ):
+            with self.subTest(file=rel, term="specification-by-example"):
+                text = (ROOT / rel).read_text(encoding="utf-8")
+                self.assertIn("specification-by-example", text, rel)
+
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        row = next(
+            (line for line in readme.splitlines() if line.startswith("| `tdd-worker` |")),
+            "",
+        )
+        self.assertNotEqual("", row, "ligne tdd-worker absente de README.md")
+        self.assertIn("specification-by-example", row)

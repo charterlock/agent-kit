@@ -1,6 +1,6 @@
 # Scénarios exécutables — le contrat du kit
 
-Un scénario n'est pas exécutable parce qu'il est écrit en `Étant donné / Quand / Alors`.
+Un scénario n'est pas exécutable parce qu'il est écrit en Given-When-Then (en Gherkin : `Étant donné / Quand / Alors`).
 Il l'est quand un **runner** le lance et rend une sortie verte. Le kit ne livre aucun
 runner et n'impose aucun framework : il définit la **liaison** entre la US et le test, et
 `/verify-us` vérifie que cette liaison existe et qu'elle est verte.

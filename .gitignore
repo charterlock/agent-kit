@@ -14,3 +14,6 @@ _refs/
 
 # Config OpenCode locale du mainteneur (MCP globaux coupés pour ce dépôt)
 /opencode.jsonc
+
+# État local du runner (verrous TDD, preuves, findings des revues)
+.agentkit/

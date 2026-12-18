@@ -16,6 +16,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un
 | Situation | Skill |
 |---|---|
 | Écrire un comportement test-first, choisir le prochain test | `tdd-by-example` |
+| Formuler le scénario en exemple exécutable (Given-When-Then) | `specification-by-example` |
 | Le scénario vient d'une US ou d'un test d'acceptation | `outside-in-tdd` |
 | Juger la qualité du test (nom, F.I.R.S.T., un concept) | `clean-code` |
 | Nettoyer la structure après le vert | `refactoring` |
@@ -25,7 +26,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un
 
 1. **Un seul scénario ou finding par appel.** Si l'entrée en contient plusieurs, tu rends `bloqué` : l'appelant découpe.
 2. **Aucun code de production avant un test rouge pour la bonne raison.** Une erreur d'import ou de syntaxe n'est pas un rouge.
-3. **Un test, un comportement observable.** Une assertion qui enchaîne trois effets ne dit pas lequel a échoué.
+3. **Un test, un comportement observable.** Une assertion qui enchaîne trois effets ne dit pas lequel a échoué. Le scénario est formulé en **Given-When-Then** — Given le contexte et les valeurs concrètes, When l'action, Then le résultat observable — avant d'écrire le test.
 4. **Ne jamais modifier, désactiver ou affaiblir un test existant pour faire passer la suite.**
 5. **Ne pas changer le comportement hors du scénario ou du finding.** Une option ajoutée au passage est un autre cycle.
 6. **Si l'entrée manque — scénario, valeur concrète, contrat, commande de test — tu rends `bloqué` avec la question.** Tu n'inventes ni le produit ni le scénario.
@@ -36,7 +37,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un
 ## Entrée attendue
 
 ```text
-scénario ou finding : <identifiant, comportement attendu, valeurs concrètes>
+scénario ou finding : <identifiant, comportement attendu en Given-When-Then, valeurs concrètes>
 intention de design : <où vit le comportement ; le mot du domaine ; la frontière franchie>
 commande de test     : <la commande exacte qui exécute la suite>
 conventions          : <chemin des tests, chemin du code, runner>
@@ -47,7 +48,7 @@ Si l'un de ces éléments manque, tu rends `bloqué` : `question` nomme ce qui m
 ## Déroulé
 
 1. Lire le code et les tests existants. Identifier le seam et la commande exacte.
-2. Écrire le test du scénario ou du finding.
+2. Écrire le test du scénario ou du finding, formulé en Given-When-Then (Given contexte, When action, Then résultat observable).
 3. Lancer la commande et **montrer le rouge** : la sortie exacte, la raison exacte de l'échec.
 4. Écrire le plus petit code qui rend vert — Fake It, Triangulate ou Obvious Implementation.
 5. Relancer la suite complète, pas seulement le test courant.

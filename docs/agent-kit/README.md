@@ -103,7 +103,7 @@ Six exemples suivent le même fil produit — la clôture mensuelle d'un cabinet
 
 Ce sont des **instances, pas des gabarits** : le gabarit vit dans la commande qui produit l'artefact. Les noms, montants et validations sont fictifs, et aucun exemple n'ajoute une règle. Si un exemple contredit un skill, c'est le skill qui fait foi.
 
-Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve. Le contrat qui relie une frontière à sa preuve est dans [Frontières de code](boundaries.md) : quatre preuves, une baseline, une porte `design-gate`.
+Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve. Le contrat qui relie une frontière à sa preuve est dans [Frontières de code](boundaries.md) : quatre preuves, une baseline, une porte `design-gate`. Le contrat du bloc `findings` JSON v1 en fin de rapport du `code-reviewer` est dans [Findings de revue](review-findings.md) : le runner range un bloc valide dans `evidence/<revue>.<essai>.findings.json`, et `foreach` itère sur ces findings avec `${finding.<champ>}` et `${finding.location}` ; la boucle revue → corrections bornée par `max` et `max-depth` est décrite dans [les graphes réutilisables](graphs.md), section 3.
 
 ## Les livres
 

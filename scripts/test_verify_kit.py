@@ -13,6 +13,7 @@ import io
 import json
 import re
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -23,6 +24,8 @@ SCRIPT = Path(__file__).with_name("verify-kit.py")
 _spec = importlib.util.spec_from_file_location("verify_kit", SCRIPT)
 verify_kit = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(verify_kit)
+sys.path.insert(0, str(SCRIPT.parent))
+import graph_check  # noqa: E402
 
 DESCRIPTION = "Description assez longue pour déclencher le skill correctement."
 BOOK_PAGE_COUNT = 100
@@ -756,6 +759,106 @@ class TestAcceptedKit(KitFixture):
 
         self.assertIn("## Licence", readme)
         self.assertIn("CC BY-SA 4.0", readme)
+
+
+class TestReviewFindingsContract(unittest.TestCase):
+    """Le contrat JSON des findings est déclaré par la doc et par l'agent relecteur."""
+
+    FIELDS = (
+        "id",
+        "severity",
+        "kind",
+        "title",
+        "file",
+        "line",
+        "symptom",
+        "fix",
+        "rule",
+        "impact",
+        "test",
+        "skill",
+    )
+    SEVERITIES = ("blocking", "major", "minor", "nit")
+    KINDS = ("behavior", "structure", "nit")
+
+    def setUp(self) -> None:
+        self.doc = (
+            verify_kit.ROOT / verify_kit.DOCS_ROOT / "review-findings.md"
+        ).read_text(encoding="utf-8")
+        self.agent = (
+            verify_kit.ROOT / verify_kit.AGENTS_ROOT / "code-reviewer.md"
+        ).read_text(encoding="utf-8")
+
+    def test_the_finding_fields_match_the_graph_check_contract(self) -> None:
+        self.assertEqual(graph_check.FINDING_FIELDS, self.FIELDS)
+
+    def test_the_doc_declares_the_stable_v1_contract(self) -> None:
+        for marker in (
+            "schema_version",
+            "artifact",
+            "grid",
+            "findings",
+            "evidence/<revue>.<essai>.findings.json",
+            "${finding.<champ>}",
+            "${finding.location}",
+            "bloc absent",
+            "invalide",
+        ):
+            self.assertIn(marker, self.doc, f"review-findings.md : « {marker} » absent")
+        for field in self.FIELDS:
+            self.assertIn(f"`{field}`", self.doc, f"review-findings.md : champ « {field} » absent")
+        for value in self.SEVERITIES + self.KINDS:
+            self.assertIn(f"`{value}`", self.doc, f"review-findings.md : valeur « {value} » absente")
+
+    def test_the_code_reviewer_requires_the_findings_block(self) -> None:
+        for marker in (
+            "review-findings.md",
+            "```findings",
+            "schema_version",
+            "artifact",
+            "grid",
+            "evidence/<revue>.<essai>.findings.json",
+            "${finding.<champ>}",
+            "${finding.location}",
+        ):
+            self.assertIn(marker, self.agent, f"code-reviewer.md : « {marker} » absent")
+        for field in self.FIELDS:
+            self.assertIn(f"`{field}`", self.agent, f"code-reviewer.md : champ « {field} » absent")
+        for value in self.SEVERITIES + self.KINDS:
+            self.assertIn(value, self.agent, f"code-reviewer.md : valeur « {value} » absente")
+        self.assertLessEqual(
+            len((verify_kit.ROOT / verify_kit.AGENTS_ROOT / "code-reviewer.md").read_bytes()),
+            verify_kit.MAX_AGENT_BYTES,
+        )
+
+    def test_the_documented_examples_are_valid_v1_payloads(self) -> None:
+        blocks = re.findall(r"^```findings\r?\n(.*?)\r?\n```$", self.doc, re.M | re.S)
+        self.assertTrue(blocks, "review-findings.md : aucun exemple findings")
+        saw_finding = False
+        required = ("id", "severity", "kind", "title", "file", "line", "symptom", "fix")
+        for block in blocks:
+            payload = json.loads(block)
+            self.assertEqual(1, payload["schema_version"])
+            self.assertIsInstance(payload["artifact"], str)
+            self.assertTrue(payload["artifact"])
+            self.assertIsInstance(payload["grid"], str)
+            self.assertTrue(payload["grid"])
+            self.assertIsInstance(payload["findings"], list)
+            ids: set[str] = set()
+            for finding in payload["findings"]:
+                saw_finding = True
+                for field in required:
+                    self.assertIn(field, finding)
+                self.assertNotIn(finding["id"], ids)
+                ids.add(finding["id"])
+                self.assertIn(finding["severity"], self.SEVERITIES)
+                self.assertIn(finding["kind"], self.KINDS)
+                line = finding["line"]
+                self.assertTrue(
+                    line is None
+                    or (isinstance(line, int) and line >= 1 and not isinstance(line, bool))
+                )
+        self.assertTrue(saw_finding, "review-findings.md : exemple sans finding")
 
 
 class TestReadmeContract(unittest.TestCase):

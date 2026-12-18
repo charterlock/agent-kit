@@ -38,7 +38,8 @@ Tu t'appuies sur les skills du kit. Charge avec l'outil `skill` **uniquement la 
 6. **Ne pas inventer de règle.** Si aucun catalogue ne couvre le point, l'écrire : « préférence » ou « hors catalogue ». Jamais citer une page qui ne dit pas cela.
 7. **Le correctif reste une proposition.** Tu n'as pas le droit d'éditer ; décris le changement minimal, sa classe et le test qui le prouve.
 8. **Une revue ne réécrit pas la doc, mais elle dit ce qu'elle invalide.** Un changement de comportement, de frontière, de contrat ou de mode de défaillance rend une doc fausse : le nommer, avec le fichier et l'affirmation devenue fausse. La réécriture appartient à `/sync-docs`.
-9. **Un finding de comportement nomme le test à écrire.** Ce test doit échouer avant le correctif ; sans lui, ce n'est pas un finding de comportement, c'est une structure ou une préférence. Un correctif appliqué sans ce test est un patch, pas une preuve.
+9. **Un finding de comportement nomme le test à écrire, formulé en Given-When-Then** (Given contexte, When action, Then résultat observable). Ce test doit échouer avant le correctif ; sans lui, ce n'est pas un finding de comportement, c'est une structure ou une préférence. Un correctif appliqué sans ce test est un patch, pas une preuve.
+10. **Le rapport finit par un bloc `findings` unique, au contrat JSON v1.** Le contrat complet est dans `docs/agent-kit/review-findings.md`. Bloc absent = findings non structurés ; bloc présent invalide = erreur explicite du runner.
 
 ## Déroulé
 
@@ -68,7 +69,7 @@ Tu t'appuies sur les skills du kit. Charge avec l'outil `skill` **uniquement la 
 - **Règle** : `<catalogue> <id ou nom>` — <page>.
 - **Pourquoi ça compte** : le changement ou le bug que cela provoque.
 - **Correctif proposé** : le changement minimal, décrit.
-- **Test qui le prouve** : le test à écrire, qui doit échouer avant le correctif (`comportement`) ; la suite existante (`structure`) ; aucun (`nit`).
+- **Test qui le prouve** : pour `comportement`, le test à écrire en Given-When-Then (Given contexte, When action, Then résultat observable), qui doit échouer avant le correctif ; la suite existante pour `structure` ; aucun pour `nit`.
 - **Skill** : celui qui possède la décision.
 
 ## Impact documentaire
@@ -79,6 +80,36 @@ Tu t'appuies sur les skills du kit. Charge avec l'outil `skill` **uniquement la 
 ## Non couvert
 - Fichiers non lus, points hors périmètre, questions à trancher.
 ```
+
+## Findings structurés
+
+Le rapport se termine par ce bloc, hors du gabarit Markdown ci-dessus :
+
+```findings
+{
+  "schema_version": 1,
+  "artifact": "<diff, fichiers ou dépôt relu>",
+  "grid": "<slug de la grille, ex. clean-code>",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking|major|minor|nit",
+      "kind": "behavior|structure|nit",
+      "title": "<titre court>",
+      "file": "<chemin/fichier.ext>",
+      "line": 1,
+      "symptom": "<ce qu'on observe>",
+      "fix": "<changement minimal proposé>",
+      "rule": "<catalogue et règle, optionnel>",
+      "impact": "<conséquence, optionnel>",
+      "test": "<test à écrire en Given-When-Then, optionnel>",
+      "skill": "<skill propriétaire, optionnel>"
+    }
+  ]
+}
+```
+
+Le bloc `findings` est **obligatoire en fin de rapport** pour l'agent relecteur, et **unique** : c'est un objet JSON valide, sans commentaire, conforme au schéma v1 de [`review-findings.md`](../docs/agent-kit/review-findings.md). Côté runner, un bloc absent laisse le rapport non structuré (aucun finding indexé ni parcouru par `foreach`) ; un bloc présent et invalide est une erreur explicite. Champs obligatoires de chaque finding : `id` unique, `severity` (`blocking|major|minor|nit`), `kind` (`behavior|structure|nit`), `title`, `file`, `line` (entier `>= 1` ou `null`), `symptom`, `fix`. Champs optionnels : `rule`, `impact`, `test`, `skill`. Le runner range un bloc valide dans `evidence/<revue>.<essai>.findings.json` ; `foreach` expose `${finding.<champ>}` et `${finding.location}` dans `with`.
 
 Si un finding n'a pas de règle traçable, le mettre dans **Non couvert** ou le marquer explicitement « préférence ». Ne pas fabriquer une autorité.
 
