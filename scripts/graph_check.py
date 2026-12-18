@@ -22,12 +22,18 @@ Le format est un bloc Markdown :
     inputs: a, b
     outputs: resultat
     start: premier-noeud
+    max_cost: 5                          # optionnel : budget du run, en USD
+    max_tokens: 200000                   # optionnel : budget du run, en tokens
+    max_time: 1800                       # optionnel : budget du run, en secondes
 
     node premier-noeud
       does: ce que fait le nœud
       check: `commande` | none
       gate: auto | human:role
       agent: true                          # optionnel : un agent exécute le nœud avant la porte
+      max_cost: 1.50                       # optionnel : budget du nœud, en USD
+      max_tokens: 50000                    # optionnel : budget du nœud, en tokens
+      max_time: 300                        # optionnel : budget du nœud, en secondes
       sees: ce que l'humain regarde        # requis si gate est human:
       max: 10                              # requis dans une boucle
       pass: noeud-suivant
@@ -65,14 +71,15 @@ Code de sortie : 0 si tous les blocs sont conformes, 1 sinon.
 from __future__ import annotations
 
 import argparse
+import math
 import re
 import sys
 from pathlib import Path
 
 BLOCK = re.compile(r"```graph\n(.*?)```", re.S)
 HEADER = re.compile(r"^(node|stop|suspend)\s+([A-Za-z0-9_.-]+)\s*$")
-TOP = re.compile(r"^([a-z][a-z-]*):\s*(.*)$")
-FIELD = re.compile(r"^ {2}([a-z][a-z-]*):\s*(.*)$")
+TOP = re.compile(r"^([a-z][a-z_-]*):\s*(.*)$")
+FIELD = re.compile(r"^ {2}([a-z][a-z_-]*):\s*(.*)$")
 TARGET = re.compile(r"^(?:(stop|suspend):)?([A-Za-z0-9_.-]+)$")
 COMMAND = re.compile(r"`([^`]+)`")
 USES = re.compile(r"^([a-z0-9][a-z0-9-]*)@(\d+)$")
@@ -83,7 +90,18 @@ REQUIRED_NODE_FIELDS = ("does", "check", "gate", "pass", "fail")
 CALL_NODE_FIELDS = ("uses", "pass", "fail")
 STOP_FIELDS = ("event",)
 SUSPEND_FIELDS = ("asks", "owner", "resume")
-KNOWN_HEADER = {"graph", "cap", "start", "version", "inputs", "outputs"}
+BUDGET_FIELDS = ("max_cost", "max_tokens", "max_time")
+KNOWN_HEADER = {
+    "graph",
+    "cap",
+    "start",
+    "version",
+    "inputs",
+    "outputs",
+    "max_cost",
+    "max_tokens",
+    "max_time",
+}
 KNOWN_NODE = {
     "does",
     "check",
@@ -97,6 +115,9 @@ KNOWN_NODE = {
     "with",
     "out",
     "max-depth",
+    "max_cost",
+    "max_tokens",
+    "max_time",
 }
 KNOWN_STOP = {"event", "after"}
 KNOWN_SUSPEND = {"asks", "owner", "resume"}
@@ -181,6 +202,21 @@ def _parse_uses(value: str) -> tuple[str, int] | None:
     if not match:
         return None
     return match.group(1), int(match.group(2))
+
+
+def _budget_problem(owner: str, field: str, value: str) -> str | None:
+    """`max_cost`/`max_time` : nombre > 0 ; `max_tokens` : entier > 0."""
+    if field == "max_tokens":
+        if value.isdigit() and int(value) > 0:
+            return None
+        return f"{owner} : « {field}: {value} » doit être un entier strictement positif"
+    try:
+        number = float(value)
+    except ValueError:
+        number = float("nan")
+    if not math.isfinite(number) or number <= 0:
+        return f"{owner} : « {field}: {value} » doit être un nombre strictement positif"
+    return None
 
 
 def parse(text: str) -> tuple[dict, list[str]]:
@@ -387,6 +423,12 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
     if version is not None and not version.isdigit():
         problems.append(f"en-tête : « version: {version} » n'est pas un entier")
 
+    for field in BUDGET_FIELDS:
+        if field in header:
+            problem = _budget_problem("en-tête", field, header.get(field, ""))
+            if problem:
+                problems.append(problem)
+
     inputs = _parse_list(header.get("inputs", ""))
     outputs = _parse_list(header.get("outputs", ""))
     for label, names in (("inputs", inputs), ("outputs", outputs)):
@@ -428,6 +470,13 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
                     problems.append(
                         f"nœud « {name} » : un nœud d'appel n'a pas de porte propre "
                         f"(champ « {forbidden} » interdit ; la porte est celle du sous-graphe)"
+                    )
+            for field in BUDGET_FIELDS:
+                if node.get(field):
+                    problems.append(
+                        f"nœud « {name} » : un nœud d'appel n'a pas de budget propre "
+                        f"(champ « {field} » interdit ; le budget se déclare à l'en-tête "
+                        "ou sur un nœud exécuté)"
                     )
             key = _parse_uses(uses)
             if key is None:
@@ -516,6 +565,12 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
         max_value = node.get("max")
         if max_value is not None and not max_value.isdigit():
             problems.append(f"nœud « {name} » : « max: {max_value} » n'est pas un entier")
+
+        for field in BUDGET_FIELDS:
+            if field in node:
+                problem = _budget_problem(f"nœud « {name} »", field, node.get(field, ""))
+                if problem:
+                    problems.append(problem)
 
     for name, stop in stops.items():
         for field in sorted(set(stop) - KNOWN_STOP):

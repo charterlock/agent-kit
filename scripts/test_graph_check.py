@@ -87,6 +87,41 @@ class TestNodes(unittest.TestCase):
         found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: oui\n  gate: auto")
         self.assertTrue(any("doit valoir « true »" in p for p in found), found)
 
+    def test_budgets_on_a_node_are_accepted(self) -> None:
+        found = variant(
+            "  max: 3\n",
+            "  max: 3\n  max_cost: 0.50\n  max_tokens: 10000\n  max_time: 120\n",
+        )
+        self.assertEqual([], found)
+
+    def test_budgets_in_the_header_are_accepted(self) -> None:
+        found = variant(
+            "cap: livrer une tranche de bout en bout\n",
+            "cap: livrer une tranche de bout en bout\n"
+            "max_cost: 2\nmax_tokens: 50000\nmax_time: 900.5\n",
+        )
+        self.assertEqual([], found)
+
+    def test_budget_values_must_be_strictly_positive_numbers(self) -> None:
+        cases = (
+            ("  max: 3\n", "  max: 3\n  max_tokens: beaucoup\n", "max_tokens"),
+            ("  max: 3\n", "  max: 3\n  max_tokens: 0\n", "max_tokens"),
+            ("  max: 3\n", "  max: 3\n  max_cost: -1\n", "max_cost"),
+            ("  max: 3\n", "  max: 3\n  max_cost: cher\n", "max_cost"),
+            ("  max: 3\n", "  max: 3\n  max_time: 0\n", "max_time"),
+        )
+        for before, after, field in cases:
+            with self.subTest(field=field, after=after):
+                found = variant(before, after)
+                self.assertTrue(any(field in p and "positif" in p for p in found), found)
+
+    def test_header_budget_values_must_be_strictly_positive_numbers(self) -> None:
+        found = variant(
+            "cap: livrer une tranche de bout en bout\n",
+            "cap: livrer une tranche de bout en bout\nmax_tokens: -5\n",
+        )
+        self.assertTrue(any("max_tokens" in p and "positif" in p for p in found), found)
+
     def test_unknown_gate_is_refused(self) -> None:
         found = variant("  gate: human:dev", "  gate: model")
         self.assertTrue(any("inconnue" in p for p in found), found)
@@ -349,3 +384,8 @@ class TestComposition(unittest.TestCase):
         text = CALLER.replace("  fail: stop:done\n", "")
         found = graph_check.check_text(text, micro_registry())
         self.assertTrue(any("champ « fail » absent" in p for p in found), found)
+
+    def test_a_call_node_cannot_declare_its_own_budget(self) -> None:
+        text = CALLER.replace("  max: 2\n", "  max: 2\n  max_tokens: 1000\n")
+        found = graph_check.check_text(text, micro_registry())
+        self.assertTrue(any("budget propre" in p for p in found), found)

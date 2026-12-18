@@ -68,6 +68,10 @@ node reproduce
 
 node fix
   does: écrire le correctif le plus petit qui fait passer le test
+  agent: true
+  max_cost: 0.50
+  max_tokens: 40000
+  max_time: 180
   check: `pytest tests/billing`
   gate: auto
   max: 5
@@ -99,6 +103,7 @@ suspend no-repro
 | `sees` | ce que l'humain inspecte | `gate: human:rôle` sans `sees` |
 | `gate` | qui décide de continuer : `auto` ou `human:rôle` | valeur inconnue |
 | `agent` | `true` : un agent exécute le `does` avant que la porte ne soit évaluée | autre valeur que `true` ; interdit sur un nœud d'appel |
+| `max_cost` / `max_tokens` / `max_time` | plafonds d'usage d'un agent : coût en USD, tokens (entrée, sortie, raisonnement, cache) et temps en secondes ; déclarables sur un nœud ou dans l'en-tête (budget du run) | valeur non strictement positive ; budget sur un nœud d'appel |
 | `max` | la borne d'itérations | boucle sans `max` |
 | `pass` / `fail` | l'arête selon le résultat | cible inexistante |
 | `stop.event` | l'événement d'arrêt | jugement au lieu d'une commande ou d'un `human:` |
