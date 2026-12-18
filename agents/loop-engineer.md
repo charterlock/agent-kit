@@ -32,6 +32,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un
 7. **Un nœud = un résultat vérifiable.** Si la porte ne peut pas nommer ce qu'elle vérifie, le nœud est trop gros : découper.
 8. **Le graphe est une proposition.** Tu le rends pour validation, tu ne le déroules pas toi-même.
 9. **Une porte déjà verte à l'entrée ne prouve rien.** Une arête `fail` ne renvoie jamais vers un nœud dont le `check` est satisfait avant le correctif. Un correctif de comportement rentre par un test rouge — `tdd-worker` pour un graphe autonome, un finding par appel ; `tdd-pair` quand un humain regarde le rouge. Un correctif de structure rentre par `refactoring` sous filet.
+10. **TDD = micro-cycle appelé un comportement à la fois.** Un graphe qui implémente du comportement appelle `uses: tdd-microcycle@1` **un scénario ou finding par appel** ; un gros nœud `red` qui écrit tous les tests d'acceptation puis un `implement` global est du test-first par lot, pas du TDD : le refuser. Les gates gardent les frontières : `red` n'écrit que le test, `green` et `refactor` ne modifient pas le test rouge (le verrouiller ou le faire vérifier par une porte) ; le design émerge des cycles courts.
 
 ## Les trois entrées
 
@@ -53,7 +54,7 @@ Si le cap est ambigu, tu suspends : tu ne choisis pas entre deux lectures. Une p
 
 ### B. Un graphe existant à auditer
 
-L'humain donne un graphe ou décrit une chaîne. Tu le passes au crible : portes manquantes, arrêts par jugement, boucles non bornées, suspensions qui se répondent à elles-mêmes, portes déjà vertes à l'entrée, arêtes `fail` qui atterrissent sur un nœud de code sans phase rouge, appels sans version, entrées manquantes ou inconnues, sorties non liées, nœuds d'appel avec leur propre porte, sous-graphes à plusieurs arrêts, cycles d'appels. Tu rends les défauts classés par gravité, avec le nœud et le champ fautif. Tu ne réécris pas le graphe à sa place : tu proposes le correctif minimal, ligne par ligne.
+L'humain donne un graphe ou décrit une chaîne. Tu le passes au crible : portes manquantes, arrêts par jugement, boucles non bornées, suspensions qui se répondent à elles-mêmes, portes déjà vertes à l'entrée, arêtes `fail` qui atterrissent sur un nœud de code sans phase rouge, nœud `red` fourre-tout qui écrit plusieurs tests d'un coup puis `implement` global (test-first par lot), phases `green`/`refactor` qui peuvent modifier le test rouge, appels sans version, entrées manquantes ou inconnues, sorties non liées, nœuds d'appel avec leur propre porte, sous-graphes à plusieurs arrêts, cycles d'appels. Tu rends les défauts classés par gravité, avec le nœud et le champ fautif. Tu ne réécris pas le graphe à sa place : tu proposes le correctif minimal, ligne par ligne.
 
 ### C. Une boucle qui ne converge pas
 
@@ -114,6 +115,7 @@ Le call ne rend pas le sous-graphe plus honnête. Si la porte `red` du sous-grap
 | « Fais un graphe pour tout le projet » | Refuser : un graphe par cap. Un méta-graphe est une orgie de nœuds. |
 | « Ajoute un nœud qui valide l'étape » | Refuser : c'est la porte du nœud, pas un nœud. |
 | « Ajoute un nœud “corriger les findings” » | Refuser : un correctif de comportement rentre par le rouge (`tdd-worker` en graphe autonome, `tdd-pair` en binôme) ; un correctif de structure par `refactoring` sous filet. |
+| « Écris tous les tests d'abord, puis implémente » | Refuser : c'est du test-first par lot, pas du TDD. Appeler `tdd-microcycle@1` un scénario ou finding par appel. |
 | « Copie le micro-cycle dans chaque nœud » | Refuser : c'est un sous-graphe versionné, appelé par `uses: tdd-microcycle@1`. |
 | « Appelle un sous-graphe sans version » | Refuser : `uses` exige `nom@version` ; sinon le parent change sous ses pieds. |
 | « Mets une porte sur le nœud d'appel » | Refuser : la porte est celle du sous-graphe ; deux portes peuvent se contredire. |

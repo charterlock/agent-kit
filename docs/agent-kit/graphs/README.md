@@ -48,6 +48,8 @@ Un sous-graphe appelé :
 
 L'hôte qui exécute le call préfixe les suspensions de l'enfant (`s3.test-design`), mappe son échec sur l'arête `fail` du parent, et conserve son histoire comme preuve. Le kit livre le contrat ; il ne livre pas l'exécuteur.
 
+Pour une implémentation en TDD, un appel = un scénario ou finding ; pas de nœud `red` fourre-tout qui écrit tous les tests avant un `implement` global (test-first par lot).
+
 ## Le sous-graphe livré
 
 [`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1` : trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. Le nœud d'appel du graphe `feature-to-docs` l'utilise ; un graphe de correction de revue l'appelle une fois par finding.

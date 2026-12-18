@@ -144,6 +144,7 @@ Séquence de refactoring sûre :
 
 ## 10. Ce que l'agent doit refuser
 
+- **« J'écris tous les tests d'abord, puis tout le code. »** — C'est du test-first par lot, pas du TDD : un seul test, un rouge, le plus petit vert, refactor, puis le test suivant.
 - **« Je testerai après. »** — « You won't test after » (p. 98).
 - **« Le test est trop difficile à écrire, je code d'abord. »** — C'est le signal que le design ou le découpage est mauvais, ou que TDD ne s'applique pas. Le dire, ne pas contourner en silence.
 - **« J'ai commenté le test pour faire passer la suite. »** — Interdit (p. 116).

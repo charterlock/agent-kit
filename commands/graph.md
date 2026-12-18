@@ -15,10 +15,11 @@ Charge le skill `agent-harness` avant de commencer. Complète avec `outside-in-t
 1. **Reformuler le cap** en une phrase, en nommant sa provenance (« donné par … »). Si deux lectures sont possibles, tu t'arrêtes et tu poses la question : une phrase, une question, un décideur.
 2. **Lister les résultats** attendus, dans l'ordre où ils deviennent vérifiables. Un résultat = un nœud.
 3. **Donner une porte à chaque nœud** : une commande backtickée si le résultat se prouve automatiquement, sinon `gate: human:rôle` avec un `sees` qui dit ce que l'humain regarde. Si le résultat est une méthode réutilisable avec ses propres portes, appeler le sous-graphe versionné (`uses: nom@version`, `with`, `out`) au lieu de le recopier.
-4. **Nommer les arrêts** : un événement observable, jamais une appréciation.
-5. **Nommer les suspensions** : toute question ouverte du cap devient une `suspend` avec `asks`, `owner` et `resume`.
-6. **Borner les boucles et les appels** : `max` déclaré, `max-depth` pour un sous-graphe, et sortie prévue pour deux échecs identiques.
-7. **Vérifier la forme** : si le script du kit est disponible, `python3 scripts/graph_check.py <fichier>` doit passer ; sinon, reprends la checklist du skill `agent-harness`, item par item. Si la vérification refuse, corrige le graphe — pas la règle.
+4. **Implémenter en TDD par micro-cycles** : si le cap produit du comportement, appeler `uses: tdd-microcycle@1` **un scénario ou finding par appel** (`s1`, `s2`, …) au lieu d'un nœud `red` fourre-tout qui écrit tous les tests puis un `implement` global ; chaque appel garde `red` / `green` / `refactor` et ses frontières de fichiers.
+5. **Nommer les arrêts** : un événement observable, jamais une appréciation.
+6. **Nommer les suspensions** : toute question ouverte du cap devient une `suspend` avec `asks`, `owner` et `resume`.
+7. **Borner les boucles et les appels** : `max` déclaré, `max-depth` pour un sous-graphe, et sortie prévue pour deux échecs identiques.
+8. **Vérifier la forme** : si le script du kit est disponible, `python3 scripts/graph_check.py <fichier>` doit passer ; sinon, reprends la checklist du skill `agent-harness`, item par item. Si la vérification refuse, corrige le graphe — pas la règle.
 
 ## Sortie
 
@@ -43,4 +44,5 @@ Charge le skill `agent-harness` avant de commencer. Complète avec `outside-in-t
 | « L'agent s'arrête quand il a fini » | Refuser : nommer la commande ou l'humain qui constate la fin. |
 | « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
 | « Pas de porte, on verra » | Refuser : sans porte, il n'y a pas de harnais. |
+| « Écris tous les tests d'abord, puis implémente » | Refuser : c'est du test-first par lot, pas du TDD. Composer `tdd-microcycle@1` un comportement par appel. |
 | « Déduis le cap du code » | Refuser : le code dit le quoi, pas le pourquoi. Demander le cap. |

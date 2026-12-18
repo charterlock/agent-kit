@@ -118,16 +118,27 @@ sans step definition ne prouve rien. Le contrat des deux liaisons est dans
 
 Le micro-cycle n'est plus recopié dans ce document : il est livré comme sous-graphe du registre, dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph). Trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`.
 
-Un graphe parent l'appelle ainsi :
+**TDD = plusieurs appels courts, un comportement par appel.** Un graphe parent qui implémente une fonctionnalité enchaîne `s1`, `s2`, `s3`… ; chaque appel fait émerger le design par `red → green → refactor`. Un unique nœud `red` qui écrit tous les tests d'acceptation puis un nœud `implement` global n'est pas du TDD : c'est du **test-first par lot**. Les gates doivent aussi empêcher `green` et `refactor` de réécrire le test rouge (frontière de fichiers et verrou de test).
+
+Un graphe parent l'appelle ainsi, un appel par comportement :
 
 ```text
-node s3
-  does: faire exécuter S3 par tdd-worker
+node s1
+  does: faire exécuter le comportement 1 par tdd-worker
   uses: tdd-microcycle@1
-  with: scenario=S3, test-command=`pnpm --filter @portail/bff exec vitest run src/review.test.ts -t "S3"`, test-path=src/review.test.ts, src-path=src/
-  out: s3-proof
+  with: scenario=S1, test-command=`pnpm test -- src/review.test.ts -t "S1"`, test-path=src/review.test.ts, src-path=src/
+  out: s1-proof
   max: 2
-  pass: s4
+  pass: s2
+  fail: suspend:dev-stuck
+
+node s2
+  does: faire exécuter le comportement 2 par tdd-worker
+  uses: tdd-microcycle@1
+  with: scenario=S2, test-command=`pnpm test -- src/review.test.ts -t "S2"`, test-path=src/review.test.ts, src-path=src/
+  out: s2-proof
+  max: 2
+  pass: s3
   fail: suspend:dev-stuck
 ```
 

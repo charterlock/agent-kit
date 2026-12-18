@@ -9,7 +9,7 @@ Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md`
 
 **Périmètre** : ce skill possède **qui décide du tour suivant, et ce qui prouve qu'un tour est fini**. Il ne possède ni le test lui-même (`outside-in-tdd`, `tdd-by-example`), ni la spec exécutable (`specification-by-example`), ni les mécanismes de défaillance d'un système (`resilience`), ni la frontière entre testable et non-testable (`clean-architecture`).
 
-**Postulat de lecture** : un modèle n'est pas l'oracle de son propre travail. « Things will break » (Release It!, p. 45) vaut aussi pour une chaîne d'agents : la question n'est pas « comment empêcher l'erreur », mais « comment l'empêcher de traverser la chaîne sans être vue ». Un harnais ne rend pas l'agent déterministe ; il rend **la sortie vérifiable**.
+**Postulat de lecture** : un modèle n'est pas l'oracle de son propre travail. « Things will break » (Release It!, p. 45) : un harnais ne rend pas l'agent déterministe, il rend **la sortie vérifiable**.
 
 ## 1. Règles dures
 
@@ -23,8 +23,8 @@ Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md`
 8. **Un nœud fait une chose vérifiable.** Si la porte ne peut pas nommer ce qu'elle vérifie, le nœud est trop gros.
 9. **La porte est elle-même éprouvée.** Une porte qui passe toujours ne vérifie rien (Ammann & Offutt, p. 50 : une défaillance doit être atteinte, infectée, propagée et **révélée**).
 10. **Le graphe est une proposition, pas une décision.** Il se valide avant d'être déroulé, comme une carte d'impact ou un backlog.
-11. **Un nœud qui produit du code a pour porte un test qui a échoué avant lui.** Sans ce test, sa porte est une relecture, pas une preuve. Le test s'écrit avec `outside-in-tdd` avant la première ligne de production.
-12. **Une porte déjà verte à l'entrée ne peut pas prouver le nœud.** Un nœud qui corrige un comportement entre par un test rouge — un test qui échoue sur le code d'avant le correctif ; un nœud qui corrige une structure entre par un refactoring sous filet. Si le `check` est satisfait avant le nœud, il ne distingue pas « corrigé » de « rien fait ».
+11. **Un nœud de code passe par `tdd-microcycle@1`, un comportement par appel** : `red` (un test rouge pour la bonne raison, prod inchangée), `green` (plus petit code), `refactor` (suite verte, tests inchangés). Un nœud `red` qui écrit tous les tests puis un `implement` est du test-first par lot, pas du TDD : le refuser.
+12. **Une porte déjà verte à l'entrée ne peut pas prouver le nœud.** Un correctif de comportement entre par un test rouge sur le code d'avant ; un correctif de structure entre par un refactoring sous filet. Sinon le `check` ne distingue pas « corrigé » de « rien fait ».
 
 ## 2. Intention et méta-intention
 
@@ -51,7 +51,7 @@ Un graphe n'est pas une boucle qui tourne : c'est un ensemble de nœuds dont les
 
 ## 4. Le format
 
-Un graphe s'écrit dans un bloc ```` ```graph ````. Le kit le vérifie avec `scripts/graph_check.py`, livré dans le **dépôt du kit** et non dans l'overlay installé : chez l'utilisateur, la checklist de la section 8 s'applique à la main. Le vérificateur n'exécute rien : il refuse une forme qui ne peut pas s'arrêter pour une bonne raison.
+Un graphe s'écrit dans un bloc ```` ```graph ````. Le kit le vérifie avec `scripts/graph_check.py`, livré dans le **dépôt du kit** et non dans l'overlay installé : chez l'utilisateur, la checklist de la section 8 s'applique à la main. Le vérificateur n'exécute rien : il refuse une forme incapable de s'arrêter pour une bonne raison.
 
 ```graph
 graph: fix-billing-bug
@@ -115,7 +115,7 @@ suspend no-repro
 
 ## 4 bis. Composer : embed ou call
 
-Un graphe peut appeler un sous-graphe versionné. La distinction est celle de BPMN : un **embedded subprocess** partage l'identité et la portée du parent ; un **call activity** crée une instance séparée, avec son état, sa version et ses propres portes.
+Un graphe peut appeler un sous-graphe versionné. Comme en BPMN, un **embedded subprocess** partage la portée du parent ; un **call activity** crée une instance séparée, avec son état, sa version et ses portes.
 
 | Le sous-graphe… | Forme |
 |---|---|
@@ -146,7 +146,7 @@ node s3
 6. `max-depth` borne la profondeur ; un cycle d'appels est refusé.
 7. L'hôte préfixe les suspensions de l'enfant (`s3.test-design`), mappe son échec sur `fail` et conserve son histoire comme preuve.
 
-Le call ne rend pas le sous-graphe plus honnête : si sa porte `red` est faible, l'appel hérite de la faiblesse. La preuve externe reste le rejeu du test sur le code d'avant le correctif.
+Le call ne rend pas le sous-graphe plus honnête ; le rejeu du test sur le code d'avant le correctif reste la preuve externe.
 
 ## 5. Les six portes
 
@@ -202,7 +202,7 @@ La demande :
 - [ ] Chaque arrêt est un événement observable, pas une appréciation.
 - [ ] Chaque question ouverte a une suspension, un `owner` et un `resume`.
 - [ ] Chaque boucle a un `max` et une porte qui peut échouer.
-- [ ] Un nœud qui produit du code a un test écrit avant lui, rouge pour la bonne raison.
+- [ ] Un nœud qui produit du code appelle `tdd-microcycle@1` un comportement par appel, avec un rouge pour la bonne raison — pas un nœud `red` fourre-tout.
 - [ ] Une arête `fail` ne renvoie pas vers un nœud dont la porte est déjà verte à l'entrée.
 - [ ] Un sous-graphe appelé est versionné, avec un seul arrêt et au moins une porte exécutable.
 - [ ] Un nœud d'appel ne porte ni `check`, ni `gate`, ni `sees`, ni `review`/`grid` ; ses entrées et sorties sont liées.
@@ -219,6 +219,7 @@ La demande :
 | « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
 | « Pas de test, on verra en recette » | Refuser : la porte est le test. Sans porte, le harnais n'existe pas. |
 | « On écrira le test après, il suffit qu'il passe » | Refuser : un test écrit après le code ne prouve pas que le code fait ce qu'il faut. La porte précède ce qu'elle vérifie. |
+| « Écris tous les tests d'abord, on implémentera après » | Refuser comme TDD : c'est du test-first par lot. Découper en appels `tdd-microcycle@1`, un comportement à la fois. |
 | « Corrige les findings, la suite est déjà verte » | Refuser : un test qui n'a jamais échoué ne prouve pas le correctif. Rouge d'abord pour un comportement, refactoring sous filet pour une structure. |
 | « Le modèle peut vérifier son propre travail » | Refuser : il produirait le même jugement que sa production. Une porte est extérieure. |
 | « Fais-moi un graphe pour tout le projet » | Refuser : un graphe par cap, pas un graphe pour l'entreprise. |
