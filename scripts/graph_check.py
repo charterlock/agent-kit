@@ -118,7 +118,11 @@ KNOWN_NODE = {
     "max_cost",
     "max_tokens",
     "max_time",
+    "review",
+    "grid",
 }
+REVIEW_KINDS = ("code",)
+GRID_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 KNOWN_STOP = {"event", "after"}
 KNOWN_SUSPEND = {"asks", "owner", "resume"}
 MAX_DEPTH = 8
@@ -465,7 +469,7 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
             for field in CALL_NODE_FIELDS:
                 if not node.get(field):
                     problems.append(f"nœud « {name} » : champ « {field} » absent")
-            for forbidden in ("check", "gate", "sees", "agent"):
+            for forbidden in ("check", "gate", "sees", "agent", "review", "grid"):
                 if node.get(forbidden):
                     problems.append(
                         f"nœud « {name} » : un nœud d'appel n'a pas de porte propre "
@@ -542,6 +546,39 @@ def check(graph: dict, registry: dict | None = None, callable_graph: bool = Fals
                 problems.append(
                     f"nœud « {name} » : « agent: {agent_value} » doit valoir « true »"
                 )
+
+            review_value = node.get("review")
+            grid_value = node.get("grid")
+            if review_value is not None:
+                if review_value not in REVIEW_KINDS:
+                    problems.append(
+                        f"nœud « {name} » : review « {review_value} » inconnu "
+                        f"(MVP : {', '.join(REVIEW_KINDS)})"
+                    )
+                if not grid_value:
+                    problems.append(
+                        f"nœud « {name} » : « review: {review_value} » exige un champ « grid »"
+                    )
+                if not gate.startswith("human:"):
+                    problems.append(
+                        f"nœud « {name} » : un nœud de revue exige une gate humaine "
+                        f"(gate: human:rôle), pas « {gate or '—'} »"
+                    )
+                if agent_value == "true":
+                    problems.append(
+                        f"nœud « {name} » : un nœud de revue (review) ne peut pas porter "
+                        "« agent: true »"
+                    )
+            if grid_value is not None:
+                if review_value is None:
+                    problems.append(
+                        f"nœud « {name} » : champ « grid » sans champ « review »"
+                    )
+                if not GRID_SLUG.match(grid_value):
+                    problems.append(
+                        f"nœud « {name} » : « grid: {grid_value} » doit être un slug "
+                        "minuscule (a-z, 0-9, tirets)"
+                    )
 
             if gate == "auto":
                 if not commands:

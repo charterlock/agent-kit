@@ -389,3 +389,77 @@ class TestComposition(unittest.TestCase):
         text = CALLER.replace("  max: 2\n", "  max: 2\n  max_tokens: 1000\n")
         found = graph_check.check_text(text, micro_registry())
         self.assertTrue(any("budget propre" in p for p in found), found)
+
+
+def review_valid() -> str:
+    return VALID.replace(
+        "  does: relire le diff\n  check: none\n",
+        "  does: relire le diff\n  review: code\n  grid: clean-code\n  check: none\n",
+        1,
+    )
+
+
+class TestReviewNode(unittest.TestCase):
+    """Le format de revue outillée : review + grid + gate humaine."""
+
+    def test_a_review_node_with_code_grid_and_human_gate_is_accepted(self) -> None:
+        self.assertEqual([], problems(review_valid()))
+
+    def test_an_unknown_review_kind_is_refused(self) -> None:
+        found = problems(review_valid().replace("  review: code\n", "  review: doc\n", 1))
+        self.assertTrue(any("inconnu" in p.lower() for p in found), found)
+
+    def test_review_without_grid_is_refused(self) -> None:
+        found = problems(review_valid().replace("  grid: clean-code\n", "", 1))
+        self.assertTrue(any("grid" in p for p in found), found)
+
+    def test_grid_without_review_is_refused(self) -> None:
+        found = problems(review_valid().replace("  review: code\n", "", 1))
+        self.assertTrue(
+            any("review" in p.lower() or "revue" in p.lower() for p in found), found
+        )
+
+    def test_grid_must_be_a_lowercase_slug(self) -> None:
+        found = problems(review_valid().replace("  grid: clean-code\n", "  grid: Clean_Code\n", 1))
+        self.assertTrue(found)
+        self.assertTrue(any("grid" in p for p in found), found)
+
+    def test_a_review_node_with_auto_gate_is_refused(self) -> None:
+        text = review_valid().replace(
+            "  check: none\n  gate: human:dev",
+            "  check: `pytest`\n  gate: auto",
+            1,
+        )
+        found = problems(text)
+        self.assertTrue(found)
+        self.assertTrue(
+            any(
+                ("revue" in p.lower() or "review" in p.lower())
+                and ("gate" in p.lower() or "humaine" in p.lower())
+                for p in found
+            ),
+            found,
+        )
+
+    def test_review_with_agent_true_is_refused(self) -> None:
+        found = problems(
+            review_valid().replace(
+                "  review: code\n", "  review: code\n  agent: true\n", 1
+            )
+        )
+        self.assertTrue(found)
+        self.assertTrue(
+            any(
+                "agent" in p.lower()
+                and ("review" in p.lower() or "revue" in p.lower())
+                for p in found
+            ),
+            found,
+        )
+
+    def test_a_call_node_cannot_declare_review_or_grid(self) -> None:
+        for extra in ("  review: code\n", "  grid: clean-code\n"):
+            with self.subTest(extra=extra.strip()):
+                text = CALLER.replace("  uses: micro@1\n", "  uses: micro@1\n" + extra, 1)
+                found = graph_check.check_text(text, micro_registry())
+                self.assertTrue(any("nœud d'appel" in p for p in found), found)

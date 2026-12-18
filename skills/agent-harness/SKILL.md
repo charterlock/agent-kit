@@ -80,6 +80,8 @@ node fix
 
 node review
   does: relire le diff et les tests
+  review: code
+  grid: clean-code
   check: none
   gate: human:dev
   sees: le diff, le test de régression et sa raison
@@ -103,6 +105,8 @@ suspend no-repro
 | `sees` | ce que l'humain inspecte | `gate: human:rôle` sans `sees` |
 | `gate` | qui décide de continuer : `auto` ou `human:rôle` | valeur inconnue |
 | `agent` | `true` : un agent exécute le `does` avant que la porte ne soit évaluée | autre valeur que `true` ; interdit sur un nœud d'appel |
+| `review` | revue de code outillée avant la gate : seule valeur MVP `code` (rapport, jamais approbation) | valeur inconnue ; avec `agent: true` ; nœud d'appel |
+| `grid` | grille de revue, slug minuscule (`clean-code`…) ; requise avec `review` | absent avec `review` ; sans `review` ; pas un slug minuscule ; nœud d'appel |
 | `max_cost` / `max_tokens` / `max_time` | plafonds d'usage d'un agent : coût en USD, tokens (entrée, sortie, raisonnement, cache) et temps en secondes ; déclarables sur un nœud ou dans l'en-tête (budget du run) | valeur non strictement positive ; budget sur un nœud d'appel |
 | `max` | la borne d'itérations | boucle sans `max` |
 | `pass` / `fail` | l'arête selon le résultat | cible inexistante |
@@ -201,7 +205,8 @@ La demande :
 - [ ] Un nœud qui produit du code a un test écrit avant lui, rouge pour la bonne raison.
 - [ ] Une arête `fail` ne renvoie pas vers un nœud dont la porte est déjà verte à l'entrée.
 - [ ] Un sous-graphe appelé est versionné, avec un seul arrêt et au moins une porte exécutable.
-- [ ] Un nœud d'appel ne porte ni `check`, ni `gate`, ni `sees` ; ses entrées et sorties sont liées.
+- [ ] Un nœud d'appel ne porte ni `check`, ni `gate`, ni `sees`, ni `review`/`grid` ; ses entrées et sorties sont liées.
+- [ ] Un nœud de revue porte `review: code`, un `grid` en slug minuscule et une gate `human:rôle` ; son rapport n'est pas une approbation.
 - [ ] Deux échecs identiques ont une sortie prévue.
 - [ ] Aucune arête ne dépend d'une auto-évaluation.
 - [ ] Le graphe passe `python3 scripts/graph_check.py` (dépôt du kit), ou chaque item ci-dessus est vérifié à la main.
