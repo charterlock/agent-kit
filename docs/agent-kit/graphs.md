@@ -116,7 +116,7 @@ sans step definition ne prouve rien. Le contrat des deux liaisons est dans
 
 ## 2. `tdd-microcycle` — la boucle interne de TDD
 
-Le micro-cycle n'est plus recopié dans ce document : il est livré comme sous-graphe du registre, dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph). Trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`.
+Le micro-cycle n'est plus recopié dans ce document : il est livré comme sous-graphe du registre, dans [`graphs/tdd-microcycle.graph`](graphs/tdd-microcycle.graph). Trois phases (`red`, `green`, `refactor`) exécutées par un agent, une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. `red` enregistre l'empreinte des fichiers de `${test-path}` dans `.agentkit/tdd/${scenario}.sha256` et refuse que `${src-path}` ait bougé depuis le dernier `green`/`refactor` ; `green` et `refactor` refusent toute modification de l'empreinte du test et toute écriture hors de `${src-path}` (ou du test rouge déjà là), puis enregistrent l'empreinte de `${src-path}` dans `.agentkit/tdd/src.sha256` pour le cycle suivant.
 
 **TDD = plusieurs appels courts, un comportement par appel.** Un graphe parent qui implémente une fonctionnalité enchaîne `s1`, `s2`, `s3`… ; chaque appel fait émerger le design par `red → green → refactor`. Un unique nœud `red` qui écrit tous les tests d'acceptation puis un nœud `implement` global n'est pas du TDD : c'est du **test-first par lot**. Les gates doivent aussi empêcher `green` et `refactor` de réécrire le test rouge (frontière de fichiers et verrou de test).
 

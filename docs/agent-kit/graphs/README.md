@@ -52,7 +52,7 @@ Pour une implémentation en TDD, un appel = un scénario ou finding ; pas de nœ
 
 ## Le sous-graphe livré
 
-[`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1` : trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. Le nœud d'appel du graphe `feature-to-docs` l'utilise ; un graphe de correction de revue l'appelle une fois par finding.
+[`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1` : trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. Les trois phases sont exécutées par un agent (`agent: true`) ; `red` écrit l'empreinte des fichiers de `${test-path}` dans `.agentkit/tdd/${scenario}.sha256`, et `green` comme `refactor` vérifient que cette empreinte est inchangée en plus de leur frontière d'écriture (`git status --porcelain`) ; `red` vérifie aussi que `${src-path}` n'a pas bougé depuis le dernier `green`/`refactor` (`.agentkit/tdd/src.sha256`), que `green` et `refactor` réécrivent après leur porte. Le test rouge ne peut donc être ni réécrit ni affaibli, et les cycles suivants peuvent repartir d'un `${src-path}` déjà modifié. Le nœud d'appel du graphe `feature-to-docs` l'utilise ; un graphe de correction de revue l'appelle une fois par finding.
 
 ## Ce que le contrat ne prouve pas
 

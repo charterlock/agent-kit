@@ -366,6 +366,35 @@ class TestComposition(unittest.TestCase):
         self.assertEqual(1, count)
         self.assertEqual([], found)
 
+    def test_the_delivered_microcycle_locks_the_red_test(self) -> None:
+        """red écrit l'empreinte du test ; green et refactor ne peuvent pas la changer."""
+        path = ROOT / "docs" / "agent-kit" / "graphs" / "tdd-microcycle.graph"
+        graph, syntax = graph_check.parse(path.read_text(encoding="utf-8"))
+        self.assertEqual([], syntax)
+        nodes = graph["nodes"]
+        for phase in ("red", "green", "refactor"):
+            self.assertEqual(
+                "true",
+                nodes[phase].get("agent"),
+                f"la phase {phase} doit être exécutée par un agent",
+            )
+        lock = ".agentkit/tdd/${scenario}.sha256"
+        src_lock = ".agentkit/tdd/src.sha256"
+        self.assertIn(lock, nodes["red"]["check"])
+        self.assertIn(src_lock, nodes["red"]["check"])
+        self.assertIn("git hash-object", nodes["red"]["check"])
+        self.assertIn(".agentkit/tdd/${scenario}.sha256", nodes["red"]["check"])
+        for phase in ("green", "refactor"):
+            self.assertIn(lock, nodes[phase]["check"])
+            self.assertIn(src_lock, nodes[phase]["check"])
+            self.assertIn("git hash-object", nodes[phase]["check"])
+            self.assertIn("git status --porcelain", nodes[phase]["check"])
+            self.assertIn("${src-path}", nodes[phase]["check"])
+            self.assertIn("${test-path}", nodes[phase]["check"])
+        self.assertIn("git status --porcelain", nodes["red"]["check"])
+        self.assertIn("${test-path}", nodes["red"]["check"])
+        self.assertIn("${src-path}", nodes["red"]["check"])
+
     def test_a_call_node_in_a_cycle_counts_as_executable(self) -> None:
         text = CALLER.replace("  fail: stop:done", "  fail: call")
         self.assertEqual([], graph_check.check_text(text, micro_registry()))

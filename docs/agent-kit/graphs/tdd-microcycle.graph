@@ -7,23 +7,26 @@ start: red
 
 node red
   does: écrire le test de ${scenario}, le voir échouer sur une assertion, ne toucher que ${test-path}
-  check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^${test-path}')"`
+  agent: true
+  check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `if test -f ".agentkit/tdd/src.sha256"; then test "$(git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/src.sha256")"; else test -z "$(git status --porcelain -- "${src-path}" | grep -v ' ${test-path}')"; fi` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/${scenario}.sha256"`
   gate: auto
   max: 3
   pass: green
   fail: suspend:test-design
 
 node green
-  does: écrire dans ${src-path} le plus petit code qui fait passer le test
-  check: `${test-command}` et `test -z "$(git diff --name-only --diff-filter=ACM | grep -v '^${src-path}')"`
+  does: écrire dans ${src-path} le plus petit code qui fait passer le test, sans modifier le test rouge verrouillé
+  agent: true
+  check: `${test-command}` et `test -f ".agentkit/tdd/${scenario}.sha256" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/${scenario}.sha256")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
   gate: auto
   max: 5
   pass: refactor
   fail: green
 
 node refactor
-  does: retirer la duplication introduite ; la suite reste verte
-  check: `${test-command}`
+  does: retirer la duplication introduite sans modifier le test rouge ; la suite reste verte
+  agent: true
+  check: `${test-command}` et `test -f ".agentkit/tdd/${scenario}.sha256" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/${scenario}.sha256")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
   gate: auto
   max: 5
   pass: stop:done
