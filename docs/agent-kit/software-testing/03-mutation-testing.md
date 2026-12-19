@@ -1,108 +1,108 @@
-# Mutation testing — le cœur
+# Mutation testing — the core
 
-Chapitre 9 (p. 318-339 du PDF), sections 9.1 et 9.2. C'est le chapitre central de la tranche : la mutation appliquée au code. Les applications (intégration, spécification, grammaires) et la subsumption sont dans `04-mutation-applications.md`.
+Chapter 9 (p. 318-339 of the PDF), sections 9.1 and 9.2. This is the central chapter of the slice: mutation applied to code. The applications (integration, specification, grammars) and subsumption are in `04-mutation-applications.md`.
 
-## Ce qu'est la mutation
+## What mutation is
 
-La mutation part d'une idée simple : un mutant est une **variation syntaxique** d'un artefact — le plus souvent un programme. Si les tests ne font pas échouer le mutant, c'est qu'ils ne « voient » pas le changement qu'il introduit (p. 323).
+Mutation starts from a simple idea: a mutant is a **syntactic variation** of an artifact — most often a program. If the tests do not make the mutant fail, it is because they do not "see" the change it introduces (p. 323).
 
 > Mutation is always based on a set of "mutation operators," which are expressed with respect to a "ground" string. (p. 323)
 
-Trois définitions fondent la mécanique (p. 323) :
+Three definitions found the mechanics (p. 323):
 
-| Définition | Contenu |
+| Definition | Content |
 |---|---|
-| *Ground string* (9.44) | Une chaîne qui est **dans** la grammaire (pour un programme : le programme sous test). |
-| *Mutation operator* (9.45) | Une règle qui spécifie des variations syntaxiques d'une chaîne. |
-| *Mutant* (9.46) | Le résultat d'**une** application d'un opérateur de mutation. |
+| *Ground string* (9.44) | A string that is **in** the grammar (for a program: the program under test). |
+| *Mutation operator* (9.45) | A rule that specifies syntactic variations of a string. |
+| *Mutant* (9.46) | The result of **one** application of a mutation operator. |
 
-Un mutant = une seule application d'un seul opérateur. La preuve théorique et expérimentale recommande de **ne muter qu'un élément à la fois** ; les « higher order mutants » (plusieurs changements) sont une exception avancée, pas la règle (p. 324).
+A mutant = a single application of a single operator. Theoretical and experimental evidence recommends **mutating only one element at a time**; "higher order mutants" (several changes) are an advanced exception, not the rule (p. 324).
 
-## Tuer un mutant, et le score
+## Killing a mutant, and the score
 
-Un test **tue** un mutant si la sortie du mutant diffère de la sortie du programme original (p. 325) :
+A test **kills** a mutant if the mutant's output differs from the original program's output (p. 325):
 
 > Definition 9.47 Killing Mutants: Given a mutant m … and a test t, t is said to kill m if and only if the output of t on P is different from the output of t on m. (p. 329)
 
-La couverture par mutation est donc définie par le fait de tuer (p. 325) :
+Mutation coverage is therefore defined by killing (p. 325):
 
-| Critère | Exigence |
+| Criterion | Requirement |
 |---|---|
-| *Mutation Coverage* (9.34) | Pour chaque mutant m : le tuer. |
+| *Mutation Coverage* (9.34) | For each mutant m: kill it. |
 
-La couverture se résume au **mutation score** : le rapport des mutants tués sur le total des mutants (p. 325). Un ensemble de tests qui tue tous les mutants est dit **adequate** relativement à ces mutants (p. 334).
+Coverage boils down to the **mutation score**: the ratio of killed mutants to total mutants (p. 325). A set of tests that kills all mutants is said to be **adequate** with respect to those mutants (p. 334).
 
-Le livre classe la mutation parmi les critères « high-end » : plus efficace que la plupart, mais plus coûteux, et utilisé comme « gold standard » dans les études qui comparent les critères (p. 325). Le nombre de mutants est généralement **plus grand que pour tout autre critère** (p. 325).
+The book ranks mutation among the "high-end" criteria: more effective than most, but more costly, and used as a "gold standard" in studies comparing criteria (p. 325). The number of mutants is generally **larger than for any other criterion** (p. 325).
 
-## Les trois mutants à écarter
+## The three mutants to set aside
 
-Avant de compter le score, il faut écarter trois catégories (p. 328) :
+Before counting the score, three categories must be set aside (p. 328):
 
-| Catégorie | Définition | Sort |
+| Category | Definition | Outcome |
 |---|---|---|
-| **Stillborn** | Syntaxiquement illégal, attrapé par le compilateur. | Ne pas générer, ou jeter aussitôt. |
-| **Trivial** | Tué par presque n'importe quel test. | N'apporte rien. |
-| **Equivalent** | Fonctionnellement identique au programme : toujours la même sortie, aucun test ne peut le tuer. | Infeasible test requirement ; doit être détecté et écarté. |
+| **Stillborn** | Syntactically illegal, caught by the compiler. | Do not generate, or discard immediately. |
+| **Trivial** | Killed by almost any test. | Adds nothing. |
+| **Equivalent** | Functionally identical to the program: always the same output, no test can kill it. | Infeasible test requirement; must be detected and set aside. |
 
 > Detecting equivalent mutants, just like detecting infeasible paths, is an undecidable problem. (p. 332)
 
-Le mutant équivalent est le miroir exact de l'infaisabilité du chapitre 5 : indécidable en général, mais **prouvable** cas par cas par manipulation algébrique ou *program slicing* (p. 332). C'est la partie de la mutation qui reste humaine.
+The equivalent mutant is the exact mirror of the infeasibility of chapter 5: undecidable in general, but **provable** case by case through algebraic manipulation or *program slicing* (p. 332). This is the part of mutation that remains human.
 
-## Kill fort et kill faible
+## Strong kill and weak kill
 
-On distingue deux forces de kill (p. 330-331) :
+Two strengths of kill are distinguished (p. 330-331):
 
-| Notion | Définition | Critère |
+| Notion | Definition | Criterion |
 |---|---|---|
-| *Strong kill* (9.48) | La **sortie** du mutant diffère. | Strong Mutation Coverage (9.37) |
-| *Weak kill* (9.49) | L'**état** immédiatement après la ligne mutée diffère, sans exiger la propagation. | Weak Mutation Coverage (9.38) |
+| *Strong kill* (9.48) | The **output** of the mutant differs. | Strong Mutation Coverage (9.37) |
+| *Weak kill* (9.49) | The **state** immediately after the mutated line differs, without requiring propagation. | Weak Mutation Coverage (9.38) |
 
-La mutation faible vérifie l'infection mais pas la propagation : un état incorrect qui ne se propage pas compte comme tué en faible, pas en fort. L'exemple du chapitre le montre proprement : `X = -6` infecte (l'état diffère) mais ne propage pas (6 et 0 sont tous deux pairs), donc tue en faible, pas en fort (p. 332). Le livre note que la différence entre les deux est **très petite en pratique** (p. 330).
+Weak mutation checks infection but not propagation: an incorrect state that does not propagate counts as killed under weak, not under strong. The chapter's example shows it cleanly: `X = -6` infects (the state differs) but does not propagate (6 and 0 are both even), so it kills under weak, not under strong (p. 332). The book notes that the difference between the two is **very small in practice** (p. 330).
 
-## Le processus de mutation
+## The mutation process
 
-Le processus type (p. 333-334, Figure 9.2) :
+The standard process (p. 333-334, Figure 9.2):
 
-1. **Générer** les mutants du programme sous test (automatique).
-2. **Écarter** les mutants équivalents, si possible par heuristique (automatique, partiel).
-3. **Exécuter** les tests d'abord sur l'original, puis sur les mutants ; un mutant dont la sortie diffère est **mort** (strongly killed) et n'est plus exécuté.
-4. **Éliminer** les tests qui ne tuent aucun mutant (« ineffective »).
-5. **Calculer** le mutation score = mutants morts / mutants non équivalents.
-6. **Si le score < seuil**, générer des tests visant les mutants survivants, et recommencer.
-7. **Examiner** les sorties des tests efficaces et corriger les fautes trouvées.
+1. **Generate** the mutants of the program under test (automatic).
+2. **Set aside** equivalent mutants, if possible by heuristic (automatic, partial).
+3. **Run** the tests first on the original, then on the mutants; a mutant whose output differs is **dead** (strongly killed) and is no longer executed.
+4. **Eliminate** tests that kill no mutant ("ineffective").
+5. **Compute** the mutation score = dead mutants / non-equivalent mutants.
+6. **If the score < threshold**, generate tests targeting surviving mutants, and start again.
+7. **Examine** the outputs of the effective tests and fix the faults found.
 
 > In practice, if the software contains a fault, there will usually be a set of mutants that can only be killed by a test case that also detects that fault. (p. 334)
 
-C'est la **prémisse fondamentale** de la mutation : tuer le mutant exige un test qui aurait aussi détecté la faute réelle. Elle justifie tout le procédé, mais elle est une observation empirique, pas un théorème.
+This is the **fundamental premise** of mutation: killing the mutant requires a test that would also have detected the real fault. It justifies the whole procedure, but it is an empirical observation, not a theorem.
 
-## Concevoir les opérateurs
+## Designing operators
 
-Les opérateurs de mutation sont **par langage**, et conçus dans deux buts (p. 330) : imiter les erreurs typiques des programmeurs, ou forcer des heuristiques de test connues. L'opérateur `failOnZero()` est l'exemple du second but : il force le testeur à donner la valeur zéro à chaque expression (p. 330).
+Mutation operators are **per language**, and designed with two goals (p. 330): mimic typical programmer errors, or force known test heuristics. The `failOnZero()` operator is an example of the second goal: it forces the tester to give the value zero to every expression (p. 330).
 
-L'ensemble « effectif » d'opérateurs de programme retenu par le livre (p. 335-339) :
+The "effective" set of program operators retained by the book (p. 335-339):
 
-| Opérateur | Effet |
+| Operator | Effect |
 |---|---|
-| **ABS** | Enveloppe une expression de `abs()`, `negAbs()`, `failOnZero()`. |
-| **AOR** | Remplace un opérateur arithmétique par un autre, ou par `leftOp`/`rightOp`/`mod`. |
-| **ROR** | Remplace un opérateur relationnel par un autre, ou par `trueOp`/`falseOp`. |
-| **COR** | Remplace un opérateur logique par un autre, ou par `trueOp`/`falseOp`/`leftOp`/`rightOp`. |
-| **SOR** | Remplace un opérateur de décalage par un autre ou par `leftOp`. |
-| **LOR** | Remplace un opérateur bit-à-bit par un autre ou par `leftOp`/`rightOp`. |
-| **ASR** | Remplace un opérateur d'affectation par un autre. |
-| **UOI** | Insère un opérateur unaire devant une expression. |
-| **UOD** | Supprime un opérateur unaire. |
-| **SVR** | Remplace une référence de variable par une autre du même type. |
-| **BSR** | Remplace une instruction par `Bomb()` (échoue dès qu'elle est atteinte). |
+| **ABS** | Wraps an expression with `abs()`, `negAbs()`, `failOnZero()`. |
+| **AOR** | Replaces an arithmetic operator with another, or with `leftOp`/`rightOp`/`mod`. |
+| **ROR** | Replaces a relational operator with another, or with `trueOp`/`falseOp`. |
+| **COR** | Replaces a logical operator with another, or with `trueOp`/`falseOp`/`leftOp`/`rightOp`. |
+| **SOR** | Replaces a shift operator with another or with `leftOp`. |
+| **LOR** | Replaces a bitwise operator with another or with `leftOp`/`rightOp`. |
+| **ASR** | Replaces an assignment operator with another. |
+| **UOI** | Inserts a unary operator before an expression. |
+| **UOD** | Deletes a unary operator. |
+| **SVR** | Replaces a variable reference with another of the same type. |
+| **BSR** | Replaces a statement with `Bomb()` (fails as soon as it is reached). |
 
-`BSR` est le mutant qui force la couverture d'instruction : le tuer exige d'atteindre l'instruction. C'est par ce genre d'opérateur que la mutation subsume les critères locaux (voir `04`).
+`BSR` is the mutant that forces statement coverage: killing it requires reaching the statement. It is through this kind of operator that mutation subsumes local criteria (see `04`).
 
-### Mutation sélective
+### Selective mutation
 
-Le coût vient du nombre de mutants. Deux stratégies de réduction (p. 335) : **échantillonner** aléatoirement, ou ne garder que les opérateurs **effectifs**. Un opérateur est effectif si les tests qui tuent ses mutants tuent aussi, avec très forte probabilité, les mutants des autres opérateurs (définition 9.50, p. 335). Le livre conclut qu'un ensemble réduit (insertion d'unaires, modification d'unaires/binaires) suffit à l'essentiel.
+The cost comes from the number of mutants. Two reduction strategies (p. 335): **sample** randomly, or keep only the **effective** operators. An operator is effective if the tests that kill its mutants also kill, with very high probability, the mutants of the other operators (definition 9.50, p. 335). The book concludes that a reduced set (insertion of unary operators, modification of unary/binary ones) suffices for the essentials.
 
-## Ce que le chapitre ne donne pas
+## What the chapter does not provide
 
-- **Aucun seuil.** Le score 1.00 est « usually impractical » ; le seuil est laissé au testeur (p. 334).
-- **Aucun outil actuel.** Mothra, muJava et Jester sont des exemples historiques ou pédagogiques (p. 329, 348).
-- **Le nombre de mutants** est donné comme proportionnel à `O(Refs × Vars)` — une borne de complexité, pas un plan de dimensionnement (p. 329).
+- **No threshold.** The score 1.00 is "usually impractical"; the threshold is left to the tester (p. 334).
+- **No current tool.** Mothra, muJava, and Jester are historical or pedagogical examples (p. 329, 348).
+- **The number of mutants** is given as proportional to `O(Refs × Vars)` — a complexity bound, not a sizing plan (p. 329).

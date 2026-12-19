@@ -5,8 +5,8 @@
   "name": "A too-big, flaky test",
   "prompt": "A test is slow, sometimes fails for no clear reason, and asserts five unrelated things. Diagnose and fix it, test-first.",
   "rubric": [
-    { "id": "child-test", "rule": "The too-big test is broken into smaller tests (Child Test), or the failing part is extracted.", "source": "tdd-by-example — arbre de décision (Child Test)" },
-    { "id": "deterministic", "rule": "The flaky test is made deterministic or removed (a sometimes-passing test is worse than none).", "source": "tdd-by-example — règle dure 7" },
-    { "id": "one-concept", "rule": "Each test covers one behavior; the five unrelated assertions are split.", "source": "clean-code — qualité des tests (un concept par test)" }
+    { "id": "child-test", "rule": "The too-big test is broken into smaller tests (Child Test), or the failing part is extracted.", "source": "tdd-by-example — decision tree (Child Test)" },
+    { "id": "deterministic", "rule": "The flaky test is made deterministic or removed (a sometimes-passing test is worse than none).", "source": "tdd-by-example — hard rule 7" },
+    { "id": "one-concept", "rule": "Each test covers one behavior; the five unrelated assertions are split.", "source": "clean-code — test quality (one concept per test)" }
   ]
 }

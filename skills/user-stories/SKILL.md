@@ -1,164 +1,164 @@
 ---
 name: user-stories
-description: User story (Cohn) — trois aspects, INVEST, readiness, découpe. Quand on prépare une story avant développement, décide si elle peut entrer dans un sprint ou la découpe.
+description: User stories (Cohn) — three aspects, INVEST, readiness, slicing. When preparing a story before development, deciding if it can enter a sprint or splitting it.
 ---
 
 # User stories — Mike Cohn
 
-Référence complète : `docs/agent-kit/user-stories/` (`01-what-is-a-story.md` pour INVEST, `04-guidelines-and-splitting.md` pour la découpe, `07-story-smells.md` pour le catalogue).
+Full reference: `docs/agent-kit/user-stories/` (`01-what-is-a-story.md` for INVEST, `04-guidelines-and-splitting.md` for splitting, `07-story-smells.md` for the catalog).
 
-**Périmètre** : ce skill possède **l'entrée du flux** — ce qu'est une story, quand elle est prête, comment la découper ou la regrouper. Il ne possède ni le test d'acceptation comme objet de code (`outside-in-tdd`), ni le cycle unitaire (`tdd-by-example`), ni la qualité du code (`clean-code`).
+**Scope**: this skill owns **entry to the flow** — what a story is, when it is ready, how to split or group it. It owns neither acceptance testing as a code object (`outside-in-tdd`), nor the unit cycle (`tdd-by-example`), nor code quality (`clean-code`).
 
-**Postulat de lecture** : une story est un **placeholder pour une conversation**, pas une spécification (p. 4-5). Ce skill sert à décider *quand* la conversation a assez produit pour qu'on puisse coder — pas à la remplacer par un document.
+**Reading premise**: a story is a **placeholder for a conversation**, not a specification (p. 4-5). This skill serves to decide *when* the conversation has produced enough for coding to begin — not to replace it with a document.
 
-## 1. Répartition — qui juge quoi
+## 1. Division of labor — who judges what
 
-| La question posée | Skill |
+| Question asked | Skill |
 |---|---|
-| Cette story est-elle prête ? Faut-il la découper ? | ce skill |
-| Quel test d'acceptation la démontre, et quand est-elle finie ? | `outside-in-tdd` |
-| Comment la coder, test par test ? | `tdd-by-example` |
-| Le code produit est-il lisible et sain ? | `clean-code` |
+| Is this story ready? Should it be split? | this skill |
+| Which acceptance test demonstrates it, and when is it done? | `outside-in-tdd` |
+| How to code it, test by test? | `tdd-by-example` |
+| Is the produced code readable and sound? | `clean-code` |
 
-**Attention au mot « scénario ».** Chez Cohn, un *scénario* est un récit détaillé d'interaction utilisateur, plus large qu'une story — et une story n'en est pas un (p. 141-143). Dans le reste du kit, « scénario » désigne un **test d'acceptation** (`Étant donné / Quand / Alors`), ce que Cohn appelle *acceptance test* (p. 67). Ce sont deux objets différents : ne pas confondre, et ne pas citer le chapitre 12 pour refuser des tests d'acceptation.
+**Watch out for the word "scenario".** In Cohn, a *scenario* is a detailed narrative of user interaction, broader than a story — and a story is not one (p. 141-143). In the rest of the kit, "scenario" refers to an **acceptance test** (`Given / When / Then`), which Cohn calls *acceptance test* (p. 67). They are two different objects: do not confuse them, and do not cite chapter 12 to refuse acceptance tests.
 
-## 2. Les règles dures
+## 2. Hard rules
 
-1. **Une story a trois aspects** : une description écrite pour planifier, des conversations pour les détails, des tests pour savoir quand c'est fini (p. 4). Si l'un des trois manque, ce n'est pas une story.
-2. **Les détails arrivent juste à temps.** La carte ne porte pas les règles de gestion ; elles se décident quand on implémente (p. 5-7).
-3. **Une story non testable n'est pas une story.** Si on ne peut pas dire quand elle est finie, elle n'est pas prête (p. 27).
-4. **La découpe est verticale** : « each story must have a little from each layer » (p. 76). Une tranche technique n'est pas une découpe.
-5. **Une story fermée se termine par un but atteint** : l'utilisateur peut se lever de sa chaise (p. 76-77). « Gérer ses annonces » n'est pas fermé ; « changer la date d'expiration d'une annonce » l'est.
-6. **Une story parle à un seul utilisateur**, à la voix active, avec son but (p. 80-82).
-7. **Le client écrit, ou au moins valide** ; les tests d'acceptation sont sa responsabilité (p. 69, 81).
-8. **Une story trop petite se regroupe**, elle ne se garde pas telle quelle (p. 26-27).
-9. **Ne pas inventer un critère d'acceptation.** Ce que le client n'a pas confirmé est une hypothèse, et une hypothèse ne rend pas une story prête.
+1. **A story has three aspects**: a written description for planning, conversations for details, tests for knowing when it is done (p. 4). If one of the three is missing, it is not a story.
+2. **Details arrive just in time.** The card does not carry business rules; they are decided when implementing (p. 5-7).
+3. **A non-testable story is not a story.** If you cannot say when it is done, it is not ready (p. 27).
+4. **Splitting is vertical**: "each story must have a little from each layer" (p. 76). A technical slice is not a split.
+5. **A closed story ends with a goal reached**: the user can get up from their chair (p. 76-77). "Manage listings" is not closed; "change the expiry date of a listing" is.
+6. **A story speaks to a single user**, in the active voice, with their goal (p. 80-82).
+7. **The customer writes, or at least validates**; acceptance tests are their responsibility (p. 69, 81).
+8. **A story that is too small is grouped**, not kept as is (p. 26-27).
+9. **Do not invent an acceptance criterion.** What the customer has not confirmed is an assumption, and an assumption does not make a story ready.
 
-## 3. Readiness — les critères
+## 3. Readiness — the criteria
 
-Une story est **PRÊTE** quand les six points suivants sont à oui. Les cinq premiers viennent de Cohn ; le sixième est une pratique du kit, signalée comme telle.
+A story is **READY** when the following six points are yes. The first five come from Cohn; the sixth is a kit practice, flagged as such.
 
-| # | Critère | Source |
+| # | Criterion | Source |
 |---|---|---|
-| 1 | **Rôle, capacité, but** : qui, quoi, pourquoi, en une phrase | p. 80-82 |
-| 2 | **Testable** : on sait quelle observation prouve que c'est fini | p. 27, 67-70 |
-| 3 | **Fermée** : l'utilisateur atteint un but, il ne reste pas au milieu d'un geste | p. 76-77 |
-| 4 | **Petite** : terminable en un flux court, quelques jours au plus. Si l'équipe n'estime pas, « estimable » (INVEST) devient « assez petite pour traverser le flux sans se bloquer » | p. 23-27 |
-| 5 | **Négociable et précieuse** : le détail reste ouvert, la valeur est identifiable | p. 18-22 |
-| 6 | **Cas d'erreur et hors-périmètre écrits** | pratique du kit, dérivée de GOOS p. 39-41 |
+| 1 | **Role, capability, goal**: who, what, why, in one sentence | p. 80-82 |
+| 2 | **Testable**: we know which observation proves it is done | p. 27, 67-70 |
+| 3 | **Closed**: the user reaches a goal, they are not left mid-gesture | p. 76-77 |
+| 4 | **Small**: finishable in a short flow, a few days at most. If the team does not estimate, "estimable" (INVEST) becomes "small enough to go through the flow without getting blocked" | p. 23-27 |
+| 5 | **Negotiable and valuable**: detail remains open, value is identifiable | p. 18-22 |
+| 6 | **Error cases and out-of-scope written down** | kit practice, derived from GOOS p. 39-41 |
 
-Si un critère manque : `PAS PRÊTE`, avec la liste de ce qui manque. Le verdict est binaire — une story à moitié prête n'entre pas en dev.
+If a criterion is missing: `NOT READY`, with the list of what is missing. The verdict is binary — a half-ready story does not enter dev.
 
-**Si l'équipe n'estime pas.** Cohn écrit pour une équipe qui estime en points et planifie par itérations ; son livre ignore Kanban et le flux. Rien dans les critères 1, 2, 3, 5 et 6 ne dépend de l'estimation. Seul le critère 4 change de formulation : la story doit être assez petite pour **traverser le flux en quelques jours**, pas pour recevoir un nombre. Les chapitres 8 à 11 — points, vélocité, plan de release, plan d'itération — sont alors hors périmètre, et ce skill ne les utilise pas.
+**If the team does not estimate.** Cohn writes for a team that estimates in points and plans by iterations; his book ignores Kanban and flow. Nothing in criteria 1, 2, 3, 5, and 6 depends on estimation. Only criterion 4 changes wording: the story must be small enough to **go through the flow in a few days**, not to receive a number. Chapters 8 to 11 — points, velocity, release plan, iteration plan — are then out of scope, and this skill does not use them.
 
-## 4. Arbre de décision — que faire de cette story ?
+## 4. Decision tree — what to do with this story?
 
 ```
-Elle est trop grande ?
-├─ plusieurs stories composent l'epic ......... COMPOUND STORY : découper (p. 24-25)
-│   ├─ par opération ......................... créer / modifier / supprimer (p. 25)
-│   └─ par frontière de données .............. un composant à la fois (p. 25)
-├─ elle résiste à la découpe .................. COMPLEX STORY (p. 25-26)
-│   ├─ cause = incertitude .................... story d'investigation + story de réalisation
-│   └─ cause = algorithme nouveau ............ même schéma, avec timebox sur le spike
-└─ elle est livrable en une tranche utile ..... ne pas découper (p. 76)
+Is it too big?
+├─ several stories make up the epic ......... COMPOUND STORY: split (p. 24-25)
+│   ├─ by operation ......................... create / edit / delete (p. 25)
+│   └─ by data boundary ..................... one component at a time (p. 25)
+├─ it resists splitting ..................... COMPLEX STORY (p. 25-26)
+│   ├─ cause = uncertainty .................. investigation story + implementation story
+│   └─ cause = new algorithm ................ same pattern, with a timebox on the spike
+└─ it is deliverable as a useful slice ...... do not split (p. 76)
 
-Elle est trop petite ?
-└─ le développeur n'ose pas l'estimer ........ la combiner avec ses voisines (p. 26-27)
+Is it too small?
+└─ the developer does not dare estimate it ... combine it with its neighbours (p. 26-27)
 
-Elle est ouverte ?
-└─ elle décrit une activité continue ......... l'éclater en actes clos (p. 76-77)
+Is it open?
+└─ it describes a continuous activity ........ break it into closed acts (p. 76-77)
 
-Elle est prête ?
-└─ passer à outside-in-tdd : test d'acceptation rouge
+Is it ready?
+└─ move to outside-in-tdd: red acceptance test
 ```
 
-## 5. Découper — les quatre gestes
+## 5. Splitting — the four moves
 
-**Slice the cake** (p. 75-76). La découpe fautive sépare les couches : « remplir un formulaire » / « écrire le formulaire en base ». Aucune des deux n'est livrable. La bonne découpe garde un peu de chaque couche : d'abord un CV réduit au nom, à l'adresse et à la formation ; ensuite le CV complet.
+**Slice the cake** (p. 75-76). The faulty split separates layers: "fill in a form" / "save the form to the database". Neither is deliverable. The right split keeps a bit of each layer: first a résumé reduced to name, address, and education; then the full résumé.
 
-**Par opération** (p. 25). Créer / modifier / supprimer. Le découpage le plus courant, valable si la story de création reste assez petite.
+**By operation** (p. 25). Create / edit / delete. The most common split, valid if the creation story stays small enough.
 
-**Par frontière de données** (p. 25). Chaque composant est ajouté et modifié séparément : formation, emplois, salaires, publications.
+**By data boundary** (p. 25). Each component is added and edited separately: education, jobs, salaries, publications.
 
-**Investigation puis réalisation** (p. 25-26). Pour une story complexe, séparer le spike — **toujours timeboxé** — de la fonctionnalité. Bénéfice politique : le client priorise la recherche séparément de la livraison.
+**Investigation then implementation** (p. 25-26). For a complex story, separate the spike — **always timeboxed** — from the feature. Political benefit: the customer prioritizes research separately from delivery.
 
-**Ne pas découper** quand une tranche utile existe déjà : « although not ideal » (p. 76) suffit, tant que la tranche traverse le système.
+**Do not split** when a useful slice already exists: "although not ideal" (p. 76) is enough, as long as the slice traverses the system.
 
-**Partage avec `story-slicing`** : ces quatre gestes sont ceux de Cohn. Le choix du geste parmi les quatre de Patton — outcome, critère d'acceptation, Good-Better-Best, walking skeleton fonctionnel — appartient à `story-slicing`. Une story prête peut être mal découpée ; une tranche bien découpée peut ne pas être prête.
+**Shared with `story-slicing`**: these four moves are Cohn's. Choosing the move among Patton's four — outcome, acceptance criterion, Good-Better-Best, functional walking skeleton — belongs to `story-slicing`. A ready story can be badly split; a well-split slice can be not ready.
 
-## 6. Écrire — les règles du chapitre 7
+## 6. Writing — chapter 7 rules
 
-| Règle | Ce qu'elle interdit | Page |
+| Rule | What it forbids | Page |
 |---|---|---|
-| Commencer par des **stories de but** | Chercher des écrans au lieu d'intentions | 75 |
-| **Slice the cake** | Découper par couche technique | 75-76 |
-| Écrire des **stories fermées** | « Gérer… », « Administrer… » | 76-77 |
-| Mettre les **contraintes** sur la carte | Cacher une exigence non fonctionnelle dans le code | 77-78 |
-| Dimensionner à l'**horizon** | Détail illisible ou story inestimable | 78-79 |
-| Garder l'**UI dehors** le plus longtemps possible | Figer l'écran avant de comprendre le besoin | 79-80 |
-| Inclure le **rôle** | « L'utilisateur peut… » | 80-81 |
-| Écrire pour **un seul utilisateur** | Le « nous » qui dilue la responsabilité | 81 |
-| **Voix active** | La story sans acteur | 81 |
-| **Ne pas numéroter** les cartes | Croire qu'un numéro est une dépendance | 82 |
-| **Ne pas oublier le but** | La fonctionnalité sans bénéfice | 82 |
+| Start with **goal stories** | Looking for screens instead of intentions | 75 |
+| **Slice the cake** | Splitting by technical layer | 75-76 |
+| Write **closed stories** | "Manage…", "Administer…" | 76-77 |
+| Put **constraints** on the card | Hiding a non-functional requirement in the code | 77-78 |
+| Size to the **horizon** | Unreadable detail or unestimable story | 78-79 |
+| Keep the **UI out** as long as possible | Freezing the screen before understanding the need | 79-80 |
+| Include the **role** | "The user can…" | 80-81 |
+| Write for **a single user** | The "we" that dilutes responsibility | 81 |
+| **Active voice** | The story without an actor | 81 |
+| **Do not number** cards | Believing a number is a dependency | 82 |
+| **Do not forget the goal** | The feature without a benefit | 82 |
 
-## 7. Catalogue des smells
+## 7. Smell catalog
 
-| Smell | Symptôme | Remède |
+| Smell | Symptom | Remedy |
 |---|---|---|
-| Stories trop petites | Le développeur n'ose pas estimer | Combiner (p. 26-27) |
-| Stories interdépendantes | L'une ne peut pas être planifiée sans l'autre | Reformuler ou fusionner (p. 157-158) |
-| Goldplating | Le détail dépasse le besoin | Revenir au but (p. 158-159) |
-| Trop de détails | La carte est une spec | Retirer, laisser la conversation (p. 159) |
-| Détail d'interface trop tôt | La story décrit des écrans | Garder l'UI dehors (p. 159-160) |
-| Penser trop loin | La story anticipe des stories futures | Revenir à l'horizon (p. 160) |
-| Trop de fractionnements | Le backlog est une poussière de stories | Regrouper (p. 160-161) |
-| Le client priorise mal | Tout est priorité haute | Faire trancher par la valeur (p. 161-162) |
-| Le client n'écrit pas | Les devs inventent les besoins | Remonter : c'est un blocage, pas un détail (p. 162) |
+| Stories too small | The developer does not dare estimate | Combine (p. 26-27) |
+| Interdependent stories | One cannot be planned without the other | Restate or merge (p. 157-158) |
+| Goldplating | Detail exceeds the need | Return to the goal (p. 158-159) |
+| Too much detail | The card is a spec | Remove, leave it to the conversation (p. 159) |
+| Interface detail too early | The story describes screens | Keep the UI out (p. 159-160) |
+| Thinking too far ahead | The story anticipates future stories | Return to the horizon (p. 160) |
+| Too many splits | The backlog is a dust of stories | Group (p. 160-161) |
+| The customer prioritizes badly | Everything is high priority | Have value decide (p. 161-162) |
+| The customer does not write | Devs invent needs | Escalate: it is a blocker, not a detail (p. 162) |
 
-## 8. Checklist de revue d'une story
+## 8. Review checklist for a story
 
-1. Le rôle, la capacité et le but tiennent-ils en une phrase ?
-2. La story est-elle **fermée** — un but atteint, pas une activité ?
-3. Peut-on nommer l'observation qui prouve qu'elle est finie ?
-4. La découpe, s'il y en a une, traverse-t-elle toutes les couches ?
-5. Les contraintes non fonctionnelles sont-elles sur la carte ?
-6. L'interface est-elle absente ou explicitement hors périmètre ?
-7. Le détail présent est-il celui nécessaire à l'estimation, pas plus ?
-8. Une story plus petite ou plus grosse voisine devrait-elle être fusionnée ou scindée ?
-9. Les hypothèses non validées sont-elles nommées comme hypothèses ?
+1. Do role, capability, and goal fit in one sentence?
+2. Is the story **closed** — a goal reached, not an activity?
+3. Can you name the observation that proves it is done?
+4. Does the split, if any, cross all layers?
+5. Are the non-functional constraints on the card?
+6. Is the interface absent or explicitly out of scope?
+7. Is the detail present the one needed for estimation, no more?
+8. Should a smaller or bigger neighbouring story be merged or split?
+9. Are unvalidated assumptions named as assumptions?
 
-## 9. Refus explicites
+## 9. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Découpe cette story en base, API, UI » | Refuser : découpe par couches, aucune tranche n'est livrable (p. 76). |
-| « Écris tous les cas d'erreur dans la carte » | Refuser le excès : la carte porte les critères, la conversation porte les cas (p. 5-7, 159). |
-| « Une story par champ du formulaire » | Refuser : smells « stories trop petites » et « trop de fractionnements » (p. 157, 160). |
-| « Donne-moi la liste des patterns de découpe » | Refuser : Cohn donne un principe et quatre gestes, pas un catalogue (p. 75-76, 24-26). |
-| « Le client est indisponible, invente les critères » | Refuser : proposer des hypothèses explicites, ne pas les présenter comme validées (p. 69). |
-| « Cette story est prête, on verra les tests après » | Refuser : non testable = pas prête (p. 27). |
-| « Fais une story par couche depuis cette spec : API, base, UI » | Refuser : découpe par couches, aucune tranche n'est livrable (p. 76). |
+| "Split this story into database, API, UI" | Refuse: split by layers, no slice is deliverable (p. 76). |
+| "Write all error cases on the card" | Refuse excess: the card carries criteria, the conversation carries cases (p. 5-7, 159). |
+| "One story per form field" | Refuse: "stories too small" and "too many splits" smells (p. 157, 160). |
+| "Give me the list of splitting patterns" | Refuse: Cohn gives a principle and four moves, not a catalog (p. 75-76, 24-26). |
+| "The customer is unavailable, invent the criteria" | Refuse: propose explicit assumptions, do not present them as validated (p. 69). |
+| "This story is ready, we'll see about the tests later" | Refuse: non-testable = not ready (p. 27). |
+| "Make one story per layer from this spec: API, database, UI" | Refuse: split by layers, no slice is deliverable (p. 76). |
 
-## 10. Format de réponse
+## 10. Response format
 
-Pour toute story examinée :
+For any story examined:
 
-1. **Le verdict** : `PRÊTE` ou `PAS PRÊTE`, avec les critères 1-6 en oui/non.
-2. **Le smells identifiés**, s'il y en a, nommés d'après le catalogue.
-3. **La découpe proposée**, s'il y en a une : type (compound / complexe), geste (opération, frontière de données, spike), et pourquoi chaque tranche est livrable.
-4. **Ce qui reste à valider par le client**, séparé de ce qui est décidé.
-5. **Le renvoi** : si la story est prête, le test d'acceptation revient à `outside-in-tdd`.
+1. **The verdict**: `READY` or `NOT READY`, with criteria 1-6 as yes/no.
+2. **The smells identified**, if any, named from the catalog.
+3. **The proposed split**, if any: type (compound / complex), move (operation, data boundary, spike), and why each slice is deliverable.
+4. **What remains to be validated by the customer**, separated from what is decided.
+5. **The referral**: if the story is ready, the acceptance test belongs to `outside-in-tdd`.
 
-Ne jamais présenter une hypothèse comme un critère validé, ni une découpe technique comme une tranche.
+Never present an assumption as a validated criterion, nor a technical split as a slice.
 
-## 11. Depuis une spécification
+## 11. From a specification
 
-Une spécification n'est pas une liste de stories. Pour en extraire des stories candidates :
+A specification is not a list of stories. To extract candidate stories from it:
 
-1. **Une story est un but d'un rôle** (p. 75, 80-81). Une exigence technique, une règle sans acteur ou une décision d'interface ne deviennent pas une story : elles vont dans une section « hors story ».
-2. **Une capacité trop grosse se découpe verticalement** (§ 5, p. 76). Une découpe par couche est refusée, même si la spec est écrite par couches.
-3. **Chaque story extraite reçoit ses scénarios et son verdict** (§ 3, § 10). Un scénario extrait de la spec n'est pas un critère validé : il reste une hypothèse tant que le client ne l'a pas confirmé (p. 69).
-4. **La source est citée** pour chaque story : fichier et section. Sans source, pas de story.
-5. **L'écriture du scénario et de ses branches appartient à `use-cases`** : niveau de but, scénario nominal, extensions, deux sorties. Ce skill décide quelles stories existent et quand elles sont prêtes ; il ne décide pas comment écrire leur comportement.
+1. **A story is a goal of a role** (p. 75, 80-81). A technical requirement, a rule without an actor, or an interface decision do not become a story: they go into an "out of story" section.
+2. **A capability that is too big is split vertically** (§ 5, p. 76). A split by layer is refused, even if the spec is written by layers.
+3. **Each extracted story receives its scenarios and its verdict** (§ 3, § 10). A scenario extracted from the spec is not a validated criterion: it remains an assumption until the customer has confirmed it (p. 69).
+4. **The source is cited** for each story: file and section. Without a source, no story.
+5. **Writing the scenario and its branches belongs to `use-cases`**: goal level, main success scenario, extensions, two exits. This skill decides which stories exist and when they are ready; it does not decide how to write their behavior.

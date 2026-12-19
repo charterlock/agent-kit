@@ -1,28 +1,28 @@
 ---
-description: Transforme un cap en graphe d'orchestration à valider — nœuds, portes exécutables, arrêts sur événement, suspensions sur question ouverte. Use when someone wants a one-shot, reviewable graph specification from a goal: a chain of agents and human gates, with the exit condition made explicit.
+description: Turns a goal into an orchestration graph to validate — nodes, executable gates, event stops, suspensions on open questions. Use when someone wants a one-shot, reviewable graph specification from a goal: a chain of agents and human gates, with the exit condition made explicit.
 agent: loop-engineer
 ---
 
-Cap ou intention : $ARGUMENTS
+Goal or intent: $ARGUMENTS
 
-Si l'entrée ci-dessus est vide, demande le cap à transformer en graphe, puis arrête-toi. Sans cap, tu ne sais pas ce que la chaîne doit produire : tu ne l'inventes pas.
+If the input above is empty, ask for the goal to turn into a graph, then stop. Without a goal, you do not know what the chain must produce: you do not invent it.
 
-Charge le skill `agent-harness`. Pour le reste, applique la méthode et les règles de l'agent `loop-engineer` : cette commande est un wrapper mince et ne recopie pas sa méthode.
+Load the `agent-harness` skill. For the rest, apply the method and rules of the `loop-engineer` agent: this command is a thin wrapper and does not copy its method.
 
-## Sortie
+## Output
 
-Tu produis une **proposition de graphe à valider**. La commande ne l'exécute pas : elle rend la proposition.
+You produce a **graph proposal to validate**. The command does not execute it: it returns the proposal.
 
-## Prochaine étape
+## Next step
 
-L'humain nommé dans chaque `gate: human:…` valide la proposition, le cap, les portes et les suspensions ; une suspension ouverte attend d'abord son `owner`. Le kit ne livre pas d'exécuteur : le graphe validé se confie à celui du projet, et `loop-engineer` l'audite ou le fait évoluer.
+The human named in each `gate: human:…` validates the proposal, the goal, the gates and the suspensions; an open suspension first waits for its `owner`. The kit does not ship an executor: the validated graph is handed to the project's executor, and `loop-engineer` audits it or evolves it.
 
-## Refus
+## Refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « L'agent s'arrête quand il a fini » | Refuser : nommer la commande ou l'humain qui constate la fin. |
-| « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, c'est une boucle ouverte. |
-| « Pas de porte, on verra » | Refuser : sans porte, il n'y a pas de harnais. |
-| « Écris tous les tests d'abord, puis implémente » | Refuser : c'est du test-first par lot, pas du TDD. Composer `tdd-microcycle@1` un comportement par appel. |
-| « Déduis le cap du code » | Refuser : le code dit le quoi, pas le pourquoi. Demander le cap. |
+| "The agent stops when it's done" | Refuse: name the command or the human who observes completion. |
+| "Loop until it works" | Refuse: without `max` or a circuit breaker, it is an open loop. |
+| "No gate, we'll see" | Refuse: without a gate, there is no harness. |
+| "Write all the tests first, then implement" | Refuse: that is batch test-first, not TDD. Compose `tdd-microcycle@1` one behavior per call. |
+| "Infer the goal from the code" | Refuse: code tells the what, not the why. Ask for the goal. |

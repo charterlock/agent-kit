@@ -1,178 +1,178 @@
 ---
 name: ddd-integrating
-description: Intégration entre Bounded Contexts (Vernon) — REST ou messaging, ANTICORRUPTION LAYER, Domain Events, sagas, CQRS. Quand on câble deux contextes ou conçoit un processus long.
+description: Integration between Bounded Contexts (Vernon) — REST or messaging, ANTICORRUPTION LAYER, Domain Events, sagas, CQRS. When wiring two contexts or designing a long-running process.
 ---
 
-# DDD intégré — faire parler deux contextes
+# DDD integrated — making two contexts talk
 
-Référence complète : `docs/agent-kit/iddd/02-architecture.md`, `04-services-events-modules.md`, `07-integration.md`, `09-aggregates-event-sourcing.md`.
+Full reference: `docs/agent-kit/iddd/02-architecture.md`, `04-services-events-modules.md`, `07-integration.md`, `09-aggregates-event-sourcing.md`.
 
-**Périmètre** : `ddd-strategic` décide **quels** contextes existent et **quelle relation** les lie (Evans). Ce skill décide **comment** cette relation se câble, et ce que chaque câblage coûte (Vernon). Les règles d'agrégat et de persistance restent dans `ddd-implementing` ; la direction des dépendances entre composants dans `clean-architecture`.
+**Scope**: `ddd-strategic` decides **which** contexts exist and **which relation** links them (Evans). This skill decides **how** that relation is wired, and what each wiring costs (Vernon). Aggregate and persistence rules remain in `ddd-implementing`; dependency direction between components is in `clean-architecture`.
 
-**Constat de départ** : « il y a toujours plusieurs Bounded Contexts dans tout projet d'importance » (p. 449). L'intégration n'est pas une option tardive ; c'est une décision de conception.
+**Starting observation**: “there are always multiple Bounded Contexts in any project of significance” (p. 449). Integration is not a late option; it is a design decision.
 
-## 1. Les quatre interdits d'intégration
+## 1. The four integration prohibitions
 
-1. **Aucun modèle partagé entre contextes.** Un objet du domaine qui traverse une frontière devient un contrat public : il ne peut plus changer librement (p. 452-453).
-2. **Aucune transaction distribuée.** Elle ne tient ni en disponibilité ni en performance ; la cohérence entre contextes est éventuelle (p. 451).
-3. **Aucune hypothèse de livraison unique.** Le transport peut livrer deux fois, dans le désordre, ou pas du tout (p. 501-502).
-4. **Aucune intégration sans traduction explicite.** Ce qui entre est traduit dans le langage du contexte récepteur, jamais adopté tel quel (p. 463-469).
+1. **No shared model between contexts.** A domain object crossing a boundary becomes a public contract: it can no longer change freely (p. 452-453).
+2. **No distributed transaction.** It holds neither in availability nor in performance; consistency between contexts is eventual (p. 451).
+3. **No assumption of single delivery.** Transport may deliver twice, out of order, or not at all (p. 501-502).
+4. **No integration without explicit translation.** What enters is translated into the receiving context's language, never adopted as is (p. 463-469).
 
-## 2. Arbre de décision — quel mode d'intégration
+## 2. Decision tree — which integration mode
 
 ```
-1. Quelle est la relation de context map ? (ddd-strategic)
-2. Le fournisseur peut-il être modifié ?
-   ├─ non, et sa sémantique est étrangère  → ANTICORRUPTION LAYER obligatoire
-   └─ oui, même équipe                     → PUBLISHED LANGUAGE possible
-3. Le consommateur a-t-il besoin de réagir, ou seulement de lire ?
-   ├─ lire à la demande, données de référence → REST (pull)
-   └─ réagir à un fait, flux d'événements     → messaging (push)
-4. Le fournisseur peut-il être indisponible ?
-   ├─ oui, et le consommateur doit continuer → messaging + store local
-   └─ non                                     → REST acceptable
-5. L'opération est-elle idempotente ? Si non → la rendre idempotente AVANT de brancher.
+1. What is the context map relation? (ddd-strategic)
+2. Can the supplier be modified?
+   ├─ no, and its semantics are foreign  → ANTICORRUPTION LAYER mandatory
+   └─ yes, same team                     → PUBLISHED LANGUAGE possible
+3. Does the consumer need to react, or only read?
+   ├─ read on demand, reference data → REST (pull)
+   └─ react to a fact, event stream  → messaging (push)
+4. Can the supplier be unavailable?
+   ├─ yes, and the consumer must continue → messaging + local store
+   └─ no                                  → REST acceptable
+5. Is the operation idempotent? If not → make it idempotent BEFORE wiring.
 ```
 
-**Décision par défaut** : REST pour les **lectures** et les ressources stables ; messaging pour les **faits** et les réactions. Le livre ne donne pas de dogme : il donne le prix de chaque voie.
+**Default decision**: REST for **reads** and stable resources; messaging for **facts** and reactions. The book offers no dogma: it gives the price of each path.
 
-| Critère | REST | Messaging | Page |
+| Criterion | REST | Messaging | Page |
 |---|---|---|---|
-| Autonomie du client | faible : le fournisseur doit être joignable | forte : le message peut attendre | 458, 305 |
-| Fraîcheur | immédiate à la lecture | différée, non garantie dans l'ordre | 306 |
-| Couplage | contrat d'API, versionné | contrat d'événement, versionné | 452-458 |
-| Panne du fournisseur | le client ne peut plus intégrer | le message est conservé puis redélivré | 458-459, 501-502 |
-| Effort de mise en œuvre | faible | infrastructure, supervision, déduplication | 469-508 |
+| Client autonomy | low: the supplier must be reachable | high: the message can wait | 458, 305 |
+| Freshness | immediate at read time | deferred, not guaranteed in order | 306 |
+| Coupling | API contract, versioned | event contract, versioned | 452-458 |
+| Supplier outage | the client can no longer integrate | the message is kept then redelivered | 458-459, 501-502 |
+| Implementation effort | low | infrastructure, monitoring, deduplication | 469-508 |
 
-## 3. ANTICORRUPTION LAYER — la seule protection réelle
+## 3. ANTICORRUPTION LAYER — the only real protection
 
-**Règle** : la traduction vit dans une couche dédiée du contexte **client**, jamais dans le domaine.
+**Rule**: translation lives in a dedicated layer of the **client** context, never in the domain.
 
-| Ce que fait l'ACL | Ce qu'elle ne fait pas |
+| What the ACL does | What it does not do |
 |---|---|
-| traduire le modèle du fournisseur vers le langage local | exposer les types du fournisseur au domaine |
-| absorber les changements de contrat | décider des règles métier |
-| isoler les protocoles (REST, messaging) | servir de repository |
+| translate the supplier's model into the local language | expose the supplier's types to the domain |
+| absorb contract changes | decide business rules |
+| isolate protocols (REST, messaging) | serve as a repository |
 
-**Test de fuite** : si un type, un nom de champ ou une exception du fournisseur apparaît dans un agrégat ou un service de domaine, l'ACL est contournée (p. 463-469).
+**Leak test**: if a supplier type, field name or exception appears in an aggregate or a domain service, the ACL is bypassed (p. 463-469).
 
-**Pour REST** : le client du contexte consommateur appelle la ressource, l'ACL convertit la représentation en objets locaux, puis le service applicatif exécute la commande (p. 459-469).
+**For REST**: the client of the consumer context calls the resource, the ACL converts the representation into local objects, then the application service executes the command (p. 459-469).
 
-**Pour messaging** : le listener du contexte consommateur traduit l'événement reçu, puis délègue à un service applicatif idempotent (p. 469-476).
+**For messaging**: the listener of the consumer context translates the received event, then delegates to an idempotent application service (p. 469-476).
 
-## 4. DOMAIN EVENTS comme contrat public
+## 4. DOMAIN EVENTS as a public contract
 
-Un événement publié hors du contexte n'est plus un détail d'implémentation : c'est une API.
+An event published outside the context is no longer an implementation detail: it is an API.
 
-| Règle | Conséquence | Page |
+| Rule | Consequence | Page |
 |---|---|---|
-| Nom au passé, à l'indicatif | `BacklogItemCommitted`, jamais `CommitBacklogItem` | 288-294 |
-| Contenu minimal | identités, pas d'objets entiers : « bien conçus, les Events ne transportent presque jamais des objets entiers » | 305 |
-| Immuable | un événement est un fait, on ne le corrige pas | 294 |
-| Horodaté et identifié | permet la déduplication et le rejeu | 295 |
-| Versionné | un contrat publié ne se casse pas silencieusement | 452-458 |
+| Name in the past tense, indicative | `BacklogItemCommitted`, never `CommitBacklogItem` | 288-294 |
+| Minimal content | identities, not whole objects: “well-designed Events almost never transport whole objects” | 305 |
+| Immutable | an event is a fact, it is not corrected | 294 |
+| Timestamped and identified | enables deduplication and replay | 295 |
+| Versioned | a published contract is not broken silently | 452-458 |
 
-**Deux voies de diffusion distante** (p. 307-331) :
+**Two remote diffusion channels** (p. 307-331):
 
-| Voie | Mécanisme | Garantie | Coût |
+| Channel | Mechanism | Guarantee | Cost |
 |---|---|---|---|
-| Ressources REST de notification | le consommateur interroge un flux (`NotificationLog`) | ordre respecté, rejeu possible | polling, latence, ne se comporte pas comme une file (p. 312-313) |
-| Messaging middleware | publication sur un bus | livraison rapide, push | au moins une fois, désordre possible, infrastructure à superviser (p. 317-331) |
+| REST notification resources | the consumer polls a feed (`NotificationLog`) | order respected, replay possible | polling, latency, does not behave like a queue (p. 312-313) |
+| Messaging middleware | publication on a bus | fast delivery, push | at least once, possible disorder, infrastructure to monitor (p. 317-331) |
 
-**Ne pas confondre** : un flux REST de notifications n'est pas une `Queue`. Il ne tient pas l'ordre d'une file et n'offre pas d'acquittement (p. 312-313).
+**Do not confuse**: a REST notification feed is not a `Queue`. It does not preserve queue ordering and offers no acknowledgment (p. 312-313).
 
-## 5. Processus longs — qui porte l'état ?
+## 5. Long-running processes — who carries the state?
 
-Un processus long (saga) est un objet du domaine qui **coordonne** des agrégats, sans jamais les modifier directement.
+A long-running process (saga) is a domain object that **coordinates** aggregates, without ever modifying them directly.
 
-| Question | Réponse | Page |
+| Question | Answer | Page |
 |---|---|---|
-| Où vit l'état du processus ? | dans un agrégat dédié au processus, pas dans les agrégats participants | 481-493 |
-| Qui décide de la suite ? | le processus, à partir des événements reçus | 493-503 |
-| Que faire d'une réponse qui n'arrive jamais ? | tracker de time-out, avec relance ou compensation | 493-503 |
-| Qui compense un échec partiel ? | le processus, par une commande explicite | 503-507 |
-| Peut-on éviter d'assumer la responsabilité ? | oui, en déléguant à un service tiers — mais on perd la trace | 481-493 |
+| Where does process state live? | in an aggregate dedicated to the process, not in the participating aggregates | 481-493 |
+| Who decides what happens next? | the process, from received events | 493-503 |
+| What about a response that never arrives? | a timeout tracker, with retry or compensation | 493-503 |
+| Who compensates a partial failure? | the process, through an explicit command | 503-507 |
+| Can responsibility be avoided? | yes, by delegating to a third-party service — but the trace is lost | 481-493 |
 
-**Règle dure** : un processus long ne détient pas de pointeur vers les agrégats qu'il coordonne ; il détient leurs identités et agit par commandes (p. 481-493).
+**Hard rule**: a long-running process holds no pointer to the aggregates it coordinates; it holds their identities and acts through commands (p. 481-493).
 
-## 6. Défaillances — les trois cas que le livre traite
+## 6. Failures — the three cases the book covers
 
-| Défaillance | Conséquence | Parade nommée | Page |
+| Failure | Consequence | Named remedy | Page |
 |---|---|---|---|
-| Livraison en double (at-least-once) | la même commande rejouée crée deux fois | **idempotence** côté récepteur, pas déduplication côté transport | 501-502 |
-| Message jamais livré | l'action n'est jamais demandée | NAK, redélivrance, puis back-off exponentiel plafonné | 502 |
-| Ordre non garanti | un événement arrive avant celui qui le précède | état du processus tolérant au désordre, ou clé de séquence | 477-479 |
+| Duplicate delivery (at-least-once) | the same command replayed creates twice | **idempotence** on the receiver side, not deduplication on the transport side | 501-502 |
+| Message never delivered | the action is never requested | NAK, redelivery, then bounded exponential back-off | 502 |
+| Order not guaranteed | an event arrives before the one preceding it | process state tolerant to disorder, or a sequence key | 477-479 |
 
-**Règle** : l'idempotence se conçoit dans le **service applicatif** (clé d'opération, état déjà atteint), jamais en supposant que le bus livre une seule fois (p. 501-502).
+**Rule**: idempotence is designed in the **application service** (operation key, state already reached), never by assuming the bus delivers only once (p. 501-502).
 
-## 7. CQRS — un remède, pas un style
+## 7. CQRS — a remedy, not a style
 
-« CQRS is the right choice when it removes a risk that has a high probability of causing failure if ignored » (p. 147).
+“CQRS is the right choice when it removes a risk that has a high probability of causing failure if ignored” (p. 147).
 
-| Condition | Sans CQRS | Avec CQRS |
+| Condition | Without CQRS | With CQRS |
 |---|---|---|
-| Les vues traversent plusieurs agrégats | requêtes lentes, chargement d'agrégats entiers | modèle de lecture dédié | 
-| Le modèle d'écriture est contraint par l'affichage | agrégats gonflés pour servir l'UI | séparation des deux modèles |
-| La cohérence éventuelle de la vue est acceptable | — | acceptable seulement si l'UI est conçue pour le pire cas |
+| Views span several aggregates | slow queries, loading whole aggregates | dedicated read model |
+| The write model is constrained by the display | aggregates bloated to serve the UI | separation of the two models |
+| Eventual consistency of the view is acceptable | — | acceptable only if the UI is designed for the worst case |
 
-**Prix** : deux modèles, deux stockages, une synchronisation, une UI qui doit gérer un état périmé (p. 138-147). Si le besoin tient dans une seule vue simple, CQRS introduit de la « complexité accidentelle » (p. 147).
+**Price**: two models, two stores, one synchronization, a UI that must handle stale state (p. 138-147). If the need fits in a single simple view, CQRS introduces “accidental complexity” (p. 147).
 
-## 8. Event Sourcing — les conditions explicites
+## 8. Event Sourcing — the explicit conditions
 
-L'annexe A ne vend pas le pattern ; elle pose des conditions (p. 539-558).
+Appendix A does not sell the pattern; it sets conditions (p. 539-558).
 
-| Condition | Si vraie | Si fausse | Page |
+| Condition | If true | If false | Page |
 |---|---|---|---|
-| Domaine complexe, avantage concurrentiel réel | l'effort de définition des événements se justifie | l'historique coûte plus qu'il ne rapporte | 541 |
-| Équipe expérimentée, outillage disponible | coûts maîtrisés | risque accru | 541 |
-| Historique complet à valeur métier | l'audit est un actif | stocker des faits sans usage | 540 |
-| CQRS assumé | projections obligatoires | les flux sont difficilement interrogeables | 541, 570 |
-| Event store à consistance forte | append-only valide | le modèle se fragilise | 558 |
-| Flux borné ou archivé | performance tenable | snapshots, cache, partitionnement nécessaires | 558-561 |
+| Complex domain, real competitive advantage | the effort of defining events is justified | history costs more than it returns | 541 |
+| Experienced team, tooling available | costs kept under control | increased risk | 541 |
+| Complete history with business value | audit is an asset | storing facts with no use | 540 |
+| CQRS accepted | projections are mandatory | streams are hard to query | 541, 570 |
+| Strongly consistent event store | valid append-only | the model becomes fragile | 558 |
+| Bounded or archived streams | sustainable performance | snapshots, cache, partitioning required | 558-561 |
 
-**Conséquence structurelle** : un agrégat event-sourcé se reconstitue par rejeu ; ses méthodes doivent être rejouables sans effet de bord consommé (p. 555-557).
+**Structural consequence**: an event-sourced aggregate is reconstituted by replay; its methods must be replayable without consumed side effects (p. 555-557).
 
-## 9. Signaux d'alerte
+## 9. Warning signs
 
-| Signal observé | Ce qui est probablement cassé | Page |
+| Signal observed | What is probably broken | Page |
 |---|---|---|
-| Un DTO du fournisseur apparaît dans un agrégat | ACL contournée | 463-469 |
-| Deux contextes partagent une classe de domaine | couplage par le modèle, frontière fictive | 452-453 |
-| Un `@Transactional` couvre deux contextes | transaction distribuée déguisée | 451 |
-| Le listener suppose une livraison unique | idempotence absente | 501-502 |
-| Un processus long détient un pointeur vers un agrégat | couplage d'état, compensation impossible | 481-493 |
-| Un événement transporte un objet entier | contrat trop large, couplage | 305 |
-| CQRS ajouté « pour la scalabilité » sans mesure | complexité accidentelle | 147 |
-| Event sourcing choisi pour l'audit sans équipe outillée | projet à risque | 541 |
+| A supplier DTO appears in an aggregate | ACL bypassed | 463-469 |
+| Two contexts share a domain class | model coupling, fictional boundary | 452-453 |
+| A `@Transactional` covers two contexts | disguised distributed transaction | 451 |
+| The listener assumes single delivery | missing idempotence | 501-502 |
+| A long-running process holds a pointer to an aggregate | state coupling, compensation impossible | 481-493 |
+| An event carries a whole object | overly broad contract, coupling | 305 |
+| CQRS added “for scalability” without measurement | accidental complexity | 147 |
+| Event sourcing chosen for audit without a tooled team | risky project | 541 |
 
-## 10. Checklist avant de brancher deux contextes
+## 10. Checklist before wiring two contexts
 
-- [ ] La relation de context map est nommée (partenariat, client/fournisseur, conformiste, ACL, separate ways…) et assumée.
-- [ ] L'ACL existe des deux côtés nécessaires : traduction entrante, contrat sortant.
-- [ ] Aucun type du fournisseur ne franchit la frontière du domaine.
-- [ ] Chaque opération exposée est idempotente, ou son rejeu est sans conséquence.
-- [ ] Le consommateur survit à l'indisponibilité du fournisseur (message conservé ou dégradation prévue).
-- [ ] Les événements sont nommés au passé, minimaux, versionnés.
-- [ ] Un processus long a un état persistant, des time-outs et une compensation.
-- [ ] CQRS ou event sourcing, s'ils sont choisis, répondent à une condition nommée — pas à une mode.
+- [ ] The context map relation is named (partnership, customer/supplier, conformist, ACL, separate ways…) and accepted.
+- [ ] The ACL exists on both necessary sides: incoming translation, outgoing contract.
+- [ ] No supplier type crosses the domain boundary.
+- [ ] Each exposed operation is idempotent, or its replay has no consequence.
+- [ ] The consumer survives supplier unavailability (message kept or degradation planned).
+- [ ] Events are named in the past tense, minimal, versioned.
+- [ ] A long-running process has persistent state, timeouts and compensation.
+- [ ] CQRS or event sourcing, if chosen, answers a named condition — not a fashion.
 
-## 11. Format de réponse attendu
+## 11. Expected response format
 
-1. **Relation** — quel type de relation entre les deux contextes, et pourquoi.
-2. **Mode** — REST ou messaging, avec la conséquence sur la fraîcheur et la disponibilité.
-3. **Traduction** — où vit l'ACL, quels termes sont traduits, quels termes sont refusés.
-4. **Contrat** — les événements publiés : nom, contenu, version.
-5. **Défaillances** — double livraison, désordre, indisponibilité : la parade retenue pour chacune.
-6. **Coût** — infrastructure, supervision, tests d'intégration, exploitation.
+1. **Relation** — which type of relation between the two contexts, and why.
+2. **Mode** — REST or messaging, with the consequence on freshness and availability.
+3. **Translation** — where the ACL lives, which terms are translated, which terms are refused.
+4. **Contract** — the published events: name, content, version.
+5. **Failures** — duplicate delivery, disorder, unavailability: the chosen remedy for each.
+6. **Cost** — infrastructure, monitoring, integration tests, operations.
 
-## 12. Refus explicites
+## 12. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Partage la base entre les deux services » | Couplage par les données : les schémas deviennent un contrat non versionné (p. 452-453) |
-| « Fais une transaction distribuée sur les deux contextes » | Refuser : cohérence éventuelle + compensation (p. 451) |
-| « Mets l'ACL dans le domaine, c'est plus court » | La traduction est une préoccupation d'infrastructure (p. 463-469) |
-| « Le bus garantit une seule livraison » | Faux par défaut : concevoir l'idempotence (p. 501-502) |
-| « Ajoute CQRS, on en aura besoin » | Seulement si cela supprime un risque à forte probabilité (p. 147) |
-| « Passe en event sourcing pour tracer » | Conditions : domaine complexe, équipe outillée, historique à valeur métier (p. 541) |
-| « Un saga suffit, pas besoin d'état » | Sans état persistant, ni reprise ni compensation possibles (p. 481-493) |
+| “Share the database between the two services” | Data coupling: schemas become an unversioned contract (p. 452-453) |
+| “Run a distributed transaction across the two contexts” | Refuse: eventual consistency + compensation (p. 451) |
+| “Put the ACL in the domain, it's shorter” | Translation is an infrastructure concern (p. 463-469) |
+| “The bus guarantees single delivery” | False by default: design idempotence (p. 501-502) |
+| “Add CQRS, we'll need it” | Only if it removes a high-probability risk (p. 147) |
+| “Switch to event sourcing for traceability” | Conditions: complex domain, tooled team, history with business value (p. 541) |
+| “A saga is enough, no need for state” | Without persistent state, neither resume nor compensation is possible (p. 481-493) |

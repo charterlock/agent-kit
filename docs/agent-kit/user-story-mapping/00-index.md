@@ -1,37 +1,37 @@
 # User Story Mapping — Jeff Patton
 
-**Source** : Jeff Patton (avec Peter Economy), *User Story Mapping: Discover the Whole Story, Build the Right Product*, O'Reilly, 2014, ISBN 978-1-491-90490-9. PDF de **324 pages**, texte extractible.
+**Source**: Jeff Patton (with Peter Economy), *User Story Mapping: Discover the Whole Story, Build the Right Product*, O'Reilly, 2014, ISBN 978-1-491-90490-9. PDF of **324 pages**, extractable text.
 
-**Pagination** : la page imprimée 1 est la page PDF 47. La correspondance est **page imprimée = page PDF − 46**. Les liminaires sont en chiffres romains : **page romaine = page PDF − 2** (`xi` = PDF 13, `xxix` = PDF 31). Toutes les références (`p. 137`) renvoient à la **page imprimée**, jamais à la page PDF.
+**Pagination**: printed page 1 is PDF page 47. The mapping is **printed page = PDF page − 46**. Front matter uses Roman numerals: **Roman page = PDF page − 2** (`xi` = PDF 13, `xxix` = PDF 31). All references (`p. 137`) point to the **printed page**, never to the PDF page.
 
-**Nature du fichier** : PDF de l'édition anglaise, avec une couche texte réelle — donc citable à la page, contrairement au scan chinois qui occupait l'étagère. Son `startxref` est corrompu : `pypdf` le répare seul, mais `qpdf --check` doit être passé avant d'automatiser une extraction.
+**Nature of the file**: PDF of the English edition, with a real text layer — therefore citable by page, unlike the Chinese scan that used to sit on the shelf. Its `startxref` is corrupted: `pypdf` repairs it on its own, but `qpdf --check` must be run before automating any extraction.
 
-## Périmètre : une tranche, pas le livre entier
+## Scope: a slice, not the whole book
 
-Ce dossier couvre les chapitres qui traitent **la découpe du travail** — la seule question que le kit n'avait pas de propriétaire pour trancher. Le reste du livre est nommé, pas digéré.
+This folder covers the chapters that deal with **slicing work** — the only question the kit had no owner to settle. The rest of the book is named, not digested.
 
-| Fichier | Chapitres | Pages | Contenu |
+| File | Chapters | Pages | Content |
 |---|---|---|---|
-| `01-construire-moins.md` | 2-3 | 21-50 | « il y a toujours trop à faire », résultat contre fonctionnalité, les trois définitions du MVP, construire moins que le minimum |
-| `02-decouper-par-la-valeur.md` | 10-12 | 131-166 | gâteau et cupcakes, les trois tailles d'une story, cailloux, epics et thèmes, opportunity → discovery → delivery, ateliers, évaluation |
-| `03-petits-pas-et-juste-a-temps.md` | 4, 16-17 | 51-66, 217-246 | walking skeleton, budget de livraison, da Vinci, atelier de story, *split and thin*, Good-Better-Best, astéroïdes |
-| `04-limites-et-collisions.md` | — | — | ce que le livre ne donne pas, collisions avec Cohn et Torres, dessein du skill |
+| `01-building-less.md` | 2-3 | 21-50 | "there's always too much to do", outcome vs. feature, the three definitions of MVP, building less than the minimum |
+| `02-slicing-by-value.md` | 10-12 | 131-166 | cake and cupcakes, the three sizes of a story, rocks, epics and themes, opportunity → discovery → delivery, workshops, evaluation |
+| `03-small-steps-and-just-in-time.md` | 4, 16-17 | 51-66, 217-246 | walking skeleton, delivery budget, da Vinci, story workshop, *split and thin*, Good-Better-Best, asteroids |
+| `04-limits-and-collisions.md` | — | — | what the book does not give, collisions with Cohn and Torres, design of the skill |
 
-**Chapitres écartés et pourquoi** : 1 et 5-9 (récit, *backbone*, cartes et conversations) décrivent la fabrication d'une carte, pas la découpe ; ils sont cités ponctuellement quand ils éclairent une règle. 13-15 (opportunités, discovery, apprentissage validé) recouvrent `mapping-opportunities`, `generating-solutions` et `conducting-weekly-customer-interviews` : les digérer ici créerait un second propriétaire. 18 (apprentissage en production) appartient à la mesure, hors kit.
+**Chapters set aside and why**: 1 and 5-9 (narrative, *backbone*, cards and conversations) describe how to make a map, not slicing; they are cited occasionally when they illuminate a rule. 13-15 (opportunities, discovery, validated learning) overlap `mapping-opportunities`, `generating-solutions` and `conducting-weekly-customer-interviews`: digesting them here would create a second owner. 18 (learning in production) belongs to measurement, outside the kit.
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucun catalogue nommé de patterns de découpe.** Patton donne des *gestes* (couper par résultat, par étape de workflow, par règle métier, par acceptance criteria, par Good-Better-Best), pas une liste numérotée. Un skill qui prétendrait citer « le pattern 7 » inventerait.
-- **Pas de définition du MVP qui tranche.** Trois définitions coexistent (p. 33-35) et l'auteur assume l'ambiguïté du mot ; il préfère *minimum viable solution*.
-- **Pas de méthode de mesure.** Le livre dit « utilisez des métriques » (p. 153-154) sans dire lesquelles : c'est `framing-outcomes`, ou rien.
-- **Pas de règle de priorisation.** Il refuse la priorisation par fonctionnalités (p. 29) et renvoie au résultat ; le choix entre deux résultats reste hors livre.
+- **No named catalogue of slicing patterns.** Patton gives *moves* (slice by outcome, by workflow step, by business rule, by acceptance criteria, by Good-Better-Best), not a numbered list. A skill that claimed to cite "pattern 7" would be making it up.
+- **No definitive MVP definition.** Three definitions coexist (p. 33-35) and the author accepts the word's ambiguity; he prefers *minimum viable solution*.
+- **No measurement method.** The book says "use metrics" (p. 153-154) without saying which ones: that is `framing-outcomes`, or nothing.
+- **No prioritization rule.** He rejects feature-based prioritization (p. 29) and refers back to the outcome; choosing between two outcomes remains outside the book.
 
-## Défauts d'extraction à déclarer
+## Extraction defects to declare
 
-- **`Y ou` pour `You`** : 182 occurrences, artefact de crénage sur le Y majuscule en début de mot. Toute citation doit recomposer le mot, et le signaler si la lettre compte.
-- **16 pages sans texte exploitable** (figures, planches, pages blanches) : les cartes, les schémas et les photos ne sont pas extractibles. Les digests ne décrivent que ce que la prose en dit ; aucune figure n'est reconstituée.
-- Les tableaux sont parfois aplatis (colonnes perdues) ; chaque cas rencontré est signalé dans le fichier concerné.
+- **`Y ou` for `You`**: 182 occurrences, a kerning artifact on uppercase Y at the start of a word. Any quotation must reconstruct the word, and flag it if the letter matters.
+- **16 pages without usable text** (figures, plates, blank pages): maps, diagrams and photos are not extractable. The digests describe only what the prose says about them; no figure is reconstructed.
+- **Tables are sometimes flattened** (columns lost); each case encountered is flagged in the relevant file.
 
-## Place dans le kit
+## Place in the kit
 
-Le livre ne possède qu'un skill : `story-slicing`. Il ne prend pas la place de `user-stories` (readiness, INVEST, smells de Cohn) ni de `mapping-opportunities` (structure de l'espace des problèmes). Il répond à une seule question : **ce travail est trop gros — où et comment le couper ?**
+The book owns only one skill: `story-slicing`. It does not replace `user-stories` (readiness, INVEST, Cohn's smells) or `mapping-opportunities` (structure of the problem space). It answers a single question: **this work is too big — where and how should it be sliced?**

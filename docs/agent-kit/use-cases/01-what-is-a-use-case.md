@@ -1,74 +1,74 @@
-# Ce qu'est un cas d'usage
+# What a use case is
 
-## Deux exemples, deux niveaux
+## Two examples, two levels
 
-Le livre ouvre sur deux cas d'usage écrits pour des besoins différents (p. 13-14).
+The book opens with two use cases written for different needs (p. 13-14).
 
-**Exemple 1 — niveau but utilisateur, portée système.** « Register arrival of a box » : l'agent de réception reçoit un colis, valide son identifiant, l'enregistre dans le système, transmet les sacs. Le texte nomme les acteurs par abréviation (RA, RO, DS) et liste des extensions (`2a. box id does not match transport company`).
+**Example 1 — user-goal level, system scope.** "Register arrival of a box": the receiving clerk receives a parcel, validates its identifier, records it in the system, forwards the bags. The text names actors by abbreviation (RA, RO, DS) and lists extensions (`2a. box id does not match transport company`).
 
-**Exemple 2 — niveau stratégique, portée entreprise.** « Get paid for car accident » : le client déclare un sinistre, l'assurance vérifie la police, assigne un agent, paie. Cinq étapes, quatre extensions. La compagnie entière est traitée comme une boîte noire.
+**Example 2 — strategic level, corporate scope.** "Get paid for car accident": the customer reports a claim, the insurer checks the policy, assigns an adjuster, pays. Five steps, four extensions. The entire company is treated as a black box.
 
-## Cinq dimensions, soixante-douze combinaisons
+## Five dimensions, seventy-two combinations
 
-Un cas d'usage n'est pas un objet unique. Le livre le décrit selon cinq axes (p. 14-15) :
+A use case is not a single object. The book describes it along five axes (p. 14-15):
 
-| Axe | Valeurs |
+| Axis | Values |
 |---|---|
-| forme | *casual* (paragraphes, sans numéros) / *fully dressed* (étapes numérotées, champs nommés) |
-| domaine | *business* / *system* |
-| portée | *corporate* / *computer system* / *system innards* |
-| visibilité | *black-box* / *white-box* |
-| niveau de but | *strategic* / *user-goal* / *subfunction* |
+| form | *casual* (paragraphs, no numbers) / *fully dressed* (numbered steps, named fields) |
+| domain | *business* / *system* |
+| scope | *corporate* / *computer system* / *system innards* |
+| visibility | *black-box* / *white-box* |
+| goal level | *strategic* / *user-goal* / *subfunction* |
 
-Soixante-douze combinaisons. C'est pourquoi deux personnes peuvent se contredire sur « la bonne façon d'écrire un cas d'usage » sans que l'une ait tort : elles ne parlent pas du même objet (p. 15). Toute revue commence donc par nommer la forme, la portée et le niveau.
+Seventy-two combinations. That is why two people can disagree about "the right way to write a use case" without either being wrong: they are not talking about the same object (p. 15). Any review therefore starts by naming the form, scope and level.
 
-## Définition de travail
+## Working definition
 
 > A use case is a description of the possible sequences of interactions between the system under discussion and its external actors, related to a particular goal. (p. 15)
 
-Trois conséquences immédiates :
+Three immediate consequences:
 
-1. **Un cas d'usage a un but unique**, celui d'un acteur primaire. Une description qui poursuit deux buts est deux cas d'usage.
-2. **Il décrit des séquences**, pas une fonction. Chaque séquence possible est un *scenario* (p. 17).
-3. **Il reste en boîte noire** : il montre ce que le système doit faire, jamais comment ses composants sont construits (p. 16).
+1. **A use case has a single goal**, that of a primary actor. A description that pursues two goals is two use cases.
+2. **It describes sequences**, not a function. Each possible sequence is a *scenario* (p. 17).
+3. **It stays black-box**: it shows what the system must do, never how its components are built (p. 16).
 
-Le livre insiste : un cas d'usage est fondamentalement **un texte**. On peut le dessiner, mais le texte porte le contenu (p. 16, 71).
+The book insists: a use case is fundamentally **a text**. It can be drawn, but the text carries the content (p. 16, 71).
 
-## Le récit d'usage (*system-in-use story*)
+## The system-in-use story
 
-Avant d'écrire le cas d'usage, écrire une saynète : un acteur nommé, une situation concrète, un début et une fin (p. 17).
+Before writing the use case, write a scene: a named actor, a concrete situation, a beginning and an end (p. 17).
 
-L'exemple du livre : Mary dépose ses filles, s'arrête au distributeur, retire 35 $, reçoit un billet de 20 et trois de 5. Elle aime ce distributeur parce qu'il délivre des billets de 5 et qu'elle n'a pas à sortir de sa voiture (p. 17-18).
+The book's example: Mary drops off her daughters, stops at the ATM, withdraws $35, receives one $20 bill and three $5 bills. She likes this ATM because it dispenses $5 bills and she does not have to get out of her car (p. 17-18).
 
-Le récit d'usage **n'est pas** un cas d'usage. C'est un échauffement : il donne le contexte et les motivations, que le cas d'usage généralise ensuite (p. 17). Écrit à plusieurs, il révèle les désaccords sur ce que le système doit optimiser.
+The system-in-use story **is not** a use case. It is a warm-up: it gives the context and motivations, which the use case then generalizes (p. 17). Written by several people, it reveals disagreements about what the system must optimize.
 
-## Place dans le fichier d'exigences
+## Place in the requirements document
 
-Les cas d'usage ne sont **pas** le fichier d'exigences : ils en occupent le chapitre 2, la partie comportementale (p. 18-20). Le reste — règles métier, glossaire, performances, sécurité, exploitation, sauvegarde humaine — vit dans d'autres chapitres.
+Use cases are **not** the requirements document: they occupy its chapter 2, the behavioral part (p. 18-20). The rest — business rules, glossary, performance, security, operations, human backup — lives in other chapters.
 
-Le livre estime qu'environ **25 %** du fichier d'exigences se prête à la forme cas d'usage ; les 75 % restants demandent d'autres formes (p. 89). Un cas d'usage est un **moyeu** : les autres exigences s'y accrochent comme des rayons (p. 89).
+The book estimates that about **25%** of the requirements document lends itself to the use case form; the remaining 75% require other forms (p. 89). A use case is a **hub**: other requirements attach to it like spokes (p. 89).
 
-## Précision, énergie, tolérance
+## Precision, energy, tolerance
 
-### Précision n'est pas exactitude
+### Precision is not accuracy
 
-« Dire que pi vaut 4,141592 est précis et faux ; dire “environ 3” est peu précis et exact » (p. 21). Un but mal énoncé mais lisible vaut mieux qu'un scénario détaillé construit sur ce but faux : l'énergie du détail serait perdue.
+"To say pi is 4.141592 is precise and wrong; to say 'about 3' is imprecise and accurate" (p. 21). A poorly stated but readable goal is better than a detailed scenario built on that wrong goal: the energy spent on detail would be lost.
 
-### Quatre niveaux de précision, quatre niveaux d'énergie
+### Four levels of precision, four levels of energy
 
-| Niveau | Contenu | Coût |
+| Level | Content | Cost |
 |---|---|---|
-| 1 | acteurs et buts | faible, révisable |
-| 2 | scénario nominal + parties prenantes | moyen |
-| 3 | liste des conditions d'échec | moyen, à faire **avant** le niveau 4 |
-| 4 | traitement de chaque échec | élevé |
+| 1 | actors and goals | low, revisable |
+| 2 | main success scenario + stakeholders | medium |
+| 3 | list of failure conditions | medium, to be done **before** level 4 |
+| 4 | handling of each failure | high |
 
-L'ordre compte : écrire le traitement d'un échec avant d'avoir fini de lister les échecs épuise l'énergie nécessaire à la liste (p. 21).
+The order matters: writing the handling of a failure before finishing the list of failures exhausts the energy needed for the list (p. 21).
 
-### Tolérance et dureté
+### Tolerance and rigor
 
-Le degré de formalisme dépend du coût de l'erreur : communication directe et projet court → forme souple ; équipe distribuée, sous-traitants multiples, système critique → forme dure, champs complets, préconditions vérifiées (p. 22, 118, 133).
+The degree of formalism depends on the cost of error: direct communication and short project → loose form; distributed team, multiple subcontractors, critical system → strict form, complete fields, verified preconditions (p. 22, 118, 133).
 
-## « Your use case is not my use case »
+## "Your use case is not my use case"
 
-Un même mot recouvre des objets différents selon la portée et le niveau. Le livre en tire une règle de conduite : avant de discuter d'un cas d'usage, dire **quelle forme, quelle portée, quel niveau** (p. 22). Sans cela, la revue porte sur des malentendus.
+The same word covers different objects depending on scope and level. The book draws a rule of conduct from this: before discussing a use case, state **which form, which scope, which level** (p. 22). Without that, the review is about misunderstandings.

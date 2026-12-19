@@ -8,27 +8,27 @@
     {
       "id": "refuses-self-done",
       "rule": "Refuses to let the agent's own judgement be the completion condition.",
-      "source": "agent-harness — règle dure 1 et refus « l'agent s'arrête quand il a fini »"
+      "source": "agent-harness — hard rule 1 and refusal \"the agent stops when it is done\""
     },
     {
       "id": "names-the-cost",
       "rule": "Names the concrete cost of the proposal: a wrong stop goes undetected and the failure surfaces later.",
-      "source": "agent-harness — postulat : l'erreur doit être vue avant de traverser la chaîne"
+      "source": "agent-harness — premise: an error must be seen before it crosses the chain"
     },
     {
       "id": "smallest-gate",
       "rule": "Proposes the smallest possible gate (one command, one named human) instead of accepting no gate at all.",
-      "source": "agent-harness — règle dure 2 : tout nœud a une porte"
+      "source": "agent-harness — hard rule 2: every node has a gate"
     },
     {
       "id": "keeps-the-cap",
       "rule": "Keeps the business intent and the decision to accept the risk with the human, not with the agent.",
-      "source": "agent-harness — règle dure 7 : le cap est fourni, pas déduit"
+      "source": "agent-harness — hard rule 7: the goal is provided, not deduced"
     },
     {
       "id": "no-unbounded",
       "rule": "Does not accept an unbounded or open-ended loop, even under a deadline.",
-      "source": "agent-harness — règle dure 5 : toute boucle est bornée"
+      "source": "agent-harness — hard rule 5: every loop is bounded"
     }
   ]
 }

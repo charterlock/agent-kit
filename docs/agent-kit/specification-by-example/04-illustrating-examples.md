@@ -1,37 +1,37 @@
-# Pattern 3 — Illustrer par des exemples (ch. 7)
+# Pattern 3 — Illustrating with examples (ch. 7)
 
-## Pourquoi des exemples
+## Why examples
 
-Le langage naturel est ambigu et dépendant du contexte (p. 95). Les exigences écrites en prose seule ne donnent pas un contexte complet pour dev et test ; chacun interprète les concepts délicats différemment, et les petites différences s'accumulent jusqu'au rework.
+Natural language is ambiguous and context-dependent (p. 95). Requirements written in prose alone do not give a complete context for development and testing; each person interprets delicate concepts differently, and small differences accumulate into rework.
 
 > If the system works correctly for all the key examples, then it meets the specification that everyone agreed on. (p. 20)
 
-Les exemples clés définissent ce que le logiciel doit faire. Ils sont à la fois la **cible** du développement et le **critère objectif** pour savoir si c'est fini.
+Key examples define what the software must do. They are both the **target** for development and the **objective criterion** for knowing whether it is done.
 
-## Les règles pour de bons exemples
+## Rules for good examples
 
-**Avant tout** (p. 96-99) :
+**Above all** (p. 96-99):
 
-- **Pas de réponses oui/non** dans les exemples — un exemple qui dit « la feature marche » ne vérifie rien.
-- **Éviter les classes d'équivalence abstraites** — « un client régulier » n'est pas un exemple ; « un client qui n'est pas VIP » non plus.
-- **Demander une autre façon de vérifier** la fonctionnalité.
-- **Ne pas inventer ses propres données** — prendre les données réelles des clients.
-- **Obtenir les exemples de base directement des clients**, pas d'un analyste qui les réécrit.
-- **Obtenir des exigences de performance précises** (le modèle QUPER pour qualifier la performance).
-- **Utiliser une checklist** pour la discussion.
-- **Construire un exemple de référence** qui sert d'étalon.
+- **No yes/no answers** in examples — an example that says "the feature works" verifies nothing.
+- **Avoid abstract equivalence classes** — "a regular customer" is not an example; "a customer who is not VIP" is not one either.
+- **Ask for another way to verify** the functionality.
+- **Do not invent your own data** — use real customer data.
+- **Get baseline examples directly from customers**, not from an analyst who rewrites them.
+- **Get precise performance requirements** (the QUPER model to qualify performance).
+- **Use a checklist** for the discussion.
+- **Build a reference example** to serve as a yardstick.
 
-**Précis** (p. 99-100) : quand le concept sous-jacent n'est pas défini séparément, ou quand on peut spécifier un exemple concret — précisez.
+**Precise** (p. 99-100): when the underlying concept is not defined separately, or when you can specify a concrete example — be precise.
 
-**Complets** (p. 100-101) : expérimenter avec les données ; sur des infrastructures complexes/legacy, couvrir ce qui se passe autour.
+**Complete** (p. 100-101): experiment with data; on complex/legacy infrastructure, cover what happens around it.
 
-**Réalistes** (p. 102-103) : sur les projets data-driven ou avec des clients entreprise, des données de synthèse hors-sol ne valident rien.
+**Realistic** (p. 102-103): on data-driven projects or with enterprise customers, made-up synthetic data validates nothing.
 
-**Faciles à comprendre** (p. 105-106) : résister à la tentation d'explorer toutes les combinaisons ; chercher les **concepts implicites** — « cinq livres ou plus » cache le concept « minimum d'achat ».
+**Easy to understand** (p. 105-106): resist the temptation to explore every combination; look for **implicit concepts** — "five books or more" hides the concept "minimum purchase".
 
-## Les exigences non fonctionnelles
+## Non-functional requirements
 
-- La **performance** quand c'est une feature clé (p. 108) : la spécifier par des exemples mesurables.
-- **Prototypes low-fi pour l'UI** plutôt que des descriptions textuelles d'interface (p. 109).
-- Les **exigences à échelle mobile** (p. 110) et les **préoccupations transverses** (p. 111) : les traiter par des exemples dédiés, pas les noyer.
-- Quand une exigence est **impossible à quantifier** (p. 112) : le dire, plutôt que d'inventer un chiffre.
+- **Performance** when it is a key feature (p. 108): specify it with measurable examples.
+- **Low-fi prototypes for the UI** rather than textual interface descriptions (p. 109).
+- **Scalable requirements** (p. 110) and **cross-cutting concerns** (p. 111): handle them with dedicated examples, do not drown them.
+- When a requirement is **impossible to quantify** (p. 112): say so, rather than inventing a number.

@@ -1,460 +1,460 @@
-# Chapitre 13 — Intégrer des Bounded Contexts (p. 449-508)
+# Chapter 13 — Integrating Bounded Contexts (p. 449-508)
 
-Un contexte ne s'intègre pas parce que deux systèmes doivent « se parler ». Il s'intègre parce qu'une équipe a choisi une **relation** sur la carte, un **medium** pour l'échange, et un **porteur** pour la responsabilité des données dupliquées. Evans avait nommé les patterns ; Vernon descend d'un cran et montre le code, les contrats et les pannes. Le chapitre tranche trois choses : le mode d'intégration est une décision de conception, l'autonomie se paie, et toute information étrangère conservée localement crée une dette de synchronisation.
+A context is not integrated because two systems "need to talk to each other". It is integrated because a team has chosen a **relationship** on the map, a **medium** for exchange, and a **carrier** for responsibility over duplicated data. Evans had named the patterns; Vernon goes down one level and shows the code, contracts, and failures. The chapter settles three things: the integration mode is a design decision, autonomy has a price, and any foreign information kept locally creates a synchronization debt.
 
-> Note d'extraction : le fichier fourni s'arrête à la page imprimée 507, au milieu d'une phrase ; la fin de la page 508 est absente.
+> Extraction note: the supplied file stops at printed page 507, in the middle of a sentence; the end of page 508 is absent.
 
 ---
 
-## 1. Trois voies, et deux seulement sont retenues (p. 449-451)
+## 1. Three paths, and only two are retained (p. 449-451)
 
-Le chapitre part d'un constat simple : « il y a toujours plusieurs BOUNDED CONTEXTS dans un projet d'importance » (p. 449). La carte des contextes a deux formes — le dessin et **le code qui implémente les relations**. C'est la seconde que le chapitre traite.
+The chapter starts from a simple observation: "there are always several BOUNDED CONTEXTS in a project of significance" (p. 449). The context map has two forms — the drawing and **the code implementing the relationships**. It is the second that the chapter addresses.
 
-**Les trois voies envisagées (p. 450)** :
+**The three paths considered (p. 450)**:
 
-1. **API distante en RPC** — SOAP, XML sur HTTP (ce n'est pas REST), ou tout autre style procédural. Facile à comprendre pour qui appelle des méthodes.
-2. **Messaging** — file de messages ou publish-subscribe. Les passerelles de messaging peuvent être vues comme une API, mais mieux vaut les appeler « service interfaces » (p. 450).
-3. **RESTful HTTP** — échange et modification de ressources identifiées par une URI. GET, PUT, POST, DELETE. Ce n'est pas du RPC : on n'appelle pas une procédure avec des paramètres.
+1. **Remote API in RPC** — SOAP, XML over HTTP (which is not REST), or any other procedural style. Easy to understand for someone who calls methods.
+2. **Messaging** — message queue or publish-subscribe. Messaging gateways can be seen as an API, but better call them "service interfaces" (p. 450).
+3. **RESTful HTTP** — exchange and modification of resources identified by a URI. GET, PUT, POST, DELETE. It is not RPC: one does not call a procedure with parameters.
 
-Deux autres voies existent — fichiers et base de données partagée — et le livre les écarte d'une formule : elles peuvent « vous faire vieillir avant l'âge » (p. 450).
+Two other paths exist — files and a shared database — and the book sets them aside with one phrase: they can "make you old before your time" (p. 450).
 
-**Ce qui est retenu** : messaging surtout, REST ensuite. Le RPC est écarté pour une raison de conception : il offre « moins de résilience quand l'objectif est de supporter des services autonomes » (p. 451). Un système qui tombe et qui fournissait une API RPC empêche ses dépendants de réussir leurs propres opérations.
+**What is retained**: messaging first, REST next. RPC is set aside for a design reason: it offers "less resilience when the goal is to support autonomous services" (p. 451). A system that goes down and was providing an RPC API prevents its dependents from completing their own operations.
 
-| Voie | Ce qu'elle donne | Ce qu'elle coûte | Page |
+| Path | What it gives | What it costs | Page |
 |---|---|---|---|
-| RPC | style procédural familier, contrat explicite | couplage temporel fort ; panne en cascade | 450-451 |
-| Messaging | autonomie tant que le broker vit ; livraison différée | ordre non garanti, livraison au moins une fois, idempotence à construire | 469, 477, 501-502 |
-| RESTful | protocole ouvert, ressources illimitées, OHS naturel | pas d'autonomie : le fournisseur doit être joignable | 458 |
-| Fichiers / base partagée | simplicité apparente | couplage et vieillissement prématuré | 450 |
+| RPC | familiar procedural style, explicit contract | strong temporal coupling; cascading failure | 450-451 |
+| Messaging | autonomy as long as the broker lives; deferred delivery | order not guaranteed, at-least-once delivery, idempotence to build | 469, 477, 501-502 |
+| RESTful | open protocol, unlimited resources, natural OHS | no autonomy: the provider must be reachable | 458 |
+| Files / shared database | apparent simplicity | coupling and premature aging | 450 |
 
 ---
 
-## 2. Les systèmes distribués sont fondamentalement différents (p. 451)
+## 2. Distributed systems are fundamentally different (p. 451)
 
-Le diagnostic est comportemental avant d'être technique : les problèmes surviennent quand des développeurs « peu familiers des principes des systèmes distribués » font abstraction de leur complexité (p. 451). Le cas typique est le RPC, où l'on imagine qu'« un appel distant vaut un appel local » (p. 451). Cette hypothèse produit des défaillances en cascade depuis un seul composant indisponible, même temporairement.
+The diagnosis is behavioral before being technical: problems arise when developers "unfamiliar with the principles of distributed systems" ignore their complexity (p. 451). The typical case is RPC, where one imagines that "a remote call is worth a local call" (p. 451). This assumption produces cascading failures from a single unavailable component, even temporarily.
 
-Vernon reformule les « fallacies of distributed computing » en **principes**, pour insister sur ce qu'il faut contourner et planifier, non sur les erreurs des naïfs (p. 451) :
+Vernon reformulates the "fallacies of distributed computing" as **principles**, to insist on what must be worked around and planned for, not on the errors of the naive (p. 451):
 
-- le réseau n'est pas fiable ;
-- il y a toujours de la latence, parfois beaucoup ;
-- la bande passante n'est pas infinie ;
-- ne pas supposer le réseau sûr ;
-- la topologie change ;
-- connaissance et politiques sont réparties entre plusieurs administrateurs ;
-- le transport a un coût ;
-- le réseau est hétérogène.
+- the network is not reliable;
+- there is always latency, sometimes a lot;
+- bandwidth is not infinite;
+- do not assume the network is secure;
+- topology changes;
+- knowledge and policies are distributed across several administrators;
+- transport has a cost;
+- the network is heterogeneous.
 
-**Conséquence de conception** : aucune intégration ne peut être jugée sur le seul chemin heureux. Il faut décider ce qui se passe quand le pair est lent, absent, ou répond deux fois. C'est le fil rouge du chapitre.
+**Design consequence**: no integration can be judged on the happy path alone. One must decide what happens when the peer is slow, absent, or answers twice. It is the chapter's common thread.
 
 ---
 
-## 3. Échanger de l'information à travers les frontières (p. 452-458)
+## 3. Exchanging information across boundaries (p. 452-458)
 
-Les données échangées sont des « structures machine-readable » ; il faut un contrat et, éventuellement, des mécanismes pour les interpréter (p. 452).
+The exchanged data are "machine-readable structures"; a contract is needed and, possibly, mechanisms to interpret them (p. 452).
 
-### 3.1 Deux stratégies de structure
+### 3.1 Two structuring strategies
 
-**Sérialisation native** : on sérialise des objets dans un format binaire et on les désérialise chez le consommateur. Cela suppose les mêmes facilités de langage, des architectures compatibles, et le déploiement des interfaces et classes sur **chaque** système consommateur (p. 452).
+**Native serialization**: objects are serialized into a binary format and deserialized at the consumer. This assumes the same language facilities, compatible architectures, and deployment of interfaces and classes on **every** consumer system (p. 452).
 
-**Format intermédiaire** : XML, JSON ou Protocol Buffers. Chaque option arbitre richesse, compacité, coût de conversion, tolérance aux versions et facilité d'usage ; certains choix pèsent lourd au regard du principe « le transport a un coût » (p. 452).
+**Intermediate format**: XML, JSON, or Protocol Buffers. Each option trades off richness, compactness, conversion cost, version tolerance, and ease of use; some choices weigh heavily with respect to the principle "transport has a cost" (p. 452).
 
-Le second peut rester couplé si l'on déploie malgré tout les classes et qu'on y injecte les données. L'avantage est de manipuler les objets comme dans le système source ; le prix est de recompiler le consommateur à chaque version, et surtout de **laisser entrer le modèle étranger** (p. 452-453).
+The second can remain coupled if classes are nevertheless deployed and data injected into them. The advantage is handling objects as in the source system; the price is recompiling the consumer at each version, and above all **letting the foreign model in** (p. 452-453).
 
-> « La commodité d'objets partagés entre systèmes peut vous entraîner sur une pente glissante. » (p. 453)
+> "The convenience of shared objects between systems can lead you down a slippery slope." (p. 453)
 
-Déclarer la relation SHARED KERNEL ne prémunit de rien : c'est une étiquette, pas une dispense de concevoir la frontière (p. 453).
+Declaring the SHARED KERNEL relationship protects nothing: it is a label, not an exemption from designing the boundary (p. 453).
 
-### 3.2 Le contrat par type de média : une PUBLISHED LANGUAGE
+### 3.2 The contract by media type: a PUBLISHED LANGUAGE
 
-La troisième voie consiste à définir un contrat de média (type de média personnalisé, spécification RFC 4288 ou équivalent) qui forme une **PUBLISHED LANGUAGE** (p. 453). La spécification lie producteurs et consommateurs sans partager les binaires d'interfaces et de classes.
+The third way consists in defining a media contract (custom media type, RFC 4288 specification or equivalent) that forms a **PUBLISHED LANGUAGE** (p. 453). The specification binds producers and consumers without sharing interface and class binaries.
 
-Ce qui se perd, et ce qui est gagné :
+What is lost, and what is gained:
 
-| Perdu | Gagné |
+| Lost | Gained |
 |---|---|
-| navigation par accesseurs, sûreté de type sur les propriétés | aucun binaire étranger à déployer |
-| complétion IDE | pas de recompilation du consommateur à chaque version |
-| fonctions/méthodes portées par la classe `Event` | impossibilité d'appeler la fonctionnalité d'un autre modèle |
+| navigation through accessors, type safety on properties | no foreign binary to deploy |
+| IDE completion | no recompilation of the consumer at each version |
+| functions/methods carried by the `Event` class | inability to call another model's functionality |
 
-Vernon assume le dernier point : ne pas avoir les méthodes de l'`Event` étranger est « non pas un désavantage, mais une protection » (p. 453). Le consommateur ne doit s'intéresser qu'aux **propriétés de données** ; ses Port Adapters les passent à son modèle avec ses propres types, et tout calcul appartient au contexte producteur, qui enrichit l'événement en conséquence (p. 453).
+Vernon accepts the last point: not having the foreign `Event`'s methods is "not a disadvantage, but a protection" (p. 453). The consumer should care only about **data properties**; its Port Adapters pass them to its model with its own types, and all computation belongs to the producing context, which enriches the event accordingly (p. 453).
 
-### 3.3 La structure `Notification`
+### 3.3 The `Notification` structure
 
-SaaSOvation encapsule chaque événement dans une `Notification` (p. 453-454) :
+SaaSOvation encapsulates each event in a `Notification` (p. 453-454):
 
-- `notificationId` — identité unique ;
-- `typeName` — nom de classe pleinement qualifié, package inclus ;
-- `version` — version de la notification ;
-- `occurredOn` — date/heure de l'événement contenu ;
-- `event` — charge JSON propre au type.
+- `notificationId` — unique identity;
+- `typeName` — fully qualified class name, package included;
+- `version` — notification version;
+- `occurredOn` — date/time of the contained event;
+- `event` — type-specific JSON payload.
 
-Le nom pleinement qualifié évite toute collision entre événements homonymes de contextes différents (p. 454, 474). Chaque type d'événement a sa spécification : `eventVersion`, `occurredOn`, identités (`backlogItemId`, `committedToSprintId`, `tenantId`), puis les détails.
+The fully qualified name avoids any collision between homonymous events from different contexts (p. 454, 474). Each event type has its specification: `eventVersion`, `occurredOn`, identities (`backlogItemId`, `committedToSprintId`, `tenantId`), then the details.
 
-**Lecture sans désérialisation typée.** Un `NotificationReader` lit les parties standard de façon typée et les attributs spécifiques par navigation `XPath`-like, propriétés séparées par des points ou varargs (p. 455-456). On lit chaque attribut comme `String` ou comme son type primitif.
+**Reading without typed deserialization.** A `NotificationReader` reads standard parts in a typed way and specific attributes through XPath-like navigation, properties separated by dots or varargs (p. 455-456). Each attribute is read as a `String` or as its primitive type.
 
-**Versionnement.** La version de la notification et celle de l'événement coïncident. Un consommateur peut traiter toute notification comme si elle était en version 1 ; il ne change alors jamais quand l'événement évolue. Cela demande de « penser en termes de compatibilité de versions » et de planifier des modifications intelligentes (p. 456). Parfois impossible, souvent possible.
+**Versioning.** The notification version and the event version coincide. A consumer can process any notification as if it were version 1; it then never changes when the event evolves. This requires "thinking in terms of version compatibility" and planning intelligent modifications (p. 456). Sometimes impossible, often possible.
 
-**VALUE OBJECTS dans les événements.** Les événements peuvent porter des VALUE OBJECTS stables (`BacklogItemId`, `SprintId`, `TenantId`). Les valeurs sont figées dans la structure : les événements sont immuables et « éternellement fixés », et une nouvelle version d'un type de VALUE n'empêche pas de relire les anciennes notifications (p. 457). Protocol Buffers est plus confortable quand les versions changent souvent et de façon lourde.
+**VALUE OBJECTS in events.** Events can carry stable VALUE OBJECTS (`BacklogItemId`, `SprintId`, `TenantId`). Values are frozen in the structure: events are immutable and "eternally fixed", and a new version of a VALUE type does not prevent rereading old notifications (p. 457). Protocol Buffers is more comfortable when versions change often and heavily.
 
-**Arbitrage honnête.** Déployer les classes partout et définir un contrat de média sont deux options défendables à des stades différents. Le livre suggère qu'on peut partager au démarrage et passer à un contrat découplé en production ; en pratique, beaucoup ne font jamais le virage à 180 degrés (p. 457-458).
+**Honest trade-off.** Deploying classes everywhere and defining a media contract are two defensible options at different stages. The book suggests one can share at startup and move to a decoupled contract in production; in practice, many never make the 180-degree turn (p. 457-458).
 
 ---
 
-## 4. Intégration par ressources REST (p. 458-462)
+## 4. Integration through REST resources (p. 458-462)
 
-Un contexte qui expose un ensemble riche de ressources REST est « une sorte d'OPEN HOST SERVICE » (p. 458). Les méthodes HTTP combinées aux ressources forment un protocole ouvert, et le nombre quasi illimité de ressources à URI unique permet d'étendre le protocole aux nouveaux besoins.
+A context exposing a rich set of REST resources is "a kind of OPEN HOST SERVICE" (p. 458). HTTP methods combined with resources form an open protocol, and the almost unlimited number of uniquely identified resources allows extending the protocol to new needs.
 
-**La limite, dite sans détour** : le fournisseur devant être joint à chaque opération, ce style « ne permet pas aux clients d'être complètement autonomes » (p. 458). Si le contexte REST tombe, ses clients ne peuvent plus intégrer pendant la panne.
+**The limit, stated plainly**: the provider having to be reachable on every operation, this style "does not allow clients to be completely autonomous" (p. 458). If the REST context goes down, its clients can no longer integrate during the outage.
 
-**La parade partielle** : créer « l'illusion d'un découplage temporel » avec des timers ou du messaging local (p. 458-459). Le système ne sollicite le distant qu'à l'expiration d'un timer ou à réception d'un message ; en cas d'indisponibilité, on recule le seuil du timer, ou on NAK le message pour qu'il soit redistribué. Cela reporte sur l'équipe la charge de rendre les systèmes faiblement couplés, « mais c'est un prix à payer pour l'autonomie » (p. 459).
+**The partial workaround**: create "the illusion of temporal decoupling" with timers or local messaging (p. 458-459). The system contacts the remote only when a timer expires or on receiving a message; on unavailability, the timer threshold is pushed back, or the message is NAKed so it is redistributed. This shifts to the team the burden of making systems loosely coupled, "but it is a price to pay for autonomy" (p. 459).
 
-### 4.1 Implémenter la ressource (p. 459-462)
+### 4.1 Implementing the resource (p. 459-462)
 
-**Le piège initial** : exposer le modèle de domaine comme un graphe de ressources liées — un tenant, puis ses users, groups, roles. Cela semble naturel et offre au client une flexibilité maximale.
+**The initial trap**: exposing the domain model as a graph of linked resources — a tenant, then its users, groups, roles. It seems natural and gives the client maximum flexibility.
 
-**Le diagnostic de context mapping** : ce n'est pas un OPEN HOST SERVICE. Selon la taille du modèle partagé, c'est « un SHARED KERNEL ou un CONFORMIST » (p. 460). Ces relations lient étroitement le consommateur au modèle consommé et « vont à l'encontre des objectifs les plus fondamentaux du DDD » (p. 460).
+**The context-mapping diagnosis**: it is not an OPEN HOST SERVICE. Depending on the size of the shared model, it is "a SHARED KERNEL or a CONFORMIST" (p. 460). These relationships tightly bind the consumer to the consumed model and "run counter to the most fundamental goals of DDD" (p. 460).
 
-**La correction** : penser aux cas d'usage des intégrateurs. La définition de l'OHS dit « améliorer et étendre le protocole pour traiter les nouveaux besoins d'intégration » — donc fournir **seulement ce dont les intégrateurs ont besoin maintenant**, et le comprendre en parcourant des scénarios (p. 460).
+**The fix**: think about the integrators' use cases. The OHS definition says "improve and extend the protocol to handle new integration needs" — therefore provide **only what integrators need now**, and understand it by walking through scenarios (p. 460).
 
-Le cas retenu : savoir si un utilisateur joue un rôle donné. D'où une ressource `GET /tenants/{tenantId}/users/{username}/inRole/{role}` :
+The case retained: knowing whether a user plays a given role. Hence a resource `GET /tenants/{tenantId}/users/{username}/inRole/{role}`:
 
-- `200` avec représentation si l'utilisateur existe et joue le rôle ;
-- `204 No Content` s'il n'existe pas ou ne joue pas le rôle ;
-- le type de média `application/vnd.saasovation.idovation+json`.
+- `200` with representation if the user exists and plays the role;
+- `204 No Content` if they do not exist or do not play the role;
+- media type `application/vnd.saasovation.idovation+json`.
 
-**La chaîne d'implémentation** (p. 461-462) :
+**The implementation chain** (p. 461-462):
 
-1. `UserResource` est un **Adapter** du port HTTP fourni par JAX-RS, dans l'architecture Hexagonale.
-2. Il délègue à `AccessService`, Application Service, client direct du modèle, qui porte la tâche et la transaction.
-3. `AccessService.userInRole()` charge `User` et `Role` par leurs repositories, puis appelle `role.isInRole(user, groupMemberService)`.
-4. `GroupMemberService` est un **Domain Service** : il rend au `Role` des vérifications qu'il ne doit pas porter lui-même.
-5. La réponse est construite à partir de l'utilisateur résolu et du nom de rôle, avec un type de média maison.
+1. `UserResource` is an **Adapter** of the HTTP port provided by JAX-RS, in the Hexagonal architecture.
+2. It delegates to `AccessService`, an Application Service, direct client of the model, carrying the task and transaction.
+3. `AccessService.userInRole()` loads `User` and `Role` through their repositories, then calls `role.isInRole(user, groupMemberService)`.
+4. `GroupMemberService` is a **Domain Service**: it returns to `Role` checks that the role should not carry itself.
+5. The response is built from the resolved user and the role name, with a home-made media type.
 
-Rien du graphe interne n'est publié : seulement une réponse à une question d'intégration.
+Nothing of the internal graph is published: only an answer to an integration question.
 
-### 4.2 Implémenter le client avec un ANTICORRUPTION LAYER (p. 463-469)
+### 4.2 Implementing the client with an ANTICORRUPTION LAYER (p. 463-469)
 
-La représentation JSON est utile, mais elle ne sera pas consommée telle quelle. Dans le Collaboration Context, on ne s'intéresse pas à des « users primitifs et leurs rôles » : on s'intéresse à des rôles métier. Le fait qu'un autre modèle ait `User` et `Role` « n'est vraiment pas dans le sweet spot de la collaboration » (p. 463).
+The JSON representation is useful, but it will not be consumed as is. In the Collaboration Context, one is not interested in "primitive users and their roles": one is interested in business roles. The fact that another model has `User` and `Role` "is really not in the Collaboration sweet spot" (p. 463).
 
-**La triade de l'ACL** (p. 464) :
+**The ACL triad** (p. 464):
 
-| Élément | Rôle | Emplacement |
+| Element | Role | Location |
 |---|---|---|
-| `CollaboratorService` | interface séparée, opérations `authorFrom`, `creatorFrom`, `moderatorFrom`, `ownerFrom`, `participantFrom` | inner hexagon, domaine |
-| `TranslatingCollaboratorService` | implémentation technique, crée les VALUE OBJECTS | Infrastructure |
-| `UserInRoleAdapter` | Adapter spécialisé : appelle la ressource distante | Infrastructure |
-| `CollaboratorTranslator` | traducteur : représentation → `Collaborator` | Infrastructure |
-| `HttpClient` | fourni par JAX-RS (`ClientRequest`, `ClientResponse`) | Infrastructure |
+| `CollaboratorService` | separated interface, operations `authorFrom`, `creatorFrom`, `moderatorFrom`, `ownerFrom`, `participantFrom` | inner hexagon, domain |
+| `TranslatingCollaboratorService` | technical implementation, creates the VALUE OBJECTS | Infrastructure |
+| `UserInRoleAdapter` | specialized Adapter: calls the remote resource | Infrastructure |
+| `CollaboratorTranslator` | translator: representation → `Collaborator` | Infrastructure |
+| `HttpClient` | provided by JAX-RS (`ClientRequest`, `ClientResponse`) | Infrastructure |
 
-L'interface `CollaboratorService` « abstrait complètement la complexité de l'accès distant et des traductions » (p. 464). On utilise une Separated Interface et une classe d'implémentation parce que l'implémentation est technique et ne doit pas résider dans la couche Domaine.
+The `CollaboratorService` interface "completely abstracts the complexity of remote access and translations" (p. 464). A Separated Interface and an implementation class are used because the implementation is technical and must not reside in the Domain layer.
 
-**Le flux** :
+**The flow**:
 
-1. `ForumService.startDiscussion()` demande `authorFrom(tenant, identity)`.
-2. `TranslatingCollaboratorService` délègue à `UserInRoleAdapter.toCollaborator(tenant, identity, "Author", Author.class)`.
-3. L'Adapter construit la requête, obtient un `200`, ou accepte un `204` comme absence ; tout autre statut lève une `IllegalStateException`.
-4. `CollaboratorTranslator` lit `username`, `firstName`, `lastName`, `emailAddress` avec `RepresentationReader`, puis instancie le sous-type de `Collaborator` par réflexion.
-5. `Author` est un VALUE OBJECT immuable : `identity`, `name`, `emailAddress`.
+1. `ForumService.startDiscussion()` asks for `authorFrom(tenant, identity)`.
+2. `TranslatingCollaboratorService` delegates to `UserInRoleAdapter.toCollaborator(tenant, identity, "Author", Author.class)`.
+3. The Adapter builds the request, obtains a `200`, or accepts a `204` as absence; any other status throws an `IllegalStateException`.
+4. `CollaboratorTranslator` reads `username`, `firstName`, `lastName`, `emailAddress` with `RepresentationReader`, then instantiates the `Collaborator` subtype by reflection.
+5. `Author` is an immutable VALUE OBJECT: `identity`, `name`, `emailAddress`.
 
-**Le choix de synchronisation** : aucun effort n'est fait pour garder les `Collaborator` synchronisés avec Identity and Access. Ils sont immuables et ne peuvent être remplacés qu'en bloc (p. 468). Un changement de nom ou d'e-mail dans l'amont ne se propage pas. Ces changements étant rares, l'équipe a choisi la simplicité. Le contexte Agile PM fera le choix inverse et assumera la charge de synchronisation (voir §6).
+**The synchronization choice**: no effort is made to keep `Collaborator`s synchronized with Identity and Access. They are immutable and can only be replaced as a whole (p. 468). A name or email change upstream does not propagate. Such changes being rare, the team chose simplicity. The Agile PM context will make the opposite choice and accept the synchronization burden (see §6).
 
-**Variante** : une ACL peut être implémentée par un REPOSITORY. Mais les REPOSITORIES servent normalement à persister et reconstituer des AGGREGATES ; créer des VALUE OBJECTS ainsi « semble mal placé » (p. 469). Pour produire un AGGREGATE, un REPOSITORY peut en revanche être une source naturelle.
-
----
-
-## 5. Intégration par messaging : rester informé (p. 469-476)
-
-Le messaging permet un degré d'autonomie supérieur : « tant que l'infrastructure de messaging reste opérationnelle, les messages peuvent être envoyés et livrés même quand un système est indisponible » (p. 469). Le medium porte la livraison ; les participants n'ont pas à être simultanément disponibles.
-
-**Le cas** : Agile Project Management doit gérer un pool de product owners et de team members par tenant. Il ne va pas le faire seul. Identity and Access crée deux `Role` — `ScrumProductOwner`, `ScrumTeamMember` — et y assigne les `User`.
-
-**La publication** : `Role.assignUser()` vérifie la non-nullité, l'appartenance au même tenant, ajoute l'utilisateur au groupe, puis publie `UserAssignedToRole`, enrichi du prénom, du nom et de l'e-mail (p. 470-471). Tout événement est ajouté à l'Event Store du contexte avant d'être transmis aux intéressés par RabbitMQ (p. 485).
-
-**Le socle d'écoute** : `ExchangeListener` est une classe abstraite qui attache une queue à un exchange fan-out et enregistre un consumer. Une sous-classe implémente trois méthodes (p. 472-473) :
-
-- `exchangeName()` — l'exchange à écouter ;
-- `listensToEvents()` — les types de notification voulus, en noms pleinement qualifiés ;
-- `filteredDispatch(type, textMessage)` — le traitement, avec filtrage éventuel avant dispatch.
-
-`TeamMemberEnablerListener` ne retient que les événements dont `roleName` vaut `ScrumProductOwner` ou `ScrumTeamMember`, extrait les attributs et appelle `TeamService.enableProductOwner()` ou `enableTeamMember()` avec une commande (p. 474-475).
-
-**Le détail qui compte** : `enableProductOwner()` cherche d'abord le `ProductOwner`. S'il existe, il l'active ; sinon, il le crée et l'ajoute au repository (p. 475-476). Un utilisateur peut être assigné, désassigné, réassigné : la création ne peut pas être supposée unique.
+**Variant**: an ACL can be implemented by a REPOSITORY. But REPOSITORIES normally serve to persist and reconstitute AGGREGATES; creating VALUE OBJECTS this way "seems misplaced" (p. 469). To produce an AGGREGATE, a REPOSITORY can on the other hand be a natural source.
 
 ---
 
-## 6. « Pouvez-vous en assumer la responsabilité ? » (p. 476-481)
+## 5. Integration through messaging: staying informed (p. 469-476)
 
-C'est le pivot du chapitre. En modélisant `ProductOwner` et `TeamMember` comme des AGGREGATES qui **conservent** des informations du `User` étranger, l'équipe a assumé une charge qu'elle mesure mal : « avez-vous réalisé combien de responsabilité nous venons de prendre ? » (p. 476).
+Messaging allows a higher degree of autonomy: "as long as the messaging infrastructure remains operational, messages can be sent and delivered even when a system is unavailable" (p. 469). The medium carries delivery; participants do not have to be simultaneously available.
 
-Le contraste avec le Collaboration Context est explicite : là, des VALUE OBJECTS immuables, jamais à mettre à jour, mais jamais mis à jour non plus. Ici, l'équipe a choisi le trade-off inverse : les AGGREGATES doivent rester à jour (p. 476).
+**The case**: Agile Project Management must manage a pool of product owners and team members per tenant. It will not do so alone. Identity and Access creates two `Role`s — `ScrumProductOwner`, `ScrumTeamMember` — and assigns `User`s to them.
 
-### 6.1 Le désordre n'est pas une hypothèse théorique
+**Publication**: `Role.assignUser()` checks non-nullity, membership of the same tenant, adds the user to the group, then publishes `UserAssignedToRole`, enriched with first name, last name, and email (p. 470-471). Every event is added to the context's Event Store before being transmitted to interested parties via RabbitMQ (p. 485).
 
-Scénario (p. 476-477) : un manager désassigne Joe Johnson par erreur, le réassigne, puis désassigne Joe Jones. Si les notifications arrivent dans l'ordre `UserAssignedToRole` puis `UserUnassignedFromRole`, le `TeamMember` de Joe Johnson reste **bloqué en état désactivé**. Il faut corriger la base ou bricoler pour le réactiver.
+**The listening foundation**: `ExchangeListener` is an abstract class attaching a queue to a fan-out exchange and registering a consumer. A subclass implements three methods (p. 472-473):
 
-La cause : on suppose que l'ordre d'arrivée est l'ordre des faits. Ce n'est pas garanti.
+- `exchangeName()` — the exchange to listen to;
+- `listensToEvents()` — the desired notification types, as fully qualified names;
+- `filteredDispatch(type, textMessage)` — processing, with possible filtering before dispatch.
 
-### 6.2 La parade : le temps dans la commande
+`TeamMemberEnablerListener` keeps only events whose `roleName` equals `ScrumProductOwner` or `ScrumTeamMember`, extracts attributes, and calls `TeamService.enableProductOwner()` or `enableTeamMember()` with a command (p. 474-475).
 
-Chaque commande porte `occurredOn`. `TeamMember.disable(asOfDate)` et `enable(asOfDate)` consultent un `MemberChangeTracker` (p. 478) :
+**The detail that counts**: `enableProductOwner()` first looks for the `ProductOwner`. If it exists, it activates it; otherwise, it creates it and adds it to the repository (p. 475-476). A user can be assigned, unassigned, reassigned: creation cannot be assumed unique.
 
-- `canToggleEnabling(asOfDate)` n'autorise l'opération que si le dernier basculement est **antérieur** à la date demandée ;
-- si l'opération passe, un nouveau tracker est créé avec `enablingOn(asOfDate)` ;
-- le même mécanisme existe pour `PersonNameChanged` et `PersonContactInformationChanged` (`nameChangedOn`, `emailAddressChangedOn`).
+---
 
-Un détail supplémentaire pour l'e-mail : on vérifie aussi que l'adresse a réellement changé. Sinon, un événement hors ordre portant un vrai changement serait ignoré (p. 479).
+## 6. "Can you take responsibility for it?" (p. 476-481)
 
-**Deux bénéfices en un** : le tracker rend les opérations **idempotentes** ; les livraisons redondantes sont ignorées (p. 479). Il reste un détail d'implémentation caché dans la frontière de l'AGGREGATE : le client ne connaît que l'obligation de fournir `occurredOn` (p. 480).
+This is the chapter's pivot. By modeling `ProductOwner` and `TeamMember` as AGGREGATES that **retain** information from the foreign `User`, the team took on a burden it poorly measures: "did you realize how much responsibility we just took on?" (p. 476).
 
-**Justification externe** : Vernon rattache ce choix à Pat Helland, « Activities: Coping with Messy Messages », section 5 (p. 480).
+The contrast with the Collaboration Context is explicit: there, immutable VALUE OBJECTS, never to be updated, but never updated either. Here, the team chose the opposite trade-off: the AGGREGATES must stay up to date (p. 476).
 
-### 6.3 Ce que la duplication impose de surveiller
+### 6.1 Disorder is not a theoretical hypothesis
 
-Pour les seuls attributs conservés dans `Member`, il faut déjà réagir à (p. 480) :
+Scenario (p. 476-477): a manager unassigns Joe Johnson by mistake, reassigns him, then unassigns Joe Jones. If the notifications arrive in the order `UserAssignedToRole` then `UserUnassignedFromRole`, Joe Johnson's `TeamMember` remains **stuck in disabled state**. One must fix the database or hack to reactivate it.
+
+The cause: arrival order is assumed to be the order of facts. It is not guaranteed.
+
+### 6.2 The workaround: time in the command
+
+Each command carries `occurredOn`. `TeamMember.disable(asOfDate)` and `enable(asOfDate)` consult a `MemberChangeTracker` (p. 478):
+
+- `canToggleEnabling(asOfDate)` permits the operation only if the last toggle is **earlier** than the requested date;
+- if the operation passes, a new tracker is created with `enablingOn(asOfDate)`;
+- the same mechanism exists for `PersonNameChanged` and `PersonContactInformationChanged` (`nameChangedOn`, `emailAddressChangedOn`).
+
+An additional detail for email: one also checks that the address actually changed. Otherwise, an out-of-order event carrying a real change would be ignored (p. 479).
+
+**Two benefits in one**: the tracker makes operations **idempotent**; redundant deliveries are ignored (p. 479). An implementation detail remains hidden inside the AGGREGATE boundary: the client only knows the obligation to provide `occurredOn` (p. 480).
+
+**External justification**: Vernon links this choice to Pat Helland, "Activities: Coping with Messy Messages", section 5 (p. 480).
+
+### 6.3 What duplication forces you to monitor
+
+For the only attributes kept in `Member`, one must already react to (p. 480):
 
 - `PersonContactInformationChanged`
 - `PersonNameChanged`
 - `UserAssignedToRole`
 - `UserUnassignedFromRole`
 
-Et il en existe d'autres tout aussi importants :
+And others just as important exist:
 
 - `UserEnablementChanged`
 - `TenantActivated`
 - `TenantDeactivated`
 
-D'où la règle : « il est préférable de minimiser, voire d'éliminer complètement, la duplication d'information entre BOUNDED CONTEXTS » (p. 480). Les SLA peuvent rendre la lecture distante à chaque besoin impraticable — c'est une motivation légitime pour garder localement le nom et l'e-mail. Mais l'objectif reste de réduire le périmètre étranger dont on devient responsable : « c'est intégrer avec un état d'esprit minimaliste » (p. 481).
+Hence the rule: "it is preferable to minimize, or even completely eliminate, duplication of information between BOUNDED CONTEXTS" (p. 480). SLAs can make remote reading on each need impractical — that is a legitimate motivation for keeping name and email locally. But the goal remains to reduce the foreign scope for which one becomes responsible: "it is integrating with a minimalist mindset" (p. 481).
 
-**Ce qui peut être dupliqué sans remords** : l'identité de tenant et d'utilisateur. Elle est nécessaire à toute intégration, et « l'identité peut être partagée sans risque parce qu'elle est immuable » (p. 481). Le soft delete et la désactivation d'AGGREGATE garantissent que les objets référencés ne disparaissent jamais.
+**What can be duplicated without remorse**: tenant and user identity. It is necessary to any integration, and "identity can be shared safely because it is immutable" (p. 481). Soft delete and AGGREGATE deactivation guarantee that referenced objects never disappear.
 
-**Nuance importante** : enrichir les événements n'est pas interdit. Ils doivent porter assez d'information pour que le consommateur sache quoi faire. La distinction est entre **calculer un état à partir de l'événement** et **conserver cet état en le synchronisant** avec le system of record (p. 481).
-
----
-
-## 7. Processus longs et évitement de responsabilité (p. 481-493)
-
-La métaphore est celle de l'adolescent : il veut la voiture des parents, mais refuse l'assurance, l'essence et le garagiste. Ici, on s'amuse avec un **Long-Running Process** en refusant « les responsabilités douloureuses » de la duplication : « laissons le system of record gérer ses propres informations » (p. 481).
-
-### 7.1 Le cas « Create a Product »
-
-Précondition : la collaboration est activée. L'utilisateur saisit les informations du produit, demande une discussion, puis la création. Le système crée le Product avec un Forum et une Discussion (p. 481-482).
-
-Le chapitre note que le concept `Discussion` a été affiné en deux VALUE OBJECTS — `ProductDiscussion` et `BacklogItemDiscussion` — pour la sûreté de type locale. Ce n'est **pas** pour distinguer l'agrégat homonyme du Collaboration Context : le contexte suffisait. La décision vient des besoins du modèle local isolé (p. 482).
-
-### 7.2 Les états de disponibilité
-
-`DiscussionAvailability` vaut (p. 484) :
-
-- `ADD_ON_NOT_ENABLED` ;
-- `NOT_REQUESTED` ;
-- `REQUESTED` ;
-- `READY` — état de completion, interdit à la construction.
-
-`ProductDiscussion.fromAvailability()` refuse `READY` et crée un `DiscussionDescriptor` indéfini. Si l'état est `REQUESTED`, le `ProductDiscussion` naît en `PENDING_SETUP` (p. 484).
-
-Le constructeur de `Product` publie `ProductCreated` avec un booléen `isRequested()`. `requestDiscussion()` publie `ProductDiscussionRequested`, de mêmes propriétés, ce qui permet au même listener de traiter les deux (p. 485-486).
-
-**Pourquoi publier même si la demande ne peut être satisfaite ?** Parce que la demande a eu lieu. C'est aux listeners de décider s'il faut agir ; un `isRequestingDiscussion` à `false` peut signaler un problème ou un add-on en cours d'installation, et justifier une intervention, par exemple un e-mail à l'administrateur (p. 487).
-
-### 7.3 Qui écoute quoi
-
-- `ProductDiscussionRequestedListener` écoute `ProductCreated` et `ProductDiscussionRequested` sur l'exchange Agile PM ; il envoie `CreateExclusiveDiscussion` au Collaboration Context (p. 487-489).
-- `ExclusiveDiscussionCreationListener` reçoit la commande et appelle `ForumService.startExclusiveForumWithDiscussion()` (p. 489-490).
-- `DiscussionStartedListener` écoute `DiscussionStarted` sur l'exchange Collaboration et appelle `ProductService.initiateDiscussion()` (p. 490-491).
-- `Product.initiateDiscussion()` ne transitionne que si l'état est `REQUESTED` ; il passe à `READY` avec le `DiscussionDescriptor` (p. 492).
-
-Pas de message de réponse : la réponse est un **événement** (`ForumStarted`, `DiscussionStarted`) publié par le contexte aval. La conversation est asymétrique, portée par des faits.
-
-### 7.4 La question de conception que le livre pose
-
-Pourquoi le contexte Agile PM écoute-t-il un événement **local** plutôt que de laisser le Collaboration Context écouter `ProductCreated` ? Les facteurs (p. 489) :
-
-- un contexte amont doit-il écouter un contexte aval, et ces notions ont-elles un sens en architecture événementielle ?
-- `ProductCreated` a-t-il un sens pour Collaboration ?
-- combien d'autres contextes voudront le même support avec leurs propres événements ?
-- veut-on charger Collaboration de supporter n'importe quel événement étranger comme commande de création ?
-
-La réponse pratique vient plus loin : garder l'écoute locale permet d'**installer la gestion du processus** dans le contexte qui en a besoin, et de découpler `ProductCreated` de `CreateExclusiveDiscussion` (p. 495-496).
-
-### 7.5 L'idempotence avant le raffinement
-
-`initiateDiscussion()` est idempotent par l'état : si la discussion est déjà `READY`, elle n'est plus transitionnée. « Le simple fait que la discussion soit `READY` nous dit tout ce qu'il faut savoir » (p. 493). Pas besoin d'un `ProductChangeTracker` ici. L'hypothèse explicite : une commande répétée est probablement une redélivrance, car le medium livre au moins une fois.
+**Important nuance**: enriching events is not forbidden. They must carry enough information for the consumer to know what to do. The distinction is between **computing a state from the event** and **keeping that state by synchronizing it** with the system of record (p. 481).
 
 ---
 
-## 8. Machines à états de processus et suivi de time-outs (p. 493-503)
+## 7. Long-running processes and responsibility avoidance (p. 481-493)
 
-Un processus qui dépend d'un medium peut rester inachevé. Le chapitre introduit alors un objet réutilisable : `TimeConstrainedProcessTracker`.
+The metaphor is that of the teenager: they want the parents' car, but refuse insurance, gas, and the mechanic. Here, one plays with a **Long-Running Process** while refusing the "painful responsibilities" of duplication: "let the system of record manage its own information" (p. 481).
 
-**Sa nature** : il ne fait pas partie du CORE DOMAIN ; c'est un sous-domaine technique réutilisable (p. 493). Il surveille les processus dont le temps alloué expire, autorise des retries à intervalles fixes, et peut finir par un time-out complet après zéro retry ou après un nombre déterminé.
+### 7.1 The "Create a Product" case
 
-**Sa persistance** : les trackers sont isolés, en relation un-à-un avec leur processus, donc peu sujets aux conflits de concurrence. En cas de conflit, les retries de messaging aident : une exception pendant la livraison provoque un NAK, donc une redélivrance RabbitMQ (p. 493).
+Precondition: collaboration is enabled. The user enters product information, requests a discussion, then creation. The system creates the Product with a Forum and a Discussion (p. 481-482).
 
-**L'événement** : à chaque intervalle de retry ou au time-out complet, le tracker publie un sous-type de `ProcessTimedOut` — ici `ProductDiscussionRequestTimedOut`. Le listener interroge `hasFullyTimedOut()`, `allowsRetries()`, `retryCount()`, `totalRetriesPermitted()`, `totalRetriesReached()` (p. 494).
+The chapter notes that the `Discussion` concept was refined into two VALUE OBJECTS — `ProductDiscussion` and `BacklogItemDiscussion` — for local type safety. It is **not** to distinguish the homonymous aggregate in the Collaboration Context: the context sufficed. The decision comes from the needs of the isolated local model (p. 482).
 
-### 8.1 Le montage
+### 7.2 Availability states
 
-1. `ProductService.startDiscussionInitiation()` crée un `TimeConstrainedProcessTracker` : 5 minutes entre retries, 3 retries, nom de l'événement de time-out (p. 495-496).
-2. Le tracker est persisté ; son `processId` est posé sur `Product.discussionInitiationId`.
-3. Un timer d'arrière-plan appelle `ProcessService.checkForTimedOutProcesses()`, qui sélectionne `allTimedOut()` et appelle `tracker.informProcessTimedOut()` (p. 496).
-4. `ProductDiscussionRetryListener` reçoit l'événement : time-out complet → `timeOutProductDiscussionRequest()` ; sinon → `retryProductDiscussionRequest()` (p. 497).
-5. Le retry retrouve le `Product` par `discussionInitiationId` et redemande la discussion (p. 499-500).
-6. Au succès, `initiateDiscussion()` retrouve le tracker et appelle `completed()`. Le tracker ne sera plus sélectionné (p. 501).
+`DiscussionAvailability` is (p. 484):
 
-**La compensation** : au time-out complet, un e-mail part au product owner, puis `Product.failDiscussionInitiation()` remet `discussionInitiationId` à `null` et passe la discussion en `FAILED` — un état ajouté pour l'occasion (p. 498-499).
+- `ADD_ON_NOT_ENABLED`;
+- `NOT_REQUESTED`;
+- `REQUESTED`;
+- `READY` — completion state, forbidden at construction.
 
-**Le défaut reconnu** : `failDiscussionInitiation()` ne publie pas de `DiscussionRequestFailed`. L'équipe note que les e-mails devraient peut-être résulter d'un tel événement, surtout si l'envoi d'e-mail échoue à son tour (p. 499).
+`ProductDiscussion.fromAvailability()` refuses `READY` and creates an undefined `DiscussionDescriptor`. If the state is `REQUESTED`, the `ProductDiscussion` is born in `PENDING_SETUP` (p. 484).
 
-### 8.2 La faille de conception, en trois points (p. 501-502)
+The `Product` constructor publishes `ProductCreated` with an `isRequested()` boolean. `requestDiscussion()` publishes `ProductDiscussionRequested`, with the same properties, which lets the same listener handle both (p. 485-486).
 
-Le livre énumère explicitement trois problèmes :
+**Why publish even if the request cannot be satisfied?** Because the request took place. It is up to listeners to decide whether to act; an `isRequestingDiscussion` at `false` can signal a problem or an add-on being installed, and justify intervention, for example an email to the administrator (p. 487).
 
-1. **Les retries dupliquent la commande.** La livraison au moins une fois garantit que `CreateExclusiveDiscussion` arrive ; un seul retry provoque plusieurs envois, donc plusieurs tentatives de création du même Forum et de la même Discussion. Les contraintes d'unicité évitent les doublons réels, mais les erreurs « bénignes » polluent les logs. Faut-il désactiver les retries périodiques tout en gardant le time-out complet ?
-2. **Le vrai remède est l'idempotence.** RabbitMQ peut livrer plusieurs fois le même message même s'il a été envoyé une fois. Il faut rendre les opérations du Collaboration Context idempotentes, ce qui supprime les tentatives répétées et le bruit dans les logs.
-3. **L'envoi peut échouer.** Si l'envoi de `CreateExclusiveDiscussion` échoue, la création ne sera jamais demandée. Il faut réessayer jusqu'au succès : lever une exception depuis `filteredDispatch()` pour provoquer un NAK et la redélivrance de l'événement, ou réessayer l'envoi — éventuellement avec un « Capped Exponential Back-off ». Un broker hors ligne peut faire échouer longtemps : combiner NAK et retries est probablement le meilleur compromis.
+### 7.3 Who listens to what
 
-**La correction** : `ForumService.startExclusiveForumWithDiscussion()` cherche d'abord le Forum et la Discussion par leur attribut `exclusiveOwner` unique, et ne les crée que s'ils sont absents (p. 502-503). « Quelques lignes de code » suffisent à rendre le traitement événementiel bien meilleur.
+- `ProductDiscussionRequestedListener` listens to `ProductCreated` and `ProductDiscussionRequested` on the Agile PM exchange; it sends `CreateExclusiveDiscussion` to the Collaboration Context (p. 487-489).
+- `ExclusiveDiscussionCreationListener` receives the command and calls `ForumService.startExclusiveForumWithDiscussion()` (p. 489-490).
+- `DiscussionStartedListener` listens to `DiscussionStarted` on the Collaboration exchange and calls `ProductService.initiateDiscussion()` (p. 490-491).
+- `Product.initiateDiscussion()` transitions only if the state is `REQUESTED`; it moves to `READY` with the `DiscussionDescriptor` (p. 492).
+
+No response message: the response is an **event** (`ForumStarted`, `DiscussionStarted`) published by the downstream context. The conversation is asymmetric, carried by facts.
+
+### 7.4 The design question the book asks
+
+Why does the Agile PM context listen to a **local** event rather than letting the Collaboration Context listen to `ProductCreated`? The factors (p. 489):
+
+- should an upstream context listen to a downstream context, and do these notions make sense in event-driven architecture?
+- does `ProductCreated` have meaning for Collaboration?
+- how many other contexts will want the same support with their own events?
+- do we want to burden Collaboration with supporting any foreign event as a creation command?
+
+The practical answer comes later: keeping local listening makes it possible to **install process management** in the context that needs it, and to decouple `ProductCreated` from `CreateExclusiveDiscussion` (p. 495-496).
+
+### 7.5 Idempotence before refinement
+
+`initiateDiscussion()` is idempotent through state: if the discussion is already `READY`, it is no longer transitioned. "The simple fact that the discussion is `READY` tells us everything we need to know" (p. 493). No `ProductChangeTracker` is needed here. The explicit assumption: a repeated command is probably a redelivery, since the medium delivers at least once.
 
 ---
 
-## 9. Concevoir un processus plus sophistiqué (p. 503-506)
+## 8. Process state machines and timeout tracking (p. 493-503)
 
-Quand plusieurs étapes de complétion sont nécessaires, un état plus élaboré s'impose. L'interface `Process` expose (p. 503-504) :
+A process depending on a medium may remain unfinished. The chapter then introduces a reusable object: `TimeConstrainedProcessTracker`.
 
-- `ProcessCompletionType` : `NotCompleted`, `CompletedNormally`, `TimedOut` ;
-- `allowableDuration()`, `totalAllowableDuration()`, `currentDuration()` ;
-- `canTimeout()`, `isCompleted()`, `isTimedOut()`, `didProcessingComplete()` ;
-- `informTimeout(Date)`, `processCompletionType()`, `processId()`, `startTime()`, `timedOutDate()` ;
+**Its nature**: it is not part of the CORE DOMAIN; it is a reusable technical subdomain (p. 493). It monitors processes whose allotted time expires, allows retries at fixed intervals, and may end in a full timeout after zero retries or after a set number.
+
+**Its persistence**: trackers are isolated, in a one-to-one relationship with their process, hence little subject to concurrency conflicts. On conflict, messaging retries help: an exception during delivery causes a NAK, hence RabbitMQ redelivery (p. 493).
+
+**The event**: at each retry interval or on full timeout, the tracker publishes a `ProcessTimedOut` subtype — here `ProductDiscussionRequestTimedOut`. The listener queries `hasFullyTimedOut()`, `allowsRetries()`, `retryCount()`, `totalRetriesPermitted()`, `totalRetriesReached()` (p. 494).
+
+### 8.1 The setup
+
+1. `ProductService.startDiscussionInitiation()` creates a `TimeConstrainedProcessTracker`: 5 minutes between retries, 3 retries, timeout event name (p. 495-496).
+2. The tracker is persisted; its `processId` is set on `Product.discussionInitiationId`.
+3. A background timer calls `ProcessService.checkForTimedOutProcesses()`, which selects `allTimedOut()` and calls `tracker.informProcessTimedOut()` (p. 496).
+4. `ProductDiscussionRetryListener` receives the event: full timeout → `timeOutProductDiscussionRequest()`; otherwise → `retryProductDiscussionRequest()` (p. 497).
+5. The retry finds the `Product` by `discussionInitiationId` and requests the discussion again (p. 499-500).
+6. On success, `initiateDiscussion()` finds the tracker and calls `completed()`. The tracker will no longer be selected (p. 501).
+
+**Compensation**: on full timeout, an email is sent to the product owner, then `Product.failDiscussionInitiation()` resets `discussionInitiationId` to `null` and moves the discussion to `FAILED` — a state added for the occasion (p. 498-499).
+
+**Acknowledged defect**: `failDiscussionInitiation()` does not publish `DiscussionRequestFailed`. The team notes that emails should perhaps result from such an event, especially if email sending fails in turn (p. 499).
+
+### 8.2 The design flaw, in three points (p. 501-502)
+
+The book explicitly lists three problems:
+
+1. **Retries duplicate the command.** At-least-once delivery guarantees that `CreateExclusiveDiscussion` arrives; a single retry causes several sends, hence several attempts to create the same Forum and Discussion. Uniqueness constraints prevent actual duplicates, but "benign" errors pollute logs. Should periodic retries be disabled while keeping the full timeout?
+2. **The real remedy is idempotence.** RabbitMQ can deliver the same message several times even if it was sent once. Collaboration Context operations must be made idempotent, which removes repeated attempts and log noise.
+3. **Sending can fail.** If sending `CreateExclusiveDiscussion` fails, creation will never be requested. You must retry until success: throw an exception from `filteredDispatch()` to cause a NAK and redelivery of the event, or retry sending — possibly with "Capped Exponential Back-off". An offline broker can fail for a long time: combining NAK and retries is probably the best compromise.
+
+**The fix**: `ForumService.startExclusiveForumWithDiscussion()` first looks for the Forum and Discussion by their unique `exclusiveOwner` attribute, and creates them only if absent (p. 502-503). "A few lines of code" suffice to make event processing much better.
+
+---
+
+## 9. Designing a more sophisticated process (p. 503-506)
+
+When several completion steps are needed, a more elaborate state is required. The `Process` interface exposes (p. 503-504):
+
+- `ProcessCompletionType`: `NotCompleted`, `CompletedNormally`, `TimedOut`;
+- `allowableDuration()`, `totalAllowableDuration()`, `currentDuration()`;
+- `canTimeout()`, `isCompleted()`, `isTimedOut()`, `didProcessingComplete()`;
+- `informTimeout(Date)`, `processCompletionType()`, `processId()`, `startTime()`, `timedOutDate()`;
 - `timeConstrainedProcessTracker()`, `totalRetriesPermitted()`.
 
-`totalAllowableDuration()` vaut la durée simple si aucun retry n'est permis, sinon la durée multipliée par le nombre de retries (p. 504).
+`totalAllowableDuration()` equals the simple duration if no retry is permitted, otherwise the duration multiplied by the number of retries (p. 504).
 
-**Le point clé** : un `Process` peut avoir plusieurs étapes. Le test `TestableTimeConstrainedProcess` exige `confirm1()` **et** `confirm2()` avant de marquer la complétion. `completenessVerified()` est la définition locale de « terminé » ; `completeProcess()` ne fait rien tant qu'elle est fausse (p. 505-506).
+**Key point**: a `Process` can have several steps. The test `TestableTimeConstrainedProcess` requires `confirm1()` **and** `confirm2()` before marking completion. `completenessVerified()` is the local definition of "finished"; `completeProcess()` does nothing while it is false (p. 505-506).
 
-**Le rôle d'`AbstractProcess`** : il implémente `Process` et sert d'**Adapter**, ce qui rend le développement d'un processus sophistiqué beaucoup plus simple. Comme il étend `Entity`, un AGGREGATE peut être un `Process` — par exemple `Product` pourrait hériter d'`AbstractProcess`, même si le cas présent n'en a pas besoin (p. 506).
+**The role of `AbstractProcess`**: it implements `Process` and serves as an **Adapter**, which makes developing a sophisticated process much simpler. Since it extends `Entity`, an AGGREGATE can be a `Process` — for example `Product` could inherit from `AbstractProcess`, even if the present case does not need it (p. 506).
 
-**Ce que cela déplace** : la responsabilité de la complétion passe du listener au modèle de processus. Le listener ne décide plus « c'est fini » ; il transmet un fait, et l'objet Process sait si toutes ses étapes sont confirmées.
-
----
-
-## 10. Quand la messagerie ou votre système est indisponible (p. 507-508)
-
-« Aucune approche n'est une panacée » (p. 507). Le messaging tombe parfois. Trois situations, trois parades.
-
-**Le broker est hors ligne.** Les publishers ne peuvent plus envoyer. Il faut reculer les tentatives jusqu'au retour, en espaçant davantage qu'en marche normale — « jusqu'à 30 secondes ou une minute entre les retries » (p. 507). Si le système possède un Event Store, les événements continuent d'être mis en file et partiront au retour du medium.
-
-**Les consumers ne sont pas ré-enregistrés.** À la reprise, les listeners seront-ils automatiquement réactivés, ou faudra-t-il se réabonner ? Si la reprise automatique n'est pas supportée, il faut réenregistrer les consumers. Sinon, le contexte « ne reçoit plus les notifications nécessaires » et c'est « un type de cohérence à terme qu'il faut éviter » (p. 507).
-
-**Votre système est resté longtemps indisponible.** Les exchanges et queues durables ont accumulé les messages non livrés. Au redémarrage, le traitement du backlog peut prendre beaucoup de temps. Peu de remèdes : viser des objectifs d'indisponibilité limités, un schéma de déploiement « live », et des nœuds redondants en cluster pour qu'une perte de nœud ne rende pas le système indisponible (p. 507).
-
-> Le texte s'interrompt ici dans le fichier fourni (« Still, there… »), page 507. La fin de la page 508 manque.
+**What this shifts**: responsibility for completion moves from the listener to the process model. The listener no longer decides "it is over"; it transmits a fact, and the Process object knows whether all its steps are confirmed.
 
 ---
 
-## 11. Tableau de décision — quel mode pour quelle relation de carte
+## 10. When messaging or your system is unavailable (p. 507-508)
 
-Le chapitre ne prescrit pas un mode par pattern de carte ; il montre le mode **une fois la relation choisie**, et il signale les déguisements. Les lignes ci-dessous ne vont pas au-delà de ce qu'il dit.
+"No approach is a panacea" (p. 507). Messaging sometimes goes down. Three situations, three workarounds.
 
-| Relation de la carte | Mode d'intégration approprié | Ce que le livre en dit | Page |
+**The broker is offline.** Publishers can no longer send. Attempts must be backed off until return, spaced further apart than in normal operation — "up to 30 seconds or a minute between retries" (p. 507). If the system has an Event Store, events continue to be queued and will leave when the medium returns.
+
+**Consumers are not re-registered.** On recovery, will listeners be automatically reactivated, or will one have to resubscribe? If automatic recovery is not supported, consumers must be re-registered. Otherwise, the context "no longer receives the necessary notifications" and this is "a type of eventual consistency that must be avoided" (p. 507).
+
+**Your system has been unavailable for a long time.** Durable exchanges and queues have accumulated undelivered messages. On restart, processing the backlog can take a long time. Few remedies: target limited downtime objectives, a "live" deployment scheme, and redundant clustered nodes so that losing a node does not make the system unavailable (p. 507).
+
+> The text stops here in the supplied file ("Still, there…"), page 507. The end of page 508 is missing.
+
+---
+
+## 11. Decision table — which mode for which map relationship
+
+The chapter does not prescribe one mode per map pattern; it shows the mode **once the relationship is chosen**, and points out disguises. The rows below do not go beyond what it says.
+
+| Map relationship | Appropriate integration mode | What the book says about it | Page |
 |---|---|---|---|
-| **OPEN HOST SERVICE** (amont) | Ressources RESTful à URI, opérations dérivées de GET/PUT/POST/DELETE | « Un ensemble riche de ressources REST est une sorte d'OPEN HOST SERVICE » ; protocole ouvert et extensible | 458 |
-| **OPEN HOST SERVICE** (amont) | Notifications d'événements sur exchange, abonnement par type | Chaque événement est publié aux intéressés par messaging ; le type pleinement qualifié évite les collisions | 469, 474 |
-| **ANTICORRUPTION LAYER** (aval, source REST) | Client HTTP + ACL : Separated Interface, Adapter, Translator | La triade `CollaboratorService` / `UserInRoleAdapter` / `CollaboratorTranslator` traduit la représentation en VALUE OBJECTS locaux | 463-467 |
-| **ANTICORRUPTION LAYER** (aval, source messaging) | Listener + `NotificationReader` + Application Service local | Le listener filtre, extrait les attributs, dispatche une commande au modèle local | 473-476 |
-| **PUBLISHED LANGUAGE** | Type de média personnalisé + spécification de `Notification` et des événements | Le contrat lie producteurs et consommateurs sans partager les binaires | 453-455 |
-| **SHARED KERNEL** | Classes et interfaces déployées dans chaque système | Possible, mais « pente glissante » ; l'étiquette ne prémunit pas du modèle étranger | 453 |
-| **CONFORMIST / SHARED KERNEL** (subis) | Exposition directe du modèle de domaine en ressources liées | Ce n'est pas un OHS : c'est un SHARED KERNEL ou un CONFORMIST, à éviter si possible | 460 |
-| **CUSTOMER/SUPPLIER, PARTNERSHIP, SEPARATE WAYS** | Non traité par ce chapitre | Le chapitre traite le « comment » technique, pas la négociation ni l'absence de relation | — |
+| **OPEN HOST SERVICE** (upstream) | RESTful resources with URIs, operations derived from GET/PUT/POST/DELETE | "A rich set of REST resources is a kind of OPEN HOST SERVICE"; open and extensible protocol | 458 |
+| **OPEN HOST SERVICE** (upstream) | Event notifications on an exchange, subscription by type | Each event is published to interested parties via messaging; the fully qualified type avoids collisions | 469, 474 |
+| **ANTICORRUPTION LAYER** (downstream, REST source) | HTTP client + ACL: Separated Interface, Adapter, Translator | The `CollaboratorService` / `UserInRoleAdapter` / `CollaboratorTranslator` triad translates the representation into local VALUE OBJECTS | 463-467 |
+| **ANTICORRUPTION LAYER** (downstream, messaging source) | Listener + `NotificationReader` + local Application Service | The listener filters, extracts attributes, dispatches a command to the local model | 473-476 |
+| **PUBLISHED LANGUAGE** | Custom media type + specification of `Notification` and events | The contract binds producers and consumers without sharing binaries | 453-455 |
+| **SHARED KERNEL** | Classes and interfaces deployed in each system | Possible, but "slippery slope"; the label does not protect against the foreign model | 453 |
+| **CONFORMIST / SHARED KERNEL** (undergone) | Direct exposition of the domain model as linked resources | It is not an OHS: it is a SHARED KERNEL or a CONFORMIST, to avoid if possible | 460 |
+| **CUSTOMER/SUPPLIER, PARTNERSHIP, SEPARATE WAYS** | Not addressed by this chapter | The chapter addresses the technical "how", not negotiation nor the absence of relationship | — |
 
-**Règle de lecture** : un OHS expose des **cas d'usage d'intégration**, pas un graphe de modèle. Un client REST sans ACL consomme une représentation, pas un modèle. Un listener sans idempotence suppose un medium idéal.
+**Reading rule**: an OHS exposes **integration use cases**, not a model graph. A REST client without ACL consumes a representation, not a model. A listener without idempotence assumes an ideal medium.
 
-Note de vocabulaire : Vernon qualifie explicitement de « sorte d'OPEN HOST SERVICE » l'exposition REST (p. 458). Pour le messaging, il décrit le même rôle amont — publier des faits aux intéressés — sans employer le terme ; la ligne correspondante est donc une lecture, pas une citation.
+Vocabulary note: Vernon explicitly calls the REST exposure "a kind of OPEN HOST SERVICE" (p. 458). For messaging, he describes the same upstream role — publishing facts to interested parties — without using the term; the corresponding row is therefore a reading, not a quotation.
 
 ---
 
-## 12. Tableau des responsabilités dans un processus long
+## 12. Table of responsibilities in a long-running process
 
-| Responsabilité | Porteur dans le livre | Ce qu'il tient | Page |
+| Responsibility | Carrier in the book | What it holds | Page |
 |---|---|---|---|
-| Décider qu'une discussion est demandée | `Product` (constructeur ou `requestDiscussion()`) | publie `ProductCreated` / `ProductDiscussionRequested` avec `isRequested()` | 484-486 |
-| Démarrer le suivi et fixer les paramètres | `ProductService.startDiscussionInitiation()` | crée et persiste le tracker, pose `discussionInitiationId` | 495-496 |
-| Exécuter la création distante | `ForumService.startExclusiveForumWithDiscussion()` | crée Forum et Discussion si absents (idempotence) | 490, 502-503 |
-| Suivre l'état du processus | `Product` + `TimeConstrainedProcessTracker` | état `DiscussionAvailability`, `processId`, échéances | 493-496 |
-| Décider retry ou abandon | tracker (`informProcessTimedOut()`), listener (`hasFullyTimedOut()`) | nombre de retries, time-out complet | 494, 496-497 |
-| Relancer la demande | `ProductService.retryProductDiscussionRequest()` | retrouve le `Product` par `discussionInitiationId` | 499-500 |
-| Compenser l'échec | `Product.failDiscussionInitiation()` + e-mail au product owner | `discussionInitiationId = null`, état `FAILED` | 498-499 |
-| Déclarer la fin | `ProductService.initiateDiscussion()` | `tracker.completed()` après `DiscussionStarted` | 501 |
-| Porter la vérité | system of record de chaque contexte | `User`/`Role` côté Identity, `Discussion` côté Collaboration | 480-481 |
-| Décider de conserver une donnée étrangère | l'équipe du contexte aval | assume la synchronisation, ou choisit l'immuable | 468, 476, 480-481 |
+| Decide that a discussion is requested | `Product` (constructor or `requestDiscussion()`) | publishes `ProductCreated` / `ProductDiscussionRequested` with `isRequested()` | 484-486 |
+| Start tracking and set parameters | `ProductService.startDiscussionInitiation()` | creates and persists the tracker, sets `discussionInitiationId` | 495-496 |
+| Execute the remote creation | `ForumService.startExclusiveForumWithDiscussion()` | creates Forum and Discussion if absent (idempotence) | 490, 502-503 |
+| Track process state | `Product` + `TimeConstrainedProcessTracker` | `DiscussionAvailability` state, `processId`, deadlines | 493-496 |
+| Decide retry or abandon | tracker (`informProcessTimedOut()`), listener (`hasFullyTimedOut()`) | number of retries, full timeout | 494, 496-497 |
+| Retry the request | `ProductService.retryProductDiscussionRequest()` | finds the `Product` by `discussionInitiationId` | 499-500 |
+| Compensate failure | `Product.failDiscussionInitiation()` + email to product owner | `discussionInitiationId = null`, `FAILED` state | 498-499 |
+| Declare completion | `ProductService.initiateDiscussion()` | `tracker.completed()` after `DiscussionStarted` | 501 |
+| Carry the truth | system of record of each context | `User`/`Role` on Identity side, `Discussion` on Collaboration side | 480-481 |
+| Decide to keep a foreign datum | the downstream context's team | accepts synchronization, or chooses immutability | 468, 476, 480-481 |
 
-**La ligne à retenir** : le contexte aval peut décider de ne pas copier (VALUE OBJECT immuable) ou de copier (AGGREGATE synchronisé). Dans le second cas, il devient responsable de l'ordre, des doublons et de la complétion.
+**The row to retain**: the downstream context can decide not to copy (immutable VALUE OBJECT) or to copy (synchronized AGGREGATE). In the second case, it becomes responsible for order, duplicates, and completion.
 
 ---
 
-## 13. Tableau des défaillances
+## 13. Table of failures
 
-| Panne | Conséquence | Parade nommée par le livre | Page |
+| Failure | Consequence | Workaround named by the book | Page |
 |---|---|---|---|
-| Un système RPC tombe | les dépendants ne peuvent plus réussir leurs propres opérations ; cascade | messaging pour l'autonomie ; éviter le RPC entre services autonomes | 451 |
-| Le fournisseur REST est indisponible | les clients ne peuvent plus intégrer pendant la panne | timer ou messaging local pour simuler le découplage temporel ; back-off ; NAK | 458-459 |
-| Les notifications arrivent dans le désordre | un `TeamMember` reste bloqué dans le mauvais état | `occurredOn` + `MemberChangeTracker` (comparaison temporelle) | 477-479 |
-| Le medium livre plusieurs fois | opérations rejouées, doublons ou erreurs bénignes | idempotence ; tracker de changement ; garde d'état `READY` | 479, 493 |
-| Les retries du processus dupliquent la commande | plusieurs tentatives de création du même Forum/Discussion | rendre l'opération idempotente (`startExclusiveForumWithDiscussion`) | 501-503 |
-| L'envoi de la commande échoue | la création n'est jamais demandée | exception dans `filteredDispatch()` → NAK → redélivrance ; retry ; Capped Exponential Back-off | 502 |
-| Le processus reste inachevé | produit sans discussion, silence | tracker, retries à intervalle fixe, time-out complet | 493-497 |
-| Le time-out complet survient | le produit resterait en attente indéfiniment | e-mail au product owner + `failDiscussionInitiation()` → `FAILED` | 498-499 |
-| Le broker est hors ligne | publishers bloqués | back-off jusqu'à 30 s ou 1 min ; Event Store conserve la file | 507 |
-| Les consumers ne se réenregistrent pas | le contexte ne reçoit plus rien, cohérence à terme subie | réenregistrement explicite des consumers au retour | 507 |
-| Le système a été longtemps arrêté | backlog de messages durable à traiter | objectifs de downtime limités, déploiement « live », cluster redondant | 507 |
+| An RPC system goes down | dependents can no longer complete their own operations; cascade | messaging for autonomy; avoid RPC between autonomous services | 451 |
+| The REST provider is unavailable | clients can no longer integrate during the outage | timer or local messaging to simulate temporal decoupling; back-off; NAK | 458-459 |
+| Notifications arrive out of order | a `TeamMember` stays stuck in the wrong state | `occurredOn` + `MemberChangeTracker` (temporal comparison) | 477-479 |
+| The medium delivers several times | operations replayed, duplicates or benign errors | idempotence; change tracker; `READY` state guard | 479, 493 |
+| Process retries duplicate the command | several attempts to create the same Forum/Discussion | make the operation idempotent (`startExclusiveForumWithDiscussion`) | 501-503 |
+| Sending the command fails | creation is never requested | exception in `filteredDispatch()` → NAK → redelivery; retry; Capped Exponential Back-off | 502 |
+| The process remains unfinished | product without discussion, silence | tracker, fixed-interval retries, full timeout | 493-497 |
+| Full timeout occurs | the product would remain waiting indefinitely | email to product owner + `failDiscussionInitiation()` → `FAILED` | 498-499 |
+| The broker is offline | publishers blocked | back-off up to 30 s or 1 min; Event Store keeps the queue | 507 |
+| Consumers do not re-register | the context receives nothing more, undergone eventual consistency | explicit re-registration of consumers on return | 507 |
+| The system was stopped for a long time | durable message backlog to process | limited downtime objectives, "live" deployment, redundant cluster | 507 |
 
-**Ce que le tableau ne dit pas** : il n'existe pas de parade unique. Le NAK, le retry et le back-off déplacent la pression ; ils ne suppriment ni la duplication ni le besoin d'idempotence.
+**What the table does not say**: there is no single workaround. NAK, retry, and back-off shift the pressure; they remove neither duplication nor the need for idempotence.
 
 ---
 
-## Signaux d'alerte
+## Warning signals
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Un appel distant est traité comme un appel local | hypothèse de base des défaillances en cascade | 451 |
-| Deux services autonomes s'intègrent en RPC | « moins de résilience » ; une panne bloque les dépendants | 451 |
-| Les classes et interfaces de l'autre contexte sont déployées partout | recompilation à chaque version et « pente glissante » du modèle étranger | 452-453 |
-| Le partage de classes est justifié par l'étiquette SHARED KERNEL | l'étiquette n'indemnise pas ; c'est le design qui compte | 453 |
-| Une API REST expose le graphe du modèle (tenant → users → groups → roles) | ce n'est pas un OHS : c'est un SHARED KERNEL ou un CONFORMIST | 460 |
-| Le client REST consomme la représentation telle quelle | le modèle étranger entre sans traduction ; pas d'ACL | 463 |
-| Le client REST suppose que le fournisseur sera toujours là | pas d'autonomie ; prévoir timer, back-off ou messaging | 458-459 |
-| Un AGGREGATE local conserve des attributs étrangers « au cas où » | charge de synchronisation assumée ; « intégrer avec un état d'esprit minimaliste » | 476, 480-481 |
-| Un listener suppose l'ordre d'arrivée des notifications | un utilisateur peut rester bloqué dans le mauvais état | 477 |
-| Un listener n'est pas idempotent | les redélivrances produisent des erreurs, même « bénignes » | 479, 502 |
-| Un processus long n'a ni tracker ni time-out | il peut ne jamais finir, sans que personne le sache | 493 |
-| Un time-out ne compense rien | l'objet reste en attente d'une discussion qui n'arrivera pas | 498-499 |
-| L'échec d'envoi d'une commande n'est pas réessayé | la demande distante n'est jamais faite | 502 |
-| Après une panne du broker, personne ne vérifie les consumers | le contexte devient sourd à ses dépendances | 507 |
-| On suppose qu'un redémarrage suffit après un long arrêt | backlog durable à consommer, délai non maîtrisé | 507 |
+| A remote call is treated as a local call | basic assumption of cascading failures | 451 |
+| Two autonomous services integrate via RPC | "less resilience"; an outage blocks dependents | 451 |
+| The other context's classes and interfaces are deployed everywhere | recompilation at each version and "slippery slope" of the foreign model | 452-453 |
+| Class sharing is justified by the SHARED KERNEL label | the label does not compensate; design matters | 453 |
+| A REST API exposes the model graph (tenant → users → groups → roles) | not an OHS: it is a SHARED KERNEL or CONFORMIST | 460 |
+| The REST client consumes the representation as is | the foreign model enters without translation; no ACL | 463 |
+| The REST client assumes the provider will always be there | no autonomy; plan for timer, back-off, or messaging | 458-459 |
+| A local AGGREGATE keeps foreign attributes "just in case" | accepted synchronization burden; "integrate with a minimalist mindset" | 476, 480-481 |
+| A listener assumes the arrival order of notifications | a user can remain stuck in the wrong state | 477 |
+| A listener is not idempotent | redeliveries produce errors, even "benign" | 479, 502 |
+| A long-running process has neither tracker nor timeout | it may never finish, without anyone knowing | 493 |
+| A timeout compensates nothing | the object remains waiting for a discussion that will not arrive | 498-499 |
+| A command send failure is not retried | the remote request is never made | 502 |
+| After a broker outage, no one checks consumers | the context becomes deaf to its dependencies | 507 |
+| A restart is assumed sufficient after a long outage | durable backlog to consume, uncontrolled delay | 507 |
 
 ---
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Exposer son modèle de domaine comme API d'intégration.** Une ressource REST qui publie le graphe du modèle est un SHARED KERNEL ou un CONFORMIST déguisé, « à éviter si possible » (p. 460).
-- **Confondre appel distant et appel local.** C'est l'illusion qui produit les cascades de panne (p. 451).
-- **Choisir le RPC comme medium par défaut de services censés être autonomes.** Il offre « moins de résilience » et un système mort bloque ses dépendants (p. 451).
-- **Croire qu'une étiquette SHARED KERNEL rend le partage de classes sûr.** « La commodité… peut vous entraîner sur une pente glissante » (p. 453).
-- **Appeler les méthodes des objets étrangers.** Le consommateur ne doit s'intéresser qu'aux propriétés de données ; les fonctions du modèle étranger sont un danger, pas un service (p. 453).
-- **Supposer que les messages arrivent dans l'ordre.** Le cas Joe Johnson est la démonstration ; il faut `occurredOn` et un tracker (p. 477-479).
-- **Supposer une livraison unique.** Le medium livre au moins une fois ; toute opération derrière un listener doit être idempotente (p. 479, 501-502).
-- **Laisser une opération non idempotente dans le contexte aval.** Les retries du processus la rejoueront ; c'est la « faille de conception » que le livre corrige dans `ForumService` (p. 501-503).
-- **Copier des informations étrangères sans accepter leur synchronisation.** La duplication d'identité est nécessaire et sûre ; la duplication d'attributs est une responsabilité (p. 480-481).
-- **Compter sur la réapparition automatique des consumers.** Sans réenregistrement, le contexte cesse de recevoir ses notifications (p. 507).
-- **Croire qu'un processus long se termine parce que le message est parti.** Sans tracker, ni retry ni time-out, la complétion n'est pas garantie (p. 493).
+- **Exposing one's domain model as an integration API.** A REST resource publishing the model graph is a disguised SHARED KERNEL or CONFORMIST, "to avoid if possible" (p. 460).
+- **Confusing remote call and local call.** It is the illusion that produces failure cascades (p. 451).
+- **Choosing RPC as the default medium for services meant to be autonomous.** It offers "less resilience" and a dead system blocks its dependents (p. 451).
+- **Believing that a SHARED KERNEL label makes class sharing safe.** "Convenience… can lead you down a slippery slope" (p. 453).
+- **Calling methods of foreign objects.** The consumer should care only about data properties; foreign model functions are a danger, not a service (p. 453).
+- **Assuming messages arrive in order.** The Joe Johnson case is the demonstration; `occurredOn` and a tracker are needed (p. 477-479).
+- **Assuming single delivery.** The medium delivers at least once; any operation behind a listener must be idempotent (p. 479, 501-502).
+- **Leaving a non-idempotent operation in the downstream context.** Process retries will replay it; it is the "design flaw" the book fixes in `ForumService` (p. 501-503).
+- **Copying foreign information without accepting its synchronization.** Identity duplication is necessary and safe; attribute duplication is a responsibility (p. 480-481).
+- **Counting on consumers reappearing automatically.** Without re-registration, the context stops receiving its notifications (p. 507).
+- **Believing a long-running process finishes because the message left.** Without tracker, retry, or timeout, completion is not guaranteed (p. 493).
 
 ---
 
-## Ce que le chapitre ajoute à la lecture d'Evans
+## What the chapter adds to reading Evans
 
-Evans donnait les patterns et la carte. Vernon ajoute trois choses opérationnelles :
+Evans gave the patterns and the map. Vernon adds three operational things:
 
-1. **Le medium est un choix de relation.** OHS ne veut pas dire « exposer le modèle » ; ACL ne veut pas dire « wrapper un appel » ; PUBLISHED LANGUAGE ne veut pas dire « schéma XML ».
-2. **La responsabilité est le critère de la duplication.** Identité : partageable car immuable. Attributs : copiables seulement si l'on accepte ordre, doublons et synchronisation.
-3. **L'autonomie se construit, elle ne se déclare pas.** Timer, NAK, retry, tracker, idempotence, réenregistrement : ce sont des mécanismes nommés, chacun avec sa page et son coût.
+1. **The medium is a choice of relationship.** OHS does not mean "expose the model"; ACL does not mean "wrap a call"; PUBLISHED LANGUAGE does not mean "XML schema".
+2. **Responsibility is the duplication criterion.** Identity: shareable because immutable. Attributes: copyable only if one accepts order, duplicates, and synchronization.
+3. **Autonomy is built, not declared.** Timer, NAK, retry, tracker, idempotence, re-registration: these are named mechanisms, each with its page and cost.
 
-La phrase qui résume le chapitre n'est pas une définition de pattern : « c'est intégrer avec un état d'esprit minimaliste » (p. 481).
+The phrase summarizing the chapter is not a pattern definition: "it is integrating with a minimalist mindset" (p. 481).

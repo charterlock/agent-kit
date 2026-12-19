@@ -1,86 +1,86 @@
-# PoEAA — carte de lecture (tranche persistance)
+# PoEAA — reading map (persistence slice)
 
-Référence de travail pour **choisir où vit la logique métier et comment la persister**, sans supposer un langage ni un ORM.
+Working reference for **choosing where business logic lives and how to persist it**, without assuming a language or an ORM.
 
-**Source** : Martin Fowler, avec David Rice, Matthew Foemmel, Edward Hieatt, Robert Mee et Randy Stafford, *Patterns of Enterprise Application Architecture*, Addison-Wesley, 2002. Le fichier utilisé est un PDF de **487 pages**, édition électronique sans folio imprimé, provenant du dépôt de sources du kit ; l'édition imprimée en compte 560.
+**Source**: Martin Fowler, with David Rice, Matthew Foemmel, Edward Hieatt, Robert Mee and Randy Stafford, *Patterns of Enterprise Application Architecture*, Addison-Wesley, 2002. The file used is a **487-page** PDF, an electronic edition without printed folios, from the kit's source repository; the printed edition has 560 pages.
 
-**Ce digest est une tranche, pas le livre.** Il couvre les chapitres 1, 2, 3, 5, 9, 10, 11, 12 et 16 — PDF 30-213, 214-298 et 399-432, soit 268 pages. Les chapitres hors périmètre sont listés plus bas avec la raison de leur exclusion.
+**This digest is a slice, not the book.** It covers chapters 1, 2, 3, 5, 9, 10, 11, 12 and 16 — PDF 30-213, 214-298 and 399-432, i.e. 268 pages. Chapters outside the scope are listed below with the reason for their exclusion.
 
-**Conséquences de lecture, à ne jamais oublier** :
+**Reading consequences, never to forget**:
 
-1. Les pages citées sont celles du **PDF** (`p. 187` désigne la page 187 du fichier). Les renvois internes du livre (« Unit of Work (184) ») utilisent la pagination imprimée et **ne se convertissent pas par un décalage fixe** : Transaction Script est en PDF 122 pour une référence à 110 ; Unit of Work en PDF 187 pour une référence à 184. Se fier au titre, pas au renvoi.
-2. Les exemples sont écrits en **Java et C#**, en 2002. Le raisonnement se transpose ; le code, non. Ce digest ne recopie pas les listings et ne les traduit pas : il nomme le mécanisme et son prix.
-3. Les patterns sont **conceptuels par construction** : ils décrivent une répartition de responsabilités, pas une API. Aucune règle de ce dossier ne dépend d'un framework ; les équivalents concrets appartiennent au projet qui les emploie.
+1. The cited pages are those of the **PDF** (`p. 187` refers to page 187 of the file). The book's internal references ("Unit of Work (184)") use printed pagination and **do not convert by a fixed offset**: Transaction Script is on PDF 122 for a reference to 110; Unit of Work on PDF 187 for a reference to 184. Trust the title, not the reference.
+2. The examples are written in **Java and C#**, in 2002. The reasoning transposes; the code does not. This digest does not copy the listings nor translate them: it names the mechanism and its price.
+3. The patterns are **conceptual by construction**: they describe a distribution of responsibilities, not an API. No rule in this folder depends on a framework; the concrete equivalents belong to the project that uses them.
 
-## Le plan de lecture
+## The reading plan
 
-| Thème | Chapitres | Pages PDF | Question à laquelle il répond |
+| Theme | Chapters | PDF pages | Question it answers |
 |---|---|---|---|
-| Les couches et le choix de style | 1-2, 9 | 30-46, 121-149 | Où mettre la logique métier, et faut-il un modèle objet ? |
-| Le problème du mapping | 3 | 47-69 | Pourquoi un objet et une table ne se ressemblent pas, et ce que ça coûte |
-| Les patterns de source de données | 10 | 150-185 | Qui traduit entre objets et lignes : gateway, record, mapper ? |
-| Identité, unité de travail, chargement | 11 | 186-213 | Pourquoi deux lectures rendent la même instance, qui commit, quand charger |
-| Identité relationnelle et liens | 12 | 214-257 | Comment une clé, une référence et une collection traversent la frontière |
-| Objets possédés, valeurs, LOB | 12 | 258-270 | Quand un objet n'a pas de table à lui |
-| Héritage | 12 | 271-298 | Une hiérarchie de classes dans un schéma sans héritage |
-| La concurrence hors ligne | 5, 16 | 78-93, 399-432 | Deux utilisateurs, deux transactions longues, un agrégat |
+| Layers and choosing a style | 1-2, 9 | 30-46, 121-149 | Where does business logic go, and do we need an object model? |
+| The mapping problem | 3 | 47-69 | Why an object and a table don't look alike, and what it costs |
+| Data source patterns | 10 | 150-185 | Who translates between objects and rows: gateway, record, mapper? |
+| Identity, unit of work, loading | 11 | 186-213 | Why two reads return the same instance, who commits, when to load |
+| Relational identity and links | 12 | 214-257 | How a key, a reference and a collection cross the boundary |
+| Owned objects, values, LOBs | 12 | 258-270 | When an object has no table of its own |
+| Inheritance | 12 | 271-298 | A class hierarchy in a schema without inheritance |
+| Offline concurrency | 5, 16 | 78-93, 399-432 | Two users, two long transactions, one aggregate |
 
-Les fichiers thématiques de la tranche :
+The thematic files of the slice:
 
-## Les fichiers
+## The files
 
-| Fichier | Contenu | Pages PDF |
+| File | Content | PDF pages |
 |---|---|---|
-| `01-domain-logic.md` | Les trois couches, le choix de style (Transaction Script, Domain Model, Table Module), Service Layer, et le point de bascule | 30-46, 121-149 |
-| `02-mapping-to-relational.md` | Le problème du mapping : SQL hors du domaine, problème comportemental, mapping structurel en carte, connexions | 47-69 |
-| `03-data-source-patterns.md` | Table Data Gateway, Row Data Gateway, Active Record, Data Mapper, et l'échelle de choix | 150-185 |
-| `04-unit-of-work-identity-map-lazy-load.md` | Les trois mécanismes comportementaux et leur prix | 186-213 |
-| `05-offline-concurrency.md` | Optimistic, Pessimistic, Coarse-Grained et Implicit Lock | 78-93, 399-432 |
+| `01-domain-logic.md` | The three layers, choosing a style (Transaction Script, Domain Model, Table Module), Service Layer, and the tipping point | 30-46, 121-149 |
+| `02-mapping-to-relational.md` | The mapping problem: SQL out of the domain, behavioral problem, structural mapping at a glance, connections | 47-69 |
+| `03-data-source-patterns.md` | Table Data Gateway, Row Data Gateway, Active Record, Data Mapper, and the choice scale | 150-185 |
+| `04-unit-of-work-identity-map-lazy-load.md` | The three behavioral mechanisms and their price | 186-213 |
+| `05-offline-concurrency.md` | Optimistic, Pessimistic, Coarse-Grained and Implicit Lock | 78-93, 399-432 |
 | `06-identity-and-links.md` | Identity Field, Foreign Key Mapping, Association Table Mapping | 214-257 |
 | `07-owned-objects-and-lob.md` | Dependent Mapping, Embedded Value, Serialized LOB | 258-270 |
-| `08-inheritance-mapping.md` | Single, Class et Concrete Table Inheritance, Inheritance Mappers | 271-298 |
-| `09-quick-reference.md` | Synthèse écrite par le kit, **pas un chapitre** : coût des styles, mécanismes, concurrence, mapping, signaux d'alerte, checklist, refus. Chargée à la demande par le skill `enterprise-persistence` | — |
+| `08-inheritance-mapping.md` | Single, Class and Concrete Table Inheritance, Inheritance Mappers | 271-298 |
+| `09-quick-reference.md` | Synthesis written by the kit, **not a chapter**: cost of styles, mechanisms, concurrency, mapping, warning signs, checklist, refusals. Loaded on demand by the `enterprise-persistence` skill | — |
 
-## La structure du livre
+## The structure of the book
 
-Fowler sépare le livre en deux parties, et la tranche emprunte aux deux.
+Fowler splits the book into two parts, and the slice draws on both.
 
-| Partie | Contenu | Pages PDF |
+| Part | Content | PDF pages |
 |---|---|---|
-| Narratives (ch. 1-8) | Les problèmes : couches, logique métier, mapping, web, concurrence, session, distribution | 30-120 |
-| Patterns (ch. 9-18) | Le catalogue, classé par couche | 121-486 |
+| Narratives (ch. 1-8) | The problems: layers, business logic, mapping, web, concurrency, session, distribution | 30-120 |
+| Patterns (ch. 9-18) | The catalog, classified by layer | 121-486 |
 
-La partie « Narratives » donne les **forces** ; la partie « Patterns » donne les **formes**. Un pattern lu sans son chapitre narratif devient une recette — c'est pourquoi la tranche garde les chapitres 1, 2, 3 et 5 avec les patterns correspondants.
+The "Narratives" part gives the **forces**; the "Patterns" part gives the **forms**. A pattern read without its narrative chapter becomes a recipe — which is why the slice keeps chapters 1, 2, 3 and 5 alongside the corresponding patterns.
 
-## Ce que ce digest ne couvre pas, et pourquoi
+## What this digest does not cover, and why
 
-| Chapitres | Sujet | Raison de l'exclusion |
+| Chapters | Topic | Reason for exclusion |
 |---|---|---|
-| 4, 14 | Présentation web (MVC, Page Controller, Template View…) | Hors du code de domaine qu'un agent écrit ; la couche web n'est pas le sujet du kit |
-| 6, 17 | État de session (Client, Server, Database Session State) | Suppose un serveur web avec session ; sans rapport avec la persistance du modèle |
-| 7, 15 | Distribution (Remote Facade, DTO) | Déjà couvert par `iddd/08` sous le vocabulaire de Vernon ; rien à ajouter ici |
-| 13 | Metadata Mapping, Query Object, Repository | REPOSITORY appartient à `ddd-tactical` et `ddd-implementing` ; le dupliquer créerait la collision que `skills-map.md` arbitre |
-| 18 | Base patterns (Gateway, Registry, Money…) | Vocabulaire de soutien, sans décision propre dans le périmètre |
+| 4, 14 | Web presentation (MVC, Page Controller, Template View…) | Outside the domain code an agent writes; the web layer is not the kit's subject |
+| 6, 17 | Session state (Client, Server, Database Session State) | Assumes a web server with sessions; unrelated to model persistence |
+| 7, 15 | Distribution (Remote Facade, DTO) | Already covered by `iddd/08` in Vernon's vocabulary; nothing to add here |
+| 13 | Metadata Mapping, Query Object, Repository | REPOSITORY belongs to `ddd-tactical` and `ddd-implementing`; duplicating it would create the collision that `skills-map.md` arbitrates |
+| 18 | Base patterns (Gateway, Registry, Money…) | Supporting vocabulary, with no decision of its own in scope |
 
-Ces exclusions sont **assumées** : le kit préfère un trou nommé à une couverture factice. Un projet qui a besoin d'un chapitre exclu le dit, et la tranche s'étend.
+These exclusions are **deliberate**: the kit prefers a named gap to fake coverage. A project that needs an excluded chapter says so, and the slice extends.
 
-## Ce que le livre ne donne pas
+## What the book does not give
 
-- **Aucun exemple Node.js, TypeScript, Python ni Go.** Les mécanismes se transposent ; les noms d'API, non.
-- **Aucune comparaison d'ORM modernes.** Le livre précède Prisma, TypeORM, MikroORM, Sequelize et les migrations déclaratives. Chercher dans ce dossier « quel ORM choisir » est une erreur de lecture : il répond « quel mécanisme est en jeu », pas « quelle bibliothèque ».
-- **Aucune stratégie de test de la persistance.** Les tests d'intégration de repository sont traités par `ddd-implementing` (in-memory puis réel), pas ici.
-- **Aucune règle d'agrégat.** La frontière transactionnelle et les invariants appartiennent à `ddd-tactical` et `ddd-implementing` ; cette tranche explique seulement qui commit et quand.
+- **No Node.js, TypeScript, Python or Go example.** The mechanisms transpose; the API names do not.
+- **No comparison of modern ORMs.** The book predates Prisma, TypeORM, MikroORM, Sequelize and declarative migrations. Looking in this folder for "which ORM to choose" is a reading error: it answers "which mechanism is at play", not "which library".
+- **No persistence testing strategy.** Repository integration tests are handled by `ddd-implementing` (in-memory then real), not here.
+- **No aggregate rule.** The transactional boundary and invariants belong to `ddd-tactical` and `ddd-implementing`; this slice only explains who commits and when.
 
-## Articulation avec les skills existants
+## Interface with the existing skills
 
-| Sujet | Propriétaire | Ce que cette tranche ajoute |
+| Topic | Owner | What this slice adds |
 |---|---|---|
-| Invariants, AGGREGATE, frontière de consistance | `ddd-tactical`, `ddd-implementing` | rien : elle délègue |
-| REPOSITORY : interface orientée collection ou persistance | `ddd-tactical`, `ddd-implementing` | rien : elle délègue, et ne redéfinit pas le pattern |
-| Direction des dépendances, base comme détail | `clean-architecture` | le vocabulaire des mécanismes qui rendent ce détail remplaçable |
-| Qualité du code de persistance | `clean-code` | rien |
-| **Choix du style de logique métier** | cette tranche | Transaction Script, Table Module, Active Record, et le point de bascule vers Domain Model |
-| **Unité de travail, identité, chargement paresseux** | cette tranche | ce que l'ORM fait à ta place, et ce qu'il ne fait pas |
-| **Concurrence hors ligne** | cette tranche | verrou optimiste et pessimiste entre deux requêtes |
+| Invariants, AGGREGATE, consistency boundary | `ddd-tactical`, `ddd-implementing` | nothing: it delegates |
+| REPOSITORY: collection-oriented or persistence-oriented interface | `ddd-tactical`, `ddd-implementing` | nothing: it delegates, and does not redefine the pattern |
+| Dependency direction, database as a detail | `clean-architecture` | the vocabulary of mechanisms that make this detail replaceable |
+| Quality of persistence code | `clean-code` | nothing |
+| **Choice of business logic style** | this slice | Transaction Script, Table Module, Active Record, and the tipping point toward Domain Model |
+| **Unit of work, identity, lazy loading** | this slice | what the ORM does for you, and what it does not do |
+| **Offline concurrency** | this slice | optimistic and pessimistic locking between two requests |
 
-Le kit opérationnel correspondant est le skill `enterprise-persistence`, écrit après les fichiers thématiques.
+The corresponding operational kit is the `enterprise-persistence` skill, written after the thematic files.

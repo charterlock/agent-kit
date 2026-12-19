@@ -1,143 +1,143 @@
-# Lexique TDD
+# TDD glossary
 
-Les termes sont ceux du texte. La colonne « page » renvoie à ce fichier (voir `00-index.md`). Quand le livre ne définit pas un terme, c'est signalé.
+Terms are those of the text. The "page" column refers to this file (see `00-index.md`). When the book does not define a term, that is flagged.
 
-## Les états et le cycle
+## States and cycle
 
-| Terme | Définition dans le livre | Page |
+| Term | Definition in the book | Page |
 |---|---|---|
-| **red bar** | Barre rouge de l'outil de test : le test échoue. « Failure is progress. » | 18 |
-| **green bar** | Barre verte : tous les tests passent. « the green bar, fabled in song and story » | 18 |
-| **red/green/refactor** | Le mantra : écrire un test qui échoue, le faire passer vite, éliminer la duplication | 9 |
-| **TDD** | « an awareness of the gap between decision and feedback during programming, and control over that gap » | 10 |
-| **test-first** | Écrire le test avant le code testé. « You won't test after. » | 98-99 |
-| **assert first** | Écrire les assertions avant le reste du test | 99-100 |
-| **ratchet** | Cliquet : chaque test vert est un cran définitif | 10 |
-| **known-to-unknown** | Formulation du processus : les programmes grandissent du connu vers l'inconnu | 107 |
+| **red bar** | Red bar of the test tool: the test fails. "Failure is progress." | 18 |
+| **green bar** | Green bar: all tests pass. "the green bar, fabled in song and story" | 18 |
+| **red/green/refactor** | The mantra: write a failing test, make it pass quickly, eliminate duplication | 9 |
+| **TDD** | "an awareness of the gap between decision and feedback during programming, and control over that gap" | 10 |
+| **test-first** | Write the test before the tested code. "You won't test after." | 98-99 |
+| **assert first** | Write assertions before the rest of the test | 99-100 |
+| **ratchet** | Each green test is a definitive notch | 10 |
+| **known-to-unknown** | Process formulation: programs grow from the known toward the unknown | 107 |
 
-## Listes et pilotage
+## Lists and steering
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **Test List** | Liste de tous les tests connus, tenue avant et pendant la session | 97-98 |
-| **One Step Test** | Choisir un test qui enseigne quelque chose et qu'on est sûr de pouvoir implémenter | 106 |
-| **Starter Test** | Commencer par une variante d'opération qui ne fait rien | 107 |
-| **Child Test** | Test plus petit représentant la partie cassée d'un test trop gros | 111 |
-| **Regression Test** | Plus petit test qui échoue et dont le passage répare le défaut | 108-109 |
-| **Another Test** | Noter une idée parasite sous forme de test et revenir au sujet | 108 |
-| **Explanation Test** | Demander et donner des explications en termes de cas de test | 108 |
+| **Test List** | List of all known tests, kept before and during the session | 97-98 |
+| **One Step Test** | Choose a test that teaches something and that you are sure you can implement | 106 |
+| **Starter Test** | Start with a variant of an operation that does nothing | 107 |
+| **Child Test** | Smaller test representing the broken part of a test that is too big | 111 |
+| **Regression Test** | Smallest failing test whose passing fixes the defect | 108-109 |
+| **Another Test** | Note a stray idea as a test and return to the topic | 108 |
+| **Explanation Test** | Ask for and give explanations in terms of test cases | 108 |
 
-## Strategies d'implémentation
+## Implementation strategies
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **Fake It ('Til You Make It)** | Retourner une constante, puis remplacer progressivement les constantes par des variables | 102-103 |
-| **Triangulate** | Ne généraliser qu'à partir de deux exemples ou plus | 103-104 |
-| **Obvious Implementation** | Taper directement l'implémentation réelle | 104 |
-| **One to Many** | Implémenter sans collection, puis généraliser à la collection | 104 |
-| **hardwired** | Fonctionnalité écrite en dur, avant généralisation | 79 |
+| **Fake It ('Til You Make It)** | Return a constant, then progressively replace constants with variables | 102-103 |
+| **Triangulate** | Generalize only from two or more examples | 103-104 |
+| **Obvious Implementation** | Type in the real implementation directly | 104 |
+| **One to Many** | Implement without a collection, then generalize to the collection | 104 |
+| **hardwired** | Functionality hard-coded, before generalization | 79 |
 
-## Tests et fixtures
+## Tests and fixtures
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **test case** | Une méthode dont le nom commence par « test », exécutée sur une instance de `TestCase` | 119 |
-| **TestSuite** | Groupe de tests exécutés ensemble, répondant aux mêmes messages qu'un test seul (Composite) | 90-93 |
-| **TestResult** | Objet qui collecte le nombre de tests lancés et échoués | 87-89 |
-| **fixture** | Les objets communs créés avant chaque test | 82, 117 |
-| **setUp / tearDown** | Création de l'environnement avant le test, destruction après | 82-86 |
-| **External Fixture** | Fixture qui ouvre et ferme une ressource externe dans `setUp`/`tearDown` | 118-119 |
-| **test coupling** | Dépendance entre tests : un test cassé entraîne les autres, ou l'ordre change le résultat | 82 |
-| **order independent** | Propriété d'un test qui peut s'exécuter seul, dans n'importe quel ordre | 76, 97 |
-| **deterministic** | Propriété d'un test qui donne toujours le même résultat | 76 |
-| **failure** | Échec d'assertion | 94 |
-| **error** | Exception non prévue | 94 |
+| **test case** | A method whose name starts with "test", run on a `TestCase` instance | 119 |
+| **TestSuite** | Group of tests run together, responding to the same messages as a single test (Composite) | 90-93 |
+| **TestResult** | Object collecting the number of tests run and failed | 87-89 |
+| **fixture** | The common objects created before each test | 82, 117 |
+| **setUp / tearDown** | Creating the environment before the test, destroying it after | 82-86 |
+| **External Fixture** | Fixture that opens and closes an external resource in `setUp`/`tearDown` | 118-119 |
+| **test coupling** | Dependency between tests: one broken test drags others, or order changes the result | 82 |
+| **order independent** | Property of a test that can run alone, in any order | 76, 97 |
+| **deterministic** | Property of a test that always gives the same result | 76 |
+| **failure** | Assertion failure | 94 |
+| **error** | Unexpected exception | 94 |
 
-## Doubles et simulation
+## Doubles and simulation
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **Mock Object** | Faux objet qui répond des constantes à la place d'une ressource coûteuse | 111-112 |
-| **Self Shunt** | Le cas de test sert lui-même de collaborateur à l'objet testé | 112-113 |
-| **Log String** | Journal de chaînes concaténées pour vérifier l'ordre des appels | 114 |
-| **Crash Test Dummy** | Objet qui lève une exception à la place d'une opération réelle, pour tester un chemin d'erreur | 114-115 |
-| **Parallel Testing** | Comparaison de la sortie du système courant avec celle d'un système précédent | 100 |
+| **Mock Object** | Fake object returning constants in place of an expensive resource | 111-112 |
+| **Self Shunt** | The test case itself serves as a collaborator to the object under test | 112-113 |
+| **Log String** | Log of concatenated strings to verify the order of calls | 114 |
+| **Crash Test Dummy** | Object that throws an exception in place of a real operation, to test an error path | 114-115 |
+| **Parallel Testing** | Comparing the output of the current system with that of a previous system | 100 |
 
-## Design patterns cités
+## Design patterns cited
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **Value Object** | Objet dont l'état est fixé à la construction et ne change jamais ; toute opération retourne un nouvel objet | 122-123 |
-| **Null Object** | Objet représentant le cas particulier, avec le même protocole que les objets normaux | 120-121 |
-| **Collecting Parameter** | Paramètre dans lequel une opération répartie sur plusieurs objets collecte son résultat | 121 |
-| **Composite** | Traiter un élément seul et une collection d'éléments de la même façon | 90-93 |
-| **Imposter** | Objet avec le même protocole externe mais une implémentation différente | 51 |
-| **Pluggable Selector** | Invocation dynamique d'une méthode par son nom. « should be used sparingly » | 79 |
-| **Template Method** | `run()` appelle `setUp`, la méthode de test, puis `tearDown` | 85, 114 |
-| **Command**, **Pluggable Object** | Cités comme patterns TDD, sans corps de texte dans ce fichier | 121 |
-| **SBPP** | Terme listé au glossaire, **non défini** dans ce fichier | 135 |
+| **Value Object** | Object whose state is fixed at construction and never changes; every operation returns a new object | 122-123 |
+| **Null Object** | Object representing the special case, with the same protocol as normal objects | 120-121 |
+| **Collecting Parameter** | Parameter in which an operation spread over several objects collects its result | 121 |
+| **Composite** | Treat a single element and a collection of elements the same way | 90-93 |
+| **Imposter** | Object with the same external protocol but a different implementation | 51 |
+| **Pluggable Selector** | Dynamic invocation of a method by name. "should be used sparingly" | 79 |
+| **Template Method** | `run()` calls `setUp`, the test method, then `tearDown` | 85, 114 |
+| **Command**, **Pluggable Object** | Cited as TDD patterns, without body text in this file | 121 |
+| **SBPP** | Term listed in the glossary, **not defined** in this file | 135 |
 
 ## Refactorings
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **refactoring** | En TDD : transforme le code sans changer **les tests qui passent** | 123 |
-| **Reconcile Differences** | Rapprocher progressivement deux morceaux de code, unifier seulement quand ils sont identiques | 123-124 |
-| **Isolate Change** | Isoler la partie à changer avant de la changer | 124 |
-| **Migrate Data** | Dupliquer temporairement la donnée pour changer de représentation | 125-126 |
-| **Method Object** | Transformer une méthode compliquée en objet | 126-127 |
-| **Add Parameter** | Ajouter un paramètre, en suivant les erreurs du compilateur | 127 |
-| **Method Parameter to Constructor Parameter** | Déplacer un paramètre de méthode vers le constructeur | 127-128 |
-| **Extract Method** | Extraire un morceau de méthode. Cité, sans corps de texte ici | 124, 126 |
-| **Inline Method / Inline (variable)** | Remettre le corps ou l'expression à la place de l'appel ou de la variable | 27, 45, 126 |
-| **Extract Interface** | Extraire une interface d'une classe. Cité, sans corps de texte ici | 113, 126 |
-| **Move Method** | Déplacer une méthode. Cité, sans corps de texte ici | 126 |
+| **refactoring** | In TDD: transforms code without changing **the passing tests** | 123 |
+| **Reconcile Differences** | Progressively bring two pieces of code closer, unify only when they are identical | 123-124 |
+| **Isolate Change** | Isolate the part to change before changing it | 124 |
+| **Migrate Data** | Temporarily duplicate the data to change representation | 125-126 |
+| **Method Object** | Turn a complicated method into an object | 126-127 |
+| **Add Parameter** | Add a parameter, following compiler errors | 127 |
+| **Method Parameter to Constructor Parameter** | Move a method parameter to the constructor | 127-128 |
+| **Extract Method** | Extract a piece of a method. Cited, without body text here | 124, 126 |
+| **Inline Method / Inline (variable)** | Put the body or expression back in place of the call or variable | 27, 45, 126 |
+| **Extract Interface** | Extract an interface from a class. Cited, without body text here | 113, 126 |
+| **Move Method** | Move a method. Cited, without body text here | 126 |
 
-## Problèmes et odeurs
+## Problems and smells
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **dependency** | « the key problem in software development at all scales » : le code et le test ne peuvent pas changer indépendamment | 19-20 |
-| **duplication** | Symptôme d'une dépendance. Peut être de la logique ou de la **donnée** | 20, 55 |
-| **duplicate logic** | Même expression conditionnelle répétée à plusieurs endroits | 20 |
-| **data duplication** | Même valeur présente dans le test et dans le code | 55 |
-| **smell / stinky / smelly** | Défaut pressenti, noté, traité plus tard | 17, 35 |
-| **aliasing** | Deux références vers le même objet ; modifier l'une modifie l'autre | 24, 122 |
-| **over-engineering** | Introduire un design sans test qui le demande | 35, 88 |
-| **speculative** | Qualificatif que Beck s'applique quand il travaille « en avant » sans chemin de retour évident | 55 |
+| **dependency** | "the key problem in software development at all scales": code and test cannot change independently | 19-20 |
+| **duplication** | Symptom of a dependency. Can be logic or **data** | 20, 55 |
+| **duplicate logic** | Same conditional expression repeated in several places | 20 |
+| **data duplication** | Same value present in test and code | 55 |
+| **smell / stinky / smelly** | Suspected defect, noted, handled later | 17, 35 |
+| **aliasing** | Two references to the same object; modifying one modifies the other | 24, 122 |
+| **over-engineering** | Introducing a design without a test demanding it | 35, 88 |
+| **speculative** | Qualifier Beck applies to himself when working "ahead" without an obvious way back | 55 |
 
-## Mesures et propriétés
+## Measures and properties
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **MTBF** | Mean Time Between Failure : critère de choix du nombre de tests | 129-130 |
-| **cyclomatic complexity** | Mesure de complexité du flux ; vaut 1 pour du code de test sans branche | 73-74 |
-| **coverage** | Couverture ; Beck l'annonce comme chantier, sans la traiter | 75 |
-| **fat tail** | Distribution du nombre de changements par refactoring : quelques cas très longs | 75 |
-| **black box testing** | Tester sans regarder l'implémentation ; « different than TDD » | 131 |
-| **white box testing** | Tester en regardant l'implémentation ; Beck y voit un problème de design, pas de test | 117 |
-| **Realistic Data** | Données du monde réel, utiles pour les traces, le parallèle et les simulations | 100 |
-| **Evident Data** | Données dont la relation entre entrée et résultat attendu est visible dans le test | 101 |
+| **MTBF** | Mean Time Between Failure: criterion for choosing the number of tests | 129-130 |
+| **cyclomatic complexity** | Control-flow complexity measure; equals 1 for branchless test code | 73-74 |
+| **coverage** | Beck announces it as a work item, without tackling it | 75 |
+| **fat tail** | Distribution of number of changes per refactoring: a few very long cases | 75 |
+| **black box testing** | Testing without looking at the implementation; "different than TDD" | 131 |
+| **white box testing** | Testing while looking at the implementation; Beck sees a design problem, not a test problem | 117 |
+| **Realistic Data** | Real-world data, useful for traces, parallel runs and simulations | 100 |
+| **Evident Data** | Data whose relationship between input and expected result is visible in the test | 101 |
 
-## Termes organisationnels
+## Organizational terms
 
-| Terme | Définition | Page |
+| Term | Definition | Page |
 |---|---|---|
-| **pair programming** | Cadre d'écriture revendiqué pour les exemples du livre | 11 |
-| **Test Infected** | Expression d'Erich Gamma pour le changement durable de pratique après l'apprentissage de TDD | 11 |
-| **Clean Check-in** | En équipe, ne checker qu'avec tous les tests verts | 116 |
-| **Broken Test** | En solo, laisser le dernier test cassé pour reprendre le fil | 115 |
-| **Do Over** | Jeter le code et recommencer | 110 |
-| **Break** | Prendre une pause, y compris une douche | 109-110 |
-| **Shower Methodology** | « If you know what to type, type. If you don't know what to type, take a shower. » | 110 |
-| **Cheap Desk, Nice Chair** | Investir dans la chaise, pas dans le bureau | 110-111 |
-| **One Step Test rule** (séquençage) | Commencer par sa propre pratique avant de vouloir changer l'organisation | 133 |
+| **pair programming** | Writing setting claimed for the book's examples | 11 |
+| **Test Infected** | Erich Gamma's phrase for the lasting change in practice after learning TDD | 11 |
+| **Clean Check-in** | In a team, check in only with all tests green | 116 |
+| **Broken Test** | Solo, leave the last test broken to pick up the thread | 115 |
+| **Do Over** | Throw away the code and start again | 110 |
+| **Break** | Take a break, including a shower | 109-110 |
+| **Shower Methodology** | "If you know what to type, type. If you don't know what to type, take a shower." | 110 |
+| **Cheap Desk, Nice Chair** | Invest in the chair, not the desk | 110-111 |
+| **One Step Test rule** (sequencing) | Start with one's own practice before wanting to change the organization | 133 |
 
-## Faux amis et pièges de vocabulaire
+## False friends and vocabulary traps
 
-- **« unit test »** : Beck emploie le terme pour ses tests de programmeur, tout en reconnaissant qu'ils « don't match the accepted definition of unit tests very well » (p. 133). Ne pas conclure qu'il prône le test unitaire isolé au sens strict.
-- **« refactoring »** : dans TDD, le mot est relatif aux **tests existants**, pas à la sémantique absolue du programme (p. 123). C'est plus faible, et cela impose d'écrire plus de tests.
-- **« fake »** : chez Beck, Fake It est une **stratégie de départ**, pas un double de test. Le double de test s'appelle Mock Object ou Crash Test Dummy.
-- **« pattern »** : la section III mélange patterns de test, patterns de processus, patterns de design et refactorings. Le mot n'a pas le sens uniforme du GoF (p. 95).
-- **« simple »** : Beck ne dit pas « do the simplest thing » dans ce fichier. Les formulations présentes sont « don't code it until you need it » (p. 84), « the tests don't demand it » (p. 88) et « Make it run, make it right » (p. 30).
-- **« once and only once »** : la formule apparaît p. 4 dans les notes de travail, mais la règle opérationnelle du livre est « Eliminate duplication » (p. 9) et « Remove duplication » (étape 4, p. 74).
+- **"unit test"**: Beck uses the term for his programmer tests, while acknowledging they "don't match the accepted definition of unit tests very well" (p. 133). Do not conclude that he advocates strictly isolated unit testing.
+- **"refactoring"**: in TDD, the word is relative to **existing tests**, not to the absolute semantics of the program (p. 123). It is weaker, and it requires writing more tests.
+- **"fake"**: for Beck, Fake It is a **starting strategy**, not a test double. The test double is called Mock Object or Crash Test Dummy.
+- **"pattern"**: section III mixes test patterns, process patterns, design patterns and refactorings. The word does not have the uniform GoF meaning (p. 95).
+- **"simple"**: Beck does not say "do the simplest thing" in this file. The formulations present are "don't code it until you need it" (p. 84), "the tests don't demand it" (p. 88) and "Make it run, make it right" (p. 30).
+- **"once and only once"**: the phrase appears p. 4 in working notes, but the book's operational rule is "Eliminate duplication" (p. 9) and "Remove duplication" (step 4, p. 74).

@@ -5,8 +5,8 @@
   "name": "Test quality review",
   "prompt": "Review this test: a single test method named `test1` asserts `add`, `remove`, and `save` on a shopping cart. What is wrong, and how would you write it instead?",
   "rubric": [
-    { "id": "one-concept", "rule": "One concept per test: the three behaviors are split into separate tests.", "source": "clean-code — qualité des tests (p. 121-133)" },
-    { "id": "name", "rule": "The name expresses the behavior (e.g. testAddingAnItem), not an ordinal.", "source": "clean-code — qualité des tests (nom)" },
+    { "id": "one-concept", "rule": "One concept per test: the three behaviors are split into separate tests.", "source": "clean-code — test quality (p. 121-133)" },
+    { "id": "name", "rule": "The name expresses the behavior (e.g. testAddingAnItem), not an ordinal.", "source": "clean-code — test quality (name)" },
     { "id": "first", "rule": "Each test is Fast, Independent, Repeatable, Self-validating, Timely.", "source": "clean-code — F.I.R.S.T. (p. 121-133)" }
   ]
 }

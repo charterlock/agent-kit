@@ -1,171 +1,171 @@
-# Scénarios exécutables — le contrat du kit
+# Executable scenarios — the kit contract
 
-Un scénario n'est pas exécutable parce qu'il est écrit en Given-When-Then (en Gherkin : `Étant donné / Quand / Alors`).
-Il l'est quand un **runner** le lance et rend une sortie verte. Le kit ne livre aucun
-runner et n'impose aucun framework : il définit la **liaison** entre la US et le test, et
-`/verify-us` vérifie que cette liaison existe et qu'elle est verte.
+A scenario is not executable because it is written in Given-When-Then (in Gherkin: `Given / When / Then`).
+It is executable when a **runner** executes it and returns green output. The kit ships no
+runner and imposes no framework: it defines the **link** between the US and the test, and
+`/verify-us` verifies that this link exists and is green.
 
-## 1. Deux artefacts, une seule spécification
+## 1. Two artifacts, one specification
 
-| Artefact | Propriétaire | Rôle | Emplacement |
+| Artifact | Owner | Role | Location |
 |---|---|---|---|
-| US `docs/us/NN-<slug>.md` | PO | spécification canonique : `S1…Sn`, hypothèses, hors-périmètre, readiness | `docs/us/` |
-| Liaison exécutable | dev | test d'acceptation, ou `.feature` + step definitions | dossier de tests du projet |
+| US `docs/us/NN-<slug>.md` | PO | canonical specification: `S1…Sn`, assumptions, out of scope, readiness | `docs/us/` |
+| Executable link | dev | acceptance test, or `.feature` + step definitions | project tests folder |
 
-**La US est la seule spécification.** Le test ne reformule pas le scénario : il porte son
-identifiant et ses valeurs concrètes. Si le comportement change, la US change d'abord ; le
-test suit. C'est la règle d'Adzic — automatiser sans changer la spécification, pour ne pas
-créer une seconde version de la vérité (p. 21, 136-160).
+**The US is the only specification.** The test does not restate the scenario: it carries its
+identifier and its concrete values. If the behavior changes, the US changes first; the test
+follows. This is Adzic's rule — automate without changing the specification, so as not to
+create a second version of the truth (p. 21, 136-160).
 
-Le `.feature`, quand il existe, est une **projection** de la US, pas une seconde spec. Un
-scénario ajouté, renommé ou renuméroté dans le `.feature` sans passer par la US est une
-dérive, et `/verify-us` la signale.
+The `.feature`, when it exists, is a **projection** of the US, not a second spec. A
+scenario added, renamed or renumbered in the `.feature` without going through the US is
+drift, and `/verify-us` reports it.
 
-## 2. Deux liaisons, un seul contrat
+## 2. Two links, one contract
 
-### L1 — test nommé (défaut)
+### L1 — named test (default)
 
-Le test d'acceptation porte `S<n>` dans son nom. Il vit dans le dossier de tests du
-projet, dans le langage et le framework que le projet utilise déjà.
+The acceptance test carries `S<n>` in its name. It lives in the project's tests folder,
+in the language and framework the project already uses.
 
 ```python
 # tests/acceptance/test_export_factures.py
-def test_s1_export_nominal_1248_factures():
-    fichier = exporter(mars_2026)
-    assert len(fichier.lignes) == 1248
-    assert fichier.total == "2 341 780,00 € HT"
+def test_s1_export_nominal_1248_invoices():
+    export_file = exporter(march_2026)
+    assert len(export_file.lines) == 1248
+    assert export_file.total == "2,341,780.00 € excl. tax"
 ```
 
-La preuve est la **sortie verte du runner**, pas la présence du fichier. Si le runner sait
-filtrer par nom (`-k S1`, `-t "S1"`, `--grep S1`), `/verify-us` relance le filtre et note
-la sortie.
+The evidence is the **runner's green output**, not the presence of the file. If the runner
+can filter by name (`-k S1`, `-t "S1"`, `--grep S1`), `/verify-us` reruns the filter and notes
+the output.
 
 ### L2 — Gherkin (option)
 
-Le projet a déjà un runner BDD. Le `.feature` porte `@S<n>` et une step definition lie le
-scénario au code.
+The project already has a BDD runner. The `.feature` carries `@S<n>` and a step definition
+links the scenario to the code.
 
 ```gherkin
 # tests/features/export_factures.feature
 @S1
-Fonctionnalité: Export des factures d'un mois
-  Scénario: Export nominal
-    Étant donné 1 248 factures émises en mars 2026 pour 2 341 780,00 € HT
-    Quand j'exporte mars 2026 en CSV
-    Alors le fichier contient 1 248 lignes et le total affiché vaut 2 341 780,00 € HT
+Feature: Export invoices for a month
+  Scenario: Nominal export
+    Given 1,248 invoices issued in March 2026 for 2,341,780.00 € excl. tax
+    When I export March 2026 as CSV
+    Then the file contains 1,248 lines and the displayed total is 2,341,780.00 € excl. tax
 ```
 
 ```python
 # tests/steps/export_steps.py
-@when("j'exporte {mois} en CSV")
-def export_mois(context, mois):
-    context.fichier = exporter(mois)
+@when("I export {month} as CSV")
+def export_month(context, month):
+    context.export_file = exporter(month)
 ```
 
-Le `.feature` vit dans le dossier de tests, **jamais dans `docs/us/`**. `@S<n>` est la clé
-de liaison ; la step definition est le code exécutable. La preuve est la sortie verte du
-runner de features (`behave`, `cucumber`, `pytest-bdd`, `SpecFlow`…), filtrée par tag
+The `.feature` lives in the tests folder, **never in `docs/us/`**. `@S<n>` is the link
+key; the step definition is the executable code. The evidence is the green output of the
+features runner (`behave`, `cucumber`, `pytest-bdd`, `SpecFlow`…), filtered by tag
 (`--tags @S1`).
 
-**Un `.feature` sans step definition ni runner n'est pas un test.** C'est un artefact de
-spécification. `/verify-us` le classe `spec seule` et rend `NON PROUVÉ`.
+**A `.feature` without a step definition or runner is not a test.** It is a specification
+artifact. `/verify-us` classifies it as `spec only` and returns `UNPROVEN`.
 
-## 3. Déclarer la convention du projet
+## 3. Declaring the project convention
 
-Le bloc `## Exécution` de `docs/us/00-index.md` dit à `/verify-us` où chercher. Il est
-écrit par le dev ; le PO n'a pas à choisir un framework.
+The `## Execution` block of `docs/us/00-index.md` tells `/verify-us` where to look. It is
+written by the dev; the PO does not have to choose a framework.
 
-| Champ | Valeur | Exemple |
+| Field | Value | Example |
 |---|---|---|
-| Commande de test | la commande qui exécute la suite | `pytest -q` |
-| Dossier des tests | où vivent les tests d'acceptation | `tests/` |
-| Liaison par défaut | `test-nommé` ou `gherkin` | `test-nommé` |
-| Dossier des features | seulement si Gherkin | `tests/features/` |
-| Runner des features | seulement si Gherkin | `behave` |
-| Filtre par scénario | le gabarit du filtre, si le runner en a un | `-k S{n}` |
+| Test command | the command that runs the suite | `pytest -q` |
+| Tests folder | where acceptance tests live | `tests/` |
+| Default link | `named-test` or `gherkin` | `named-test` |
+| Features folder | only if Gherkin | `tests/features/` |
+| Features runner | only if Gherkin | `behave` |
+| Per-scenario filter | the filter template, if the runner has one | `-k S{n}` |
 
-`/verify-us` lit ce bloc. S'il est absent, il détecte la commande et le dossier de tests,
-puis demande ce qu'il ne peut pas déduire. Il ne devine jamais un framework.
+`/verify-us` reads this block. If it is missing, it detects the test command and tests
+folder, then asks for what it cannot deduce. It never guesses a framework.
 
-## 4. Ce que `/verify-us` fait d'un scénario
+## 4. What `/verify-us` does with a scenario
 
-1. Lire la US et le bloc `## Exécution`.
-2. Pour chaque `S<n>`, chercher dans cet ordre :
-   - un **test nommé** qui porte `S<n>` dans le dossier de tests ;
-   - sinon, un **`.feature`** `@S<n>` **et** la step definition qui le lie ;
-   - un `S<n>` trouvé seulement dans `docs/` ou dans un `.feature` non lié ne compte pas.
-3. Exécuter la suite une fois, puis le filtre par scénario si le runner le permet. Noter
-   les deux sorties ; un filtre absent n'est pas un échec, c'est une limite.
-4. Classer chaque scénario :
+1. Read the US and the `## Execution` block.
+2. For each `S<n>`, search in this order:
+   - a **named test** that carries `S<n>` in the tests folder;
+   - otherwise, a **`.feature`** `@S<n>` **and** the step definition that links it;
+   - an `S<n>` found only in `docs/` or in an unlinked `.feature` does not count.
+3. Run the suite once, then the per-scenario filter if the runner allows it. Note
+   both outputs; a missing filter is not a failure, it is a limitation.
+4. Classify each scenario:
 
-| Ce qui est trouvé | Type | Verdict possible |
+| What is found | Type | Possible verdict |
 |---|---|---|
-| test nommé + filtre vert | `test nommé` | `CONFORME` |
-| `.feature` + step definition + runner vert | `feature + step` | `CONFORME` |
-| test unitaire seul | `unitaire (partiel)` | `partiel` |
-| `.feature` sans step definition ni runner | `spec seule` | `NON PROUVÉ` |
-| `S<n>` seulement dans `docs/` | `spec seule` | `NON PROUVÉ` |
-| aucune occurrence | — | `NON PROUVÉ` |
+| named test + green filter | `named test` | `COMPLIANT` |
+| `.feature` + step definition + green runner | `feature + step` | `COMPLIANT` |
+| unit test alone | `unit (partial)` | `partial` |
+| `.feature` without step definition or runner | `spec only` | `UNPROVEN` |
+| `S<n>` only in `docs/` | `spec only` | `UNPROVEN` |
+| no occurrence | — | `UNPROVEN` |
 
-Deux contrôles s'ajoutent à la classification, scénario par scénario :
+Two checks are added to the classification, scenario by scenario:
 
-- **Il asserte.** `/verify-us` lit le corps du test. Un test qui porte `S1` mais n'asserte
-  rien, ou n'asserte pas les valeurs du `Alors` de la US, est `NON PROUVÉ` : il est vert
-  sans avoir rien vérifié.
-- **Il était rouge sur la base.** Quand la base est un commit, `/verify-us` rejoue le test
-  seul sur un arbre jetable de la base, avec les seules versions de test du diff. Un échec
-  d'assertion est un rouge (`oui`). Un test vert sur la base est `non` : le comportement
-  préexistait ou le test est insensible, donc `NON PROUVÉ`. Une erreur d'environnement ou
-  une base `staged` donne `non vérifié`, qui ne change pas le verdict mais s'écrit dans les
-  limites.
+- **It asserts.** `/verify-us` reads the body of the test. A test that carries `S1` but
+  asserts nothing, or does not assert the values of the US's `Then`, is `UNPROVEN`: it is
+  green without having verified anything.
+- **It was red on the base.** When the base is a commit, `/verify-us` replays the test
+  alone on a throwaway tree of the base, with only the test versions from the diff. An
+  assertion failure is a red (`yes`). A test that is green on the base is `no`: the behavior
+  pre-existed or the test is insensitive, so `UNPROVEN`. An environment error or a
+  `staged` base gives `not verified`, which does not change the verdict but is written in
+  the limits.
 
-Un `.feature` qui contient `@S1` n'est pas une sortie de runner.
+A `.feature` that contains `@S1` is not runner output.
 
-## 5. La dérive entre la US et sa projection
+## 5. Drift between the US and its projection
 
-La projection doit conserver l'identifiant et les valeurs concrètes du scénario. Deux cas :
+The projection must keep the scenario's identifier and concrete values. Two cases:
 
-- **valeur ou résultat attendu différent** — le test ne prouve pas le scénario de la US.
-  `/verify-us` rend `NON CONFORME` et nomme la divergence.
-- **formulation différente, même comportement** — c'est un signal, pas un échec : le test
-  reste une projection acceptable, mais la US et le test ont divergé en surface. Le noter
-  dans les limites.
+- **different value or expected result** — the test does not prove the US scenario.
+  `/verify-us` returns `NON-COMPLIANT` and names the divergence.
+- **different wording, same behavior** — this is a signal, not a failure: the test
+  remains an acceptable projection, but the US and the test have drifted superficially. Note
+  it in the limits.
 
-Le kit ne compare pas sémantiquement les deux textes. Il contrôle l'identifiant et les
-valeurs, pas l'intention.
+The kit does not compare the two texts semantically. It checks the identifier and the
+values, not the intent.
 
-## 6. Ce que le contrat ne prouve pas
+## 6. What the contract does not prove
 
-- **L'équivalence sémantique.** Deux phrases différentes peuvent décrire le même
-  comportement, et deux phrases identiques peuvent cacher des assertions différentes.
-- **La sensibilité fine du test.** Une assertion des bonnes valeurs peut rester trop
-  faible (une borne, un cas voisin) ; c'est l'objet de `mutation-testing`.
-- **L'ordre de travail.** Le rouge sur la base prouve que le test échoue sans le diff, pas
-  que le développeur l'a écrit avant le code ; cette preuve vient de `tdd-pair`.
-- **L'exécution réelle.** `/verify-us` lit la sortie du runner ; si le runner n'a pas été
-  lancé, le rapport doit le dire et rendre `NON PROUVÉ`.
-- **La propriété du scénario.** Le contrat dit qui valide quoi, pas qui a le dernier mot
-  sur le produit : la décision reste au PO.
+- **Semantic equivalence.** Two different sentences can describe the same
+  behavior, and two identical sentences can hide different assertions.
+- **Fine test sensitivity.** An assertion of the right values can still be too
+  weak (a boundary, a neighboring case); that is the purpose of `mutation-testing`.
+- **Work order.** Red on the base proves that the test fails without the diff, not
+  that the developer wrote it before the code; that proof comes from `tdd-pair`.
+- **Actual execution.** `/verify-us` reads the runner output; if the runner has not been
+  run, the report must say so and return `UNPROVEN`.
+- **Scenario ownership.** The contract says who validates what, not who has the final word
+  on the product: the decision remains with the PO.
 
-## 7. Exemples de liaison par écosystème
+## 7. Link examples by ecosystem
 
-| Écosystème | Test nommé | Gherkin |
+| Ecosystem | Named test | Gherkin |
 |---|---|---|
 | Python / pytest | `def test_s1_export_nominal():` | `pytest-bdd`, `behave` |
 | JavaScript / Vitest, Jest | `it("S1 — export nominal", …)` | `@cucumber/cucumber` |
-| Java / JUnit | `@DisplayName("S1 — export nominal")` ou `void s1_export_nominal()` | Cucumber-JVM |
+| Java / JUnit | `@DisplayName("S1 — export nominal")` or `void s1_export_nominal()` | Cucumber-JVM |
 | C# / xUnit, NUnit | `[Fact] public void S1_ExportNominal()` | SpecFlow, Reqnroll |
 | Go / testing | `func TestS1ExportNominal(t *testing.T)` | godog |
 | PHP / PHPUnit | `public function testS1ExportNominal()` | Behat |
 
-Le nom exact du test dépend du projet. Ce qui ne dépend pas du projet, c'est que le
-scénario garde son identifiant et que la preuve soit une sortie de runner.
+The exact test name depends on the project. What does not depend on the project is that the
+scenario keeps its identifier and that the evidence is runner output.
 
 ---
 
-**Provenance** : la spécification exécutable comme test et living documentation (Adzic,
-p. 20-23), le raffinement en exemples concrets (p. 119-135), l'automatisation sans changer
-la spécification (p. 136-160), et le test d'acceptation comme définition de « fini » (GOOS
-p. 39-41, `outside-in-tdd`). Sont des **conventions du kit**, sans source livresque : les
-deux liaisons, le bloc `## Exécution`, la colonne `Type`, l'ordre de résolution de
-`/verify-us` et la règle de dérive. Le kit préfère `NON PROUVÉ` à une conformité inventée.
+**Provenance**: the executable specification as test and living documentation (Adzic,
+p. 20-23), refinement into concrete examples (p. 119-135), automation without changing
+the specification (p. 136-160), and the acceptance test as the definition of "done" (GOOS
+p. 39-41, `outside-in-tdd`). The following are **kit conventions**, with no book source: the
+two links, the `## Execution` block, the `Type` column, the resolution order of
+`/verify-us` and the drift rule. The kit prefers `UNPROVEN` to an invented conformity.

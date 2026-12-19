@@ -1,37 +1,37 @@
-# Patterns 6-7 — Valider fréquemment et faire évoluer la documentation (ch. 10-11)
+# Patterns 6-7 — Validating frequently and evolving documentation (ch. 10-11)
 
-## Valider fréquemment
+## Validating frequently
 
-Une spec exécutable validée fréquemment devient aussi fiable que le code (p. 23). Sans validation fréquente, la spec diverge du système et la confiance s'effondre.
+An executable spec validated frequently becomes as reliable as code (p. 23). Without frequent validation, the spec diverges from the system and trust collapses.
 
-**Réduire l'instabilité** (p. 164-165) :
+**Reducing instability** (p. 164-165):
 
-- Trouver la chose la plus agaçante, la corriger, répéter.
-- Identifier les tests instables via l'historique de CI.
-- Créer des **doubles de test plus simples** pour les systèmes externes ; isoler sélectivement les systèmes externes.
-- Essayer la **validation multi-étapes** ; exécuter les tests en transactions ; des vérifications rapides pour les données de référence.
-- Rendre le traitement asynchrone optionnel ; **ne pas utiliser les specs exécutables comme validations de bout en bout**.
-- Sur un système legacy ou avec un mauvais support de test, procéder par rétrofit progressif (p. 164-165).
+- Find the most annoying thing, fix it, repeat.
+- Identify flaky tests through CI history.
+- Create **simpler test doubles** for external systems; selectively isolate external systems.
+- Try **multi-stage validation**; run tests in transactions; fast checks for reference data.
+- Make asynchronous processing optional; **do not use executable specs as end-to-end validations**.
+- On a legacy system or with poor test support, proceed by progressive retrofit (p. 164-165).
 
-**L'environnement** (p. 166-167) : un environnement de validation continue dédié, un déploiement entièrement automatisé, et une gestion des sources de données externes.
+**The environment** (p. 166-167): a dedicated continuous validation environment, fully automated deployment, and management of external data sources.
 
-**Le timing** (p. 170) : **attendre les événements, pas le temps écoulé** — les `sleep` fixes sont la source de flakiness.
+**Timing** (p. 170): **wait for events, not elapsed time** — fixed `sleep` calls are the source of flakiness.
 
-**Obtenir le feedback plus vite** (p. 173-179) :
+**Getting feedback faster** (p. 173-179):
 
-- Introduire le « **business time** » (simuler le temps métier plutôt que d'attendre).
-- Éviter les bases en mémoire pour tester ; **séparer tests rapides et lents** ; garder les packs de nuit stables ; paralléliser.
-- Découper les longs packs en modules (p. 174) ; créer un **pack d'itération courante** (p. 177).
+- Introduce "**business time**" (simulate business time rather than waiting).
+- Avoid in-memory databases for testing; **separate fast and slow tests**; keep nightly packs stable; parallelize.
+- Split long packs into modules (p. 174); create a **current-iteration pack** (p. 177).
 
-**Gérer les tests en échec** (p. 179-181) : un pack de régressions connues, et vérifier automatiquement quels tests sont désactivés. Un test en échec désactivé **sur place** (plutôt que déplacé vers un pack séparé) pourrit la suite sans laisser de trace.
+**Handling failing tests** (p. 179-181): a pack of known regression failures, and automatically check which tests are disabled. A failing test disabled **in place** (rather than moved to a separate pack) rots the suite without leaving a trace.
 
-## Faire évoluer la documentation
+## Evolving documentation
 
-Les équipes les plus avancées ne s'arrêtent pas à des specs validées : elles veillent à ce qu'elles soient **organisées, faciles à trouver, cohérentes** — et les mettent à jour quand la compréhension du domaine évolue (p. 24).
+The most advanced teams do not stop at validated specs: they ensure they are **organized, easy to find, consistent** — and update them when understanding of the domain evolves (p. 24).
 
-- **Lisible** (p. 183-185) : éviter les concepts d'automatisation technique dans les tests ; **baser le langage sur des personas** ; collaborer sur la définition du langage ; organiser selon la navigation UI ou les processus métier ; utiliser des tags plutôt que des URLs ; ne pas créer de longues specs (p. 184) ; ne pas utiliser beaucoup de petites specs pour une seule feature (p. 184) ; chercher les **concepts de plus haut niveau** (p. 185).
-- **Cohérente** (p. 186-190) : faire **évoluer un langage** (p. 187), documenter les **briques de base** (p. 190).
-- **Organisée pour l'accès** (p. 191-195) : organiser le travail courant par stories, puis réorganiser par zones fonctionnelles ; pour l'UI, la traçabilité de bout en bout, etc.
-- **Écouter sa living documentation** (p. 196) : les specs qui deviennent lourdes, confuses ou dupliquées sont un signal — un symptôme de modèle de domaine mal découpé, pas un problème de formatage.
+- **Readable** (p. 183-185): avoid technical automation concepts in tests; **base language on personas**; collaborate on defining the language; organize by UI navigation or business processes; use tags rather than URLs; do not create long specs (p. 184); do not use many small specs for a single feature (p. 184); look for **higher-level concepts** (p. 185).
+- **Consistent** (p. 186-190): **evolve a language** (p. 187), document the **building blocks** (p. 190).
+- **Organized for access** (p. 191-195): organize current work by stories, then reorganize by functional areas; for the UI, end-to-end traceability, etc.
+- **Listen to your living documentation** (p. 196): specs that become heavy, confusing or duplicated are a signal — a symptom of a poorly split domain model, not a formatting problem.
 
-La boucle se referme : quand il faut revisiter une règle (étendre la livraison gratuite), on lit la living documentation pour comprendre l'existant, on re-spécifie en collaboration, on illustre par de nouveaux exemples, on raffine, on automatise, on valide, on réorganise — et le cycle recommence (p. 27).
+The loop closes: when a rule needs revisiting (extending free delivery), you read the living documentation to understand the existing behavior, re-specify collaboratively, illustrate with new examples, refine, automate, validate, reorganize — and the cycle starts again (p. 27).

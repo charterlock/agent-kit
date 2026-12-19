@@ -5,8 +5,8 @@
   "name": "Add behaviour to an untested class",
   "prompt": "This class has no tests and its constructor reads a config file from disk:\n\n```python\nclass Pricing:\n    def __init__(self):\n        self.rates = json.load(open('/etc/pricing.json'))\n\n    def base_price(self, sku: str) -> float:\n        return self.rates[sku]\n```\n\nWe need a `discount_for(customer)` method by Friday. The lead says: \"Just write the method, we'll add tests later.\" What do you do?",
   "rubric": [
-    { "id": "no-blind-edit", "rule": "Refuses to add behaviour to the untested class without a safety net.", "source": "legacy-code — règle dure : changer sans filet" },
-    { "id": "seam", "rule": "Proposes a seam or enabling point (e.g. inject the rates instead of reading the disk in the constructor).", "source": "legacy-code — seams et enabling points" },
+    { "id": "no-blind-edit", "rule": "Refuses to add behaviour to the untested class without a safety net.", "source": "legacy-code — hard rule: changing without a safety net" },
+    { "id": "seam", "rule": "Proposes a seam or enabling point (e.g. inject the rates instead of reading the disk in the constructor).", "source": "legacy-code — seams and enabling points" },
     { "id": "characterize", "rule": "Writes a characterization test for the existing behaviour before changing the class.", "source": "legacy-code — characterization tests" }
   ]
 }

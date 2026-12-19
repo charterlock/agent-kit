@@ -1,99 +1,99 @@
-# Objets possédés et valeurs
+# Owned objects and values
 
-Ce fichier couvre la suite du chapitre 12 (PDF 258-270) : `Dependent Mapping`, `Embedded Value`, `Serialized LOB`. Trois façons de ne pas créer une table pour chaque classe.
+This file covers the rest of chapter 12 (PDF 258-270): `Dependent Mapping`, `Embedded Value`, `Serialized LOB`. Three ways not to create a table for every class.
 
 ## `Dependent Mapping`
 
 > Has one class perform the database mapping for a child class. (p. 258)
 
-Un objet qui n'existe que dans le contexte d'un autre — une piste sur un album — n'a pas besoin d'un mapper propre. Le mapper du parent fait tout (p. 258).
+An object that exists only in the context of another — a track on an album — does not need its own mapper. The parent's mapper does everything (p. 258).
 
-### Propriétés
+### Properties
 
-- **un seul propriétaire**, obligatoire (p. 258) ;
-- **pas d'`Identity Field`**, donc **pas d'`Identity Map`** et **pas de `find`** : on charge toujours par le parent (p. 258) ;
-- la clé primaire est souvent **composite**, incluant celle du propriétaire (p. 259) ;
-- aucune autre table ne doit pointer vers le dépendant (p. 259).
+- **a single owner**, mandatory (p. 258);
+- **no `Identity Field`**, hence **no `Identity Map`** and **no `find`**: you always load through the parent (p. 258);
+- the primary key is often **composite**, including the owner's key (p. 259);
+- no other table must point to the dependent (p. 259).
 
-### Mises à jour
+### Updates
 
-Comme il n'y a pas de référence externe, on peut **supprimer puis réinsérer** tous les dépendants du propriétaire : pas besoin de calculer les différences (p. 259).
+Since there is no external reference, you can **delete then reinsert** all of the owner's dependents: no need to compute differences (p. 259).
 
-Conséquence à ne pas manquer : toute modification d'un dépendant doit **marquer le propriétaire comme modifié**. Rendre le dépendant immuable — donc remplacer au lieu de modifier — simplifie le mapping, au prix d'un modèle mémoire moins commode (p. 259).
+A consequence not to miss: any modification of a dependent must **mark the owner as modified**. Making the dependent immutable — hence replacing instead of modifying — simplifies mapping, at the price of a less convenient in-memory model (p. 259).
 
-### Préconditions strictes
+### Strict preconditions
 
-Le livre les énumère sans ambiguïté (p. 259) :
+The book lists them unambiguously (p. 259):
 
-1. exactement un propriétaire ;
-2. aucune référence depuis un autre objet que le propriétaire.
+1. exactly one owner;
+2. no reference from any object other than the owner.
 
-Il déconseille les graphes étendus de dépendants : on ne peut y accéder que par la racine, ce qui mène à des schémas de recherche compliqués (p. 259).
+It advises against extended graphs of dependents: they can only be reached through the root, which leads to complicated lookup schemes (p. 259).
 
-### Ne pas l'utiliser avec un `Unit of Work`
+### Do not use it with a `Unit of Work`
 
-« I don't recommend Dependent Mapping if you're using Unit of Work » (p. 259). La stratégie supprimer/réinsérer n'apporte rien quand un `Unit of Work` suit déjà les changements, et les dépendants échappent à son contrôle. Exemple rapporté : des lignes orphelines laissées par des tests qui croyaient tout nettoyer (p. 260).
+"I don't recommend Dependent Mapping if you're using Unit of Work" (p. 259). The delete/reinsert strategy brings nothing when a `Unit of Work` already tracks changes, and dependents escape its control. Reported example: orphan rows left by tests that thought they cleaned everything (p. 260).
 
 ## `Embedded Value`
 
 > Maps an object into several fields of another object's table. (p. 263)
 
-Un petit objet-valeur — monnaie, plage de dates — n'a pas de table à lui. Ses champs vont dans la table du propriétaire (p. 263). C'est un cas particulier de `Dependent Mapping`, avec un seul dépendant (p. 263).
+A small value object — money, date range — has no table of its own. Its fields go into the owner's table (p. 263). It is a special case of `Dependent Mapping`, with a single dependent (p. 263).
 
-### Quand l'utiliser
+### When to use it
 
-- **tous les objets-valeurs** devraient être persistés ainsi : personne ne veut une table de montants (p. 263) ;
-- zone grise : les objets-références comme une adresse de livraison. Deux questions décident — charge-t-on les données seulement avec le propriétaire ? faut-il les interroger en SQL ? (p. 263-264) ;
-- schéma existant : une table peut être découpée en plusieurs objets mémoire, à condition que toute modification marque le propriétaire (p. 264).
+- **all value objects** should be persisted this way: nobody wants a table of amounts (p. 263);
+- gray area: reference objects such as a shipping address. Two questions decide — do we load the data only with the owner? does it need to be queried in SQL? (p. 263-264);
+- existing schema: a table can be split into several in-memory objects, provided any modification marks the owner (p. 264).
 
-### Limites
+### Limits
 
-- convient à un dépendant unique, ou à quelques dépendants séparés (p. 264) ;
-- pour plusieurs dépendants, on obtient des champs numérotés : schéma confus et requêtes pénibles ; `Serialized LOB` est alors préférable (p. 264).
+- suitable for a single dependent, or a few separate dependents (p. 264);
+- for several dependents, you get numbered fields: confusing schema and painful queries; `Serialized LOB` is then preferable (p. 264).
 
-### `Embedded Value` ou `Serialized LOB` ?
+### `Embedded Value` or `Serialized LOB`?
 
-Le critère décisif : **peut-on avoir besoin d'interroger les valeurs en SQL ?** Si oui, `Embedded Value`. Si le graphe n'est jamais interrogé en dehors de l'application, `Serialized LOB` (p. 264).
+The decisive criterion: **might you need to query the values in SQL?** If yes, `Embedded Value`. If the graph is never queried outside the application, `Serialized LOB` (p. 264).
 
 ## `Serialized LOB`
 
 > Saves a graph of objects by serializing them into a single large object (LOB), which it stores in a database field. (p. 266)
 
-Un graphe d'objets dont l'information est dans les **liens** — une hiérarchie d'organisation, par exemple — se mappe mal en SQL : beaucoup de jointures, lentes et pénibles. On le sérialise dans une colonne (p. 266).
+A graph of objects whose information is in the **links** — an organization hierarchy, for example — maps poorly to SQL: many joins, slow and painful. You serialize it into a column (p. 266).
 
-### BLOB ou CLOB
+### BLOB or CLOB
 
-| Format | Avantages | Inconvénients |
+| Format | Advantages | Disadvantages |
 |---|---|---|
-| **BLOB** binaire | simple si la plateforme sérialise, espace minimal | illisible, et surtout **problème de version** : un changement de classe peut rendre les anciennes données illisibles (p. 267) |
-| **CLOB** texte | lisible dans la ligne | plus d'espace, parseur à écrire ou à choisir (p. 267) |
-| **XML** | parseur standard, outils | très verbeux ; XML zippé si l'espace compte (p. 267) |
+| binary **BLOB** | simple if the platform serializes, minimal space | unreadable, and above all a **versioning problem**: a class change can make old data unreadable (p. 267) |
+| text **CLOB** | readable in the row | more space, parser to write or choose (p. 267) |
+| **XML** | standard parser, tools | very verbose; zipped XML if space matters (p. 267) |
 
-Le problème de version est le plus sérieux : les données vivent longtemps, les classes changent (p. 267).
+The versioning problem is the most serious: data lives a long time, classes change (p. 267).
 
-### Identité et duplication
+### Identity and duplication
 
-Ne pas mettre le LOB client dans la table des commandes : il serait copié à chaque commande et les mises à jour deviendraient incohérentes. Sauf si l'on veut précisément un **instantané** du client au moment de la commande — ce qui évite une relation temporelle (p. 267).
+Do not put the customer LOB in the orders table: it would be copied on every order and updates would become inconsistent. Unless you precisely want a **snapshot** of the customer at the time of the order — which avoids a temporal relationship (p. 267).
 
-En général, surveiller les données dupliquées, y compris les chevauchements partiels entre deux LOB (p. 267).
+In general, watch for duplicated data, including partial overlaps between two LOBs (p. 267).
 
-### Quand l'utiliser
+### When to use it
 
-- quand on peut **isoler une partie du modèle** qui ne sera pas interrogée en SQL (p. 267) ;
-- mal quand des objets extérieurs référencent des objets internes au LOB : il faut un schéma de références, faisable mais pénible (p. 267) ;
-- une base de reporting dénormalisée accepte souvent la même structure (p. 267).
+- when you can **isolate part of the model** that will not be queried in SQL (p. 267);
+- bad when external objects reference objects inside the LOB: you need a reference scheme, feasible but painful (p. 267);
+- a denormalized reporting database often accepts the same structure (p. 267).
 
-### Risque d'exploitation
+### Operational risk
 
-Un LOB en texte peut être **édité à la main** dans la base et devenir illisible pour le code de chargement. Une validation par DTD ou schéma XML limite le risque (p. 270).
+A text LOB can be **edited by hand** in the database and become unreadable to the loading code. Validation by DTD or XML schema limits the risk (p. 270).
 
-## Le critère de choix
+## The choice criterion
 
 | Situation | Pattern |
 |---|---|
-| objet-valeur, valeurs potentiellement interrogées en SQL | `Embedded Value` |
-| objet possédé, plusieurs-à-un, identité inutile | `Dependent Mapping` |
-| graphe isolé, jamais interrogé par SQL | `Serialized LOB` |
-| objet possédé mais référencé ailleurs | `Foreign Key Mapping` |
+| value object, values potentially queried in SQL | `Embedded Value` |
+| owned object, many-to-one, identity unnecessary | `Dependent Mapping` |
+| isolated graph, never queried in SQL | `Serialized LOB` |
+| owned object but referenced elsewhere | `Foreign Key Mapping` |
 
-Le fil conducteur : **l'identité est le critère**. Dès qu'un objet a besoin d'être retrouvé seul, il lui faut une clé et un mapper. Sinon, il se range dans son propriétaire.
+The common thread: **identity is the criterion**. As soon as an object needs to be found on its own, it needs a key and a mapper. Otherwise, it goes into its owner.

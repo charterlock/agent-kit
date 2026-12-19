@@ -1,153 +1,151 @@
 ---
-description: Transforme une feature, une description ou un fichier de spécification en backlog candidat — capacités, epic-placeholders et US détaillées pour le prochain cycle seulement, dans docs/us/. Ne code rien, ne décide rien.
+description: Turns a feature, a description or a specification file into a candidate backlog — capabilities, epic placeholders and detailed user stories for the next cycle only, in docs/us/. Do not code anything, do not decide anything.
 ---
 
-Feature ou spec : $ARGUMENTS
+Feature or spec: $ARGUMENTS
 
-Si l'entrée ci-dessus est vide, demande la feature visée **et l'horizon** — quelle part entre dans le prochain cycle — puis arrête-toi. Sans horizon, tu ne sais pas quoi découper, et tu découperas tout.
+If the input above is empty, ask for the target feature **and the horizon** — how much of it goes into the next cycle — then stop. Without a horizon, you do not know what to slice, and you will slice everything.
 
-Charge `user-stories` avant d'écrire, et `story-slicing` pour la découpe. Tu produis un **backlog candidat**, pas un engagement : chaque ligne reste à valider par le PO.
+Load `user-stories` before writing, and `story-slicing` for slicing. You produce a **candidate backlog**, not a commitment: every line remains to be validated by the PO.
 
-## Étapes
+## Steps
 
-1. **Lire l'entrée.** Un chemin → lire le fichier en entier. Une description → la prendre telle quelle, sans la compléter par déduction. Ce qui n'est pas écrit devient une question, jamais une règle.
-2. **Extraire les capacités.** Une capacité est un but qu'un rôle atteint, observable de l'extérieur. Ne sont pas des capacités : les exigences techniques (performance, sécurité, format), les décisions d'interface, les règles sans acteur. Les lister dans « Hors backlog ». Chaque capacité reçoit un identifiant stable `C1`, `C2`… : il ne se renumérote jamais.
-3. **Juger la taille, sans découper.** Une capacité qui tient en 3 à 8 scénarios concrets est une story — seuil du kit, pas de Cohn. Au-delà, c'est un epic : un placeholder, pas une story mal formée (Cohn p. 23-24). Ne jamais estimer en jours ni en points — la taille est relative à l'équipe (p. 23). Une capacité peut aussi rester un epic pour une autre raison, même dans le prochain cycle : ses règles ne sont pas données. La taille n'est pas le seul motif de ne pas découper — découper sans les règles produit des tranches inventées.
-4. **Placer chaque capacité sur un horizon** : `prochain cycle` ou `plus tard`. Si l'horizon n'a pas été donné, tout est `plus tard` et tu n'écris aucune US.
-5. **N'écrire un fichier que pour les stories du prochain cycle.** Un epic n'a pas de fichier : une ligne d'index et une phrase de but suffisent. Ne pas écraser un fichier existant : le signaler.
-6. **Découper seulement ce qui entre dans le prochain cycle** et dépasse 8 scénarios : par opération ou par frontière de données (Cohn p. 25). Jamais par couche. Un epic hors du prochain cycle ne se découpe pas (Patton p. 240), il attend.
-7. **Écrire `docs/us/00-index.md`** : un tableau ID / capacité / niveau / horizon / étape / verdict (colonne `Étape` : voir ci-dessous), la section « Hors backlog », les questions transverses, et le bloc `## Exécution` (voir ci-dessous). Si l'index existe déjà (créé par `/setup`), conserve son bloc `## Exécution` tel quel et écris le reste autour. Chaque story a son fichier `docs/us/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents.
-8. **Rendre le rapport.**
+1. **Read the input.** A path → read the whole file. A description → take it as is, without filling gaps by inference. What is not written becomes a question, never a rule.
+2. **Extract capabilities.** A capability is a goal that a role achieves, observable from the outside. The following are not capabilities: technical requirements (performance, security, format), interface decisions, rules without an actor. List them under "Out of backlog". Each capability receives a stable identifier `C1`, `C2`…: it is never renumbered.
+3. **Judge the size, without slicing.** A capability that fits in 3 to 8 concrete scenarios is a story — kit threshold, not Cohn's. Beyond that, it is an epic: a placeholder, not a malformed story (Cohn p. 23-24). Never estimate in days or points — size is relative to the team (p. 23). A capability may also remain an epic for another reason, even in the next cycle: its rules are not given. Size is not the only reason not to slice — slicing without the rules produces invented slices.
+4. **Place each capability on a horizon**: `next cycle` or `later`. If the horizon was not given, everything is `later` and you write no US.
+5. **Write a file only for the stories in the next cycle.** An epic has no file: an index line and a goal sentence suffice. Do not overwrite an existing file: report it.
+6. **Slice only what goes into the next cycle** and exceeds 8 scenarios: by operation or by data boundary (Cohn p. 25). Never by layer. An epic outside the next cycle is not sliced (Patton p. 240), it waits.
+7. **Write `docs/us/00-index.md`**: a table ID / capability / level / horizon / stage / verdict (column `Stage`: see below), the "Out of backlog" section, the cross-cutting questions, and the `## Execution` block (see below). If the index already exists (created by `/setup`), keep its `## Execution` block as is and write the rest around it. Each story has its `docs/us/NN-<slug>.md` file, NN on two digits, lowercase slug without accents.
+8. **Produce the report.**
 
-## Gabarit d'une US
+## Template for a US
 
 ```text
-# US-NN — <titre court>
+# US-NN — <short title>
 
-En tant que <rôle>, je veux <capacité>, afin de <bénéfice>.
+As a <role>, I want <capability>, so that <benefit>.
 
-**Cap** : C<n> — <libellé de la capacité>
-**Impact** : I<n> — <impact soutenu, ou `non tracé` si la US ne vient pas d'une carte>
-**Source** : <feature, fichier de spec, section>
-**Validé par** : <à écrire par le PO : son nom et la date, AAAA-MM-JJ>
+**Capability**: C<n> — <capability label>
+**Impact**: I<n> — <supported impact, or `untracked` if the US does not come from a card>
+**Source**: <feature, spec file, section>
+**Validated by**: <to be written by the PO: their name and the date, YYYY-MM-DD>
 
-## Scénarios
+## Scenarios
 
-### S1 — <titre>
-Étant donné <contexte concret>
-Quand <action>
-Alors <résultat observable>
+### S1 — <title>
+Given <concrete context>
+When <action>
+Then <observable result>
 
-## Hypothèses
+## Assumptions
 H1 — ...
 
-## Questions ouvertes
+## Open questions
 Q1 — ...
 
-## Hors périmètre
+## Out of scope
 - ...
 
 ## Readiness
-| Critère | Oui / Non |
+| Criterion | Yes / No |
 |---|---|
-| Rôle, capacité et bénéfice en une phrase | |
-| Fermée : un but atteint, pas une activité | |
-| Testable : l'observation qui prouve la fin est nommée | |
-| Petite : traverse le flux en quelques jours | |
-| Cas d'erreur et limites écrits | |
-| Hors périmètre écrit | |
-| Le PO a validé dans ce fichier | |
+| Role, capability and benefit in one sentence | |
+| Closed: a goal achieved, not an activity | |
+| Testable: the observation that proves completion is named | |
+| Small: goes through the flow in a few days | |
+| Error cases and limits written | |
+| Out of scope written | |
+| The PO has validated in this file | |
 
-**Verdict** : `PAS PRÊTE` tant que la dernière ligne n'est pas `Oui`.
+**Verdict**: `NOT READY` as long as the last line is not `Yes`.
 ```
 
-## Colonne `Étape` de l'index
+## `Stage` column of the index
 
-`Étape` nomme **la prochaine commande du flux** pour cette US. Vocabulaire fermé : `/refine-us`, `tdd-pair`, `/verify-us`, `/sync-docs`, `livrée`, et `—` pour un epic ou une capacité `plus tard`. Tu écris `/refine-us` pour chaque US écrite ; tu ne l'avances jamais, et tu conserves la valeur d'une ligne déjà présente.
+`Stage` names **the next command in the flow** for that US. Closed vocabulary: `/refine-us`, `tdd-pair`, `/verify-us`, `/sync-docs`, `delivered`, and `—` for an epic or a `later` capability. You write `/refine-us` for each written US; you never advance it, and you keep the value of a line already present.
 
-C'est une **vue** : le `Verdict` et la section `## Implémentation` du fichier de la US font foi. Si l'index et le fichier divergent, le fichier gagne et l'écart se signale. Chaque commande suivante dit, dans sa « Prochaine étape », quelle valeur écrire ; c'est le PO ou le dev qui la change.
+It is a **view**: the `Verdict` and the `## Implementation` section of the US file are authoritative. If the index and the file diverge, the file wins and the discrepancy is reported. Each subsequent command says, in its "Next step", which value to write; the PO or the dev changes it.
 
-## Bloc d'exécution de l'index
+## Execution block of the index
 
-`docs/us/00-index.md` porte aussi la convention qui relie chaque scénario à son test. Ce
-bloc est un emplacement : le dev le remplit, `/verify-us` le lit. Ne choisis aucun
-framework à la place du projet.
+`docs/us/00-index.md` also carries the convention that links each scenario to its test. This
+block is a slot: the dev fills it, `/verify-us` reads it. Do not choose any framework on the project's behalf.
 
 ```text
-## Exécution
+## Execution
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Commande de test | `<commande>` |
-| Dossier des tests | `<chemin>` |
-| Liaison par défaut | `test-nommé` ou `gherkin` |
-| Dossier des features | `<chemin>` (si Gherkin) |
-| Runner des features | `<commande>` (si Gherkin) |
-| Filtre par scénario | `<gabarit>` |
+| Test command | `<command>` |
+| Tests folder | `<path>` |
+| Default link | `named-test` or `gherkin` |
+| Features folder | `<path>` (if Gherkin) |
+| Features runner | `<command>` (if Gherkin) |
+| Per-scenario filter | `<template>` |
 ```
 
-Le contrat des deux liaisons est dans `docs/agent-kit/scenarios-executables.md`. Une US
-peut surcharger la convention avec une ligne `**Test** : <commande>` si son scénario
-demande un runner différent.
+The contract for the two links is in `docs/agent-kit/scenarios-executables.md`. A US
+may override the convention with a line `**Test**: <command>` if its scenario requires a different runner.
 
-## Format de réponse
+## Response format
 
-Rends exactement ceci :
+Return exactly this:
 
-### Capacités
+### Capabilities
 
-| ID | Capacité | Rôle | Niveau (story / epic) | Horizon | Pourquoi ce niveau |
+| ID | Capability | Role | Level (story / epic) | Horizon | Why this level |
 |---|---|---|---|---|---|
 
-### Découpes proposées
+### Proposed slices
 
-Seulement pour les capacités du prochain cycle qui dépassent 8 scénarios. Pour chacune : les tranches, leur test d'acceptation en langage métier, et ce qu'elles laissent dehors.
+Only for capabilities in the next cycle that exceed 8 scenarios. For each one: the slices, their acceptance test in business language, and what they leave out.
 
-### US écrites
+### Written US
 
-| Fichier | Capacité | Scénarios | Verdict |
+| File | Capability | Scenarios | Verdict |
 |---|---|---|---|
 
-### Epic-placeholders
+### Epic placeholders
 
-| Capacité | Phrase de but | Pourquoi pas maintenant |
+| Capability | Goal sentence | Why not now |
 |---|---|---|
 
-### Hors backlog
+### Out of backlog
 
-Les exigences techniques, décisions d'interface et règles sans acteur, avec leur source.
+Technical requirements, interface decisions and rules without an actor, with their source.
 
-### Questions ouvertes
+### Open questions
 
-Une question par ligne, préfixée `Q1`, `Q2`… Sans réponse inventée.
+One question per line, prefixed `Q1`, `Q2`… No invented answer.
 
-### Prochaine étape
+### Next step
 
-Une ligne par cas rencontré, jamais plus de quatre :
+One line per case encountered, never more than four:
 
-- Questions ouvertes → le PO répond d'abord ; aucune US n'avance avec une règle inventée.
-- Aucun horizon donné (tout est `plus tard`) → le PO nomme ce qui entre dans le prochain cycle, puis relancer `/backlog`.
-- Backlog relu par le PO → `/refine-us docs/us/NN-<slug>.md`, sur **une** US du prochain cycle.
-- Bloc `## Exécution` encore en placeholders → `/setup` le détecte, ou le dev le remplit, avant `tdd-pair` ; `/verify-us` le lit.
+- Open questions → the PO answers first; no US advances with an invented rule.
+- No horizon given (everything is `later`) → the PO names what goes into the next cycle, then rerun `/backlog`.
+- Backlog reviewed by the PO → `/refine-us docs/us/NN-<slug>.md`, on **one** US in the next cycle.
+- `## Execution` block still placeholders → `/setup` detects it, or the dev fills it, before `tdd-pair`; `/verify-us` reads it.
 
-Termine par les compteurs : nombre de capacités, d'epics, d'US écrites, de questions.
+End with the counters: number of capabilities, epics, written US, questions.
 
-## Règles
+## Rules
 
-- Ne jamais présenter une hypothèse comme un critère validé.
-- Ne jamais inventer un montant, un délai, un rôle ou une règle de gestion : c'est une question ouverte.
-- Ne pas estimer : ni points, ni jours, ni « taille relative ». Le kit n'a pas de skill d'estimation.
-- Ne pas découper un epic qui n'est pas dans le prochain cycle : un placeholder qui se découpe devient un plan de construction.
-- Une capacité bloquée par une règle inconnue reste un epic-placeholder, même dans le prochain cycle : nommer la question, pas la tranche.
-- Ne pas traiter « c'est un epic » comme un reproche : c'est une information d'horizon (`story-slicing`).
-- Ne pas nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas.
-- Une US écrite reste `PAS PRÊTE` tant que la ligne « Le PO a validé dans ce fichier » n'est pas à `Oui` **et** que la ligne `**Validé par**` ne porte pas un nom et une date. Ces deux écritures sont le geste de validation : elles appartiennent au PO, tu ne les remplis jamais, même si on te dit « c'est validé ».
-- **Les identifiants sont stables** : une capacité `C1` et un scénario `S1` ne se renumérotent jamais, même après une découpe. Un nouvel élément prend le prochain numéro.
-- **Un identifiant de scénario est une poignée exécutable** : `S1` est ce que le test portera (`test_s1_…` ou `@S1`). Le changer casse la liaison.
-- **Ne pas inventer un impact** : si la US ne vient pas d'une carte d'impact, écrire `**Impact** : non tracé` — c'est une information, pas un défaut.
-- **Le bloc `## Exécution` ne choisit aucun framework** : il nomme la commande et le dossier que le projet utilise déjà, ou laisse le placeholder. Le dev le remplit.
-- N'écrire que dans `docs/us/`. Ne rien coder, ne rien tester.
+- Never present an assumption as a validated criterion.
+- Never invent an amount, a deadline, a role or a business rule: it is an open question.
+- Do not estimate: no points, no days, no "relative size". The kit has no estimation skill.
+- Do not slice an epic that is not in the next cycle: a placeholder that gets sliced becomes a construction plan.
+- A capability blocked by an unknown rule remains an epic placeholder, even in the next cycle: name the question, not the slice.
+- Do not treat "this is an epic" as a reproach: it is horizon information (`story-slicing`).
+- Do not name a slicing technique (SPIDR…) as if it came from the kit: the principle is sourced (Cohn p. 75-76), the pattern catalogue is not.
+- A written US remains `NOT READY` as long as the line "The PO has validated in this file" is not set to `Yes` **and** the `**Validated by**` line does not carry a name and a date. These two entries are the validation gesture: they belong to the PO, you never fill them in, even if you are told "it's validated".
+- **Identifiers are stable**: a capability `C1` and a scenario `S1` are never renumbered, even after slicing. A new element takes the next number.
+- **A scenario identifier is an executable handle**: `S1` is what the test will carry (`test_s1_…` or `@S1`). Changing it breaks the link.
+- **Do not invent an impact**: if the US does not come from an impact card, write `**Impact**: untracked` — that is information, not a defect.
+- **The `## Execution` block chooses no framework**: it names the command and the folder that the project already uses, or leaves the placeholder. The dev fills it.
+- Write only in `docs/us/`. Do not code anything, do not test anything.
 
 ---
 
-**Provenance** : l'epic comme story trop grande et comme placeholder, et ses deux formes COMPOUND / COMPLEX, viennent de Cohn (p. 6, 14, 23-25) ; la découpe par opération ou par frontière de données aussi (p. 25) ; le principe `slice the cake` également (p. 75-76). Le juste-à-temps et la verticalité d'une tranche viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). L'extraction des capacités elle-même n'a pas de source dans le kit. Les identifiants `C1`, `I1`, `US-NN` et `S1…Sn`, et la règle de stabilité, sont des **conventions du kit** : elles rendent la chaîne US → scénario → liaison → test vérifiable par `/verify-us`.
+**Provenance**: the epic as a story that is too large and as a placeholder, and its two forms COMPOUND / COMPLEX, come from Cohn (p. 6, 14, 23-25); slicing by operation or by data boundary too (p. 25); the `slice the cake` principle as well (p. 75-76). Just-in-time and the verticality of a slice come from Patton, `docs/agent-kit/user-story-mapping/` (p. 240, 134-136). Capability extraction itself has no source in the kit. The identifiers `C1`, `I1`, `US-NN` and `S1…Sn`, and the stability rule, are **kit conventions**: they make the chain US → scenario → link → test verifiable by `/verify-us`.

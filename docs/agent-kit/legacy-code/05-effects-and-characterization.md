@@ -1,62 +1,62 @@
-# Chapitres 11, 12 et 13 — Effets, points d'interception et characterization tests (p. 151-196)
+# Chapters 11, 12 and 13 — Effects, interception points and characterization tests (p. 151-196)
 
-Trois chapitres qui répondent à une seule question : **où écrire les tests ?** Le chapitre 11 donne le raisonnement (les effets), le chapitre 12 le raccourci (les pinch points), le chapitre 13 le contenu (les characterization tests). Ensemble, ils remplacent « je teste la méthode que je change » — insuffisant en legacy — par une méthode.
+Three chapters that answer a single question: **where to write the tests?** Chapter 11 gives the reasoning (effects), chapter 12 the shortcut (pinch points), chapter 13 the content (characterization tests). Together, they replace "I test the method I change" — insufficient in legacy — with a method.
 
-## 1. Le raisonnement sur les effets (p. 151-157)
+## 1. Reasoning about effects (p. 151-157)
 
-« For every functional change in software, there is some associated chain of effects » (p. 151). Changer un `3` en `4` change le résultat de la méthode, puis celui de ses appelants, jusqu'à une frontière du système. Mais **la plupart du code n'aura pas de comportement différent**, parce qu'il n'appelle pas la méthode, directement ou indirectement.
+"For every functional change in software, there is some associated chain of effects" (p. 151). Changing a `3` to a `4` changes the method's result, then its callers' results, up to a system boundary. But **most code will not have a different behavior**, because it does not call the method, directly or indirectly.
 
-### L'exercice de base
+### The basic exercise
 
-Sur `CppClass` (p. 152), la question est : *qu'est-ce qui peut changer après la création d'un objet et affecter le retour de ses méthodes ?* La réponse tient en deux points (p. 153) :
+On `CppClass` (p. 152), the question is: *what can change after an object is created and affect the return of its methods?* The answer comes in two points (p. 153):
 
-1. Quelqu'un peut **ajouter des éléments** à la liste `declarations` passée au constructeur — la liste est retenue **par référence**.
-2. Quelqu'un peut **modifier ou remplacer** un élément de cette liste.
+1. Someone can **add elements** to the `declarations` list passed to the constructor — the list is held **by reference**.
+2. Someone can **modify or replace** an element of that list.
 
-Et un contre-exemple qui compte : `getName()` ne peut pas changer, parce que les `String` Java sont **immuables** (p. 153). Une analyse d'effet qui ne connaît pas les invariants du langage produit de faux positifs.
+And a counterexample that matters: `getName()` cannot change, because Java `String`s are **immutable** (p. 153). An effect analysis that does not know the language's invariants produces false positives.
 
-### Remonter ou descendre
+### Reasoning backward or forward
 
-Le livre distingue deux directions (p. 157) :
+The book distinguishes two directions (p. 157):
 
-| Direction | Question | Usage |
+| Direction | Question | Use |
 |---|---|---|
-| **Raisonner vers l'arrière** | pourquoi ce résultat est-il celui-là ? | débogage |
-| **Raisonner vers l'avant** | si je change ceci, qu'est-ce qui peut changer ensuite ? | **choix des points de test** |
+| **Reasoning backward** | why is this result what it is? | debugging |
+| **Reasoning forward** | if I change this, what can change next? | **choosing test points** |
 
-C'est la seconde qui sert ici. Sur `InMemoryDirectory` (p. 157-163), Feathers part des **points de changement** (`generateIndex`, `addElement`), trace ce qu'ils touchent (`elements`), puis ce que `elements` touche (`getElementCount`, `getElement`). Le croquis montre que **tous les effets sont observables par deux méthodes**. C'est là qu'on écrit les tests.
+It is the second that serves here. On `InMemoryDirectory` (p. 157-163), Feathers starts from the **change points** (`generateIndex`, `addElement`), traces what they touch (`elements`), then what `elements` touches (`getElementCount`, `getElement`). The sketch shows that **all effects are observable through two methods**. That is where the tests are written.
 
-### Les trois voies de propagation (p. 165)
+### The three propagation paths (p. 165)
 
-1. **Valeur de retour** utilisée par un appelant.
-2. **Modification d'un objet passé en paramètre**, utilisée plus tard.
-3. **Modification d'une donnée statique ou globale**, utilisée plus tard.
+1. **Return value** used by a caller.
+2. **Modification of an object passed as a parameter**, used later.
+3. **Modification of a static or global datum**, used later.
 
-Le livre ajoute une quatrième voie pour les langages qui en ont une : les **aspects** en AOP (p. 165). La leçon pour un agent : une méthode qui ne retourne rien n'est pas sans effet ; elle peut avoir modifié un paramètre ou un global.
+The book adds a fourth path for languages that have it: **aspects** in AOP (p. 165). The lesson for an agent: a method that returns nothing is not without effect; it may have modified a parameter or a global.
 
-### L'heuristique en six étapes (p. 165)
+### The six-step heuristic (p. 165)
 
-1. Identifier la méthode qui va changer.
-2. Si elle retourne une valeur, regarder ses appelants.
-3. Si elle modifie des valeurs, regarder les méthodes qui les utilisent, puis celles qui utilisent ces méthodes.
-4. Vérifier les **superclasses et sous-classes** qui pourraient utiliser ces variables et méthodes.
-5. Regarder les **paramètres** : eux-mêmes, et les objets que leurs méthodes retournent.
-6. Chercher les **globals et données statiques** modifiés dans les méthodes identifiées.
+1. Identify the method that will change.
+2. If it returns a value, look at its callers.
+3. If it modifies values, look at the methods that use them, then those that use those methods.
+4. Check the **superclasses and subclasses** that could use those variables and methods.
+5. Look at the **parameters**: themselves, and the objects their methods return.
+6. Look for **globals and static data** modified in the identified methods.
 
-L'étape 4 est celle qu'on oublie. Le livre insiste : « make sure that you have found all of the clients of the class you are examining » (p. 161).
+Step 4 is the one people forget. The book insists: "make sure that you have found all of the clients of the class you are examining" (p. 161).
 
-## 2. Les pare-feux du langage (p. 165-167)
+## 2. Language firewalls (p. 165-167)
 
-« The most important tool that we have in our arsenal is knowledge of our programming language » (p. 165). Chaque langage a des **pare-feux** : des mécanismes qui arrêtent la propagation. Les connaître, c'est savoir où arrêter l'analyse.
+"The most important tool that we have in our arsenal is knowledge of our programming language" (p. 165). Each language has **firewalls**: mechanisms that stop propagation. Knowing them is knowing where to stop the analysis.
 
-L'exemple est un `Coordinate` (p. 165-166) :
+The example is a `Coordinate` (p. 165-166):
 
-| Version | Visibilité de `x` et `y` | Ce qu'il faut analyser |
+| Version | Visibility of `x` and `y` | What must be analyzed |
 |---|---|---|
-| `private double x, y` | privé | seulement `distance()` et ses appelants |
-| `double x, y` (package) | paquetage | tout le paquetage peut les toucher ; il faut chercher |
+| `private double x, y` | private | only `distance()` and its callers |
+| `double x, y` (package) | package | the whole package can touch them; you must search |
 
-Et le piège C++ (p. 166-167) : `const` après une méthode **ne garantit pas** l'absence de modification si un champ est déclaré `mutable` :
+And the C++ trap (p. 166-167): `const` after a method **does not guarantee** the absence of modification if a field is declared `mutable`:
 
 ```cpp
 class Coordinate {
@@ -65,66 +65,66 @@ protected:
 };
 ```
 
-> « Taking const to mean const in C++ without really checking can be dangerous. » (p. 167)
+> "Taking const to mean const in C++ without really checking can be dangerous." (p. 167)
 
-### Les règles « mais ce serait stupide »
+### The "but that would be stupid" rules
 
-Le meilleur code est celui où l'on peut dire, devant une propagation possible : « mais non, ce serait stupide ». Ces règles ne sont pas des dogmes de style, elles sont **contextuelles** (p. 167) :
+The best code is the code where you can say, faced with a possible propagation: "but no, that would be stupid". These rules are not style dogmas, they are **contextual** (p. 167):
 
-- « la liste passée à `CppClass` ne sera pas modifiée après coup » ;
-- « personne n'appelle `setSnapRegion` en dehors de `snap()` ».
+- "the list passed to `CppClass` will not be modified afterward";
+- "nobody calls `setSnapRegion` outside `snap()`".
 
-Un code base où ces règles existent et tiennent est beaucoup plus facile à analyser. Un code base où les règles ont des exceptions oblige à être paranoïaque (p. 167). Pour un agent, une règle non écrite est une hypothèse : elle doit être **vérifiée** avant d'être utilisée pour borner une analyse.
+A codebase where these rules exist and hold is much easier to analyze. A codebase where the rules have exceptions forces you to be paranoid (p. 167). For an agent, an unwritten rule is an assumption: it must be **verified** before being used to bound an analysis.
 
-## 3. Simplifier un croquis d'effets (p. 168-171)
+## 3. Simplifying an effect sketch (p. 168-171)
 
-Le résultat contre-intuitif du chapitre : **un petit refactoring peut réduire le nombre de points de test**.
+The chapter's counterintuitive result: **a small refactoring can reduce the number of test points**.
 
-Dans la première version, `getInterface` lit `declarations` directement ; dans la seconde, elle appelle `getDeclaration(indices[n])` (p. 169). Le croquis change : `getInterface` couvre désormais `getDeclaration` par construction. Tester `getInterface` exerce les deux.
+In the first version, `getInterface` reads `declarations` directly; in the second, it calls `getDeclaration(indices[n])` (p. 169). The sketch changes: `getInterface` now covers `getDeclaration` by construction. Testing `getInterface` exercises both.
 
-> « When we remove tiny pieces of duplication, we often end up getting effect sketches with a smaller set of endpoints. This often translates into easier testing decisions. » (p. 171)
+> "When we remove tiny pieces of duplication, we often end up getting effect sketches with a smaller set of endpoints. This often translates into easier testing decisions." (p. 171)
 
-Le corollaire est le **biais d'encapsulation** : plus les données sont privées et plus les accès passent par peu de méthodes, plus le croquis est étroit. Ce n'est pas seulement du bon design ; c'est ce qui rend le test possible.
+The corollary is the **encapsulation bias**: the more private the data and the fewer methods provide access, the narrower the sketch. This is not only good design; it is what makes testing possible.
 
-## 4. Les points d'interception (p. 173-180)
+## 4. Interception points (p. 173-180)
 
-### Définition
+### Definition
 
-> « An interception point is simply a point in your program where you can detect the effects of a particular change. » (p. 174)
+> "An interception point is simply a point in your program where you can detect the effects of a particular change." (p. 174)
 
-C'est une notion plus large que le point de test : tout endroit où l'effet est **détectable** est un point d'interception, mais ce n'est pas forcément le bon.
+It is a broader notion than the test point: any place where the effect is **detectable** is an interception point, but it is not necessarily the right one.
 
-### L'exemple `Invoice` (p. 174-178)
+### The `Invoice` example (p. 174-178)
 
-On doit changer le calcul des frais de port pour New York, et l'on extrait la logique dans `ShippingPricer`. Les points de changement sont `getValue` et le constructeur. Le croquis montre une chaîne :
+You must change the shipping charge calculation for New York, and you extract the logic into `ShippingPricer`. The change points are `getValue` and the constructor. The sketch shows a chain:
 
 ```
 getValue → BillingStatement.makeStatement
-constructeur → shippingPricer → getValue
+constructor → shippingPricer → getValue
 ```
 
-Trois points d'interception possibles :
+Three possible interception points:
 
-| Point | Accessible ? | Couvre quoi ? |
+| Point | Accessible? | Covers what? |
 |---|---|---|
-| `shippingPricer` | non, privé | la création dans le constructeur seulement |
-| `BillingStatement.makeStatement` | oui | tous les effets, mais indirectement |
-| `Invoice.getValue` | oui | les effets de `getValue`, directement |
+| `shippingPricer` | no, private | creation in the constructor only |
+| `BillingStatement.makeStatement` | yes | all effects, but indirectly |
+| `Invoice.getValue` | yes | the effects of `getValue`, directly |
 
-Le choix retenu est `getValue` : **plus proche du point de changement, moins de travail**.
+The choice is `getValue`: **closer to the change point, less work**.
 
-### Pourquoi préférer un point proche
+### Why prefer a nearby point
 
-Deux raisons (p. 178) :
+Two reasons (p. 178):
 
-- **Sécurité de l'argument** : chaque étape entre le changement et le point de test est une étape de raisonnement. Plus il y en a, plus il est facile de se tromper.
-- **Coût de mise en place** : un point lointain demande souvent de « jouer à l'ordinateur » pour savoir si le test couvre vraiment le code.
+- **Soundness of the argument**: each step between the change and the test point is a step of reasoning. The more there are, the easier it is to be wrong.
+- **Setup cost**: a distant point often requires "playing computer" to know whether the test really covers the code.
 
-Le test de vérification, quand on doute : écrire le test au point d'interception, puis **modifier légèrement le code au point de changement** et voir si le test échoue (p. 178). Si le test ne bronche pas, l'argument est faux.
+The verification test, when in doubt: write the test at the interception point, then **slightly modify the code at the change point** and see if the test fails (p. 178). If the test does not flinch, the argument is wrong.
 
-### Le point d'interception de plus haut niveau
+### The higher-level interception point
 
-Quand plusieurs classes changent ensemble, il peut être plus efficace de tester **un cran au-dessus** (p. 178-180). Sur le système de facturation étendu (`Invoice`, `Item`, `BillingStatement`), le test de `BillingStatement.makeStatement` couvre les changements des trois classes :
+When several classes change together, it can be more effective to test **one notch above** (p. 178-180). On the extended billing system (`Invoice`, `Item`, `BillingStatement`), the `BillingStatement.makeStatement` test covers changes in all three classes:
 
 ```java
 void testSimpleStatement() {
@@ -136,176 +136,176 @@ void testSimpleStatement() {
 }
 ```
 
-Deux bénéfices : **moins de cassage de dépendances**, et **un plus gros morceau dans l'étau** — on peut ensuite refactorer `Invoice` et `Item` sous l'invariant du test de `BillingStatement` (p. 179).
+Two benefits: **less dependency breaking**, and **a bigger piece in the vise** — you can then refactor `Invoice` and `Item` under the invariant of the `BillingStatement` test (p. 179).
 
-Mais l'avertissement est net : les tests de haut niveau sont un **premier pas**, pas un substitut aux tests unitaires (p. 174).
+But the warning is clear: high-level tests are a **first step**, not a substitute for unit tests (p. 174).
 
-## 5. Le pinch point (p. 180-184)
+## 5. The pinch point (p. 180-184)
 
-### Définition
+### Definition
 
-> « A pinch point is a narrowing in an effect sketch, a place where tests against a couple of methods can detect changes in many methods. » (p. 180)
+> "A pinch point is a narrowing in an effect sketch, a place where tests against a couple of methods can detect changes in many methods." (p. 180)
 
-`BillingStatement.makeStatement` est un pinch point : un seul point détecte les effets d'un cluster de changements.
+`BillingStatement.makeStatement` is a pinch point: a single point detects the effects of a cluster of changes.
 
-### Le point crucial : ils dépendent des points de changement
+### The crucial point: they depend on change points
 
-« The key thing to remember about pinch points is that they are determined by change points » (p. 180). Le même `Item` a une méthode `needsReorder` appelée par `InventoryControl` ; comme le changement (ajouter un champ `shippingCarrier`) ne l'affecte pas, `BillingStatement` **reste** un pinch point (p. 180).
+"The key thing to remember about pinch points is that they are determined by change points" (p. 180). The same `Item` has a `needsReorder` method called by `InventoryControl`; since the change (adding a `shippingCarrier` field) does not affect it, `BillingStatement` **remains** a pinch point (p. 180).
 
-Mais si le changement porte sur le fournisseur (`getSupplier`/`setSupplier`), utilisé par `InventoryControl` **et** `BillingStatement`, il n'y a plus **un** point unique : le pinch point est le **couple** `InventoryControl.run` + `BillingStatement.makeStatement` (p. 180-181). Deux méthodes au lieu de huit points de changement : c'est encore un rétrécissement acceptable.
+But if the change concerns the supplier (`getSupplier`/`setSupplier`), used by `InventoryControl` **and** `BillingStatement`, there is no longer **one** single point: the pinch point is the **pair** `InventoryControl.run` + `BillingStatement.makeStatement` (p. 180-181). Two methods instead of eight change points: still an acceptable narrowing.
 
-### Quand il n'y en a pas
+### When there is none
 
-Trois issues, dans l'ordre (p. 181) :
+Three outcomes, in order (p. 181):
 
-1. **Revisiter les points de changement** : on essaie peut-être d'en faire trop à la fois.
-2. **Chercher un pinch point pour un ou deux changements** seulement.
-3. **Tester chaque changement au plus près** possible.
+1. **Revisit the change points**: perhaps you are trying to do too much at once.
+2. **Look for a pinch point for one or two changes** only.
+3. **Test each change as close as possible**.
 
-### Le pinch point comme outil de design
+### The pinch point as a design tool
 
-« A pinch point is a natural encapsulation boundary » (p. 182). Un point où tous les effets d'un gros morceau passent est aussi le point où l'on n'a pas besoin de connaître les internes pour appeler, et où l'on n'a pas besoin de regarder les externes pour comprendre. C'est la définition de l'encapsulation.
+"A pinch point is a natural encapsulation boundary" (p. 182). A point where all the effects of a big piece pass is also the point where you do not need to know the internals to call, and where you do not need to look at the externals to understand. That is the definition of encapsulation.
 
-Conséquence pratique : chercher les pinch points fait **apparaître les responsabilités mal réparties** (p. 182). Un pinch point est donc à la fois un point de test et un indice de découpage.
+Practical consequence: looking for pinch points makes **poorly distributed responsibilities appear** (p. 182). A pinch point is therefore both a test point and a slicing clue.
 
-### Le piège
+### The trap
 
-« But be careful — it could be a trap » (p. 183). Un pinch point donne une oasis : on a investi pour rendre un cluster instanciable ensemble, on a écrit les characterization tests, et l'on change « with impunity ». Le piège est de croire que l'oasis est le système. Le pinch point couvre **les changements qu'on a identifiés**, pas les suivants.
+"But be careful — it could be a trap" (p. 183). A pinch point gives an oasis: you have invested to make a cluster instantiable together, written the characterization tests, and you change "with impunity". The trap is to believe that the oasis is the system. The pinch point covers **the changes you have identified**, not the next ones.
 
-## 6. Les characterization tests (p. 185-189)
+## 6. Characterization tests (p. 185-189)
 
-### Ce qu'ils ne sont pas
+### What they are not
 
-Le chapitre commence par désarmer une attente : **trouver des bugs n'est pas le but** (p. 185). Les tests automatisés servent à spécifier un objectif ou à préserver un comportement. Les bugs se trouvent **plus tard**, quand un test échoue sur un changement inattendu.
+The chapter starts by disarming an expectation: **finding bugs is not the goal** (p. 185). Automated tests serve to specify a goal or to preserve a behavior. Bugs are found **later**, when a test fails on an unexpected change.
 
-En legacy, si l'objectif devient « trouver et corriger tous les bugs », « we'll never finish » (p. 186).
+In legacy, if the goal becomes "find and fix all bugs", "we'll never finish" (p. 186).
 
-### Définition
+### Definition
 
-> « A characterization test is a test that characterizes the actual behavior of a piece of code. » (p. 186)
+> "A characterization test is a test that characterizes the actual behavior of a piece of code." (p. 186)
 
-Pas de « ça devrait faire », pas de « je pense que ça fait ». Le test **documente ce que le système fait réellement**.
+No "it should do", no "I think it does". The test **documents what the system actually does**.
 
-### L'algorithme en cinq étapes (p. 186)
+### The five-step algorithm (p. 186)
 
-1. Mettre le code dans un harnais de test.
-2. Écrire une assertion **dont on sait qu'elle va échouer**.
-3. Laisser l'échec dire quel est le comportement.
-4. Changer le test pour attendre le comportement observé.
-5. Répéter.
+1. Put the code in a test harness.
+2. Write an assertion **you know will fail**.
+3. Let the failure say what the behavior is.
+4. Change the test to expect the observed behavior.
+5. Repeat.
 
-L'exemple est minimal (p. 186-187) :
+The example is minimal (p. 186-187):
 
 ```java
 void testGenerator() {
     PageGenerator generator = new PageGenerator();
-    assertEquals("fred", generator.generate());  // échoue
+    assertEquals("fred", generator.generate());  // fails
 }
 ```
 
-L'échec dit `expected:<fred> but was:<>`. On remplace `"fred"` par `""`. Puis on ajoute une entrée et on recommence : l'échec dit `"<node><carry>1.1 vectrai</carry></node>"`, qui devient l'attendu.
+The failure says `expected:<fred> but was:<>`. You replace `"fred"` with `""`. Then you add an input and start again: the failure says `"<node><carry>1.1 vectrai</carry></node>"`, which becomes the expected value.
 
-### « Aucune autorité morale »
+### "No moral authority"
 
-C'est la formule qui lève l'objection « mais si le code a un bug, j'inscris le bug dans le test » (p. 188) :
+This is the formula that lifts the objection "but if the code has a bug, I'm writing the bug into the test" (p. 188):
 
-> « They don't have any moral authority; they just sit there documenting what pieces of the system really do. »
+> "They don't have any moral authority; they just sit there documenting what pieces of the system really do."
 
-Un characterization test n'est pas un gold standard. C'est un **capteur de différence**. Si le comportement est clairement faux, on le marque comme suspect et on escalade (p. 188) — mais on ne l'efface pas du test.
+A characterization test is not a gold standard. It is a **difference detector**. If the behavior is clearly wrong, you mark it as suspect and escalate (p. 188) — but you do not erase it from the test.
 
-### Comment caractériser une classe
+### How to characterize a class
 
-Quatre heuristiques (p. 189) :
+Four heuristics (p. 189):
 
-1. **Chercher les zones de logique embrouillée** ; introduire une *sensing variable* pour vérifier qu'on exécute bien la zone.
-2. **Lister ce qui peut mal tourner** au fur et à mesure qu'on découvre les responsabilités, et écrire les tests qui le déclenchent.
-3. **Tester les valeurs extrêmes** des entrées.
-4. **Tester les invariants** — les conditions qui doivent être vraies pendant toute la vie de l'objet ; souvent il faut refactorer pour les découvrir, et ce refactoring apprend le design.
+1. **Look for tangled logic areas**; introduce a *sensing variable* to verify that you really execute the area.
+2. **List what can go wrong** as you discover responsibilities, and write the tests that trigger it.
+3. **Test extreme values** of inputs.
+4. **Test invariants** — the conditions that must be true throughout the object's life; you often have to refactor to discover them, and that refactoring teaches you the design.
 
-Et la règle de rédaction : se mettre à la place du lecteur. Commencer par les cas simples qui montrent l'intention, puis aller vers les idiosyncrasies (p. 190). L'ordre des tests est une documentation.
+And the writing rule: put yourself in the reader's shoes. Start with the simple cases that show the intent, then move to idiosyncrasies (p. 190). The order of the tests is documentation.
 
-### La Method Use Rule (p. 189)
+### The Method Use Rule (p. 189)
 
 > Before you use a method in a legacy system, check to see if there are tests for it. If there aren't, write them.
 
-C'est une règle de **communication** autant que de sécurité : les tests disent ce qu'on peut attendre d'une méthode. Et rendre une classe testable améliore déjà sa qualité.
+It is a rule of **communication** as much as safety: the tests say what you can expect from a method. And making a class testable already improves its quality.
 
-## 7. Le targeted testing (p. 190-195)
+## 7. Targeted testing (p. 190-195)
 
-Écrire des tests pour comprendre ne suffit pas. Il faut vérifier qu'ils **couvrent le changement**.
+Writing tests to understand is not enough. You must verify that they **cover the change**.
 
-### L'exemple `FuelShare`
+### The `FuelShare` example
 
-On veut extraire un `if` vers `ZonedHawthorneLease.computeValue` (p. 190-191). Ce qui ne change pas : la branche `gallons < Lease.CORP_MIN`. Ce qui change : la branche `else`, où `priceForGallons(gallons)` devient `totalPrice` (p. 191-192).
+You want to extract an `if` to `ZonedHawthorneLease.computeValue` (p. 190-191). What does not change: the `gallons < Lease.CORP_MIN` branch. What changes: the `else` branch, where `priceForGallons(gallons)` becomes `totalPrice` (p. 191-192).
 
-La conclusion est un principe de ciblage : **on n'a pas besoin de tester ce qui ne bouge pas ; on a besoin d'exercer ce qui bouge**. Un test « sunny day » qui passe par la mauvaise branche ne prouve rien.
+The conclusion is a targeting principle: **you do not need to test what does not move; you need to exercise what moves**. A "sunny day" test that goes through the wrong branch proves nothing.
 
-### La question qui sauve : le test peut-il passer autrement ?
+### The saving question: could the test pass another way?
 
-> « When you write a test for a branch, ask yourself whether there is any other way that the test could pass, aside from executing that branch. » (p. 192)
+> "When you write a test for a branch, ask yourself whether there is any other way that the test could pass, aside from executing that branch." (p. 192)
 
-Le contre-exemple est un piège de conversion (p. 193). Si `cost` est un `double` et qu'on extrait une méthode qui retourne un `long`, le runtime **tronque silencieusement**. Le test suivant passe pourtant :
+The counterexample is a conversion trap (p. 193). If `cost` is a `double` and you extract a method that returns a `long`, the runtime **silently truncates**. The following test passes anyway:
 
 ```java
 share.addReading(1, new Date());
 assertEquals(12, share.getCost());
 ```
 
-Parce que `1 < 10`, on ajoute `12.0` à `0` : aucun arrondi n'est exercé. Le test ne prouve pas que la conversion est correcte.
+Because `1 < 10`, `12.0` is added to `0`: no rounding is exercised. The test does not prove that the conversion is correct.
 
-Quatre parades (p. 194) :
+Four safeguards (p. 194):
 
-1. Calculer les valeurs attendues **à la main**, en vérifiant chaque conversion.
-2. Utiliser un débogueur pour voir les conversions déclenchées.
-3. Utiliser une **sensing variable** pour prouver que le chemin est couvert.
-4. **Caractériser un morceau plus petit** : extraire des méthodes et tester les pièces.
+1. Compute the expected values **by hand**, checking each conversion.
+2. Use a debugger to see the conversions triggered.
+3. Use a **sensing variable** to prove that the path is covered.
+4. **Characterize a smaller piece**: extract methods and test the pieces.
 
-### L'heuristique finale (p. 195)
+### The final heuristic (p. 195)
 
-1. Écrire des tests sur la **zone** où l'on va changer, autant que nécessaire pour comprendre le comportement.
-2. Ensuite, regarder **ce qu'on va changer précisément** et écrire les tests correspondants.
-3. Si l'on extrait ou déplace de la fonctionnalité, vérifier **cas par cas** que le comportement existe et qu'il est **connecté correctement** — et exercer les conversions.
+1. Write tests on the **area** you are going to change, as many as needed to understand the behavior.
+2. Then look at **what you are going to change precisely** and write the corresponding tests.
+3. If you extract or move functionality, verify **case by case** that the behavior exists and is **wired correctly** — and exercise the conversions.
 
-> « The most valuable characterization tests exercise a specific path and exercise each conversion along the path. » (p. 194)
+> "The most valuable characterization tests exercise a specific path and exercise each conversion along the path." (p. 194)
 
-## 8. Le tableau de bord du praticien
+## 8. The practitioner's dashboard
 
-| Question | Réponse | Page |
+| Question | Answer | Page |
 |---|---|---|
-| Par où commencer une analyse d'effet ? | les points de changement, puis vers l'avant | 157 |
-| Combien de voies de propagation ? | trois (retour, paramètre, global), plus les aspects | 165 |
-| Quand arrêter l'analyse ? | aux pare-feux du langage (privé, immuable, `const` vérifié) | 165-167 |
-| Où écrire le test ? | au point d'interception le plus proche du changement | 178 |
-| Plusieurs classes changent ? | chercher un point d'interception de plus haut niveau | 178-180 |
-| Un seul point couvre tout ? | c'est un pinch point — mais il dépend des changements | 180 |
-| Pas de pinch point ? | réduire le lot de changements, ou tester au plus près | 181 |
-| Que contient le test ? | le comportement **réel**, pas le comportement souhaité | 186 |
-| Le test couvre-t-il la branche ? | se demander s'il pourrait passer autrement | 192 |
-| Que faire d'un bug trouvé ? | le marquer suspect, escalader, ne pas l'effacer | 188, 190 |
+| Where do I start an effect analysis? | the change points, then forward | 157 |
+| How many propagation paths? | three (return, parameter, global), plus aspects | 165 |
+| When to stop the analysis? | at the language firewalls (private, immutable, verified `const`) | 165-167 |
+| Where to write the test? | at the interception point closest to the change | 178 |
+| Several classes change? | look for a higher-level interception point | 178-180 |
+| A single point covers everything? | it is a pinch point — but it depends on the changes | 180 |
+| No pinch point? | reduce the batch of changes, or test as close as possible | 181 |
+| What does the test contain? | the **actual** behavior, not the desired behavior | 186 |
+| Does the test cover the branch? | ask whether it could pass another way | 192 |
+| What to do with a bug found? | mark it suspect, escalate, do not erase it | 188, 190 |
 
-## 9. Ce que ces chapitres interdisent
+## 9. What these chapters forbid
 
-| Erreur | Pourquoi elle est refusée | Page |
+| Mistake | Why it is rejected | Page |
 |---|---|---|
-| « Je teste la méthode que je change, ça suffit » | Un changement peut affecter loin ; il faut tracer les effets | 151 |
-| « Une méthode qui ne retourne rien n'a pas d'effet » | Elle peut modifier un paramètre ou un global | 165 |
-| « `const` garantit que rien ne change » | Faux avec `mutable` en C++ | 167 |
-| « J'écris les tests d'après les specs » | En legacy, ce que le système **fait** prime sur ce qu'il **devrait** faire | 186 |
-| « Ce test est faux, je le corrige » | Un characterization test n'a pas d'autorité morale : il documente | 188 |
-| « Le test passe, donc la branche est couverte » | Il peut passer par un autre chemin | 192 |
-| « Je teste tout le système, ce sera plus sûr » | Un point lointain coûte cher et l'argument est fragile | 178 |
-| « J'ai trouvé le pinch point, je suis tranquille » | Il ne couvre que les changements identifiés | 183 |
+| "I test the method I change, that's enough" | A change can affect things far away; you must trace the effects | 151 |
+| "A method that returns nothing has no effect" | It may modify a parameter or a global | 165 |
+| "`const` guarantees that nothing changes" | False with `mutable` in C++ | 167 |
+| "I write the tests from the specs" | In legacy, what the system **does** takes precedence over what it **should** do | 186 |
+| "This test is wrong, I fix it" | A characterization test has no moral authority: it documents | 188 |
+| "The test passes, so the branch is covered" | It may pass by another path | 192 |
+| "I test the whole system, it will be safer" | A distant point costs a lot and the argument is fragile | 178 |
+| "I found the pinch point, I'm safe" | It only covers the identified changes | 183 |
 
-## 10. Signaux d'alerte
+## 10. Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| On ne sait pas quelles méthodes peuvent changer | Faire un croquis d'effets depuis les points de changement | 157 |
-| L'analyse d'effet ne s'arrête jamais | Connaître les pare-feux du langage | 165 |
-| Un test dépend d'une règle non écrite | « Mais ce serait stupide » est une hypothèse à vérifier | 167 |
-| Le point de test est à cinq classes du changement | L'argument est fragile et la mise en place coûteuse | 178 |
-| Un seul test couvre huit points de changement | C'est un pinch point, pas une preuve de couverture | 180 |
-| Le test attend la valeur produite par le code, sans la comprendre | Acceptable pour caractériser, à marquer si suspect | 188 |
-| Un test de branche passe sans exécuter la branche | Chercher un autre chemin de succès | 192 |
-| Une conversion `double` → `int` n'est jamais exercée | Choisir des entrées qui forcent la troncature | 193 |
-| On écrit des tests sans jamais les voir échouer | On ne sait pas s'ils testent quelque chose | 186 |
+| You do not know which methods can change | Make an effect sketch from the change points | 157 |
+| The effect analysis never stops | Know the language firewalls | 165 |
+| A test depends on an unwritten rule | "But that would be stupid" is an assumption to verify | 167 |
+| The test point is five classes away from the change | The argument is fragile and the setup costly | 178 |
+| A single test covers eight change points | It is a pinch point, not proof of coverage | 180 |
+| The test expects the value produced by the code, without understanding it | Acceptable for characterizing, to be marked if suspect | 188 |
+| A branch test passes without executing the branch | Look for another path to success | 192 |
+| A `double` → `int` conversion is never exercised | Choose inputs that force truncation | 193 |
+| Tests are written without ever seeing them fail | You do not know whether they test anything | 186 |

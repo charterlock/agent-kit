@@ -1,283 +1,283 @@
-# Exemple fil rouge — rôles et stories (chapitres 17-18)
+# Worked example — roles and stories (chapters 17-18)
 
-La partie IV du livre est un exemple continu, annoncé p. 189 : une entreprise fictive, ses employés, un site web, et le déroulé complet d'un projet agile — identification des rôles, écriture des stories, estimation, plan de release, tests d'acceptation. Les chapitres 17 et 18 (p. 191-208) couvrent les deux premières étapes. Ce fichier suit la séquence des décisions et note ce que chaque étape produit concrètement, parce que c'est là que se voit le niveau de détail que Cohn juge suffisant — et celui qu'il juge prématuré.
+Part IV of the book is a continuous example, announced p. 189: a fictional company, its employees, a website, and the full unfolding of an agile project — identifying roles, writing stories, estimating, release plan, acceptance tests. Chapters 17 and 18 (p. 191-208) cover the first two steps. This file follows the sequence of decisions and notes what each step produces concretely, because that is where the level of detail Cohn considers sufficient becomes visible — and the level he considers premature.
 
-Une remarque de méthode avant de commencer : dans tout l'exemple, les artefacts sont des **cartes**. Des cartes de rôle, puis des cartes de story numérotées. Rien n'est saisi dans un outil, rien n'est priorisé, rien n'est estimé dans ces deux chapitres. L'estimation arrive au chapitre 19, le plan de release au chapitre 20, les tests d'acceptation au chapitre 21.
+A methodological remark before starting: throughout the example, artifacts are **cards**. Role cards, then numbered story cards. Nothing is entered in a tool, nothing is prioritized, nothing is estimated in these two chapters. Estimation arrives in chapter 19, the release plan in chapter 20, acceptance tests in chapter 21.
 
-## Le décor : un projet sous contrainte (p. 191)
+## The setting: a project under constraint (p. 191)
 
-South Coast Nautical Supplies vend de la fourniture de voile par catalogue papier depuis trente ans : GPS, horloges, instruments météo, matériel de navigation et de traçage de routes, radeaux de survie, gilets gonflables, cartes marines, cartes terrestres et livres. Le site existant tient sur une page qui donne un numéro vert pour demander le catalogue.
+South Coast Nautical Supplies has sold sailing supplies by paper catalog for thirty years: GPS, clocks, weather instruments, navigation and route-tracking gear, life rafts, inflatable vests, nautical charts, land maps and books. The existing site fits on one page giving a toll-free number to request the catalog.
 
-Le patron décide de vendre en ligne, mais avec deux restrictions qui structurent tout le reste :
+The boss decides to sell online, but with two restrictions that structure everything else:
 
-- **On commence par les livres seulement.** Certains articles du catalogue coûtent plus de 10 000 dollars ; tant que le site n'a pas prouvé qu'il fonctionne et ne perd pas de commandes, on ne prend pas de risque sur les articles chers. L'extension au reste du catalogue est conditionnelle : « if we do a good job on the site » (p. 191).
-- **Trente jours.** Le site doit être en ligne pour capter les ventes du pic estival de la voile.
+- **We start with books only.** Some catalog items cost more than $10,000; until the site has proven it works and does not lose orders, no risk is taken on expensive items. Extension to the rest of the catalog is conditional: "if we do a good job on the site" (p. 191).
+- **Thirty days.** The site must be online to capture sales from the summer sailing peak.
 
-Ces deux contraintes ne sont pas des stories ; elles ne seront écrites nulle part sous forme de carte dans ces chapitres. Elles orientent pourtant les choix de périmètre qui suivent, et c'est le premier enseignement de l'exemple : le cadre économique du projet précède la collecte et n'a pas besoin d'être converti en story pour agir.
+These two constraints are not stories; they will not be written anywhere as cards in these chapters. They nevertheless guide the scope choices that follow, and this is the example's first lesson: the project's economic frame precedes gathering and does not need to be converted into a story to act.
 
-## Étape 1 — Trouver un client (p. 191-192)
+## Step 1 — Finding a customer (p. 191-192)
 
-Le projet a besoin d'un client pour identifier et écrire les stories. Problème : les clients de ce produit sont les marins qui achètent les livres, et ils sont tous extérieurs à l'entreprise. Il faut donc un **client interne qui joue le rôle de proxy** des vrais clients.
+The project needs a customer to identify and write stories. Problem: this product's customers are the sailors who buy the books, and they are all outside the company. So you need an **internal customer playing the proxy role** for real customers.
 
-Le patron désigne Lori, vice-présidente des ventes et du marketing. Cohn ne discute pas ce choix, ne le compare pas à d'autres candidats, et ne signale aucune objection. Le rôle de proxy du client — sa légitimité, ses limites, ce qu'on fait quand il se trompe — a été traité au chapitre 5 ; ici, il est posé comme une évidence opérationnelle.
+The boss designates Lori, vice president of sales and marketing. Cohn does not discuss this choice, does not compare it to other candidates, and raises no objection. The customer proxy role — its legitimacy, its limits, what to do when it is wrong — was handled in chapter 5; here, it is posed as an operational obviousness.
 
-Première réunion avec Lori. Elle demande « a typical bookstore/eCommerce site » (p. 192) et cite quatre besoins :
+First meeting with Lori. She asks for "a typical bookstore/eCommerce site" (p. 192) and cites four needs:
 
-1. rechercher des livres de plusieurs façons ;
-2. tenir des listes de livres à acheter plus tard ;
-3. noter et commenter les livres achetés ;
-4. consulter le statut d'une commande.
+1. search for books in several ways;
+2. keep lists of books to buy later;
+3. rate and review purchased books;
+4. check the status of an order.
 
-Deux détails comptent plus que la liste. D'abord, sur la recherche « we don't push for clarification at this point » (p. 192) : l'équipe ne demande pas ce que « plusieurs façons » veut dire. Ensuite, l'équipe se rassure par analogie — « We've seen plenty of sites like this » — et déclare être prête à commencer.
+Two details count more than the list. First, on search "we don't push for clarification at this point" (p. 192): the team does not ask what "several ways" means. Second, the team reassures itself by analogy — "We've seen plenty of sites like this" — and declares itself ready to start.
 
-**Ce que l'étape produit** : un client nommé, quatre intentions vagues, et une décision explicite de ne pas préciser. Aucune story n'est encore écrite.
+**What the step produces**: a named customer, four vague intentions, and an explicit decision not to clarify. No story has yet been written.
 
-## Étape 2 — Jeter les rôles sur la table (p. 192)
+## Step 2 — Throwing roles on the table (p. 192)
 
-Les développeurs et Lori se réunissent autour d'une grande table. Lori a déjà fait une étude de marché et connaît la démographie de la clientèle. Ensemble, ils écrivent des cartes de rôle et les posent sur la table.
+Developers and Lori meet around a large table. Lori has already done market research and knows the customer demographics. Together, they write role cards and lay them on the table.
 
-Douze rôles sortent, dans cet ordre : Hardcore Sailor, Novice Sailor, New Sailor, Gift-Buyer, Non-Sailing Spouse, Administrator, Sales Vice President, Charter Captain, Experienced Sailor, Sailing School, Library, Instructor.
+Twelve roles come out, in this order: Hardcore Sailor, Novice Sailor, New Sailor, Gift-Buyer, Non-Sailing Spouse, Administrator, Sales Vice President, Charter Captain, Experienced Sailor, Sailing School, Library, Instructor.
 
-Le mélange est hétérogène, et c'est le point : des niveaux d'expertise (Hardcore, Experienced, Novice, New), des modalités d'achat (Gift-Buyer, Non-Sailing Spouse), des institutions (Sailing School, Library), un métier (Instructor, Charter Captain), et deux rôles internes qui n'achètent rien (Administrator, Sales Vice President). Personne ne filtre à ce stade.
+The mix is heterogeneous, and that is the point: expertise levels (Hardcore, Experienced, Novice, New), purchasing modes (Gift-Buyer, Non-Sailing Spouse), institutions (Sailing School, Library), a profession (Instructor, Charter Captain), and two internal roles that buy nothing (Administrator, Sales Vice President). Nobody filters at this stage.
 
-La figure 17.1 montre la disposition des cartes sur la table ; elle est une image et n'apparaît pas dans le texte extrait. Sa géométrie exacte est `[contenu manquant]`, mais la prose décrit les recouvrements significatifs, qui suffisent à reconstituer le raisonnement.
+Figure 17.1 shows the arrangement of cards on the table; it is an image and does not appear in extracted text. Its exact geometry is `[missing content]`, but the prose describes the significant overlaps, which suffice to reconstruct the reasoning.
 
-**Ce que l'étape produit** : douze cartes, sans hiérarchie, sans définition, sans story.
+**What the step produces**: twelve cards, without hierarchy, without definition, without stories.
 
-## Étape 3 — Fusionner et trancher (p. 193-195)
+## Step 3 — Merging and deciding (p. 193-195)
 
-La règle de départ est mécanique : une carte posée entièrement sur une autre signale que son auteur la croyait redondante. On commence par là, puis on discute. Cohn décrit six arbitrages, et la façon dont chacun se conclut est plus instructive que le résultat.
+The starting rule is mechanical: a card placed entirely over another signals that its author believed it redundant. You start there, then discuss. Cohn describes six arbitrations, and how each concludes is more instructive than the result.
 
-**New Sailor / Novice Sailor.** La carte New Sailor est posée sur Novice Sailor. Les auteurs s'expliquent : New Sailor désigne quelqu'un qui débute dans la voile — il prend des cours, il a navigué quelques fois. Novice Sailor désignait quelqu'un qui navigue depuis des années mais pas assez souvent pour progresser. Les deux sont différents, mais « not sufficiently different that it is worth having two roles » (p. 193). Fusion en Novice Sailor ; la carte New Sailor est déchirée.
+**New Sailor / Novice Sailor.** The New Sailor card is placed on Novice Sailor. The authors explain: New Sailor means someone starting in sailing — taking lessons, having sailed a few times. Novice Sailor meant someone sailing for years but not often enough to progress. The two are different, but "not sufficiently different that it is worth having two roles" (p. 193). Merged into Novice Sailor; the New Sailor card is torn up.
 
-**Sailing School / Instructor.** Instructor désigne les moniteurs qui achètent des livres pour leurs élèves ou constituent des listes de lecture. L'auteure de Sailing School pensait à l'administrateur de l'école, pas au moniteur. Lori tranche : même dans ce cas, l'administrateur partage l'essentiel des caractéristiques de l'Instructor, et Instructor est plus clairement une personne unique. Sailing School est déchirée.
+**Sailing School / Instructor.** Instructor means the instructors who buy books for their students or build reading lists. The author of Sailing School was thinking of the school administrator, not the instructor. Lori decides: even in that case, the administrator shares most characteristics of Instructor, and Instructor is more clearly a single person. Sailing School is torn up.
 
-**Hardcore Sailor / Charter Captain / Experienced Sailor.** Hardcore Sailor chevauche partiellement trois cartes. Sa définition : le marin qui sait exactement quel livre il veut — il connaît le nom du meilleur ouvrage de navigation. Ses recherches seront donc très différentes de celles d'un marin moins informé, fût-il expérimenté. Experienced Sailor, lui, connaît bien les produits mais ne se souvient pas forcément des titres. Charter Captain s'avère identique à Hardcore Sailor et disparaît.
+**Hardcore Sailor / Charter Captain / Experienced Sailor.** Hardcore Sailor partially overlaps three cards. Its definition: the sailor who knows exactly which book they want — they know the name of the best navigation work. Their searches will therefore be very different from those of a less informed sailor, even an experienced one. Experienced Sailor knows products well but does not necessarily remember titles. Charter Captain turns out identical to Hardcore Sailor and disappears.
 
-Après ces arbitrages, quatre rôles sont retenus : Novice Sailor, Instructor, Hardcore Sailor, Experienced Sailor.
+After these arbitrations, four roles are retained: Novice Sailor, Instructor, Hardcore Sailor, Experienced Sailor.
 
-**Gift-Buyer / Non-Sailing Spouse.** Les deux cartes décrivent la même chose : un non-marin qui achète un cadeau à un marin. Les deux sont déchirées et remplacées par une carte consolidée, Non-Sailing Gift Buyer.
+**Gift-Buyer / Non-Sailing Spouse.** Both cards describe the same thing: a non-sailor buying a gift for a sailor. Both are torn up and replaced by a consolidated card, Non-Sailing Gift Buyer.
 
-**Administrator.** Premier rôle qui n'achète rien : une ou plusieurs personnes chargent les données et maintiennent le système. Le rôle est jugé important, et Lori annonce qu'elle aura des stories sur la maintenance et l'ajout d'articles à l'inventaire. Le rôle est conservé.
+**Administrator.** First role that buys nothing: one or more people load data and maintain the system. The role is judged important, and Lori announces she will have stories on maintenance and adding items to inventory. The role is kept.
 
-**Sales Vice President.** Autre rôle non acheteur. Le PDG a exigé un suivi rapproché de l'effet du site sur les ventes. L'équipe envisage de l'abandonner, faute de stories spécifiques probables, puis le garde en le renommant **Report Viewer** — plus générique, donc plus susceptible de couvrir quiconque consulte les rapports.
+**Sales Vice President.** Another non-buyer role. The CEO has demanded close monitoring of the site's effect on sales. The team considers dropping it, for lack of likely specific stories, then keeps it while renaming it **Report Viewer** — more generic, hence more likely to cover anyone consulting reports.
 
-**Library.** Un instant comparée à Sailing School ou à Non-Sailing Spouse, l'idée est rejetée. Le rôle est conservé, mais la carte est déchirée et remplacée par **Librarian**, pour respecter la consigne de rôles représentant des utilisateurs discrets — une personne, pas une institution.
+**Library.** Briefly compared to Sailing School or Non-Sailing Spouse, the idea is rejected. The role is kept, but the card is torn up and replaced by **Librarian**, to respect the rule of roles representing discrete users — a person, not an institution.
 
-Huit rôles restent (figure 17.2, p. 195) : Administrator, Novice Sailor, Report Viewer, Non-Sailing Gift Buyer, Instructor, Hardcore Sailor, Experienced Sailor, Librarian.
+Eight roles remain (figure 17.2, p. 195): Administrator, Novice Sailor, Report Viewer, Non-Sailing Gift Buyer, Instructor, Hardcore Sailor, Experienced Sailor, Librarian.
 
-Deux mouvements méritent d'être isolés, parce qu'ils reviennent dans tout le livre :
+Two moves deserve isolating, because they return throughout the book:
 
-- **Le critère de fusion n'est pas la vérité du modèle, c'est le coût.** New Sailor et Novice Sailor sont réellement distincts ; ils ne sont pas assez distincts pour justifier deux rôles. La différence est reconnue puis abandonnée.
-- **Un rôle peut être conservé sans stories.** Sales Vice President est gardé alors que l'équipe pense qu'il produira peu de cartes. Le rôle est un axe de recherche, pas une promesse de contenu.
+- **The merge criterion is not model truth, it is cost.** New Sailor and Novice Sailor are truly distinct; they are not distinct enough to justify two roles. The difference is recognized then abandoned.
+- **A role can be kept without stories.** Sales Vice President is kept even though the team thinks it will produce few cards. The role is an axis of research, not a promise of content.
 
-**Ce que l'étape produit** : huit cartes, dont deux renommées pour être plus génériques ou plus personnelles, et six cartes détruites.
+**What the step produces**: eight cards, two of them renamed to be more generic or more personal, and six cards destroyed.
 
-## Étape 4 — Donner corps aux rôles (p. 195-197)
+## Step 4 — Fleshing out roles (p. 195-197)
 
-Vient ensuite la modélisation proprement dite. Cohn donne cinq axes généraux, présentés comme valables quel que soit le domaine :
+Then comes modeling proper. Cohn gives five general axes, presented as valid whatever the domain:
 
-- la fréquence d'usage du logiciel ;
-- le niveau d'expertise dans le domaine métier ;
-- l'aisance générale avec l'informatique ;
-- la maîtrise du logiciel en cours de construction ;
-- le but général de l'utilisateur — confort, ou expérience riche, par exemple.
+- frequency of software use;
+- level of expertise in the business domain;
+- general computer comfort;
+- mastery of the software being built;
+- the user's general goal — comfort, or rich experience, for example.
 
-L'équipe discute chaque carte et les enrichit. Ce qui est écrit sur les cartes est très concret, et souvent peu flatteur pour l'utilisateur :
+The team discusses each card and enriches it. What is written on the cards is very concrete, and often unflattering to the user:
 
-- **Novice Sailor** : habituée de l'achat en ligne, six achats prévus dans les trois premiers mois ; demande parfois un titre précis, parfois de l'aide pour choisir ; attend plus d'aide qu'en librairie physique.
-- **Instructor** : usage hebdomadaire, commandes répétitives du type vingt exemplaires du même livre, à l'aise sur le web mais un peu nerveux avec l'informatique, attentif au prix, indifférent aux options annexes.
-- **Hardcore Sailor** : peu à l'aise avec l'ordinateur, gros acheteur de matériel mais pas de livres, sait exactement ce qu'il cherche, et surtout « Doesn't want to feel stupid while trying to use the site » (p. 196).
-- **Experienced Sailor** : à l'aise, une à deux commandes par trimestre, connaît bien la voile mais seulement sa région, très intéressé par l'avis d'autres marins.
-- **Non-Sailing Gift Buyer** : à l'aise, non-marin, familiarité de passage avec le vocabulaire, cherche un livre précis ou un livre sur un thème.
-- **Librarian** : à l'aise, sait exactement ce qu'elle veut, commande par ISBN plutôt que par auteur ou titre, indifférente aux options, peu de commandes mais volumineuses.
-- **Administrator** : très à l'aise, familiarité de passage avec la voile, accède au back-office quotidiennement, veut apprendre vite puis des raccourcis avancés.
-- **Report Viewer** : aisance moyenne, surtout bureautique, veut des données très détaillées sur le trafic et les ventes, prête à échanger de la vitesse contre de la profondeur.
+- **Novice Sailor**: used to online shopping, six purchases planned in the first three months; sometimes asks for a specific title, sometimes for help choosing; expects more help than in a physical bookstore.
+- **Instructor**: weekly use, repetitive orders such as twenty copies of the same book, comfortable on the web but a little nervous with computers, price-sensitive, indifferent to extra options.
+- **Hardcore Sailor**: not very comfortable with computers, heavy buyer of equipment but not books, knows exactly what they are looking for, and above all "Doesn't want to feel stupid while trying to use the site" (p. 196).
+- **Experienced Sailor**: comfortable, one to two orders per quarter, knows sailing well but only their region, very interested in other sailors' opinions.
+- **Non-Sailing Gift Buyer**: comfortable, non-sailor, passing familiarity with vocabulary, looking for a specific book or a book on a theme.
+- **Librarian**: comfortable, knows exactly what she wants, orders by ISBN rather than author or title, indifferent to options, few but large orders.
+- **Administrator**: very comfortable, passing familiarity with sailing, accesses the back office daily, wants to learn fast then advanced shortcuts.
+- **Report Viewer**: average comfort, mostly office software, wants highly detailed data on traffic and sales, willing to trade speed for depth.
 
-Deux choses se lisent dans ces descriptions. D'abord, elles contiennent des **chiffres** (six achats, une à deux commandes par trimestre, vingt exemplaires) : ce ne sont pas des mesures, ce sont des ordres de grandeur destinés à orienter la conception. Ensuite, plusieurs contiennent des **contraintes négatives** — ce que l'utilisateur ne supporte pas, ce qu'il ne veut pas voir. « Doesn't want to feel stupid » est une exigence de conception au même titre qu'une fonctionnalité, mais elle n'a pas vocation à devenir une story.
+Two things can be read in these descriptions. First, they contain **figures** (six purchases, one to two orders per quarter, twenty copies): these are not measurements, they are orders of magnitude meant to guide design. Second, several contain **negative constraints** — what the user cannot stand, what they do not want to see. "Doesn't want to feel stupid" is a design requirement just like a feature, but it is not meant to become a story.
 
-**Ce que l'étape produit** : huit cartes enrichies de cinq à six lignes chacune, toujours sans story.
+**What the step produces**: eight cards enriched with five to six lines each, still without stories.
 
-## Étape 5 — Deux personas, et un avertissement (p. 197-198)
+## Step 5 — Two personas, and a warning (p. 197-198)
 
-L'équipe demande à Lori quels rôles doivent absolument être satisfaits pour que le site réussisse. Réponse en trois temps :
+The team asks Lori which roles must absolutely be satisfied for the site to succeed. Answer in three parts:
 
-- Hardcore Sailors comptent par leur fidélité, mais achètent peu de livres ;
-- les Experienced Sailors sont nombreux et achètent beaucoup ;
-- le rôle le plus important est **Instructor** : un moniteur peut être à l'origine de centaines de ventes dans l'année, et Lori veut étudier des incitations financières pour les moniteurs qui orientent leurs élèves vers le site.
+- Hardcore Sailors count for their loyalty, but buy few books;
+- Experienced Sailors are numerous and buy a lot;
+- the most important role is **Instructor**: an instructor can be behind hundreds of sales in the year, and Lori wants to study financial incentives for instructors who steer their students to the site.
 
-Deux personas sont alors écrites.
+Two personas are then written.
 
-**Teresa** navigue depuis quatre ans. Elle dirige une société de biotechnologie cotée, achète en ligne sans difficulté, navigue surtout l'été et n'utilisera donc le site qu'au printemps et en été, en préparation d'une croisière. Très occupée, elle veut gagner du temps et découvrir des livres qu'elle ne connaît pas. Elle est mariée à Tom, qui ne navigue pas mais l'a accompagnée sur deux croisières en Méditerranée.
+**Teresa** has been sailing for four years. She runs a publicly traded biotechnology company, shops online without difficulty, sails mostly in summer and will therefore use the site only in spring and summer, preparing a cruise. Very busy, she wants to save time and discover books she does not know. She is married to Tom, who does not sail but accompanied her on two Mediterranean cruises.
 
-**Captain Ron** navigue depuis quarante ans et dirige une école de voile à San Diego. Ancien professeur de lycée à la retraite depuis cinq ans, client du catalogue depuis dix ans, il est encore un peu intimidé par l'ordinateur de son bureau, mais assez intrigué pour essayer.
+**Captain Ron** has been sailing for forty years and runs a sailing school in San Diego. A former high-school teacher retired for five years, a catalog customer for ten years, he is still a little intimidated by his office computer, but curious enough to try.
 
-Puis Cohn se rétracte à moitié, dans un encadré qui est la partie la plus utile du passage : « It's debatable whether it is worth adding personas to this system » (p. 198). La règle qu'il pose est étroite — ajouter une persona seulement si elle aide l'équipe à raisonner sur les stories d'un utilisateur critique à satisfaire — et son verdict pour ce projet est négatif : « it's probably not worth the extra effort ». Teresa et Captain Ron figurent dans le livre pour la complétude de l'exemple, pas comme recommandation.
+Then Cohn half retracts, in a sidebar that is the most useful part of the passage: "It's debatable whether it is worth adding personas to this system" (p. 198). The rule he sets is narrow — add a persona only if it helps the team reason about the stories of a critical user to satisfy — and his verdict for this project is negative: "it's probably not worth the extra effort". Teresa and Captain Ron appear in the book for the completeness of the example, not as a recommendation.
 
-**Ce que l'étape produit** : deux personas explicitement présentées comme un supplément discutable, et une information de priorisation — Instructor d'abord — qui n'est pas encore convertie en ordre de traitement.
+**What the step produces**: two personas explicitly presented as a debatable extra, and prioritization information — Instructor first — not yet converted into processing order.
 
-## Étape 6 — L'atelier d'écriture (p. 199)
+## Step 6 — The writing workshop (p. 199)
 
-Pour produire la liste initiale, l'équipe tient un atelier d'écriture d'une à deux heures, consacré à écrire autant de stories que possible. Cohn présente deux ordres de passage possibles :
+To produce the initial list, the team holds a one- to two-hour writing workshop devoted to writing as many stories as possible. Cohn presents two possible orders of passage:
 
-- écrire dans n'importe quel ordre, sans se soucier du rôle ou de la persona concernée ;
-- prendre un rôle ou une persona et épuiser les stories le concernant avant de passer au suivant.
+- write in any order, without worrying about the role or persona concerned;
+- take a role or persona and exhaust the stories concerning them before moving to the next.
 
-« The results should be the same with either approach » (p. 199). L'équipe choisit la seconde, et commence par Teresa, parce que Lori a dit qu'il était critique de la satisfaire.
+"The results should be the same with either approach" (p. 199). The team chooses the second, and starts with Teresa, because Lori said satisfying her was critical.
 
-Ce choix de commencer par une persona ne signifie pas que Teresa est le personnage principal du site. C'est un point d'entrée pour écrire, pas une priorisation de livraison.
+This choice to start with a persona does not mean Teresa is the site's main character. It is an entry point for writing, not a delivery prioritization.
 
-**Ce que l'étape produit** : une méthode d'atelier et un premier rôle de travail.
+**What the step produces**: a workshop method and a first working role.
 
-## Étape 7 — Les stories de Teresa (p. 199-202)
+## Step 7 — Teresa's stories (p. 199-202)
 
-Douze cartes sortent de ce premier passage. La séquence n'est pas un plan fonctionnel ; c'est une conversation qui avance par associations.
+Twelve cards come out of this first pass. The sequence is not a functional plan; it is a conversation advancing by associations.
 
-1. **Recherche** — « A user can search for books by author, title or ISBN number » (carte 18.1, p. 199). Les développeurs demandent aussitôt si l'on peut croiser les trois critères ou s'il faut n'en utiliser qu'un à la fois. Ils laissent la question en suspens et continuent d'écrire.
-2. **Fiche livre** — voir le détail d'un livre, avec des exemples : nombre de pages, date de publication, brève description (18.2, p. 200). Cohn note qu'il y aura probablement d'autres champs, et que les développeurs demanderont plus tard, « when they're ready to code this story ».
-3. **Panier** — mettre des livres dans un panier et les acheter (18.3), retirer des livres du panier avant de finaliser (18.4), saisir adresses de facturation et de livraison plus les informations de carte bancaire (18.5).
-4. **Avis** — noter et commenter les livres (18.6, p. 201), justifié par le fait que Teresa, quatre ans de voile, ne sait pas toujours quel livre elle veut.
-5. **Compte** — créer un compte qui mémorise les informations de livraison et de facturation (18.7), modifier ces informations (18.8). La justification est double et vient de deux autres rôles : le Non-Sailing Gift Buyer achète rarement et ne voudra peut-être pas d'un compte réutilisable ; les étapes supplémentaires à la première commande risquent de décourager Captain Ron. D'où la décision explicite que l'achat doit être possible avec ou sans compte.
-6. **Liste d'envies** — une liste visible par les autres visiteurs (18.9), et la possibilité de mettre dans son panier un article d'une liste d'envies, « even someone else's » (18.10). Cohn précise qu'une note est ajoutée sur la carte, entre parenthèses, pour que le développeur sache qu'il s'agit de sa propre liste ou de celle d'autrui.
-7. **Performance** — contrainte : un client récurrent doit trouver un livre et finaliser une commande en moins de quatre-vingt-dix secondes (18.11, p. 202).
+1. **Search** — "A user can search for books by author, title or ISBN number" (card 18.1, p. 199). Developers immediately ask whether the three criteria can be combined or whether only one can be used at a time. They leave the question open and keep writing.
+2. **Book page** — view a book's detail, with examples: page count, publication date, short description (18.2, p. 200). Cohn notes there will probably be other fields, and developers will ask later, "when they're ready to code this story".
+3. **Cart** — put books in a cart and buy them (18.3), remove books from the cart before finalizing (18.4), enter billing and shipping addresses plus credit card information (18.5).
+4. **Reviews** — rate and review books (18.6, p. 201), justified by the fact that Teresa, with four years of sailing, does not always know which book she wants.
+5. **Account** — create an account that remembers shipping and billing information (18.7), edit that information (18.8). The justification is twofold and comes from two other roles: the Non-Sailing Gift Buyer buys rarely and may not want a reusable account; additional steps at first order risk discouraging Captain Ron. Hence the explicit decision that purchase must be possible with or without an account.
+6. **Wish list** — a list visible to other visitors (18.9), and the ability to put an item from a wish list into one's cart, "even someone else's" (18.10). Cohn specifies that a note is added on the card, in parentheses, so the developer knows it is their own list or someone else's.
+7. **Performance** — constraint: a returning customer must find a book and complete an order in under ninety seconds (18.11, p. 202).
 
-La carte 18.11 est la plus commentée du chapitre, et son commentaire est un argument de méthode. Cohn explique que Lori a choisi de mesurer le parcours complet plutôt qu'une opération technique, parce que « Blazing fast database queries and middleware don't count for much if the user interface is so confusing to navigate that it takes a user three minutes to get to the search screen » (p. 202). Il ajoute que cette formulation vaut mieux qu'une contrainte du type « Searches must complete in two seconds », et qu'il suffit en général de retenir quelques contraintes larges de ce genre.
+Card 18.11 is the chapter's most commented card, and its commentary is a methodological argument. Cohn explains that Lori chose to measure the full journey rather than a technical operation, because "Blazing fast database queries and middleware don't count for much if the user interface is so confusing to navigate that it takes a user three minutes to get to the search screen" (p. 202). He adds that this wording is better than a constraint like "Searches must complete in two seconds", and that it is generally enough to retain a few broad constraints of this kind.
 
-**Ce que l'étape produit** : onze stories et une contrainte, écrites du point de vue de l'utilisateur, avec les questions ouvertes laissées ouvertes.
+**What the step produces**: eleven stories and one constraint, written from the user's point of view, with open questions left open.
 
-## Étape 8 — Captain Ron (p. 202-203)
+## Step 8 — Captain Ron (p. 202-203)
 
-« It becomes clear that the team is running out of stories for Teresa ». Changement de persona. Captain Ron sait exactement ce qu'il cherche :
+"It becomes clear that the team is running out of stories for Teresa". Change of persona. Captain Ron knows exactly what he is looking for:
 
-- consulter l'historique de toutes ses commandes passées (18.12) ;
-- racheter facilement un article depuis cet historique (18.13) ;
-- revoir les trois derniers articles consultés, avec des liens pour y retourner, « even between sessions » (18.14).
+- view the history of all his past orders (18.12);
+- easily reorder an item from that history (18.13);
+- see the last three items viewed, with links to return to them, "even between sessions" (18.14).
 
-La carte 18.14 porte un point d'interrogation dans le texte même : « the last 3 (?) items ». C'est un détail minuscule et c'est peut-être le plus parlant du chapitre : une story peut être écrite avec un chiffre dont l'auteur n'est pas sûr, tant que ce chiffre sera tranché avant le développement.
+Card 18.14 carries a question mark in the text itself: "the last 3 (?) items". It is a tiny detail and perhaps the most telling in the chapter: a story can be written with a number its author is not sure of, as long as that number will be settled before development.
 
-**Ce que l'étape produit** : trois stories supplémentaires, et la démonstration qu'un changement de persona relance la production.
+**What the step produces**: three additional stories, and the demonstration that a change of persona restarts production.
 
-## Étape 9 — Novice Sailor (p. 203)
+## Step 9 — Novice Sailor (p. 203)
 
-« The needs of a Novice Sailor largely overlap those of Teresa and Captain Ron. » Un seul ajout : voir les recommandations de l'entreprise par thème (18.15). L'atelier ne cherche pas à produire des stories originales par rôle ; il note le manque, pas la différence.
+"The needs of a Novice Sailor largely overlap those of Teresa and Captain Ron." A single addition: see the company's recommendations by theme (18.15). The workshop does not seek to produce original stories per role; it notes the gap, not the difference.
 
-## Étape 10 — Non-Sailing Gift Buyer (p. 204)
+## Step 10 — Non-Sailing Gift Buyer (p. 204)
 
-L'équipe discute de la difficulté, pour un acheteur de cadeau, à trouver la liste d'envies d'une autre personne. La discussion dérive vers des solutions de conception et vers les champs à utiliser pour la recherche — jusqu'au rappel que « design discussions should be saved for later » (p. 204). La conception est abandonnée, la story est écrite : trouver facilement les listes d'envies des autres utilisateurs (18.16).
+The team discusses the difficulty, for a gift buyer, of finding another person's wish list. The discussion drifts toward design solutions and toward fields to use for search — until the reminder that "design discussions should be saved for later" (p. 204). Design is abandoned, the story is written: easily find other users' wish lists (18.16).
 
-Suivent l'emballage cadeau (18.17) et le mot personnalisé sur une carte cadeau (18.18).
+Then gift wrapping (18.17) and a personalized message on a gift card (18.18).
 
-**Ce que l'étape produit** : trois stories, et un exemple net de dérive arrêtée en cours de route. Le déclencheur de l'arrêt n'est pas un principe abstrait, c'est le souvenir d'une règle déjà posée.
+**What the step produces**: three stories, and a clear example of drift stopped along the way. The trigger for stopping is not an abstract principle, it is the memory of an already stated rule.
 
-## Étape 11 — Report Viewer (p. 204-205)
+## Step 11 — Report Viewer (p. 204-205)
 
-Lori veut des rapports sur les achats et le trafic. Elle n'a pas encore réfléchi à leur contenu. L'équipe écrit donc une **story de remplacement** (placeholding), destinée seulement à ne pas oublier qu'il y a des rapports à développer : voir des rapports sur les achats quotidiens par catégorie, le trafic, les meilleures et les pires ventes (18.19). Le contenu sera décidé plus tard.
+Lori wants reports on purchases and traffic. She has not yet thought about their content. The team therefore writes a **placeholding story** (placeholder), intended only not to forget that there are reports to develop: view reports on daily purchases by category, traffic, best and worst sales (18.19). Content will be decided later.
 
-Le texte attribue cette carte aux développeurs, puis, deux phrases plus loin, à Lori — « For now she writes Story Card 18.19 ». C'est une incohérence de rédaction, pas une information sur le rôle de chacun ; à noter comme telle.
+The text attributes this card to developers, then, two sentences later, to Lori — "For now she writes Story Card 18.19". It is an editorial inconsistency, not information about everyone's role; note it as such.
 
-Puis la sécurité : les rapports sont sensibles, ils ne seront pas accessibles depuis le site grand public, et seules certaines personnes dans l'entreprise doivent y accéder. Deux lectures possibles — un accès unique à tous les rapports, ou un accès partiel selon les rapports. Les développeurs ne posent pas la question maintenant ; Lori écrit une contrainte d'authentification (18.20).
+Then security: reports are sensitive, they will not be accessible from the public site, and only certain people in the company should access them. Two possible readings — single access to all reports, or partial access depending on the report. Developers do not ask the question now; Lori writes an authentication constraint (18.20).
 
-Suit une seconde contrainte, de nature différente : les commandes passées sur le site doivent atterrir dans la **même base** que les commandes téléphoniques (18.21). C'est une contrainte d'architecture, écrite sur une carte de story par le client.
+Then a second constraint, of a different nature: orders placed on the site must land in the **same database** as phone orders (18.21). It is an architecture constraint, written on a story card by the customer.
 
-**Ce que l'étape produit** : une story volontairement vide, une contrainte de sécurité ambiguë et une contrainte d'intégration.
+**What the step produces**: a deliberately empty story, an ambiguous security constraint and an integration constraint.
 
-## Étape 12 — Administrator (p. 205-206)
+## Step 12 — Administrator (p. 205-206)
 
-Le rôle administration produit cinq cartes : ajouter un livre (18.22), approuver ou rejeter les avis avant publication (18.23), supprimer un livre (18.24), modifier les informations d'un livre existant (18.25).
+The administration role produces five cards: add a book (18.22), approve or reject reviews before publication (18.23), delete a book (18.24), edit the information for an existing book (18.25).
 
-La séquence est mécanique et Cohn le dit : c'est la story d'ajout qui rappelle la suppression et la modification — parce qu'une information erronée a pu être saisie à l'ajout. Aucune de ces cartes n'est déduite d'un modèle de données ; elles viennent d'une association d'idées contrôlée par le client.
+The sequence is mechanical and Cohn says so: it is the add story that recalls deletion and editing — because erroneous information may have been entered at creation. None of these cards is derived from a data model; they come from an association of ideas controlled by the customer.
 
-## Étape 13 — Boucler la liste (p. 206-207)
+## Step 13 — Closing the list (p. 206-207)
 
-« By now Lori is starting to run out of stories. » Le rythme change : les premières cartes venaient instantanément, il faut maintenant chercher. Cohn en tire l'argument central du passage :
+"By now Lori is starting to run out of stories." The pace changes: the first cards came instantly, now you have to search. Cohn draws the passage's central argument:
 
-- le projet étant incrémental et itératif, « it's not important that she think of every story right up front » ;
-- mais Lori veut une estimation préliminaire de la durée totale, donc l'équipe veut aller aussi loin que possible sans y passer un temps déraisonnable ;
-- une story découverte plus tard pourra entrer dans la release si l'on en sort approximativement la même quantité de travail.
+- the project being incremental and iterative, "it's not important that she think of every story right up front";
+- but Lori wants a preliminary estimate of total duration, so the team wants to go as far as possible without spending unreasonable time on it;
+- a story discovered later can enter the release if approximately the same amount of work leaves it.
 
-Les développeurs demandent explicitement à Lori si des stories ont été oubliées. Il en sort une, plus grosse que les autres : consulter le statut de ses commandes récentes et, si la commande n'est pas expédiée, ajouter ou retirer des livres, changer le mode de livraison, l'adresse de livraison et la carte bancaire (18.26). C'est la story qui répond au quatrième besoin exprimé par Lori à la première réunion, et elle n'arrive qu'à la fin.
+Developers explicitly ask Lori whether stories were forgotten. One comes out, bigger than the others: view the status of recent orders and, if the order has not shipped, add or remove books, change delivery method, delivery address and credit card (18.26). This is the story that answers the fourth need Lori expressed at the first meeting, and it arrives only at the end.
 
-Dernière contrainte : le système doit supporter jusqu'à cinquante utilisateurs simultanés en pic (18.27), avec la précision que les besoins de montée en charge ne sont pas énormes.
+Last constraint: the system must support up to fifty simultaneous users at peak (18.27), with the precision that scaling needs are not huge.
 
-**Ce que l'étape produit** : vingt-sept cartes numérotées, dont trois contraintes (18.11, 18.21, 18.27) et une story de remplacement (18.19).
+**What the step produces**: twenty-seven numbered cards, including three constraints (18.11, 18.21, 18.27) and one placeholding story (18.19).
 
-## Ce que l'exemple montre sur la taille des stories
+## What the example shows about story size
 
-Chaque carte tient en une ou deux phrases. Aucune ne dépasse trois lignes dans la mise en page du livre. Les plus grosses — le panier, la commande, le compte, la modification d'une commande non expédiée — restent à un seul verbe principal et un seul objet.
+Each card fits in one or two sentences. None exceeds three lines in the book's layout. The biggest — cart, order, account, editing an unshipped order — remain at a single main verb and a single object.
 
-Cette taille n'est pas un hasard de rédaction, elle découle de la contrainte de calendrier : trente jours, un périmètre limité aux livres, une estimation à produire. Mais Cohn ne présente nulle part ces cartes comme devant être découpées davantage, et il ne les mesure pas non plus. Le chapitre 19 s'en charge.
+This size is not an accident of writing, it follows from the schedule constraint: thirty days, scope limited to books, an estimate to produce. But Cohn nowhere presents these cards as needing further slicing, nor does he measure them. Chapter 19 does that.
 
-Deux cartes sont visiblement plus grosses que les autres et ne sont pas découpées dans ce chapitre : 18.5 (adresses et carte bancaire, avec tout ce que cela implique de validation) et 18.26 (consulter, puis modifier une commande non expédiée, sur quatre attributs différents). L'exemple les laisse entières. Rien dans le texte ne justifie ce choix — sinon que la découpe n'est pas le sujet du chapitre.
+Two cards are visibly bigger than the others and are not sliced in this chapter: 18.5 (addresses and credit card, with everything that implies for validation) and 18.26 (view, then edit an unshipped order, across four different attributes). The example leaves them whole. Nothing in the text justifies this choice — except that slicing is not the chapter's subject.
 
-## Ce que l'exemple montre sur le niveau de détail
+## What the example shows about the level of detail
 
-Ce qui figure sur une carte, à ce stade :
+What appears on a card, at this stage:
 
-- un acteur, souvent générique (« a user », « an administrator ») ;
-- une action à la voix active ;
-- parfois un exemple de donnée (nombre de pages, date de publication) ;
-- parfois une justification en une proposition ;
-- une note entre parenthèses quand un détail risque d'être mal lu par le développeur ;
-- un numéro.
+- an actor, often generic ("a user", "an administrator");
+- an action in the active voice;
+- sometimes a data example (page count, publication date);
+- sometimes a one-clause justification;
+- a note in parentheses when a detail risks being misread by the developer;
+- a number.
 
-Ce qui ne figure pas :
+What does not appear:
 
-- aucun critère d'acceptation — ils arrivent au chapitre 21 ;
-- aucune estimation — chapitre 19 ;
-- aucune priorité, aucun ordre de livraison ;
-- aucun écran, aucun champ de formulaire, aucun modèle de données ;
-- aucune définition de « prêt » ;
-- aucun format normalisé : les cartes commencent par « A user can… », « An administrator can… », « The system must… », « Orders made on the website have to… ». Cohn n'impose pas ici la formule « As a… I want… so that… ».
+- no acceptance criteria — they arrive in chapter 21;
+- no estimates — chapter 19;
+- no priority, no delivery order;
+- no screen, no form field, no data model;
+- no definition of "ready";
+- no standardized format: cards start with "A user can…", "An administrator can…", "The system must…", "Orders made on the website have to…". Cohn does not impose the "As a… I want… so that…" formula here.
 
-Les questions ouvertes sont conservées comme questions ouvertes, et c'est explicite à trois endroits : la recherche multi-critères (p. 199), les champs de la fiche livre (p. 200), le périmètre des droits sur les rapports (p. 205). Dans chaque cas, la décision est reportée au moment où elle sera nécessaire — au codage pour la fiche livre, jamais pour les deux autres.
+Open questions are kept as open questions, and this is explicit in three places: multi-criteria search (p. 199), book page fields (p. 200), scope of report access rights (p. 205). In each case, the decision is deferred to the moment it will be needed — at coding for the book page, never for the other two.
 
-## La séquence, en une page
+## The sequence, on one page
 
-1. Cadrer le projet : trente jours, livres seulement (p. 191).
-2. Nommer un client proxy interne, Lori (p. 191-192).
-3. Écouter les intentions sans les préciser (p. 192).
-4. Produire douze cartes de rôle sans filtrer (p. 192).
-5. Fusionner par coût, pas par vérité du modèle ; renommer pour élargir ou personnaliser (p. 193-195).
-6. Enrichir les huit rôles restants sur cinq axes (p. 195-197).
-7. Ajouter des personas avec réticence, et seulement pour un rôle critique (p. 197-198).
-8. Tenir un atelier d'une à deux heures, rôle par rôle (p. 199).
-9. Écrire les cartes, laisser les questions ouvertes (p. 199-206).
-10. Boucler quand le client cale, en acceptant l'incomplétude (p. 206-207).
+1. Frame the project: thirty days, books only (p. 191).
+2. Name an internal proxy customer, Lori (p. 191-192).
+3. Listen to intentions without clarifying them (p. 192).
+4. Produce twelve role cards without filtering (p. 192).
+5. Merge by cost, not by model truth; rename to broaden or personalize (p. 193-195).
+6. Enrich the eight remaining roles on five axes (p. 195-197).
+7. Add personas reluctantly, and only for a critical role (p. 197-198).
+8. Hold a one- to two-hour workshop, role by role (p. 199).
+9. Write cards, leave open questions open (p. 199-206).
+10. Close when the customer stalls, accepting incompleteness (p. 206-207).
 
-## Ce que le livre affirme sans le prouver
+## What the book asserts without proving
 
-- **Que les deux ordres de passage en atelier donnent le même résultat.** « The results should be the same with either approach » (p. 199) est une affirmation, sans comparaison, sans observation et sans nuance sur les cas où l'ordre par rôle pourrait appauvrir la liste.
-- **Que les personas ne valent pas l'effort ici.** Le jugement est posé, puis immédiatement contredit par l'inclusion des deux personas dans le livre. Cohn assume la contradiction, mais ne fournit aucun critère observable pour trancher dans un autre projet que celui-ci.
-- **Que les contraintes larges suffisent.** « it is usually sufficient to pick a few broad ones like this story » (p. 202) — aucune donnée sur ce qu'on rate quand on ne mesure que le parcours complet.
-- **Que l'incomplétude de la liste est sans danger.** L'argument repose sur la promesse qu'une story ajoutée plus tard chassera un travail équivalent dans la release. C'est une règle de gestion, pas un mécanisme : rien ne dit ce qui se passe quand le client ajoute sans vouloir retirer.
-- **Que les chiffres des cartes de rôle sont fiables.** Six achats en trois mois, une à deux commandes par trimestre, vingt exemplaires : ils viennent de Lori, qui a « researched the market » (p. 192). Le livre ne discute ni leur source ni leur précision, alors qu'ils orientent la conception.
-- **Que le choix des rôles est complet.** Huit rôles retenus sur douze, et deux d'entre eux — Hardcore Sailor et Librarian — ne produisent aucune carte dans le chapitre 18. Le livre ne commente pas cet écart et ne dit pas s'il faut s'en inquiéter.
+- **That the two workshop orders give the same result.** "The results should be the same with either approach" (p. 199) is an assertion, without comparison, observation or nuance about cases where role-by-role order might impoverish the list.
+- **That personas are not worth the effort here.** The judgment is posed, then immediately contradicted by including the two personas in the book. Cohn accepts the contradiction, but provides no observable criterion to decide in a project other than this one.
+- **That broad constraints suffice.** "it is usually sufficient to pick a few broad ones like this story" (p. 202) — no data on what is missed when you measure only the full journey.
+- **That incompleteness of the list is harmless.** The argument rests on the promise that a story added later will push out equivalent work from the release. It is a management rule, not a mechanism: nothing says what happens when the customer adds without wanting to remove.
+- **That role-card figures are reliable.** Six purchases in three months, one to two orders per quarter, twenty copies: they come from Lori, who has "researched the market" (p. 192). The book discusses neither their source nor their precision, although they guide design.
+- **That the choice of roles is complete.** Eight roles retained out of twelve, and two of them — Hardcore Sailor and Librarian — produce no card in chapter 18. The book does not comment on this gap and does not say whether to worry about it.
 
-## Ce qu'un agent peut conclure, et ce qu'il ne peut pas
+## What an agent can conclude, and what it cannot
 
-**Ce qu'il peut conclure :**
+**What it can conclude:**
 
-1. Une liste de rôles se travaille par **soustraction** : on produit large, on déchire, on renomme. Le critère de fusion est le coût d'un rôle supplémentaire, pas la réalité de la distinction.
-2. Un rôle sans story n'est pas une erreur. Il peut être conservé pour un usage ultérieur, ou pour couvrir un besoin exprimé par la direction.
-3. Les rôles internes (administration, reporting) valent des cartes au même titre que les clients, et ils se découvrent en même temps.
-4. Une story peut rester à une ou deux phrases à ce stade, avec un exemple, une justification courte et un numéro. Ce qui manque est reporté, pas omis.
-5. Les questions ouvertes se notent et se laissent ouvertes ; la carte n'a pas à être complète pour être utile. Trois exemples explicites dans le chapitre.
-6. Une story peut être un simple signet : la 18.19 existe pour ne pas oublier un sujet, pas pour décrire une fonctionnalité.
-7. Une contrainte non fonctionnelle se met sur une carte de story, marquée comme contrainte, et formulée du point de vue du parcours utilisateur quand c'est possible.
-8. L'atelier s'arrête quand le client cale, pas quand la liste est épuisée — à condition qu'une estimation soit demandée derrière.
-9. Les personas sont optionnelles et doivent être justifiées par un rôle critique à satisfaire.
-10. Les notes entre parenthèses sur une carte servent à prévenir une mauvaise lecture par le développeur, pas à spécifier.
+1. A role list is worked by **subtraction**: produce broadly, tear up, rename. The merge criterion is the cost of an extra role, not the reality of the distinction.
+2. A role without stories is not an error. It can be kept for later use, or to cover a need expressed by management.
+3. Internal roles (administration, reporting) are worth cards just like customers, and are discovered at the same time.
+4. A story can remain at one or two sentences at this stage, with an example, a short justification and a number. What is missing is deferred, not omitted.
+5. Open questions are noted and left open; the card does not have to be complete to be useful. Three explicit examples in the chapter.
+6. A story can be a simple bookmark: 18.19 exists not to forget a subject, not to describe a feature.
+7. A non-functional constraint goes on a story card, marked as a constraint, and formulated from the user journey point of view when possible.
+8. The workshop stops when the customer stalls, not when the list is exhausted — provided an estimate is requested behind it.
+9. Personas are optional and must be justified by a critical role to satisfy.
+10. Parenthetical notes on a card serve to prevent misreading by the developer, not to specify.
 
-**Ce qu'il ne peut pas conclure :**
+**What it cannot conclude:**
 
-1. **Qu'il faut écrire les stories en « A user can… ».** L'exemple utilise cette forme, mais rien dans ces deux chapitres ne l'érige en règle ; la question du format est traitée ailleurs.
-2. **Qu'un rôle doit toujours être modélisé par une carte.** Cohn décrit ce qu'a fait cette équipe, pas un protocole obligatoire.
-3. **Que vingt-sept stories suffisent pour un site de e-commerce.** L'exemple est délibérément petit, et le livre ne prétend pas à l'exhaustivité.
-4. **Qu'un agent puisse produire seul cette liste.** Ici, les cartes sont écrites par le client, en présence des développeurs, avec un débat oral sur chaque fusion. Un agent qui n'a pas de client disponible ne peut pas simuler cette étape : il peut au mieux proposer une liste à valider.
-5. **Que le niveau de détail observé soit le bon pour tous les projets.** Cohn le justifie par un calendrier de trente jours et un périmètre restreint ; il ne généralise pas.
-6. **Que les cartes soient prêtes à entrer en développement.** À la fin du chapitre 18, rien n'est estimé, rien n'est priorisé, aucun test n'existe. Un agent qui prendrait ces vingt-sept cartes pour un backlog prêt à coder confondrait le milieu de l'exemple avec sa fin.
-7. **Que la découpe soit réglée.** Deux stories visiblement grosses restent entières, et le chapitre ne dit pas pourquoi. La réponse est au chapitre 19 — et elle ne sera pas un catalogue de recettes.
+1. **That stories must be written as "A user can…".** The example uses this form, but nothing in these two chapters makes it a rule; the format question is handled elsewhere.
+2. **That a role must always be modeled by a card.** Cohn describes what this team did, not a mandatory protocol.
+3. **That twenty-seven stories suffice for an e-commerce site.** The example is deliberately small, and the book does not claim exhaustiveness.
+4. **That an agent can produce this list alone.** Here, cards are written by the customer, in the presence of developers, with oral debate on each merge. An agent with no available customer cannot simulate this step: it can at best propose a list to validate.
+5. **That the observed level of detail is right for all projects.** Cohn justifies it by a thirty-day schedule and a restricted scope; he does not generalize.
+6. **That the cards are ready to enter development.** At the end of chapter 18, nothing is estimated, nothing is prioritized, no test exists. An agent taking these twenty-seven cards for a coding-ready backlog would confuse the middle of the example with its end.
+7. **That slicing is settled.** Two visibly big stories remain whole, and the chapter does not say why. The answer is in chapter 19 — and it will not be a catalog of recipes.
 
-## Note de provenance
+## Provenance note
 
-Chapitres 17 et 18, pages imprimées 189-208 (PDF 212-231). Les figures 17.1 et 17.2 sont des images absentes de l'extraction ; leur contenu nominatif est repris dans la prose. Les cartes de story sont encadrées dans le livre et apparaissent dans le texte extrait à la suite de la prose qui les introduit, ce qui permet de les numéroter sans ambiguïté. Le filigrane d'export a été retiré des citations. La numérotation des cartes va de 18.1 à 18.27 sans interruption.
+Chapters 17 and 18, printed pages 189-208 (PDF 212-231). Figures 17.1 and 17.2 are images absent from extraction; their named content is taken up in the prose. Story cards are boxed in the book and appear in extracted text after the prose introducing them, which makes it possible to number them unambiguously. The export watermark has been removed from quotations. Card numbering runs from 18.1 to 18.27 without interruption.

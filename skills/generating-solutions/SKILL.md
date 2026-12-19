@@ -1,97 +1,97 @@
 ---
 name: generating-solutions
-description: Plusieurs solutions pour une opportunité cible — 15 à 20 idées, filtrage, trois finalistes avec champion. Quand une équipe saute sur la première idée.
+description: Several solutions for a target opportunity — 15 to 20 ideas, filtering, three finalists with a champion. When a team jumps on the first idea.
 ---
 
-# Générer des solutions — Teresa Torres
+# Generating solutions — Teresa Torres
 
-Référence complète : `docs/agent-kit/continuous-discovery/00-index.md` pour la carte, `docs/agent-kit/continuous-discovery/07-solutions.md` pour le chapitre 8.
+Full reference: `docs/agent-kit/continuous-discovery/00-index.md` for the map, `docs/agent-kit/continuous-discovery/07-solutions.md` for chapter 8.
 
-**Périmètre** : ce skill possède **la production et la réduction des solutions candidates** pour une opportunité déjà choisie. Il ne possède ni le choix de l'opportunité (`prioritizing-opportunities`), ni la structure de l'arbre (`mapping-opportunities`), ni l'identification et le test des hypothèses (chapitres 9-10, non digérés).
+**Scope**: this skill owns **producing and narrowing candidate solutions** for an already chosen opportunity. It does not own choosing the opportunity (`prioritizing-opportunities`), nor the tree structure (`mapping-opportunities`), nor identifying and testing assumptions (chapters 9-10, not digested).
 
-**Postulat de lecture** : la quantité prédit la qualité. Les meilleures idées arrivent tard, après les évidences (p. 153). Une équipe qui n'a qu'une idée n'a pas choisi : elle a pris la première.
+**Reading postulate**: quantity predicts quality. The best ideas come late, after the obvious ones (p. 153). A team with only one idea has not chosen: it took the first one.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **15 à 20 idées avant d'évaluer**, pour une opportunité cible (p. 160). En dessous, on n'a pas dépassé les premières idées.
-2. **Idéation individuelle, partage en groupe.** On ne brainstorme jamais collectivement : les groupes produisent moins, moins divers et moins originaux (p. 155-157).
-3. **Alterner et répéter.** Seul → partager → seul → partager. Le partage débloque, mais les idées naissent seules (p. 157).
-4. **Filtre avant vote.** Retirer toute idée qui ne résout pas l'opportunité cible, même partiellement acceptable (p. 160-161).
-5. **Vote par points, trois votes par personne**, critère unique : dans quelle mesure l'idée résout l'opportunité (p. 161).
-6. **Trois finalistes, pas un.** On ne choisit pas la solution gagnante ici : les prototypes et les tests décideront (p. 161-162).
-7. **Chaque finaliste a un champion** dans l'équipe, et l'équipe doit vouloir explorer les trois (p. 161).
-8. **La diversité des idées se cherche**, pas seulement le nombre. Des variantes d'une même idée ne comptent pas (p. 162-163).
-9. **Toutes les opportunités ne méritent pas l'invention.** Pour un flux banal, une solution standard suffit ; pour une opportunité stratégique, il faut plusieurs idées (p. 154).
+1. **15 to 20 ideas before evaluating**, for a target opportunity (p. 160). Below that, the first ideas have not been passed.
+2. **Individual ideation, group sharing.** Never brainstorm collectively: groups produce fewer, less diverse and less original ideas (p. 155-157).
+3. **Alternate and repeat.** Alone → share → alone → share. Sharing unblocks, but ideas are born alone (p. 157).
+4. **Filter before voting.** Remove any idea that does not solve the target opportunity, even a partially acceptable one (p. 160-161).
+5. **Dot voting, three votes per person**, single criterion: how well the idea solves the opportunity (p. 161).
+6. **Three finalists, not one.** The winning solution is not chosen here: prototypes and tests will decide (p. 161-162).
+7. **Each finalist has a champion** on the team, and the team must want to explore all three (p. 161).
+8. **Idea diversity is sought**, not just quantity. Variants of the same idea do not count (p. 162-163).
+9. **Not every opportunity deserves invention.** For a mundane flow, a standard solution suffices; for a strategic opportunity, several ideas are needed (p. 154).
 
-## 2. Le protocole
+## 2. The protocol
 
-| Étape | Action | Preuve que c'est fait |
+| Step | Action | Evidence that it is done |
 |---|---|---|
-| 1 | Revoir l'opportunité cible et son contexte | Tout le monde peut la reformuler sans le brief |
-| 2 | Idéer seul, par petites touches | Une liste écrite, sans filtre |
-| 3 | Partager en groupe, décrire, questionner, rebondir | Chaque idée est comprise par un autre |
-| 4 | Répéter 2 et 3 | 15 à 20 idées distinctes |
-| 5 | Filtrer « est-ce que ça résout l'opportunité ? » | Aucune idée hors sujet |
-| 6 | Voter par points, 3 votes par personne | Trois finalistes |
-| 7 | Vérifier les champions | Chaque finaliste a un défenseur |
+| 1 | Review the target opportunity and its context | Everyone can restate it without the brief |
+| 2 | Ideate alone, in small bursts | A written list, unfiltered |
+| 3 | Share in the group, describe, question, build on | Each idea is understood by someone else |
+| 4 | Repeat 2 and 3 | 15 to 20 distinct ideas |
+| 5 | Filter "does it solve the opportunity?" | No off-topic idea left |
+| 6 | Dot vote, 3 votes per person | Three finalists |
+| 7 | Check the champions | Each finalist has an advocate |
 
-## 3. Se débloquer
+## 3. Getting unstuck
 
-| Levier | Comment |
+| Lever | How |
 |---|---|
-| **Pauses** | Idéer quelques minutes entre deux réunions, pas une heure d'affilée (p. 158) |
-| **Incubation** | Laisser reposer, revenir le lendemain (p. 158) |
-| **Analogie hors secteur** | Qui résout le même problème ailleurs ? (p. 158-159) |
-| **Utilisateurs extrêmes** | Super-utilisateurs, primo-utilisateurs, handicaps, rural/urbain, jeunes/âgés (p. 159) |
-| **Idées folles** | Les autoriser : elles améliorent les idées réalistes par combinaison (p. 159) |
+| **Breaks** | Ideate a few minutes between two meetings, not for an hour straight (p. 158) |
+| **Incubation** | Let it rest, come back the next day (p. 158) |
+| **Cross-industry analogy** | Who solves the same problem elsewhere? (p. 158-159) |
+| **Extreme users** | Super-users, first-time users, disabilities, rural/urban, young/old (p. 159) |
+| **Wild ideas** | Allow them: they improve realistic ideas by combination (p. 159) |
 
-## 4. Arbre de décision
+## 4. Decision tree
 
 ```
-L'équipe a déjà une solution ?
-├─ oui ..................................... refus : produire 15 à 20 idées avant d'évaluer (p. 160)
-└─ non
-   L'équipe veut un atelier de brainstorming ?
-   ├─ oui .................................. refus : idéation individuelle puis partage (p. 155-157)
-   └─ non
-      Les idées sont-elles des variantes d'une même ?
-      ├─ oui ............................... chercher d'autres catégories, analogues hors secteur (p. 162-163)
-      └─ non
-         Une idée ne résout pas l'opportunité ?
-         ├─ oui ............................ la retirer avant le vote (p. 160-161)
-         └─ non ............................ voter, garder trois finalistes
+Does the team already have a solution?
+├─ yes ..................................... refusal: produce 15 to 20 ideas before evaluating (p. 160)
+└─ no
+   Does the team want a brainstorming workshop?
+   ├─ yes .................................. refusal: individual ideation then sharing (p. 155-157)
+   └─ no
+      Are the ideas variants of the same one?
+      ├─ yes ............................... look for other categories, cross-industry analogues (p. 162-163)
+      └─ no
+         Does an idea fail to solve the opportunity?
+         ├─ yes ............................ remove it before voting (p. 160-161)
+         └─ no ............................. vote, keep three finalists
 ```
 
-## 5. Refus explicites
+## 5. Explicit refusals
 
-| Demande | Réponse |
+| Request | Answer |
 |---|---|
-| « On a une bonne idée, on la teste directement » | Refus : une idée n'est pas un choix. 15 à 20 avant d'évaluer (p. 160). |
-| « Organise un brainstorming avec toute l'équipe » | Refus : les groupes produisent moins que les individus. Idéation seule, partage ensuite (p. 155-157). |
-| « Choisis la meilleure des trois, on n'a pas le temps » | Refus : le passage de trois à un se fait par prototypes et tests (p. 161-162). |
-| « On garde cette idée, elle est géniale, même si elle ne résout pas le besoin » | Refus : elle sort avant le vote. La décision stratégique a été prise au chapitre 7 (p. 163). |
-| « Donne-nous cinq variantes de la même idée » | Refus : il faut des catégories différentes, pas des déclinaisons (p. 162-163). |
-| « Votons à main levée pour une seule idée » | Refus : le vote réduit à trois, pas à un (p. 161-162). |
-| « Personne n'aime vraiment ces trois idées, mais on continue » | Refus : chaque finaliste doit avoir un champion et l'équipe doit vouloir les explorer (p. 161). |
+| "We have a good idea, let's test it directly" | Refusal: one idea is not a choice. 15 to 20 before evaluating (p. 160). |
+| "Organize a brainstorming session with the whole team" | Refusal: groups produce fewer ideas than individuals. Ideate alone, share afterwards (p. 155-157). |
+| "Pick the best of the three, we don't have time" | Refusal: going from three to one is done through prototypes and tests (p. 161-162). |
+| "We keep this idea, it's brilliant, even if it doesn't solve the need" | Refusal: it goes out before voting. The strategic decision was made in chapter 7 (p. 163). |
+| "Give us five variants of the same idea" | Refusal: different categories are needed, not declinations (p. 162-163). |
+| "Let's vote by show of hands for a single idea" | Refusal: voting narrows to three, not to one (p. 161-162). |
+| "Nobody really likes these three ideas, but we carry on" | Refusal: each finalist must have a champion and the team must want to explore them (p. 161). |
 
-## 6. Format de réponse
+## 6. Response format
 
 ```text
-Opportunité   : <besoin ciblé, mots du client>
-Idées produites : <nombre, et comment la diversité a été cherchée>
-Écartées      : <celles qui ne résolvent pas l'opportunité, et pourquoi>
-Finalistes    : 1. <idée> — champion : <rôle>
-                2. <idée> — champion : <rôle>
-                3. <idée> — champion : <rôle>
-Diversité     : <en quoi les trois diffèrent réellement>
-Prochaine étape : <hypothèses à identifier, chapitre 9>
+Opportunity    : <target need, in the customer's words>
+Ideas produced : <count, and how diversity was sought>
+Discarded      : <those that do not solve the opportunity, and why>
+Finalists      : 1. <idea> — champion: <role>
+                 2. <idea> — champion: <role>
+                 3. <idea> — champion: <role>
+Diversity      : <how the three genuinely differ>
+Next step      : <assumptions to identify, chapter 9>
 ```
 
-## 7. Signaux d'alerte
+## 7. Warning signs
 
-- Une seule solution sur la table : ce n'est pas un choix (p. 160).
-- Le vote arrive avant d'avoir atteint 15 à 20 idées : on évalue des évidences (p. 160).
-- Les trois finalistes sont des variantes : la diversité n'a pas été cherchée (p. 162-163).
-- Un atelier unique a produit les idées : l'incubation n'a pas eu lieu (p. 163).
-- Une idée séduisante mais hors opportunité est retenue : le filtre n'a pas été appliqué (p. 163).
-- Personne ne défend un finaliste : il ne sera pas exploré sérieusement (p. 161).
+- A single solution on the table: that is not a choice (p. 160).
+- Voting happens before reaching 15 to 20 ideas: obvious ideas are being evaluated (p. 160).
+- The three finalists are variants: diversity was not sought (p. 162-163).
+- A single workshop produced the ideas: incubation did not happen (p. 163).
+- A seductive but off-opportunity idea is kept: the filter was not applied (p. 163).
+- Nobody defends a finalist: it will not be explored seriously (p. 161).

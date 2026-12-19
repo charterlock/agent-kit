@@ -1,6 +1,6 @@
-# Les huit patterns de stabilité
+# The eight stability patterns
 
-Ce fichier couvre le chapitre 5 (p. 110-144). Chaque pattern répond à un ou plusieurs antipatterns du chapitre 4.
+This file covers chapter 5 (p. 110-144). Each pattern answers one or more antipatterns from chapter 4.
 
 > Don't make the mistake of assuming that a system that includes more of these patterns is superior to one with less of them. (p. 110)
 
@@ -8,131 +8,131 @@ Ce fichier couvre le chapitre 5 (p. 110-144). Chaque pattern répond à un ou pl
 
 > The timeout is a simple mechanism allowing you to stop waiting for an answer once you think it will not come. (p. 111)
 
-« Hope is not a design method » (p. 111). Les réseaux sont faillibles, et une bibliothèque cliente qui cache la socket cache aussi le moyen de poser un timeout (p. 111).
+"Hope is not a design method" (p. 111). Networks are fallible, and a client library that hides the socket also hides the way to set a timeout (p. 111).
 
-### Où en poser
+### Where to set them
 
-- tout appel sortant : HTTP, base, file, service (p. 111) ;
-- **tout pool de ressources qui bloque un thread** — sans timeout, le thread peut ne jamais revenir (p. 112) ;
-- toute attente concurrente : `wait`, `poll`, `offer`, `tryLock` avec délai (p. 112).
+- every outbound call: HTTP, database, queue, service (p. 111);
+- **every resource pool that blocks a thread** — without a timeout, the thread may never come back (p. 112);
+- every concurrent wait: `wait`, `poll`, `offer`, `tryLock` with a delay (p. 112).
 
-### Réessayer ?
+### Retry?
 
-Un réessai **immédiat** retombe presque toujours sur le même problème et allonge l'attente de l'utilisateur (p. 113).
+An **immediate** retry almost always hits the same problem and lengthens the user's wait (p. 113).
 
 > If you cannot complete an operation because of some timeout, it is better for you to return a result. (p. 113)
 
-Le bon réflexe est de **mettre en file et réessayer plus tard** — le modèle store-and-forward (p. 113). Repère de latence pour un site : moins de 250 ms (p. 113).
+The right reflex is to **enqueue and retry later** — the store-and-forward model (p. 113). Latency target for a site: under 250 ms (p. 113).
 
 ## 5.2 `Circuit Breaker`
 
 > When there's a difficulty with Integration Points, stop calling it! (p. 117)
 
-Trois états (p. 115-116) :
+Three states (p. 115-116):
 
-| État | Comportement |
+| State | Behavior |
 |---|---|
-| **fermé** | les appels passent ; les échecs sont comptés |
-| **ouvert** | les appels échouent immédiatement, sans tentative |
-| **semi-ouvert** | un appel d'essai passe ; succès → fermé, échec → ouvert |
+| **closed** | calls go through; failures are counted |
+| **open** | calls fail immediately, without attempting |
+| **half-open** | one trial call goes through; success → closed, failure → open |
 
-Détails qui comptent :
+Details that matter:
 
-- lever une **exception distincte** quand le circuit est ouvert, pour que l'appelant la traite différemment (p. 116) ;
-- suivre séparément les types d'échec — un timeout n'a pas le même seuil qu'un refus de connexion (p. 117) ;
-- décider **avec les parties prenantes** de ce qu'on accepte de dégrader : prendre une commande sans vérifier le stock ? sans vérifier la carte ? (p. 117) ;
-- exposer l'état, le journaliser, le suivre dans le temps ; la **fréquence des bascules** est un indicateur avancé de problème (p. 117) ;
-- prévoir un moyen de forcer l'ouverture ou la réinitialisation pour l'exploitation (p. 117).
+- raise a **distinct exception** when the circuit is open, so that the caller handles it differently (p. 116);
+- track failure types separately — a timeout does not have the same threshold as a connection refusal (p. 117);
+- decide **with the stakeholders** what degradation is acceptable: accepting an order without checking stock? without checking the card? (p. 117);
+- expose the state, log it, track it over time; the **frequency of state transitions** is an early warning indicator (p. 117);
+- provide a way to force opening or reset for operations (p. 117).
 
 ## 5.3 `Bulkheads`
 
 > The Bulkheads pattern partitions capacity to preserve partial functionality when bad things happen. (p. 122)
 
-Compartimenter empêche une avarie de couler tout le navire (p. 119).
+Compartmentalizing prevents one failure from sinking the whole ship (p. 119).
 
-| Granularité | Exemple |
+| Granularity | Example |
 |---|---|
-| fermes de serveurs | serveurs dédiés à l'enregistrement des passagers (p. 119) |
-| pools par client | un service partagé partitionné en deux pools (p. 120) |
-| CPU | lier un processus à un cœur (p. 122) |
-| threads | réserver un pool aux requêtes d'administration (p. 122) |
+| server farms | servers dedicated to passenger check-in (p. 119) |
+| pools per client | a shared service partitioned into two pools (p. 120) |
+| CPU | binding a process to a core (p. 122) |
+| threads | reserving a pool for administration requests (p. 122) |
 
-### Le prix
+### The price
 
-Partitionner coûte de la capacité : chaque compartiment a besoin de sa réserve, alors qu'un pool unique peut se reposer sur la mutualisation (p. 121). La virtualisation permet de retrouver une partie de cette efficacité en réallouant les machines virtuelles (p. 121).
+Partitioning costs capacity: each compartment needs its own reserve, whereas a single pool can rely on pooling (p. 121). Virtualization recovers some of that efficiency by reallocating virtual machines (p. 121).
 
-En architecture de services, un service partagé est un point de défaillance unique pour toute l'entreprise : c'est là que les compartiments comptent le plus (p. 123).
+In a service architecture, a shared service is a single point of failure for the whole company: that is where bulkheads matter most (p. 123).
 
 ## 5.4 `Steady State`
 
 > For every mechanism that accumulates a resource, some other mechanism must recycle that resource. (p. 124)
 
-Un système doit pouvoir tourner indéfiniment sans intervention (p. 124). Or tout ce qui s'accumule finit par déborder : fichiers de log, lignes en base, entrées de cache (p. 124).
+A system must be able to run indefinitely without intervention (p. 124). Yet everything that accumulates eventually overflows: log files, database rows, cache entries (p. 124).
 
-### Les deux accumulations classiques
+### The two classic accumulations
 
-| Ressource | Symptôme | Traitement |
+| Resource | Symptom | Treatment |
 |---|---|---|
-| données | I/O et latence qui montent à charge constante (p. 125) | purge, planifiée dès la première version (p. 125) |
-| fichiers de log | système de fichiers plein, erreurs d'écriture en cascade (p. 126-127) | rotation par taille, archivage hors production (p. 127) |
+| data | I/O and latency rising under constant load (p. 125) | purge, planned from the first release (p. 125) |
+| log files | full file system, cascading write errors (p. 126-127) | size-based rotation, archiving outside production (p. 127) |
 
-La purge est un travail ingrat : contraintes d'intégrité, collections trouées, applications qui supposent des données continues. C'est précisément pour cela qu'elle est repoussée — et qu'elle finit par exploser (p. 125).
+Purging is thankless work: integrity constraints, holes in collections, applications that assume continuous data. That is precisely why it gets postponed — and why it eventually blows up (p. 125).
 
 ## 5.5 `Fail Fast`
 
 > If the system can determine in advance that it will fail at an operation, it's always better to fail fast. (p. 131)
 
-Échouer vite libère l'appelant, qui peut aller faire autre chose (p. 131).
+Failing fast frees the caller, who can go do something else (p. 131).
 
-### Comment
+### How
 
-- vérifier la disponibilité des ressources **au début** de la transaction : connexions, état des disjoncteurs, transaction (p. 131) ;
-- valider les paramètres avant de réserver quoi que ce soit (p. 133) ;
-- préallouer ce qui peut manquer plus tard (p. 132).
+- check resource availability **at the start** of the transaction: connections, circuit-breaker state, transaction (p. 131);
+- validate parameters before reserving anything (p. 133);
+- preallocate what may be missing later (p. 132).
 
-L'exemple du livre : un moteur de rendu qui produisait une image noire quand une police manquait, envoyée à l'impression. Après correction, il vérifie tout à l'arrivée du travail et rejette la commande avant de consumer du calcul (p. 131-132).
+The book's example: a rendering engine that produced a black image when a font was missing, sent to print. After the fix, it checks everything when the job arrives and rejects the order before consuming computation (p. 131-132).
 
-### Distinguer les échecs
+### Distinguishing failures
 
-Un échec **système** (ressource indisponible) ne se signale pas comme un échec **applicatif** (paramètre invalide). Sinon, un utilisateur qui saisit trois fois une mauvaise donnée peut déclencher un disjoncteur en amont (p. 132).
+A **system** failure (resource unavailable) is not reported like an **application** failure (invalid parameter). Otherwise, a user who enters bad data three times can trip an upstream circuit breaker (p. 132).
 
 ## 5.6 `Handshaking`
 
 > Handshaking between client and server permits demand throttling to serviceable levels. (p. 135)
 
-Le serveur doit pouvoir **refuser du travail** au lieu de subir toute la demande (p. 134).
+The server must be able to **refuse work** instead of suffering the entire demand (p. 134).
 
-- HTTP se prête mal à la poignée de main ; le code 503 est la seule approximation (p. 134) ;
-- solution courante : une **sonde de santé** que le client interroge, au prix d'un appel supplémentaire (p. 134-135) ;
-- avec un répartiteur de charge, un serveur saturé peut se retirer du pool en répondant en erreur (p. 135).
+- HTTP lends itself poorly to handshaking; status 503 is the only approximation (p. 134);
+- common solution: a **health probe** that the client queries, at the cost of an extra call (p. 134-135);
+- with a load balancer, a saturated server can remove itself from the pool by answering with an error (p. 135).
 
-La poignée de main est surtout utile quand des **capacités déséquilibrées** produisent des réponses lentes (p. 135). Quand le service ne sait pas la faire, le disjoncteur est le pis-aller (p. 135).
+Handshaking is especially useful when **unbalanced capacities** produce slow responses (p. 135). When the service does not know how to do it, the circuit breaker is the fallback (p. 135).
 
 ## 5.7 `Test Harness`
 
-Un banc d'essai remplace le système distant, **côté pair**, pour provoquer les pannes que l'environnement d'intégration ne sait pas produire (p. 136-137).
+A test harness replaces the remote system, **on the peer side**, to provoke the failures that the integration environment cannot produce (p. 136-137).
 
 > A good test harness should be devious. It should be as nasty and vicious as real-world systems will be. (p. 137)
 
-Pannes à simuler (p. 137) : connexion refusée, file d'attente qui expire, SYN/ACK sans données, RESET, fenêtre pleine jamais vidée, connexion ouverte sans octet, paquets perdus, accusés jamais reçus, en-têtes sans corps, un octet toutes les trente secondes, HTML au lieu de XML, mégaoctets au lieu de kilooctets, authentification refusée.
+Failures to simulate (p. 137): connection refused, queue that times out, SYN/ACK with no data, RESET, full window never emptied, open connection with no bytes, lost packets, acknowledgments never received, headers with no body, one byte every thirty seconds, HTML instead of XML, megabytes instead of kilobytes, authentication refused.
 
-### Pourquoi pas un mock ?
+### Why not a mock?
 
-Un mock ne produit que ce que son interface autorise. Le banc d'essai tourne comme un **vrai pair**, avec un vrai réseau, et peut donc produire les violations de protocole que le mock ne peut pas exprimer (p. 138).
+A mock only produces what its interface allows. The test harness runs as a **real peer**, on a real network, and can therefore produce the protocol violations that a mock cannot express (p. 138).
 
 ## 5.8 `Decoupling Middleware`
 
-Un appel synchrone force l'appelant à attendre : « Tightly coupled middleware amplifies shocks to the system » (p. 141). Le middleware à messages découple dans l'espace **et** dans le temps, et ne peut donc pas produire de défaillance en cascade (p. 142).
+A synchronous call forces the caller to wait: "Tightly coupled middleware amplifies shocks to the system" (p. 141). Messaging middleware decouples in space **and** in time, and therefore cannot produce cascading failure (p. 142).
 
-| Modèle | Couplage | Coût |
+| Model | Coupling | Cost |
 |---|---|---|
-| appel de méthode, RPC, HTTP | même temps, même endroit | simplicité logique ; amplifie les pannes (p. 141-142) |
-| file de messages, publish/subscribe | temps et espace découplés | concevoir les réponses tardives, les files d'échec, les rappels (p. 142) |
+| method call, RPC, HTTP | same time, same place | logical simplicity; amplifies failures (p. 141-142) |
+| message queue, publish/subscribe | decoupled time and space | designing late responses, failure queues, callbacks (p. 142) |
 
-Le prix est double : les produits coûtent cher, et changer de modèle de middleware impose de repenser toute la conception (p. 143). C'est une décision d'architecture, souvent prise au niveau de l'entreprise avant même le projet — « decide at the last responsible moment », mais elle est presque irréversible (p. 143).
+The price is twofold: products are expensive, and changing middleware model requires rethinking the entire design (p. 143). It is an architectural decision, often made at the enterprise level even before the project — "decide at the last responsible moment", but it is almost irreversible (p. 143).
 
-## Le résumé du livre
+## The book's summary
 
 > Failures are inevitable. Our systems, and those we depend on, will fail in ways large and small. Stability antipatterns amplify transient events. (p. 144)
 
-Un système qui applique ces patterns ne passe pas mieux ses tests fonctionnels : il tombe moins, et surtout il tombe **partiellement** au lieu de totalement.
+A system that applies these patterns does not pass its functional tests any better: it goes down less, and above all it goes down **partially** instead of totally.

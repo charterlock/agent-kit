@@ -1,95 +1,95 @@
-# Formuler le job-to-be-done — chapitre 4 (I-II) et chapitre 8
+# Formulating the job-to-be-done — chapter 4 (I-II) and chapter 8
 
-Source : Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination :
-pages 84-91 et 186-194 de l'édition PDF de 202 pages (page imprimée = page PDF).
+Source: Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination:
+pages 84-91 and 186-194 of the 202-page PDF edition (printed page = PDF page).
 
-## Trois clients, trois jeux de besoins (p. 84-86)
+## Three customers, three sets of needs (p. 84-86)
 
-Avant de définir le job, il faut identifier **qui** détient les insights. Ulwick distingue trois
-types de clients — les *job executors* :
+Before defining the job, you must identify **who** holds the insights. Ulwick distinguishes three
+types of customers — the *job executors*:
 
-| Client | Qui c'est | Ce qu'il apporte |
+| Customer | Who they are | What they contribute |
 |---|---|---|
-| **End user** | Celui qui exécute le job fonctionnel | Les desired outcomes, les jobs émotionnels et liés (p. 84) |
-| **Product life cycle support team** | Installe, stocke, transporte, maintient, répare, nettoie, met à jour, élimine | Les outcomes des jobs de consommation (p. 85) |
-| **Purchase decision maker** | Celui qui évalue et achète | Les outcomes financiers (p. 85-86) |
+| **End user** | The one who executes the functional job | Desired outcomes, emotional and related jobs (p. 84) |
+| **Product life cycle support team** | Installs, stores, transports, maintains, repairs, cleans, updates, disposes | Outcomes of consumption jobs (p. 85) |
+| **Purchase decision maker** | The one who evaluates and buys | Financial outcomes (p. 85-86) |
 
-Un produit qui satisfait les trois obtient des recommandations, des distributeurs, du bouche-à-
-oreille et un acheteur convaincu (p. 86).
+A product that satisfies all three gets recommendations, distributors, word-of-mouth
+and a convinced buyer (p. 86).
 
-## Définir le job : les quatre pièges (p. 87-90)
+## Defining the job: the four pitfalls (p. 87-90)
 
-**1. Trop étroit.** Si on demande « quel job avez-vous confié à ce produit ? », on obtient souvent
-une **étape**, pas le job. L'exemple de la bouilloire : « faire bouillir de l'eau » est une étape ;
-le job est « préparer une boisson chaude ». Une définition trop étroite laisse un concurrent
-(Keurig) prendre le marché avec une solution qui fait tout le job (p. 87).
+**1. Too narrow.** If you ask "what job did you entrust to this product?", you often get
+a **step**, not the job. The kettle example: "boil water" is a step;
+the job is "prepare a hot drink". A definition that is too narrow leaves room for a competitor
+(Keurig) to take the market with a solution that does the whole job (p. 87).
 
-**2. Trop large.** Un job que l'entreprise ne peut pas — ou ne veut pas — traiter de bout en bout
-est trop large en pratique. Le test : « l'entreprise peut-elle et veut-elle adresser ce job du
-début à la fin, dans le temps ? » (p. 88).
+**2. Too broad.** A job that the company cannot — or does not want to — handle end to end
+is too broad in practice. The test: "can the company and does it want to address this job from
+start to finish, in time?" (p. 88).
 
-**3. Le point de vue de l'entreprise.** Les fournisseurs d'herbicides pensent que l'agriculteur
-veut « tuer les mauvaises herbes » ; l'agriculteur dit que son job est « empêcher les mauvaises
-herbes d'impacter le rendement » (p. 88). Toujours formuler du point de vue du client.
+**3. The company's point of view.** Herbicide suppliers think the farmer
+wants to "kill weeds"; the farmer says his job is "prevent weeds from impacting yield"
+(p. 88). Always formulate from the customer's point of view.
 
-**4. La complication inutile.** Un énoncé de job fonctionnel est **unidimensionnel** et
-**mutuellement exclusif**. Tout entasser dans une phrase — ou dans une « job story » — rend
-impossible la quantification ultérieure de l'insatisfaction. Le but est de séparer les facteurs,
-d'où 100 énoncés ou plus, pas un seul (p. 88-89).
+**4. Unnecessary complication.** A functional job statement is **one-dimensional** and
+**mutually exclusive**. Piling everything into one sentence — or into a "job story" — makes
+later quantification of unmetness impossible. The goal is to separate factors,
+hence 100 statements or more, not one (p. 88-89).
 
-## Deux exclusions strictes (p. 89)
+## Two strict exclusions (p. 89)
 
-| À exclure | Pourquoi | Exemple |
+| To exclude | Why | Example |
 |---|---|---|
-| **L'émotion et le social** | Un job fonctionnel n'a pas de dimension sociale ou émotionnelle ; ils se définissent séparément | « être perçu comme un bon parent » est un job social, pas le job fonctionnel |
-| **Les outcomes** | Les métriques se définissent séparément, jamais dans l'énoncé du job | « couper une planche en ligne droite, avec précision, sécurité et rapidité » : les trois adverbes sont des outcomes |
+| **Emotion and social** | A functional job has no social or emotional dimension; they are defined separately | "be perceived as a good parent" is a social job, not the functional job |
+| **Outcomes** | Metrics are defined separately, never in the job statement | "cut a board in a straight line, with precision, safety and speed": the three adverbs are outcomes |
 
-Conséquence : « rester éveillé et occupé pendant mon trajet matinal » n'est pas un job fonctionnel.
-Le job est « rester éveillé pendant mon trajet matinal ». La solution — un espresso, pas un
-milkshake — vient après (p. 89).
+Consequence: "stay awake and occupied during my morning commute" is not a functional job.
+The job is "stay awake during my morning commute". The solution — an espresso, not a
+milkshake — comes later (p. 89).
 
-## Un job n'est pas une situation (p. 89-90)
+## A job is not a situation (p. 89-90)
 
-« Avoir un trajet long et ennuyeux » décrit une **situation**, pas un job. On ne peut pas étudier
-« vaincre l'ennui » : ce n'est pas un travail fonctionnel.
+"Having a long and boring commute" describes a **situation**, not a job. You cannot study
+"overcoming boredom": that is not functional work.
 
-Ce que le client **choisit de faire** dans cette situation, oui : « prendre le petit-déjeuner en
-allant au travail » (p. 90). Même chose en salle d'attente : le job n'est pas « tuer le temps »,
-mais « rester informé », « vérifier son score de crédit », « payer ses factures » (p. 90).
+What the customer **chooses to do** in that situation, yes: "eat breakfast while
+commuting to work" (p. 90). Same in a waiting room: the job is not "kill time",
+but "stay informed", "check your credit score", "pay your bills" (p. 90).
 
-## Le format de l'énoncé (p. 90-91)
+## The statement format (p. 90-91)
 
 ```
-Job statement = verbe + objet du verbe (nom) + clarificateur de contexte
+Job statement = verb + object of the verb (noun) + context clarifier
 ```
 
-Exemples : « écouter de la musique en déplacement », « prendre le petit-déjeuner en allant au
-travail ». Le clarificateur (« en déplacement », « en allant au travail ») situe le job sans le
-transformer en situation.
+Examples: "listen to music on the go", "eat breakfast while commuting to
+work". The clarifier ("on the go", "while commuting to work") situates the job without
+turning it into a situation.
 
-## Le vocabulaire (ch. 8, p. 186-194)
+## Vocabulary (ch. 8, p. 186-194)
 
-| Terme | Définition d'Ulwick | Page |
+| Term | Ulwick's definition | Page |
 |---|---|---|
-| **Customer** | Constituant pour qui l'entreprise crée de la valeur : end user, acheteur, support cycle de vie | 187 |
-| **Customer need** | Métrique utilisée pour mesurer l'exécution réussie d'un job — synonyme de *desired outcome* | 187 |
-| **Functional Job-to-be-Done** | Tâche principale ou but fondamental que l'end user cherche à accomplir | 188 |
-| **Job executor** | Groupe ciblé pour la création de valeur : end user, acheteur, ou exécutant d'un job de consommation | 189 |
-| **Job map** | Décomposition du job fonctionnel en étapes ; vue des besoins, pas des actions | 189 |
-| **Job-to-be-Done** | Tâche, but ou objectif qu'une personne cherche à accomplir ; peut être fonctionnel, émotionnel ou de consommation | 189 |
-| **Market** | Un groupe de personnes **et** le job qu'elles cherchent à faire | 190 |
-| **Unmet need** | Outcome important et mal satisfait | 194 |
+| **Customer** | Constituent for whom the company creates value: end user, buyer, life cycle support | 187 |
+| **Customer need** | Metric used to measure the successful execution of a job — synonym for *desired outcome* | 187 |
+| **Functional Job-to-be-Done** | Main task or fundamental goal that the end user seeks to accomplish | 188 |
+| **Job executor** | Target group for value creation: end user, buyer, or executor of a consumption job | 189 |
+| **Job map** | Decomposition of the functional job into steps; a view of needs, not actions | 189 |
+| **Job-to-be-Done** | Task, goal or objective a person seeks to accomplish; may be functional, emotional or consumption | 189 |
+| **Market** | A group of people **and** the job they are trying to get done | 190 |
+| **Unmet need** | Outcome that is important and poorly satisfied | 194 |
 
-Deux conséquences de ce vocabulaire :
+Two consequences of this vocabulary:
 
-- **Un besoin n'est pas une phrase du client.** C'est une métrique. « Je veux que ce soit plus
-  simple » n'est pas un besoin au sens d'Ulwick (p. 187).
-- **Un marché se définit par un job, pas par une démographie.** Les parents qui transmettent des
-  leçons de vie forment un marché (p. 190).
+- **A need is not a customer sentence.** It is a metric. "I want this to be simpler"
+  is not a need in Ulwick's sense (p. 187).
+- **A market is defined by a job, not by a demographic.** Parents passing on
+  life lessons form a market (p. 190).
 
-## Ce que ce fichier ne couvre pas
+## What this file does not cover
 
-- **Le job map et les outcomes** : voir `03-job-map-and-outcomes.md`.
-- **La recherche quantitative** : segmentation, algorithme d'opportunité, non digérés.
-- **Les entretiens JTBD** : le livre décrit des méthodes qualitatives (p. 95) sans fournir de
-  protocole détaillé ; ne pas prétendre qu'il en donne un.
+- **The job map and outcomes**: see `03-job-map-and-outcomes.md`.
+- **Quantitative research**: segmentation, opportunity algorithm, not digested.
+- **JTBD interviews**: the book describes qualitative methods (p. 95) without providing a
+  detailed protocol; do not claim that it gives one.

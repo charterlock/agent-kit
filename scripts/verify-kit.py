@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Vérifie l'intégrité du kit : structure, frontmatter, chemins, index, pagination.
+"""Verify kit integrity: structure, frontmatter, paths, index, pagination.
 
-Le kit n'a aucune dépendance : ce script utilise la bibliothèque standard seule.
-Il applique les étapes 6 et 7 de « Ajouter un livre » du README : chaque
-référence citée existe, chaque fichier est indexé, et aucune page citée ne sort
-des bornes de pagination déclarées par le livre.
+The kit has no dependencies: this script uses the standard library only.
+It applies steps 6 and 7 of "Adding a book" in the README: every cited
+reference exists, every file is indexed, and no cited page falls outside
+the pagination bounds declared by the book.
 
-Usage :
-    python3 scripts/verify-kit.py            # rapport lisible
-    python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
+Usage:
+    python3 scripts/verify-kit.py            # readable report
+    python3 scripts/verify-kit.py --quiet    # only shows problems
 
-Code de sortie : 0 si tout passe, 1 sinon.
+Exit code: 0 if everything passes, 1 otherwise.
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import re
 import sys
 from pathlib import Path
 
-# Les scripts ne forment pas un paquet : le module partagé vit à côté, et Python
-# ne l'ajoute pas au chemin quand le script est chargé par les tests.
+# Scripts are not a package: the shared module lives alongside, and Python
+# does not add it to the path when the script is loaded by the tests.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_layout import (  # noqa: E402
     AGENTS_ROOT,
@@ -34,8 +34,8 @@ from kit_layout import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Le kit attendu par le garde-fou. Ces ensembles font autorité pour le contrôle de
-# structure ; leur alignement avec le README est vérifié par `TestReadmeContract`.
+# The kit expected by the guardrail. These sets are authoritative for the
+# structure check; their alignment with the README is verified by `TestReadmeContract`.
 EXPECTED_SKILLS = {
     "agent-harness",
     "architecture-practice",
@@ -71,10 +71,10 @@ EXPECTED_SKILLS = {
     "user-stories",
 }
 
-# Skills importés d'un corpus externe (Hamster Skills, MIT). Ils n'ont pas de digest
-# dans `docs/agent-kit/` : leur provenance est `UPSTREAM.md`, qui pointe la source web.
-# Le kit n'en contient aucun : chaque skill est adossé à un livre paginé. Le contrôle
-# reste disponible pour un skill repris tel quel.
+# Skills imported from an external corpus (Hamster Skills, MIT). They have no
+# digest in `docs/agent-kit/`: their provenance is `UPSTREAM.md`, which points
+# to the web source. The kit contains none: every skill is backed by a paginated
+# book. The check remains available for a skill taken over as is.
 IMPORTED_SKILLS: set[str] = set()
 EXPECTED_SKILLS = EXPECTED_SKILLS | IMPORTED_SKILLS
 EXPECTED_AGENTS = {"code-reviewer", "domain-modeler", "loop-engineer", "tdd-pair", "tdd-worker"}
@@ -91,8 +91,8 @@ EXPECTED_COMMANDS = {
     "sync-docs",
     "verify-us",
 }
-# Dossiers livrés sous `docs/agent-kit/` qui ne sont pas des digests de livre :
-# ils n'ont ni `00-index.md` de pagination ni source à déclarer.
+# Folders delivered under `docs/agent-kit/` that are not book digests:
+# they have neither a pagination `00-index.md` nor a source to declare.
 DOC_FOLDERS_WITHOUT_BOOK = {"examples", "graphs"}
 
 EXPECTED_BOOKS = {
@@ -119,17 +119,17 @@ EXPECTED_BOOKS = {
     "user-story-mapping",
 }
 
-# `ddd` est un routeur : il n'a pas de « Référence complète » unique, il renvoie
-# vers les skills spécialisés.
+# `ddd` is a router: it has no single "Full reference" line; it points
+# to specialized skills.
 ROUTER_SKILLS = {"ddd"}
 
-# En deçà, la description ne porte pas assez de contexte pour déclencher le skill.
+# Below this threshold, the description does not carry enough context to trigger the skill.
 MIN_DESCRIPTION_CHARS = 40
 
-# Budgets de contexte. Les descriptions de skills sont annoncées au modèle à chaque
-# requête ; un SKILL.md ou un agent est rechargé dans le contexte à chaque usage.
-# Les plafonds individuels (CEILINGS) sont un cliquet : une dette connue ne grossit
-# pas, et la retirer de la table est le seul moyen de la solder.
+# Context budgets. Skill descriptions are announced to the model on every
+# request; a SKILL.md or an agent is reloaded into context on every use.
+# Individual ceilings (CEILINGS) are a ratchet: a known debt does not grow,
+# and removing it from the table is the only way to pay it off.
 MAX_SKILL_DESCRIPTION_CHARS = 200
 MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS = 6_500
 MAX_SKILL_BYTES = 16_000
@@ -139,11 +139,11 @@ AGENT_BYTES_CEILINGS = {"tdd-pair": 14_000}
 MAX_ROUTING_BYTES = 5_000
 ROUTING_DOC = f"{DOCS_ROOT}/routing.md"
 
-# La source est neutre : aucun chemin d'hôte. Les livraisons sont construites
-# dans `dist/` par `scripts/build.py`, à partir d'un manifeste par cible.
-# L'arborescence est définie une seule fois, dans `kit_layout.py`.
+# The source is neutral: no host paths. Deliveries are built in `dist/`
+# by `scripts/build.py`, from one manifest per target.
+# The tree is defined once, in `kit_layout.py`.
 
-# Sans ces chemins, les contrôles lèveraient une exception au lieu de rapporter.
+# Without these paths, the checks would raise an exception instead of reporting.
 REQUIRED_PATHS = (
     SKILLS_ROOT,
     AGENTS_ROOT,
@@ -157,32 +157,33 @@ REQUIRED_PATHS = (
     "LICENSE-docs",
 )
 
-# Champs qui n'appartiennent qu'à un hôte : la source canonique ne doit en porter aucun,
-# sinon la projection d'une cible devient une réécriture.
+# Fields that belong only to a host: the canonical source must carry none of them,
+# otherwise projecting a target becomes a rewrite.
 HOST_FIELDS = ("permission", "permissions", "tools", "prompt", "system", "disabled", "subtask", "subagent")
 VALID_ACCESS = {"read-only"}
 VALID_ISOLATION = {"child"}
 
-# Dossiers que le projet crée à l'exécution (sorties de commandes) : ils n'existent pas dans le kit.
+# Folders the project creates at runtime (command outputs): they do not exist in the kit.
 PROJECT_OUTPUTS = ("docs/us/", "docs/architecture/", "docs/discovery/")
 
 MARKDOWN_FILE = re.compile(r"\b\d{2}-[a-z0-9-]+\.md\b")
 DOC_PATH_IN_BACKTICKS = re.compile(r"`(docs/[^`\s]+)`")
 BARE_DOC_REF = re.compile(r"(?<![\w/`])(\d{2}-[a-z0-9-]+\.md)")
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
-DECLARED_PAGES = re.compile(r"\*{0,2}(\d+) pages\*{0,2}|\((\d+) pages\)")
+DECLARED_PAGES = re.compile(r"\*{0,2}(\d+)[ -]pages?\*{0,2}|\((\d+) pages\)")
 CITATION = re.compile(r"p\.\s*(\d+)(?:\s*[-–]\s*(\d+))?")
 SKILL_TOKEN = re.compile(
     r"`(agent-harness|ddd(?:-[a-z-]+)?|clean-code|clean-architecture|architecture-practice|tdd-by-example|"
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
     r"framing-outcomes|impact-mapping|mutation-testing|build-trap|specification-by-example|code-reviewer|domain-modeler|loop-engineer|tdd-pair)`"
 )
-README_AGENTS = "## Les agents"
-README_PROVENANCE = "## Provenance des textes"
-README_TARGETS = "## Cibles et build"
-# Section optionnelle du README, présente seulement si le kit contient un skill importé.
-README_IMPORTED = "## Skills importés"
-MAP_OWNERS = "## Qui possède quoi"
+README_AGENTS = ("## The agents", "## Les agents")
+README_PROVENANCE = ("## Text provenance", "## Provenance des textes")
+README_TARGETS = ("## Targets and build", "## Cibles et build")
+# Optional README section, present only if the kit contains an imported skill.
+README_IMPORTED = ("## Imported skills",)
+MAP_OWNERS = ("## Who owns what",)
+MAP_AGENTS = ("## Provided agents", "## Agents fournis", "## Agents provided", "## The agents provided")
 ANY_BACKTICKED = re.compile(r"`([a-z][a-z0-9*-]*)`")
 
 
@@ -205,7 +206,7 @@ def read(path: Path) -> str:
 
 
 def frontmatter(path: Path) -> dict[str, str] | None:
-    """Lit un frontmatter YAML plat (clé: valeur), sans dépendance externe."""
+    """Read a flat YAML frontmatter (key: value), without external dependencies."""
     text = read(path)
     if not text.startswith("---\n"):
         return None
@@ -225,7 +226,7 @@ def frontmatter(path: Path) -> dict[str, str] | None:
 
 
 def check_budgets(r: Report, root: Path) -> None:
-    """Le coût en contexte est une propriété du kit : il a un plafond observable."""
+    """Context cost is a property of the kit: it has an observable cap."""
     problems: list[str] = []
     total = 0
 
@@ -238,21 +239,21 @@ def check_budgets(r: Report, root: Path) -> None:
         total += length
         if length > MAX_SKILL_DESCRIPTION_CHARS:
             problems.append(
-                f"[budget] {path.relative_to(root)} : description de {length} caractères "
-                f"(plafond {MAX_SKILL_DESCRIPTION_CHARS}) ; les renvois vont dans la carte des skills"
+                f"[budget] {path.relative_to(root)}: description is {length} characters "
+                f"(cap {MAX_SKILL_DESCRIPTION_CHARS}); references belong in the skills map"
             )
         size = len(path.read_bytes())
         ceiling = SKILL_BYTES_CEILINGS.get(skill, MAX_SKILL_BYTES)
         if size > ceiling:
             problems.append(
-                f"[budget] {path.relative_to(root)} : {size} octets (plafond {ceiling}) ; "
-                f"déplacer le détail vers la documentation du livre"
+                f"[budget] {path.relative_to(root)}: {size} bytes (cap {ceiling}); "
+                f"move details to the book documentation"
             )
 
     if total > MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS:
         problems.append(
-            f"[budget] descriptions de skills : {total} caractères au total "
-            f"(plafond {MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS}), annoncés à chaque requête"
+            f"[budget] skill descriptions: {total} characters total "
+            f"(cap {MAX_SKILL_DESCRIPTIONS_TOTAL_CHARS}), announced on every request"
         )
 
     for agent in sorted(EXPECTED_AGENTS):
@@ -263,8 +264,8 @@ def check_budgets(r: Report, root: Path) -> None:
         ceiling = AGENT_BYTES_CEILINGS.get(agent, MAX_AGENT_BYTES)
         if size > ceiling:
             problems.append(
-                f"[budget] {path.relative_to(root)} : {size} octets (plafond {ceiling}) ; "
-                f"le corps d'un agent est renvoyé à chaque tour"
+                f"[budget] {path.relative_to(root)}: {size} bytes (cap {ceiling}); "
+                f"an agent's body is resent on every turn"
             )
 
     routing = root / ROUTING_DOC
@@ -272,18 +273,18 @@ def check_budgets(r: Report, root: Path) -> None:
         text = read(routing)
         size = len(text.encode("utf-8"))
         if size > MAX_ROUTING_BYTES:
-            problems.append(f"[budget] {ROUTING_DOC} : {size} octets (plafond {MAX_ROUTING_BYTES})")
+            problems.append(f"[budget] {ROUTING_DOC}: {size} bytes (cap {MAX_ROUTING_BYTES})")
         named = set(ANY_BACKTICKED.findall(text))
         for label, expected in (
             ("skill", EXPECTED_SKILLS),
             ("agent", EXPECTED_AGENTS),
-            ("commande", {f"/{c}" for c in EXPECTED_COMMANDS}),
+            ("command", {f"/{c}" for c in EXPECTED_COMMANDS}),
         ):
             for name in sorted(expected):
                 if name not in named and f"`{name}`" not in text:
-                    problems.append(f"[routage] {ROUTING_DOC} : {label} « {name} » absent")
+                    problems.append(f"[routing] {ROUTING_DOC}: {label} \"{name}\" missing")
 
-    r.check("budgets", problems, f"{total} caractères de descriptions de skills")
+    r.check("budgets", problems, f"{total} characters of skill descriptions")
 
 
 def check_structure(r: Report, root: Path) -> None:
@@ -300,45 +301,45 @@ def check_structure(r: Report, root: Path) -> None:
     for label, found, expected in (
         ("skill", skills, EXPECTED_SKILLS),
         ("agent", agents, EXPECTED_AGENTS),
-        ("commande", commands, EXPECTED_COMMANDS),
-        ("livre", books, EXPECTED_BOOKS),
+        ("command", commands, EXPECTED_COMMANDS),
+        ("book", books, EXPECTED_BOOKS),
     ):
         for missing in sorted(expected - found):
-            problems.append(f"[structure] {label} attendu mais absent : {missing}")
+            problems.append(f"[structure] expected {label} missing: {missing}")
         for extra in sorted(found - expected):
-            problems.append(f"[structure] {label} présent mais non prévu : {extra}")
+            problems.append(f"[structure] unexpected {label} present: {extra}")
 
     for skill in sorted(skills & EXPECTED_SKILLS):
         if not (root / SKILLS_ROOT / skill / "SKILL.md").is_file():
-            problems.append(f"[structure] {SKILLS_ROOT}/{skill}/SKILL.md manquant")
+            problems.append(f"[structure] {SKILLS_ROOT}/{skill}/SKILL.md missing")
 
     for skill in sorted(skills & IMPORTED_SKILLS):
         if not (root / SKILLS_ROOT / skill / "UPSTREAM.md").is_file():
             problems.append(
-                f"[structure] {SKILLS_ROOT}/{skill}/UPSTREAM.md manquant "
-                f"(provenance obligatoire pour un skill importé)"
+                f"[structure] {SKILLS_ROOT}/{skill}/UPSTREAM.md missing "
+                f"(provenance mandatory for an imported skill)"
             )
 
     for book in sorted(books & EXPECTED_BOOKS):
         index = root / DOCS_ROOT / book / "00-index.md"
         if not index.is_file():
-            problems.append(f"[structure] {DOCS_ROOT}/{book}/00-index.md manquant")
+            problems.append(f"[structure] {DOCS_ROOT}/{book}/00-index.md missing")
 
     r.check(
         "structure",
         problems,
-        f"{len(skills)} skills, {len(agents)} agents, {len(commands)} commandes, {len(books)} livres",
+        f"{len(skills)} skills, {len(agents)} agents, {len(commands)} commands, {len(books)} books",
     )
 
 
 def _frontmatter_of(path: Path, root: Path, problems: list[str]) -> dict[str, str] | None:
-    """Le frontmatter d'un fichier attendu ; son absence est signalée une fois."""
+    """The frontmatter of an expected file; its absence is reported once."""
     if not path.is_file():
         return None
     meta = frontmatter(path)
     if meta is None:
         problems.append(
-            f"[frontmatter] {path.relative_to(root)} : frontmatter absent ou non fermé"
+            f"[frontmatter] {path.relative_to(root)}: frontmatter missing or unclosed"
         )
     return meta
 
@@ -347,12 +348,12 @@ def check_frontmatter(r: Report, root: Path) -> None:
     problems: list[str] = []
 
     def reject_host_fields(path: Path, meta: dict[str, str]) -> None:
-        """La source est neutre : un champ d'hôte trahit une fuite de cible."""
+        """The source is neutral: a host field reveals a target leak."""
         for field in HOST_FIELDS:
             if field in meta:
                 problems.append(
-                    f"[frontmatter] {path.relative_to(root)} : champ d'hôte « {field} » "
-                    f"dans la source canonique"
+                    f"[frontmatter] {path.relative_to(root)}: host field \"{field}\" "
+                    f"in the canonical source"
                 )
 
     def load(path: Path) -> dict[str, str] | None:
@@ -364,7 +365,7 @@ def check_frontmatter(r: Report, root: Path) -> None:
     def check_description(path: Path, meta: dict[str, str], suffix: str = "") -> None:
         if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte{suffix}"
+                f"[frontmatter] {path.relative_to(root)}: description missing or too short{suffix}"
             )
 
     for skill in sorted(EXPECTED_SKILLS):
@@ -374,9 +375,9 @@ def check_frontmatter(r: Report, root: Path) -> None:
             continue
         if meta.get("name") != skill:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : name « {meta.get('name')} » != dossier « {skill} »"
+                f"[frontmatter] {path.relative_to(root)}: name \"{meta.get('name')}\" != folder \"{skill}\""
             )
-        check_description(path, meta, " pour déclencher le skill")
+        check_description(path, meta, " to trigger the skill")
 
     for agent in sorted(EXPECTED_AGENTS):
         path = root / AGENTS_ROOT / f"{agent}.md"
@@ -385,12 +386,12 @@ def check_frontmatter(r: Report, root: Path) -> None:
             continue
         if meta.get("mode") not in {"primary", "subagent", "all"}:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : mode « {meta.get('mode')} » invalide"
+                f"[frontmatter] {path.relative_to(root)}: invalid mode \"{meta.get('mode')}\""
             )
         access = meta.get("access")
         if access is not None and access not in VALID_ACCESS:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : access « {access} » inconnu"
+                f"[frontmatter] {path.relative_to(root)}: unknown access \"{access}\""
             )
         check_description(path, meta)
 
@@ -402,12 +403,12 @@ def check_frontmatter(r: Report, root: Path) -> None:
         agent = meta.get("agent")
         if agent is not None and agent not in EXPECTED_AGENTS:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : agent « {agent} » inconnu"
+                f"[frontmatter] {path.relative_to(root)}: unknown agent \"{agent}\""
             )
         isolation = meta.get("isolation")
         if isolation is not None and isolation not in VALID_ISOLATION:
             problems.append(
-                f"[frontmatter] {path.relative_to(root)} : isolation « {isolation} » inconnue"
+                f"[frontmatter] {path.relative_to(root)}: unknown isolation \"{isolation}\""
             )
         check_description(path, meta)
 
@@ -415,7 +416,7 @@ def check_frontmatter(r: Report, root: Path) -> None:
 
 
 def _is_external(target: str) -> bool:
-    """Une cible qui ne désigne pas un chemin local : URL, ancre, placeholder."""
+    """A target that does not designate a local path: URL, anchor, placeholder."""
     return target.startswith(("http://", "https://", "mailto:", "#")) or any(
         char in target for char in "<>…"
     )
@@ -424,7 +425,7 @@ def _is_external(target: str) -> bool:
 def _check_targets(
     base: Path, targets: list[str], where: Path, root: Path, problems: list[str]
 ) -> int:
-    """Vérifie des cibles de lien ; retourne le nombre de chemins qui résolvent."""
+    """Check link targets; return the number of paths that resolve."""
     resolved = 0
     for target in targets:
         if _is_external(target):
@@ -436,13 +437,13 @@ def _check_targets(
             resolved += 1
         else:
             problems.append(
-                f"[référence] {where.relative_to(root)} : « {target} » ne résout pas"
+                f"[reference] {where.relative_to(root)}: \"{target}\" does not resolve"
             )
     return resolved
 
 
 def source_files(root: Path) -> list[Path]:
-    """Tous les artefacts canoniques en Markdown : skills, agents, commandes."""
+    """All canonical Markdown artifacts: skills, agents, commands."""
     return sorted(
         path
         for folder in (SKILLS_ROOT, AGENTS_ROOT, COMMANDS_ROOT)
@@ -473,8 +474,8 @@ def check_doc_references(r: Report, root: Path) -> None:
         )
 
     for path in sorted((root / DOCS_ROOT).rglob("*.md")):
-        # Ces deux fichiers sont déjà lus ci-dessus : les relire doublerait
-        # chaque lien cassé dans le rapport.
+        # These two files are already read above: reading them again would
+        # double each broken link in the report.
         if path in {root / DOCS_ROOT / "skills-map.md", root / DOCS_ROOT / "README.md"}:
             continue
         text = read(path)
@@ -489,7 +490,7 @@ def check_doc_references(r: Report, root: Path) -> None:
             problems,
         )
 
-    r.check("références", problems, f"{resolved} chemins résolus")
+    r.check("references", problems, f"{resolved} paths resolved")
 
 
 def check_indexes(r: Report, root: Path) -> None:
@@ -505,12 +506,12 @@ def check_indexes(r: Report, root: Path) -> None:
         actual = {p.name for p in folder.glob("*.md") if p.name != "00-index.md"}
 
         for missing in sorted(listing - actual):
-            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md cite un fichier absent : {missing}")
+            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md cites a missing file: {missing}")
         for forgotten in sorted(actual - listing):
-            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md n'indexe pas : {forgotten}")
+            problems.append(f"[index] {DOCS_ROOT}/{book}/00-index.md does not index: {forgotten}")
         indexed += len(listing & actual)
 
-    r.check("index", problems, f"{indexed} fichiers documentés indexés")
+    r.check("index", problems, f"{indexed} documented files indexed")
 
 
 def check_pagination(r: Report, root: Path) -> int:
@@ -530,7 +531,7 @@ def check_pagination(r: Report, root: Path) -> int:
             declared = int(first or second)
             break
         if declared is None:
-            problems.append(f"[pagination] {DOCS_ROOT}/{book}/00-index.md : nombre de pages du PDF introuvable")
+            problems.append(f"[pagination] {DOCS_ROOT}/{book}/00-index.md: PDF page count not found")
             continue
 
         for path in sorted(folder.glob("*.md")):
@@ -539,10 +540,10 @@ def check_pagination(r: Report, root: Path) -> int:
                 total += 1
                 if page > declared:
                     problems.append(
-                        f"[pagination] {path.relative_to(root)} : p. {page} > {declared} pages déclarées"
+                        f"[pagination] {path.relative_to(root)}: p. {page} > {declared} declared pages"
                     )
 
-    r.check("pagination", problems, f"{total} citations dans les bornes déclarées")
+    r.check("pagination", problems, f"{total} citations within declared bounds")
     return total
 
 
@@ -556,21 +557,21 @@ def check_delegations(r: Report, root: Path) -> None:
             mentions += 1
             if token not in known:
                 problems.append(
-                    f"[délégation] {path.relative_to(root)} : « {token} » n'existe pas dans le kit"
+                    f"[delegation] {path.relative_to(root)}: \"{token}\" does not exist in the kit"
                 )
 
     for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS - IMPORTED_SKILLS):
         path = root / SKILLS_ROOT / skill / "SKILL.md"
-        if path.is_file() and "Référence complète" not in read(path):
+        if path.is_file() and "Full reference" not in read(path):
             problems.append(
-                f"[délégation] {path.relative_to(root)} : pas de ligne « Référence complète » vers les docs"
+                f"[delegation] {path.relative_to(root)}: no \"Full reference\" line to the docs"
             )
 
-    r.check("délégations", problems, f"{mentions} renvois entre skills et agents")
+    r.check("delegations", problems, f"{mentions} cross-references between skills and agents")
 
 
 def check_imported(r: Report, root: Path) -> None:
-    """Un skill importé déclare sa source et ne prétend pas être un digest du kit."""
+    """An imported skill declares its source and does not claim to be a kit digest."""
     problems: list[str] = []
     upstream_marker = "github.com/gethamster/skills"
 
@@ -581,28 +582,34 @@ def check_imported(r: Report, root: Path) -> None:
         text = read(path)
         if "UPSTREAM.md" not in text:
             problems.append(
-                f"[import] {path.relative_to(root)} : ne renvoie pas à UPSTREAM.md"
+                f"[import] {path.relative_to(root)}: does not point to UPSTREAM.md"
             )
         if upstream_marker not in text:
             problems.append(
-                f"[import] {path.relative_to(root)} : ne nomme pas la source amont"
+                f"[import] {path.relative_to(root)}: does not name the upstream source"
             )
         upstream = path.with_name("UPSTREAM.md")
         if upstream.is_file() and upstream_marker not in read(upstream):
             problems.append(
-                f"[import] {upstream.relative_to(root)} : ne nomme pas la source amont"
+                f"[import] {upstream.relative_to(root)}: does not name the upstream source"
             )
 
-    r.check("imports", problems, f"{len(IMPORTED_SKILLS)} skills importés tracés")
+    r.check("imports", problems, f"{len(IMPORTED_SKILLS)} imported skills tracked")
+
+
+def _first_present(lines: list[str], titles: str | tuple[str, ...]) -> str | None:
+    variants = (titles,) if isinstance(titles, str) else titles
+    return next((title for title in variants if title in lines), None)
 
 
 def readme_targets(text: str) -> set[str] | None:
-    """Les cibles que le README déclare sous « Cibles et build », ou None si la section manque."""
+    """The targets the README declares under "Targets and build", or None if the section is missing."""
     lines = text.splitlines()
-    if README_TARGETS not in lines:
+    title = _first_present(lines, README_TARGETS)
+    if title is None:
         return None
     section = []
-    for line in lines[lines.index(README_TARGETS) + 1 :]:
+    for line in lines[lines.index(title) + 1 :]:
         if line.startswith("## "):
             break
         section.append(line)
@@ -619,13 +626,13 @@ def readme_targets(text: str) -> set[str] | None:
 
 
 def check_targets(r: Report, root: Path) -> None:
-    """Chaque cible déclare où atterrissent les artefacts et quels champs elle lit."""
+    """Each target declares where artifacts land and which fields it reads."""
     problems: list[str] = []
     folder = root / TARGETS_ROOT
     manifests = sorted(folder.glob("*.json")) if folder.is_dir() else []
 
     if not manifests:
-        problems.append(f"[cibles] aucun manifeste dans {TARGETS_ROOT}/")
+        problems.append(f"[targets] no manifest in {TARGETS_ROOT}/")
 
     names: set[str] = set()
 
@@ -634,41 +641,41 @@ def check_targets(r: Report, root: Path) -> None:
         try:
             data = json.loads(read(path))
         except json.JSONDecodeError as error:
-            problems.append(f"[cibles] {where} : JSON invalide ({error})")
+            problems.append(f"[targets] {where}: invalid JSON ({error})")
             continue
         if not isinstance(data, dict):
-            problems.append(f"[cibles] {where} : un manifeste est un objet JSON")
+            problems.append(f"[targets] {where}: a manifest is a JSON object")
             continue
         for key in ("name", "paths", "frontmatter"):
             if key not in data:
-                problems.append(f"[cibles] {where} : clé « {key} » absente")
+                problems.append(f"[targets] {where}: key \"{key}\" missing")
         paths = data.get("paths", {})
         frontmatter = data.get("frontmatter", {})
         for kind in ("skills", "agents", "commands"):
             if kind not in paths:
-                problems.append(f"[cibles] {where} : chemin « {kind} » absent")
+                problems.append(f"[targets] {where}: path \"{kind}\" missing")
             elif "{name}" not in paths[kind]:
-                problems.append(f"[cibles] {where} : le chemin « {kind} » doit contenir {{name}}")
+                problems.append(f"[targets] {where}: path \"{kind}\" must contain {{name}}")
             if kind not in frontmatter:
-                problems.append(f"[cibles] {where} : frontmatter « {kind} » absent")
+                problems.append(f"[targets] {where}: frontmatter \"{kind}\" missing")
         if "docs" not in paths:
-            problems.append(f"[cibles] {where} : chemin « docs » absent")
+            problems.append(f"[targets] {where}: path \"docs\" missing")
         if "capabilities" in data:
             capabilities = data.get("capabilities")
             if not isinstance(capabilities, dict):
                 problems.append(
-                    f"[cibles] {where} : « capabilities » doit être un objet JSON"
+                    f"[targets] {where}: \"capabilities\" must be a JSON object"
                 )
             else:
                 for capability, agent in capabilities.items():
                     if not isinstance(capability, str) or not capability:
                         problems.append(
-                            f"[cibles] {where} : capacité invalide dans « capabilities »"
+                            f"[targets] {where}: invalid capability in \"capabilities\""
                         )
                     if agent is not None and not isinstance(agent, str):
                         problems.append(
-                            f"[cibles] {where} : « capabilities.{capability} » "
-                            "doit nommer un agent ou valoir null"
+                            f"[targets] {where}: \"capabilities.{capability}\" "
+                            "must name an agent or be null"
                         )
 
         name = data.get("name")
@@ -680,26 +687,28 @@ def check_targets(r: Report, root: Path) -> None:
     if declared is not None:
         for missing in sorted(names - declared):
             problems.append(
-                f"[cibles] README.md : cible « {missing} » absente du tableau « Cibles et build »"
+                f"[targets] README.md: target \"{missing}\" missing from the \"Targets and build\" table"
             )
         for extra in sorted(declared - names):
             problems.append(
-                f"[cibles] README.md : cible « {extra} » déclarée sans manifeste dans {TARGETS_ROOT}/"
+                f"[targets] README.md: target \"{extra}\" declared without a manifest in {TARGETS_ROOT}/"
             )
 
-    detail = f"{len(manifests)} manifeste(s) d'hôte"
+    detail = f"{len(manifests)} host manifest(s)"
     if declared is not None:
-        detail += f", {len(declared)} déclarée(s) au README"
-    r.check("cibles", problems, detail)
+        detail += f", {len(declared)} declared in the README"
+    r.check("targets", problems, detail)
 
 
 def readme_agent_skills(text: str) -> dict[str, set[str]]:
-    """Pour chaque agent, les skills que le tableau « Les agents » du README déclare."""
+    """For each agent, the skills declared by the README's "The agents" table."""
     lines = text.splitlines()
-    if README_AGENTS not in lines:
+    heading = _first_present(lines, README_AGENTS)
+    if heading is None:
         return {}
+    start = lines.index(heading) + 1
     section = []
-    for line in lines[lines.index(README_AGENTS) + 1 :]:
+    for line in lines[start:]:
         if line.startswith("## "):
             break
         section.append(line)
@@ -724,30 +733,31 @@ def readme_agent_skills(text: str) -> dict[str, set[str]]:
     return declared
 
 
-def without_section(text: str, title: str) -> str:
-    """Le texte sans la section `##` nommée ; les délégations ne comptent pas comme chargements."""
+def without_section(text: str, *titles: str) -> str:
+    """The text without the named `##` sections; delegations do not count as loads."""
+    skipped = {title.strip() for title in titles}
     kept: list[str] = []
     skipping = False
     for line in text.splitlines():
         if line.startswith("## "):
-            skipping = line.strip() == title
+            skipping = line.strip() in skipped
         if not skipping:
             kept.append(line)
     return "\n".join(kept)
 
 
 def check_graphs(r: Report, root: Path) -> None:
-    """Les blocs ```graph livrés par le kit restent conformes au format du harnais."""
+    """The ```graph blocks delivered by the kit still conform to the harness format."""
     problems: list[str] = []
     total = 0
     try:
         import graph_check
-    except ImportError:  # pragma: no cover — le vérificateur vit à côté
-        problems.append("[graphes] graph_check.py introuvable")
+    except ImportError:  # pragma: no cover — the checker lives alongside
+        problems.append("[graphs] graph_check.py not found")
     else:
         registry_paths = graph_check.default_graph_paths(root)
         registry, registry_problems = graph_check.load_registry(registry_paths)
-        problems.extend(f"[graphes] {problem}" for problem in registry_problems)
+        problems.extend(f"[graphs] {problem}" for problem in registry_problems)
         total = len(registry)
         known = {path.resolve() for path in registry_paths}
         paths = source_files(root) + [
@@ -760,13 +770,13 @@ def check_graphs(r: Report, root: Path) -> None:
             count, found = graph_check.check_file(path, registry)
             total += count
             problems.extend(
-                f"[graphes] {path.relative_to(root)} : {problem}" for problem in found
+                f"[graphs] {path.relative_to(root)}: {problem}" for problem in found
             )
-    r.check("graphes", problems, f"{total} bloc(s) graph conforme(s)")
+    r.check("graphs", problems, f"{total} compliant graph block(s)")
 
 
 def check_agent_skills(r: Report, root: Path) -> None:
-    """Un agent ne charge que des skills que le README déclare pour lui."""
+    """An agent only loads skills that the README declares for it."""
     problems: list[str] = []
     readme = root / "README.md"
     declared = readme_agent_skills(read(readme)) if readme.is_file() else {}
@@ -776,21 +786,22 @@ def check_agent_skills(r: Report, root: Path) -> None:
         path = root / AGENTS_ROOT / f"{agent}.md"
         if not path.is_file():
             continue
-        body = without_section(read(path), "## Passage de relais")
+        body = without_section(read(path), "## Passage de relais", "## Handoff")
         loaded = {token for token in ANY_BACKTICKED.findall(body) if token in EXPECTED_SKILLS}
         loaded_total += len(loaded)
         for skill in sorted(loaded - declared.get(agent, set())):
             problems.append(
-                f"[agents] {path.relative_to(root)} charge « {skill} » "
-                f"mais le README ne le déclare pas dans « Les agents »"
+                f"[agents] {path.relative_to(root)} loads \"{skill}\" "
+                f"but the README does not declare it in \"The agents\""
             )
 
-    r.check("agents", problems, f"{loaded_total} skills chargés par les agents, tous déclarés")
+    r.check("agents", problems, f"{loaded_total} skills loaded by agents, all declared")
 
 
-def section_after(lines: list[str], title: str) -> list[str] | None:
-    """Les lignes d'une section `##`, ou None si le titre est absent."""
-    if title not in lines:
+def section_after(lines: list[str], titles: str | tuple[str, ...]) -> list[str] | None:
+    """The lines of a `##` section, or None if the title is absent."""
+    title = _first_present(lines, titles)
+    if title is None:
         return None
     section: list[str] = []
     for line in lines[lines.index(title) + 1 :]:
@@ -801,11 +812,13 @@ def section_after(lines: list[str], title: str) -> list[str] | None:
 
 
 def check_skills_map(r: Report, root: Path) -> None:
-    """Chaque skill attendu possède sa ligne dans la carte, et chaque agent aussi."""
+    """Each expected skill has its row in the map, and so does each agent."""
     problems: list[str] = []
     path = root / DOCS_ROOT / "skills-map.md"
     text = read(path) if path.is_file() else ""
-    section = section_after(text.splitlines(), MAP_OWNERS)
+    lines = text.splitlines()
+    owners_title = _first_present(lines, MAP_OWNERS)
+    section = section_after(lines, owners_title) if owners_title else None
     if section is not None:
         listed = {
             token
@@ -816,10 +829,11 @@ def check_skills_map(r: Report, root: Path) -> None:
         }
         for missing in sorted(EXPECTED_SKILLS - listed):
             problems.append(
-                f"[carte] {DOCS_ROOT}/skills-map.md : « {missing} » absent de « Qui possède quoi »"
+                f"[map] {DOCS_ROOT}/skills-map.md: \"{missing}\" missing from \"{owners_title[3:]}\""
             )
 
-    agents_section = section_after(text.splitlines(), "## Agents fournis")
+    agents_title = _first_present(lines, MAP_AGENTS)
+    agents_section = section_after(lines, agents_title) if agents_title else None
     if agents_section is not None:
         listed_agents = {
             token
@@ -830,38 +844,38 @@ def check_skills_map(r: Report, root: Path) -> None:
         }
         for missing in sorted(EXPECTED_AGENTS - listed_agents):
             problems.append(
-                f"[carte] {DOCS_ROOT}/skills-map.md : « {missing} » absent de « Agents fournis »"
+                f"[map] {DOCS_ROOT}/skills-map.md: \"{missing}\" missing from \"{agents_title[3:]}\""
             )
 
     r.check(
-        "carte",
+        "map",
         problems,
-        f"{len(EXPECTED_SKILLS)} skills et {len(EXPECTED_AGENTS)} agents déclarés comme propriétaires",
+        f"{len(EXPECTED_SKILLS)} skills and {len(EXPECTED_AGENTS)} agents declared as owners",
     )
 
 
 def check_licence(r: Report, root: Path) -> None:
-    """Le kit dit sous quelles licences il se réutilise, et ce qu'il exclut."""
+    """The kit states under which licenses it can be reused, and what it excludes."""
     problems: list[str] = []
     mit = read(root / "LICENSE") if (root / "LICENSE").is_file() else ""
     docs = read(root / "LICENSE-docs") if (root / "LICENSE-docs").is_file() else ""
 
     if "MIT License" not in mit:
-        problems.append("[licence] LICENSE : texte MIT introuvable")
+        problems.append("[license] LICENSE: MIT text not found")
     if "CC BY-SA 4.0" not in docs:
-        problems.append("[licence] LICENSE-docs : CC BY-SA 4.0 absente")
+        problems.append("[license] LICENSE-docs: CC BY-SA 4.0 missing")
     if "digest" not in docs.lower():
-        problems.append("[licence] LICENSE-docs : les digests ne sont pas exclus")
+        problems.append("[license] LICENSE-docs: digests are not excluded")
 
     r.check(
-        "licence",
+        "license",
         problems,
-        "MIT pour le code, CC BY-SA 4.0 pour les textes, digests exclus",
+        "MIT for code, CC BY-SA 4.0 for texts, digests excluded",
     )
 
 
 def check_provenance(r: Report, root: Path) -> None:
-    """Le README déclare une source par livre du kit."""
+    """The README declares one source per book in the kit."""
     problems: list[str] = []
     readme = root / "README.md"
     section = section_after(read(readme).splitlines(), README_PROVENANCE) if readme.is_file() else None
@@ -869,18 +883,20 @@ def check_provenance(r: Report, root: Path) -> None:
         rows = [
             line
             for line in section
-            if line.startswith("|") and "---" not in line and not line.startswith("| Livre")
+            if line.startswith("|")
+            and "---" not in line
+            and not line.startswith(("| Livre", "| Book"))
         ]
         if len(rows) != len(EXPECTED_BOOKS):
             problems.append(
-                f"[provenance] README.md : {len(rows)} source(s) déclarée(s) "
-                f"pour {len(EXPECTED_BOOKS)} livres"
+                f"[provenance] README.md: {len(rows)} source(s) declared "
+                f"for {len(EXPECTED_BOOKS)} books"
             )
-    r.check("provenance", problems, f"{len(EXPECTED_BOOKS)} sources déclarées")
+    r.check("provenance", problems, f"{len(EXPECTED_BOOKS)} sources declared")
 
 
 def missing_required_paths(root: Path) -> list[str]:
-    """Les artefacts racine absents, sans leurs descendants déjà couverts."""
+    """Missing root artifacts, without their descendants already covered."""
     missing = [path for path in REQUIRED_PATHS if not (root / path).exists()]
     return [
         path
@@ -897,7 +913,7 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
     missing = missing_required_paths(root)
     total = 0
     if missing:
-        report.check("structure", [f"[structure] {path} absent" for path in missing], "kit incomplet")
+        report.check("structure", [f"[structure] {path} missing" for path in missing], "incomplete kit")
     else:
         check_structure(report, root)
         check_frontmatter(report, root)
@@ -918,20 +934,20 @@ def run(root: Path = ROOT, quiet: bool = False) -> int:
     lines += sum(len(read(p).splitlines()) for p in source_files(root))
 
     if report.failures:
-        print("\nProblèmes :")
+        print("\nProblems:")
         for failure in report.failures:
             print(f"  - {failure}")
-        print(f"\n{len(report.failures)} problème(s) — {total} citations, {lines} lignes vérifiées")
+        print(f"\n{len(report.failures)} problem(s) — {total} citations, {lines} lines checked")
         return 1
 
     if not quiet:
-        print(f"\nTout passe — {total} citations, {lines} lignes vérifiées")
+        print(f"\nAll checks passed — {total} citations, {lines} lines checked")
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Vérifie l'intégrité du kit.")
-    parser.add_argument("--quiet", action="store_true", help="n'affiche que les problèmes")
+    parser = argparse.ArgumentParser(description="Verify kit integrity.")
+    parser.add_argument("--quiet", action="store_true", help="only show problems")
     args = parser.parse_args()
     return run(quiet=args.quiet)
 

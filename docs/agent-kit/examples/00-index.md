@@ -1,24 +1,24 @@
-# Exemples travaillés
+# Worked examples
 
-Six artefacts remplis, sur le même fil produit : ramener de 6,2 à 3 jours ouvrés la clôture mensuelle d'un cabinet comptable.
+Six filled-in artifacts, on the same product thread: reducing the monthly closing of an accounting firm from 6.2 to 3 working days.
 
-| Exemple | Produit par | Ce qu'il montre |
+| Example | Produced by | What it shows |
 |---|---|---|
-| [Carte d'impact](01-impact-map.md) | `/impact-map` | un objectif mesuré, des acteurs nommés, une branche bloquante, une option non logicielle |
-| [US prête](02-user-story.md) | `/backlog`, puis `/refine-us` | des scénarios concrets, la séparation métier/technique, un verdict `PRÊTE` |
-| [Graphe d'orchestration](03-graph.md) | `/graph` | des portes exécutables, un arrêt observable, une suspension, une boucle bornée |
-| [Sous-graphe](04-subgraph.md) | `tdd-pair`, `loop-engineer` | un scénario appelé par un graphe parent, une porte par phase, une suspension |
-| [Scénario exécutable](05-executable-scenario.md) | `tdd-pair` | la US canonique, un test nommé, une projection Gherkin, le rapport `/verify-us` |
-| [Porte de frontière](06-boundary-gate.md) | `tdd-pair`, `design-gate` | un domaine qui importe l'ORM, la déclaration, quatre preuves qui échouent, le retour au cycle |
+| [Impact map](01-impact-map.md) | `/impact-map` | a measured objective, named actors, a blocking branch, a non-software option |
+| [Ready US](02-user-story.md) | `/backlog`, then `/refine-us` | concrete scenarios, business/technical separation, a `READY` verdict |
+| [Orchestration graph](03-graph.md) | `/graph` | executable gates, an observable stop, a suspension, a bounded loop |
+| [Subgraph](04-subgraph.md) | `tdd-pair`, `loop-engineer` | a scenario called by a parent graph, one gate per phase, a suspension |
+| [Executable scenario](05-executable-scenario.md) | `tdd-pair` | the canonical US, a named test, a Gherkin projection, the `/verify-us` report |
+| [Boundary gate](06-boundary-gate.md) | `tdd-pair`, `design-gate` | a domain that imports the ORM, the declaration, four failing proofs, the return to the cycle |
 
-**Ce sont des instances, pas des gabarits.** Le gabarit vit dans la commande qui produit l'artefact. Ces fichiers montrent à quoi ressemble une sortie acceptable — pas ce qu'il faut copier, et pas une règle de plus.
+**These are instances, not templates.** The template lives in the command that produces the artifact. These files show what an acceptable output looks like — not what to copy, and not one more rule.
 
-**Les noms, montants, dates et validations sont inventés.** La ligne « Le PO a validé » à `Oui` montre la forme d'une US prête ; dans un vrai projet, elle n'est écrite qu'après une validation réelle.
+**Names, amounts, dates and validations are invented.** The line "The PO has validated" set to `Yes` shows the shape of a ready US; in a real project, it is written only after a real validation.
 
-**Si un exemple contredit un skill, c'est le skill qui fait foi.** Un exemple ne prouve rien : il illustre.
+**If an example contradicts a skill, the skill prevails.** An example proves nothing: it illustrates.
 
-## Ce qu'ils ne montrent pas
+## What they do not show
 
-- **Aucun test réellement exécuté.** Les extraits de code et les sorties de runner montrent la forme de la liaison, pas une exécution produite par le kit.
-- **Aucun chiffre réel.** Les mesures de la carte d'impact servent à montrer l'échelle, le mètre et la contrainte, pas à être reprises.
-- **Aucune décision prise.** Chaque artefact se termine par ce qui reste à ratifier par le PO.
+- **No test actually run.** The code snippets and runner outputs show the shape of the link, not an execution produced by the kit.
+- **No real numbers.** The impact map measurements serve to show the scale, the meter and the constraint, not to be reused.
+- **No decision made.** Each artifact ends with what remains to be ratified by the PO.

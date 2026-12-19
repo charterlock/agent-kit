@@ -1,434 +1,434 @@
-# Chapitres 20 à 25 — La Clean Architecture (p. 185-218)
+# Chapters 20 to 25 — The Clean Architecture (p. 185-218)
 
-Tout le modèle tient sur une phrase, et cette phrase est une interdiction : le code des cercles intérieurs ne doit rien savoir des cercles extérieurs. Le reste — Entités, cas d'usage, adaptateurs, présentateurs, frontières partielles — n'est que l'application obstinée de cette règle, et l'inventaire de ce qu'elle coûte.
+The whole model holds in one sentence, and that sentence is a prohibition: the code of the inner circles must know nothing of the outer circles. The rest — Entities, use cases, adapters, presenters, partial boundaries — is only the obstinate application of this rule, and the inventory of what it costs.
 
-> « Source code dependencies must point only inward, toward higher-level policies. » (p. 197)
+> "Source code dependencies must point only inward, toward higher-level policies." (p. 197)
 
-Ce digest suit l'ordre du livre : définir les règles métier (ch. 20), exiger qu'elles crient leur usage (ch. 21), poser les cercles et la règle (ch. 22), rendre les frontières testables (ch. 23), les réaliser à moitié quand c'est rationnel (ch. 24), et reconnaître qu'elles sont partout (ch. 25).
+This digest follows the order of the book: define the business rules (ch. 20), require that they scream their use (ch. 21), lay down the circles and the rule (ch. 22), make the boundaries testable (ch. 23), implement them halfway when rational (ch. 24), and acknowledge that they are everywhere (ch. 25).
 
 ---
 
-## 1. Règles métier : Entités et cas d'usage (p. 185-190)
+## 1. Business rules: Entities and use cases (p. 185-190)
 
-### La définition stricte
+### The strict definition
 
-> « Strictly speaking, business rules are rules or procedures that make or save the business money. » (p. 185)
+> "Strictly speaking, business rules are rules or procedures that make or save the business money." (p. 185)
 
-La précision qui suit est plus exigeante encore : ces règles feraient ou économiseraient de l'argent **même sans ordinateur**, même exécutées à la main. Un taux d'intérêt de N % est une règle métier, que le calcul soit fait par un programme ou par un employé avec un boulier.
+The precision that follows is even more demanding: these rules would make or save money **even without a computer**, even executed by hand. An interest rate of N% is a business rule, whether the calculation is done by a program or by an employee with an abacus.
 
-On distingue alors :
+One then distinguishes:
 
-| Terme | Définition | Exemple |
+| Term | Definition | Example |
 |---|---|---|
-| **Critical Business Rules** | règles critiques pour l'entreprise, existant sans système | intérêt d'un prêt, inventaire |
-| **Critical Business Data** | données nécessaires à ces règles, existant sans système | solde, taux, échéancier |
-| **Entity** | objet qui réunit les deux dans un module unique et séparé | `Loan` |
+| **Critical Business Rules** | rules critical to the business, existing without a system | loan interest, inventory |
+| **Critical Business Data** | data needed by these rules, existing without a system | balance, rate, schedule |
+| **Entity** | object that gathers both in a single, separate module | `Loan` |
 
 ### ENTITIES
 
-Une Entité « embodies a small set of critical business rules operating on Critical Business Data » (p. 186). Elle contient les données ou y accède très facilement ; son interface est faite des fonctions qui implémentent les règles. L'exemple du livre : une classe `Loan` avec trois données critiques et trois règles à son interface.
+An Entity "embodies a small set of critical business rules operating on Critical Business Data" (p. 186). It contains the data or accesses them very easily; its interface is made of the functions implementing the rules. The book's example: a `Loan` class with three critical data and three rules at its interface.
 
-La propriété qui compte n'est pas l'élégance, c'est l'isolement : « This class stands alone as a representative of the business. » Elle est sans base de données, sans interface utilisateur, sans framework tiers ; elle pourrait servir l'entreprise dans n'importe quel système, quel que soit le mode de présentation ou de stockage.
+The property that matters is not elegance, it is isolation: "This class stands alone as a representative of the business." It has no database, no user interface, no third-party framework; it could serve the business in any system, whatever the mode of presentation or storage.
 
-> « The Entity is pure business and nothing else. » (p. 187)
+> "The Entity is pure business and nothing else." (p. 187)
 
-Deux précisions désamorcent deux contresens fréquents. D'abord, le mot « classe » ne doit pas inquiéter : aucune obligation d'utiliser un langage objet. Il suffit de lier données et règles critiques dans un module logiciel unique et séparé. Ensuite, « pure » ne veut pas dire « sans comportement » : l'Entité est précisément l'endroit où le comportement métier le plus général réside.
+Two precisions defuse two frequent misunderstandings. First, the word "class" should not worry: no obligation to use an object language. It is enough to bind critical data and rules in a single, separate software module. Second, "pure" does not mean "without behavior": the Entity is precisely where the most general business behavior resides.
 
 ### USE CASES
 
-Toutes les règles ne sont pas aussi pures. Certaines ne font gagner de l'argent qu'en définissant et contraignant le fonctionnement d'un système **automatisé** ; elles n'auraient aucun sens dans un environnement manuel (p. 187).
+Not all rules are that pure. Some make money only by defining and constraining the operation of an **automated** system; they would make no sense in a manual environment (p. 187).
 
-L'exemple est un parcours de prêt bancaire : la banque exige que les informations de contact soient saisies et validées, et que le score de crédit soit ≥ 500, avant d'atteindre l'écran d'estimation des mensualités. C'est un cas d'usage : la description d'une manière d'utiliser le système automatisé — entrées fournies, sorties rendues, étapes de traitement.
+The example is a bank loan journey: the bank requires that contact information be entered and validated, and that the credit score be ≥ 500, before reaching the monthly payment estimate screen. This is a use case: the description of a way of using the automated system — inputs provided, outputs returned, processing steps.
 
-| | Entité | Cas d'usage |
+| | Entity | Use case |
 |---|---|---|
-| Portée | entreprise, plusieurs applications | une seule application |
-| Nature des règles | Critical Business Rules | règles **spécifiques à l'application** |
-| Distance aux IO | la plus grande | plus proche des entrées-sorties |
-| Dépendance | ne connaît pas les cas d'usage | dépend des Entités |
+| Scope | enterprise, several applications | a single application |
+| Nature of rules | Critical Business Rules | rules **specific to the application** |
+| Distance from IO | the greatest | closer to input-output |
+| Dependency | does not know the use cases | depends on the Entities |
 | Page | 186-189 | 187-189 |
 
-Un cas d'usage ne décrit **pas** l'interface : il indique informellement les données qui entrent et sortent, rien de plus. Impossible, à sa lecture, de dire si l'application est web, client lourd, console ou pur service. « How the data gets in and out of the system is irrelevant to the use cases » (p. 188).
+A use case does **not** describe the interface: it informally indicates the data that enter and leave, nothing more. Impossible, on reading it, to tell whether the application is web, thick client, console or pure service. "How the data gets in and out of the system is irrelevant to the use cases" (p. 188).
 
-C'est un objet : des fonctions qui implémentent les règles applicatives, et des éléments de données — entrées, sorties, références aux Entités concernées. Et il **contrôle** les Entités sans que celles-ci le sachent :
+It is an object: functions that implement the application rules, and data elements — inputs, outputs, references to the Entities concerned. And it **controls** the Entities without them knowing:
 
-> « Use cases control the dance of the Entities. » (p. 188)
+> "Use cases control the dance of the Entities." (p. 188)
 
-La justification du niveau est celle du chapitre 19, appliquée : les cas d'usage sont spécifiques à une application, donc proches des IO ; les Entités sont des généralisations utilisables dans plusieurs applications, donc éloignées. D'où la flèche :
+The justification of the level is that of chapter 19, applied: use cases are specific to an application, hence close to IO; Entities are generalizations usable in several applications, hence far away. Hence the arrow:
 
-> « Use cases depend on Entities; Entities do not depend on use cases. » (p. 189)
+> "Use cases depend on Entities; Entities do not depend on use cases." (p. 189)
 
-C'est le DIP en action. Une Entité qui importerait un type de cas d'usage serait le signal d'une inversion ratée.
+This is DIP in action. An Entity that imported a use case type would be the signal of a failed inversion.
 
-### Modèles de requête et de réponse
+### Request and response models
 
-Un cas d'usage reçoit des données et en produit. Il ne doit avoir **aucune idée** du moyen de communication : surtout pas de HTML ni de SQL dans la classe de cas d'usage (p. 189).
+A use case receives data and produces some. It must have **no idea** of the means of communication: above all no HTML or SQL in the use case class (p. 189).
 
-La solution est un couple de structures simples : requête en entrée, réponse en sortie.
+The solution is a pair of simple structures: request on input, response on output.
 
-> « These data structures are not dependent on anything. » (p. 189)
+> "These data structures are not dependent on anything." (p. 189)
 
-Concrètement : pas d'héritage de `HttpRequest` ou `HttpResponse`, aucune connaissance du web, aucun attribut d'interface. Cette absence de dépendance est **critique** : si les modèles dépendent de quelque chose, tous les cas d'usage qui les utilisent en héritent indirectement.
+Concretely: no inheritance from `HttpRequest` or `HttpResponse`, no knowledge of the web, no interface attribute. This absence of dependency is **critical**: if the models depend on something, all the use cases that use them inherit it indirectly.
 
-La tentation à refuser explicitement : faire porter aux modèles des références aux Entités, sous prétexte qu'ils partagent beaucoup de données. Leurs buts diffèrent, leurs raisons de changer diffèrent ; les lier viole CCP et SRP. Le résultat annoncé est précis : « lots of tramp data, and lots of conditionals in your code » (p. 189).
+The temptation to refuse explicitly: making the models carry references to Entities, on the pretext that they share a lot of data. Their purposes differ, their reasons to change differ; binding them violates CCP and SRP. The announced result is precise: "lots of tramp data, and lots of conditionals in your code" (p. 189).
 
-Conclusion du chapitre : les règles métier sont la raison d'être du système, « the family jewels » (p. 189). Elles doivent rester pures, être le cœur autour duquel les autres préoccupations se branchent, et constituer le code le plus indépendant et le plus réutilisable du système.
+Conclusion of the chapter: business rules are the reason the system exists, "the family jewels" (p. 189). They must stay pure, be the core around which other concerns plug in, and constitute the most independent and reusable code of the system.
 
 ---
 
 ## 2. Screaming Architecture (p. 191-194)
 
-### Ce que crie le plan
+### What the plan screams
 
-Les plans d'une maison individuelle montrent une entrée, un hall, un salon, une salle à manger, une cuisine proche, un coin repas, une salle familiale. Aucun doute : l'architecture crie « HOME ». Les plans d'une bibliothèque montrent un grand hall, un comptoir de prêt, des salles de lecture, des salles de réunion, des galeries de rayonnages : elle crie « LIBRARY » (p. 191-192).
+The plans of a single-family house show an entrance, a hall, a living room, a dining room, a nearby kitchen, a breakfast nook, a family room. No doubt: the architecture screams "HOME". The plans of a library show a large hall, a lending desk, reading rooms, meeting rooms, stacks: it screams "LIBRARY" (p. 191-192).
 
-Question transposée, qui est le test le plus rapide de tout le livre : que crie l'architecture de votre application ? Quand on regarde le répertoire de premier niveau et le paquet le plus haut, lit-on « Health Care System », « Accounting System », « Inventory Management System » — ou « Rails », « Spring/Hibernate », « ASP » (p. 192) ?
+The transposed question is the fastest test in the whole book: what does the architecture of your application scream? When one looks at the top-level directory and the highest package, does one read "Health Care System", "Accounting System", "Inventory Management System" — or "Rails", "Spring/Hibernate", "ASP" (p. 192)?
 
-### Le thème
+### The theme
 
-Jacobson, dans *Object Oriented Software Engineering*, a pour sous-titre *A Use Case Driven Approach*. Sa thèse : les architectures logicielles sont des structures qui **soutiennent les cas d'usage** du système. Une maison crie ses usages ; une application doit crier les siens (p. 192).
+Jacobson, in *Object Oriented Software Engineering*, has the subtitle *A Use Case Driven Approach*. His thesis: software architectures are structures that **support the use cases** of the system. A house screams its uses; an application must scream its own (p. 192).
 
-D'où la conséquence, formulée comme une interdiction :
+Hence the consequence, formulated as a prohibition:
 
-> « Frameworks are tools to be used, not architectures to be conformed to. » (p. 192)
+> "Frameworks are tools to be used, not architectures to be conformed to." (p. 192)
 
-Et l'argument logique qui la rend difficile à contourner : si votre architecture est fondée sur un framework, elle ne peut pas être fondée sur vos cas d'usage. Les deux ne peuvent pas occuper la même place.
+And the logical argument that makes it hard to get around: if your architecture is based on a framework, it cannot be based on your use cases. The two cannot occupy the same place.
 
-### Le but
+### The goal
 
-Une bonne architecture est centrée sur les cas d'usage, ce qui permet de décrire les structures qui les soutiennent **sans s'engager** sur les frameworks, les outils, les environnements (p. 192). L'analogie de la maison est précise : le premier souci de l'architecte est que la maison soit habitable, pas qu'elle soit en briques. Il fait en sorte que le propriétaire choisisse le matériau de façade — briques, pierre, cèdre — plus tard, une fois les usages satisfaits.
+A good architecture is centered on use cases, which makes it possible to describe the structures that support them **without committing** to frameworks, tools or environments (p. 192). The house analogy is precise: the architect's first concern is that the house be habitable, not that it be made of brick. They arrange for the owner to choose the facade material — brick, stone, cedar — later, once the uses are satisfied.
 
-> « Frameworks are options to be left open. » (p. 192)
+> "Frameworks are options to be left open." (p. 192)
 
-Donc : ne pas décider Rails, Spring, Hibernate, Tomcat ou MySQL avant longtemps ; et rendre facile de changer d'avis. Une bonne architecture met les cas d'usage en avant et les découple des préoccupations périphériques.
+Therefore: do not decide on Rails, Spring, Hibernate, Tomcat or MySQL for a long time; and make it easy to change one's mind. A good architecture puts use cases forward and decouples them from peripheral concerns.
 
-### « Et le web ? »
+### "And the web?"
 
-Le web est-il une architecture ? Le fait d'être livré sur le web dicte-t-il la structure ? Non : « The web is a delivery mechanism—an IO device » (p. 193). C'est un détail, qui ne doit pas dominer la structure. La décision de livrer sur le web est elle-même **différable** ; l'architecture doit être aussi ignorante que possible du mode de livraison, et permettre console, web, client lourd ou service web sans changement fondamental.
+Is the web an architecture? Does being delivered on the web dictate the structure? No: "The web is a delivery mechanism—an IO device" (p. 193). It is a detail, which must not dominate the structure. The decision to deliver on the web is itself **deferrable**; the architecture must be as ignorant as possible of the delivery mode, and allow console, web, thick client or web service without fundamental change.
 
-### Les frameworks sont des outils, pas des modes de vie
+### Frameworks are tools, not lifestyles
 
-Le passage est un avertissement sociologique autant que technique. Les auteurs de frameworks croient profondément à leur framework ; leurs exemples sont écrits du point de vue d'un croyant, et les autres auteurs qui en parlent sont des disciples. Ils montrent « the way » et adoptent souvent une position totale : « all-encompassing, all-pervading, let-the-framework-do-everything » (p. 193).
+The passage is a sociological as much as a technical warning. Framework authors deeply believe in their framework; their examples are written from the point of view of a believer, and the other authors who speak of them are disciples. They show "the way" and often adopt a total position: "all-encompassing, all-pervading, let-the-framework-do-everything" (p. 193).
 
-« This is not the position you want to take. » Il faut regarder chaque framework d'un œil blasé, sceptique : oui, il peut aider, mais à quel coût ? Comment l'utiliser, et comment se **protéger** de lui ? Comment préserver l'accent mis sur les cas d'usage ? Il faut une stratégie qui empêche le framework de prendre l'architecture (p. 193).
+"This is not the position you want to take." One must look at each framework with a blasé, skeptical eye: yes, it may help, but at what cost? How to use it, and how to **protect** oneself from it? How to preserve the emphasis on use cases? A strategy is needed that prevents the framework from taking over the architecture (p. 193).
 
-### Architectures testables
+### Testable architectures
 
-Le critère de vérification est immédiat : si l'architecture est vraiment centrée sur les cas d'usage et si les frameworks sont tenus à distance, alors **tous** les cas d'usage doivent être testables unitairement sans aucun framework en place. Pas de serveur web à lancer, pas de base à connecter. Les Entités sont des objets ordinaires sans dépendance ; les objets de cas d'usage coordonnent les Entités ; l'ensemble est testable *in situ* (p. 193-194).
+The verification criterion is immediate: if the architecture is truly centered on use cases and if frameworks are kept at a distance, then **all** use cases must be unit-testable without any framework in place. No web server to start, no database to connect. Entities are ordinary objects without dependency; use case objects coordinate the Entities; the whole is testable *in situ* (p. 193-194).
 
-C'est le point où le chapitre 21 et le chapitre 23 se rejoignent : la testabilité n'est pas un bonus, c'est la preuve que la frontière existe.
+This is where chapter 21 and chapter 23 meet: testability is not a bonus, it is the proof that the boundary exists.
 
 ### Conclusion
 
-> L'architecture doit parler du système, pas des frameworks employés.
+> The architecture must talk about the system, not about the frameworks used.
 
-Si le système est un système de santé, un nouveau programmeur doit ouvrir le dépôt et penser : « Oh, this is a health care system. » Il doit pouvoir apprendre tous les cas d'usage sans savoir comment le système est livré. Le dialogue final du chapitre mérite d'être retenu comme critère de revue :
+If the system is a health care system, a new programmer must open the repository and think: "Oh, this is a health care system." They must be able to learn all the use cases without knowing how the system is delivered. The final dialogue of the chapter is worth keeping as a review criterion:
 
-- « We see some things that look like models—but where are the views and controllers? »
-- « Oh, those are details that needn't concern us at the moment. We'll decide about them later. » (p. 194)
+- "We see some things that look like models—but where are the views and controllers?"
+- "Oh, those are details that needn't concern us at the moment. We'll decide about them later." (p. 194)
 
 ---
 
 ## 3. THE CLEAN ARCHITECTURE (p. 195-201)
 
-### Une famille, un objectif
+### One family, one objective
 
-Le modèle intègre plusieurs traditions : l'architecture hexagonale (Ports and Adapters) d'Alistair Cockburn, adoptée par Steve Freeman et Nat Pryce ; DCI de James Coplien et Trygve Reenskaug ; BCE d'Ivar Jacobson (p. 195). Elles diffèrent dans le détail, pas dans l'objectif : la **séparation des préoccupations**, obtenue en découpant le logiciel en couches, avec au moins une couche pour les règles métier et une pour les interfaces.
+The model integrates several traditions: Alistair Cockburn's hexagonal architecture (Ports and Adapters), adopted by Steve Freeman and Nat Pryce; DCI by James Coplien and Trygve Reenskaug; BCE by Ivar Jacobson (p. 195). They differ in detail, not in objective: the **separation of concerns**, obtained by breaking the software into layers, with at least one layer for business rules and one for interfaces.
 
-Cinq propriétés en découlent (p. 196) :
+Five properties follow (p. 196):
 
-| Propriété | Formulation du livre |
+| Property | Book's formulation |
 |---|---|
-| Indépendant des frameworks | l'architecture ne dépend pas de l'existence d'une bibliothèque ; les frameworks restent des outils |
-| Testable | les règles métier se testent sans UI, base, serveur web ni aucun élément externe |
-| Indépendant de l'UI | une UI web remplaçable par une console, sans toucher aux règles |
-| Indépendant de la base | Oracle ou SQL Server remplaçables par Mongo, BigTable, CouchDB |
-| Indépendant de toute agence externe | les règles ne savent rien des interfaces vers le monde extérieur |
+| Independent of frameworks | the architecture does not depend on the existence of a library; frameworks remain tools |
+| Testable | business rules are tested without UI, database, web server or any external element |
+| Independent of the UI | a web UI replaceable by a console, without touching the rules |
+| Independent of the database | Oracle or SQL Server replaceable by Mongo, BigTable, CouchDB |
+| Independent of any external agency | the rules know nothing of the interfaces to the outside world |
 
-### Les cercles
+### The circles
 
-Les cercles concentriques représentent des zones de logiciel : plus on va vers l'intérieur, plus le niveau est élevé. « The outer circles are mechanisms. The inner circles are policies » (p. 197).
+The concentric circles represent zones of software: the further inward, the higher the level. "The outer circles are mechanisms. The inner circles are policies" (p. 197).
 
-| Cercle | Contenu | Ce qui a le droit d'y entrer | Page |
+| Circle | Content | What is allowed to enter it | Page |
 |---|---|---|---|
-| **Entities** | Critical Business Rules d'entreprise ; objets les plus généraux, les moins susceptibles de changer | rien d'extérieur : ni navigation, ni sécurité, ni type de framework | 197 |
-| **Use Cases** | règles métier spécifiques à l'application ; orchestration du flux vers les Entités | Entités, modèles de requête/réponse, ports de sortie définis par le cas d'usage | 197-198 |
-| **Interface Adapters** | presenters, vues, contrôleurs, conversion de données, SQL | interfaces des cas d'usage, view models, structures de données ; le SQL y reste confiné | 198 |
-| **Frameworks & Drivers** | base, framework web, outils ; code de colle | rien n'est imposé vers l'intérieur : cette couche est faite pour être remplacée | 198 |
+| **Entities** | enterprise Critical Business Rules; the most general objects, least likely to change | nothing external: no navigation, no security, no framework type | 197 |
+| **Use Cases** | application-specific business rules; orchestration of the flow toward Entities | Entities, request/response models, output ports defined by the use case | 197-198 |
+| **Interface Adapters** | presenters, views, controllers, data conversion, SQL | use case interfaces, view models, data structures; SQL remains confined there | 198 |
+| **Frameworks & Drivers** | database, web framework, tools; glue code | nothing is imposed inward: this layer is meant to be replaced | 198 |
 
-Détail des cercles :
+Details of the circles:
 
-- **Entités.** Elles encapsulent les règles critiques **à l'échelle de l'entreprise**. Objet avec méthodes, ou ensemble de structures et de fonctions : peu importe, tant qu'elles servent plusieurs applications. Dans une application unique, ce sont les objets métier les plus généraux. Elles changent le moins quand l'extérieur change : une modification de navigation ou de sécurité ne doit pas les atteindre (p. 197).
-- **Cas d'usage.** Ils contiennent les règles **applicatives**, orchestrent le flux de données depuis et vers les Entités, et dirigent celles-ci pour atteindre le but du cas d'usage. On n'attend pas que ce cercle soit affecté par la base, l'UI ou les frameworks ; on attend en revanche qu'il change quand le **fonctionnement** de l'application change (p. 197-198).
-- **Adaptateurs d'interface.** Ils convertissent du format commode pour les cas d'usage et les Entités vers le format commode pour l'agence extérieure. Le MVC d'une GUI est **entièrement** ici : presenters, vues, contrôleurs. Les modèles sont des structures de données passées du contrôleur au cas d'usage, puis du cas d'usage au presenter et à la vue. Aucun code intérieur ne connaît la base ; si elle est SQL, **tout** le SQL est confiné à cette couche (p. 198).
-- **Frameworks et drivers.** On n'y écrit guère que de la colle vers le cercle suivant. « The web is a detail. The database is a detail. We keep these things on the outside where they can do little harm » (p. 198).
+- **Entities.** They encapsulate the critical rules **at the enterprise scale**. Object with methods, or set of structures and functions: it does not matter, as long as they serve several applications. In a single application, they are the most general business objects. They change the least when the outside changes: a modification of navigation or security must not reach them (p. 197).
+- **Use cases.** They contain the **application** rules, orchestrate the flow of data to and from the Entities, and direct the Entities to achieve the goal of the use case. This circle is not expected to be affected by the database, the UI or frameworks; it is expected, however, to change when the **operation** of the application changes (p. 197-198).
+- **Interface adapters.** They convert from a format convenient for use cases and Entities to a format convenient for the external agency. The MVC of a GUI is **entirely** here: presenters, views, controllers. The models are data structures passed from the controller to the use case, then from the use case to the presenter and the view. No inner code knows the database; if it is SQL, **all** the SQL is confined to this layer (p. 198).
+- **Frameworks and drivers.** Hardly anything is written there except glue toward the next circle. "The web is a detail. The database is a detail. We keep these things on the outside where they can do little harm" (p. 198).
 
-### La règle
+### The rule
 
-La règle qui fait fonctionner l'architecture est énoncée en une phrase, et elle est la contrainte de tout le modèle :
+The rule that makes the architecture work is stated in one sentence, and it is the constraint of the whole model:
 
-> « Source code dependencies must point only inward, toward higher-level policies. » (p. 197)
+> "Source code dependencies must point only inward, toward higher-level policies." (p. 197)
 
-> « Nothing in an inner circle can know anything at all about something in an outer circle. » (p. 197)
+> "Nothing in an inner circle can know anything at all about something in an outer circle." (p. 197)
 
-La formulation est d'une sévérité qu'il faut mesurer : le **nom** d'une chose déclarée à l'extérieur ne doit pas être **mentionné** à l'intérieur — fonctions, classes, variables, n'importe quelle entité logicielle nommée. Et les formats de données déclarés à l'extérieur ne doivent pas être utilisés à l'intérieur, surtout s'ils sont générés par un framework extérieur. Rien d'extérieur ne doit impacter l'intérieur.
+The formulation is severe to a degree one must appreciate: the **name** of something declared outside must not be **mentioned** inside — functions, classes, variables, any named software entity. And data formats declared outside must not be used inside, especially if they are generated by an external framework. Nothing external must impact the inside.
 
-### Seulement quatre cercles ?
+### Only four circles?
 
-Non. Les cercles sont **schématiques** : on peut en avoir besoin de plus, et aucune règle n'impose d'en avoir exactement quatre. Mais la règle de dépendance s'applique toujours : « the Dependency Rule always applies. Source code dependencies always point inward » (p. 199). Plus on avance vers l'intérieur, plus le niveau d'abstraction et de politique monte ; le cercle extérieur est fait de détails concrets de bas niveau, le cercle intérieur est le plus général et le plus haut.
+No. The circles are **schematic**: more may be needed, and no rule requires exactly four. But the dependency rule always applies: "the Dependency Rule always applies. Source code dependencies always point inward" (p. 199). The further inward one goes, the higher the level of abstraction and policy; the outer circle is made of low-level concrete details, the inner circle is the most general and the highest.
 
-### Traverser une frontière
+### Crossing a boundary
 
-Le scénario de la figure 22.1 est celui d'un contrôleur et d'un presenter qui communiquent avec les cas d'usage du cercle suivant. Le **flux de contrôle** commence dans le contrôleur, traverse le cas d'usage, et finit dans le presenter. Les **dépendances de code** pointent toutes vers l'intérieur, vers les cas d'usage.
+The scenario of figure 22.1 is that of a controller and a presenter communicating with the use cases of the next circle. The **flow of control** starts in the controller, crosses the use case, and ends in the presenter. The **code dependencies** all point inward, toward the use cases.
 
-La contradiction n'est qu'apparente ; on la résout par le DIP : on arrange interfaces et héritages pour que les dépendances de code s'opposent au flux de contrôle aux bons endroits (p. 199). Cas concret : le cas d'usage doit appeler le presenter, mais l'appel direct violerait la règle. Le cas d'usage appelle donc une interface qu'il possède — le *use case output port*, dans le cercle intérieur — et le presenter, à l'extérieur, l'implémente.
+The contradiction is only apparent; it is resolved by DIP: interfaces and inheritance are arranged so that code dependencies oppose the flow of control at the right places (p. 199). Concrete case: the use case must call the presenter, but the direct call would violate the rule. The use case therefore calls an interface it owns — the *use case output port*, in the inner circle — and the presenter, outside, implements it.
 
-> On exploite le polymorphisme dynamique pour créer des dépendances de code qui vont contre le flux de contrôle, quel que soit le sens de ce flux.
+> Dynamic polymorphism is used to create code dependencies that go against the flow of control, regardless of the direction of that flow.
 
-### Quelles données traversent
+### Which data cross
 
-Des structures simples : structs, DTO, arguments de fonction, hashmap, objet quelconque — l'important est qu'elles soient **isolées et simples** (p. 199). Ce qu'on ne fait pas : passer des objets Entité ou des lignes de base. Un framework de base renvoie volontiers une « row structure » ; la faire entrer viole la règle, puisqu'elle force un cercle intérieur à connaître un cercle extérieur.
+Simple structures: structs, DTOs, function arguments, hashmap, any object — what matters is that they be **isolated and simple** (p. 199). What one does not do: pass Entity objects or database rows. A database framework readily returns a "row structure"; letting it in violates the rule, since it forces an inner circle to know an outer circle.
 
-> « when we pass data across a boundary, it is always in the form that is most convenient for the inner circle » (p. 200)
+> "when we pass data across a boundary, it is always in the form that is most convenient for the inner circle" (p. 200)
 
-### Le scénario typique
+### The typical scenario
 
-Le déroulé d'un système Java web avec base (p. 200-201) :
+The flow of a Java web system with a database (p. 200-201):
 
-1. le serveur web recueille les données et les remet au `Controller` ;
-2. le `Controller` les emballe dans un POJO et le passe par `InputBoundary` au `UseCaseInteractor` ;
-3. l'interactor interprète les données, contrôle la danse des `Entities`, et utilise `DataAccessInterface` pour charger en mémoire ce dont elles ont besoin ;
-4. il rassemble les données des Entités et construit `OutputData`, autre POJO ;
-5. `OutputData` passe par `OutputBoundary` au `Presenter` ;
-6. le presenter le réemballe en `ViewModel` : chaînes déjà formatées, booléens pour les boutons grisés, noms de menus et de champs ;
-7. la `View` n'a presque plus rien à faire : recopier le ViewModel dans la page HTML.
+1. the web server collects the data and hands them to the `Controller`;
+2. the `Controller` packs them into a POJO and passes it through `InputBoundary` to the `UseCaseInteractor`;
+3. the interactor interprets the data, controls the dance of the `Entities`, and uses `DataAccessInterface` to load into memory what they need;
+4. it gathers the data from the Entities and builds `OutputData`, another POJO;
+5. `OutputData` passes through `OutputBoundary` to the `Presenter`;
+6. the presenter repacks it into a `ViewModel`: already formatted strings, booleans for grayed-out buttons, menu and field names;
+7. the `View` has almost nothing left to do: copy the ViewModel into the HTML page.
 
-Toutes les dépendances traversent les frontières vers l'intérieur. Et la conclusion est modeste : se conformer à ces règles n'est pas difficile, et cela rend le système intrinsèquement testable ; quand la base ou le framework web devient obsolète, on le remplace « with a minimum of fuss » (p. 201).
+All dependencies cross boundaries inward. And the conclusion is modest: conforming to these rules is not difficult, and it makes the system intrinsically testable; when the database or the web framework becomes obsolete, it is replaced "with a minimum of fuss" (p. 201).
 
-### Tableau de la Dependency Rule
+### Table of the Dependency Rule
 
-| Ce qui est permis | Ce qui est interdit | Exemple concret | Page |
+| What is allowed | What is forbidden | Concrete example | Page |
 |---|---|---|---|
-| Nommer une interface **définie** dans le cercle intérieur, et l'implémenter dehors | Nommer directement une classe, fonction ou variable extérieure | le cas d'usage appelle `OutputBoundary` ; le `Presenter` l'implémente | 197, 199 |
-| Faire traverser des structures de données simples | Faire traverser des objets Entité ou des lignes de base | la « row structure » renvoyée par un framework de base | 199-200 |
-| Inverser la dépendance pour opposer le flux de contrôle | Appeler directement le presenter depuis le cas d'usage | `Presenter` nommé dans le code de l'interactor | 199 |
-| Utiliser des modèles de requête/réponse autonomes | Dériver ces modèles de types de framework | un modèle héritant de `HttpRequest` / `HttpResponse` | 189, 197 |
-| Confiner le SQL aux adaptateurs d'interface | Écrire du SQL dans les cas d'usage | une requête dans l'interactor | 198 |
-| Employer des formats déclarés à l'intérieur | Employer un format généré par un framework extérieur | un DTO d'ORM utilisé dans le cercle des cas d'usage | 197 |
+| Naming an interface **defined** in the inner circle, and implementing it outside | Directly naming an external class, function or variable | the use case calls `OutputBoundary`; the `Presenter` implements it | 197, 199 |
+| Passing simple data structures across | Passing Entity objects or database rows across | the "row structure" returned by a database framework | 199-200 |
+| Inverting the dependency to oppose the flow of control | Calling the presenter directly from the use case | `Presenter` named in the interactor's code | 199 |
+| Using self-contained request/response models | Deriving these models from framework types | a model inheriting from `HttpRequest` / `HttpResponse` | 189, 197 |
+| Confining SQL to interface adapters | Writing SQL in use cases | a query in the interactor | 198 |
+| Using formats declared inside | Using a format generated by an external framework | an ORM DTO used in the use case circle | 197 |
 
 ---
 
-## 4. Presenters et Humble Objects (p. 202-205)
+## 4. Presenters and Humble Objects (p. 202-205)
 
-### Le pattern
+### The pattern
 
-Les presenters sont une forme du **Humble Object**, un pattern né pour aider les testeurs unitaires à séparer les comportements difficiles à tester de ceux qui sont faciles (p. 202). L'idée tient en une phrase : couper le comportement en deux modules. L'un est **humble** ; il contient les comportements difficiles à tester, réduits à leur plus simple expression. L'autre contient tout ce qui a été retiré de l'humble et qui, lui, est testable.
+Presenters are a form of the **Humble Object**, a pattern born to help unit testers separate behaviors that are hard to test from those that are easy (p. 202). The idea fits in one sentence: split the behavior into two modules. One is **humble**; it contains the hard-to-test behaviors, reduced to their simplest expression. The other contains everything removed from the humble one and which, for its part, is testable.
 
-L'exemple fondateur est la GUI : difficile à tester unitairement, parce qu'il faudrait voir l'écran et vérifier que les bons éléments y sont. Pourtant, l'essentiel du comportement d'une GUI est facile à tester. D'où la séparation en `Presenter` et `View` (p. 203).
+The founding example is the GUI: hard to unit-test, because one would have to see the screen and check that the right elements are on it. Yet most of a GUI's behavior is easy to test. Hence the separation into `Presenter` and `View` (p. 203).
 
-### Presenter et vue
+### Presenter and view
 
-> « The View is the humble object that is hard to test. » (p. 203)
+> "The View is the humble object that is hard to test." (p. 203)
 
-La `View` déplace les données vers la GUI, elle ne les traite pas. Le `Presenter`, lui, reçoit les données de l'application et les met en forme pour que la vue n'ait plus qu'à les afficher. Le catalogue des transformations est volontairement prosaïque, et c'est ce qui le rend convaincant :
+The `View` moves data to the GUI, it does not process them. The `Presenter`, for its part, receives the data from the application and formats them so that the view has nothing left to do but display them. The catalog of transformations is deliberately prosaic, and that is what makes it convincing:
 
-| Donnée applicative | Ce que fait le presenter | Ce que reçoit la vue |
+| Application data | What the presenter does | What the view receives |
 |---|---|---|
-| `Date` | formatage en chaîne adaptée | une `String` |
-| `Currency` | décimales et symboles monétaires | une `String` |
-| valeur négative | position d'un booléen | un drapeau « rouge » |
-| bouton, menu, radio, case à cocher, champ | nom + état | `String` et `Boolean` dans le ViewModel |
-| tableau de nombres | formatage de chaque cellule | tableau de chaînes formatées |
+| `Date` | formatting into a suitable string | a `String` |
+| `Currency` | decimals and currency symbols | a `String` |
+| negative value | position of a boolean | a "red" flag |
+| button, menu, radio, checkbox, field | name + state | `String` and `Boolean` in the ViewModel |
+| array of numbers | formatting of each cell | array of formatted strings |
 
-Tout ce qui apparaît à l'écran et que l'application contrôle est représenté dans le ViewModel par une chaîne, un booléen ou un enum. Il ne reste à la vue que le chargement. « Thus the View is humble » (p. 203).
+Everything that appears on screen and is controlled by the application is represented in the ViewModel by a string, a boolean or an enum. All that remains for the view is loading. "Thus the View is humble" (p. 203).
 
-### Testabilité et architecture
+### Testability and architecture
 
-La testabilité est depuis longtemps reconnue comme un attribut des bonnes architectures. Le Humble Object en est un exemple privilégié, parce que la séparation entre testable et non testable **définit souvent une frontière architecturale** : la frontière Presenter/View en est une, il y en a beaucoup d'autres (p. 204).
+Testability has long been recognized as an attribute of good architectures. The Humble Object is a privileged example, because the separation between testable and non-testable **often defines an architectural boundary**: the Presenter/View boundary is one, there are many others (p. 204).
 
 ### Database gateways
 
-Entre les interactors de cas d'usage et la base se trouvent les **gateways**. Ce sont des interfaces polymorphes qui exposent une méthode par opération CRUD possible (p. 204). L'exemple donné est délibérément métier : `getLastNamesOfUsersWhoLoggedInAfter(Date)` renvoie une liste de noms. La méthode dit le besoin, pas la requête.
+Between the use case interactors and the database are the **gateways**. They are polymorphic interfaces exposing one method per possible CRUD operation (p. 204). The example given is deliberately business-oriented: `getLastNamesOfUsersWhoLoggedInAfter(Date)` returns a list of names. The method states the need, not the query.
 
-Le montage est le suivant :
+The setup is as follows:
 
-- pas de SQL dans la couche des cas d'usage ;
-- des interfaces de gateway avec les bonnes méthodes ;
-- des implémentations dans la couche base — **ce sont elles, l'objet humble** : elles se contentent d'utiliser SQL ou l'interface de la base ;
-- les interactors, eux, ne sont pas humbles — ils encapsulent les règles applicatives — mais ils sont **testables**, parce qu'on peut remplacer les gateways par des stubs et des doubles de test.
+- no SQL in the use case layer;
+- gateway interfaces with the right methods;
+- implementations in the database layer — **these are the humble object**: they are content to use SQL or the database interface;
+- the interactors, for their part, are not humble — they encapsulate the application rules — but they are **testable**, because the gateways can be replaced by stubs and test doubles.
 
 ### Data mappers
 
-La question posée est celle de la couche d'accueil des ORM comme Hibernate. La réponse commence par une provocation argumentée :
+The question asked is that of the home layer for ORMs such as Hibernate. The answer starts with an argued provocation:
 
-> « There is no such thing as an object relational mapper (ORM). » (p. 204)
+> "There is no such thing as an object relational mapper (ORM)." (p. 204)
 
-Raison : les objets ne sont pas des structures de données, du moins pas du point de vue de leurs utilisateurs. Les données sont privées ; l'utilisateur ne voit que les méthodes publiques. « From the user's point of view, an object is simply a set of operations. » Une structure de données, à l'inverse, est un ensemble de variables publiques sans comportement implicite. Les ORM devraient donc s'appeler **data mappers** : ils chargent des données de tables relationnelles dans des structures de données (p. 204-205).
+Reason: objects are not data structures, at least not from the point of view of their users. Data are private; the user sees only the public methods. "From the user's point of view, an object is simply a set of operations." A data structure, conversely, is a set of public variables without implicit behavior. ORMs should therefore be called **data mappers**: they load data from relational tables into data structures (p. 204-205).
 
-Où les placer ? Dans la couche base. Ils forment une autre frontière de type Humble Object, entre les interfaces de gateway et la base elle-même.
+Where to place them? In the database layer. They form another Humble Object-type boundary, between the gateway interfaces and the database itself.
 
 ### Service listeners
 
-Le pattern s'applique aussi aux services. En sortie, l'application charge des structures simples, les passe à la frontière, et des modules les mettent en forme et les envoient. En entrée, les **service listeners** reçoivent les données de l'interface de service, les mettent en forme en une structure simple utilisable par l'application, et la structure traverse la frontière (p. 205).
+The pattern also applies to services. On output, the application loads simple structures, passes them to the boundary, and modules format and send them. On input, **service listeners** receive the data from the service interface, format them into a simple structure usable by the application, and the structure crosses the boundary (p. 205).
 
-### Tableau du Humble Object
+### Table of the Humble Object
 
-| Composant | Partie humble | Partie testable | Page |
+| Component | Humble part | Testable part | Page |
 |---|---|---|---|
-| Écran | `View` : déplace le ViewModel vers l'écran, sans traitement | `Presenter` : formatage, chaînes, booléens, noms | 203 |
-| Accès aux données | implémentation de la gateway : SQL | interactor + interface de gateway remplaçable par un double | 204 |
-| Persistance objet | ORM / data mapper : chargement des lignes | interface de gateway, règles applicatives | 204-205 |
-| Entrée de service | service listener : réception et mise en forme depuis le service | structures de données de l'application | 205 |
-| Sortie de service | module d'émission : formatage et envoi | structures simples côté application | 205 |
+| Screen | `View`: moves the ViewModel to the screen, without processing | `Presenter`: formatting, strings, booleans, names | 203 |
+| Data access | gateway implementation: SQL | interactor + gateway interface replaceable by a double | 204 |
+| Object persistence | ORM / data mapper: loading rows | gateway interface, application rules | 204-205 |
+| Service input | service listener: reception and formatting from the service | application data structures | 205 |
+| Service output | sending module: formatting and sending | simple structures on the application side | 205 |
 
-Conclusion : à chaque frontière architecturale, le Humble Object rôde. La communication implique presque toujours une structure de données simple, et la frontière sépare fréquemment le difficile-à-tester du facile-à-tester. Son usage aux frontières « vastly increases the testability of the entire system » (p. 205).
+Conclusion: at every architectural boundary, the Humble Object lurks. Communication almost always involves a simple data structure, and the boundary frequently separates the hard-to-test from the easy-to-test. Its use at boundaries "vastly increases the testability of the entire system" (p. 205).
 
 ---
 
-## 5. Frontières partielles (p. 206-209)
+## 5. Partial boundaries (p. 206-209)
 
-### Le coût, et le pari
+### The cost, and the bet
 
-Une frontière complète est chère : interfaces `Boundary` réciproques, structures de données d'entrée et de sortie, toute la gestion de dépendances pour rendre les deux côtés compilables et déployables indépendamment. Et elle est chère à **maintenir** (p. 206).
+A complete boundary is expensive: reciprocal `Boundary` interfaces, input and output data structures, all the dependency management to make both sides independently compilable and deployable. And it is expensive to **maintain** (p. 206).
 
-Un bon architecte peut juger le coût trop élevé tout en voulant **garder la place** pour la frontière future. Martin nomme le conflit : la communauté agile désapprouve cette conception anticipée au nom de YAGNI — « You Aren't Going to Need It ». La réplique est honnête et faible : « Yeah, but I might » (p. 206-207). D'où trois façons d'implémenter une frontière **partielle**.
+A good architect may judge the cost too high while wanting to **keep the place** for the future boundary. Martin names the conflict: the agile community disapproves of this anticipated design in the name of YAGNI — "You Aren't Going to Need It". The reply is honest and weak: "Yeah, but I might" (p. 206-207). Hence three ways to implement a **partial** boundary.
 
-### Sauter la dernière étape
+### Skipping the last step
 
-On fait tout le travail d'une frontière complète — interfaces réciproques, structures d'entrée/sortie, conception préparatoire — puis on compile et déploie le tout comme **un seul composant** (p. 207).
+One does all the work of a complete boundary — reciprocal interfaces, input/output structures, preparatory design — then compiles and deploys everything as **a single component** (p. 207).
 
-| Ce que la frontière partielle garde | Ce qu'elle évite |
+| What the partial boundary keeps | What it avoids |
 |---|---|
-| les interfaces, les structures, la conception | l'administration de plusieurs composants |
-| la possibilité de séparer plus tard | suivi de versions, gestion des releases |
+| interfaces, structures, design | administration of several components |
+| the possibility of separating later | version tracking, release management |
 
-Ce n'est pas un détail : « That difference should not be taken lightly. » Ce fut la stratégie initiale de FitNesse : le composant serveur web était conçu séparable du wiki et des tests, pour permettre d'autres applications web, sans imposer deux téléchargements — la règle « download and go », un seul jar (p. 207).
+This is not a detail: "That difference should not be taken lightly." It was the initial strategy of FitNesse: the web server component was designed separable from the wiki and the tests, to allow other web applications, without imposing two downloads — the "download and go" rule, a single jar (p. 207).
 
-Le récit donne aussi **le danger** : comme il devint clair qu'un composant web séparé ne servirait jamais, la séparation s'est affaiblie ; des dépendances ont traversé la ligne dans le mauvais sens ; aujourd'hui, reséparer serait une corvée (p. 207). Une frontière partielle non entretenue se dégrade.
+The story also gives **the danger**: as it became clear that a separate web component would never serve, the separation weakened; dependencies crossed the line in the wrong direction; today, separating again would be a chore (p. 207). An unmaintained partial boundary degrades.
 
-### Frontières unidimensionnelles
+### One-dimensional boundaries
 
-La frontière complète entretient l'isolation **dans les deux sens**, ce qui coûte cher à mettre en place et à maintenir. Une structure plus simple réserve la place : le **Strategy** classique. Une interface `ServiceBoundary` est utilisée par les clients et implémentée par les `ServiceImpl` (p. 207-208).
+The complete boundary maintains isolation **in both directions**, which is expensive to set up and maintain. A simpler structure reserves the place: the classic **Strategy**. A `ServiceBoundary` interface is used by clients and implemented by `ServiceImpl` (p. 207-208).
 
-Le mérite : l'inversion de dépendance nécessaire est en place, le `Client` est isolé de l'implémentation. La faiblesse : sans interfaces réciproques, **rien** n'empêche un retour de dépendance — le « nasty dotted arrow » du schéma. Seule la diligence et la discipline des développeurs et architectes tiennent la ligne (p. 208).
+The merit: the necessary dependency inversion is in place, the `Client` is isolated from the implementation. The weakness: without reciprocal interfaces, **nothing** prevents a dependency from coming back — the "nasty dotted arrow" of the diagram. Only the diligence and discipline of developers and architects hold the line (p. 208).
 
-### Façades
+### Facades
 
-Plus simple encore : la façade sacrifie même l'inversion de dépendance. Une classe `Facade` liste les services comme méthodes et délègue aux classes que le client n'est pas censé atteindre (p. 208).
+Even simpler: the facade sacrifices even dependency inversion. A `Facade` class lists services as methods and delegates to classes the client is not supposed to reach (p. 208).
 
-Deux coûts sont explicitement signalés : le client a une dépendance **transitive** sur toutes les classes de service ; en langage statique, un changement de code dans un `Service` force la recompilation du `Client`. Et les retours de dépendance sont faciles à créer avec cette structure (p. 209).
+Two costs are explicitly pointed out: the client has a **transitive** dependency on all the service classes; in a static language, a code change in a `Service` forces recompilation of the `Client`. And dependency returns are easy to create with this structure (p. 209).
 
 ### Conclusion
 
-Trois exemples, pas un catalogue : il en existe beaucoup d'autres. Chacun a ses coûts et bénéfices, chacun est approprié dans certains contextes comme **placeholder** d'une frontière complète, chacun peut se dégrader si la frontière ne se matérialise jamais (p. 209). Et la décision est explicitement du ressort de l'architecte : où une frontière pourrait un jour exister, et faut-il l'implémenter entièrement ou partiellement.
+Three examples, not a catalog: many others exist. Each has its costs and benefits, each is appropriate in certain contexts as a **placeholder** for a complete boundary, each can degrade if the boundary never materializes (p. 209). And the decision is explicitly the architect's: where a boundary could one day exist, and whether to implement it fully or partially.
 
 ---
 
-## 6. Couches et frontières (p. 210-218)
+## 6. Layers and boundaries (p. 210-218)
 
-### Le modèle à trois composants ne suffit pas
+### The three-component model is not enough
 
-UI, règles métier, base : c'est suffisant pour les systèmes simples, insuffisant pour la plupart (p. 210). Le chapitre le démontre sur un jeu trivial, *Hunt the Wumpus* (1972) : commandes `GO EAST`, `SHOOT WEST` ; le joueur chasse un Wumpus dans des cavernes, évite pièges et fosses ; le texte restitue ce qu'il voit, sent, entend.
+UI, business rules, database: that is enough for simple systems, insufficient for most (p. 210). The chapter demonstrates it on a trivial game, *Hunt the Wumpus* (1972): commands `GO EAST`, `SHOOT WEST`; the player hunts a Wumpus in caves, avoids traps and pits; the text renders what they see, smell, hear.
 
-Hypothèse 1 : garder l'UI texte mais la découpler des règles, pour localiser le jeu. Les règles exposent une API indépendante de la langue ; l'UI traduit. Bien géré, n'importe quel nombre d'UI réutilisent les mêmes règles, qui ignorent la langue (p. 211).
+Hypothesis 1: keep the text UI but decouple it from the rules, to localize the game. The rules expose a language-independent API; the UI translates. Handled well, any number of UIs reuse the same rules, which are unaware of language (p. 211).
 
-Hypothèse 2 : l'état du jeu persiste — flash, cloud, RAM. Les règles ne doivent pas connaître les détails ; une API de stockage, dépendances dirigées selon la Dependency Rule (p. 211-212).
+Hypothesis 2: the game state persists — flash, cloud, RAM. The rules must not know the details; a storage API, dependencies directed according to the Dependency Rule (p. 211-212).
 
-### « Clean architecture ? »
+### "Clean architecture?"
 
-On pourrait appliquer la Clean Architecture telle quelle : cas d'usage, frontières, entités, structures de données. La question pertinente est ailleurs : **a-t-on trouvé toutes les frontières significatives** (p. 212) ?
+One could apply the Clean Architecture as is: use cases, boundaries, entities, data structures. The relevant question is elsewhere: **have all the significant boundaries been found** (p. 212)?
 
-Non. La langue n'est qu'un axe de changement de l'UI ; le **mécanisme** de communication en est un autre — fenêtre shell, SMS, application de messagerie. Il y a donc une frontière potentielle entre langue et mécanisme de livraison : une API qui isole l'une de l'autre.
+No. Language is only one axis of change of the UI; the **mechanism** of communication is another — shell window, SMS, messaging application. There is therefore a potential boundary between language and delivery mechanism: an API that isolates one from the other.
 
-La figure 25.3 devient complexe, mais sans surprise (p. 212-213). Les contours pointillés marquent des composants abstraits qui définissent une API implémentée au-dessus ou en dessous :
+Figure 25.3 becomes complex, but without surprise (p. 212-213). Dotted outlines mark abstract components that define an API implemented above or below:
 
-- `Language API` est implémentée par `English` et `Spanish` ;
-- `GameRules` parle à `Language` par une API que **`GameRules` définit** et que `Language` implémente ;
-- `Language` parle à `TextDelivery` par une API que **`Language` définit** et que `TextDelivery` implémente ;
-- à l'intérieur de chaque composant, on trouve des interfaces `Boundary` polymorphes dans les deux sens.
+- `Language API` is implemented by `English` and `Spanish`;
+- `GameRules` talks to `Language` through an API that **`GameRules` defines** and `Language` implements;
+- `Language` talks to `TextDelivery` through an API that **`Language` defines** and `TextDelivery` implements;
+- inside each component are polymorphic `Boundary` interfaces in both directions.
 
-> « The API is defined and owned by the user, rather than by the implementer. » (p. 213)
+> "The API is defined and owned by the user, rather than by the implementer." (p. 213)
 
-C'est la formulation la plus nette du principe d'inversion dans tout le livre. La figure simplifiée ne garde que les composants d'API, avec toutes les flèches vers le haut : `GameRules` en tête, parce qu'il contient les politiques de plus haut niveau (p. 214).
+This is the clearest formulation of the inversion principle in the whole book. The simplified figure keeps only the API components, with all arrows pointing upward: `GameRules` at the top, because it contains the highest-level policies (p. 214).
 
-### Les flux
+### The flows
 
-L'information entre par `TextDelivery`, en bas à gauche, monte par `Language` qui la traduit en commandes pour `GameRules` ; celui-ci traite et envoie les données vers `DataStorage`, en bas à droite ; puis il renvoie la sortie vers `Language`, qui la retraduit, et `TextDelivery` la délivre (p. 214).
+Information enters through `TextDelivery`, at bottom left, rises through `Language`, which translates it into commands for `GameRules`; the latter processes it and sends data to `DataStorage`, at bottom right; then it returns the output to `Language`, which retranslates it, and `TextDelivery` delivers it (p. 214).
 
-La structure divise ainsi le flux en **deux ruisseaux** : à gauche la communication avec l'utilisateur, à droite la persistance. Les deux se rejoignent au sommet, dans `GameRules`, processeur ultime. Page-Jones aurait appelé ce composant le **Central Transform** (p. 214, note 3).
+The structure thus divides the flow into **two streams**: on the left, communication with the user; on the right, persistence. Both meet at the top, in `GameRules`, the ultimate processor. Page-Jones would have called this component the **Central Transform** (p. 214, note 3).
 
-### Croiser les flux
+### Crossing flows
 
-Y a-t-il toujours deux ruisseaux ? Non. Une version multijoueur en réseau ajoute un composant `Network`, et le flux se divise en **trois** ruisseaux, tous contrôlés par `GameRules` (p. 214-215). Plus le système se complexifie, plus la structure se divise.
+Are there always two streams? No. A networked multiplayer version adds a `Network` component, and the flow divides into **three** streams, all controlled by `GameRules` (p. 214-215). The more the system becomes complex, the more the structure divides.
 
-### Diviser les flux
+### Dividing flows
 
-Les ruisseaux ne se rejoignent pas forcément dans un seul composant. À l'intérieur de `GameRules` :
+Streams do not necessarily meet in a single component. Inside `GameRules`:
 
-| Niveau | Politique | Exemples |
+| Level | Policy | Examples |
 |---|---|---|
-| Plus bas | mécanique de la carte | connexions des cavernes, objets présents, déplacement, événements |
-| Plus haut | état du joueur | santé, coût ou bénéfice d'un événement, victoire ou défaite |
+| Lower | map mechanics | cave connections, objects present, movement, events |
+| Higher | player state | health, cost or benefit of an event, victory or defeat |
 
-La mécanique déclare des événements (`FoundFood`, `FellInPit`) à la politique supérieure, qui gère l'état du joueur et finit par décider s'il gagne ou perd (p. 215).
+The mechanics declare events (`FoundFood`, `FellInPit`) to the higher policy, which manages the player state and ultimately decides whether they win or lose (p. 215).
 
-Faut-il une frontière entre `MoveManagement` et `PlayerManagement` ? Le test est opérationnel : imaginons un massivement multijoueur, avec `MoveManagement` local sur la machine du joueur et `PlayerManagement` sur un serveur offrant une API de micro-service à tous les `MoveManagement` connectés. Dans ce cas, « a full-fledged architectural boundary exists » (p. 216). La frontière n'est pas dans le concept ; elle est dans le déploiement.
+Should there be a boundary between `MoveManagement` and `PlayerManagement`? The test is operational: imagine a massively multiplayer version, with `MoveManagement` local on the player's machine and `PlayerManagement` on a server offering a microservice API to all connected `MoveManagement` instances. In that case, "a full-fledged architectural boundary exists" (p. 216). The boundary is not in the concept; it is in the deployment.
 
-### Conclusion : voir l'avenir, puis surveiller
+### Conclusion: seeing the future, then watching
 
-Pourquoi cet exemple absurde, un programme qui tiendrait en 200 lignes de Kornshell ? Pour montrer que « architectural boundaries exist everywhere » (p. 217), que l'architecte doit reconnaître celles qui sont nécessaires, et que les frontières pleinement implémentées sont chères — mais que les frontières ignorées sont très chères à ajouter plus tard, **même** avec des tests complets et de la discipline de refactoring.
+Why this absurd example, a program that would fit in 200 lines of Kornshell? To show that "architectural boundaries exist everywhere" (p. 217), that the architect must recognize those that are necessary, and that fully implemented boundaries are expensive — but that ignored boundaries are very expensive to add later, **even** with complete tests and refactoring discipline.
 
-Le conflit YAGNI est assumé sans être résolu par une formule. D'un côté, ne pas anticiper l'abstraction : « over-engineering is often much worse than under-engineering ». De l'autre, le coût d'ajout tardif peut être très élevé.
+The YAGNI conflict is acknowledged without being resolved by a formula. On one hand, do not anticipate abstraction: "over-engineering is often much worse than under-engineering". On the other, the cost of late addition can be very high.
 
-> « O Software Architect, you must see the future. You must guess—intelligently. » (p. 217)
+> "O Software Architect, you must see the future. You must guess—intelligently." (p. 217)
 
-Et surtout, ce n'est pas une décision unique en début de projet. On **regarde** : on note où des frontières pourraient être requises, on guette le premier signe de friction dû à leur absence, on pèse le coût d'implémentation contre le coût d'ignorance, et on révise fréquemment. Le but est de placer la frontière au **point d'inflexion** où l'implémenter devient moins cher que l'ignorer.
+And above all, this is not a single decision at the start of a project. One **watches**: one notes where boundaries might be required, watches for the first sign of friction due to their absence, weighs the cost of implementation against the cost of ignorance, and revises frequently. The goal is to place the boundary at the **inflection point** where implementing it becomes cheaper than ignoring it.
 
-> « It takes a watchful eye. » (p. 218)
+> "It takes a watchful eye." (p. 218)
 
 ---
 
-## Signaux d'alerte
+## Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Une Entité importe un type de framework, de base ou d'UI | Elle n'est plus « pure business » ; la dépendance est inversée à l'envers | 187, 197 |
-| Un cas d'usage contient du SQL ou du HTML | Les modèles de requête/réponse ne sont pas indépendants | 189 |
-| Les modèles de requête/réponse référencent des Entités | Violation de CCP et SRP ; *tramp data* et conditions en cascade | 189 |
-| Le répertoire de tête s'appelle `controllers`, `models`, `views` | L'architecture crie le framework, pas le domaine | 192 |
-| Le framework impose la structure des paquets | L'architecture ne peut plus être fondée sur les cas d'usage | 192 |
-| Les tests exigent un serveur web ou une base | La frontière n'existe pas ; l'architecture n'est pas testable | 193-194 |
-| Un nom de classe extérieure apparaît dans le cercle intérieur | Violation littérale de la Dependency Rule | 197 |
-| Une ligne de base ou un DTO d'ORM traverse vers l'intérieur | Le format extérieur contraint le cercle intérieur | 197, 199-200 |
-| Le cas d'usage appelle directement le presenter | L'inversion n'est pas faite ; il manque un port de sortie | 199 |
-| La vue formate des dates, des montants, des libellés | Elle n'est plus humble ; le presenter a été court-circuité | 203 |
-| Un interactor contient SQL au lieu d'appeler une gateway | La couche base fuit dans les cas d'usage | 204 |
-| Un « ORM » est présenté comme un mappeur d'objets | « There is no such thing as an object relational mapper » ; ce sont des data mappers | 204 |
-| Une frontière partielle n'est plus surveillée | Les dépendances traversent dans le mauvais sens ; reséparer devient une corvée | 207-208 |
-| Le client recompile à chaque changement d'un service | Façade : dépendance transitive, pas d'inversion | 209 |
-| On ajoute une frontière après coup, en urgence | Très coûteux, même avec tests et refactoring | 217 |
-| On implémente toutes les frontières « au cas où » | Sur-ingénierie ; souvent pire que sous-ingénierie | 217 |
+| An Entity imports a framework, database or UI type | It is no longer "pure business"; the dependency is inverted the wrong way | 187, 197 |
+| A use case contains SQL or HTML | The request/response models are not independent | 189 |
+| The request/response models reference Entities | Violation of CCP and SRP; *tramp data* and cascading conditionals | 189 |
+| The top directory is called `controllers`, `models`, `views` | The architecture screams the framework, not the domain | 192 |
+| The framework imposes the package structure | The architecture can no longer be based on use cases | 192 |
+| Tests require a web server or a database | The boundary does not exist; the architecture is not testable | 193-194 |
+| An external class name appears in the inner circle | Literal violation of the Dependency Rule | 197 |
+| A database row or ORM DTO crosses inward | The external format constrains the inner circle | 197, 199-200 |
+| The use case calls the presenter directly | The inversion is not done; an output port is missing | 199 |
+| The view formats dates, amounts, labels | It is no longer humble; the presenter has been bypassed | 203 |
+| An interactor contains SQL instead of calling a gateway | The database layer leaks into use cases | 204 |
+| An "ORM" is presented as an object mapper | "There is no such thing as an object relational mapper"; they are data mappers | 204 |
+| A partial boundary is no longer monitored | Dependencies cross in the wrong direction; separating again becomes a chore | 207-208 |
+| The client recompiles on every change to a service | Facade: transitive dependency, no inversion | 209 |
+| A boundary is added after the fact, in an emergency | Very expensive, even with tests and refactoring | 217 |
+| Every boundary is implemented "just in case" | Over-engineering; often worse than under-engineering | 217 |
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Mélanger règles critiques et règles applicatives** : l'Entité est « pure business and nothing else » (p. 187).
-- **Faire connaître les cas d'usage aux Entités** : la dépendance va des cas d'usage vers les Entités, jamais l'inverse (p. 189).
-- **Laisser un cas d'usage connaître HTML, SQL ou le web** (p. 189).
-- **Faire dépendre les modèles de requête/réponse d'un type de framework** : « not dependent on anything » (p. 189).
-- **Fonder l'architecture sur un framework** : il est outil, pas mode de vie (p. 192).
-- **Traiter le web comme une architecture** : c'est un mécanisme de livraison, un dispositif d'IO (p. 193).
-- **Nommer, dans un cercle intérieur, quoi que ce soit d'un cercle extérieur** — fonctions, classes, variables, formats de données (p. 197).
-- **Faire traverser des objets Entité ou des lignes de base** vers l'intérieur (p. 199-200).
-- **Laisser du SQL en dehors des adaptateurs d'interface** (p. 198).
-- **Laisser la vue traiter les données** : elle déplace, elle ne formate pas (p. 203).
-- **Croire qu'un ORM mappe des objets** : il mappe des données vers des structures (p. 204).
-- **Ajouter une frontière au dernier moment sans l'avoir préparée**, ou l'implémenter partout par anticipation : les deux coûtent cher (p. 217).
+- **Mixing critical rules and application rules**: the Entity is "pure business and nothing else" (p. 187).
+- **Making Entities know the use cases**: the dependency goes from use cases to Entities, never the reverse (p. 189).
+- **Letting a use case know HTML, SQL or the web** (p. 189).
+- **Making request/response models depend on a framework type**: "not dependent on anything" (p. 189).
+- **Basing the architecture on a framework**: it is a tool, not a lifestyle (p. 192).
+- **Treating the web as an architecture**: it is a delivery mechanism, an IO device (p. 193).
+- **Naming, in an inner circle, anything from an outer circle** — functions, classes, variables, data formats (p. 197).
+- **Passing Entity objects or database rows** inward (p. 199-200).
+- **Leaving SQL outside interface adapters** (p. 198).
+- **Letting the view process data**: it moves, it does not format (p. 203).
+- **Believing that an ORM maps objects**: it maps data to structures (p. 204).
+- **Adding a boundary at the last moment without preparing it**, or implementing it everywhere in anticipation: both are expensive (p. 217).
 
-## Note sur les figures
+## Note on figures
 
-Les figures de ces chapitres (20.1 à 25.7) sont des **images** dans le fichier source ; elles ne sont pas décrites au-delà de ce que le texte en dit : 20.1 l'Entité `Loan` en UML, 20.2 un cas d'usage, 22.1 les cercles, 22.2 le scénario typique, 24.1 Strategy, 24.2 Façade, 25.1 à 25.7 la progression de Hunt the Wumpus.
+The figures in these chapters (20.1 to 25.7) are **images** in the source file; they are not described beyond what the text says about them: 20.1 the `Loan` Entity in UML, 20.2 a use case, 22.1 the circles, 22.2 the typical scenario, 24.1 Strategy, 24.2 Facade, 25.1 to 25.7 the progression of Hunt the Wumpus.
 
-Deux précisions de vocabulaire, souvent source d'erreur :
+Two vocabulary precisions, often a source of error:
 
-- « use case » au chapitre 20 désigne **l'objet** qui porte les règles applicatives, pas la description textuelle du besoin. Le livre emploie le même mot pour les deux ; c'est le contexte qui tranche.
-- « boundary » au chapitre 24 désigne l'**interface** `Boundary` (le contrat), pas la ligne conceptuelle du chapitre 17. Une frontière complète a des interfaces `Boundary` réciproques ; une façade n'en a aucune.
+- "use case" in chapter 20 designates the **object** that carries the application rules, not the textual description of the need. The book uses the same word for both; context decides.
+- "boundary" in chapter 24 designates the `Boundary` **interface** (the contract), not the conceptual line of chapter 17. A complete boundary has reciprocal `Boundary` interfaces; a facade has none.

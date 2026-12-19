@@ -1,120 +1,120 @@
 ---
-description: Prépare un projet à tdd-pair — détecte la commande de test, le dossier des tests et les couches, écrit le bloc ## Exécution de docs/us/00-index.md et une déclaration de frontières candidate. Détecte, n'invente rien, ne lance rien.
+description: Prepares a project for tdd-pair — detects the test command, the tests folder and the layers, writes the ## Execution block of docs/us/00-index.md and a candidate boundary declaration. Detects, invents nothing, runs nothing.
 ---
 
-Périmètre : $ARGUMENTS
+Scope: $ARGUMENTS
 
-Le périmètre est la racine du code à préparer (le dépôt, ou un paquet d'un monorepo). S'il est vide, prends la racine du projet ; si elle contient plusieurs suites de tests sans lien évident, pose **une** question pour choisir le paquet, puis arrête-toi.
+The scope is the root of the code to prepare (the repository, or one package in a monorepo). If it is empty, take the project root; if it contains several test suites without an obvious connection, ask **one** question to choose the package, then stop.
 
-Tu fais une seule chose : que `tdd-pair`, `design-gate` et `/verify-us` trouvent ce qu'ils cherchent, au lieu de le demander au premier pas. Tu **détectes**, tu ne **choisis** pas : ni framework, ni outil de frontière, ni couche. Tu ne lances ni les tests ni le système, et tu n'installes rien.
+You do one thing only: make sure `tdd-pair`, `design-gate` and `/verify-us` find what they are looking for, instead of asking for it at the first step. You **detect**, you do not **choose**: no framework, no boundary tool, no layer. You run neither the tests nor the system, and you install nothing.
 
-Charge `clean-architecture` seulement pour la déclaration de frontières. Les gabarits viennent de `docs/agent-kit/scenarios-executables.md` (§3, bloc `## Exécution`) et de `docs/agent-kit/boundaries.md` (§2, déclaration) : tu les remplis, tu n'y ajoutes aucune règle.
+Load `clean-architecture` only for the boundary declaration. The templates come from `docs/agent-kit/scenarios-executables.md` (§3, `## Execution` block) and `docs/agent-kit/boundaries.md` (§2, declaration): you fill them in, you add no rule to them.
 
-## Étapes
+## Steps
 
-1. **Lire l'existant.** `docs/us/00-index.md` et `docs/architecture/boundaries.md`, s'ils existent. Un champ déjà rempli ne se réécrit jamais ; un fichier existant ne s'écrase jamais : tu ne complètes que les champs vides ou en placeholder, et tu le dis.
-2. **Détecter la convention d'exécution.** Manifestes et configuration du projet (`package.json`, `pyproject.toml`, `pytest.ini`, `tox.ini`, `Makefile`, `go.mod`, `pom.xml`, `build.gradle`, `Cargo.toml`, `composer.json`, `*.csproj`…) : commande de test, dossier des tests, présence d'un runner de features (`behave`, `cucumber`, `pytest-bdd`, `SpecFlow`). Chaque valeur trouvée porte sa source `fichier:ligne`. Rien de trouvé : `à fournir`.
-3. **Détecter les candidats de frontière.** Dossiers de code dont le nom évoque une couche (`domain`, `application`, `ports`, `adapters`, `infrastructure`…), outil de frontière déjà configuré (`.importlinter`, `.dependency-cruiser.js`, `deptrac.yaml`, `.go-arch-lint.yml`, règles ArchUnit, NetArchTest), dossier de tests du cœur distinct des autres. Un nom de dossier est une **hypothèse**, pas une preuve de couche.
-4. **Poser les questions bloquantes en un seul appel** à l'outil `question`, seulement pour ce qui manque et empêche d'écrire : la suite à retenir s'il y en a plusieurs, la commande de test si aucune n'a été trouvée. Jamais une question dont la réponse est dans un fichier.
-5. **Écrire** les deux fichiers (gabarits ci-dessous), sous les règles de l'étape 1.
-6. **Rendre le rapport.**
+1. **Read what exists.** `docs/us/00-index.md` and `docs/architecture/boundaries.md`, if they exist. A field already filled is never rewritten; an existing file is never overwritten: you only complete empty or placeholder fields, and you say so.
+2. **Detect the execution convention.** Project manifests and configuration (`package.json`, `pyproject.toml`, `pytest.ini`, `tox.ini`, `Makefile`, `go.mod`, `pom.xml`, `build.gradle`, `Cargo.toml`, `composer.json`, `*.csproj`…): test command, tests folder, presence of a features runner (`behave`, `cucumber`, `pytest-bdd`, `SpecFlow`). Each value found carries its source `file:line`. Nothing found: `to be provided`.
+3. **Detect boundary candidates.** Code folders whose name evokes a layer (`domain`, `application`, `ports`, `adapters`, `infrastructure`…), a boundary tool already configured (`.importlinter`, `.dependency-cruiser.js`, `deptrac.yaml`, `.go-arch-lint.yml`, ArchUnit rules, NetArchTest), a tests folder for the core distinct from the others. A folder name is an **assumption**, not proof of a layer.
+4. **Ask the blocking questions in a single call** to the `question` tool, only for what is missing and prevents writing: the suite to retain if there are several, the test command if none was found. Never a question whose answer is in a file.
+5. **Write** the two files (templates below), under the rules of step 1.
+6. **Produce the report.**
 
-## Gabarit — bloc d'exécution
+## Template — execution block
 
-Dans `docs/us/00-index.md`. Si l'index n'existe pas, crée-le avec un titre `# Index des US`, une ligne disant que `/backlog` ajoutera le tableau des US autour de ce bloc, puis le bloc. Si l'index existe sans le bloc, ajoute-le à la fin.
+In `docs/us/00-index.md`. If the index does not exist, create it with a `# US Index` title, a line saying that `/backlog` will add the US table around this block, then the block. If the index exists without the block, add it at the end.
 
 ```text
-## Exécution
+## Execution
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Commande de test | `<commande>` ou `à fournir` |
-| Dossier des tests | `<chemin>` ou `à fournir` |
-| Liaison par défaut | `test-nommé` |
-| Dossier des features | `<chemin>` (seulement si un runner de features est déjà configuré) |
-| Runner des features | `<commande>` (idem) |
-| Filtre par scénario | `<gabarit>` si le runner est identifié et que son filtre figure dans `scenarios-executables.md`, sinon `à fournir` |
+| Test command | `<command>` or `to be provided` |
+| Tests folder | `<path>` or `to be provided` |
+| Default link | `named-test` |
+| Features folder | `<path>` (only if a features runner is already configured) |
+| Features runner | `<command>` (same) |
+| Per-scenario filter | `<template>` if the runner is identified and its filter appears in `scenarios-executables.md`, otherwise `to be provided` |
 ```
 
-`test-nommé` est la liaison par défaut du kit ; `gherkin` n'est écrit que si un runner de features est déjà configuré, avec la source citée.
+`named-test` is the kit's default link; `gherkin` is written only if a features runner is already configured, with the source quoted.
 
-**Les cellules ne contiennent que la valeur nue** (la commande ou le chemin, rien d'autre) : `/verify-us` les lit telles quelles. Les sources vont dans une liste `**Sources** :` placée sous le tableau, une ligne par champ : `- Commande de test : pyproject.toml:6`.
+**Cells contain the raw value only** (the command or the path, nothing else): `/verify-us` reads them as is. Sources go in a `**Sources**:` list placed under the table, one line per field: `- Test command: pyproject.toml:6`.
 
-## Gabarit — déclaration de frontières
+## Template — boundary declaration
 
-Dans `docs/architecture/boundaries.md`. **Ne l'écris que si au moins une couche candidate ou un outil de frontière a été détecté.** Sinon, ne crée aucun fichier : un squelette vide donne l'illusion d'une déclaration.
+In `docs/architecture/boundaries.md`. **Write it only if at least one candidate layer or boundary tool was detected.** Otherwise, create no file: an empty skeleton gives the illusion of a declaration.
 
 ```text
-# Frontières — déclaration
+# Boundaries — declaration
 
-**Statut** : candidat — détecté par /setup le <date>, à valider par le dev ou l'architecte.
+**Status**: candidate — detected by /setup on <date>, to be validated by the dev or architect.
 
-## Couches
+## Layers
 
-| Couche | Chemins | Possède | Ne peut pas importer |
+| Layer | Paths | Owns | Cannot import |
 |---|---|---|---|
 
 ## Ports
 
-| Port | Propriétaire | Adaptateurs | Preuve |
+| Port | Owner | Adapters | Evidence |
 |---|---|---|---|
 
-## Commandes
+## Commands
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Commande de frontière | `<commande>` ou `à fournir` |
-| Commande du cœur | `<commande>` ou `à fournir` |
-| Baseline | à capturer par `tdd-pair` (étape 0) |
+| Boundary command | `<command>` or `to be provided` |
+| Core command | `<command>` or `to be provided` |
+| Baseline | to be captured by `tdd-pair` (step 0) |
 ```
 
-Même règle que pour l'index : les cellules de « Commandes » restent nues, et une liste `**Sources** :` sous les tableaux porte les `fichier:ligne` (couches, ports, commandes). Dans « Possède » et « Preuve », un `fichier:ligne` est admis : ce sont des cellules pour humains.
+Same rule as for the index: the cells of "Commands" stay raw, and a `**Sources**:` list under the tables carries the `file:line` references (layers, ports, commands). In "Owns" and "Evidence", a `file:line` is allowed: those are cells for humans.
 
-- **Couches** : une ligne par dossier candidat, ses chemins, ce qu'il semble posséder. « Ne peut pas importer » applique la Dependency Rule de `clean-architecture` à ces seules couches : l'intérieur n'importe pas l'extérieur. Les noms du framework et de l'ORM du projet restent `à fournir` s'ils ne sont pas lisibles dans un manifeste.
-- **Ports** : seulement ceux que le code déclare comme interfaces dans une couche interne ; sinon une ligne `aucun port détecté`.
-- **Commande de frontière** : celle de l'outil détecté, sinon `à fournir`. Sans commande, la porte `design-gate` rend `NON PROUVÉ`, jamais `CONFORME`.
-- **Baseline** : jamais capturée ici. Elle exige de lancer les commandes ; elle appartient à `tdd-pair`, avant le premier rouge.
+- **Layers**: one line per candidate folder, its paths, what it seems to own. "Cannot import" applies the Dependency Rule of `clean-architecture` to these layers only: the inside does not import the outside. The names of the project's framework and ORM remain `to be provided` if they are not legible in a manifest.
+- **Ports**: only those that the code declares as interfaces in an inner layer; otherwise a line `no port detected`.
+- **Boundary command**: that of the detected tool, otherwise `to be provided`. Without a command, the `design-gate` gate returns `UNPROVEN`, never `COMPLIANT`.
+- **Baseline**: never captured here. It requires running the commands; it belongs to `tdd-pair`, before the first red.
 
-## Format de réponse
+## Response format
 
-Rends exactement ceci :
+Return exactly this:
 
-### Fichiers
+### Files
 
-| Fichier | Action | Pourquoi |
+| File | Action | Why |
 |---|---|---|
 
-`Action` vaut `créé`, `complété`, `inchangé` ou `non écrit`.
+`Action` is `created`, `completed`, `unchanged` or `not written`.
 
-### Détecté
+### Detected
 
-| Champ | Valeur | Source (fichier:ligne) |
+| Field | Value | Source (file:line) |
 |---|---|---|
 
-### À fournir
+### To be provided
 
-Un champ par ligne, avec la raison. `Aucun` si tout est rempli.
+One field per line, with the reason. `None` if everything is filled.
 
-### Prochaine étape
+### Next step
 
-- Des champs `à fournir` → le dev les renseigne, puis relancer `/setup`.
-- Déclaration de frontières `candidat` → le dev ou l'architecte la relit et tranche les couches avant que `tdd-pair` franchisse une frontière ; en cas de doute sur une couche, `domain-modeler`.
-- Aucune couche ni outil détecté → rien n'est écrit ; si la structure du code est en question, `/survey`.
-- Projet prêt → `/backlog <feature>`, `/refine-us <US>` si la US existe, ou `tdd-pair` pour un bug (parcours 4).
+- Fields `to be provided` → the dev fills them in, then rerun `/setup`.
+- Boundary declaration `candidate` → the dev or architect reviews it and settles the layers before `tdd-pair` crosses a boundary; if in doubt about a layer, `domain-modeler`.
+- No layer or tool detected → nothing is written; if the code structure is in question, `/survey`.
+- Project ready → `/backlog <feature>`, `/refine-us <US>` if the US exists, or `tdd-pair` for a bug (path 4).
 
-Termine par les compteurs : champs détectés, champs à fournir, fichiers écrits.
+End with the counters: detected fields, fields to be provided, files written.
 
-## Règles
+## Rules
 
-- **Détecter, ne pas choisir.** Jamais un framework, un outil de frontière ou une couche qui n'est pas lisible dans le projet.
-- **Une source par valeur.** Une valeur sans `fichier:ligne` s'écrit `à fournir`. La source se cite dans la liste `**Sources** :` et dans le rapport, jamais dans une cellule lue par une autre commande.
-- **Ne rien écraser, ne rien réécrire.** Un champ rempli, même par erreur, reste intact : le signaler dans le rapport.
-- **Un nom de dossier n'est pas une couche.** Les couches détectées sont des hypothèses, marquées `candidat` ; leur validation appartient au dev ou à l'architecte, jamais à cette commande.
-- **Ne lance ni les tests ni la commande de frontière** et n'installe aucun outil. La baseline n'est pas écrite ici.
-- **Ne touche ni aux US, ni au code, ni aux tests.** N'écris que dans `docs/us/00-index.md` et `docs/architecture/boundaries.md`.
-- **Relancer ne change rien** si tous les champs sont déjà remplis : le dire (`inchangé`) plutôt que réécrire.
-- Une seule question groupée, jamais une par champ.
+- **Detect, do not choose.** Never a framework, boundary tool or layer that is not legible in the project.
+- **One source per value.** A value without a `file:line` is written `to be provided`. The source is quoted in the `**Sources**:` list and in the report, never in a cell read by another command.
+- **Overwrite nothing, rewrite nothing.** A filled field, even by mistake, stays intact: flag it in the report.
+- **A folder name is not a layer.** The detected layers are assumptions, marked `candidate`; their validation belongs to the dev or architect, never to this command.
+- **Run neither the tests nor the boundary command** and install no tool. The baseline is not written here.
+- **Touch neither the US, nor the code, nor the tests.** Write only in `docs/us/00-index.md` and `docs/architecture/boundaries.md`.
+- **Rerunning changes nothing** if all fields are already filled: say so (`unchanged`) rather than rewriting.
+- One single grouped question, never one per field.
 
 ---
 
-**Provenance** : la commande n'ajoute aucune règle. Le bloc `## Exécution` vient de `docs/agent-kit/scenarios-executables.md` (§3), la déclaration en trois tableaux de `docs/agent-kit/boundaries.md` (§2) ; la Dependency Rule vient de `clean-architecture`. L'existence même de `/setup`, le statut `candidat` et la règle « ne l'écrire que si une couche ou un outil est détecté » sont des **conventions du kit**, sans source livresque.
+**Provenance**: the command adds no rule. The `## Execution` block comes from `docs/agent-kit/scenarios-executables.md` (§3), the three-table declaration from `docs/agent-kit/boundaries.md` (§2); the Dependency Rule comes from `clean-architecture`. The very existence of `/setup`, the `candidate` status and the rule "write it only if a layer or tool is detected" are **kit conventions**, with no book source.

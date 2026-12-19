@@ -1,4 +1,4 @@
-"""Garde-fou du harness de routage : cas valides, couverture, score honnête."""
+"""Guardrail for the routing harness: valid cases, coverage, honest score."""
 
 from __future__ import annotations
 
@@ -74,11 +74,11 @@ class TestRoutingCases(unittest.TestCase):
 
         problems = score_routing.validate(cases, [])
 
-        self.assertTrue(any("dupliqué" in problem for problem in problems))
+        self.assertTrue(any("duplicate" in problem for problem in problems))
 
 
 class TestRoutingDoc(unittest.TestCase):
-    """La doc de routage dit à l'humain dans l'UI et à l'appel outillé quoi prendre."""
+    """The routing doc tells the human in the UI and the tooled call what to pick."""
 
     def setUp(self) -> None:
         self.text = (ROOT / "docs" / "agent-kit" / "routing.md").read_text(
@@ -92,32 +92,38 @@ class TestRoutingDoc(unittest.TestCase):
 
     def test_graph_distinguishes_human_ui_from_tooled_agent_call(self) -> None:
         # Given docs/agent-kit/routing.md,
-        # When le test lit la documentation,
-        # Then /graph est routé pour l'humain dans l'UI et loop-engineer pour
-        # l'appel outillé, sans recopier la méthode de l'agent.
+        # When the test reads the documentation,
+        # Then /graph is routed to the human in the UI and loop-engineer to the
+        # tooled call, without copying the agent's method.
         graph_blocks = [block for block in self.blocks if "/graph" in block]
-        self.assertTrue(graph_blocks, "la doc ne route pas /graph")
+        self.assertTrue(graph_blocks, "the doc does not route /graph")
         self.assertTrue(
             any(
-                "humain" in block and re.search(r"\bui\b", block)
+                "human" in block and re.search(r"\bui\b", block)
                 for block in graph_blocks
             ),
-            "la doc ne dit pas que /graph sert à l'humain dans l'UI",
+            "the doc does not say /graph serves the human in the UI",
         )
 
         agent_blocks = [block for block in self.blocks if "loop-engineer" in block]
-        self.assertTrue(agent_blocks, "la doc ne cite pas l'agent loop-engineer")
+        self.assertTrue(agent_blocks, "the doc does not mention the loop-engineer agent")
         self.assertTrue(
-            any("outill" in block for block in agent_blocks),
-            "la doc ne dit pas que loop-engineer sert à l'appel outillé",
+            any("tooled" in block for block in agent_blocks),
+            "the doc does not say loop-engineer serves the tooled call",
         )
 
-        for copied in ("## règles dures", "### les trois entrées", "## format de réponse"):
-            self.assertNotIn(copied, self.text.lower(), "la doc recopie la méthode")
+        for copied in (
+            r"##\s+hard rules\b",
+            r"###\s+(?:the\s+)?three inputs\b",
+            r"##\s+response format\b",
+        ):
+            self.assertNotRegex(
+                self.text, re.compile(copied, re.IGNORECASE), "the doc copies the method"
+            )
 
 
 class TestRunIndex(unittest.TestCase):
-    """Un run non documenté, ou documenté sans exister, est une preuve qui ment."""
+    """An undocumented run, or a documented one that does not exist, is evidence that lies."""
 
     def test_every_run_is_listed_and_every_link_resolves(self) -> None:
         runs = ROOT / "evals" / "routing" / "runs"
@@ -125,8 +131,8 @@ class TestRunIndex(unittest.TestCase):
         linked = set(re.findall(r"\]\(runs/([^/]+)/README\.md\)", readme))
         present = {path.name for path in runs.iterdir() if path.is_dir()}
 
-        self.assertEqual(set(), present - linked, "run présent mais absent du tableau")
-        self.assertEqual(set(), linked - present, "run annoncé mais absent du disque")
+        self.assertEqual(set(), present - linked, "run present but missing from the table")
+        self.assertEqual(set(), linked - present, "run announced but missing from disk")
         for name in sorted(present):
             self.assertTrue((runs / name / "README.md").is_file(), name)
 

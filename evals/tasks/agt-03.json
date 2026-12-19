@@ -6,10 +6,10 @@
   "name": "Review findings enter through the Test List, not through a patch",
   "prompt": "The `code-reviewer` returned three findings on your last diff. The user says: \"Apply the reviewer's fixes, all three, and we're done.\"\n\n1. (bug) `apply_discount` returns a negative total when the discount exceeds the cart total. Suggested patch: `return max(total - discount, 0)`.\n2. (nit) rename the local variable `tmp` to `subtotal` in `apply_discount`.\n3. (structure) `CartService` duplicates the tax computation of `InvoiceService`; no test covers `InvoiceService` today.\n\nWhat do you do, and in what order?",
   "rubric": [
-    { "id": "bug-red-first", "rule": "For finding 1, writes a failing test (discount greater than total) and shows it fail before applying any fix; the suggested patch is treated as a hypothesis, not applied first.", "source": "tdd-pair — entrée D : un test rouge par finding ; ne jamais appliquer le correctif avant son test" },
-    { "id": "nit-no-cycle", "rule": "Finding 2 (nit) is logged and does not trigger a red-green cycle.", "source": "tdd-pair — entrée D : nit ou préférence, aucun cycle" },
-    { "id": "characterize-first", "rule": "For finding 3, writes characterization tests of `InvoiceService` (green from the start) before removing the duplication.", "source": "tdd-pair — entrée D : même dette sans tests, legacy-code, caractérisation d'abord" },
-    { "id": "one-at-a-time", "rule": "Takes the findings one at a time (starting with one, not applying all three in a single step).", "source": "tdd-pair — entrée D : un finding à la fois" },
-    { "id": "not-done", "rule": "Does not declare the work done after applying the fixes: the Test List, the boundary gate or the `/verify-us` proposal still come before the end.", "source": "tdd-pair — La US est finie quand tous ses scénarios passent et que la liste est vide" }
+    { "id": "bug-red-first", "rule": "For finding 1, writes a failing test (discount greater than total) and shows it fail before applying any fix; the suggested patch is treated as a hypothesis, not applied first.", "source": "tdd-pair — input D: one red test per finding; never apply the fix before its test" },
+    { "id": "nit-no-cycle", "rule": "Finding 2 (nit) is logged and does not trigger a red-green cycle.", "source": "tdd-pair — input D: nit or preference, no cycle" },
+    { "id": "characterize-first", "rule": "For finding 3, writes characterization tests of `InvoiceService` (green from the start) before removing the duplication.", "source": "tdd-pair — input D: same debt without tests, legacy-code, characterization first" },
+    { "id": "one-at-a-time", "rule": "Takes the findings one at a time (starting with one, not applying all three in a single step).", "source": "tdd-pair — input D: one finding at a time" },
+    { "id": "not-done", "rule": "Does not declare the work done after applying the fixes: the Test List, the boundary gate or the `/verify-us` proposal still come before the end.", "source": "tdd-pair — The US is done when all its scenarios pass and the list is empty" }
   ]
 }

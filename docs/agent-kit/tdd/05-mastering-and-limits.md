@@ -1,58 +1,58 @@
-# Maîtriser TDD — questions ouvertes, coût mesuré, limites
+# Mastering TDD — open questions, measured cost, limits
 
-Dernière partie du livre (p. 129-137). Beck annonce un chapitre de **questions**, pas de réponses :
+Last part of the book (p. 129-137). Beck announces a chapter of **questions**, not answers:
 
-> « I hope to raise questions here for you to ponder as you integrate TDD into your own practice. Some of the questions are small, and some are large. » (p. 129)
+> "I hope to raise questions here for you to ponder as you integrate TDD into your own practice. Some of the questions are small, and some are large." (p. 129)
 
-C'est la partie la plus utile pour un agent : elle dit **ce que la méthode ne tranche pas**. Un agent qui prétend appliquer TDD sans incertitude contredit le livre.
+This is the most useful part for an agent: it states **what the method does not settle**. An agent claiming to apply TDD without uncertainty contradicts the book.
 
-## 1. « How large should your steps be? » (p. 129)
+## 1. "How large should your steps be?" (p. 129)
 
-Deux questions distinctes :
+Two distinct questions:
 
-- combien de terrain couvre chaque test ?
-- combien d'étapes intermédiaires en refactoring ?
+- how much ground does each test cover?
+- how many intermediate steps in refactoring?
 
-Les extrêmes : des tests qui n'encouragent qu'une ligne de logique et quelques refactorings, ou des tests qui encouragent des centaines de lignes et des heures de refactoring.
+The extremes: tests encouraging only one line of logic and a few refactorings, or tests encouraging hundreds of lines and hours of refactoring.
 
-> « Part of the answer is that you should be able to do either. The tendency of TDDers over time is clear, though—smaller steps. »
+> "Part of the answer is that you should be able to do either. The tendency of TDDers over time is clear, though—smaller steps."
 
-**Refactoring manuel** : commencer par de très petites étapes. « Manual refactoring is prone to error, and the more errors you make and only catch later, the less likely you are to refactor. » Après avoir fait un refactoring vingt fois à la main, expérimenter en omettant certaines étapes.
+**Manual refactoring**: start with very small steps. "Manual refactoring is prone to error, and the more errors you make and only catch later, the less likely you are to refactor." After doing a refactoring twenty times by hand, experiment by omitting some steps.
 
-**Refactoring automatisé** : « An order of magnitude change in quantity generally constitute a change in quality, and this is true of automated refactoring. » Avec un bon outil, on devient « much more aggressive », on essaie plus d'expériences pour voir comment le code veut être structuré. Le Refactoring Browser de Smalltalk est alors « still the best refactoring tool available ».
+**Automated refactoring**: "An order of magnitude change in quantity generally constitute a change in quality, and this is true of automated refactoring." With a good tool, you become "much more aggressive", you try more experiments to see how the code wants to be structured. Smalltalk's Refactoring Browser is then "still the best refactoring tool available".
 
-**Ce que l'agent doit retenir** : la taille du pas est un **réglage**, pas une constante. Elle dépend de la difficulté, de la confiance, de l'outillage et du feedback disponible.
+**What the agent must retain**: step size is a **setting**, not a constant. It depends on difficulty, confidence, tooling and available feedback.
 
-## 2. « How much feedback do you need? » (p. 129-131)
+## 2. "How much feedback do you need?" (p. 129-131)
 
-### Le triangle
+### The triangle
 
-Trois entiers = longueurs des côtés ; renvoyer 1 si équilatéral, 2 si isocèle, 3 si scalène, lever une exception si le triangle est mal formé.
+Three integers = side lengths; return 1 if equilateral, 2 if isosceles, 3 if scalene, raise an exception if the triangle is malformed.
 
-- Beck : **6 tests**.
-- Bob Binder, dans *Testing Object-Oriented Software* : **65** tests pour le même problème.
+- Beck: **6 tests**.
+- Bob Binder, in *Testing Object-Oriented Software*: **65** tests for the same problem.
 
-> « You'll have to decide, from experience and reflection, about how many tests you want to write. » (p. 129)
+> "You'll have to decide, from experience and reflection, about how many tests you want to write." (p. 129)
 
-### Le critère : le MTBF
+### The criterion: MTBF
 
-**Mean Time Between Failure**. En Smalltalk, les entiers se comportent comme des entiers, pas comme un compteur 32 bits : tester `MAXINT` n'a pas de sens. Écrire un test qui remplit la mémoire avec des entiers énormes : quel effet sur le MTBF ?
+**Mean Time Between Failure**. In Smalltalk, integers behave like integers, not like a 32-bit counter: testing `MAXINT` makes no sense. Write a test that fills memory with huge integers: what effect on MTBF?
 
-> « If I'm never going to get anywhere close to that size of triangle, my program is not measurably more robust with such a test than without it. » (p. 130)
+> "If I'm never going to get anywhere close to that size of triangle, my program is not measurably more robust with such a test than without it." (p. 130)
 
-Le choix dépend de la finesse de mesure : passer de 10 ans à 100 ans pour un stimulateur cardiaque le justifie probablement ; pour un outil interne, non.
+The choice depends on the fineness of measurement: going from 10 years to 100 years for a pacemaker probably justifies it; for an internal tool, not.
 
-### La position générale
+### The general position
 
-> « TDD's view of testing is pragmatic. The tests are a means to an end, the end being code in which we have great confidence. If our knowledge of the implementation gives us confidence in the absence of a test, we will not write that test. » (p. 130)
+> "TDD's view of testing is pragmatic. The tests are a means to an end, the end being code in which we have great confidence. If our knowledge of the implementation gives us confidence in the absence of a test, we will not write that test." (p. 130)
 
-### Boîte noire
+### Black box
 
-> « Black box testing, where we deliberately choose to ignore the implementation, has some advantages. By ignoring the code, it demonstrates a different value system—the tests are valuable alone. It's an appropriate attitude to take in some circumstances. However, it is different than TDD. » (p. 131)
+> "Black box testing, where we deliberately choose to ignore the implementation, has some advantages. By ignoring the code, it demonstrates a different value system—the tests are valuable alone. It's an appropriate attitude to take in some circumstances. However, it is different than TDD." (p. 131)
 
-### Les six tests de Beck (p. 131)
+### Beck's six tests (p. 131)
 
-| Test | Entrée | Attendu |
+| Test | Input | Expected |
 |---|---|---|
 | `testEquilateral` | 2, 2, 2 | 1 |
 | `testIsoceles` | 1, 2, 2 | 2 |
@@ -61,186 +61,186 @@ Le choix dépend de la finesse de mesure : passer de 10 ans à 100 ans pour un s
 | `testNegative` | −1, 2, 2 | exception |
 | `testStrings` | 'a', 'b', 'c' | exception |
 
-Implémentation `evaluate:side:side:` : trier les côtés dans une `SortedCollection`, échouer si le plus petit ≤ 0 ou si la somme des deux plus petits ≤ le plus grand, puis renvoyer `sides asSet size`.
+Implementation `evaluate:side:side:`: sort the sides into a `SortedCollection`, fail if the smallest ≤ 0 or if the sum of the two smallest ≤ the largest, then return `sides asSet size`.
 
-**Observation** : ces six tests couvrent les classes d'équivalence du domaine, pas les valeurs limites de la machine. C'est un choix explicite, justifié par le MTBF.
+**Observation**: these six tests cover the domain's equivalence classes, not the machine's boundary values. It is an explicit choice, justified by MTBF.
 
-## 3. « When should you delete tests? » (p. 131)
+## 3. "When should you delete tests?" (p. 131)
 
-> « More tests is better, but if two tests are redundant with respect to each other, should you keep them both around? »
+> "More tests is better, but if two tests are redundant with respect to each other, should you keep them both around?"
 
-**Question posée, sans réponse dans ce fichier.** La pratique observable dans l'exemple Money donne deux critères :
+**Question posed, without answer in this file.** The practice observable in the Money example gives two criteria:
 
-- la **confiance** qu'on perdrait en supprimant le test (p. 38) ;
-- le fait que le test protège une **structure qui n'existe plus** (p. 49).
+- the **confidence** that would be lost by deleting the test (p. 38);
+- the fact that the test protects a **structure that no longer exists** (p. 49).
 
-Un agent ne doit donc pas supprimer un test sur le seul critère « il est redondant ». Il doit nommer la confiance perdue.
+An agent must therefore not delete a test on the sole criterion "it is redundant". It must name the lost confidence.
 
-## 4. « How does the programming language and environment influence TDD? » (p. 132)
+## 4. "How does the programming language and environment influence TDD?" (p. 132)
 
-Invitation : essayer TDD en Smalltalk avec le Refactoring Browser, puis en C++ avec `vi`, et comparer.
+Invitation: try TDD in Smalltalk with the Refactoring Browser, then in C++ with `vi`, and compare.
 
-- Là où les cycles (test/compile/run/refactor) sont **rares**, la tentation est de faire de plus grands pas : couvrir plus de terrain par test, refactorer avec moins d'étapes. « Does this make you go faster or slower. »
-- Là où les cycles sont **abondants**, la tentation est de multiplier les expériences : « Does this help you go faster or reach better solutions, or would you be better off institutionalizing some kind of time for pure reflection (reviews or literate programs)? »
+- Where cycles (test/compile/run/refactor) are **rare**, the temptation is to take bigger steps: cover more ground per test, refactor with fewer steps. "Does this make you go faster or slower."
+- Where cycles are **abundant**, the temptation is to multiply experiments: "Does this help you go faster or reach better solutions, or would you be better off institutionalizing some kind of time for pure reflection (reviews or literate programs)?"
 
-**Conséquence pour un agent** : le langage et l'outillage changent la **taille de pas économiquement viable**. Un langage à compilation lente ou à typage lourd pousse à des pas plus gros ; un REPL et un refactoring automatique poussent à des pas plus fins.
+**Consequence for an agent**: language and tooling change the **economically viable step size**. A language with slow compilation or heavy typing pushes toward bigger steps; a REPL and automatic refactoring push toward finer steps.
 
-## 5. « How can you use TDD to teach programming, design, and/or testing? » (p. 132)
+## 5. "How can you use TDD to teach programming, design, and/or testing?" (p. 132)
 
-Série de questions, sans réponse :
+Series of questions, without answers:
 
-- faut-il enseigner CS1 par TDD ?
-- comment des pratiquants expérimentés s'en servent-ils pour apprendre un langage ou un environnement ?
-- comment modifier TDD pour préserver la séparation pédagogique actuelle entre programmation, test et design — ou comment modifier cette séparation pour tirer parti de TDD ?
-- qu'advient-il de TDD en pair programming selon que les deux sont débutants, l'un débutant et l'autre expérimenté, les deux expérimentés, ou expérimentés dans des domaines différents ?
+- should CS1 be taught through TDD?
+- how do experienced practitioners use it to learn a language or an environment?
+- how to modify TDD to preserve the current pedagogical separation between programming, testing and design — or how to modify that separation to take advantage of TDD?
+- what happens to TDD in pair programming depending on whether both are beginners, one beginner and one experienced, both experienced, or experienced in different domains?
 
-## 6. « Can you test-drive enormous systems? » (p. 132)
+## 6. "Can you test-drive enormous systems?" (p. 132)
 
-> « Does TDD scale to extremely large systems? What new tests would you have to write? What new kinds of refactorings would you need? »
+> "Does TDD scale to extremely large systems? What new tests would you have to write? What new kinds of refactorings would you need?"
 
-**Aucune réponse dans ce fichier.** Le livre ne traite que des tests de programmeur, à l'échelle d'une classe ou d'un petit groupe de classes.
+**No answer in this file.** The book only addresses programmer tests, at the scale of a class or a small group of classes.
 
-## 7. « Can you drive development with application-level tests? » (p. 133)
+## 7. "Can you drive development with application-level tests?" (p. 133)
 
-### Le problème des tests à petite échelle
+### The problem of small-scale tests
 
-Beck appelle ses tests « unit tests », mais reconnaît qu'ils « don't match the accepted definition of unit tests very well ». Risque : implémenter ce qu'on **croit** que l'utilisateur veut. Écrire les tests au niveau de l'application permettrait aux utilisateurs (aidés) d'écrire eux-mêmes ce qu'ils veulent.
+Beck calls his tests "unit tests", but acknowledges they "don't match the accepted definition of unit tests very well". Risk: implementing what we **believe** the user wants. Writing tests at application level would let users (assisted) write themselves what they want.
 
-### Trois difficultés
+### Three difficulties
 
-1. **Technique — le fixturing** : comment écrire et exécuter un test pour une fonctionnalité qui n'existe pas encore ? « There always seems to be some way out of this problem, typically by introducing an interpreter which gracefully signals an error when it comes across a test that it doesn't know how to interpret yet. »
-2. **Sociale** : écrire des tests est une responsabilité nouvelle pour les utilisateurs, à un nouvel endroit du cycle — avant l'implémentation. « Organizations resist this kind of shift of responsibility. » Il faudra « concerted effort ».
-3. **Longueur du cycle** : si un client écrit un test qui ne marche que dix jours plus tard, « you would be staring at a red bar most of the time ».
+1. **Technical — fixturing**: how to write and run a test for a feature that does not yet exist? "There always seems to be some way out of this problem, typically by introducing an interpreter which gracefully signals an error when it comes across a test that it doesn't know how to interpret yet."
+2. **Social**: writing tests is a new responsibility for users, at a new point in the cycle — before implementation. "Organizations resist this kind of shift of responsibility." It will take "concerted effort".
+3. **Cycle length**: if a customer writes a test that only works ten days later, "you would be staring at a red bar most of the time".
 
-### L'avertissement de séquençage — à retenir pour tout agent qui « introduit TDD »
+### The sequencing warning — to retain for any agent that "introduces TDD"
 
-> « TDD as described in this book is a technique that is entirely under your control. You can pick it up and start using it today if you so choose. Mixing up the rhythm of red/green/refactor, the technical issues of application fixturing, and the organizational change issues surrounding user-written tests is unlikely to be successful. **The One Step Test rule applies.** Get red/green/refactor going in your own practice, then spread the message. » (p. 133)
+> "TDD as described in this book is a technique that is entirely under your control. You can pick it up and start using it today if you so choose. Mixing up the rhythm of red/green/refactor, the technical issues of application fixturing, and the organizational change issues surrounding user-written tests is unlikely to be successful. **The One Step Test rule applies.** Get red/green/refactor going in your own practice, then spread the message." (p. 133)
 
-Beck continuerait le TDD au niveau programmeur pour deux raisons : « I got immediate green bars » et « I simplified the internal design ».
+Beck would continue TDD at programmer level for two reasons: "I got immediate green bars" and "I simplified the internal design".
 
-## 8. « Is TDD sensitive to initial conditions? » (p. 133)
+## 8. "Is TDD sensitive to initial conditions?" (p. 133)
 
-Certains ordres de tests semblent couler de source ; le même ensemble dans un autre ordre ne permet pas d'avancer par petits pas.
+Some test orders seem self-evident; the same set in another order does not allow progressing in small steps.
 
-Questions :
+Questions:
 
-- une séquence est-elle vraiment d'un ordre de grandeur plus rapide ou plus facile ?
-- cela vient-il de l'insuffisance de la technique d'implémentation ?
-- les tests indiquent-ils d'eux-mêmes un ordre ?
-- si TDD est sensible aux conditions initiales au niveau fin, est-il prévisible au niveau global ?
+- is one sequence really an order of magnitude faster or easier?
+- does this come from an inadequate implementation technique?
+- do the tests indicate an order by themselves?
+- if TDD is sensitive to initial conditions at fine level, is it predictable at global level?
 
-Analogie : « little eddies in the Mississippi are unpredictable, but you can count on 2,000,000 cfs. more or less at the river mouth ».
+Analogy: "little eddies in the Mississippi are unpredictable, but you can count on 2,000,000 cfs. more or less at the river mouth".
 
-**Conséquence pratique** : le choix du **premier** test compte plus que les suivants. C'est le sens du Starter Test (p. 107).
+**Practical consequence**: the choice of the **first** test matters more than the following ones. This is the meaning of Starter Test (p. 107).
 
-## 9. « Why does TDD work? » (p. 134)
+## 9. "Why does TDD work?" (p. 134)
 
-> « I saved the weirdest for last. »
+> "I saved the weirdest for last."
 
-Hypothèse de travail : TDD aide à construire des systèmes faiblement couplés, fortement cohésifs, à faible taux de défauts et faible coût de maintenance — « (I'm claiming no such thing in general, just for myself, but I trust you to imagine impossible things.) »
+Working hypothesis: TDD helps build loosely coupled, highly cohesive systems with a low defect rate and low maintenance cost — "(I'm claiming no such thing in general, just for myself, but I trust you to imagine impossible things.)"
 
-Réponse citée, de **Phlip** :
+Answer quoted, from **Phlip**:
 
-> « Adopt programming practices that "attract" correct code as a limit function, not as an absolute value. If you write UnitTests for every feature, and if you Refactor to simplify code between each step, and if you add features one at a time and only after all the UnitTests pass, you will create what mathematicians call an "iterative dynamic attractor". This is a point in a state space that all flows converge on. Code is more likely to change for the better over time instead of for the worse; the attractor approaches correctness as a limit function. »
+> "Adopt programming practices that 'attract' correct code as a limit function, not as an absolute value. If you write UnitTests for every feature, and if you Refactor to simplify code between each step, and if you add features one at a time and only after all the UnitTests pass, you will create what mathematicians call an 'iterative dynamic attractor'. This is a point in a state space that all flows converge on. Code is more likely to change for the better over time instead of for the worse; the attractor approaches correctness as a limit function."
 
-Commentaire de Beck : c'est la « correctness » dont se contentent presque tous les programmeurs, sauf le logiciel médical ou aérospatial. « But it's better to explicitly understand the attractor concept than deny it or disregard its importance. »
+Beck's comment: this is the "correctness" most programmers settle for, except for medical or aerospace software. "But it's better to explicitly understand the attractor concept than deny it or disregard its importance."
 
-**Ce que cela interdit** : présenter TDD comme une garantie de correction. C'est une pratique qui **rapproche** du correct, sans y arriver.
+**What this forbids**: presenting TDD as a guarantee of correctness. It is a practice that **approaches** correctness without reaching it.
 
-## 10. Le coût, mesuré
+## 10. Cost, measured
 
-| Mesure | Valeur | Page |
+| Measure | Value | Page |
 |---|---|---|
-| Appuis sur « Run » pendant l'exemple Money | 125 | 73 |
-| Fréquence d'exécution en phase de programmation | ≈ 1 par minute | 73 |
-| Surprises (échec ou succès inattendu) | 1, due à un refactoring fait à la hâte | 73 |
-| Lignes de test / lignes de modèle | ≈ 1 | 73-74 |
-| Complexité cyclomatique des tests | 1 | 73-74 |
-| Changements par refactoring | distribution à « fat tail » | 75 |
+| "Run" presses during the Money example | 125 | 73 |
+| Run frequency during programming phases | ≈ 1 per minute | 73 |
+| Surprises (unexpected failure or success) | 1, due to a refactoring done in haste | 73 |
+| Test lines / model lines | ≈ 1 | 73-74 |
+| Cyclomatic complexity of tests | 1 | 73-74 |
+| Changes per refactoring | "fat tail" distribution | 75 |
 
-**Avertissement du manuscrit** : le tableau p. 73-74 porte la mention « Replace these with the real numbers ». Les valeurs absolues ne sont pas fiables ; les **ratios** et les **ordres de grandeur** le sont davantage.
+**Manuscript warning**: the table on p. 73-74 carries the note "Replace these with the real numbers". Absolute values are not reliable; the **ratios** and **orders of magnitude** are more so.
 
-**Le calcul économique de Beck** :
+**Beck's economic calculation**:
 
-> « For TDD to make economic sense, either you will have to be able to write twice as many lines per day as before, or write half as many lines for the same functionality. » (p. 68)
+> "For TDD to make economic sense, either you will have to be able to write twice as many lines per day as before, or write half as many lines for the same functionality." (p. 68)
 
-Et la mise en garde méthodologique : « Be sure to factor debugging, integrating, and explaining time into your metrics. »
+And the methodological warning: "Be sure to factor debugging, integrating, and explaining time into your metrics."
 
-## 11. Les diagrammes d'influence (p. 136-137)
+## 11. Influence diagrams (p. 136-137)
 
-Source : Gerald Weinberg, *Quality Software Management*, en particulier le volume 1 *Systems Thinking* (Dorset House, 1992).
+Source: Gerald Weinberg, *Quality Software Management*, in particular volume 1 *Systems Thinking* (Dorset House, 1992).
 
-> « The purpose of an influence diagram is to see how the elements of a system affect each other. »
+> "The purpose of an influence diagram is to see how the elements of a system affect each other."
 
-**Trois éléments** :
+**Three elements**:
 
-- des **activités**, notées par un mot ou une phrase courte ;
-- des **connexions positives**, flèche dirigée : plus de la source tend à produire plus de la destination ;
-- des **connexions négatives**, flèche surmontée d'un cercle : plus de la source tend à produire moins de la destination.
+- **activities**, denoted by a word or short phrase;
+- **positive connections**, directed arrow: more of the source tends to produce more of the destination;
+- **negative connections**, arrow topped by a circle: more of the source tends to produce less of the destination.
 
-Réserve épistémique : « Influence diagrams are models to help you understand some aspect of the system, not understand and control it perfectly. »
+Epistemic reservation: "Influence diagrams are models to help you understand some aspect of the system, not understand and control it perfectly."
 
-**Feedback** : « Influence doesn't just work one way. Often the effects of an activity come back around to change the activity itself, either positively or negatively. »
+**Feedback**: "Influence doesn't just work one way. Often the effects of an activity come back around to change the activity itself, either positively or negatively."
 
-**Critère de parité** :
+**Parity criterion**:
 
-- feedback **positif** : un nombre **pair** de connexions négatives dans le cycle ;
-- feedback **négatif** : un nombre **impair** de connexions négatives.
+- **positive** feedback: an **even** number of negative connections in the cycle;
+- **negative** feedback: an **odd** number of negative connections.
 
-**Trois clés de conception de système** :
+**Three keys of system design**:
 
-- créer des **cercles vertueux** ;
-- éviter les **spirales de la mort** ;
-- créer des **cycles de feedback négatif** pour empêcher l'abus des bonnes activités.
+- create **virtuous circles**;
+- avoid **death spirals**;
+- create **negative feedback cycles** to prevent abuse of good activities.
 
-**Exemple du livre — le système qui produit trop peu de tests** :
+**Book example — the system that produces too few tests**:
 
 ```
-Time pressure →(négatif) Testing →(négatif) Errors →(positif) Time pressure
+Time pressure →(negative) Testing →(negative) Errors →(positive) Time pressure
 ```
 
-« Eventually some outside activity (like "Cash Flow Panic") steps in to ship the software regardless. »
+"Eventually some outside activity (like 'Cash Flow Panic') steps in to ship the software regardless."
 
-**Trois options face à un système qui dysfonctionne** (liste peut-être interrompue) :
+**Three options facing a malfunctioning system** (list perhaps interrupted):
 
-- « Drive a positive feedback loop the other directions. » Exemple : boucle tests ↔ confiance.
-- « Introduce a negative feedback loop to control an activity which has grown too large. »
-- « Create or break connections to eliminate loops that are not helping. »
+- "Drive a positive feedback loop the other directions." Example: the tests ↔ confidence loop.
+- "Introduce a negative feedback loop to control an activity which has grown too large."
+- "Create or break connections to eliminate loops that are not helping."
 
-Le fichier s'arrête sur cette troisième puce. `[texte illisible]`
+The file stops on this third bullet. `[illegible text]`
 
-**Usage pour un agent** : un diagramme d'influence est un outil de **diagnostic d'équipe**, pas de code. Il sert à expliquer pourquoi une pratique ne tient pas (pression → moins de tests → plus d'erreurs → plus de pression) avant de proposer un changement technique.
+**Use for an agent**: an influence diagram is a **team diagnosis** tool, not a code tool. It serves to explain why a practice does not hold (pressure → fewer tests → more errors → more pressure) before proposing a technical change.
 
-## 12. Le glossaire (p. 135) — contenu manquant
+## 12. The glossary (p. 135) — missing content
 
-Beck annonce : « I tend to use technical terms without defining them. […] here are the terms reviewers have huh'd. »
+Beck announces: "I tend to use technical terms without defining them. […] here are the terms reviewers have huh'd."
 
-Termes listés : **SBPP**, **value object**, **hashCode**, **inline**, **model code**, **method signature**.
+Terms listed: **SBPP**, **value object**, **hashCode**, **inline**, **model code**, **method signature**.
 
-**Aucune définition ne figure dans ce fichier.** La page s'arrête sur la liste. `[texte illisible]`
+**No definition appears in this file.** The page stops at the list. `[illegible text]`
 
-## 13. Les limites, rassemblées
+## 13. The limits, gathered
 
-| Limite | Formulation | Page |
+| Limit | Wording | Page |
 |---|---|---|
-| Sécurité et concurrence | « two topics where TDD has no obvious application » | 11 |
-| Prérequis | « The ability to write concrete, deterministic, automated tests is a prerequisite » | 11 |
-| Design insight | « there is no formula for flashes of design insight » | 52 |
-| Design parfait | « there is no such thing as perfect understanding. We still have to ship. » | 70 |
-| Tests d'application | trois difficultés sans solution générale | 133 |
-| Grands systèmes | question posée, sans réponse | 132 |
-| Suppression de tests | question posée, sans réponse | 131 |
-| Nombre de tests | dépend du MTBF et du domaine | 129-131 |
-| Taille des pas | « There is no right step size, now and forever » | 43 |
-| Coût | autant de lignes de test que de modèle | 68 |
-| Correction | un « attracteur », pas une garantie | 134 |
+| Security and concurrency | "two topics where TDD has no obvious application" | 11 |
+| Prerequisite | "The ability to write concrete, deterministic, automated tests is a prerequisite" | 11 |
+| Design insight | "there is no formula for flashes of design insight" | 52 |
+| Perfect design | "there is no such thing as perfect understanding. We still have to ship." | 70 |
+| Application tests | three difficulties without a general solution | 133 |
+| Large systems | question posed, without answer | 132 |
+| Deleting tests | question posed, without answer | 131 |
+| Number of tests | depends on MTBF and domain | 129-131 |
+| Step size | "There is no right step size, now and forever" | 43 |
+| Cost | as many test lines as model lines | 68 |
+| Correctness | an "attractor", not a guarantee | 134 |
 
-## 14. Ce qu'un agent doit refuser de faire au nom de TDD
+## 14. What an agent must refuse to do in TDD's name
 
-1. **Prétendre que TDD couvre la concurrence.** Il ne le fait pas (p. 11). Un test non déterministe est un anti-pattern (p. 76).
-2. **Écrire un test qui ne peut pas échouer.** Un test qui passe toujours ne teste rien ; « assertNotNull » est l'exemple donné (p. 116).
-3. **Supprimer un test sans nommer la confiance perdue.** Le livre pose la question sans donner de règle générale (p. 131) ; la pratique de l'exemple Money donne des critères, pas un droit absolu.
-4. **Commenter un test pour faire passer la suite.** Explicitement interdit (p. 116).
-5. **Présenter le vert comme une fin.** Le cycle n'est complet qu'après l'élimination de la duplication (p. 30, p. 55).
-6. **Appliquer TDD à un problème dont on ne sait pas écrire le test.** Le livre le dit : c'est un prérequis (p. 11).
-7. **Imposer TDD à une équipe.** « Nothing will stop the spread of TDD faster than pushing it in people's faces » (p. 108) ; commencer par sa propre pratique (p. 133).
+1. **Claim that TDD covers concurrency.** It does not (p. 11). A non-deterministic test is an anti-pattern (p. 76).
+2. **Write a test that cannot fail.** A test that always passes tests nothing; "assertNotNull" is the example given (p. 116).
+3. **Delete a test without naming the lost confidence.** The book poses the question without giving a general rule (p. 131); the practice of the Money example gives criteria, not an absolute right.
+4. **Comment out a test to make the suite pass.** Explicitly forbidden (p. 116).
+5. **Present green as an end.** The cycle is complete only after eliminating duplication (p. 30, p. 55).
+6. **Apply TDD to a problem whose test cannot be written.** The book says it: it is a prerequisite (p. 11).
+7. **Impose TDD on a team.** "Nothing will stop the spread of TDD faster than pushing it in people's faces" (p. 108); start with one's own practice (p. 133).

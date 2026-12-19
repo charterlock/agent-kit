@@ -1,166 +1,166 @@
-# Chapitres 9 et 10 — Tests et classes (p. 121-152)
+# Chapters 9 and 10 — Tests and classes (p. 121-152)
 
-Le chapitre 9 (*Unit Tests*) défend une thèse unique : le code de test n'est pas du code de seconde classe, et des tests sales détruisent plus de valeur qu'ils n'en créent. Le chapitre 10 (*Classes*, avec Jeff Langr) transporte la question *how small?* des lignes vers les **responsabilités**, et fait de la cohésion le mécanisme concret qui produit plusieurs petites classes. Les deux chapitres partagent un raisonnement économique : ce qui rend le changement risqué, c'est le couplage ; les tests réduisent le risque de changer, les petites classes réduisent la surface d'un changement. Martin ne donne ni métrique ni seuil, mais des heuristiques de nommage, de description et d'axe de changement, à trancher au moment où le code doit bouger.
+Chapter 9 (*Unit Tests*) defends a single thesis: test code is not second-class code, and dirty tests destroy more value than they create. Chapter 10 (*Classes*, with Jeff Langr) moves the question *how small?* from lines to **responsibilities**, and makes cohesion the concrete mechanism that produces several small classes. Both chapters share an economic reasoning: what makes change risky is coupling; tests reduce the risk of changing, small classes reduce the surface of a change. Martin gives neither metric nor threshold, but heuristics of naming, description and axis of change, to be decided when the code must move.
 
-## Repères
+## Landmarks
 
 | Section | Pages |
 |---|---|
-| Ch. 9 : ouverture, `Timer` jetable, Three Laws of TDD | 121-123 |
-| Keeping Tests Clean ; Tests Enable the -ilities | 123-124 |
-| Clean Tests ; Domain-Specific Testing Language (Listings 9-1, 9-2) | 124-127 |
-| A Dual Standard (Listings 9-3 à 9-6) | 127-130 |
-| One Assert per Test ; Single Concept per Test (Listings 9-7, 9-8) | 130-132 |
-| F.I.R.S.T. ; conclusion ; bibliographie | 132-133 |
-| Ch. 10 : Class Organization ; Encapsulation ; Classes Should Be Small! | 135-138 |
+| Ch. 9: opening, disposable `Timer`, Three Laws of TDD | 121-123 |
+| Keeping Tests Clean; Tests Enable the -ilities | 123-124 |
+| Clean Tests; Domain-Specific Testing Language (Listings 9-1, 9-2) | 124-127 |
+| A Dual Standard (Listings 9-3 to 9-6) | 127-130 |
+| One Assert per Test; Single Concept per Test (Listings 9-7, 9-8) | 130-132 |
+| F.I.R.S.T.; conclusion; bibliography | 132-133 |
+| Ch. 10: Class Organization; Encapsulation; Classes Should Be Small! | 135-138 |
 | The Single Responsibility Principle (Listing 10-3) | 138-140 |
 | Cohesion (Listing 10-4) | 140-141 |
-| Maintaining Cohesion… (Listings 10-5 à 10-8) | 141-146 |
+| Maintaining Cohesion… (Listings 10-5 to 10-8) | 141-146 |
 | Organizing for Change (Listings 10-9, 10-10) | 147-149 |
-| Isolating from Change ; bibliographie | 149-151 |
+| Isolating from Change; bibliography | 149-151 |
 
-Les pages 134 et 152 sont blanches. Ces chapitres ne contiennent **aucune figure** : uniquement des listings, tous présents (9-1 à 9-8, 10-1 à 10-10). Deux réserves : le Listing 10-1 est abrégé par l'éditeur (`// ... many non-public methods follow ...`, p. 138), et le Listing 10-10 arrive dans la source avec des accolades manquantes ou décalées (`FindByKeySql extends Sql` sans `{`, `generate() {` dans `PreparedInsertSql`, p. 148) — artefacts d'impression, non des choix de l'auteur.
+Pages 134 and 152 are blank. These chapters contain **no figure**: only listings, all present (9-1 to 9-8, 10-1 to 10-10). Two caveats: Listing 10-1 is abridged by the editor (`// ... many non-public methods follow ...`, p. 138), and Listing 10-10 arrives in the source with missing or shifted braces (`FindByKeySql extends Sql` without `{`, `generate() {` in `PreparedInsertSql`, p. 148) — printing artifacts, not author choices.
 
 ---
 
-## Chapitre 9 — Unit Tests (p. 121-133)
+## Chapter 9 — Unit Tests (p. 121-133)
 
-### 9.1 Le test jetable (p. 121-122)
+### 9.1 The disposable test (p. 121-122)
 
-Martin ouvre par un aveu. Au milieu des années 90, pour un `Timer::ScheduleCommand(Command*, int milliseconds)` embarqué temps réel, il écrit un pilote qui écoute le clavier et rejoue chaque caractère cinq secondes plus tard ; il chante une mélodie en tapant, la réentend à l'écran, et jette le code après démonstration.
+Martin opens with an admission. In the mid-1990s, for a real-time embedded `Timer::ScheduleCommand(Command*, int milliseconds)`, he writes a driver that listens to the keyboard and replays each character five seconds later; he sings a tune while typing, hears it again on screen, and throws the code away after the demonstration.
 
-Le contre-exemple moderne porte sur la **maîtrise du temps** : isoler le code du système, mocker les fonctions de timing, programmer des commandes qui lèvent des booléens, avancer l'horloge et vérifier le passage de `false` à `true` au bon instant. Deux exigences s'ajoutent : la suite doit être commode à exécuter pour quiconque touche le code, et tests et code doivent être versionnés ensemble, dans le même paquet source.
+The modern counterexample bears on **mastery of time**: isolate the code from the system, mock timing functions, program commands that raise booleans, advance the clock and check the transition from `false` to `true` at the right moment. Two requirements are added: the suite must be convenient to run for anyone touching the code, and tests and code must be versioned together, in the same source package.
 
-Le diagnostic de transition est nuancé : beaucoup de programmeurs ont adopté les tests automatisés en manquant les points les plus subtils et les plus importants de l'écriture de bons tests. Le chapitre est donc un traité de qualité des tests, pas une apologie du test.
+The transition diagnosis is nuanced: many programmers adopted automated tests while missing the subtlest and most important points of writing good tests. The chapter is therefore a treatise on test quality, not an apology for testing.
 
 ### 9.2 The Three Laws of TDD (p. 122-123)
 
-Les trois lois viennent d'un article de Martin, *Professionalism and Test-Driven Development* (IEEE Software, 2007, note 1, p. 122).
+The three laws come from an article by Martin, *Professionalism and Test-Driven Development* (IEEE Software, 2007, note 1, p. 122).
 
-| Loi | Énoncé | Ce qu'elle interdit en pratique |
+| Law | Statement | What it forbids in practice |
 |---|---|---|
-| **First** | « You may not write production code until you have written a failing unit test. » (p. 122) | Tout code de production sans test rouge préalable, y compris le petit ajout évident. |
-| **Second** | « You may not write more of a unit test than is sufficient to fail, and not compiling is failing. » (p. 122) | Écrire un test complet d'un coup ; une erreur de compilation suffit à constituer l'échec. |
-| **Third** | « You may not write more production code than is sufficient to pass the currently failing test. » (p. 122) | Anticiper des cas non demandés par le test courant, généraliser par avance. |
+| **First** | "You may not write production code until you have written a failing unit test." (p. 122) | Any production code without a prior red test, including the small obvious addition. |
+| **Second** | "You may not write more of a unit test than is sufficient to fail, and not compiling is failing." (p. 122) | Writing a complete test in one go; a compilation error is enough to constitute failure. |
+| **Third** | "You may not write more production code than is sufficient to pass the currently failing test." (p. 122) | Anticipating cases not requested by the current test, generalizing in advance. |
 
-Conséquences que Martin tire explicitement (p. 123) : le cycle dure une trentaine de secondes ; tests et code sont écrits ensemble, les tests quelques secondes en avance ; on produit des dizaines de tests par jour, des centaines par mois, des milliers par an ; ces tests couvrent la quasi-totalité du code ; leur volume peut rivaliser avec celui du code de production, ce qui pose un problème de gestion — d'où la section suivante.
+Consequences Martin draws explicitly (p. 123): the cycle lasts about thirty seconds; tests and code are written together, the tests a few seconds ahead; one produces dozens of tests per day, hundreds per month, thousands per year; these tests cover almost all of the code; their volume can rival that of production code, which poses a management problem — hence the next section.
 
-Deux remarques que le texte n'explicite pas. La seconde loi fait de l'échec de compilation un échec légitime : le test peut donc s'écrire en plusieurs compilations, ce qui autorise un pas très petit. Et Martin ne discute aucune exception — ni code généré, ni spike, ni legacy : les lois décrivent un rythme idéal, pas un règlement avec dérogations.
+Two remarks the text does not make explicit. The second law makes compilation failure a legitimate failure: the test can therefore be written in several compilations, which allows a very small step. And Martin discusses no exception — neither generated code, nor spikes, nor legacy: the laws describe an ideal rhythm, not a regulation with exemptions.
 
 ### 9.3 Keeping Tests Clean (p. 123-124)
 
-Une équipe coachée par Martin décide explicitement que le code de test n'a pas à respecter les mêmes standards : *quick and dirty* comme mot d'ordre, variables mal nommées, fonctions de test ni courtes ni descriptives, aucune partition réfléchie. Seul critère : que le test marche et couvre le code. Martin concède la sympathie que cela inspire, puis renverse la proposition : des tests sales valent, au mieux, pas de tests du tout.
+A team coached by Martin explicitly decides that test code does not have to meet the same standards: *quick and dirty* as a motto, poorly named variables, test functions neither short nor descriptive, no thoughtful partitioning. The only criterion: that the test works and covers the code. Martin concedes the sympathy this inspires, then turns the proposal around: dirty tests are worth, at best, no tests at all.
 
-La chaîne causale est le cœur de l'argument :
+The causal chain is the heart of the argument:
 
-1. les tests doivent changer quand le code de production évolue ;
-2. plus ils sont sales, plus ils sont difficiles à changer ;
-3. le temps passé à caser de nouveaux tests dépasse alors celui du code neuf ;
-4. les anciens tests échouent et la bouillie empêche de les remettre au vert ;
-5. la suite devient un passif croissant, cité comme premier motif d'estimation ;
-6. la suite est abandonnée ;
-7. le taux de défauts monte, faute de garde-fou ;
-8. la peur s'installe, on cesse de nettoyer le code, celui-ci pourrit.
+1. tests must change when production code evolves;
+2. the dirtier they are, the harder they are to change;
+3. the time spent fitting in new tests then exceeds that of new code;
+4. old tests fail and the mush prevents bringing them back to green;
+5. the suite becomes a growing liability, cited as the first reason for estimates;
+6. the suite is abandoned;
+7. the defect rate rises, for lack of a safeguard;
+8. fear sets in, one stops cleaning the code, and it rots.
 
-Le verdict est sans concession : l'effort de test n'a pas échoué, c'est la décision d'accepter des tests sales qui en est la graine (p. 124). La morale est citée telle quelle :
+The verdict is uncompromising: the testing effort did not fail, it is the decision to accept dirty tests that is its seed (p. 124). The moral is quoted as is:
 
-> « Test code is just as important as production code. It is not a second-class citizen. » (p. 124)
+> "Test code is just as important as production code. It is not a second-class citizen." (p. 124)
 
-Il exige donc réflexion, conception et soin. À noter : la certitude de Martin vient de son expérience de coach, pas de données — argument d'autorité assumé, et le chapitre ne prétend pas à autre chose.
+It therefore demands reflection, design and care. Note: Martin's certainty comes from his coaching experience, not from data — an accepted argument from authority, and the chapter does not claim otherwise.
 
 ### 9.4 Tests Enable the -ilities (p. 124)
 
-Le raisonnement est une économie de la peur. Sans tests, tout changement est un bug potentiel ; l'architecture la plus souple ne protège pas de la crainte d'introduire un défaut non détecté. Avec les tests, cette peur disparaît pratiquement, et plus la couverture est élevée, moins elle pèse : on peut alors modifier du code à l'architecture médiocre, et donc **améliorer** cette architecture. D'où la formule qui justifie tout le chapitre :
+The reasoning is an economy of fear. Without tests, every change is a potential bug; the most flexible architecture does not protect against the fear of introducing an undetected defect. With tests, this fear practically disappears, and the higher the coverage, the less it weighs: one can then modify poorly architected code, and therefore **improve** that architecture. Hence the formula that justifies the whole chapter:
 
-> « Tests enable all the -ilities, because tests enable change. » (p. 124)
+> "Tests enable all the -ilities, because tests enable change." (p. 124)
 
-Corollaire négatif en trois temps : tests sales → capacité de changement entravée → perte de la capacité à améliorer la structure → le code se salit à son tour → on perd les tests, et le code pourrit. Noter que la couverture n'est jamais quantifiée : pas de seuil, pas d'outil, pas de métrique.
+Negative corollary in three steps: dirty tests → impeded ability to change → loss of the ability to improve the structure → the code in turn becomes dirty → the tests are lost, and the code rots. Note that coverage is never quantified: no threshold, no tool, no metric.
 
 ### 9.5 Clean Tests (p. 124-127)
 
-Le critère tient en une ligne :
+The criterion fits in one line:
 
-> « Readability, readability, and readability. » (p. 124)
+> "Readability, readability, and readability." (p. 124)
 
-La lisibilité compte peut-être plus dans les tests que dans le code de production, et sa recette est la même partout : clarté, simplicité, densité d'expression — dire beaucoup avec peu d'expressions. C'est le seul critère du chapitre, et il est qualitatif.
+Readability matters perhaps more in tests than in production code, and its recipe is the same everywhere: clarity, simplicity, density of expression — saying much with few expressions. It is the only criterion of the chapter, and it is qualitative.
 
-#### Le contre-exemple : Listing 9-1 (p. 125-126)
+#### The counterexample: Listing 9-1 (p. 125-126)
 
-`SerializedPageResponderTest.java` contient trois tests corrects mais noyés dans le détail.
+`SerializedPageResponderTest.java` contains three correct tests but drowned in detail.
 
-| Défaut | Manifestation dans 9-1 |
+| Defect | Manifestation in 9-1 |
 |---|---|
-| Duplication | appels répétés à `addPage` et `assertSubString` (renvoi `[G5]`, p. 124) |
-| Détail non pertinent | `PathParser.parse(...)` transforme des chaînes en `PagePath`, sans rapport avec l'intention |
-| Bruit de construction | création du `Responder`, collecte et cast de la `SimpleResponse` |
-| Bruit de requête | construction maladroite de l'URL à partir d'une ressource et d'un argument |
-| Nom | `testGetPageHieratchyAsXml` — orthographe fautive de *hierarchy* |
+| Duplication | repeated calls to `addPage` and `assertSubString` (reference `[G5]`, p. 124) |
+| Irrelevant detail | `PathParser.parse(...)` transforms strings into `PagePath`, unrelated to the intention |
+| Construction noise | creation of the `Responder`, collection and cast of the `SimpleResponse` |
+| Request noise | clumsy building of the URL from a resource and an argument |
+| Name | `testGetPageHieratchyAsXml` — misspelling of *hierarchy* |
 
-Le verdict : ce code n'était pas conçu pour être lu ; le lecteur doit digérer une nuée de détails avant que le test ait un sens (p. 126).
+The verdict: this code was not designed to be read; the reader must digest a cloud of details before the test makes sense (p. 126).
 
-#### Le remède : Listing 9-2 (p. 126-127)
+#### The remedy: Listing 9-2 (p. 126-127)
 
-La version refactorée introduit des fonctions nommées (`makePages`, `submitRequest`, `assertResponseIsXML`, `assertResponseContains`, `assertResponseDoesNotContain`) et supprime le détail. Le motif **BUILD-OPERATE-CHECK** devient visible : construire les données, opérer dessus, vérifier le résultat (p. 127).
+The refactored version introduces named functions (`makePages`, `submitRequest`, `assertResponseIsXML`, `assertResponseContains`, `assertResponseDoesNotContain`) and removes the detail. The **BUILD-OPERATE-CHECK** pattern becomes visible: build the data, operate on them, check the result (p. 127).
 
-| Avant (9-1) | Après (9-2) |
+| Before (9-1) | After (9-2) |
 |---|---|
 | `crawler.addPage(root, PathParser.parse("PageOne"))` | `makePages("PageOne", ...)` |
 | `request.setResource(...)` + `request.addInput(...)` | `submitRequest("root", "type:pages")` |
 | `assertEquals("text/xml", response.getContentType())` | `assertResponseIsXML()` |
-| trois `assertSubString` séparés | `assertResponseContains(...)` variadique |
+| three separate `assertSubString` | variadic `assertResponseContains(...)` |
 | `assertEquals` + `assertNotSubString` | `assertResponseDoesNotContain("SymPage")` |
 
-Deux détails de fidélité : la refactorisation corrige aussi les noms (`Hieratchy` → `Hierarchy`), et le troisième test passe de `testGetDataAsHtml` à `testGetDataAsXml` — le nom d'origine était faux, le contenu assertant déjà du XML.
+Two fidelity details: the refactoring also fixes the names (`Hieratchy` → `Hierarchy`), and the third test goes from `testGetDataAsHtml` to `testGetDataAsXml` — the original name was wrong, the content already asserting XML.
 
 ### 9.6 Domain-Specific Testing Language (p. 127)
 
-La technique derrière 9-2 est nommée : construire un **langage de test spécifique au domaine**. Plutôt que d'appeler les API que les programmeurs utilisent pour manipuler le système, on bâtit des fonctions et utilitaires qui s'appuient sur elles et rendent les tests plus commodes à écrire et plus faciles à lire. Cet ensemble devient une API spécialisée, un langage que les programmeurs se donnent à eux-mêmes et à ceux qui liront les tests.
+The technique behind 9-2 is named: building a **domain-specific testing language**. Rather than calling the APIs programmers use to manipulate the system, one builds functions and utilities that rely on them and make tests easier to write and read. This set becomes a specialized API, a language programmers give themselves and those who will read the tests.
 
-Le point le plus important est génétique :
+The most important point is genetic:
 
-> « This testing API is not designed up front; rather it evolves from the continued refactoring of test code » (p. 127)
+> "This testing API is not designed up front; rather it evolves from the continued refactoring of test code" (p. 127)
 
-Le DSL de test est un **produit du refactoring**, pas un investissement initial. Martin ne donne ni catalogue, ni convention de nommage, ni critère d'arrêt : il montre un avant/après et fait confiance au lecteur pour reproduire le geste.
+The test DSL is a **product of refactoring**, not an initial investment. Martin gives neither catalog, nor naming convention, nor stopping criterion: he shows a before/after and trusts the reader to reproduce the gesture.
 
 ### 9.7 A Dual Standard (p. 127-130)
 
-La section corrige une lecture possible de 9.3 : l'équipe avait **en partie** raison, le code de l'API de test relève de standards différents. Il doit rester simple, succinct et expressif, mais
+The section corrects a possible reading of 9.3: the team was **partly** right, the test API code follows different standards. It must remain simple, succinct and expressive, but
 
-> « it need not be as efficient as production code » (p. 127)
+> "it need not be as efficient as production code" (p. 127)
 
-car il tourne dans un environnement de test. Martin est précis sur la frontière :
+because it runs in a test environment. Martin is precise about the boundary:
 
-> « But they never involve issues of cleanliness. » (p. 130)
+> "But they never involve issues of cleanliness." (p. 130)
 
-Les écarts tolérés portent sur la mémoire et le CPU, jamais sur la propreté : **standard dual sur la performance, standard unique sur la lisibilité**.
+The tolerated deviations concern memory and CPU, never cleanliness: **dual standard on performance, single standard on readability**.
 
-#### Listings 9-3 à 9-6 (p. 128-129)
+#### Listings 9-3 to 9-6 (p. 128-129)
 
-`EnvironmentControllerTest` version initiale (9-3) enchaîne `assertTrue(hw.heaterState())`, `assertTrue(hw.blowerState())`, `assertFalse(hw.coolerState())`, `assertFalse(hw.hiTempAlarm())`, `assertTrue(hw.loTempAlarm())`. Le problème n'est pas la correction mais la lecture : l'œil alterne entre le nom de l'état et le sens de l'assertion — `heaterState` renvoie à `assertTrue`, `coolerState` à `assertFalse`. Martin qualifie ce va-et-vient de fastidieux et peu fiable (p. 128).
+`EnvironmentControllerTest` initial version (9-3) chains `assertTrue(hw.heaterState())`, `assertTrue(hw.blowerState())`, `assertFalse(hw.coolerState())`, `assertFalse(hw.hiTempAlarm())`, `assertTrue(hw.loTempAlarm())`. The problem is not correctness but reading: the eye alternates between the state name and the meaning of the assertion — `heaterState` maps to `assertTrue`, `coolerState` to `assertFalse`. Martin calls this back-and-forth tedious and unreliable (p. 128).
 
-La version refactorée (9-4) tient en deux lignes :
+The refactored version (9-4) fits in two lines:
 
 ```java
 wayTooCold();
 assertEquals("HBchL", hw.getState());
 ```
 
-L'encodage de `getState()` (Listing 9-6) est : majuscule = allumé, minuscule = éteint, ordre fixe `{heater, blower, cooler, hi-temp-alarm, lo-temp-alarm}` (p. 128).
+The encoding of `getState()` (Listing 9-6) is: uppercase = on, lowercase = off, fixed order `{heater, blower, cooler, hi-temp-alarm, lo-temp-alarm}` (p. 128).
 
-| Chaîne | heater | blower | cooler | hi-temp | lo-temp | Situation |
+| String | heater | blower | cooler | hi-temp | lo-temp | Situation |
 |---|---|---|---|---|---|---|
 | `HBchL` | on | on | off | off | on | way too cold |
 | `hBChl` | off | on | on | off | off | too hot |
 | `HBchl` | on | on | off | off | off | too cold |
 | `hBCHl` | off | on | on | on | off | way too hot |
 
-Martin reconnaît que c'est proche d'une violation de la règle *Avoid Mental Mapping* (renvoi p. 25, note 3 p. 128), mais juge l'encodage approprié : une fois la convention connue, l'œil glisse sur la chaîne et l'interprète d'un coup. Le Listing 9-5 (p. 129) montre quatre tests de ce format, une assertion chacun.
+Martin acknowledges that this is close to violating the *Avoid Mental Mapping* rule (reference p. 25, note 3 p. 128), but judges the encoding appropriate: once the convention is known, the eye glides over the string and interprets it at a glance. Listing 9-5 (p. 129) shows four tests of this format, one assertion each.
 
-Le Listing 9-6 est le cas d'école du double standard : `getState()` concatène des chaînes là où un `StringBuffer` serait plus efficace. Martin assume — les `StringBuffer` sont un peu laids, il les évite même en production quand le coût est faible ; ici l'application est embarquée temps réel et probablement contrainte, alors que l'environnement de test ne l'est pas (p. 129).
+Listing 9-6 is the textbook case of the dual standard: `getState()` concatenates strings where a `StringBuffer` would be more efficient. Martin accepts it — `StringBuffer`s are a bit ugly, he avoids them even in production when the cost is low; here the application is real-time embedded and probably constrained, whereas the test environment is not (p. 129).
 
 ### 9.8 One Assert per Test (p. 130-131)
 
-Une école — celle de Dave Astels (note 4, p. 130) — veut qu'une fonction de test JUnit contienne une et une seule assertion. Martin en voit l'avantage dans 9-5 : ces tests aboutissent à une conclusion unique, rapide à comprendre. Mais 9-2 résiste : il paraît déraisonnable de fusionner une assertion sur le type de sortie (XML) et une assertion sur les sous-chaînes contenues. Le Listing 9-7 découpe donc en deux tests nommés en `given/when/then`. Le premier :
+One school — Dave Astels's (note 4, p. 130) — wants a JUnit test function to contain one and only one assertion. Martin sees the advantage in 9-5: these tests lead to a single conclusion, quick to understand. But 9-2 resists: it seems unreasonable to merge an assertion on the output type (XML) and an assertion on the contained substrings. Listing 9-7 therefore splits into two tests named in `given/when/then`. The first:
 
 ```java
 givenPages("PageOne", "PageOne.ChildOne", "PageTwo");
@@ -168,228 +168,228 @@ whenRequestIsIssued("root", "type:pages");
 thenResponseShouldBeXML();
 ```
 
-Le second reprend les deux mêmes étapes et termine par `thenResponseShouldContain("<name>PageOne</name>", ...)`.
+The second takes the same two steps and ends with `thenResponseShouldContain("<name>PageOne</name>", ...)`.
 
-Le coût est immédiat : duplication du `given` et du `when`. Martin envisage deux remèdes — **TEMPLATE METHOD** avec `given`/`when` dans la classe de base et `then` dans les dérivées (renvoi `[GOF]`), ou `@Before` pour `given`/`when` — puis les écarte : ce serait trop de mécanique pour un problème si mineur (p. 130). Sa conclusion : il préfère les assertions multiples de 9-2.
+The cost is immediate: duplication of `given` and `when`. Martin considers two remedies — **TEMPLATE METHOD** with `given`/`when` in the base class and `then` in the derived classes (reference `[GOF]`), or `@Before` for `given`/`when` — then sets them aside: it would be too much machinery for such a minor problem (p. 130). His conclusion: he prefers the multiple assertions of 9-2.
 
-Puis la position de principe :
+Then the position of principle:
 
-> « I think the single assert rule is a good guideline. » (p. 131)
+> "I think the single assert rule is a good guideline." (p. 131)
 
-Il dit essayer de construire un DSL de test qui la rende possible (comme 9-5), mais ne pas craindre plusieurs assertions. D'où la reformulation : le nombre d'assertions doit être minimisé (p. 131).
+He says he tries to build a test DSL that makes it possible (like 9-5), but does not fear multiple assertions. Hence the reformulation: the number of assertions must be minimized (p. 131).
 
 ### 9.9 Single Concept per Test (p. 131-132)
 
-Meilleure règle selon Martin : **un seul concept par fonction de test**. Le contre-exemple, Listing 9-8, `testAddMonths()` enchaîne neuf assertions sur trois dates dérivées du 31 mai 2004.
+A better rule according to Martin: **a single concept per test function**. The counterexample, Listing 9-8, `testAddMonths()` chains nine assertions on three dates derived from May 31, 2004.
 
-| Bloc | Entrée | Attendu |
+| Block | Input | Expected |
 |---|---|---|
-| 1 | +1 mois sur 31 mai 2004 | 30 juin 2004 |
-| 2 | +2 mois sur 31 mai 2004 | 31 juillet 2004 |
-| 3 | +1 mois, deux fois | 30 juillet 2004 |
+| 1 | +1 month on May 31, 2004 | June 30, 2004 |
+| 2 | +2 months on May 31, 2004 | July 31, 2004 |
+| 3 | +1 month, twice | July 30, 2004 |
 
-Ce test doit être découpé en trois tests indépendants, car il teste trois choses indépendantes ; mêlés, ils forcent le lecteur à reconstituer pourquoi chaque section existe (p. 131). Martin reformule alors les deux concepts en règles métier : sur un mois de 31 jours (mai), +1 mois donne le 30, +2 mois donne le 31 ; sur un mois de 30 jours (juin), +1 mois donne le 30, pas le 31.
+This test must be split into three independent tests, because it tests three independent things; mixed, they force the reader to reconstruct why each section exists (p. 131). Martin then reformulates the two concepts as business rules: on a 31-day month (May), +1 month gives the 30th, +2 months gives the 31st; on a 30-day month (June), +1 month gives the 30th, not the 31st.
 
-La reformulation révèle une règle générale cachée — en incrémentant le mois, la date ne peut dépasser le dernier jour du mois — et donc un test manquant : le 28 février doit donner le 28 mars (p. 132). C'est l'argument le plus fort de la section : **c'est le regroupement qui masquait le cas limite**.
+The reformulation reveals a hidden general rule — when incrementing the month, the date cannot exceed the last day of the month — and therefore a missing test: February 28 must give March 28 (p. 132). It is the strongest argument of the section: **it was the grouping that masked the boundary case**.
 
-La conclusion déplace le critère : ce ne sont pas les assertions multiples qui posent problème, mais le fait qu'il y a plus d'un concept testé. D'où la règle finale :
+The conclusion shifts the criterion: it is not the multiple assertions that pose a problem, but the fact that more than one concept is tested. Hence the final rule:
 
-> « minimize the number of asserts per concept and test just one concept per test function » (p. 132)
+> "minimize the number of asserts per concept and test just one concept per test function" (p. 132)
 
-### 9.10 La tension entre les deux règles
+### 9.10 The tension between the two rules
 
-Martin présente les deux règles comme une progression, mais ne les réconcilie jamais formellement : elles ne mesurent pas la même chose.
+Martin presents the two rules as a progression, but never formally reconciles them: they do not measure the same thing.
 
 | | One Assert per Test | Single Concept per Test |
 |---|---|---|
-| Axe | comptage mécanique des assertions | unité sémantique de l'intention |
-| Optimise | diagnostic local, nom du test = conclusion | coût de lecture, révélation des cas limites |
-| Coût | duplication du `given`/`when`, mécanique de factorisation | tentation du test fourre-tout |
-| Statut | une bonne ligne directrice (p. 131) | la meilleure règle, selon lui (p. 132) |
+| Axis | mechanical counting of assertions | semantic unit of intention |
+| Optimizes | local diagnosis, test name = conclusion | reading cost, revelation of boundary cases |
+| Cost | duplication of `given`/`when`, factoring machinery | temptation of the catch-all test |
+| Status | a good guideline (p. 131) | the best rule, according to him (p. 132) |
 
-Trois cas d'école :
+Three textbook cases:
 
-- **9-5** : les deux règles s'accordent — une assertion, un concept. Cas idéal, obtenu par un DSL de test.
-- **9-8** : les deux règles s'accordent contre le test — neuf assertions, trois concepts.
-- **9-2** : les règles divergent. Un concept (la hiérarchie est rendue en XML), plusieurs assertions. Martin tranche pour le concept et garde quatre assertions réparties sur deux appels (`assertResponseIsXML`, puis `assertResponseContains` avec trois valeurs).
+- **9-5**: the two rules agree — one assertion, one concept. Ideal case, obtained by a test DSL.
+- **9-8**: the two rules agree against the test — nine assertions, three concepts.
+- **9-2**: the rules diverge. One concept (the hierarchy is rendered as XML), several assertions. Martin decides for the concept and keeps four assertions spread over two calls (`assertResponseIsXML`, then `assertResponseContains` with three values).
 
-Une observation sur 9-7 : le découpage *single assert* laisse `thenResponseShouldContain` avec trois valeurs, donc trois assertions si l'on compte les arguments. La règle appliquée à la lettre ne survit pas à une assertion variadique ; Martin ne relève pas la difficulté, ce qui confirme que son critère réel est le **concept**, l'assertion n'étant qu'un indicateur de coût.
+An observation on 9-7: the *single assert* split leaves `thenResponseShouldContain` with three values, hence three assertions if arguments are counted. The rule applied literally does not survive a variadic assertion; Martin does not point out the difficulty, which confirms that his real criterion is the **concept**, the assertion being only a cost indicator.
 
-La hiérarchie implicite, formulable sans trahir le texte : le concept est l'unité de découpage ; le nombre d'assertions est un signal de surcharge, à minimiser *par concept*. 9-8 est mauvais parce qu'il teste trois choses, pas parce qu'il contient neuf `assertEquals` ; un test qui vérifierait neuf facettes d'une même décision resterait acceptable si la décision est unique et nommable.
+The implicit hierarchy, formulable without betraying the text: the concept is the unit of splitting; the number of assertions is an overload signal, to be minimized *per concept*. 9-8 is bad because it tests three things, not because it contains nine `assertEquals`; a test verifying nine facets of a single decision would remain acceptable if the decision is single and nameable.
 
 ### 9.11 F.I.R.S.T. (p. 132-133)
 
-Cinq règles supplémentaires, en acronyme (note 8 : *Object Mentor Training Materials*, p. 132). La colonne du milieu décrit le mode d'échec tel que le livre l'expose — ce qu'on observe quand le critère n'est pas respecté.
+Five additional rules, as an acronym (note 8: *Object Mentor Training Materials*, p. 132). The middle column describes the failure mode as the book presents it — what is observed when the criterion is not met.
 
-| Critère | Test qui échoue (symptôme décrit) | Page |
+| Criterion | Failing test (described symptom) | Page |
 |---|---|---|
-| **Fast** | Tests lents → on ne les lance pas souvent → problèmes trouvés trop tard → on ne se sent plus libre de nettoyer → le code pourrit. | 132 |
-| **Independent** | Un test prépare les conditions du suivant : le premier échec provoque une cascade en aval, diagnostic difficile, défauts aval masqués. | 132 |
-| **Repeatable** | Non reproductible partout (prod, QA, laptop sans réseau) : on a toujours une excuse pour l'échec et on ne peut rien lancer quand l'environnement manque. | 132 |
-| **Self-Validating** | Sortie non booléenne : il faut lire un journal ou comparer deux fichiers à la main, l'échec devient subjectif et l'exécution exige une longue évaluation manuelle. | 132 |
-| **Timely** | Tests écrits après le code : le code peut se révéler difficile à tester, on peut décider qu'il l'est trop, on ne l'a pas conçu pour être testable. | 133 |
+| **Fast** | Slow tests → they are not run often → problems found too late → one no longer feels free to clean → the code rots. | 132 |
+| **Independent** | One test sets up the conditions for the next: the first failure causes a downstream cascade, difficult diagnosis, downstream defects masked. | 132 |
+| **Repeatable** | Not reproducible everywhere (prod, QA, laptop without network): one always has an excuse for failure and cannot run anything when the environment is missing. | 132 |
+| **Self-Validating** | Non-boolean output: one must read a log or compare two files by hand, failure becomes subjective and execution requires long manual evaluation. | 132 |
+| **Timely** | Tests written after the code: the code may prove difficult to test, one may decide it is too difficult, it was not designed to be testable. | 133 |
 
-Notes : **Fast** est le seul critère dont Martin déroule toute la chaîne causale jusqu'à la pourriture du code. **Independent** est une règle de diagnostic autant que d'hygiène : elle sert à localiser la faute. **Repeatable** vise explicitement les dépendances à l'environnement (réseau, base, heure) et justifie plus tard les doublures et l'injection de dépendances du chapitre 10. **Self-Validating** exclut deux pratiques précises : lire un journal, comparer deux fichiers texte. **Timely** est la seule règle qui regarde le *moment* d'écriture, et la seule qui parle de la conception induite. Aucun des cinq critères n'est chiffré : ni durée pour *Fast*, ni définition de ce qu'est un environnement identique pour *Repeatable*.
+Notes: **Fast** is the only criterion for which Martin unfolds the whole causal chain to code rot. **Independent** is a diagnostic rule as much as a hygiene rule: it serves to locate the fault. **Repeatable** explicitly targets environment dependencies (network, database, time) and later justifies the doubles and dependency injection of chapter 10. **Self-Validating** excludes two precise practices: reading a log, comparing two text files. **Timely** is the only rule that looks at the *moment* of writing, and the only one that speaks of induced design. None of the five criteria is quantified: neither duration for *Fast*, nor definition of what an identical environment is for *Repeatable*.
 
-### 9.12 Conclusion et bibliographie (p. 133)
+### 9.12 Conclusion and bibliography (p. 133)
 
-Martin reconnaît avoir à peine effleuré le sujet et qu'un livre entier pourrait y être consacré. Puis la thèse finale, plus forte que celle du début : les tests sont aussi importants pour la santé d'un projet que le code de production, peut-être davantage, parce qu'ils préservent et améliorent la flexibilité, la maintenabilité et la réutilisabilité de ce code.
+Martin acknowledges having barely skimmed the subject and that a whole book could be devoted to it. Then the final thesis, stronger than the initial one: tests are as important to the health of a project as production code, perhaps more, because they preserve and improve the flexibility, maintainability and reusability of that code.
 
-Trois injonctions : garder les tests constamment propres ; les rendre expressifs et succincts ; inventer des API de test qui fonctionnent comme un langage spécifique au domaine. Et la menace en une phrase : si l'on laisse les tests pourrir, le code pourrira aussi.
+Three injunctions: keep the tests constantly clean; make them expressive and succinct; invent testing APIs that work like a domain-specific language. And the threat in one sentence: if the tests are left to rot, the code will rot too.
 
-| Référence | Ouvrage |
+| Reference | Work |
 |---|---|
 | `[RSpec]` | *RSpec: Behavior Driven Development for Ruby Programmers*, Hellesøy & Chelimsky, Pragmatic Bookshelf, 2008 |
 | `[GOF]` | *Design Patterns*, Gamma et al., Addison-Wesley, 1996 |
 
-Autres renvois : l'article IEEE Software de Martin (note 1, p. 122), les *FitNesse Acceptance Test Patterns* (note 2, p. 127), le blog de Dave Astels sur l'assertion unique (note 4, p. 130), *Avoid Mental Mapping* (note 3, p. 128, renvoi p. 25). Aucun ouvrage cité sur les doubles de test, le coverage ou les tests de propriété.
+Other references: Martin's IEEE Software article (note 1, p. 122), *FitNesse Acceptance Test Patterns* (note 2, p. 127), Dave Astels's blog on the single assertion (note 4, p. 130), *Avoid Mental Mapping* (note 3, p. 128, reference p. 25). No cited work on test doubles, coverage or property-based testing.
 
 ---
 
-## Chapitre 10 — Classes (p. 135-152)
+## Chapter 10 — Classes (p. 135-152)
 
 ### 10.1 Class Organization (p. 136)
 
-L'ordre prescrit suit la convention Java : constantes publiques statiques, variables statiques privées, variables d'instance privées, fonctions publiques, puis utilitaires privés **immédiatement après** la fonction publique qui les appelle. Deux principes justifient cet ordre : il y a rarement une bonne raison d'exposer une variable, et placer l'utilitaire privé juste après son appelant suit la **stepdown rule** et fait lire le programme comme un article de journal — titre, chapô, puis détail croissant.
+The prescribed order follows the Java convention: public static constants, private static variables, private instance variables, public functions, then private utilities **immediately after** the public function that calls them. Two principles justify this order: there is rarely a good reason to expose a variable, and placing the private utility just after its caller follows the **stepdown rule** and makes the program read like a newspaper article — headline, lead, then increasing detail.
 
 #### Encapsulation (p. 136)
 
-Privé par défaut, avec une souplesse assumée : on n'est pas fanatique. Une variable ou une fonction peut devenir `protected` ou *package scope* pour être accessible à un test — chez Martin, les tests priment. Mais la formule est immédiatement bornée : on cherche d'abord un moyen de préserver la confidentialité, et l'assouplissement reste le dernier recours.
+Private by default, with an accepted flexibility: one is not fanatical. A variable or function can become `protected` or *package scope* to be accessible to a test — at Martin's, tests come first. But the formula is immediately bounded: one first looks for a way to preserve privacy, and loosening remains the last resort.
 
-> « Loosening encapsulation is always a last resort. » (p. 136)
+> "Loosening encapsulation is always a last resort." (p. 136)
 
-Position remarquable : elle subordonne un principe de conception à un besoin de vérification, tout en refusant d'en faire la solution par défaut. L'asymétrie — le test est dans le même paquet, donc la brèche reste locale — n'est pas commentée.
+A remarkable position: it subordinates a design principle to a verification need, while refusing to make it the default solution. The asymmetry — the test is in the same package, so the breach remains local — is not commented on.
 
 ### 10.2 Classes Should Be Small! (p. 136-138)
 
-La formule reprend celle du chapitre 3 — petites, puis plus petites encore — mais la mesure change, et c'est tout l'intérêt :
+The formula takes up that of chapter 3 — small, then smaller still — but the measure changes, and that is the whole interest:
 
-> « With classes we use a different measure. We count responsibilities. » (p. 136)
+> "With classes we use a different measure. We count responsibilities." (p. 136)
 
-| | Fonctions (ch. 3) | Classes (ch. 10) |
+| | Functions (ch. 3) | Classes (ch. 10) |
 |---|---|---|
-| Unité de mesure | lignes physiques | responsabilités |
-| Signal de classe trop grosse | longueur, imbrication, niveau d'abstraction | nom, conjonction *and* dans la description, raisons de changer |
-| Remède | extraction de fonction | extraction de classe |
+| Unit of measure | physical lines | responsibilities |
+| Signal that a class is too big | length, nesting, level of abstraction | name, the conjunction *and* in the description, reasons to change |
+| Remedy | function extraction | class extraction |
 
-**La preuve par l'exemple.** Le Listing 10-1, `SuperDashboard`, expose environ 70 méthodes publiques (listing abrégé) ; Martin note qu'on parlerait de *God class*. Le Listing 10-2 réduit la classe à cinq méthodes — `getLastFocusedComponent`, `setLastFocused`, `getMajorVersionNumber`, `getMinorVersionNumber`, `getBuildNumber` — et la conclusion tombe : cinq méthodes, c'est encore trop, car la classe a trop de responsabilités (p. 138). C'est la démonstration que la taille en lignes ne dit rien de la taille en responsabilités.
+**Proof by example.** Listing 10-1, `SuperDashboard`, exposes about 70 public methods (abridged listing); Martin notes that one would speak of a *God class*. Listing 10-2 reduces the class to five methods — `getLastFocusedComponent`, `setLastFocused`, `getMajorVersionNumber`, `getMinorVersionNumber`, `getBuildNumber` — and the conclusion falls: five methods is still too many, because the class has too many responsibilities (p. 138). It is the demonstration that size in lines says nothing about size in responsibilities.
 
-**Trois heuristiques qualitatives**, utilisables en revue :
+**Three qualitative heuristics**, usable in review:
 
-1. **Le nom** doit décrire la responsabilité remplie ; le nommage est le premier moyen de déterminer la taille : si l'on ne peut dériver un nom concis, la classe est probablement trop grande (p. 138).
-2. **Les mots-indicateurs** — `Processor`, `Manager`, `Super` — trahissent souvent une agrégation malheureuse de responsabilités.
-3. **La description en 25 mots**, sans `if`, `and`, `or`, ni `but`. La description de `SuperDashboard` — accès au dernier composant focalisé *et* suivi des numéros de version — contient un *and* : c'est le signal.
+1. **The name** must describe the responsibility fulfilled; naming is the first means of determining size: if one cannot derive a concise name, the class is probably too big (p. 138).
+2. **Indicator words** — `Processor`, `Manager`, `Super` — often betray an unfortunate aggregation of responsibilities.
+3. **The 25-word description**, without `if`, `and`, `or`, or `but`. The description of `SuperDashboard` — access to the last focused component *and* tracking of version numbers — contains an *and*: that is the signal.
 
-Le test du *and* est le plus opérationnel et le plus fragile : il repose sur la formulation, pas sur le code.
+The *and* test is the most operational and the most fragile: it relies on phrasing, not on code.
 
 ### 10.3 The Single Responsibility Principle (p. 138-140)
 
-> « a class or module should have one, and only one, reason to change » (p. 138)
+> "a class or module should have one, and only one, reason to change" (p. 138)
 
-SRP donne à la fois une définition de la responsabilité et une règle de taille. La suite du livre fera de la raison de changer une question d'acteur ; ici, le critère reste l'axe de changement observé.
+SRP gives both a definition of responsibility and a size rule. The rest of the book will make the reason to change a question of actor; here, the criterion remains the observed axis of change.
 
-**Application.** La classe allégée de 10-2 a deux raisons de changer : elle suit l'information de version, à mettre à jour à chaque livraison ; elle manipule des composants Swing (elle dérive de `JFrame`). Martin nuance : on mettra sans doute à jour la version quand on change du code Swing, mais la réciproque est fausse — on peut changer la version pour d'autre code. Deux axes indépendants, donc deux responsabilités. L'extraction (Listing 10-3) donne `Version` et ses trois accesseurs, avec un bénéfice secondaire : fort potentiel de réutilisation (p. 139).
+**Application.** The slimmed-down class of 10-2 has two reasons to change: it tracks version information, to be updated at each delivery; it manipulates Swing components (it derives from `JFrame`). Martin nuances: one will probably update the version when changing Swing code, but the converse is false — the version can change for other code. Two independent axes, hence two responsibilities. The extraction (Listing 10-3) gives `Version` and its three accessors, with a secondary benefit: strong reuse potential (p. 139).
 
-La forme du raisonnement compte plus que l'exemple : ce n'est ni le nombre de méthodes ni leur taille qui décide, c'est l'existence de **deux causes de modification indépendantes**. Un `Version` à trois getters est petit et réutilisable ; un `SuperDashboard` à cinq méthodes reste gros.
+The form of the reasoning matters more than the example: it is neither the number of methods nor their size that decides, it is the existence of **two independent causes of modification**. A `Version` with three getters is small and reusable; a `SuperDashboard` with five methods remains big.
 
-**Pourquoi SRP est si souvent violé** (p. 139) : faire fonctionner le logiciel et le rendre propre sont deux activités très différentes ; la place mentale est limitée, on se concentre sur le fonctionnement, ce qui est légitime ; le problème est de croire le travail fini quand le programme marche. On passe au problème suivant au lieu de découper les classes trop pleines.
+**Why SRP is so often violated** (p. 139): making the software work and making it clean are two very different activities; mental space is limited, one focuses on operation, which is legitimate; the problem is to believe the work finished when the program works. One moves on to the next problem instead of splitting overstuffed classes.
 
-**La peur symétrique** — beaucoup de petites classes rendraient le tableau d'ensemble incompréhensible — reçoit une réponse quantitative : un système à nombreuses petites classes n'a pas plus de pièces mobiles qu'un système à quelques grosses, et il y a autant à apprendre dans l'un que dans l'autre. D'où l'analogie : préférez-vous des boîtes à outils avec beaucoup de petits tiroirs bien étiquetés, ou quelques tiroirs où l'on jette tout ?
+**The symmetrical fear** — many small classes would make the big picture incomprehensible — receives a quantitative answer: a system with many small classes does not have more moving parts than a system with a few large ones, and there is as much to learn in one as in the other. Hence the analogy: would you prefer toolboxes with many small well-labeled drawers, or a few drawers where everything is thrown?
 
-Le but est de savoir **où regarder** et de n'avoir à comprendre que la complexité directement concernée ; une grande classe multifonction oblige au contraire à patauger dans ce dont on n'a pas besoin maintenant (p. 140). Le credo : des systèmes composés de nombreuses petites classes, chacune encapsulant une responsabilité, ayant une seule raison de changer, et collaborant avec quelques autres.
+The goal is to know **where to look** and to have to understand only the complexity directly concerned; a large multifunction class, on the contrary, forces one to wade through what is not needed now (p. 140). The creed: systems composed of many small classes, each encapsulating one responsibility, having a single reason to change, and collaborating with a few others.
 
 ### 10.4 Cohesion (p. 140-141)
 
-La cohésion est définie par l'usage des variables d'instance : une classe doit avoir peu de variables ; chaque méthode doit en manipuler une ou plusieurs ; plus une méthode en manipule, plus elle est cohésive ; une classe où **chaque** variable est utilisée par **chaque** méthode est *maximally cohesive*. Martin ajoute aussitôt que ce maximum n'est ni conseillable ni possible : on vise une cohésion élevée, des méthodes et variables codépendantes qui tiennent ensemble comme un tout logique.
+Cohesion is defined by the use of instance variables: a class should have few variables; each method should manipulate one or more; the more a method manipulates, the more cohesive it is; a class where **every** variable is used by **every** method is *maximally cohesive*. Martin immediately adds that this maximum is neither advisable nor possible: one aims for high cohesion, codependent methods and variables that hold together as a logical whole.
 
-**Le `Stack` (Listing 10-4, p. 140)** sert de contre-exemple positif : deux champs (`topOfStack`, `elements`), trois méthodes, et seule `size()` n'utilise pas les deux variables.
+**The `Stack` (Listing 10-4, p. 140)** serves as a positive counterexample: two fields (`topOfStack`, `elements`), three methods, and only `size()` does not use both variables.
 
 ```java
 private int topOfStack = 0;
 List<Integer> elements = new LinkedList<Integer>();
 public int size() { return topOfStack; }
 public void push(int element) { topOfStack++; elements.add(element); }
-public int pop() throws PoppedWhenEmpty { /* corps abrégé ici */ }
+public int pop() throws PoppedWhenEmpty { /* abbreviated body here */ }
 ```
 
-**Le signal de découpage** est un effet de bord indésirable : garder des fonctions courtes et des listes de paramètres courtes conduit parfois à multiplier les variables d'instance utilisées par un sous-ensemble de méthodes. Quand cela arrive, c'est presque toujours qu'une autre classe cherche à sortir de la classe trop grande (p. 140-141), et il faut séparer variables et méthodes en deux classes ou plus. La cohésion fonctionne donc comme un **détecteur de classes latentes** : une variable partagée par deux ou trois méthodes dessine le contour d'une classe qui n'existe pas encore.
+**The splitting signal** is an undesirable side effect: keeping functions short and parameter lists short sometimes leads to multiplying the instance variables used by a subset of methods. When this happens, it is almost always that another class is trying to get out of the too-large class (p. 140-141), and variables and methods must be separated into two or more classes. Cohesion therefore works as a **detector of latent classes**: a variable shared by two or three methods outlines a class that does not yet exist.
 
 ### 10.5 Maintaining Cohesion Results in Many Small Classes (p. 141-146)
 
-#### Le mécanisme
+#### The mechanism
 
-1. On extrait une petite partie d'une grande fonction ; le code extrait utilise quatre variables locales.
-2. Faut-il les passer en arguments ? Non : on les promeut en variables d'instance, et l'extraction ne prend plus aucun paramètre.
-3. Mais la classe perd de la cohésion, puisqu'elle accumule des variables qui n'existent que pour permettre à quelques fonctions de les partager.
-4. Or des fonctions qui veulent partager certaines variables forment une classe en soi.
+1. A small part of a large function is extracted; the extracted code uses four local variables.
+2. Should they be passed as arguments? No: they are promoted to instance variables, and the extraction takes no parameter anymore.
+3. But the class loses cohesion, since it accumulates variables that exist only to let a few functions share them.
+4. Yet functions that want to share certain variables form a class in themselves.
 
-D'où la phrase clé de la section :
+Hence the key sentence of the section:
 
-> « When classes lose cohesion, split them! » (p. 141)
+> "When classes lose cohesion, split them!" (p. 141)
 
-Conséquence : découper une grande fonction en beaucoup de petites fonctions donne souvent l'occasion d'extraire aussi plusieurs petites classes, et le programme y gagne une organisation et une structure plus transparentes.
+Consequence: splitting a large function into many small functions often gives the opportunity to also extract several small classes, and the program gains a more transparent organization and structure.
 
-#### L'exemple `PrintPrimes` (p. 141-146)
+#### The `PrintPrimes` example (p. 141-146)
 
-Le cas vient de Knuth, *Literate Programming* (note 3 : `[Knuth92]`). Martin précise honnêtement qu'il ne s'agit pas du programme tel que Knuth l'a écrit, mais de la sortie de son outil WEB (p. 141).
+The case comes from Knuth, *Literate Programming* (note 3: `[Knuth92]`). Martin explains honestly that it is not the program as Knuth wrote it, but the output of his WEB tool (p. 141).
 
-**État initial (Listing 10-5, p. 141-142)** : tout est dans `main`. Constantes `M`, `RR`, `CC`, `WW`, `ORDMAX` ; variables `P[]`, `PAGENUMBER`, `PAGEOFFSET`, `ROWOFFSET`, `C`, `J`, `K`, `JPRIME`, `ORD`, `SQUARE`, `N`, `MULT[]` ; deux blocs successifs, l'un pour le crible, l'autre pour la pagination. Diagnostic : structure profondément indentée, pléthore de variables bizarres, couplage serré (p. 143).
+**Initial state (Listing 10-5, p. 141-142)**: everything is in `main`. Constants `M`, `RR`, `CC`, `WW`, `ORDMAX`; variables `P[]`, `PAGENUMBER`, `PAGEOFFSET`, `ROWOFFSET`, `C`, `J`, `K`, `JPRIME`, `ORD`, `SQUARE`, `N`, `MULT[]`; two successive blocks, one for the sieve, the other for pagination. Diagnosis: deeply indented structure, plethora of odd variables, tight coupling (p. 143).
 
-**État final (Listings 10-6 à 10-8)** : trois classes, trois axes de changement.
+**Final state (Listings 10-6 to 10-8)**: three classes, three axes of change.
 
-| Classe | Responsabilité | Ce qui la ferait changer |
+| Class | Responsibility | What would make it change |
 |---|---|---|
-| `PrimePrinter` (10-6) | Environnement d'exécution : constantes nommées (`NUMBER_OF_PRIMES`, `ROWS_PER_PAGE`, `COLUMNS_PER_PAGE`), appel du générateur, passage à l'imprimante. | Le mode d'invocation — une conversion en service SOAP affecterait cette classe (p. 146). |
-| `RowColumnPagePrinter` (10-7) | Mise en page : découper une liste en pages de `rowsPerPage` × `columnsPerPage`, en-tête, sauts de ligne et de page, flux de sortie injectable. | Le format de sortie (p. 146). |
-| `PrimeGenerator` (10-8) | Génération des nombres premiers ; `generate(n)` statique, état en portée de classe. | L'algorithme de calcul (p. 146). |
+| `PrimePrinter` (10-6) | Execution environment: named constants (`NUMBER_OF_PRIMES`, `ROWS_PER_PAGE`, `COLUMNS_PER_PAGE`), call to the generator, handover to the printer. | The invocation mode — a conversion to a SOAP service would affect this class (p. 146). |
+| `RowColumnPagePrinter` (10-7) | Pagination: split a list into pages of `rowsPerPage` × `columnsPerPage`, header, line and page breaks, injectable output stream. | The output format (p. 146). |
+| `PrimeGenerator` (10-8) | Generation of prime numbers; static `generate(n)`, class-scoped state. | The calculation algorithm (p. 146). |
 
-Détails utiles : `PrimeGenerator` n'est pas destiné à être instancié — c'est seulement une portée commode où déclarer et cacher ses variables (p. 146) ; `RowColumnPagePrinter` expose `print(int[])` et `setOutput(PrintStream)`, ce qui la rend testable ; `PrimePrinter` ne garde que le `main` et trois constantes locales.
+Useful details: `PrimeGenerator` is not meant to be instantiated — it is only a convenient scope to declare and hide its variables (p. 146); `RowColumnPagePrinter` exposes `print(int[])` and `setOutput(PrintStream)`, which makes it testable; `PrimePrinter` keeps only the `main` and three local constants.
 
-#### Le coût, assumé
+#### The cost, accepted
 
-Le programme refactoré est **plus long** : d'un peu plus d'une page à presque trois (p. 146). Trois raisons données : noms plus longs et descriptifs ; déclarations de fonctions et de classes utilisées comme commentaire ; espaces et formatage pour la lisibilité. Martin ne cache donc pas le compromis — les petites classes coûtent des lignes et des fichiers — et ne donne aucun seuil où le découpage cesserait d'être rentable.
+The refactored program is **longer**: from a little over one page to almost three (p. 146). Three reasons given: longer and descriptive names; declarations of functions and classes used as comments; spaces and formatting for readability. Martin therefore does not hide the trade-off — small classes cost lines and files — and gives no threshold where splitting would cease to be profitable.
 
 #### This was not a rewrite
 
-> « This was not a rewrite! » (p. 146)
+> "This was not a rewrite!" (p. 146)
 
-Les deux versions utilisent le même algorithme et la même mécanique. La transformation s'est faite en écrivant d'abord une suite de tests vérifiant le comportement précis du premier programme, puis en appliquant une myriade de minuscules changements, un à la fois, avec réexécution après chaque pas. C'est la définition du refactoring : petits pas, comportement constant, tests comme filet.
+Both versions use the same algorithm and the same mechanics. The transformation was done by first writing a suite of tests verifying the precise behavior of the first program, then applying a myriad of tiny changes, one at a time, with re-execution after each step. This is the definition of refactoring: small steps, constant behavior, tests as a safety net.
 
-Manque à signaler : le livre **ne montre aucun** de ces tests. Il affirme qu'une suite a été écrite, mais aucun listing de test de `PrintPrimes` n'apparaît — alors que le chapitre 9 vient de faire de la testabilité l'argument central. Le lecteur doit croire l'auteur sur parole.
+Missing to point out: the book **shows none** of these tests. It asserts that a suite was written, but no test listing for `PrintPrimes` appears — although chapter 9 has just made testability the central argument. The reader must take the author's word for it.
 
 ### 10.6 Organizing for Change (p. 147-149)
 
-Dans la plupart des systèmes, le changement est continuel ; chaque changement risque de casser le reste ; dans un système propre, on organise les classes pour **réduire le risque de changement**.
+In most systems, change is continual; each change risks breaking the rest; in a clean system, classes are organized to **reduce the risk of change**.
 
-Le cas d'école est `Sql` (Listing 10-9, p. 147), qui génère des chaînes SQL correctement formées à partir de métadonnées. C'est un travail en cours, sans support des `update`. Ajouter cette fonctionnalité exigera d'ouvrir la classe — or ouvrir une classe introduit un risque : toute modification peut casser d'autre code de la classe, qui doit être entièrement retesté.
+The textbook case is `Sql` (Listing 10-9, p. 147), which generates correctly formed SQL strings from metadata. It is a work in progress, without support for `update`. Adding this feature will require opening the class — now opening a class introduces a risk: any modification can break other code in the class, which must be entirely retested.
 
-**Diagnostic SRP.** `Sql` a deux raisons de changer : l'ajout d'un nouveau type d'instruction, et la modification du détail d'un type existant (par exemple le support des sous-requêtes dans `select`). Deux raisons, donc violation de SRP (p. 147). Indice structurel : des méthodes privées comme `selectWithCriteria` ne concernent qu'un sous-ensemble de la classe — un comportement privé lié à un petit sous-ensemble est une heuristique utile pour repérer les zones à améliorer.
+**SRP diagnosis.** `Sql` has two reasons to change: adding a new statement type, and modifying the detail of an existing type (for example support for subqueries in `select`). Two reasons, hence an SRP violation (p. 147). Structural clue: private methods like `selectWithCriteria` concern only a subset of the class — private behavior linked to a small subset is a useful heuristic for spotting areas to improve.
 
-**Le critère décisif** est le passage le plus souvent oublié du chapitre : le déclencheur d'action est le changement réel du système, pas l'élégance théorique. Si `Sql` est jugée logiquement complète, il n'y a pas à séparer les responsabilités ; si l'on n'a pas besoin d'`update` dans un futur prévisible, il faut la laisser tranquille ; mais dès qu'on se surprend à ouvrir une classe, il faut considérer une correction du design (p. 147). Un indice de violation ne déclenche donc pas un refactoring : c'est **l'axe de changement probable** qui le déclenche.
+**The decisive criterion** is the most often forgotten passage of the chapter: the trigger for action is a real change in the system, not theoretical elegance. If `Sql` is judged logically complete, there is no need to separate responsibilities; if `update` is not needed in the foreseeable future, it must be left alone; but as soon as one catches oneself opening a class, a design correction must be considered (p. 147). An indication of violation therefore does not trigger a refactoring: it is the **likely axis of change** that triggers it.
 
-**La solution (Listing 10-10, p. 148-149).** Chaque méthode publique de l'ancienne `Sql` devient un sous-type : `Sql` abstraite (`generate()`), puis `CreateSql`, `SelectSql`, `InsertSql`, `SelectWithCriteriaSql`, `SelectWithMatchSql`, `FindByKeySql`, `PreparedInsertSql`. Deux utilitaires recueillent le comportement commun : `Where` (critère) et `ColumnList` (colonnes). Les méthodes privées suivent leur usage — `valuesList` dans `InsertSql`, `placeholderList` dans `PreparedInsertSql`.
+**The solution (Listing 10-10, p. 148-149).** Each public method of the old `Sql` becomes a subtype: abstract `Sql` (`generate()`), then `CreateSql`, `SelectSql`, `InsertSql`, `SelectWithCriteriaSql`, `SelectWithMatchSql`, `FindByKeySql`, `PreparedInsertSql`. Two utilities collect the common behavior: `Where` (criterion) and `ColumnList` (columns). Private methods follow their usage — `valuesList` in `InsertSql`, `placeholderList` in `PreparedInsertSql`.
 
-| Bénéfice | Formulation du livre |
+| Benefit | Book's formulation |
 |---|---|
-| Simplicité locale | le code de chaque classe devient *excruciatingly simple* |
-| Compréhension | temps de compréhension réduit à presque rien |
-| Risque interne | quasi nul qu'une fonction en casse une autre |
-| Testabilité | plus facile de prouver toute la logique, classes isolées |
-| Extension | ajouter `update` = créer `UpdateSql`, aucune classe existante ne change |
+| Local simplicity | the code of each class becomes *excruciatingly simple* |
+| Comprehension | comprehension time reduced to almost nothing |
+| Internal risk | almost zero that one function breaks another |
+| Testability | easier to prove all the logic, isolated classes |
+| Extension | adding `update` = creating `UpdateSql`, no existing class changes |
 
-D'où l'OCP (renvoi `[PPP]`, note 4, p. 149) :
+Hence OCP (reference `[PPP]`, note 4, p. 149):
 
-> « Classes should be open for extension but closed for modification. » (p. 149)
+> "Classes should be open for extension but closed for modification." (p. 149)
 
-Et l'idéal : incorporer de nouvelles fonctionnalités en étendant le système, non en modifiant le code existant.
+And the ideal: incorporating new features by extending the system, not by modifying existing code.
 
-**Ce que la démonstration ne montre pas.** Le nombre de classes passe de 1 à 10, ce qui déplace le coût vers la navigation — précisément la peur analysée p. 139, non réexaminée ici. La duplication éventuelle entre `SelectSql`, `SelectWithCriteriaSql` et `SelectWithMatchSql` n'est pas discutée (le listing est un squelette : les corps de `generate()` sont absents). Le critère de changement probable reste un jugement, sans méthode d'estimation. Rien n'est dit sur la migration des appelants existants ni sur la durée du découpage.
+**What the demonstration does not show.** The number of classes goes from 1 to 10, which shifts the cost to navigation — precisely the fear analyzed on p. 139, not re-examined here. The possible duplication between `SelectSql`, `SelectWithCriteriaSql` and `SelectWithMatchSql` is not discussed (the listing is a skeleton: the bodies of `generate()` are absent). The likely-change criterion remains a judgment, without estimation method. Nothing is said about migrating existing callers or about the duration of the split.
 
 ### 10.7 Isolating from Change (p. 149-150)
 
-Le rappel d'OO 101 est bref : les classes concrètes contiennent les détails, les abstraites ne représentent que des concepts ; un client qui dépend de détails concrets est en risque quand ces détails changent, et interfaces et classes abstraites isolent l'impact.
+The reminder of OO 101 is brief: concrete classes contain details, abstract ones represent only concepts; a client that depends on concrete details is at risk when those details change, and interfaces and abstract classes isolate the impact.
 
-Le lien avec les tests est explicite : si `Portfolio` dépend directement d'une API `TokyoStockExchange`, les tests subissent la volatilité de la cotation — il est difficile d'écrire un test quand la réponse change toutes les cinq minutes (p. 149). D'où une interface à une méthode :
+The link with tests is explicit: if `Portfolio` depends directly on a `TokyoStockExchange` API, tests suffer the volatility of the quote — it is hard to write a test when the answer changes every five minutes (p. 149). Hence a one-method interface:
 
 ```java
 public interface StockExchange {
@@ -397,62 +397,62 @@ public interface StockExchange {
 }
 ```
 
-`TokyoStockExchange` l'implémente ; le constructeur de `Portfolio` prend une référence `StockExchange`. Le test fournit `FixedStockExchangeStub`, alimentée par `exchange.fix("MSFT", 100)`, ce qui réduit l'implémentation à une table de correspondance. Le test devient : `portfolio.add(5, "MSFT")` puis `assertEquals(500, portfolio.value())`.
+`TokyoStockExchange` implements it; the `Portfolio` constructor takes a `StockExchange` reference. The test provides `FixedStockExchangeStub`, fed by `exchange.fix("MSFT", 100)`, which reduces the implementation to a lookup table. The test becomes: `portfolio.add(5, "MSFT")` then `assertEquals(500, portfolio.value())`.
 
-Deux propriétés du montage, que le livre emploie sans les théoriser : **déterminisme** — le prix est fixé par le test, donc le résultat est reproductible (lien avec *Repeatable*, p. 132) — et **injection par constructeur** — la dépendance est un paramètre, pas un `new` interne, ce qui rend la substitution possible sans framework.
+Two properties of the setup, which the book uses without theorizing them: **determinism** — the price is fixed by the test, so the result is reproducible (link with *Repeatable*, p. 132) — and **constructor injection** — the dependency is a parameter, not an internal `new`, which makes substitution possible without a framework.
 
-Les bénéfices énumérés : un système assez découplé pour être testé ainsi est plus flexible, favorise la réutilisation, isole ses éléments du changement et rend chacun plus facile à comprendre. Puis le principe, avec renvoi `[PPP]` (note 5) :
+The benefits listed: a system decoupled enough to be tested this way is more flexible, favors reuse, isolates its elements from change and makes each easier to understand. Then the principle, with reference `[PPP]` (note 5):
 
-> « our classes should depend upon abstractions, not on concrete details » (p. 150)
+> "our classes should depend upon abstractions, not on concrete details" (p. 150)
 
-C'est le **Dependency Inversion Principle** : `Portfolio` ne dépend plus des détails de `TokyoStockExchange` mais de l'interface `StockExchange`, concept abstrait de la demande du prix courant d'un symbole, qui isole tous les détails d'obtention du prix, y compris sa provenance.
+It is the **Dependency Inversion Principle**: `Portfolio` no longer depends on the details of `TokyoStockExchange` but on the `StockExchange` interface, an abstract concept of the current price request for a symbol, which isolates all details of obtaining the price, including its source.
 
-Progression des trois principes dans le chapitre : SRP découpe par raison de changer, OCP protège des axes d'extension, DIP oriente les flèches vers les abstractions. Les trois sont présentés par l'exemple, jamais par une définition formelle complète.
+Progression of the three principles in the chapter: SRP splits by reason to change, OCP protects against axes of extension, DIP directs the arrows toward abstractions. The three are presented by example, never by a complete formal definition.
 
-### 10.8 Bibliographie (p. 151)
+### 10.8 Bibliography (p. 151)
 
-| Référence | Ouvrage |
+| Reference | Work |
 |---|---|
 | `[RDD]` | *Object Design: Roles, Responsibilities, and Collaborations*, Wirfs-Brock et al., Addison-Wesley, 2002 |
 | `[PPP]` | *Agile Software Development: Principles, Patterns, and Practices*, Robert C. Martin, Prentice Hall, 2002 |
 | `[Knuth92]` | *Literate Programming*, Donald E. Knuth, CSLI, Stanford, 1992 |
 
-Réserve de fidélité : dans la source, l'ordre des trois entrées est brouillé (l'éditeur de `[PPP]` est détaché de son titre, le bloc `[Knuth92]` s'intercale). Le contenu se reconstitue sans ambiguïté, mais la mise en page de cette page n'est pas fiable.
+Fidelity caveat: in the source, the order of the three entries is scrambled (the publisher of `[PPP]` is detached from its title, the `[Knuth92]` block interposes itself). The content can be reconstructed unambiguously, but the layout of that page is not reliable.
 
 ---
 
-## Ce que les chapitres ne disent pas
+## What the chapters do not say
 
-**Tests.** Aucune métrique : ni seuil de couverture, ni durée maximale pour *Fast*, ni nombre de tests par classe ; la couverture n'est jamais quantifiée, seulement supposée plus élevée (p. 124). Aucune taxonomie des doubles : *mock* apparaît une fois (p. 122), *stub* une fois (p. 150), sans distinction ni critère de choix. Aucun outillage : pas de framework, de configuration, de CI, de parallélisation — alors que *Fast* en dépendrait largement. Aucune exception aux trois lois (spike, code généré, legacy) : le chapitre affirme un rythme, pas un régime de dérogations. Aucun coût de la propreté des tests : il dit qu'il faut les maintenir propres, jamais combien de temps cela prend ni comment arbitrer face à une échéance. La règle *un concept par test* n'est pas outillée : rien n'indique comment identifier un concept, et le Listing 9-8 est décrit, pas transformé. Enfin, le lien entre les trois lois et F.I.R.S.T. n'est pas fait : les deux listes se succèdent sans articulation.
+**Tests.** No metric: neither coverage threshold, nor maximum duration for *Fast*, nor number of tests per class; coverage is never quantified, only assumed higher (p. 124). No taxonomy of doubles: *mock* appears once (p. 122), *stub* once (p. 150), without distinction or selection criterion. No tooling: no framework, configuration, CI, parallelization — although *Fast* would largely depend on it. No exception to the three laws (spike, generated code, legacy): the chapter asserts a rhythm, not a system of exemptions. No cost of test cleanliness: it says they must be kept clean, never how much time that takes nor how to arbitrate against a deadline. The *one concept per test* rule is not tooled: nothing indicates how to identify a concept, and Listing 9-8 is described, not transformed. Finally, the link between the three laws and F.I.R.S.T. is not made: the two lists follow one another without articulation.
 
-**Classes.** Aucun seuil : le chapitre dit *small*, puis *smaller than that*, refuse la mesure en lignes, propose la responsabilité — sans jamais donner de borne, même indicative. La raison de changer n'est pas opérationnalisée : le critère dépend d'un jugement sur les changements futurs, et Martin recommande explicitement de ne rien faire tant que le changement n'est pas là (p. 147). La cohésion repose sur un seul indicateur, l'usage des variables d'instance : une classe peut être cohésive autour d'un paquet de données sans cohérence conceptuelle, cas non traité. Le coût des petites classes est reconnu (une page devient presque trois, p. 146) mais jamais arbitré. Le découpage de `Sql` n'est pas montré en entier : corps de `generate()` absents, duplication entre variantes de `select` non traitée, migration des appelants non évoquée. `PrintPrimes` affirme une suite de tests qu'aucun listing ne montre. SRP, OCP et DIP sont illustrés, pas définis : les formulations complètes appartiennent à `[PPP]` et à *Clean Architecture*, renvoyé sans être nommé. Enfin, l'héritage n'est pas traité comme un problème de couplage, alors que le Listing 10-10 en fait un usage intensif (sept sous-classes de `Sql`), et la composition n'est jamais opposée à l'héritage.
+**Classes.** No threshold: the chapter says *small*, then *smaller than that*, refuses measurement in lines, proposes responsibility — without ever giving a bound, even an indicative one. The reason to change is not operationalized: the criterion depends on a judgment about future changes, and Martin explicitly recommends doing nothing as long as the change is not there (p. 147). Cohesion rests on a single indicator, the use of instance variables: a class can be cohesive around a package of data without conceptual coherence, a case not addressed. The cost of small classes is acknowledged (one page becomes almost three, p. 146) but never arbitrated. The splitting of `Sql` is not shown in full: bodies of `generate()` absent, duplication between variants of `select` not addressed, migration of callers not mentioned. `PrintPrimes` asserts a test suite that no listing shows. SRP, OCP and DIP are illustrated, not defined: the complete formulations belong to `[PPP]` and to *Clean Architecture*, referenced without being named. Finally, inheritance is not treated as a coupling problem, although Listing 10-10 makes intensive use of it (seven subclasses of `Sql`), and composition is never opposed to inheritance.
 
-**Ensemble.** Le lien logique est affirmé — les tests rendent le changement possible (p. 124), le découpage n'est pas une réécriture (p. 146) — mais aucun exemple ne déroule les deux ensemble : on ne voit jamais les tests qui ont permis de découper `Sql` ou `PrintPrimes`. Aucun cas de contradiction entre les conseils n'est examiné, par exemple un test très couplé à la classe concrète qu'on veut découper — situation banale, puisque découper `Sql` casse les tests écrits contre `Sql`. Aucun chiffre économique non plus : les arguments sont des récits et des analogies (boîte à outils, article de journal, mélodie), pas des mesures.
+**Together.** The logical link is asserted — tests make change possible (p. 124), splitting is not a rewrite (p. 146) — but no example unfolds the two together: one never sees the tests that made it possible to split `Sql` or `PrintPrimes`. No case of contradiction between the pieces of advice is examined, for example a test very coupled to the concrete class one wants to split — a banal situation, since splitting `Sql` breaks tests written against `Sql`. No economic figures either: the arguments are narratives and analogies (toolbox, newspaper article, melody), not measurements.
 
-## Lecture d'agent
+## Agent reading
 
-**Le seul critère dur du chapitre 9 est la lisibilité, et il se teste en lecture.** Un test dont on ne peut pas énoncer l'intention en une phrase, sans ouvrir le code de production, est à refactorer. Les symptômes de 9-1 sont directement détectables : duplication du montage, appels de conversion sans rapport avec l'intention, construction d'objets techniques au milieu du scénario, noms fautifs. Le remède est mécanique : extraire un DSL de test (`makePages`, `submitRequest`, `assertResponseIsXML`), faire apparaître BUILD-OPERATE-CHECK, itérer. Et ne pas concevoir ce DSL à l'avance (p. 127) : il émerge du refactoring des tests existants — ne pas proposer d'abstraction de test avant que trois tests la réclament.
+**The only hard criterion of chapter 9 is readability, and it is tested by reading.** A test whose intention cannot be stated in one sentence, without opening the production code, is to be refactored. The symptoms of 9-1 are directly detectable: duplicated setup, conversion calls unrelated to the intention, construction of technical objects in the middle of the scenario, misspelled names. The remedy is mechanical: extract a test DSL (`makePages`, `submitRequest`, `assertResponseIsXML`), bring out BUILD-OPERATE-CHECK, iterate. And do not design this DSL in advance (p. 127): it emerges from refactoring existing tests — do not propose a test abstraction before three tests demand it.
 
-**Le partage assert/concept, en pratique.** Ne pas appliquer la règle de l'assertion unique comme une règle de comptage. Appliquer le test du concept : le nom énonce-t-il une décision unique ? Si oui, plusieurs assertions sont acceptables (9-2), surtout quand le découpage produirait de la duplication de `given`/`when`. Si non, découper (9-8) — et vérifier que le découpage ne révèle pas un cas limite manquant, comme le 28 février de la p. 132. Le coût de la factorisation (`TEMPLATE METHOD`, `@Before`) doit rester inférieur au gain : Martin juge explicitement que ce serait trop de mécanique pour si peu (p. 130).
+**The assert/concept split, in practice.** Do not apply the single-assertion rule as a counting rule. Apply the concept test: does the name state a single decision? If so, multiple assertions are acceptable (9-2), especially when splitting would produce duplication of `given`/`when`. If not, split (9-8) — and check that the split does not reveal a missing boundary case, like February 28 on p. 132. The cost of factoring (`TEMPLATE METHOD`, `@Before`) must remain less than the gain: Martin explicitly judges that it would be too much machinery for so little (p. 130).
 
-**Ce qui est autorisé dans un test et ne l'est pas dans le code de production.** On peut sacrifier l'efficacité (concaténations au lieu de `StringBuffer`, p. 129), jamais la propreté (p. 130). Un agent peut donc laisser passer une implémentation de test naïve et lente ; il ne peut pas laisser passer des noms cryptiques, des scénarios dupliqués ou une intention illisible. Attention : inefficace ne veut pas dire non déterministe — *Repeatable* reste exigé.
+**What is allowed in a test and not in production code.** One can sacrifice efficiency (concatenations instead of `StringBuffer`, p. 129), never cleanliness (p. 130). An agent can therefore let a naive and slow test implementation pass; it cannot let cryptic names, duplicated scenarios or unreadable intention pass. Careful: inefficient does not mean non-deterministic — *Repeatable* is still required.
 
-**Mesurer la taille d'une classe : ne pas compter les méthodes.** Trois passes : le nom décrit-il une responsabilité, sans `Manager`/`Processor`/`Super` ? peut-on décrire la classe en 25 mots sans employer *and* ? combien de raisons de changer indépendantes existe-t-il ? `SuperDashboard`, avec ses cinq méthodes, échoue au test du nom (`Super`) comme à celui du *and* dans sa description (p. 138) ; une classe longue peut passer si elle n'a qu'une raison de changer.
+**Measuring the size of a class: do not count methods.** Three passes: does the name describe a responsibility, without `Manager`/`Processor`/`Super`? can the class be described in 25 words without using *and*? how many independent reasons to change exist? `SuperDashboard`, with its five methods, fails the name test (`Super`) as well as the *and* test in its description (p. 138); a long class can pass if it has only one reason to change.
 
-**Détecter une classe latente : regarder l'usage des variables, pas la longueur.** Si un sous-ensemble de méthodes partage un sous-ensemble de variables, il y a probablement une classe à extraire (p. 140-141). Le geste est réversible et bon marché : promouvoir les locales en champs, extraire, constater la perte de cohésion, séparer. C'est un mécanisme de découverte, pas une règle de style.
+**Detecting a latent class: look at variable usage, not length.** If a subset of methods shares a subset of variables, there is probably a class to extract (p. 140-141). The gesture is reversible and cheap: promote locals to fields, extract, observe the loss of cohesion, separate. It is a discovery mechanism, not a style rule.
 
-**Quand découper — et surtout quand ne pas découper.** Le critère est le changement réel (p. 147). Un indice de violation SRP, comme une méthode privée liée à un seul cas d'usage, est une hypothèse, pas un ordre de refactoring. Classe stable et complète : la laisser. Dès qu'on l'ouvre pour la modifier, envisager le découpage — c'est le moment où le risque est déjà payé.
+**When to split — and above all when not to split.** The criterion is the real change (p. 147). An indication of an SRP violation, like a private method tied to a single use case, is a hypothesis, not a refactoring order. Stable and complete class: leave it. As soon as one opens it to modify it, consider splitting — that is the moment when the risk is already paid.
 
-**Le patron de découpage par axe de changement.** Les deux exemples de découpage du chapitre, et le cas d'inversion de dépendance, se lisent de la même façon : nommer les responsabilités, puis vérifier qu'un changement ne touche qu'une classe.
+**The splitting pattern by axis of change.** The two splitting examples of the chapter, and the dependency inversion case, read the same way: name the responsibilities, then check that a change touches only one class.
 
-| Exemple | Axes identifiés | Classes obtenues |
+| Example | Identified axes | Resulting classes |
 |---|---|---|
-| `PrintPrimes` (p. 146) | invocation / format de sortie / algorithme | `PrimePrinter`, `RowColumnPagePrinter`, `PrimeGenerator` |
-| `Sql` (p. 147-149) | type d'instruction / détail d'une instruction / syntaxe commune | `Sql` abstraite, un sous-type par instruction, `Where`, `ColumnList` |
-| `Portfolio` (p. 149-150) | calcul de la valeur / obtention des cours (inversion de dépendance, pas découpage en plusieurs classes) | `Portfolio`, interface `StockExchange`, implémentations concrète et de test |
+| `PrintPrimes` (p. 146) | invocation / output format / algorithm | `PrimePrinter`, `RowColumnPagePrinter`, `PrimeGenerator` |
+| `Sql` (p. 147-149) | statement type / detail of a statement / common syntax | abstract `Sql`, one subtype per statement, `Where`, `ColumnList` |
+| `Portfolio` (p. 149-150) | value calculation / obtaining quotes (dependency inversion, not splitting into several classes) | `Portfolio`, `StockExchange` interface, concrete and test implementations |
 
-Chaque ligne se vérifie par une question unique : si X change, combien de classes dois-je rouvrir ? Une seule : l'axe est bon. Toutes : l'axe est mal choisi.
+Each row is verified by a single question: if X changes, how many classes must I reopen? One: the axis is good. All: the axis is badly chosen.
 
-**Garde-fous contre un agent trop zélé.** Trois refus fondés sur le texte : refuser de découper une classe stable au nom de SRP (p. 147) ; refuser d'introduire une abstraction avant que le changement soit réel, tout en orientant vers des abstractions les dépendances déjà identifiées comme volatiles (p. 149-150) ; refuser de réécrire — le modèle est le petit pas testé, pas la réécriture propre (p. 146). Et une séquence : on ne découpe pas `PrintPrimes` sans la suite de tests qui prouve que le comportement ne bouge pas. Tests d'abord, découpage ensuite.
+**Safeguards against an overzealous agent.** Three refusals based on the text: refuse to split a stable class in the name of SRP (p. 147); refuse to introduce an abstraction before the change is real, while directing toward abstractions the dependencies already identified as volatile (p. 149-150); refuse to rewrite — the model is the tested small step, not the clean rewrite (p. 146). And one sequence: `PrintPrimes` is not split without the test suite proving that behavior does not move. Tests first, splitting afterwards.
 
-**Le point aveugle à signaler dans un rapport.** Un audit fondé sur ces deux chapitres peut établir la lisibilité des tests, la taille en responsabilités, la cohésion et la direction des dépendances. Il ne peut pas conclure sur la couverture réelle, la vitesse de la suite, la duplication entre sous-classes, ni le coût de migration. Ces chapitres donnent des heuristiques de jugement, pas un tableau de bord : toute conclusion chiffrée doit venir d'une mesure extérieure au livre.
+**The blind spot to point out in a report.** An audit based on these two chapters can establish the readability of tests, size in responsibilities, cohesion and dependency direction. It cannot conclude on real coverage, suite speed, duplication between subclasses, or migration cost. These chapters give heuristics of judgment, not a dashboard: any quantified conclusion must come from a measurement external to the book.

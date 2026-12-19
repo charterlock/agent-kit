@@ -1,93 +1,93 @@
-# Legacy Code — carte de lecture
+# Legacy Code — reading map
 
-Référence de travail pour les agents qui doivent **modifier du code existant sans tests** : comprendre ce qu'on risque, poser un filet, casser une dépendance, écrire le test qui manque, puis changer.
+Working reference for agents that must **modify existing code without tests**: understand what is at risk, put a net in place, break a dependency, write the missing test, then change.
 
-**Source** : Michael C. Feathers, *Working Effectively with Legacy Code*, Prentice Hall, 2004. PDF de **458 pages**, texte extractible. Les numéros cités (`p. 18`) renvoient à la **page imprimée** ; **la page imprimée vaut la page PDF moins 23** (PDF 26 = p. 3). La pagination imprimée est présente dans les en-têtes courants.
+**Source**: Michael C. Feathers, *Working Effectively with Legacy Code*, Prentice Hall, 2004. **458-page** PDF, extractable text. The numbers cited (`p. 18`) refer to the **printed page**; **the printed page is the PDF page minus 23** (PDF 26 = p. 3). Printed pagination is present in the running headers.
 
-**Thèse du livre** : « To me, legacy code is simply code without tests » (p. xvi). Ce n'est pas une définition par l'âge, l'auteur ou la laideur : c'est une définition par ce qui manque pour changer sans peur. Le corollaire est inconfortable — un code propre et bien structuré reste du legacy s'il n'a pas de tests (p. xvi).
+**Book's thesis**: "To me, legacy code is simply code without tests" (p. xvi). It is not a definition by age, author or ugliness: it is a definition by what is missing in order to change without fear. The corollary is uncomfortable — clean, well-structured code remains legacy if it has no tests (p. xvi).
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Chapitres | Contenu | Pages |
+| File | Chapters | Content | Pages |
 |---|---|---|---|
-| `01-changing-software.md` | 1-2 | Les quatre raisons de changer, ce qui change et ce qui est préservé, Edit and Pray vs Cover and Modify, ce qu'est un test unitaire, le Legacy Code Change Algorithm | 3-20 |
-| `02-sensing-separation-seams.md` | 3-4 | Sensing et separation, fake objects, définition d'un seam, enabling point, seams de prétraitement, de link et d'objet | 21-44 |
+| `01-changing-software.md` | 1-2 | The four reasons to change, what changes and what is preserved, Edit and Pray vs Cover and Modify, what a unit test is, the Legacy Code Change Algorithm | 3-20 |
+| `02-sensing-separation-seams.md` | 3-4 | Sensing and separation, fake objects, definition of a seam, enabling point, preprocessing, link and object seams | 21-44 |
 | `03-sprout-wrap-safe-editing.md` | 6, 23 | Sprout Method/Class, Wrap Method/Class, hyperaware editing, single-goal editing, Preserve Signatures, Lean on the Compiler | 57-76, 309-318 |
-| `04-getting-into-harness.md` | 9-10 | Sept cas de classe impossible à instancier, trois cas de méthode impossible à exécuter, et la technique de sortie pour chacun | 105-150 |
-| `05-effects-and-characterization.md` | 11-13 | Effect sketches, propagation des effets, interception points, pinch points, characterization tests, targeted testing | 151-196 |
-| `06-dependency-breaking-catalog.md` | 25 | Les 24 techniques du catalogue, classées par problème, avec leur mécanisme, leur enabling point et leur risque | 325-414 |
-| `07-quick-reference.md` | 1-25 | Synthèse écrite par le kit, **pas un chapitre** : questions avant de toucher, choix Sprout/Wrap, édition sans filet, catalogue en un coup d'œil, refus, checklist, limites. Chargée à la demande par le skill `legacy-code` | — |
+| `04-getting-into-harness.md` | 9-10 | Seven cases of a class impossible to instantiate, three cases of a method impossible to execute, and the way out for each | 105-150 |
+| `05-effects-and-characterization.md` | 11-13 | Effect sketches, effect propagation, interception points, pinch points, characterization tests, targeted testing | 151-196 |
+| `06-dependency-breaking-catalog.md` | 25 | The 24 catalog techniques, classified by problem, with their mechanism, their enabling point and their risk | 325-414 |
+| `07-quick-reference.md` | 1-25 | Synthesis written by the kit, **not a chapter**: questions before touching, Sprout/Wrap choice, editing without a net, catalog at a glance, refusals, checklist, limits. Loaded on demand by the `legacy-code` skill | — |
 
-## Les chapitres non distillés, et pourquoi
+## The chapters not distilled, and why
 
-Le livre compte 24 chapitres. Cette tranche en couvre douze, plus le catalogue. Les autres ne sont pas perdus : ils sont **hors du périmètre opérationnel** de ce skill, et voici la raison de chacun.
+The book has 24 chapters. This slice covers twelve, plus the catalog. The others are not lost: they are **outside the operational scope** of this skill, and here is the reason for each.
 
-| Chapitres | Pages | Pourquoi ils ne sont pas ici |
+| Chapters | Pages | Why they are not here |
 |---|---|---|
-| 5. Tools | 45-54 | Outillage de 2004 : IDE, JUnit, FIT, outils de refactoring par langage. Tout a changé ; les principes sont dans `01` et `03`. |
-| 7. It Takes Forever to Make a Change | 77-86 | Lag time de build, découpage des dépendances de compilation. Utile mais très lié aux builds C++ de l'époque. |
-| 8. How Do I Add a Feature? | 87-104 | TDD et *programming by difference*. Renvoyé à `tdd-by-example` et `outside-in-tdd`, qui couvrent le cycle mieux que ce chapitre. |
-| 14-15. Libraries, API calls | 197-208 | Deux chapitres courts : wrapper fin autour d'une API tierce, *Skin and Wrap the API*. Résumés dans `04` (§ 11). |
-| 16-18. Comprendre, structurer, tests | 209-214, 215-226, 227-230 | Notes, sketching, naked CRC, conversation scrutiny, rangement des tests. Ce sont des techniques de découverte, pas de changement sûr. |
-| 19. My Project Is Not Object Oriented | 231-244 | Procédural vers objet, cas C. Recoupe le catalogue de `06` pour les langages sans objet. |
-| 20-22. Grosses classes, méthodes monstres | 245-308 | Extract Class, méthodes de 500 lignes, refactoring manuel. Renvoyé à `refactoring`, qui possède les mechanics. |
-| 24. We Feel Overwhelmed | 319-322 | Chapitre de motivation. Rien d'opératoire, et le ton ne survit pas à un digest. |
-| Appendice. Refactoring | 415-420 | `Extract Method` pas à pas, déjà couvert par `refactoring`. |
-| Glossaire | 421 | Définitions courtes, redonnées ici quand elles servent. |
+| 5. Tools | 45-54 | 2004 tooling: IDEs, JUnit, FIT, refactoring tools per language. Everything has changed; the principles are in `01` and `03`. |
+| 7. It Takes Forever to Make a Change | 77-86 | Build lag time, breaking compilation dependencies. Useful but very tied to the C++ builds of the time. |
+| 8. How Do I Add a Feature? | 87-104 | TDD and *programming by difference*. Referred to `tdd-by-example` and `outside-in-tdd`, which cover the cycle better than this chapter. |
+| 14-15. Libraries, API calls | 197-208 | Two short chapters: thin wrapper around a third-party API, *Skin and Wrap the API*. Summarized in `04` (§ 11). |
+| 16-18. Understanding, structuring, tests | 209-214, 215-226, 227-230 | Notes, sketching, naked CRC, conversation scrutiny, organizing tests. These are discovery techniques, not safe change. |
+| 19. My Project Is Not Object Oriented | 231-244 | Procedural to object, C case. Overlaps the `06` catalog for languages without objects. |
+| 20-22. Big classes, monster methods | 245-308 | Extract Class, 500-line methods, manual refactoring. Referred to `refactoring`, which owns the mechanics. |
+| 24. We Feel Overwhelmed | 319-322 | Motivation chapter. Nothing operational, and the tone does not survive a digest. |
+| Appendix. Refactoring | 415-420 | Step-by-step `Extract Method`, already covered by `refactoring`. |
+| Glossary | 421 | Short definitions, repeated here where useful. |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier | Page |
+| Concrete question | File | Page |
 |---|---|---|
-| « Ce code est-il du legacy ? » | `00` | xvi |
-| « Qu'est-ce que je risque en changeant ça ? » | `01` | 7-8 |
-| « Comment savoir que je n'ai rien cassé ? » | `01`, `05` | 10-14, 185-196 |
-| « Par où commencer une modification ? » | `01` | 18-20 |
-| « Je ne peux pas instancier cette classe dans un test » | `02`, `04` | 21-25, 105-136 |
-| « Je ne peux pas exécuter cette méthode dans un test » | `04` | 137-150 |
-| « Où est la couture que je peux exploiter ? » | `02` | 29-44 |
-| « Qu'est-ce qu'un enabling point ? » | `02` | 36 |
-| « Je dois livrer aujourd'hui, je n'ai pas le temps » | `03` | 57-76 |
-| « Comment ajouter du code testé dans une méthode non testée ? » | `03` | 59-75 |
-| « Quels tests écrire quand je ne sais pas quoi tester ? » | `05` | 185-196 |
-| « Quelles méthodes dois-je tester ? » | `05` | 151-171 |
-| « Plusieurs classes changent ensemble, dois-je toutes les mettre sous test ? » | `05` | 173-184 |
-| « Comment casser cette dépendance précise ? » | `06` | 325-414 |
-| « Comment faire un changement sans rien casser du tout ? » | `03` | 309-318 |
+| "Is this code legacy?" | `00` | xvi |
+| "What are the risks of changing this?" | `01` | 7-8 |
+| "How do I know I haven't broken anything?" | `01`, `05` | 10-14, 185-196 |
+| "Where do I start a modification?" | `01` | 18-20 |
+| "I can't instantiate this class in a test" | `02`, `04` | 21-25, 105-136 |
+| "I can't execute this method in a test" | `04` | 137-150 |
+| "Where is the seam I can exploit?" | `02` | 29-44 |
+| "What is an enabling point?" | `02` | 36 |
+| "I have to deliver today, I don't have time" | `03` | 57-76 |
+| "How do I add tested code into an untested method?" | `03` | 59-75 |
+| "What tests should I write when I don't know what to test?" | `05` | 185-196 |
+| "Which methods should I test?" | `05` | 151-171 |
+| "Several classes change together, should I put them all under test?" | `05` | 173-184 |
+| "How do I break this specific dependency?" | `06` | 325-414 |
+| "How do I make a change without breaking anything at all?" | `03` | 309-318 |
 
-## Quatre parcours de lecture
+## Four reading paths
 
-**Agent qui doit livrer un correctif dans l'heure** — `03` (Sprout/Wrap, Preserve Signatures, Lean on the Compiler) puis `06` (la technique qui correspond à la dépendance bloquante). C'est le parcours d'urgence : il ajoute du code testé, il ne prétend pas sauver l'existant.
+**Agent that must deliver a fix within the hour** — `03` (Sprout/Wrap, Preserve Signatures, Lean on the Compiler) then `06` (the technique matching the blocking dependency). This is the emergency path: it adds tested code, it does not claim to save the existing code.
 
-**Agent qui doit poser un filet avant de toucher** — `01` (l'algorithme en cinq étapes), `05` (effects, characterization), puis `04` si la classe résiste. C'est le parcours propre.
+**Agent that must put a net in place before touching anything** — `01` (the five-step algorithm), `05` (effects, characterization), then `04` if the class resists. This is the clean path.
 
-**Agent qui relit du code legacy** — `01` (la définition, les trois questions), `05` (§ 5-7 : pinch points et characterization), `02` (§ 3-4 : seams et enabling points). Il ne refactore pas : il nomme ce qui manque.
+**Agent that reviews legacy code** — `01` (the definition, the three questions), `05` (§ 5-7: pinch points and characterization), `02` (§ 3-4: seams and enabling points). It does not refactor: it names what is missing.
 
-**Agent qui doit choisir une technique** — `06` seul. Le catalogue est autonome, avec un guide de sélection en tête.
+**Agent that must choose a technique** — `06` alone. The catalog is self-contained, with a selection guide at the top.
 
-## Ce que le livre répète
+## What the book repeats
 
-1. **Sans test, on ne sait pas qu'on a préservé le comportement.** « Preserving existing behavior is one of the largest challenges in software development » (p. 7). Le livre entier est une réponse à cette phrase.
-2. **Il faut trois choses, pas une** : savoir ce qu'on change, savoir qu'on l'a bien changé, savoir qu'on n'a rien cassé d'autre (p. 8). Un agent qui ne répond qu'à la première question improvise.
-3. **Le test local bat le test système.** « Do you want your feedback in a minute or overnight? » (p. 11). Un test qui prend une nuit ne sert pas à changer.
-4. **Une dépendance est le plus souvent ce qui empêche de tester** (p. 16). Casser une dépendance n'est pas un péché de design : c'est une incision, et la cicatrice se referme quand les tests sont là (p. 18).
-5. **Il y a un seam partout où le comportement peut changer sans éditer l'endroit** (p. 31). Trouver le seam, c'est trouver l'enabling point — l'endroit où l'on décide quelle implémentation tourne (p. 36).
-6. **Le changement se fait par petits pas prouvés.** « Programming is the art of doing one thing at a time » (p. 312). Un diff qui fait trois choses n'est pas relisible.
-7. **Les techniques du catalogue ne rendent pas le design meilleur** (p. 325). Elles rendent le code testable. Le design vient après, avec des tests.
+1. **Without a test, you do not know that you preserved behavior.** "Preserving existing behavior is one of the largest challenges in software development" (p. 7). The whole book is an answer to that sentence.
+2. **You need three things, not one**: know what you are changing, know that you changed it correctly, know that you broke nothing else (p. 8). An agent that answers only the first question is improvising.
+3. **A local test beats a system test.** "Do you want your feedback in a minute or overnight?" (p. 11). A test that takes a night is no use for changing.
+4. **A dependency is most often what prevents testing** (p. 16). Breaking a dependency is not a design sin: it is an incision, and the scar closes when the tests are in place (p. 18).
+5. **There is a seam wherever behavior can change without editing that place** (p. 31). Finding the seam is finding the enabling point — the place where you decide which implementation runs (p. 36).
+6. **Change happens in small proven steps.** "Programming is the art of doing one thing at a time" (p. 312). A diff that does three things cannot be read.
+7. **The catalog techniques do not make the design better** (p. 325). They make the code testable. Design comes later, with tests.
 
-## Ce que le livre ne donne pas
+## What the book does not give
 
-- **Aucune stratégie de migration.** Le livre traite le changement local, pas la sortie d'un système. Rien sur le strangler pattern, les feature flags, la coexistence de deux systèmes.
-- **Aucune métrique.** Pas de couverture cible, pas de seuil, pas de tableau de bord. Feathers raisonne en minutes de feedback, pas en pourcentage.
-- **Aucun code réutilisable.** Les exemples sont Java, C++ et C# de 2004, avec des APIs qui n'existent plus. Ils illustrent un raisonnement ; ils ne se copient pas.
-- **Aucune réponse sur les tests de bout en bout.** Le livre recommande les tests locaux et laisse les tests système à d'autres. Le compromis est explicite (p. 14), pas résolu.
-- **Aucune méthode pour comprendre un domaine.** Comprendre le code est traité comme un préalable (ch. 16-17), pas comme un savoir-faire guidé.
-- **Aucune garantie.** Feathers répète que les techniques du catalogue sont des refactorings **faits sans tests** : « This doesn't mean that they are completely safe » (p. 325).
+- **No migration strategy.** The book addresses local change, not exiting a system. Nothing on the strangler pattern, feature flags, coexistence of two systems.
+- **No metric.** No target coverage, no threshold, no dashboard. Feathers reasons in minutes of feedback, not percentages.
+- **No reusable code.** The examples are Java, C++ and C# from 2004, with APIs that no longer exist. They illustrate reasoning; they are not copied.
+- **No answer on end-to-end tests.** The book recommends local tests and leaves system tests to others. The trade-off is explicit (p. 14), not resolved.
+- **No method for understanding a domain.** Understanding the code is treated as a prerequisite (ch. 16-17), not as a guided skill.
+- **No guarantee.** Feathers repeats that the catalog techniques are refactorings **done without tests**: "This doesn't mean that they are completely safe" (p. 325).
 
 ## Provenance
 
-PDF de 458 pages, texte extractible, pagination imprimée présente dans les en-têtes. **Page imprimée = page PDF − 23**, contrôlé sur dix repères : p. 3 (ch. 1), 21 (ch. 3), 29 (ch. 4), 57 (ch. 6), 105 (ch. 9), 137 (ch. 10), 151 (ch. 11), 185 (ch. 13), 309 (ch. 23), 325 (ch. 25) — tous concordants.
+458-page PDF, extractable text, printed pagination present in the headers. **Printed page = PDF page − 23**, checked against ten markers: p. 3 (ch. 1), 21 (ch. 3), 29 (ch. 4), 57 (ch. 6), 105 (ch. 9), 137 (ch. 10), 151 (ch. 11), 185 (ch. 13), 309 (ch. 23), 325 (ch. 25) — all consistent.
 
-Deux particularités du fichier : la page 318 est blanche dans l'édition (« This page intentionally left blank »), et la couverture porte un ex-libris numérisé (« From the Library of Brian Watterson ») retiré à l'extraction. Aucune lacune de texte détectée sur les chapitres distillés.
+Two peculiarities of the file: page 318 is blank in the edition ("This page intentionally left blank"), and the cover bears a scanned ex-libris ("From the Library of Brian Watterson") removed during extraction. No text gaps detected in the distilled chapters.
 
-Le fichier conservé est la version de 3,3 Mo : deux autres dépôts hébergent le même livre, avec des octets différents mais un texte identique au caractère près (voir `README.md`, § « Dépôts de sources explorés »).
+The file kept is the 3.3 MB version: two other repositories host the same book, with different bytes but text identical to the character (see `README.md`, § "Source repositories explored").

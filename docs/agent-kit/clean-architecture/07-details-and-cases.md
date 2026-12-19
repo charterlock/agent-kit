@@ -1,450 +1,451 @@
-# Chapitres 26 à 34 — Détails et cas (p. 219-292)
+# Chapters 26 to 34 — Details and cases (p. 219-292)
 
-La première moitié du livre trace la règle et les frontières. Celle-ci applique la règle à tout ce qui n'est **pas** l'architecture : le point d'entrée, les services, les tests, le firmware, la base de données, le web, les frameworks. Le mouvement est chaque fois le même : prendre un élément que l'industrie croit structurant, montrer qu'il est un **mécanisme**, et le repousser dans les cercles externes. Le chapitre 33 fait la synthèse sur un cas complet ; le chapitre 34 examine ce que la règle devient une fois traduite en packages.
+The first half of the book draws the rule and the boundaries. This half applies the rule to everything that is **not** the architecture: the entry point, services, tests, firmware, the database, the web, frameworks. The movement is each time the same: take an element that the industry believes to be structuring, show that it is a **mechanism**, and push it back into the outer circles. Chapter 33 synthesizes on a complete case; chapter 34 examines what the rule becomes once translated into packages.
 
-Deux chapitres sur neuf ne sont pas de Robert Martin, et cela change le ton : le chapitre 29, **Clean Embedded Architecture**, est signé **James Grenning** (p. 237) et applique les principes au firmware avec une autorité d'ingénieur embarqué ; le chapitre 34, **The Missing Chapter**, est signé **Simon Brown** (p. 275). Brown approuve SOLID, REP, CCP et CRP, mais tire une conclusion différente sur l'organisation du code — et propose une définition du **composant** qui n'est pas celle de Martin (p. 284-285). C'est la seule véritable divergence interne du livre.
+Two chapters out of nine are not by Robert Martin, and that changes the tone: chapter 29, **Clean Embedded Architecture**, is signed by **James Grenning** (p. 237) and applies the principles to firmware with the authority of an embedded engineer; chapter 34, **The Missing Chapter**, is signed by **Simon Brown** (p. 275). Brown approves of SOLID, REP, CCP and CRP, but draws a different conclusion on code organization — and proposes a definition of **component** that is not Martin's (p. 284-285). It is the only true internal divergence in the book.
 
-Un fil commun : aucun de ces chapitres ne dit qu'il faut ignorer les services, les bases, le web ou les frameworks. Tous disent qu'il faut les **utiliser sans les laisser définir la structure**. La différence entre un détail et une architecture n'est pas l'importance technique ; c'est la direction des dépendances. Les figures ne sont pas reproduites dans l'extraction ; les descriptions viennent du texte.
+A common thread: none of these chapters says that services, databases, the web or frameworks must be ignored. All say they must be **used without letting them define the structure**. The difference between a detail and an architecture is not technical importance; it is the direction of dependencies. Figures are not reproduced in the extraction; descriptions come from the text.
 
 ---
 
-## 1. The Main Component — « the ultimate detail » (p. 219-223)
+## 1. The Main Component — "the ultimate detail" (p. 219-223)
 
-> « The Main component is the ultimate detail—the lowest-level policy. » (p. 219)
+> "The Main component is the ultimate detail—the lowest-level policy." (p. 219)
 
-Le paradoxe est apparent : `Main` est à la fois le point le plus **concret** du système et celui qui a le plus de **pouvoir**. Il crée les factories, les strategies et les facilities globales, puis passe la main aux portions abstraites de haut niveau. Rien, « other than the operating system » (p. 219), n'en dépend. C'est donc un composant de la couche la plus basse au sens de la politique, mais situé dans le cercle le plus externe.
+The paradox is apparent: `Main` is both the most **concrete** point of the system and the one with the most **power**. It creates the factories, strategies and global facilities, then hands over to the abstract high-level portions. Nothing, "other than the operating system" (p. 219), depends on it. It is therefore a component of the lowest layer in the sense of policy, yet located in the outermost circle.
 
-### Ce que `Main` fait, et ce qu'il ne fait pas
+### What `Main` does, and what it does not do
 
-| `Main` fait | `Main` ne fait pas |
+| `Main` does | `Main` does not |
 |---|---|
-| créer les factories, strategies, objets globaux | contenir les règles métier |
-| recevoir l'injection du conteneur DI, puis distribuer les dépendances **sans** le conteneur (p. 219-220) | laisser le conteneur envahir les objets métier |
-| charger la configuration, les chaînes, les paramètres concrets (p. 220-221) | laisser ces chaînes remonter dans le cœur |
-| démarrer le flot et interpréter les entrées grossières (p. 221-222) | implémenter les cas d'usage |
-| exister en plusieurs exemplaires, un par configuration (p. 223) | être unique |
+| create factories, strategies, global objects | contain business rules |
+| receive injection from the DI container, then distribute dependencies **without** the container (p. 219-220) | let the container invade business objects |
+| load configuration, strings, concrete parameters (p. 220-221) | let these strings rise into the core |
+| start the flow and interpret raw inputs (p. 221-222) | implement use cases |
+| exist in several copies, one per configuration (p. 223) | be unique |
 
-L'exemple de *Hunt the Wumpus* (p. 220-223) est instructif parce qu'il est volontairement sale. `Main` charge les tableaux de chaînes (`environments`, `shapes`, `cavernTypes`, `adornments`) que le corps du programme ne doit pas connaître. Il appelle `HtwFactory.makeGame("htw.game.HuntTheWumpusFacade", new Main())` : le nom de la classe est passé **en chaîne** parce que cette classe est encore plus sale que `Main`, ce qui évite de recompiler et redéployer `Main` quand elle change (p. 221). Il crée le flux d'entrée, tient la boucle principale, traduit `e`, `w`, `n`, `s`, `r`, `sw`… en commandes, puis délègue tout le traitement aux composants de plus haut niveau (p. 221-222). Il construit aussi la carte (p. 222-223).
+The example of *Hunt the Wumpus* (p. 220-223) is instructive because it is deliberately dirty. `Main` loads the string arrays (`environments`, `shapes`, `cavernTypes`, `adornments`) that the body of the program must not know. It calls `HtwFactory.makeGame("htw.game.HuntTheWumpusFacade", new Main())`: the class name is passed **as a string** because that class is even dirtier than `Main`, which avoids recompiling and redeploying `Main` when it changes (p. 221). It creates the input stream, holds the main loop, translates `e`, `w`, `n`, `s`, `r`, `sw`… into commands, then delegates all processing to the higher-level components (p. 221-222). It also builds the map (p. 222-223).
 
-### La conclusion : un plugin, pas un étage
+### The conclusion: a plugin, not a tier
 
-`Main` est « a plugin to the application—a plugin that sets up the initial conditions and configurations » (p. 223). Conséquence pratique : il peut y avoir **plusieurs** `Main`, un pour Dev, un pour Test, un pour Production, un par pays, par juridiction ou par client. Le problème de configuration cesse d'être un problème d'architecture : il devient un problème de choix de plugin derrière une frontière (p. 223).
+`Main` is "a plugin to the application—a plugin that sets up the initial conditions and configurations" (p. 223). Practical consequence: there can be **several** `Main` components, one for Dev, one for Test, one for Production, one per country, jurisdiction or client. The configuration problem ceases to be an architecture problem: it becomes a problem of choosing a plugin behind a boundary (p. 223).
 
-**Lecture d'agent** : dans un dépôt, `main`, `bootstrap`, `App`, `Program` ou `cmd/` sont des zones franches. On peut y mettre du concret, des lectures d'environnement, des câblages. On ne peut pas y mettre une règle métier, ni faire dépendre un module de domaine de ce point d'entrée. Le test de propreté est simple : supprimer `Main` ne doit casser aucun test de règle métier.
+**Agent reading**: in a repository, `main`, `bootstrap`, `App`, `Program` or `cmd/` are free zones. Concrete code, environment reads and wiring can go there. No business rule can go there, nor can a domain module be made to depend on this entry point. The cleanliness test is simple: deleting `Main` must not break any business-rule test.
 
 ---
 
 ## 2. Services: Great and Small (p. 224-232)
 
-### 2.1 L'architecture de service n'est pas une architecture
+### 2.1 Service architecture is not an architecture
 
-> « The architecture of a system is defined by boundaries that separate high-level policy from low-level detail and follow the Dependency Rule. » (p. 224-225)
+> "The architecture of a system is defined by boundaries that separate high-level policy from low-level detail and follow the Dependency Rule." (p. 224-225)
 
-Martin attaque frontalement l'idée que « faire des services » soit une architecture : « This is patently untrue » (p. 224). Des services qui ne font que séparer des comportements applicatifs sont « little more than expensive function calls » (p. 225) et n'ont aucune signification architecturale. Il concède aussitôt que tous les services n'ont pas besoin d'être significatifs : séparer des fonctionnalités entre processus et plateformes a de vrais bénéfices, que la règle de dépendance soit respectée ou non. Simplement, ces bénéfices ne définissent pas une architecture. L'analogie est celle des appels de fonctions dans un monolithe : les services sont « just function calls across process and/or platform boundaries » (p. 225) ; certains comptent, d'autres non.
+Martin attacks head-on the idea that "doing services" is an architecture: "This is patently untrue" (p. 224). Services that merely separate application behaviors are "little more than expensive function calls" (p. 225) and have no architectural significance. He immediately concedes that not all services need to be significant: separating functionality across processes and platforms has real benefits, whether or not the dependency rule is respected. Simply, these benefits do not define an architecture. The analogy is that of function calls in a monolith: services are "just function calls across process and/or platform boundaries" (p. 225); some count, others do not.
 
-### 2.2 Les deux promesses et leur part de vérité
+### 2.2 The two promises and their grain of truth
 
-| Promesse | Ce que le livre répond | Page |
+| Promise | What the book answers | Page |
 |---|---|---|
-| Découplage fort | découplés au niveau des variables, mais **fortement couplés par les données partagées** et les ressources communes | 225-226 |
-| Interfaces mieux définies | pas plus formelles, rigoureuses ou mieux définies que des interfaces de fonctions | 226 |
-| Développement et déploiement indépendants | il faut coordonner dès qu'un couplage de données ou de comportement existe | 226 |
-| Scalabilité par le nombre de services | les monolithes et les architectures à composants scalent aussi ; l'histoire le montre | 226 |
-| Absence de préoccupations transverses | une feature comme la livraison de chatons traverse **tous** les services | 227-228 |
+| Strong decoupling | decoupled at the level of variables, but **strongly coupled by shared data** and common resources | 225-226 |
+| Better-defined interfaces | no more formal, rigorous or better-defined than function interfaces | 226 |
+| Independent development and deployment | coordination is needed as soon as data or behavior coupling exists | 226 |
+| Scalability through the number of services | monoliths and component-based architectures also scale; history shows it | 226 |
+| Absence of cross-cutting concerns | a feature like kitten delivery crosses **all** services | 227-228 |
 
-Le point le plus opérationnel est le couplage par les données : ajouter un champ à un enregistrement partagé oblige chaque service qui l'utilise à changer, et tous doivent s'accorder sur son interprétation (p. 225-226). L'interface « bien définie » ne protège de rien : elle est du même ordre qu'une signature de fonction.
+The most operational point is coupling through data: adding a field to a shared record forces every service that uses it to change, and all must agree on its interpretation (p. 225-226). The "well-defined" interface protects against nothing: it is of the same order as a function signature.
 
-### 2.3 Le problème des chatons
+### 2.3 The kitten problem
 
-Le cas d'école (p. 226-228) : un agrégateur de taxis découpé en `TaxiUI`, `TaxiFinder`, `TaxiSuppliers`, `TaxiSelector`, `TaxiDispatcher`. Le marketing annonce une livraison de chatons : un taxi proche récupère le chaton à un point de collecte et le livre. Certains chauffeurs sont allergiques ; un véhicule ayant transporté un chaton dans les trois derniers jours ne doit pas être proposé à un client allergique. Combien de services changent ? « **All of them** » (p. 228). Développement et déploiement doivent être étroitement coordonnés : les services sont couplés.
+The textbook case (p. 226-228): a taxi aggregator split into `TaxiUI`, `TaxiFinder`, `TaxiSuppliers`, `TaxiSelector`, `TaxiDispatcher`. Marketing announces kitten delivery: a nearby taxi picks up the kitten at a collection point and delivers it. Some drivers are allergic; a vehicle that has carried a kitten in the last three days must not be offered to an allergic client. How many services change? "**All of them**" (p. 228). Development and deployment must be tightly coordinated: the services are coupled.
 
-C'est le problème des **préoccupations transverses**. Il n'est pas propre aux services : toute décomposition fonctionnelle y est vulnérable. Mais le découpage en services le rend plus visible et plus coûteux, parce qu'il ajoute la coordination des déploiements à la coordination du code.
+This is the problem of **cross-cutting concerns**. It is not specific to services: any functional decomposition is vulnerable to it. But splitting into services makes it more visible and more costly, because it adds deployment coordination to code coordination.
 
-### 2.4 La réponse objet, puis la réponse composant
+### 2.4 The object answer, then the component answer
 
-Avec SOLID, on aurait créé des classes extensibles polymorphiquement (p. 228). Les classes correspondent aux services, mais les dépendances suivent la règle ; la logique commune reste dans les classes de base, et les parties spécifiques aux **courses** et aux **chatons** deviennent deux composants qui surchargent ces bases par Template Method ou Strategy. Les factories sont sous le contrôle de l'UI. Seul `TaxiUI` doit changer ; un nouveau `.jar`, `.gem` ou `.dll` est ajouté et chargé à l'exécution (p. 228-229).
+With SOLID, one would have created polymorphically extensible classes (p. 228). The classes correspond to the services, but dependencies follow the rule; the common logic remains in base classes, and the parts specific to **rides** and to **kittens** become two components that override those bases via Template Method or Strategy. Factories are under the control of the UI. Only `TaxiUI` must change; a new `.jar`, `.gem` or `.dll` is added and loaded at runtime (p. 228-229).
 
-Et l'on peut faire la même chose **à l'intérieur** d'un service : un service n'a pas besoin d'être un petit monolithe. On le conçoit avec SOLID et une structure de composants ; une nouvelle feature est un fichier de plus sur le load path, ce qui respecte l'Open-Closed Principle (p. 229-230).
+And the same can be done **inside** a service: a service does not need to be a little monolith. It is designed with SOLID and a component structure; a new feature is one more file on the load path, which respects the Open-Closed Principle (p. 229-230).
 
-### 2.5 Où passent les frontières
+### 2.5 Where boundaries fall
 
-La phrase centrale du chapitre :
+The central sentence of the chapter:
 
-> « Architectural boundaries do not fall between services. Rather, those boundaries run through the services, dividing them into components. » (p. 231)
+> "Architectural boundaries do not fall between services. Rather, those boundaries run through the services, dividing them into components." (p. 231)
 
-Autrement dit, un service peut être un seul composant entouré d'une frontière, ou plusieurs composants séparés par des frontières ; dans de rares cas, client et service sont si couplés que l'ensemble n'a aucune signification architecturale (p. 231-232). La note de bas de page est un avertissement de terrain : le nombre de micro-services sera à peu près égal au nombre de programmeurs (p. 232), et la rareté des cas sans signification est démentie par l'expérience (p. 232, n. 2).
+In other words, a service can be a single component surrounded by a boundary, or several components separated by boundaries; in rare cases, client and service are so coupled that the whole has no architectural significance (p. 231-232). The footnote is a field warning: the number of microservices will be roughly equal to the number of programmers (p. 232), and the rarity of insignificant cases is belied by experience (p. 232, n. 2).
 
-**Lecture d'agent** : un service n'est pas une unité d'architecture, c'est une unité de **déploiement et de communication**. La question à poser n'est jamais « combien de services ? » mais « où sont les frontières qui séparent la politique du détail, et les dépendances les traversent-elles dans le bon sens ? ».
+**Agent reading**: a service is not a unit of architecture, it is a unit of **deployment and communication**. The question to ask is never "how many services?" but "where are the boundaries separating policy from detail, and do dependencies cross them in the right direction?".
 
 ---
+
 ## 3. The Test Boundary (p. 233-236)
 
-> « The tests are part of the system. » (p. 233)
+> "The tests are part of the system." (p. 233)
 
-Martin commence par la confusion ordinaire : les tests sont-ils dans le système ou hors de lui ? unitaires ou d'intégration ? d'acceptation, fonctionnels, Cucumber, TDD, BDD, de composant ? Il refuse le débat : « From an architectural point of view, all tests are the same » (p. 234). Un test TDD minuscule et un test FitNesse ou Cucumber de grande taille sont architecturalement équivalents.
+Martin starts with the ordinary confusion: are tests inside the system or outside it? unit or integration? acceptance, functional, Cucumber, TDD, BDD, component? He refuses the debate: "From an architectural point of view, all tests are the same" (p. 234). A tiny TDD test and a large FitNesse or Cucumber test are architecturally equivalent.
 
-### Les tests comme composant
+### Tests as a component
 
-| Propriété | Conséquence |
+| Property | Consequence |
 |---|---|
-| Ils suivent la règle de dépendance | ils dépendent toujours vers l'intérieur, du code testé (p. 234) |
-| Ils forment le cercle le plus externe | rien dans le système ne dépend d'eux (p. 234) |
-| Ils sont déployables indépendamment | le plus souvent sur un système de test, pas en production (p. 234) |
-| Ils sont le composant le plus isolé | inutiles au fonctionnement ; aucun utilisateur n'en dépend (p. 234) |
-| Ils servent le développement, pas l'exploitation | et pourtant ce sont des composants à part entière (p. 234) |
+| They follow the dependency rule | they always depend inward, from the tested code (p. 234) |
+| They form the outermost circle | nothing in the system depends on them (p. 234) |
+| They are independently deployable | most often on a test system, not in production (p. 234) |
+| They are the most isolated component | useless to operation; no user depends on them (p. 234) |
+| They serve development, not operation | and yet they are full-fledged components (p. 234) |
 
-La formule à retenir : « they represent the model that all other system components should follow » (p. 234). Un composant qui dépend vers l'intérieur, que personne ne connaît, et qu'on peut déployer seul : c'est la définition d'un bon composant externe.
+The formula to remember: "they represent the model that all other system components should follow" (p. 234). A component that depends inward, that nobody knows, and that can be deployed alone: that is the definition of a good external component.
 
 ### Design for testability
 
-La vue catastrophique consiste à croire que les tests sont hors du design (p. 234). Des tests mal intégrés sont fragiles et rendent le système rigide. Le mécanisme est le couplage : un test fortement couplé au système doit changer avec lui, et un changement trivial peut casser des centaines ou des milliers de tests — le **Fragile Tests Problem** (p. 234).
+The catastrophic view consists in believing that tests are outside the design (p. 234). Poorly integrated tests are fragile and make the system rigid. The mechanism is coupling: a test strongly coupled to the system must change with it, and a trivial change can break hundreds or thousands of tests — the **Fragile Tests Problem** (p. 234).
 
-L'exemple est une suite qui vérifie les règles métier à travers l'interface graphique : elle se connecte, navigue dans les pages, puis contrôle. Toute modification de la page de login ou de la navigation casse un nombre considérable de tests (p. 234-235). Effet pervers : les développeurs résistent aux changements légitimes parce qu'ils savent qu'ils vont déclencher une avalanche d'échecs. Le test fragile ne protège pas le système ; il le fige.
+The example is a suite that verifies business rules through the graphical interface: it connects, navigates the pages, then checks. Any modification to the login page or navigation breaks a considerable number of tests (p. 234-235). Perverse effect: developers resist legitimate changes because they know they will trigger an avalanche of failures. The fragile test does not protect the system; it freezes it.
 
-> « Don't depend on volatile things. » (p. 235)
+> "Don't depend on volatile things." (p. 235)
 
-C'est la première règle du design, pas seulement du test. Les GUI sont volatiles ; une suite qui passe par la GUI **doit** être fragile. Il faut donc concevoir le système et les tests pour que les règles métier se testent sans GUI.
+This is the first rule of design, not only of testing. GUIs are volatile; a suite that goes through the GUI **must** be fragile. The system and the tests must therefore be designed so that business rules are tested without a GUI.
 
-### L'API de test
+### The testing API
 
-La solution est une API dédiée aux tests, dotée de « superpowers » : contourner les contraintes de sécurité, éviter les ressources coûteuses (bases de données), forcer le système dans un état testable (p. 235). Cette API est un sur-ensemble des **interactors** et des **interface adapters** utilisés par l'UI.
+The solution is an API dedicated to tests, endowed with "superpowers": bypassing security constraints, avoiding costly resources (databases), forcing the system into a testable state (p. 235). This API is a superset of the **interactors** and **interface adapters** used by the UI.
 
-Son but n'est pas seulement de détacher les tests de l'UI, mais de découpler la **structure des tests** de la **structure de l'application** (p. 235). C'est le **couplage structurel**, « one of the strongest, and most insidious, forms of test coupling » (p. 235) : une classe de test par classe de production, une méthode de test par méthode de production. Le moindre changement de structure casse la suite.
+Its purpose is not only to detach tests from the UI, but to decouple the **structure of the tests** from the **structure of the application** (p. 235). This is **structural coupling**, "one of the strongest, and most insidious, forms of test coupling" (p. 235): one test class per production class, one test method per production method. The slightest structural change breaks the suite.
 
-L'API de test cache la structure. Elle permet deux évolutions séparées : le code de production se refactorise sans casser les tests, les tests se refactorisent sans toucher au code. Cette séparation est nécessaire parce que les tests deviennent avec le temps de plus en plus **concrets et spécifiques**, tandis que le code de production devient de plus en plus **abstrait et général** (p. 236). Le couplage structurel empêche cette double maturation.
+The testing API hides the structure. It allows two separate evolutions: production code is refactored without breaking tests, tests are refactored without touching the code. This separation is necessary because tests become over time increasingly **concrete and specific**, while production code becomes increasingly **abstract and general** (p. 236). Structural coupling prevents this double maturation.
 
-**Sécurité** : les superpouvoirs de l'API de test seraient dangereux en production ; si c'est une préoccupation, l'API et les parties dangereuses vivent dans un composant séparé, déployable indépendamment (p. 236).
+**Security**: the superpowers of the testing API would be dangerous in production; if that is a concern, the API and the dangerous parts live in a separate component, independently deployable (p. 236).
 
 ---
 
-## 4. Clean Embedded Architecture (p. 237-253) — par James Grenning
+## 4. Clean Embedded Architecture (p. 237-253) — by James Grenning
 
-Le chapitre s'ouvre sur une citation de Doug Schmidt : « Although software does not wear out, firmware and hardware become obsolete, thereby requiring software modifications » (p. 237). Grenning en tire une phrase qui vaut pour tout le livre :
+The chapter opens with a quote from Doug Schmidt: "Although software does not wear out, firmware and hardware become obsolete, thereby requiring software modifications" (p. 237). Grenning draws from it a sentence that holds for the whole book:
 
-> le logiciel peut être « destroyed from within by unmanaged dependencies on firmware and hardware » (p. 238).
+> software can be "destroyed from within by unmanaged dependencies on firmware and hardware" (p. 238).
 
-### 4.1 Le firmware est un détail
+### 4.1 Firmware is a detail
 
-Les définitions courantes — firmware = code en ROM, EPROM ou flash ; programme gravé sur un dispositif — sont fausses ou obsolètes pour Grenning. Le firmware n'est pas défini par son lieu de stockage, mais par **ce dont il dépend** et par la difficulté de le changer quand le matériel évolue (p. 238). Le matériel évolue : il faut structurer le code embarqué en conséquence.
+The common definitions — firmware = code in ROM, EPROM or flash; program burned onto a device — are false or obsolete for Grenning. Firmware is not defined by where it is stored, but by **what it depends on** and by the difficulty of changing it when hardware evolves (p. 238). Hardware evolves: embedded code must be structured accordingly.
 
-La thèse pratique : « what we really need is less firmware and more software » (p. 238). Et le firmware n'est pas l'affaire des seuls embarqués : un développeur non embarqué écrit du firmware quand il enfouit du SQL dans son code, quand il répand des dépendances de plateforme, quand un développeur Android ne sépare pas la logique métier de l'API Android (p. 238).
+The practical thesis: "what we really need is less firmware and more software" (p. 238). And firmware is not only the business of embedded developers: a non-embedded developer writes firmware when they bury SQL in their code, when they spread platform dependencies, when an Android developer does not separate business logic from the Android API (p. 238).
 
-Deux exemples d'école (p. 239) :
+Two textbook examples (p. 239):
 
-- un sous-système de communications passant de TDM à VoIP, dont le code legacy entremêlé servait de **spécification** au nouveau produit : l'implémentation ne séparait pas la technologie d'appel de la logique métier, tout le produit était devenu firmware ;
-- un processeur de messages qui connaît le format, parse et distribue — mais vit dans le même fichier que le code du contrôleur UART. Le processeur de messages est pollué par les détails du matériel : « The message processor is denied the opportunity to become software » (p. 239).
+- a communications subsystem moving from TDM to VoIP, whose entangled legacy code served as the **specification** for the new product: the implementation did not separate the call technology from the business logic, the whole product had become firmware;
+- a message processor that knows the format, parses and dispatches — but lives in the same file as the UART controller code. The message processor is polluted by hardware details: "The message processor is denied the opportunity to become software" (p. 239).
 
-### 4.2 L'App-titude test
+### 4.2 The App-titude test
 
-Grenning reprend les trois activités de Kent Beck (p. 240) :
+Grenning takes up Kent Beck's three activities (p. 240):
 
-1. « First make it work. » — sans ça, l'entreprise est morte.
-2. « Then make it right. » — refactorer pour que les autres comprennent et puissent faire évoluer.
-3. « Then make it fast. » — pour la performance **nécessaire**, pas pour la micro-optimisation systématique.
+1. "First make it work." — without that, the business is dead.
+2. "Then make it right." — refactor so that others understand and can evolve it.
+3. "Then make it fast." — for the **necessary** performance, not for systematic micro-optimization.
 
-Le code embarqué qu'il observe s'arrête souvent à l'étape 1, avec une obsession de l'étape 3 ajoutée sous forme de micro-optimisations partout (p. 240). L'**App-titude test** est le test que passe un programmeur qui se contente de faire marcher l'application : il le passe, mais cela ne dit rien de la qualité de l'architecture.
+The embedded code he observes often stops at step 1, with an obsession with step 3 added as micro-optimizations everywhere (p. 240). The **App-titude test** is the test passed by a programmer who is content to make the application work: they pass it, but that says nothing about the quality of the architecture.
 
-La démonstration est un fichier unique où se mélangent `ISR(TIMER1_vect)`, `calc_RPM`, `btn_Handler`, `Read_RawData`, `Load_FLASH_Setup`, `bytes2float`, `Sensor_init`… (p. 240-241). Grenning les regroupe par préoccupation : logique de domaine, initialisation matérielle, réaction au bouton, lecture A/D, stockage persistant. Et il relève une fonction qui ne fait pas ce que son nom annonce : `Sensor_init` (p. 241). Le fichier, et la structure des fichiers, impliquent que le seul endroit où tester est la cible embarquée (p. 242).
+The demonstration is a single file mixing `ISR(TIMER1_vect)`, `calc_RPM`, `btn_Handler`, `Read_RawData`, `Load_FLASH_Setup`, `bytes2float`, `Sensor_init`… (p. 240-241). Grenning groups them by concern: domain logic, hardware initialization, button reaction, A/D reading, persistent storage. And he spots a function that does not do what its name announces: `Sensor_init` (p. 241). The file, and the file structure, imply that the only place to test is the embedded target (p. 242).
 
-### 4.3 Le goulot du matériel cible
+### 4.3 The target-hardware bottleneck
 
-C'est le **target-hardware bottleneck** (p. 242) : quand le code est structuré sans les principes, on ne peut tester que sur la cible. Or la cible arrive tard, elle a ses propres défauts, et le cycle de test devient le facteur limitant. L'embarqué est spécial — mémoire limitée, temps réel, IO limitées, capteurs — mais pas au point que les principes du livre ne s'appliquent pas (p. 242).
+This is the **target-hardware bottleneck** (p. 242): when code is structured without the principles, one can test only on the target. Yet the target arrives late, has its own defects, and the test cycle becomes the limiting factor. Embedded is special — limited memory, real time, limited IO, sensors — but not to the point that the book's principles do not apply (p. 242).
 
-### 4.4 Les couches et la HAL
+### 4.4 Layers and the HAL
 
-La séparation matériel / reste du système est une donnée, pas un choix (p. 243). Le problème commence quand la connaissance du matériel pollue tout le code : le mélange logiciel/firmware est un **anti-pattern** ; il résiste au changement, rend les changements dangereux, exige des régressions complètes pour des modifications mineures (p. 244).
+The separation of hardware from the rest of the system is a given, not a choice (p. 243). The problem starts when hardware knowledge pollutes all the code: mixing software and firmware is an **anti-pattern**; it resists change, makes changes dangerous, requires full regressions for minor modifications (p. 244).
 
-La frontière entre logiciel et firmware s'appelle la **hardware abstraction layer** (HAL). Elle existe pour le logiciel au-dessus d'elle, et son API doit être taillée pour **ses** besoins, pas pour ceux du matériel (p. 245) :
+The boundary between software and firmware is called the **hardware abstraction layer** (HAL). It exists for the software above it, and its API must be tailored to **its** needs, not to those of the hardware (p. 245):
 
-| Ce que le firmware sait faire | Ce que la HAL expose au logiciel |
+| What firmware knows how to do | What the HAL exposes to software |
 |---|---|
-| stocker des octets et des tableaux d'octets en flash | stocker et lire des paires nom/valeur, sans dire où |
-| piloter un bit GPIO | `Led_TurnOn(5)`, puis `Indicate_LowBattery()` |
-| gérer un contrôleur de stockage | une persistance, que ce soit flash, disque, cloud ou mémoire centrale |
+| store bytes and byte arrays in flash | store and read name/value pairs, without saying where |
+| drive a GPIO bit | `Led_TurnOn(5)`, then `Indicate_LowBattery()` |
+| manage a storage controller | persistence, whether flash, disk, cloud or central memory |
 
-Le mouvement est celui d'une abstraction qui **monte** : du registre vers la LED, de la LED vers « batterie faible ». Et les couches contiennent des couches : « It is more of a repeating fractal pattern than a limited set of predefined layers » (p. 245). Le titre de section est l'exigence : **Don't Reveal Hardware Details to the User of the HAL** (p. 246). Une HAL réussie fournit la couture, ou l'ensemble de points de substitution, qui rend le test hors cible possible.
+The movement is that of an abstraction that **climbs**: from the register to the LED, from the LED to "low battery". And layers contain layers: "It is more of a repeating fractal pattern than a limited set of predefined layers" (p. 245). The section title is the requirement: **Don't Reveal Hardware Details to the User of the HAL** (p. 246). A successful HAL provides the seam, or the set of substitution points, that makes off-target testing possible.
 
-### 4.5 Le processeur et l'OS sont des détails
+### 4.5 The processor and the OS are details
 
-Les chaînes d'outils embarquées ajoutent des mots-clés au C, exposent des variables globales pour les registres, ports, timers, bits d'IO et contrôleurs d'interruption. Le code ressemble à du C, « but it is no longer C » (p. 246) : il ne compile plus pour un autre processeur, parfois pas avec un autre compilateur. L'exemple `acmetypes.h` (p. 246-247) montre le piège : l'inclure lie le code à une famille de DSP. La réponse est de passer par `stdint.h`, quitte à écrire un `stdint.h` local qui s'appuie sur `acmetypes.h` pour la cible (p. 247-248).
+Embedded toolchains add keywords to C, expose global variables for registers, ports, timers, IO bits and interrupt controllers. The code looks like C, "but it is no longer C" (p. 246): it no longer compiles for another processor, sometimes not with another compiler. The `acmetypes.h` example (p. 246-247) shows the trap: including it ties the code to a DSP family. The answer is to go through `stdint.h`, even if it means writing a local `stdint.h` that relies on `acmetypes.h` for the target (p. 247-248).
 
-Le cas `say_hi()` (p. 248-249) écrit directement dans `IE`, `SBUF0`, `TI_0` : registres du microcontrôleur, notation binaire non standard, attentes actives. « Anything that knows about these registers becomes firmware » (p. 249). Il faut confiner ces accès à quelques endroits, tout dans le firmware, et isoler les fonctions bas niveau derrière un **processor abstraction layer** (PAL). Le firmware au-dessus du PAL peut être testé hors cible, donc devenir « a little less firm » (p. 249).
+The `say_hi()` case (p. 248-249) writes directly to `IE`, `SBUF0`, `TI_0`: microcontroller registers, non-standard binary notation, busy waits. "Anything that knows about these registers becomes firmware" (p. 249). These accesses must be confined to a few places, all in firmware, and low-level functions isolated behind a **processor abstraction layer** (PAL). Firmware above the PAL can be tested off-target, hence become "a little less firm" (p. 249).
 
-Même raisonnement pour l'OS : un RTOS ou un Linux embarqué est un détail. Un changement de fournisseur, de royalties, de qualité ou de capacités ne doit pas obliger à réécrire le logiciel. L'**operating system abstraction layer** (OSAL) isole le logiciel (p. 249-250). Le choix est présenté sans ambiguïté : « modify a bunch of complex existing code, or write new code to a defined interface and behavior? » (p. 250) — il choisit la seconde. L'OSAL isole aussi la duplication, impose une structure commune (passage de messages plutôt que concurrence bricolée par thread) et fournit des points de test hors cible et hors OS (p. 251).
+Same reasoning for the OS: an RTOS or embedded Linux is a detail. A change of vendor, royalties, quality or capabilities must not force rewriting the software. The **operating system abstraction layer** (OSAL) isolates the software (p. 249-250). The choice is presented unambiguously: "modify a bunch of complex existing code, or write new code to a defined interface and behavior?" (p. 250) — he chooses the second. The OSAL also isolates duplication, imposes a common structure (message passing rather than thread-hacked concurrency) and provides off-target and off-OS test points (p. 251).
 
-### 4.6 Interfaces et compilation conditionnelle
+### 4.6 Interfaces and conditional compilation
 
-Utiliser les en-têtes comme définitions d'interface, sans y exposer les structures, constantes ou typedefs de l'implémentation : ce serait du bruit, et surtout des dépendances non voulues (p. 251). Le cas `#ifdef BOARD_V2` répété « several thousand times » — six mille fois dans une application télécom (p. 252) — viole DRY. Une HAL rend le type de matériel invisible ; on relie alors le logiciel au matériel par l'éditeur de liens ou une liaison à l'exécution, au lieu de parsemer le code de conditions de compilation (p. 252).
+Using headers as interface definitions, without exposing implementation structures, constants or typedefs in them: that would be noise, and above all unwanted dependencies (p. 251). The case of `#ifdef BOARD_V2` repeated "several thousand times" — six thousand times in a telecom application (p. 252) — violates DRY. A HAL makes the hardware type invisible; software is then linked to hardware by the linker or by runtime binding, instead of peppering the code with compilation conditions (p. 252).
 
-**Conclusion** : laisser tout le code devenir firmware n'est pas bon pour la santé du produit ; ne pouvoir tester que sur la cible non plus ; une architecture embarquée propre, si (p. 252-253).
+**Conclusion**: letting all code become firmware is not good for the health of the product; being able to test only on the target is not either; a clean embedded architecture is (p. 252-253).
 
 ---
 
 ## 5. The Database Is a Detail (p. 255-260)
 
-> « The database is a non-entity—it is a detail that does not rise to the level of an architectural element. » (p. 255)
+> "The database is a non-entity—it is a detail that does not rise to the level of an architectural element." (p. 255)
 
-La comparaison assumée : le rapport de la base à l'architecture est celui d'un **bouton de porte** à l'architecture d'une maison (p. 255). Martin sait que la formule est provocatrice — « these are fighting words » — et pose immédiatement la distinction qui la rend défendable : il ne parle pas du **modèle de données**. La structure donnée aux données dans l'application est hautement significative. La base, elle, est un logiciel, une utilité qui donne accès aux données, un mécanisme de bas niveau. Un bon architecte ne laisse pas les mécanismes polluer l'architecture.
+The acknowledged comparison: the relation of the database to the architecture is that of a **doorknob** to the architecture of a house (p. 255). Martin knows the formula is provocative — "these are fighting words" — and immediately states the distinction that makes it defensible: he is not talking about the **data model**. The structure given to data in the application is highly significant. The database, for its part, is software, a utility that gives access to data, a low-level mechanism. A good architect does not let mechanisms pollute the architecture.
 
-### 5.1 Le modèle relationnel est une technologie
+### 5.1 The relational model is a technology
 
-Codd définit le modèle relationnel en 1970 ; il domine le stockage depuis le milieu des années 1980, à juste titre : il est élégant, discipliné, robuste (p. 256). Mais « no matter how brilliant, useful, and mathematically sound a technology is, it is still just a technology. And that means it's a detail » (p. 256). Il n'y a rien d'architectural à ranger des données en lignes dans des tables ; les cas d'usage ne doivent ni le savoir ni s'en soucier. La connaissance de la structure tabulaire est confinée aux fonctions utilitaires les plus basses, dans les cercles externes.
+Codd defined the relational model in 1970; it has dominated storage since the mid-1980s, rightly so: it is elegant, disciplined, robust (p. 256). But "no matter how brilliant, useful, and mathematically sound a technology is, it is still just a technology. And that means it's a detail" (p. 256). There is nothing architectural about arranging data in rows in tables; use cases must neither know it nor care. Knowledge of the tabular structure is confined to the lowest utility functions, in the outer circles.
 
-Corollaire : les frameworks qui permettent de faire circuler des lignes et des tables comme des objets commettent une **erreur d'architecture** (p. 256). Ils couplent les cas d'usage, les règles métier et parfois l'UI à la structure relationnelle.
+Corollary: frameworks that allow circulating rows and tables as objects commit an **architectural error** (p. 256). They couple use cases, business rules and sometimes the UI to the relational structure.
 
-### 5.2 Pourquoi les bases dominent : les disques
+### 5.2 Why databases dominate: disks
 
-La réponse tient en un mot : « disks » (p. 256). Le disque magnétique tournant a été le support dominant pendant cinq décennies ; il est lent. Lire un octet oblige à déplacer la tête, attendre le secteur, lire 4 Ko en RAM, puis indexer : des millisecondes, soit un million de fois le cycle d'un processeur (p. 256-257). D'où les index, caches, schémas de requêtes optimisés, et un moyen régulier de représenter les données pour que ces mécanismes sachent sur quoi travailler. D'où, en somme, un système de gestion d'accès aux données.
+The answer fits in one word: "disks" (p. 256). The rotating magnetic disk has been the dominant medium for five decades; it is slow. Reading a byte requires moving the head, waiting for the sector, reading 4 KB into RAM, then indexing: milliseconds, a million times a processor cycle (p. 256-257). Hence indexes, caches, optimized query schemas, and a regular way of representing data so that these mechanisms know what to work on. Hence, in short, a data access management system.
 
-Deux familles (p. 257) :
+Two families (p. 257):
 
-| Famille | Force | Faiblesse |
+| Family | Strength | Weakness |
 |---|---|---|
-| Systèmes de fichiers | documents entiers, accès par nom | recherche de contenu lente |
-| SGBD relationnels | recherche par contenu, associations entre enregistrements | stockage et récupération de documents opaques |
+| File systems | whole documents, access by name | slow content search |
+| Relational DBMS | search by content, associations between records | storing and retrieving opaque documents |
 
-Les deux organisent les données sur le disque pour leur usage, avec leurs index, puis les ramènent en RAM pour les manipuler.
+Both organize data on disk for their use, with their indexes, then bring it back into RAM to manipulate it.
 
-### 5.3 Et s'il n'y avait pas de disque ?
+### 5.3 What if there were no disk?
 
-L'expérience de pensée (p. 257-258) : quand tous les disques auront disparu et que les données vivront en RAM, les organisera-t-on en tables interrogées en SQL ? En fichiers et répertoires ? Non : en listes chaînées, arbres, tables de hachage, piles, files, avec des pointeurs. « Because that's what programmers do » (p. 258). Et c'est déjà ce qu'on fait : on lit la base, puis on réorganise en RAM pour son propre confort. Il est très improbable de laisser les données sous forme de tables ou de fichiers.
+The thought experiment (p. 257-258): when all disks have disappeared and data live in RAM, will they be organized in tables queried in SQL? In files and directories? No: in linked lists, trees, hash tables, stacks, queues, with pointers. "Because that's what programmers do" (p. 258). And that is already what one does: read the database, then reorganize in RAM for one's own convenience. It is very unlikely that data are left as tables or files.
 
-La conclusion intermédiaire : la base est « a big bucket of bits » (p. 258) où l'on stocke à long terme, mais on l'utilise rarement sous cette forme. Du point de vue de l'architecture, on ne devrait pas se soucier de la forme des données sur un disque tournant ; « we should not acknowledge that the disk exists at all » (p. 258). La performance, elle, est une préoccupation architecturale, mais pour le stockage elle peut être **entièrement encapsulée** et séparée des règles métier (p. 258) : aller vite est une affaire de mécanismes d'accès, pas d'architecture globale.
+The intermediate conclusion: the database is "a big bucket of bits" (p. 258) where data are stored long-term, but it is rarely used in that form. From the architecture's point of view, one should not worry about the form of data on a rotating disk; "we should not acknowledge that the disk exists at all" (p. 258). Performance, for its part, is an architectural concern, but for storage it can be **entirely encapsulated** and separated from business rules (p. 258): being fast is a matter of access mechanisms, not of global architecture.
 
-### 5.4 L'anecdote et la vraie leçon
+### 5.4 The anecdote and the real lesson
 
-Fin des années 1980, une startup de gestion de réseau T1 stocke ses données dans des fichiers à accès direct, en arbres et listes chaînées, parce que les relations par contenu sont rares (p. 258-259). Le directeur marketing exige un SGBD relationnel : ce n'est pas une option technique, c'est un argument commercial. Un ingénieur matériel milite dans le même sens, avec la métaphore de la maison sur un poteau. Martin se bat, perd, et le SGBD est installé. « In the end, they were absolutely right and I was wrong » (p. 259) — pas pour des raisons d'ingénierie : les clients **attendaient** une base relationnelle, case à cocher sur leur liste d'achat, sans usage réel (p. 259-260).
+In the late 1980s, a T1 network management startup stores its data in direct-access files, in trees and linked lists, because content relations are rare (p. 258-259). The marketing director demands a relational DBMS: it is not a technical option, it is a sales argument. A hardware engineer campaigns for the same thing, with the metaphor of the house on a post. Martin fights, loses, and the DBMS is installed. "In the end, they were absolutely right and I was wrong" (p. 259) — not for engineering reasons: clients **expected** a relational database, a checkbox on their shopping list, with no real use (p. 259-260).
 
-La leçon n'est pas « la base est inutile ». C'est que la demande est externe, irrationnelle et réelle. Ce qu'il aurait dû faire : « bolt an RDBMS on the side of the system and provide some narrow and safe data access channel to it », tout en gardant les fichiers à accès direct au cœur (p. 260). Autrement dit : satisfaire le client à la périphérie sans laisser le mécanisme entrer dans le noyau.
+The lesson is not "the database is useless". It is that the demand is external, irrational and real. What he should have done: "bolt an RDBMS on the side of the system and provide some narrow and safe data access channel to it", while keeping direct-access files at the core (p. 260). In other words: satisfy the client at the periphery without letting the mechanism enter the kernel.
 
-**Conclusion** : « The data is significant. The database is a detail. » (p. 260)
+**Conclusion**: "The data is significant. The database is a detail." (p. 260)
 
 ---
+
 ## 6. The Web Is a Detail (p. 261-264)
 
-> « The web didn't change anything. Or, at least, it shouldn't have. » (p. 261)
+> "The web didn't change anything. Or, at least, it shouldn't have." (p. 261)
 
-Le web est la dernière d'une série d'oscillations qui remontent aux années 1960 : le pouvoir de calcul va des serveurs centraux aux terminaux, puis revient. Martin en énumère les épisodes récents avec une lassitude visible : serveurs fermes et navigateurs stupides, applets, contenu dynamique renvoyé aux serveurs, Web 2.0 et Ajax/JavaScript, puis Node qui ramène JavaScript au serveur — « (Sigh.) » (p. 261-262).
+The web is the latest in a series of oscillations going back to the 1960s: computing power moves from central servers to terminals, then back. Martin lists the recent episodes with visible weariness: server farms and dumb browsers, applets, dynamic content returned to servers, Web 2.0 and Ajax/JavaScript, then Node bringing JavaScript back to the server — "(Sigh.)" (p. 261-262).
 
-### Le pendule sans fin
+### The endless pendulum
 
-Avant le web : client-serveur ; avant : mini-ordinateurs centraux et terminaux passifs ; avant : mainframes et écrans verts intelligents, analogues aux navigateurs ; avant : salles machines et cartes perforées (p. 262). « We can't seem to figure out where we want the computer power » (p. 262). À l'échelle de l'histoire de l'informatique, le web n'a rien changé : il est une oscillation de plus.
+Before the web: client-server; before: central minicomputers and passive terminals; before: mainframes and intelligent green screens, analogous to browsers; before: machine rooms and punched cards (p. 262). "We can't seem to figure out where we want the computer power" (p. 262). On the scale of computing history, the web changed nothing: it is one more oscillation.
 
-C'est précisément pourquoi l'architecte doit regarder loin : ces oscillations sont des affaires de **court terme**, à repousser hors du noyau des règles métier (p. 262).
+This is precisely why the architect must look far ahead: these oscillations are **short-term** matters, to be pushed outside the core of business rules (p. 262).
 
-### Les deux histoires de « marketing genius »
+### The two "marketing genius" stories
 
-- **Société Q** (p. 262-263) : un logiciel de finances personnelles pour poste de travail, avec une GUI utile. À l'arrivée du web, la nouvelle version imite l'apparence et le comportement d'un navigateur ; les clients détestent, et après quelques versions le produit revient à une GUI de bureau. Ce qu'il aurait fallu faire **avant** : découpler les règles métier de l'UI, « because you never know what the marketing geniuses will do next » (p. 263).
+- **Company Q** (p. 262-263): personal finance software for the desktop, with a useful GUI. When the web arrived, the new version imitated the appearance and behavior of a browser; clients hated it, and after a few versions the product returned to a desktop GUI. What should have been done **before**: decouple business rules from the UI, "because you never know what the marketing geniuses will do next" (p. 263).
 
-### La thèse
+### The thesis
 
-> « The GUI is a detail. The web is a GUI. So the web is a detail. » (p. 263)
+> "The GUI is a detail. The web is a GUI. So the web is a detail." (p. 263)
 
-Et l'image qui commande tout : « The WEB is an IO device » (p. 263). Dans les années 1960, on a appris à écrire des applications indépendantes du périphérique ; la motivation n'a pas changé.
+And the image that governs everything: "The WEB is an IO device" (p. 263). In the 1960s, one learned to write device-independent applications; the motivation has not changed.
 
-### L'objection honnête, et la frontière qui reste
+### The honest objection, and the boundary that remains
 
-Martin concède l'argument adverse : une GUI web est riche, l'interaction est « chatty », le ballet navigateur/application diffère du ballet GUI de bureau/application ; abstraire ce ballet comme UNIX abstrait les périphériques semble improbable (p. 263-264).
+Martin concedes the opposing argument: a web GUI is rich, interaction is "chatty", the browser/application ballet differs from the desktop GUI/application ballet; abstracting this ballet as UNIX abstracted devices seems improbable (p. 263-264).
 
-Mais une autre frontière, elle, peut être abstraite : celle des **cas d'usage**. La logique métier est une suite de cas d'usage, chacun décrit par ses données d'entrée, son traitement et ses données de sortie. À un moment du ballet, les données d'entrée sont complètes ; le cas d'usage s'exécute ; les données de sortie reviennent dans le ballet. On peut donc traiter chaque cas d'usage comme opérant le dispositif d'IO qu'est l'UI, de façon indépendante du dispositif (p. 264).
+But another boundary can be abstracted: that of **use cases**. Business logic is a sequence of use cases, each described by its input data, its processing and its output data. At some point in the ballet, the input data are complete; the use case executes; the output data return to the ballet. Each use case can therefore be treated as operating the IO device that is the UI, independently of the device (p. 264).
 
-**Conclusion** : l'abstraction n'est pas facile et demandera plusieurs itérations, mais elle est possible — et souvent nécessaire dans un monde plein de génies du marketing (p. 264).
+**Conclusion**: the abstraction is not easy and will require several iterations, but it is possible — and often necessary in a world full of marketing geniuses (p. 264).
 
 ---
 
 ## 7. Frameworks Are Details (p. 265-268)
 
-> « Frameworks are not architectures—though some try to be. » (p. 265)
+> "Frameworks are not architectures—though some try to be." (p. 265)
 
-Martin commence par un éloge : beaucoup de frameworks sont gratuits, puissants, utiles. Puis il retourne la bienveillance en soupçon structurel : les auteurs offrent leur travail pour de bonnes raisons, mais « they do not have **your** best interests at heart » (p. 265). Ils ne peuvent pas : ils ne vous connaissent pas, ni vos problèmes. Ils résolvent **leurs** problèmes, ceux de leurs collègues et amis. L'utilité vient du recouvrement entre ces problèmes et les vôtres (p. 265-266).
+Martin starts with praise: many frameworks are free, powerful, useful. Then he turns goodwill into structural suspicion: authors offer their work for good reasons, but "they do not have **your** best interests at heart" (p. 265). They cannot: they do not know you, nor your problems. They solve **their** problems, those of their colleagues and friends. The usefulness comes from the overlap between these problems and yours (p. 265-266).
 
-### Un mariage asymétrique
+### An asymmetric marriage
 
-Le rapport est extraordinairement déséquilibré : vous vous engagez massivement, l'auteur ne s'engage à rien (p. 266). La documentation — écrite par l'auteur et par les autres utilisateurs — conseille d'envelopper votre architecture autour du framework, de dériver des classes de base, d'importer ses facilités dans vos objets métier, de coupler aussi étroitement que possible. Pour l'auteur, ce couplage n'est pas un risque : il contrôle le framework. Pour vous, c'est un engagement à sens unique.
+The relationship is extraordinarily unbalanced: you commit massively, the author commits to nothing (p. 266). The documentation — written by the author and by other users — advises wrapping your architecture around the framework, deriving from base classes, importing its facilities into your business objects, coupling as tightly as possible. For the author, this coupling is not a risk: they control the framework. For you, it is a one-way commitment.
 
-> « It's a one-directional marriage. » (p. 266)
+> "It's a one-directional marriage." (p. 266)
 
-### Les risques
+### The risks
 
-| Risque | Ce que cela produit | Page |
+| Risk | What it produces | Page |
 |---|---|---|
-| Architecture du framework souvent peu propre | il viole la règle de dépendance et demande d'hériter dans les **Entities**, au cercle le plus interne ; « once in, that framework isn't coming back out » | 267 |
-| Dépassement de maturité | le produit grandit au-delà des facilités du framework, qui le combat de plus en plus | 267 |
-| Évolution subie | montées de version inutiles, fonctionnalités utilisées qui disparaissent ou changent | 267 |
-| Meilleur framework disponible | on ne peut plus changer sans réécrire | 267 |
+| The framework's architecture is often not clean | it violates the dependency rule and asks you to inherit in the **Entities**, the innermost circle; "once in, that framework isn't coming back out" | 267 |
+| Outgrowing the framework | the product grows beyond the framework's facilities, which fight it more and more | 267 |
+| Forced evolution | unnecessary version upgrades, used features that disappear or change | 267 |
+| A better framework becomes available | one can no longer switch without rewriting | 267 |
 
-L'image du mariage revient : « The wedding ring is on your finger; and it's going to stay there » (p. 267).
+The marriage image returns: "The wedding ring is on your finger; and it's going to stay there" (p. 267).
 
-### La solution
+### The solution
 
-> « Don't marry the framework! » (p. 267)
+> "Don't marry the framework!" (p. 267)
 
-On peut **utiliser** le framework, pas s'y coupler. Le garder à distance, le traiter comme un détail des cercles externes. S'il demande de dériver vos objets métier de ses classes de base, refuser : dériver des **proxies**, et garder ces proxies dans des composants qui sont des **plugins** de vos règles métier. L'intégration se fait dans des composants qui se branchent sur le cœur, en suivant la règle de dépendance (p. 267).
+One can **use** the framework, not couple to it. Keep it at a distance, treat it as a detail of the outer circles. If it asks you to derive your business objects from its base classes, refuse: derive **proxies**, and keep those proxies in components that are **plugins** of your business rules. Integration happens in components that plug into the core, following the dependency rule (p. 267).
 
-L'exemple Spring est le plus concret : utiliser Spring pour l'injection de dépendances est légitime, mais il ne faut pas saupoudrer `@autowired` dans les objets métier. Les objets métier ne doivent pas connaître Spring. En revanche, `Main` peut connaître Spring : c'est le composant le plus sale et le plus bas de l'architecture (p. 267-268).
+The Spring example is the most concrete: using Spring for dependency injection is legitimate, but `@autowired` must not be sprinkled through business objects. Business objects must not know Spring. On the other hand, `Main` can know Spring: it is the dirtiest and lowest component of the architecture (p. 267-268).
 
-### Les mariages inévitables
+### Inevitable marriages
 
-Certains frameworks doivent être épousés : STL en C++, la bibliothèque standard en Java (p. 268). Ce n'est pas une raison pour que ce soit inconscient. « It should still be a **decision** » : on reste marié pour tout le cycle de vie de l'application, « for better or for worse, in sickness and in health, for richer, for poorer » (p. 268). Conclusion : fréquenter le framework avant de s'engager, le garder derrière une frontière aussi longtemps que possible, et peut-être « get the milk without buying the cow » (p. 268).
+Some frameworks must be married: STL in C++, the standard library in Java (p. 268). That is not a reason for it to be unconscious. "It should still be a **decision**": one stays married for the whole life cycle of the application, "for better or for worse, in sickness and in health, for richer, for poorer" (p. 268). Conclusion: date the framework before committing, keep it behind a boundary as long as possible, and perhaps "get the milk without buying the cow" (p. 268).
 
 ---
 
 ## 8. Case Study: Video Sales (p. 269-274)
 
-Le chapitre applique les règles à un produit complet, volontairement simple : un site qui vend des vidéos, inspiré de cleancoders.com (p. 269).
+The chapter applies the rules to a complete product, deliberately simple: a site that sells videos, inspired by cleancoders.com (p. 269).
 
-### 8.1 Le produit (p. 269-270)
+### 8.1 The product (p. 269-270)
 
-| Acteur | Ce qu'il fait |
+| Actor | What they do |
 |---|---|
-| Particulier | paie pour diffuser en streaming, ou plus cher pour télécharger et posséder |
-| Entreprise | achète des licences de streaming par lots, avec remises sur quantité |
-| Auteur | fournit les fichiers vidéo, les descriptions, les examens, problèmes, solutions, code source et matériel annexe |
-| Administrateur | ajoute des séries, ajoute ou retire des vidéos, fixe les prix des licences |
+| Individual | pays to stream, or more to download and own |
+| Company | buys streaming licenses in batches, with volume discounts |
+| Author | provides video files, descriptions, exams, problems, solutions, source code and ancillary material |
+| Administrator | adds series, adds or removes videos, sets license prices |
 
-### 8.2 Analyse des cas d'usage
+### 8.2 Use case analysis
 
-Première étape : identifier acteurs et cas d'usage (p. 270). Les quatre acteurs sont les quatre **sources de changement** primaires, au sens du Single Responsibility Principle. Chaque nouvelle fonctionnalité ou modification sert l'un d'eux ; il faut donc partitionner le système pour qu'un changement destiné à un acteur n'affecte pas les autres (p. 271). La liste des cas d'usage de la figure n'est pas complète : l'ouvrage omet volontairement login et logout pour ne pas doubler de taille (p. 271-272), et les cas en pointillés du centre (`View Catalog as Viewer`, `View Catalog as Purchaser`) sont abstraits, héritant de `View Catalog` (p. 272).
+First step: identify actors and use cases (p. 270). The four actors are the four primary **sources of change**, in the sense of the Single Responsibility Principle. Each new feature or modification serves one of them; the system must therefore be partitioned so that a change intended for one actor does not affect the others (p. 271). The list of use cases in the figure is not complete: the book deliberately omits login and logout so as not to double in size (p. 271-272), and the dotted cases in the center (`View Catalog as Viewer`, `View Catalog as Purchaser`) are abstract, inheriting from `View Catalog` (p. 272).
 
-### 8.3 Architecture de composants
+### 8.3 Component architecture
 
-La figure 33.2 répartit les **views**, **presenters**, **interactors** et **controllers**, chaque catégorie découpée par acteur (p. 272). Chaque composant est un `.jar` ou `.dll` potentiel. Deux composants spéciaux, `Catalog View` et `Catalog Presenter`, portent le cas d'usage abstrait : les vues et presenters concrets héritent de classes abstraites qui y vivent (p. 272-273).
+Figure 33.2 distributes **views**, **presenters**, **interactors** and **controllers**, each category split by actor (p. 272). Each component is a potential `.jar` or `.dll`. Two special components, `Catalog View` and `Catalog Presenter`, carry the abstract use case: concrete views and presenters inherit from abstract classes living there (p. 272-273).
 
-Faut-il vraiment livrer tous ces composants séparément ? « Yes and no » (p. 273). Martin découperait certainement la compilation et le build ainsi, pour **pouvoir** produire des livrables indépendants, mais se réserve le droit de regrouper : cinq jars (views, presenters, interactors, controllers, utilities) ; ou views + presenters d'un côté, le reste de l'autre ; ou deux jars seulement (p. 273). Garder ces options ouvertes permet d'adapter le déploiement à la façon dont le système change.
+Must all these components really be delivered separately? "Yes and no" (p. 273). Martin would certainly split compilation and build that way, to **be able** to produce independent deliverables, but reserves the right to group them: five jars (views, presenters, interactors, controllers, utilities); or views + presenters on one side, the rest on the other; or only two jars (p. 273). Keeping these options open makes it possible to adapt deployment to the way the system changes.
 
-### 8.4 Gestion des dépendances
+### 8.4 Dependency management
 
-Le flux de contrôle va de droite à gauche : l'entrée arrive aux controllers, les interactors la traitent, les presenters formatent, les views affichent (p. 274). Mais la plupart des flèches de dépendance vont de gauche à droite : elles traversent les frontières dans un seul sens, vers les composants de plus haute politique. Les relations d'**utilisation** (flèches ouvertes) suivent le flux de contrôle ; les relations d'**héritage** (flèches fermées) vont contre le flux. C'est l'Open-Closed Principle qui maintient les dépendances dans le bon sens et empêche les détails bas niveau de remonter (p. 274).
+The flow of control goes from right to left: input arrives at the controllers, the interactors process it, the presenters format it, the views display it (p. 274). But most dependency arrows go from left to right: they cross boundaries in a single direction, toward the components of higher policy. **Using** relations (open arrows) follow the flow of control; **inheritance** relations (closed arrows) go against the flow. It is the Open-Closed Principle that keeps dependencies in the right direction and prevents low-level details from rising (p. 274).
 
-**Conclusion** : le diagramme porte deux dimensions de séparation — les acteurs (SRP) et la règle de dépendance. La première sépare ce qui change pour des **raisons** différentes ; la seconde, ce qui change à des **rythmes** différents (p. 274). Une fois le code structuré ainsi, le regroupement en livrables est libre et révisable.
+**Conclusion**: the diagram carries two dimensions of separation — the actors (SRP) and the dependency rule. The first separates what changes for different **reasons**; the second, what changes at different **paces** (p. 274). Once the code is structured this way, grouping into deliverables is free and revisable.
 
 ---
+
 ## 9. The Missing Chapter — Simon Brown (p. 275-292)
 
-Brown prévient : tout ce qui précède aide à concevoir de meilleurs composants, mais « the devil is in the implementation details » et il est très facile d'échouer à la dernière haie (p. 275). Son cas fil rouge est un site de vente de livres, avec le cas d'usage « consulter le statut de ses commandes ». Le langage est Java, les principes valent pour les autres.
+Brown warns: everything above helps design better components, but "the devil is in the implementation details" and it is very easy to fail at the last hurdle (p. 275). His running case is a book-selling site, with the use case "view the status of one's orders". The language is Java, the principles hold for others.
 
-### 9.1 Un désaccord de définition, pas de principes
+### 9.1 A disagreement of definition, not of principles
 
-Brown approuve « wholeheartedly » SOLID, REP, CCP, CRP et l'essentiel du livre, mais arrive à une conclusion légèrement différente sur l'organisation du code (p. 281-282). La divergence est explicite :
+Brown approves "wholeheartedly" of SOLID, REP, CCP, CRP and the essence of the book, but arrives at a slightly different conclusion on code organization (p. 281-282). The divergence is explicit:
 
 | | Martin | Brown |
 |---|---|---|
-| Définition | « Components are the units of deployment » ; en Java, des jars (p. 284) | « A grouping of related functionality behind a nice clean interface, which resides inside an execution environment like an application » (p. 285) |
-| Conséquence | le composant est une unité de **déploiement** | le composant est une **frontière de module** ; le jar séparé est « an orthogonal concern » (p. 285-286) |
+| Definition | "Components are the units of deployment"; in Java, jars (p. 284) | "A grouping of related functionality behind a nice clean interface, which resides inside an execution environment like an application" (p. 285) |
+| Consequence | the component is a unit of **deployment** | the component is a **module boundary**; the separate jar is "an orthogonal concern" (p. 285-286) |
 
-C'est ce qui rend « package by component » possible dans un seul arbre de sources et un seul jar. Brown ne trahit pas Martin sur la règle de dépendance ; il en déplace le support, du fichier déployé vers la visibilité compilée.
+This is what makes "package by component" possible in a single source tree and a single jar. Brown does not betray Martin on the dependency rule; he moves its support, from the deployed file to compiled visibility.
 
 ### 9.2 Package by layer
 
-Le découpage horizontal traditionnel : une couche web, une couche « business logic », une couche persistance. Dans une architecture en couches **stricte**, une couche ne dépend que de la couche immédiatement inférieure. En Java, les couches sont des packages ; toutes les flèches pointent vers le bas (p. 275-276). Les types typiques : `OrdersController` (contrôleur web), `OrdersService` (interface métier), `OrdersServiceImpl`, `OrdersRepository` (interface d'accès), `JdbcOrdersRepository` (p. 276).
+The traditional horizontal split: a web layer, a "business logic" layer, a persistence layer. In a **strict** layered architecture, a layer depends only on the layer immediately below. In Java, layers are packages; all arrows point downward (p. 275-276). The typical types: `OrdersController` (web controller), `OrdersService` (business interface), `OrdersServiceImpl`, `OrdersRepository` (access interface), `JdbcOrdersRepository` (p. 276).
 
-Fowler présente ce type de découpage comme un bon départ, et Brown le confirme : c'est rapide, sans grande complexité. Le problème arrive avec l'échelle : « having three large buckets of code isn't sufficient », il faut modulariser davantage (p. 277). Deuxième problème, plus profond : « a layered architecture doesn't scream anything about the business domain » (p. 278). Deux applications de domaines très différents, mises côte à côte, se ressemblent étrangement : web, services, repositories.
+Fowler presents this type of split as a good start, and Brown confirms it: it is fast, without much complexity. The problem comes with scale: "having three large buckets of code isn't sufficient", one must modularize further (p. 277). Second, deeper problem: "a layered architecture doesn't scream anything about the business domain" (p. 278). Two applications from very different domains, placed side by side, look strangely alike: web, services, repositories.
 
 ### 9.3 Package by feature
 
-Découpage vertical par fonctionnalité, concept métier ou racine d'agrégat (vocabulaire DDD) : tous les types vont dans un seul package nommé d'après le concept. C'est un refactoring très simple depuis « package by layer », et le niveau supérieur du code **crie** enfin le domaine : on voit qu'il s'agit de commandes, pas de web, services et repositories. On trouve aussi plus facilement tout le code à modifier quand le cas d'usage change (p. 278) ; mais Brown ne valide pas pour autant : « both are suboptimal » (p. 278), car le découpage par feature règle le cri du domaine, pas l'encapsulation.
+A vertical split by feature, business concept or aggregate root (DDD vocabulary): all types go into a single package named after the concept. It is a very simple refactoring from "package by layer", and the top level of the code finally **screams** the domain: one sees that it is about orders, not about web, services and repositories. One also finds more easily all the code to modify when the use case changes (p. 278); but Brown does not validate it for all that: "both are suboptimal" (p. 278), because splitting by feature fixes the scream of the domain, not encapsulation.
 
 ### 9.4 Ports and adapters
 
-Les approches « ports and adapters », « hexagonal architecture », « boundaries, controllers, entities » visent la même chose : un cœur métier indépendant et séparé des détails techniques (frameworks, bases). Le code se compose d'un **inside** (domaine) et d'un **outside** (infrastructure : UI, bases, intégrations tierces). La règle majeure : l'outside dépend de l'inside, jamais l'inverse (p. 279-280).
+The "ports and adapters", "hexagonal architecture", "boundaries, controllers, entities" approaches aim at the same thing: a business core independent and separate from technical details (frameworks, databases). The code consists of an **inside** (domain) and an **outside** (infrastructure: UI, databases, third-party integrations). The major rule: the outside depends on the inside, never the reverse (p. 279-280).
 
-Dans l'exemple, `com.mycompany.myapp.domain` est l'inside. `OrdersRepository` y devient simplement `Orders` : en DDD, le nom des choses de l'inside doit être dit dans la langue ubiquitaire du domaine — on parle de commandes, pas de dépôt de commandes (p. 280). Le diagramme est simplifié : il omet les interactors et les objets qui transportent les données à travers les frontières (p. 281).
+In the example, `com.mycompany.myapp.domain` is the inside. `OrdersRepository` there simply becomes `Orders`: in DDD, the names of things inside must be spoken in the ubiquitous language of the domain — one speaks of orders, not of an order repository (p. 280). The diagram is simplified: it omits interactors and the objects that carry data across boundaries (p. 281).
 
 ### 9.5 Package by component
 
-L'approche hybride de Brown : regrouper toutes les responsabilités liées à un composant **grossier** dans un seul package Java. C'est une vue orientée service du système, comme les micro-services ; et, de même que ports and adapters traite le web comme un simple mécanisme de livraison, package by component garde l'UI séparée de ces composants grossiers (p. 284).
+Brown's hybrid approach: group all responsibilities related to a **coarse-grained** component in a single Java package. It is a service-oriented view of the system, like microservices; and, just as ports and adapters treats the web as a simple delivery mechanism, package by component keeps the UI separate from these coarse-grained components (p. 284).
 
-L'idée : englober la logique métier **et** la persistance dans une seule chose, le composant. La séparation des préoccupations à l'intérieur est maintenue, mais elle devient un détail d'implémentation que les consommateurs n'ont pas à connaître (p. 286). Un seul endroit où aller pour tout ce qui touche aux commandes : `OrdersComponent`. C'est proche d'un `OrdersService` de micro-service ou de SOA, à une différence près : le **mode de découplage**. Des composants bien définis dans un monolithe sont « a stepping stone to a micro-services architecture » (p. 286).
+The idea: encompass business logic **and** persistence in a single thing, the component. Separation of concerns inside is maintained, but it becomes an implementation detail that consumers do not need to know (p. 286). A single place to go for everything related to orders: `OrdersComponent`. This is close to an `OrdersService` of a microservice or SOA, with one difference: the **decoupling mode**. Well-defined components in a monolith are "a stepping stone to a micro-services architecture" (p. 286).
 
-### 9.6 La « relaxed layered architecture »
+### 9.6 The "relaxed layered architecture"
 
-C'est le moment le plus utile du chapitre. Une architecture en couches stricte doit avoir un graphe de dépendances acyclique, avec des flèches qui descendent. Mais on peut **tricher** et garder un graphe acyclique (p. 282). Scénario : un nouveau venu doit implémenter un cas d'usage sur les commandes. Il trouve `OrdersController`, y met la page web, puis découvre `OrdersRepository` déjà prêt et l'injecte directement dans le contrôleur. Le tout compile, les flèches pointent toujours vers le bas, et `OrdersController` contourne `OrdersService` (p. 282-283).
+This is the most useful moment of the chapter. A strict layered architecture must have an acyclic dependency graph, with arrows going down. But one can **cheat** and keep an acyclic graph (p. 282). Scenario: a newcomer must implement a use case on orders. They find `OrdersController`, put the web page there, then discover `OrdersRepository` already ready and inject it directly into the controller. Everything compiles, the arrows still point downward, and `OrdersController` bypasses `OrdersService` (p. 282-283).
 
-C'est une **relaxed layered architecture** : les couches peuvent sauter leurs voisines. Parfois c'est voulu — CQRS, par exemple. Souvent c'est indésirable, surtout si la couche métier porte l'autorisation d'accès aux enregistrements (p. 283). Brown voit ce schéma régulièrement chez ses clients, généralement révélé quand l'équipe visualise pour la première fois ce que son code est vraiment.
+This is a **relaxed layered architecture**: layers can skip their neighbors. Sometimes this is intentional — CQRS, for example. Often it is undesirable, especially if the business layer carries authorization for access to records (p. 283). Brown sees this pattern regularly at his clients, generally revealed when the team visualizes for the first time what its code really is.
 
-Le principe manquant serait : « Web controllers should never access repositories directly » (p. 284). Reste l'application. Beaucoup d'équipes répondent : discipline et revues de code, « because we trust our developers ». Brown concède la confiance, puis rappelle les budgets et les échéances. D'autres utilisent des outils d'analyse statique (NDepend, Structure101, Checkstyle) avec des règles du type « les types de `**/web` ne doivent pas accéder aux types de `**/data` », exécutées après compilation. C'est « a little crude », mais ça peut marcher (p. 284). Les deux approches sont faillibles et la boucle de retour est plus longue qu'elle ne devrait ; laissées sans contrôle, elles mènent au « big ball of mud ». Brown préfère utiliser le **compilateur** pour appliquer l'architecture.
+The missing principle would be: "Web controllers should never access repositories directly" (p. 284). The application remains. Many teams answer: discipline and code reviews, "because we trust our developers". Brown concedes the trust, then recalls budgets and deadlines. Others use static analysis tools (NDepend, Structure101, Checkstyle) with rules like "types in `**/web` must not access types in `**/data`", run after compilation. It is "a little crude", but it can work (p. 284). Both approaches are fallible and the feedback loop is longer than it should be; left unchecked, they lead to the "big ball of mud". Brown prefers to use the **compiler** to enforce the architecture.
 
-### 9.7 Le diable est dans `public`
+### 9.7 The devil is in `public`
 
-Le défaut qu'il observe partout : l'usage libéral de `public`, par réflexe, dans les exemples de livres, tutoriels et frameworks open source (p. 286). Si tous les types sont publics, les packages ne servent plus qu'à **organiser** — comme des dossiers — et non à encapsuler. On peut alors ignorer les packages, donc ignorer le style d'architecture : les quatre approches deviennent **syntaxiquement identiques** (p. 286-287, figure 34.7 p. 288). Brown résume : ce ne sont plus que quatre façons de décrire une architecture en couches horizontale traditionnelle.
+The defect he observes everywhere: the liberal use of `public`, by reflex, in book examples, tutorials and open-source frameworks (p. 286). If all types are public, packages serve only to **organize** — like folders — and not to encapsulate. One can then ignore packages, hence ignore the architectural style: the four approaches become **syntactically identical** (p. 286-287, figure 34.7 p. 288). Brown summarizes: they are no more than four ways of describing a traditional horizontal layered architecture.
 
-Le retour aux modificateurs d'accès change tout (p. 288-289) :
+Returning to access modifiers changes everything (p. 288-289):
 
-| Approche | Types qui doivent rester publics | Ce qui peut être package-protected |
+| Approach | Types that must remain public | What can be package-protected |
 |---|---|---|
-| Package by layer | `OrdersService`, `OrdersRepository` (dépendances entrantes) | `OrdersServiceImpl`, `JdbcOrdersRepository` |
-| Package by feature | `OrdersController`, seul point d'entrée | tout le reste — mais tout accès externe doit alors passer par le contrôleur |
-| Ports and adapters | `OrdersService`, `Orders` | les implémentations, injectées à l'exécution |
-| Package by component | `OrdersComponent` | tout le reste, y compris `OrdersRepository` |
+| Package by layer | `OrdersService`, `OrdersRepository` (incoming dependencies) | `OrdersServiceImpl`, `JdbcOrdersRepository` |
+| Package by feature | `OrdersController`, the single entry point | everything else — but all external access must then go through the controller |
+| Ports and adapters | `OrdersService`, `Orders` | implementations, injected at runtime |
+| Package by component | `OrdersComponent` | everything else, including `OrdersRepository` |
 
-La règle est quantitative : moins de types publics, moins de dépendances potentielles. Dans package by component, plus rien hors du package ne peut utiliser `OrdersRepository` directement : le compilateur applique le principe (p. 289). En .NET, on obtient l'équivalent avec `internal`, à condition de créer un assembly par composant.
+The rule is quantitative: fewer public types, fewer potential dependencies. In package by component, nothing outside the package can use `OrdersRepository` directly anymore: the compiler enforces the principle (p. 289). In .NET, the equivalent is obtained with `internal`, provided an assembly is created per component.
 
 ### 9.8 Conclusion
 
-> « Your best design intentions can be destroyed in a flash if you don't consider the intricacies of the implementation strategy. » (p. 291)
+> "Your best design intentions can be destroyed in a flash if you don't consider the intricacies of the implementation strategy." (p. 291)
 
-Il faut penser la correspondance entre le design voulu et les structures de code, l'organisation des sources, les modes de découplage à l'exécution et à la compilation. Laisser des options ouvertes, mais rester pragmatique : taille de l'équipe, niveau de compétence, complexité de la solution, temps et budget (p. 292). Brown mentionne aussi les modules (OSGi, Java 9), la distinction entre types publics et publiés, et les arbres de sources séparés — avec l'anti-pattern du « Périphérique » quand toute l'infrastructure vit dans un seul arbre et peut contourner le domaine (p. 290-291). Utiliser le compilateur pour faire respecter le style choisi, et surveiller les autres couplages, notamment les modèles de données.
+One must think through the correspondence between the intended design and the code structures, the organization of sources, the decoupling modes at runtime and at compile time. Leave options open, but stay pragmatic: team size, skill level, solution complexity, time and budget (p. 292). Brown also mentions modules (OSGi, Java 9), the distinction between public and published types, and separate source trees — with the "Periphery" anti-pattern when all infrastructure lives in a single tree and can bypass the domain (p. 290-291). Use the compiler to enforce the chosen style, and watch other couplings, especially data models.
 
-> « The devil is in the implementation details. » (p. 292)
+> "The devil is in the implementation details." (p. 292)
 
 ---
 
-## Tableau — ces choses ne sont pas votre architecture
+## Table — these things are not your architecture
 
-| Détail | Pourquoi ce n'est pas de l'architecture | Page |
+| Detail | Why it is not architecture | Page |
 |---|---|---|
-| `Main` | point d'entrée, politique la plus basse, plugin ; rien d'autre que l'OS n'en dépend | 219, 223 |
-| Les services | appels de fonctions coûteux à travers processus ; les frontières passent **à travers** eux, pas entre eux | 225, 231 |
-| Les tests | composant le plus externe, non déployé en production ; ils suivent la règle, ils ne la définissent pas | 234 |
-| Le firmware, le matériel | détail qui change avec le silicium ; la frontière utile est la HAL, pas le composant physique | 237-238, 244 |
-| La base de données | mécanisme de stockage ; c'est le **modèle de données** qui est significatif | 255, 260 |
-| Le web, la GUI | dispositif d'IO, dernière oscillation d'un pendule qui dure depuis les années 1960 | 261, 263 |
-| Les frameworks | résolvent les problèmes de leur auteur ; à garder dans les cercles externes | 265-267 |
-| Le schéma relationnel et SQL | technologie de déplacement de données sur un disque tournant | 256, 260 |
+| `Main` | entry point, lowest policy, plugin; nothing other than the OS depends on it | 219, 223 |
+| Services | expensive function calls across processes; boundaries run **through** them, not between them | 225, 231 |
+| Tests | outermost component, not deployed in production; they follow the rule, they do not define it | 234 |
+| Firmware, hardware | detail that changes with silicon; the useful boundary is the HAL, not the physical component | 237-238, 244 |
+| The database | storage mechanism; it is the **data model** that is significant | 255, 260 |
+| The web, the GUI | IO device, latest oscillation of a pendulum that has lasted since the 1960s | 261, 263 |
+| Frameworks | solve their author's problems; to be kept in the outer circles | 265-267 |
+| The relational schema and SQL | technology for moving data on a rotating disk | 256, 260 |
 
-## Tableau — les quatre organisations de code du chapitre 34
+## Table — the four code organizations of chapter 34
 
-| Approche | Ce qu'elle encapsule | Ce qu'elle laisse fuiter | Page |
+| Approach | What it encapsulates | What it lets leak | Page |
 |---|---|---|---|
-| **Package by layer** | une fonction technique : web, métier, persistance | le domaine, absent du premier niveau ; les interfaces de service et de dépôt doivent être publiques ; la couche métier peut être contournée (relaxed) | 275-278, 282-283 |
-| **Package by feature** | tout le code d'une fonctionnalité, d'un concept ou d'une racine d'agrégat dans un package | l'accès aux données de la feature depuis l'extérieur : il faut passer par le contrôleur, seul point d'entrée public | 278-279, 288 |
-| **Ports and adapters** | le domaine à l'intérieur, l'infrastructure à l'extérieur | les interfaces du domaine (`OrdersService`, `Orders`) restent publiques ; la variante à deux arbres laisse l'infrastructure se parler en contournant le domaine | 279-281, 290-291 |
-| **Package by component** | la logique métier **et** la persistance derrière l'interface d'un composant grossier | l'interface du composant ; l'intérieur est un détail d'implémentation, ce qui est le but — au prix d'un grain plus grossier | 281-289 |
+| **Package by layer** | a technical function: web, business, persistence | the domain, absent from the first level; service and repository interfaces must be public; the business layer can be bypassed (relaxed) | 275-278, 282-283 |
+| **Package by feature** | all the code for a feature, concept or aggregate root in a package | external access to the feature's data: one must go through the controller, the only public entry point | 278-279, 288 |
+| **Ports and adapters** | the domain inside, the infrastructure outside | the domain interfaces (`OrdersService`, `Orders`) remain public; the two-tree variant lets infrastructure talk to itself while bypassing the domain | 279-281, 290-291 |
+| **Package by component** | business logic **and** persistence behind the interface of a coarse-grained component | the component interface; the inside is an implementation detail, which is the goal — at the price of a coarser grain | 281-289 |
 
-## Signaux d'alerte
+## Warning signs
 
-**Frontières**
-- Un service est présenté comme une frontière architecturale : une feature comme les chatons oblige à modifier **tous** les services (p. 227-228).
-- Le conteneur d'injection apparaît dans les objets métier, ou `@autowired` parsème le domaine (p. 220, 267-268).
-- Un contrôleur web injecte directement un repository, en sautant la couche métier (p. 282-283).
-- L'équipe justifie l'application de l'architecture par « discipline et revues de code », sans règle de build (p. 284).
-- La majorité des types sont `public` : les packages n'encapsulent plus rien (p. 286-289).
+**Boundaries**
+- A service is presented as an architectural boundary: a feature like kittens forces modification of **all** services (p. 227-228).
+- The injection container appears in business objects, or `@autowired` is sprinkled through the domain (p. 220, 267-268).
+- A web controller directly injects a repository, bypassing the business layer (p. 282-283).
+- The team justifies enforcing the architecture by "discipline and code reviews", without a build rule (p. 284).
+- Most types are `public`: packages no longer encapsulate anything (p. 286-289).
 
-**Données**
-- Des lignes ou des tables de la base circulent comme objets dans les cas d'usage, et le schéma relationnel dicte la structure des règles métier (p. 255-256).
-- Du SQL est enfoui dans le code applicatif, ou des appels d'API spécifiques à un fournisseur sont répandus partout (p. 238, 321-322).
+**Data**
+- Rows or tables from the database circulate as objects in use cases, and the relational schema dictates the structure of business rules (p. 255-256).
+- SQL is buried in application code, or vendor-specific API calls are spread everywhere (p. 238, 321-322).
 
 **Tests**
-- Les règles métier sont vérifiées à travers la GUI, le login et la navigation (p. 234-235).
-- Une classe de test par classe de production, et un changement trivial casse des centaines de tests (p. 235).
+- Business rules are verified through the GUI, login and navigation (p. 234-235).
+- One test class per production class, and a trivial change breaks hundreds of tests (p. 235).
 
-**Embarqué**
-- Les registres du processeur ou des bits GPIO apparaissent ailleurs que dans le firmware, ou la HAL expose des octets de flash au lieu de services métier (p. 245-246, 249).
-- `#ifdef BOARD_V2` se répète des milliers de fois (p. 252).
+**Embedded**
+- Processor registers or GPIO bits appear anywhere other than firmware, or the HAL exposes flash bytes instead of business services (p. 245-246, 249).
+- `#ifdef BOARD_V2` is repeated thousands of times (p. 252).
 
 **Frameworks**
-- Les `Entities` héritent de classes de base du framework, ou la documentation du framework dicte la structure du cœur (p. 266-267).
+- `Entities` inherit from framework base classes, or the framework documentation dictates the structure of the core (p. 266-267).
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Faire dépendre le cœur du framework.** Les objets métier ne doivent pas connaître Spring, ni hériter des classes de base d'un framework (p. 267-268). Un mariage reste possible, mais il doit être une décision explicite, jamais un glissement (p. 268).
-- **Faire circuler les lignes et les tables de la base comme objets.** C'est « an architectural error », qui couple cas d'usage, règles et parfois UI au schéma relationnel (p. 256).
-- **Tester les règles métier à travers la GUI.** Une suite qui dépend d'éléments volatils **doit** être fragile (p. 235).
-- **Traiter le découpage en services comme une architecture.** Les services sont des appels de fonctions à travers processus ; l'architecture est définie par les frontières et les dépendances qui les traversent (p. 224-225, 231).
-- **Laisser le firmware contaminer le logiciel.** Le mélange logiciel/firmware est un anti-pattern ; il rend les changements dangereux et exige des régressions complètes (p. 244).
-- **Révéler les détails matériels à l'utilisateur de la HAL.** La HAL expose des services taillés pour le logiciel, pas des registres, des bits GPIO ou des octets de flash (p. 245-246).
-- **Ensevelir du SQL dans le code applicatif.** C'est écrire du firmware sans le savoir (p. 238), et s'enfermer chez un fournisseur (p. 321-322).
-- **Laisser les types `public` par défaut.** Les packages deviennent de simples dossiers, et les quatre styles d'architecture deviennent syntaxiquement identiques (p. 286-289).
-- **Compter sur la discipline seule pour tenir une frontière.** Brown préfère le compilateur ; les revues et l'analyse statique après compilation sont faillibles et tardives (p. 284).
-
-
+- **Making the core depend on the framework.** Business objects must not know Spring, nor inherit from framework base classes (p. 267-268). A marriage remains possible, but it must be an explicit decision, never a drift (p. 268).
+- **Circulating database rows and tables as objects.** It is "an architectural error", which couples use cases, rules and sometimes the UI to the relational schema (p. 256).
+- **Testing business rules through the GUI.** A suite that depends on volatile elements **must** be fragile (p. 235).
+- **Treating the split into services as an architecture.** Services are function calls across processes; the architecture is defined by the boundaries and the dependencies that cross them (p. 224-225, 231).
+- **Letting firmware contaminate software.** Mixing software and firmware is an anti-pattern; it makes changes dangerous and requires full regressions (p. 244).
+- **Revealing hardware details to the user of the HAL.** The HAL exposes services tailored to software, not registers, GPIO bits or flash bytes (p. 245-246).
+- **Burying SQL in application code.** It is writing firmware without knowing it (p. 238), and locking oneself into a vendor (p. 321-322).
+- **Leaving types `public` by default.** Packages become simple folders, and the four architecture styles become syntactically identical (p. 286-289).
+- **Relying on discipline alone to hold a boundary.** Brown prefers the compiler; reviews and post-compilation static analysis are fallible and late (p. 284).

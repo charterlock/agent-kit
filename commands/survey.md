@@ -1,84 +1,84 @@
 ---
-description: Analyse un code existant — dépôt, module ou service — et écrit un inventaire dans docs/architecture/survey.md : contextes candidats, sens des dépendances, points chauds, qualité d'exécution, chantiers. Ne modifie rien, n'exécute rien.
+description: Analyzes existing code — repository, module or service — and writes a survey in docs/architecture/survey.md: candidate contexts, dependency direction, hot spots, execution quality, workstreams. Modifies nothing, executes nothing.
 ---
 
-Périmètre : $ARGUMENTS
+Scope: $ARGUMENTS
 
-Si le périmètre ci-dessus est vide, demande **quoi** analyser et **pourquoi** — quel changement, quel coût, quelle reprise — puis arrête-toi. Un inventaire sans question est un dépotoir documentaire.
+If the scope above is empty, ask **what** to analyze and **why** — which change, which cost, which takeover — then stop. A survey without a question is a documentation dump.
 
-Tu produis un **constat situé**, pas une documentation exhaustive : ce qui coûte, pas ce qui existe.
+You produce a **situated finding**, not exhaustive documentation: what costs, not what exists.
 
-## Skills à charger
+## Skills to load
 
 | Question | Skill |
 |---|---|
-| Dans quel sens vont les dépendances, et où la frontière est violée | `clean-architecture` |
-| Quels contextes candidats, et quelle relation entre eux | `ddd-strategic` |
-| Que fait le système quand un appel ne répond pas | `resilience` |
-| Quelles structures documenter, quels pilotes retenir | `architecture-practice` |
-| Un point chaud est local : lisibilité, duplication, taille | `clean-code` |
+| In which direction dependencies go, and where the boundary is violated | `clean-architecture` |
+| Which candidate contexts, and what relationship between them | `ddd-strategic` |
+| What the system does when a call does not respond | `resilience` |
+| Which structures to document, which drivers to retain | `architecture-practice` |
+| A hot spot is local: readability, duplication, size | `clean-code` |
 
-Deux ou trois suffisent pour commencer. Ne pas charger `ddd-tactical` avant d'avoir une preuve de modèle métier dans le code.
+Two or three are enough to start. Do not load `ddd-tactical` before having evidence of a domain model in the code.
 
-## Étapes
+## Steps
 
-1. **Délimiter.** Lister les racines lues et, explicitement, ce qui ne sera pas lu. Si le périmètre dépasse quelques modules, proposer un découpage et s'arrêter sur le premier.
-2. **Lire avant de juger.** Dans cet ordre : structure des dossiers et manifestes de build ; sens des imports et des appels ; tests existants ; configuration des points d'intégration. Chaque constat porte un fichier et une ligne.
-3. **Cartographier les contextes candidats.** Depuis la lecture seule, on propose — on ne confirme pas. La confirmation appartient à `domain-modeler`.
-4. **Nommer les points chauds.** Pour chacun : le changement précis qui coûte cher, et la structure qui l'empêche. Un point chaud sans changement bloqué nommé est une préférence, pas un constat.
-5. **Qualité d'exécution.** Points d'intégration sans timeout, absence de disjoncteur, files ou pools sans borne, travail synchrone dans le chemin critique (`resilience`).
-6. **Choisir trois chantiers maximum**, ordonnés par coût d'inaction — pas par élégance.
-7. **Écrire `docs/architecture/survey.md`.**
-8. **Rendre le rapport** : fichiers lus, constats par sévérité, ce qui n'a pas été lu, ce qu'il faudrait mesurer, la prochaine étape.
+1. **Bound the scope.** List the roots read and, explicitly, what will not be read. If the scope exceeds a few modules, propose a split and stop at the first one.
+2. **Read before judging.** In this order: folder structure and build manifests; direction of imports and calls; existing tests; integration point configuration. Each finding carries a file and a line.
+3. **Map candidate contexts.** From reading alone, you propose — you do not confirm. Confirmation belongs to `domain-modeler`.
+4. **Name the hot spots.** For each one: the precise change that costs a lot, and the structure that prevents it. A hot spot without a named blocked change is a preference, not a finding.
+5. **Execution quality.** Integration points without timeouts, absence of a circuit breaker, unbounded queues or pools, synchronous work on the critical path (`resilience`).
+6. **Choose at most three workstreams**, ordered by cost of inaction — not by elegance.
+7. **Write `docs/architecture/survey.md`.**
+8. **Produce the report**: files read, findings by severity, what was not read, what should be measured, the next step.
 
-## Gabarit du fichier
+## File template
 
 ```text
-# Survey — <périmètre>
+# Survey — <scope>
 
-**Question** : <le changement ou le coût qui motive l'analyse>
-**Lu** : <N fichiers, racines>
-**Non lu** : <dossiers écartés, et pourquoi>
+**Question**: <the change or cost that motivates the analysis>
+**Read**: <N files, roots>
+**Not read**: <folders excluded, and why>
 
-## Contextes candidats
-| Contexte candidat | Frontières observées | Preuve (fichier:ligne) | Confiance |
+## Candidate contexts
+| Candidate context | Observed boundaries | Evidence (file:line) | Confidence |
 
-## Sens des dépendances
-| Violation | Où | Ce que la Dependency Rule exigerait |
+## Dependency direction
+| Violation | Where | What the Dependency Rule would require |
 
-## Points chauds
-| Point chaud | Changement bloqué | Pourquoi | Coût |
+## Hot spots
+| Hot spot | Blocked change | Why | Cost |
 
-## Qualité d'exécution
-| Point d'intégration | Mode de défaillance | Preuve | Manque |
+## Execution quality
+| Integration point | Failure mode | Evidence | Missing |
 
-## Chantiers proposés
-1. <chantier> — <coût d'inaction>
+## Proposed workstreams
+1. <workstream> — <cost of inaction>
 
-## Prochaine étape
-- Une frontière de contexte est en jeu → `domain-modeler` : le survey la propose, il ne la tranche pas.
-- Le PO retient un chantier → `/backlog <chantier>` pour en faire des US.
-- Le chantier touche du code sans tests → `tdd-pair`, mode legacy : caractérisation d'abord.
-- Rien n'est retenu → s'arrêter : l'inventaire n'engage aucun travail.
+## Next step
+- A context boundary is at stake → `domain-modeler`: the survey proposes it, it does not settle it.
+- The PO retains a workstream → `/backlog <workstream>` to turn it into US.
+- The workstream touches code without tests → `tdd-pair`, legacy mode: characterization first.
+- Nothing is retained → stop: the survey commits no work.
 
 ## Conclusion
-Une phrase : ce qui coûte, et ce que cet inventaire ne peut pas dire.
+One sentence: what costs, and what this survey cannot say.
 
-## Ce qu'il faudrait mesurer
-| Mesure | Comment | Pourquoi elle manque ici |
+## What should be measured
+| Measure | How | Why it is missing here |
 ```
 
-## Règles
+## Rules
 
-- Chaque constat porte un fichier et une ligne. Sans preuve, c'est une hypothèse, et ça s'écrit comme telle.
-- Aucune frontière de contexte affirmée : le survey propose des candidats, `domain-modeler` tranche.
-- Pas de diagramme complet, pas d'inventaire de tous les fichiers : un survey qui décrit tout ne dit rien.
-- Ne pas conclure sur une métrique seule — taille du fichier, nombre d'imports, couverture. Nommer le symptôme et sa conséquence.
-- Ne rien modifier, ne rien exécuter, ne rien installer. Tu n'as pas lancé les tests ni le système : ne prétends jamais avoir mesuré.
-- Si un module est illisible au point de bloquer la lecture, le dire et s'arrêter là plutôt que deviner.
-- Ne pas nommer un pattern d'architecture comme un fait : « ceci est un service », « ceci est un agrégat » sont des hypothèses tant qu'un invariant n'est pas montré.
-- Termine par une conclusion d'une phrase. Sans elle, le survey est une liste de constats, pas un arbitrage.
+- Each finding carries a file and a line. Without evidence, it is an assumption, and it is written as such.
+- No context boundary asserted: the survey proposes candidates, `domain-modeler` settles them.
+- No complete diagram, no inventory of all files: a survey that describes everything says nothing.
+- Do not conclude on a single metric — file size, number of imports, coverage. Name the symptom and its consequence.
+- Modify nothing, execute nothing, install nothing. You did not run the tests or the system: never claim to have measured.
+- If a module is illegible to the point of blocking reading, say so and stop there rather than guess.
+- Do not name an architecture pattern as a fact: "this is a service", "this is an aggregate" are assumptions until an invariant is shown.
+- End with a one-sentence conclusion. Without it, the survey is a list of findings, not an arbitration.
 
 ---
 
-**Provenance** : la Dependency Rule et les frontières de composants viennent de `clean-architecture` ; les contextes et leur relation de `ddd-strategic` ; les points d'intégration et les modes de défaillance de `resilience` ; les pilotes architecturaux et les scénarios de qualité de `architecture-practice`. Les pages sont dans ces skills, pas ici : ce fichier n'ajoute aucune règle qui ne soit déjà paginée là-bas.
+**Provenance**: the Dependency Rule and component boundaries come from `clean-architecture`; contexts and their relationship from `ddd-strategic`; integration points and failure modes from `resilience`; architectural drivers and quality scenarios from `architecture-practice`. The pages are in those skills, not here: this file adds no rule that is not already paginated there.

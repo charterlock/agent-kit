@@ -1,126 +1,127 @@
-# Le cadre des besoins — chapitres 1-2
+# The needs framework — chapters 1-2
 
-Source : Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination :
-pages 31-61 de l'édition PDF de 202 pages (page imprimée = page PDF).
+Source: Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination:
+pages 31-61 of the 202-page PDF edition (printed page = PDF page).
 
-## Pourquoi les projets d'innovation échouent (ch. 1, p. 31-46)
+## Why innovation projects fail (ch. 1, p. 31-46)
 
-Ulwick distingue deux familles d'approches (p. 31) :
+Ulwick distinguishes two families of approaches (p. 31):
 
-| Approche | Principe | Verdict |
+| Approach | Principle | Verdict |
 |---|---|---|
-| **Ideas-first** | Générer beaucoup d'idées, puis filtrer par des tests | Inhérentément défaillante |
-| **Needs-first** | Comprendre les besoins, repérer les non-satisfaits, puis concevoir | Juste, mais mal exécutée |
+| **Ideas-first** | Generate many ideas, then filter them through tests | Inherently flawed |
+| **Needs-first** | Understand needs, spot unmet ones, then design | Right, but poorly executed |
 
-Trois raisons pour lesquelles l'approche par les idées ne peut pas produire de croissance
-prévisible (p. 35-38) :
+Three reasons why the ideas approach cannot produce predictable growth
+(p. 35-38):
 
-1. **Plus d'idées n'améliore pas la probabilité de tomber sur la bonne.** Un marché compte 50 à
-   150 besoins, dont 5 à 80 % peuvent être non satisfaits. La probabilité de couvrir par hasard les
-   15 besoins non satisfaits est « proche de zéro » — l'auteur calcule de l'ordre de 14 millions de
-   combinaisons (p. 35-36).
-2. **Le filtre est aveugle.** On évalue des concepts sans savoir quels besoins ils devraient
-   satisfaire, et le client ne sait pas relier une technologie à ses besoins (p. 36-37).
-3. **Le client ne sait pas articuler la solution.** Ce n'est pas son travail : c'est celui de
-   l'entreprise (p. 38).
+1. **More ideas do not improve the probability of hitting the right one.** A market has 50 to
+   150 needs, of which 5 to 80% may be unmet. The probability of covering the 15 unmet needs by
+   chance is "close to zero" — the author computes on the order of 14 million combinations
+   (p. 35-36).
+2. **The filter is blind.** Concepts are evaluated without knowing which needs they should
+   satisfy, and the customer cannot connect a technology to their needs (p. 36-37).
+3. **The customer cannot articulate the solution.** That is not their job: it is the
+   company's (p. 38).
 
-L'approche needs-first est la bonne, mais elle échoue en pratique pour une raison précise :
-**personne ne s'accorde sur ce qu'est un besoin** (p. 39-41). Dans l'étude d'Ulwick, 95 % des
-managers déclarent un désaccord interne sur la définition d'un besoin et sur ce qu'est un énoncé
-de besoin actionnable (p. 41). Résultat : les entreprises croient devoir satisfaire des « besoins
-latents » qu'on ne pourrait pas formuler — conclusion que l'auteur juge fausse (p. 44-45).
+The needs-first approach is the right one, but it fails in practice for a precise reason:
+**no one agrees on what a need is** (p. 39-41). In Ulwick's study, 95% of
+managers report internal disagreement about the definition of a need and what an actionable
+need statement is (p. 41). Result: companies believe they must satisfy "latent
+needs" that supposedly cannot be formulated — a conclusion the author considers wrong
+(p. 44-45).
 
-## La théorie (p. 47-49)
+## The theory (p. 47-49)
 
-Deux citations fondatrices : Levitt (« les gens ne veulent pas une mèche de 6 mm, ils veulent un
-trou de 6 mm ») et Christensen (« les clients achètent des produits pour faire un travail »)
+Two founding quotes: Levitt ("people don't want a 6 mm drill bit, they want a
+6 mm hole") and Christensen ("customers buy products to get a job done")
 (p. 47).
 
-L'apport d'Ulwick n'est pas la métaphore, c'est le **cadre** : il permet de catégoriser, définir,
-capturer et organiser **tous** les besoins d'un client, et de rattacher des métriques de performance
-à ce travail (p. 48).
+Ulwick's contribution is not the metaphor, it is the **framework**: it makes it possible to
+categorize, define, capture and organize **all** of a customer's needs, and to attach performance
+metrics to that job (p. 48).
 
-Deux définitions à ne jamais confondre (p. 49) :
+Two definitions never to confuse (p. 49):
 
-| Terme | Définition |
+| Term | Definition |
 |---|---|
-| **Job** | La tâche globale que le client cherche à exécuter |
-| **Outcome** | La métrique qu'il utilise pour mesurer le succès et la valeur en exécutant ce job |
+| **Job** | The overall task the customer is trying to execute |
+| **Outcome** | The metric they use to measure success and value while executing that job |
 
-## Les six types de besoins (p. 49-50)
+## The six types of needs (p. 49-50)
 
-| Type | Ce qu'il décrit | Volume typique | Page |
+| Type | What it describes | Typical volume | Page |
 |---|---|---|---|
-| **Core functional job** | Le travail fonctionnel central, en un seul énoncé | 1 | 53 |
-| **Desired outcomes** sur ce job | Les métriques de succès, étape par étape | 50-150 | 57 |
-| **Related jobs** | Les autres travaux fonctionnels exécutés en même temps | 5-20 | 58 |
-| **Emotional / social jobs** | Comment le client veut se sentir, ou être perçu | 5-25 | 58-59 |
-| **Consumption chain jobs** | Achat, réception, installation, apprentissage, transport, nettoyage, stockage, maintenance, réparation, mise à jour, élimination | variable | 59-60 |
-| **Financial outcomes** | Les métriques financières de l'acheteur | 40-80 | 60-61 |
+| **Core functional job** | The central functional work, in a single statement | 1 | 53 |
+| **Desired outcomes** on that job | The success metrics, step by step | 50-150 | 57 |
+| **Related jobs** | The other functional jobs performed at the same time | 5-20 | 58 |
+| **Emotional / social jobs** | How the customer wants to feel, or be perceived | 5-25 | 58-59 |
+| **Consumption chain jobs** | Purchase, receipt, installation, learning, transport, cleaning, storage, maintenance, repair, updating, disposal | variable | 59-60 |
+| **Financial outcomes** | The buyer's financial metrics | 40-80 | 60-61 |
 
-Deux propriétés du cadre (p. 51) : les énoncés sont **mutuellement exclusifs** — chacun se définit
-indépendamment des autres — et l'ensemble est **collectivement exhaustif** pour un job donné.
+Two properties of the framework (p. 51): the statements are **mutually exclusive** — each is
+defined independently of the others — and the set is **collectively exhaustive** for a given job.
 
-## Le job fonctionnel central (p. 53-56)
+## The core functional job (p. 53-56)
 
-C'est l'ancre : tous les autres besoins se définissent par rapport à lui (p. 53-54). Exemples du
-livre : « couper une planche en ligne droite », « transmettre des leçons de vie à ses enfants »,
-« surveiller les signes vitaux d'un patient » (p. 53).
+It is the anchor: all other needs are defined relative to it (p. 53-54). Examples from
+the book: "cut a board in a straight line", "pass on life lessons to your children",
+"monitor a patient's vital signs" (p. 53).
 
-Trois propriétés qui le rendent utile (p. 55-56) :
+Three properties that make it useful (p. 55-56):
 
-1. **Stable.** Il ne change pas avec le temps ; c'est le véhicule ou la technologie qui change.
-   L'industrie musicale a successivement vendu des tourne-disques, des cassettes, des CD, des MP3
-   et du streaming — le job, « écouter de la musique », est resté le même.
-2. **Sans frontières géographiques.** Les solutions varient, pas le job.
-3. **Agnostique de la solution.** Le job ne sait pas si vous vendez du matériel, du logiciel ou du
-   service.
+1. **Stable.** It does not change over time; the vehicle or technology is what changes.
+   The music industry successively sold records, cassettes, CDs, MP3s
+   and streaming — the job, "listen to music", stayed the same.
+2. **Without geographic boundaries.** Solutions vary, not the job.
+3. **Solution-agnostic.** The job does not know whether you sell hardware, software or
+   a service.
 
-## Les outcomes désirés (p. 57-58)
+## Desired outcomes (p. 57-58)
 
-« Découvrir les outcomes désirés est la vraie clé du succès en innovation » (p. 57). Pour les
-obtenir, on découpe le job en étapes à l'aide d'une **job map**, puis on capture les métriques de
-chaque étape.
+"Discovering desired outcomes is the real key to success in innovation" (p. 57). To
+obtain them, you break the job into steps using a **job map**, then capture the metrics for
+each step.
 
-Les énoncés d'outcome sont conçus pour être mesurables, contrôlables, actionnables, **sans
-solution**, et stables dans le temps (p. 58). Ils sont ensuite priorisés par importance et
+Outcome statements are designed to be measurable, controllable, actionable, **without
+solution**, and stable over time (p. 58). They are then prioritized by importance and
 satisfaction.
 
-## Les jobs émotionnels et sociaux (p. 58-59)
+## Emotional and social jobs (p. 58-59)
 
-- **Émotionnel** : comment le client veut se sentir — ou éviter de se sentir — en exécutant le job.
-- **Social** : comment il veut être perçu par les autres.
+- **Emotional**: how the customer wants to feel — or avoid feeling — while executing the job.
+- **Social**: how they want to be perceived by others.
 
-Exemple : un parent qui transmet des leçons de vie veut « se sentir apprécié » (émotionnel) et
-« être perçu comme un parent attentionné » (social) (p. 59).
+Example: a parent passing on life lessons wants to "feel appreciated" (emotional) and
+"be perceived as a caring parent" (social) (p. 59).
 
-Ces jobs se formulent **séparément** du job fonctionnel : un énoncé fonctionnel ne contient ni
-émotion ni dimension sociale (p. 89).
+These jobs are formulated **separately** from the functional job: a functional statement contains neither
+emotion nor a social dimension (p. 89).
 
-## Les jobs de la chaîne de consommation (p. 59-60)
+## Consumption chain jobs (p. 59-60)
 
-Le produit a un cycle de vie : achat, réception, installation, apprentissage, interface, transport,
-nettoyage, stockage, maintenance, mise à jour, réparation, élimination. Ces jobs ne sont pas la
-raison d'achat, mais les simplifier différencie : l'aspirateur sans sac de Dyson, les chemises
-sans repassage (p. 59-60).
+The product has a life cycle: purchase, receipt, installation, learning, interface, transport,
+cleaning, storage, maintenance, updating, repair, disposal. These jobs are not the
+reason for buying, but simplifying them differentiates: Dyson's bagless vacuum cleaner,
+no-iron shirts (p. 59-60).
 
-## Les outcomes financiers (p. 60-61)
+## Financial outcomes (p. 60-61)
 
-L'acheteur — souvent distinct de l'utilisateur — décide avec des métriques financières : réduire la
-durée d'hospitalisation, réduire le taux de morbidité, etc. 40 à 80 métriques peuvent peser sur une
-décision (p. 60-61).
+The buyer — often distinct from the user — decides with financial metrics: reducing the
+length of hospital stays, reducing the morbidity rate, etc. 40 to 80 metrics can weigh on a
+decision (p. 60-61).
 
-**Piège d'identité** : quand l'acheteur est aussi l'utilisateur, il faut lui faire porter « le
-chapeau de l'acheteur » pour obtenir des outcomes financiers ; sinon on récolte des outcomes du job
-fonctionnel (p. 61).
+**Identity trap**: when the buyer is also the user, you must have them wear "the
+buyer's hat" to obtain financial outcomes; otherwise you collect outcomes of the
+functional job (p. 61).
 
-## Ce que ces chapitres ne disent pas
+## What these chapters do not say
 
-- **Comment formuler** le job et les outcomes : chapitre 4, voir `02-job-statement.md` et
+- **How to formulate** the job and the outcomes: chapter 4, see `02-job-statement.md` and
   `03-job-map-and-outcomes.md`.
-- **Comment segmenter** le marché : chapitre 4, section IV (p. 95-99), non digérée ici.
-- **Comment calculer l'opportunité** : algorithme du chapitre 4, section VIII (p. 109-110), non
-  digéré ici.
-- **Les stratégies de croissance** : chapitre 3 (p. 62-80), hors périmètre du skill.
-- **La validation quantitative** : le livre insiste sur la recherche statistiquement valide
-  (p. 52-53) ; le kit ne couvre que la partie qualitative du cadre.
+- **How to segment** the market: chapter 4, section IV (p. 95-99), not digested here.
+- **How to calculate opportunity**: algorithm of chapter 4, section VIII (p. 109-110), not
+  digested here.
+- **Growth strategies**: chapter 3 (p. 62-80), outside the skill's scope.
+- **Quantitative validation**: the book insists on statistically valid research
+  (p. 52-53); the kit only covers the qualitative part of the framework.

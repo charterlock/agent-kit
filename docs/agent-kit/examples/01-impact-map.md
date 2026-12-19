@@ -1,68 +1,68 @@
-# Carte d'impact — clôture mensuelle
+# Impact map — monthly closing
 
-*Exemple fictif. Produit par `/impact-map` à partir du cap « nos cabinets passent trop de temps à clôturer ».*
+*Fictitious example. Produced by `/impact-map` from the goal "our firms spend too much time closing their books".*
 
-## Objectif du jalon
+## Milestone objective
 
-Ramener de 6,2 à 3 jours ouvrés la clôture mensuelle des cabinets de 5 à 20 collaborateurs, pour libérer 3 jours de mission facturables par cabinet et par mois, à 900 € le jour.
+Reduce the monthly closing of firms with 5 to 20 staff from 6.2 to 3 working days, to free up 3 days of billable engagement per firm per month, at €900 per day.
 
-## Mesures
+## Measures
 
-| Point | Valeur |
+| Point | Value |
 |---|---|
-| Échelle — ce qu'on mesure | jours ouvrés entre le 1er du mois et la signature de la clôture |
-| Mètre — comment on le mesure | horodatage de la validation finale dans l'outil, moyenne glissante sur 3 mois |
-| Référence — la situation aujourd'hui | 6,2 jours (moyenne janvier-mars 2026, 14 cabinets pilotes) |
-| Contrainte — le minimum acceptable | 4,0 jours |
-| Cible — la valeur visée | 3,0 jours |
+| Scale — what we measure | working days between the 1st of the month and the signing of the closing |
+| Meter — how we measure it | timestamp of the final validation in the tool, rolling average over 3 months |
+| Baseline — the situation today | 6.2 days (January-March 2026 average, 14 pilot firms) |
+| Constraint — the acceptable minimum | 4.0 days |
+| Target — the value aimed at | 3.0 days |
 
-## Acteurs
+## Actors
 
-| Acteur | Type | Pourquoi il pèse sur l'objectif |
+| Actor | Type | Why they weigh on the objective |
 |---|---|---|
-| Expert-comptable responsable de mission | primaire | signe la clôture ; c'est son temps qui borne le délai |
-| Assistant de saisie | primaire | produit les écritures que la clôture attend |
-| Éditeur du logiciel bancaire | hors scène | peut changer le format des relevés sans préavis |
-| DAF du client final | secondaire | reçoit les états et peut refuser une clôture incomplète |
+| Engagement lead accountant | primary | signs off the closing; it is their time that bounds the delay |
+| Data-entry assistant | primary | produces the entries the closing waits for |
+| Bank software vendor | offstage | may change the statement format without notice |
+| CFO of the end client | secondary | receives the statements and may reject an incomplete closing |
 
 ## Impacts
 
-| Acteur | Impact — changement observable | Sens | Priorité proposée |
+| Actor | Impact — observable change | Direction | Proposed priority |
 |---|---|---|---|
-| Expert-comptable | valide la clôture sur un écran au lieu de recomposer quatre exports dans un tableur | aidant | 1 |
-| Assistant de saisie | voit les écritures non rapprochées **avant** l'export, au lieu de les découvrir après | aidant | 2 |
-| Éditeur bancaire | publie un format de relevé incompatible au 1er juillet 2026 | bloquant | 1 |
-| DAF du client final | reçoit les états trois jours plus tôt | aidant | 3 |
+| Engagement lead accountant | validates the closing on one screen instead of rebuilding four exports in a spreadsheet | helping | 1 |
+| Data-entry assistant | sees unreconciled entries **before** export, instead of discovering them afterwards | helping | 2 |
+| Bank vendor | publishes an incompatible statement format on July 1, 2026 | blocking | 1 |
+| CFO of the end client | receives the statements three days earlier | helping | 3 |
 
-## Livrables (options)
+## Deliverables (options)
 
-| Livrable | Impact soutenu | Justification |
+| Deliverable | Impact supported | Justification |
 |---|---|---|
-| Export CSV mensuel unique, total rapproché au grand livre | expert-comptable, assistant | hypothèse validée : 12 entretiens, 11 cabinets citent la recomposition manuelle |
-| Tableau des écritures non rapprochées avant export | assistant | budget d'apprentissage : 3 semaines pour savoir si l'assistant s'en sert |
-| Clause de délai de clôture dans la lettre de mission | expert-comptable | option non logicielle, coût nul, à tester sur 5 cabinets |
-| Connecteur dédié à l'éditeur bancaire | éditeur (bloquant) | hors budget : dépend d'un tiers, à surveiller sans le construire |
+| Single monthly CSV export, total reconciled to the general ledger | engagement lead accountant, assistant | validated assumption: 12 interviews, 11 firms mention rebuilding the ledger manually |
+| Table of unreconciled entries before export | assistant | learning budget: 3 weeks to find out whether the assistant uses it |
+| Closing delay clause in the engagement letter | engagement lead accountant | non-software option, zero cost, to be tested on 5 firms |
+| Connector dedicated to the bank vendor | vendor (blocking) | out of budget: depends on a third party, to be monitored without building it |
 
-## Budget d'apprentissage et critère d'arrêt
+## Learning budget and stop criterion
 
-- **Budget d'apprentissage** : 6 semaines, 1 développeur et 1 expert-comptable à 20 %.
-- **Critère d'arrêt** : au 15 septembre 2026, si la clôture moyenne des 14 cabinets pilotes reste au-dessus de 4,0 jours, on arrête l'export et on réoriente vers le rapprochement automatique — sans rallonge.
+- **Learning budget**: 6 weeks, 1 developer and 1 engagement lead accountant at 20%.
+- **Stop criterion**: on September 15, 2026, if the average closing of the 14 pilot firms remains above 4.0 days, we stop the export and redirect to automatic reconciliation — with no extension.
 
-## À ratifier par le PO
+## To be ratified by the PO
 
-- L'objectif de 3,0 jours et la contrainte de 4,0 jours.
-- La priorité à l'export CSV plutôt qu'au tableau des écritures.
-- L'acceptation du risque éditeur, avec surveillance trimestrielle et sans connecteur.
-- Le périmètre : cabinets de 5 à 20 collaborateurs, France, euros uniquement.
+- The 3.0-day objective and the 4.0-day constraint.
+- The priority given to the CSV export rather than to the entries table.
+- Acceptance of the vendor risk, with quarterly monitoring and no connector.
+- The scope: firms with 5 to 20 staff, France, euros only.
 
-## Hors carte
+## Out of the map
 
-- Les cabinets de moins de 5 collaborateurs.
-- La refonte de l'interface de saisie.
-- Le NPS et la rétention, qui mesurent un autre objectif.
-- Les autres éditeurs bancaires, non identifiés à ce jour.
+- Firms with fewer than 5 staff.
+- The redesign of the data-entry interface.
+- NPS and retention, which measure another objective.
+- Other bank vendors, not identified to date.
 
-## Prochaine étape
+## Next step
 
-- Hypothèse non validée — « l'export unique suffit à supprimer la recomposition » → `testing-assumptions` pour le plus petit test.
-- Hypothèse validée → `/refine-us` sur le premier livrable.
+- Unvalidated assumption — "the single export is enough to eliminate rebuilding the ledger" → `testing-assumptions` for the smallest test.
+- Validated assumption → `/refine-us` on the first deliverable.

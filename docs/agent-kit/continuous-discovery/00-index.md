@@ -1,103 +1,103 @@
-# Continuous Discovery Habits — carte de lecture
+# Continuous Discovery Habits — reading map
 
-Référence de travail pour les agents qui **décident quoi découvrir et contre quel résultat** : ce qu'est un outcome, ce qu'il n'est pas, comment le négocier, et quand viser un apprentissage plutôt qu'une performance. C'est le livre qui manque en amont de `user-stories` : lui sait décrire une story, pas pourquoi c'est celle-là qu'il faut écrire.
+Working reference for agents that **decide what to discover and against which outcome**: what an outcome is, what it is not, how to negotiate it, and when to aim for learning rather than performance. It is the book missing upstream of `user-stories`: that one knows how to describe a story, not why this is the one to write.
 
-**Source** : Teresa Torres, *Continuous Discovery Habits*, Product Talk LLC, 2021. Édition de travail : traduction zh-CN non officielle, dont les 1 143 marqueurs `source-pdf-pages` correspondent à l'édition PDF de **271 pages**.
+**Source**: Teresa Torres, *Continuous Discovery Habits*, Product Talk LLC, 2021. Working edition: unofficial zh-CN translation, whose 1,143 `source-pdf-pages` markers correspond to the **271-page** PDF edition.
 
-**Pagination** : toutes les références (`p. 54`) renvoient à cette édition de 271 pages, reprises telles quelles des marqueurs de la traduction. **Réserve assumée** : ces pages n'ont pas été revérifiées contre l'édition anglaise ; si elle devient disponible, chaque citation doit être recontrôlée avant d'être considérée comme définitive. Le livre imprimé diffère, et cette différence n'est pas mesurée.
+**Pagination**: all references (`p. 54`) refer to this 271-page edition, taken as is from the translation markers. **Accepted caveat**: these pages have not been rechecked against the English edition; if it becomes available, every citation must be rechecked before being considered final. The printed book differs, and that difference is not measured.
 
-**Régime de preuve** : ce livre est un cas particulier du kit. Les autres documentations citent une édition dont le fichier est vérifié ; celle-ci cite une **traduction dérivée**, qui n'est ni l'original ni une édition publiée. Les règles et les refus qui en sortent sont donc solides sur le fond, mais leurs numéros de page portent une réserve explicite.
+**Evidence regime**: this book is a special case in the kit. The other documentations cite an edition whose file is verified; this one cites a **derived translation**, which is neither the original nor a published edition. The rules and refusals that come out of it are therefore solid in substance, but their page numbers carry an explicit caveat.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Chapitres | Contenu | Pages |
+| File | Chapters | Content | Pages |
 |---|---|---|---|
-| `02-outcomes.md` | 3 | Business outcome, product outcome, usage metric ; leading vs lagging ; négociation ; learning goal vs performance goal ; anti-patterns | 54-71 |
-| `04-interviews.md` | 5 | Question de recherche contre question narrative, creuser le récit, snapshot d'entretien, cadence hebdomadaire, recrutement automatisé, entretien à trois | 83-109 |
-| `05-opportunity-space.md` | 6 | Arbre d'opportunités : parent/enfant/frère, indépendance des branches, inventaire en trois questions, structure juste assez fine, six anti-patterns | 110-137 |
-| `06-prioritizing.md` | 7 | Une cible à la fois, descente jusqu'au nœud feuille, quatre facteurs, refus du scoring, décision réversible, timebox | 138-151 |
-| `07-solutions.md` | 8 | Quantité avant qualité, échec du brainstorming collectif, alternance seul/groupe, 15-20 idées, filtrage et vote à trois | 152-163 |
-| `08-hidden-assumptions.md` | 9 | Biais de confirmation et escalade d'engagement, cinq catégories d'hypothèses, story mapping du solution, pré-mortem, arbre remonté, mal potentiel, carte des hypothèses | 164-191 |
-| `09-testing-assumptions.md` | 10 | Tester un ensemble d'idées, simuler un moment, seuils en personnes, signal précoce, faux positifs et négatifs, triangulation, instruments, anti-patterns | 192-208 |
+| `02-outcomes.md` | 3 | Business outcome, product outcome, usage metric; leading vs lagging; negotiation; learning goal vs performance goal; anti-patterns | 54-71 |
+| `04-interviews.md` | 5 | Research question versus narrative question, digging into the story, interview snapshot, weekly cadence, automated recruiting, three-person interview | 83-109 |
+| `05-opportunity-space.md` | 6 | Opportunity tree: parent/child/sibling, branch independence, three-question inventory, right-sized structure, six anti-patterns | 110-137 |
+| `06-prioritizing.md` | 7 | One target at a time, descending to the leaf node, four factors, refusal of scoring, reversible decision, timebox | 138-151 |
+| `07-solutions.md` | 8 | Quantity before quality, failure of collective brainstorming, alternation solo/group, 15-20 ideas, filtering and three-person vote | 152-163 |
+| `08-hidden-assumptions.md` | 9 | Confirmation bias and escalation of commitment, five categories of assumptions, solution story map, pre-mortem, climbed tree, potential harm, assumption map | 164-191 |
+| `09-testing-assumptions.md` | 10 | Testing a set of ideas, simulating a moment, thresholds in people, early signal, false positives and negatives, triangulation, instruments, anti-patterns | 192-208 |
 
-La suite est prévue chapitre par chapitre, mais **seul ce qui est écrit compte** : un document absent n'est pas un document promis.
+The rest is planned chapter by chapter, but **only what is written counts**: a missing document is not a promised document.
 
-## Les chapitres et ce qu'ils règlent
+## The chapters and what they settle
 
-| Ch. | Titre | Question à laquelle il répond | Page |
+| Ch. | Title | Question it answers | Page |
 |---|---|---|---|
-| 1 | Ce qu'est la découverte continue, et pourquoi | Pourquoi une cadence, et pour qui ? | 19 |
-| 2 | Le framework commun | Comment un résultat, des opportunités et des solutions tiennent ensemble ? | 29 |
-| 3 | Des outcomes, pas des outputs | Quel résultat poursuivre, et comment le mesurer ? | 54 |
-| 4 | Rendre visible ce que l'on sait | Quelle expérience client cartographier, et avec qui ? | 72 |
-| 5 | Les entretiens continus | Quelles questions poser, et comment en tirer un snapshot ? | 83 |
-| 6 | Cartographier l'espace des opportunités | Comment organiser les besoins entendus ? | 110 |
-| 7 | Prioriser les opportunités, pas les solutions | Sur quelle branche travailler maintenant ? | 138 |
-| 8 | Renforcer l'idéation | Comment produire assez de solutions réellement différentes ? | 152 |
-| 9 | Identifier les hypothèses cachées | Qu'est-ce qui doit être vrai pour que cette solution marche ? | 164 |
-| 10 | Tester les hypothèses, pas les idées | Quel est le plus petit test du risque le plus grand ? | 192 |
-| 11 | Mesurer l'impact | Que mesure-t-on, et quand ? | 209 |
-| 12 | Piloter la boucle | Comment plusieurs équipes tiennent-elles la cadence ? | 222 |
-| 13 | Montrer son travail | Comment rendre le raisonnement auditable ? | 235 |
-| 14 | Commencer petit, itérer | Comment démarrer sans réorganiser l'entreprise ? | 246 |
-| 15 | Et ensuite ? | — | 256 |
+| 1 | What continuous discovery is, and why | Why a cadence, and for whom? | 19 |
+| 2 | The common framework | How do an outcome, opportunities and solutions hold together? | 29 |
+| 3 | Outcomes, not outputs | Which outcome to pursue, and how to measure it? | 54 |
+| 4 | Making visible what you know | Which customer experience to map, and with whom? | 72 |
+| 5 | Continuous interviews | Which questions to ask, and how to draw a snapshot from them? | 83 |
+| 6 | Mapping the opportunity space | How to organize the needs heard? | 110 |
+| 7 | Prioritizing opportunities, not solutions | Which branch to work on now? | 138 |
+| 8 | Strengthening ideation | How to produce enough genuinely different solutions? | 152 |
+| 9 | Identifying hidden assumptions | What must be true for this solution to work? | 164 |
+| 10 | Testing assumptions, not ideas | What is the smallest test of the biggest risk? | 192 |
+| 11 | Measuring impact | What is measured, and when? | 209 |
+| 12 | Driving the loop | How do several teams keep the cadence? | 222 |
+| 13 | Showing your work | How to make the reasoning auditable? | 235 |
+| 14 | Starting small, iterating | How to start without reorganizing the company? | 246 |
+| 15 | What next? | — | 256 |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier | Page |
+| Concrete question | File | Page |
 |---|---|---|
-| « Notre objectif, c'est de livrer telle fonctionnalité — ça compte comme outcome ? » | `02-outcomes.md` | 68-69 |
-| « On nous donne un objectif de revenu : on en fait quoi ? » | `02-outcomes.md` | 57-60 |
-| « Combien d'outcomes peut-on poursuivre à la fois ? » | `02-outcomes.md` | 68 |
-| « Qui fixe l'outcome : le leadership ou l'équipe ? » | `02-outcomes.md` | 61-63 |
-| « On débute sur cette métrique : on promet un chiffre ? » | `02-outcomes.md` | 63-64 |
-| « La métrique monte mais le client se plaint » | `02-outcomes.md` | 69-70 |
-| « Peut-on demander directement aux clients ce qu'ils veulent ? » | `04-interviews.md` | 86-90 |
-| « Comment transformer une question de recherche en question d'entretien ? » | `04-interviews.md` | 90-92 |
-| « Le client répond par des généralités, que faire ? » | `04-interviews.md` | 92-94 |
-| « Que doit contenir le compte rendu d'un entretien ? » | `04-interviews.md` | 95-100 |
-| « Comment remplir le créneau chaque semaine ? » | `04-interviews.md` | 102-105 |
-| « Faut-il envoyer le PM seul aux entretiens ? » | `04-interviews.md` | 106-107 |
-| « Pourquoi une liste d'opportunités priorisée ne suffit pas ? » | `05-opportunity-space.md` | 114-116 |
-| « Comment découper une opportunité trop grosse ? » | `05-opportunity-space.md` | 121-123 |
-| « Comment savoir si deux branches sont vraiment indépendantes ? » | `05-opportunity-space.md` | 123-126 |
-| « Quelles opportunités entrent dans l'arbre ? » | `05-opportunity-space.md` | 127-128 |
-| « L'arbre est-il assez détaillé ? » | `05-opportunity-space.md` | 132-133 |
-| « “Je veux passer les pubs” : opportunité ou solution ? » | `05-opportunity-space.md` | 136-137 |
-| « Peut-on travailler trois opportunités en parallèle ? » | `06-prioritizing.md` | 140 |
-| « Comment choisir entre deux branches sœurs ? » | `06-prioritizing.md` | 143-146 |
-| « Peut-on noter les opportunités et prendre la meilleure ? » | `06-prioritizing.md` | 146-147 |
-| « Combien d'idées avant de choisir une solution ? » | `07-solutions.md` | 153, 160 |
-| « Pourquoi le brainstorming collectif ne marche-t-il pas ? » | `07-solutions.md` | 154-157 |
-| « Comment passer de 20 idées à 3 ? » | `07-solutions.md` | 160-162 |
-| « Quelles hypothèses cache cette solution ? » | `08-hidden-assumptions.md` | 167-191 |
-| « Quel est le plus petit test de cette hypothèse ? » | `09-testing-assumptions.md` | 194-206 |
-| « Combien de personnes, et quel seuil ? » | `09-testing-assumptions.md` | 196-198 |
+| "Our goal is to ship such-and-such feature — does that count as an outcome?" | `02-outcomes.md` | 68-69 |
+| "We're given a revenue goal: what do we do with it?" | `02-outcomes.md` | 57-60 |
+| "How many outcomes can we pursue at once?" | `02-outcomes.md` | 68 |
+| "Who sets the outcome: leadership or the team?" | `02-outcomes.md` | 61-63 |
+| "We're new to this metric: do we promise a number?" | `02-outcomes.md` | 63-64 |
+| "The metric goes up but the customer complains" | `02-outcomes.md` | 69-70 |
+| "Can we ask customers directly what they want?" | `04-interviews.md` | 86-90 |
+| "How to turn a research question into an interview question?" | `04-interviews.md` | 90-92 |
+| "The customer answers with generalities, what to do?" | `04-interviews.md` | 92-94 |
+| "What should an interview snapshot contain?" | `04-interviews.md` | 95-100 |
+| "How to fill the slot every week?" | `04-interviews.md` | 102-105 |
+| "Should the PM go to interviews alone?" | `04-interviews.md` | 106-107 |
+| "Why is a prioritized list of opportunities not enough?" | `05-opportunity-space.md` | 114-116 |
+| "How to split an opportunity that is too big?" | `05-opportunity-space.md` | 121-123 |
+| "How to know if two branches are really independent?" | `05-opportunity-space.md` | 123-126 |
+| "Which opportunities enter the tree?" | `05-opportunity-space.md` | 127-128 |
+| "Is the tree detailed enough?" | `05-opportunity-space.md` | 132-133 |
+| "\"I want to skip ads\": opportunity or solution?" | `05-opportunity-space.md` | 136-137 |
+| "Can we work on three opportunities in parallel?" | `06-prioritizing.md` | 140 |
+| "How to choose between two sibling branches?" | `06-prioritizing.md` | 143-146 |
+| "Can we score opportunities and take the best?" | `06-prioritizing.md` | 146-147 |
+| "How many ideas before choosing a solution?" | `07-solutions.md` | 153, 160 |
+| "Why doesn't collective brainstorming work?" | `07-solutions.md` | 154-157 |
+| "How to go from 20 ideas to 3?" | `07-solutions.md` | 160-162 |
+| "What assumptions does this solution hide?" | `08-hidden-assumptions.md` | 167-191 |
+| "What is the smallest test of this assumption?" | `09-testing-assumptions.md` | 194-206 |
+| "How many people, and what threshold?" | `09-testing-assumptions.md` | 196-198 |
 
-## Ce que le livre répète
+## What the book repeats
 
-1. **Un outcome est un changement de comportement humain**, pas une livraison. C'est la citation de Josh Seiden que Torres place en ouverture du chapitre 3 (p. 54).
-2. **Un outcome se négocie**, il ne se décrète pas. Le leadership apporte le contexte business, le trio apporte la connaissance client et technique (p. 61-63).
-3. **Un seul outcome à la fois**, tenu plusieurs trimestres. Changer d'outcome à chaque trimestre annule la courbe d'apprentissage (p. 68).
-4. **Un objectif d'apprentissage précède un objectif de performance** quand la métrique est nouvelle (p. 63-64).
-5. **Le lagging se subit, le leading se pilote.** Un taux de rétention à 90 jours ne guide aucune décision hebdomadaire (p. 59).
-6. **On ne demande pas aux clients quoi construire, on leur fait raconter un épisode vécu.** Le récit est plus fiable que l'opinion, parce qu'il est ancré dans un événement (p. 86-94).
-7. **La cadence fait partie de la méthode.** On n'arrête pas les entretiens après avoir choisi une opportunité : l'espace des opportunités n'est jamais complet (p. 101-102).
-8. **Une opportunité se note comme un besoin, jamais comme une solution.** Le test : existe-t-il plus d'une façon de la résoudre ? Sinon, c'est une solution déguisée (p. 136-137).
-9. **Les branches de l'arbre doivent être indépendantes.** Si deux opportunités se chevauchent, on ne peut pas en traiter une sans l'autre, et la priorisation devient impossible (p. 123-124).
+1. **An outcome is a change in human behavior**, not a delivery. It is the Josh Seiden quote that Torres places at the opening of chapter 3 (p. 54).
+2. **An outcome is negotiated**, it is not decreed. Leadership brings the business context, the trio brings customer and technical knowledge (p. 61-63).
+3. **One outcome at a time**, held for several quarters. Changing outcome every quarter cancels the learning curve (p. 68).
+4. **A learning goal precedes a performance goal** when the metric is new (p. 63-64).
+5. **Lagging is endured, leading is driven.** A 90-day retention rate guides no weekly decision (p. 59).
+6. **One does not ask customers what to build, one has them tell a lived episode.** Narrative is more reliable than opinion, because it is anchored in an event (p. 86-94).
+7. **Cadence is part of the method.** One does not stop interviews after choosing an opportunity: the opportunity space is never complete (p. 101-102).
+8. **An opportunity is phrased as a need, never as a solution.** The test: is there more than one way to solve it? If not, it is a disguised solution (p. 136-137).
+9. **The branches of the tree must be independent.** If two opportunities overlap, one cannot address one without the other, and prioritization becomes impossible (p. 123-124).
 
-## Ce que le livre ne couvre pas
+## What the book does not cover
 
-| Question | Où elle est traitée |
+| Question | Where it is addressed |
 |---|---|
-| Comment instrumenter la métrique | Chapitre 11, non digéré ici |
-| Comment choisir l'outcome business | Leadership ; le livre suppose qu'il est donné |
-| Comment choisir la branche d'opportunité à travailler | `06-prioritizing.md`, chapitre 7 |
-| Comment générer des solutions | `07-solutions.md`, chapitre 8 |
-| Comment identifier les hypothèses derrière une solution | `08-hidden-assumptions.md`, chapitre 9 |
-| Comment tester les hypothèses | `09-testing-assumptions.md`, chapitre 10 |
-| Combien d'entretiens suffisent pour un segment | Non traité : le livre donne une cadence, pas un seuil d'échantillonnage |
-| Comment découper en stories | `story-slicing` (geste) puis `docs/agent-kit/user-stories/` (readiness) |
-| Comment écrire un scénario complet | `docs/agent-kit/use-cases/` |
+| How to instrument the metric | Chapter 11, not digested here |
+| How to choose the business outcome | Leadership; the book assumes it is given |
+| How to choose the opportunity branch to work on | `06-prioritizing.md`, chapter 7 |
+| How to generate solutions | `07-solutions.md`, chapter 8 |
+| How to identify the assumptions behind a solution | `08-hidden-assumptions.md`, chapter 9 |
+| How to test assumptions | `09-testing-assumptions.md`, chapter 10 |
+| How many interviews suffice for a segment | Not addressed: the book gives a cadence, not a sampling threshold |
+| How to slice into stories | `story-slicing` (gesture) then `docs/agent-kit/user-stories/` (readiness) |
+| How to write a complete scenario | `docs/agent-kit/use-cases/` |
 
-**Limite de méthode, dite par l'auteure elle-même** : les recherches sur la fixation d'objectifs sont « limitées et contradictoires » (p. 57), et la plupart portent sur des tâches simples. Torres en tire une règle prudente — apprentissage d'abord — plutôt qu'une loi. Ne pas la citer comme une preuve expérimentale.
+**Method limit, stated by the author herself**: research on goal setting is "limited and contradictory" (p. 57), and most of it concerns simple tasks. Torres draws a cautious rule from it — learning first — rather than a law. Do not cite it as experimental proof.

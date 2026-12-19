@@ -1,421 +1,425 @@
-# Reprise du plan — agent-kit
+# Plan resumption — agent-kit
 
-Ce fichier sert de **point de reprise** entre deux sessions. Il n'est pas livré aux projets
-(`build.py` ne copie que `skills/`, `agents/`, `commands/` et `docs/agent-kit/`).
+This file serves as a **resumption point** between two sessions. It is not shipped to projects
+(`build.py` only copies `skills/`, `agents/`, `commands/` and `docs/agent-kit/`).
 
-## Objectif
+## Objective
 
-Faire de `agent-kit` une aide au parcours complet : besoin métier → écriture d'US →
-développement de l'US → **preuve que le code livré correspond à l'US**, avec les méthodes
-craft / BDD / TDD / hexagonal.
+Make `agent-kit` a support for the full journey: business need → writing US →
+developing the US → **proof that the delivered code matches the US**, with the craft / BDD /
+TDD / hexagonal methods.
 
-## État au 2026-11-07
+## State as of 2026-11-07
 
-Tout est vert (136 tests dont 2 ignorés). Les **mesures 1 à 5 sont faites** le 2026-11-07 :
-les quatre gros `SKILL.md` sont scindés et commités, chacun mesuré avant/après sans régression.
-`/verify-us` en enfant (`isolation: child`) est validé de bout en bout (commit `ad96b38`).
+Everything is green (136 tests including 2 skipped). **Measures 1 to 5 are done** on 2026-11-07:
+the four large `SKILL.md` files are split and committed, each measured before/after with no regression.
+`/verify-us` as a child (`isolation: child`) is validated end to end (commit `ad96b38`).
 
-## Prochaine action
+## Next action
 
-0. **Mesures 1 à 5 faites le 2026-11-07** (voir « Résultats de la session de mesures »).
-   Restent des travaux, avec le modèle **décidé le 2026-11-07 par l'utilisateur** (le premier
-   tableau est mis à jour, voir la ligne sur la traduction V1) :
+0. **Measures 1 to 5 done on 2026-11-07** (see "Measurement session results").
+   Work remains, with the model **decided on 2026-11-07 by the user** (the first
+   table is updated, see the line on the V1 translation):
 
-   | Travail | Qui le fait | Pourquoi |
+   | Work | Who does it | Why |
    |---|---|---|
-   | Alléger `tdd-pair` (`agents/tdd-pair.md`, 16 Ko, +6,3 k tokens, plus gros poste) sans perdre de comportement | **Sonnet** (`anthropic/claude-sonnet-5-5`), session courante | réécriture de jugement : Sonnet se trompe moins qu'un petit modèle, et une erreur coûte cher sur le plus gros poste |
-   | Traduction V1 de `isolation: child` (`subtask: true`) : **déjà écrite et testée au niveau du build** (`test_v1_translates_isolation_to_a_subtask`, `dist/opencode-v1/.../verify-us.md`). Reste un **essai manuel dans une session OpenCode V1** (même protocole que la mesure 4 : `subtask: true` + appel à `question`, relais du rapport) | **Manuel**, à faire quand un OpenCode V1 est disponible ; pas de code à écrire | le comportement de V1 n'est pas mesuré, seule la sortie du build l'est |
-   | Mesures : test C (contexte économisé par l'isolement) et tout re-test de `tdd-pair` | **Haiku** (`anthropic/claude-haiku-5-5`) via `subagent`, juge **Sonnet** (`evals/judge.md`) | Haiku est le modèle testé dans tout le plan : en changer rendrait les comparaisons inutilisables |
+   | Lighten `tdd-pair` (`agents/tdd-pair.md`, 16 KB, +6.3 k tokens, largest item) without losing behaviour | **Sonnet** (`anthropic/claude-sonnet-5-5`), current session | judgment rewrite: Sonnet makes fewer mistakes than a small model, and a mistake is costly on the largest item |
+   | V1 translation of `isolation: child` (`subtask: true`): **already written and tested at the build level** (`test_v1_translates_isolation_to_a_subtask`, `dist/opencode-v1/.../verify-us.md`). Remains a **manual trial in an OpenCode V1 session** (same protocol as measure 4: `subtask: true` + call to `question`, report relay) | **Manual**, to do when an OpenCode V1 is available; no code to write | V1 behaviour is not measured, only the build output is |
+   | Measures: test C (context saved by isolation) and any re-test of `tdd-pair` | **Haiku** (`anthropic/claude-haiku-5-5`) via `subagent`, **Sonnet** as judge (`evals/judge.md`) | Haiku is the model tested throughout the plan: changing it would make the comparisons unusable |
 
-   **Allègement de `tdd-pair` (2026-11-07, non commité)** : réécrit 16 091 → 13 973 octets
-   (−13,2 %), plafond `verify-kit` abaissé à 14 000, huit tâches `agt-01…08` écrites (aucune
-   tâche ne visait l'agent). Mesure Haiku / juge Sonnet : première passe 36/40 avant, 33/40 après ;
-   répétée à 4 tirages sur `agt-01`, `agt-02`, `agt-05` : 55/60 avant, 50/60 après. Un défaut
-   probable (chaîne de fin d'US supprimée) corrigé, puis rejeu sur `agt-02` et `agt-05` : 18/20 et
-   19/20 contre 19/20 et 20/20 avant. **Aucune perte reproductible, mais pas de preuve d'absence
-   de perte** ([détail](evals/runs/2026-11-07-tdd-pair-lighten/README.md)). Reste : décider de
-   commiter ; mesurer les tokens réels de l'agent allégé (le gain en octets est de ~2,1 Ko).
+   **Lightening of `tdd-pair` (2026-11-07, uncommitted)**: rewritten 16,091 → 13,973 bytes
+   (−13.2%), `verify-kit` ceiling lowered to 14,000, eight tasks `agt-01…08` written (none
+   targeted the agent). Haiku measurement / Sonnet judge: first pass 36/40 before, 33/40 after;
+   repeated at 4 draws on `agt-01`, `agt-02`, `agt-05`: 55/60 before, 50/60 after. One likely
+   defect (end-of-US chain removed) fixed, then re-run on `agt-02` and `agt-05`: 18/20 and
+   19/20 versus 19/20 and 20/20 before. **No reproducible loss, but no proof of absence
+   of loss** ([detail](evals/runs/2026-11-07-tdd-pair-lighten/README.md)). Remaining: decide
+   whether to commit; measure the actual tokens of the lightened agent (byte gain is ~2.1 KB).
 
-   Ordre pour `tdd-pair` : mesurer d'abord l'état actuel (Haiku, mêmes tâches `tdd-*` et
-   `adh-*` qui exercent l'agent), réécrire (Sonnet), rejouer à l'identique (Haiku), juger
-   (Sonnet, en aveugle). Aucune régression, sinon revenir en arrière. Les runs restent soumis
-   à l'accord explicite du point 2.
-1. **Décision prise le 2026-11-07 (laissée à l'expert par l'utilisateur)** : `route-47`
-   réécrit en audit d'une chaîne existante, `accept` non élargi ; session commitée. La
-   suite recommandée est une **nouvelle session** : mesure 5 d'abord (voir plus bas).
-2. **Ne lancer un run que sur accord explicite** de l'utilisateur au début de la session :
-   chaque run consomme du quota, même peu. Les runs ne sont pas lancés par défaut.
-   Chemin utilisé le 2026-11-07 : l'outil `subagent` avec `model: anthropic/claude-haiku-5-5`
-   (le CLI `opencode` local n'a que des identifiants OpenAI). Ce n'est pas un contexte nu :
-   voir les README des runs.
+   Order for `tdd-pair`: first measure the current state (Haiku, same `tdd-*` and
+   `adh-*` tasks that exercise the agent), rewrite (Sonnet), replay identically (Haiku), judge
+   (Sonnet, blind). No regression, otherwise roll back. Runs remain subject
+   to the explicit agreement in point 2.
+1. **Decision made on 2026-11-07 (left to the expert by the user)**: `route-47`
+   rewritten as an audit of an existing chain, `accept` not widened; session committed. The
+   recommended continuation is a **new session**: measure 5 first (see below).
+2. **Only launch a run with the explicit agreement** of the user at the start of the session:
+   each run consumes quota, even a little. Runs are not launched by default.
+   Path used on 2026-11-07: the `subagent` tool with `model: anthropic/claude-haiku-5-5`
+   (the local `opencode` CLI only has OpenAI identifiers). This is not a bare context:
+   see the runs' READMEs.
 
-### Axe 1 — Traçabilité et `/verify-us` : terminé
+### Axis 1 — Traceability and `/verify-us`: done
 
-- `commands/verify-us.md` : US + diff → test localisé par scénario, suite exécutée,
-  verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ`. Ne modifie ni US, ni code, ni tests.
-- Chaîne stable `O1 → I1 → C1 → US-NN → S1…Sn → test` :
-  - `commands/backlog.md` : `**Cap**` obligatoire, `**Impact**` optionnel (`non tracé`), colonne `ID`.
-  - `commands/refine-us.md` : aucun scénario renuméroté.
-- Branchements : `agents/tdd-pair.md` (Test List + étape 10), `commands/sync-docs.md`
-  (consomme le rapport ou écrit `couverture non vérifiée`), `docs/agent-kit/graphs.md`
-  (nœud `verify-us`, arrêt `done` = suite verte + CONFORME + merge PO).
-- Évals : `evals/routing/cases.json` `route-52`, `evals/tasks/adh-07.json`.
-- Vérifications vertes : `verify-kit`, `graph_check`, `score_routing --check`,
+- `commands/verify-us.md`: US + diff → test located by scenario, suite run,
+  verdict `COMPLIANT` / `NON-COMPLIANT` / `UNPROVEN`. Modifies neither US, nor code, nor tests.
+- Stable chain `O1 → I1 → C1 → US-NN → S1…Sn → test`:
+  - `commands/backlog.md`: `**Cap**` mandatory, `**Impact**` optional (`untracked`), `ID` column.
+  - `commands/refine-us.md`: no scenario renumbered.
+- Wiring: `agents/tdd-pair.md` (Test List + step 10), `commands/sync-docs.md`
+  (consumes the report or writes `unverified coverage`), `docs/agent-kit/graphs.md`
+  (node `verify-us`, `done` stop = green suite + COMPLIANT + PO merge).
+- Evals: `evals/routing/cases.json` `route-52`, `evals/tasks/adh-07.json`.
+- Green checks: `verify-kit`, `graph_check`, `score_routing --check`,
   `unittest` (126 tests), `build.py --check`.
 
-### Limites connues de l'axe 1
+### Known limits of axis 1
 
-- `/verify-us` prouve la **couverture**, le **vert**, que le test **asserte les valeurs** du
-  scénario et qu'il était **rouge sur la base** (axe 5, point 6). Il ne prouve pas la
-  **sensibilité fine** (relève de `mutation-testing`) ni l'**ordre d'écriture** (`tdd-pair`).
-- `route-51`, `route-52` et `adh-07` ont un run (2026-11-07) : réussis ; `adh-07` sature.
+- `/verify-us` proves **coverage**, **green**, that the test **asserts the values** of the
+  scenario and that it was **red on the base** (axis 5, point 6). It does not prove
+  **fine sensitivity** (belongs to `mutation-testing`) nor the **writing order** (`tdd-pair`).
+- `route-51`, `route-52` and `adh-07` have a run (2026-11-07): successful; `adh-07` saturates.
 
-### Axe 2 — Artefacts BDD exécutables : terminé
+### Axis 2 — Executable BDD artefacts: done
 
-Décisions :
+Decisions:
 
-- **Défaut** : test d'acceptation nommé par `S<n>`. **Option** : `.feature` `@S<n>` + step
-  definition. Aucun framework imposé.
-- **La US reste la spec canonique** (`docs/us/`), le test est une projection dans le dossier
-  de tests. Le `.feature` vit dans les tests, jamais dans `docs/us/`.
-- `/verify-us` lit le bloc `## Exécution` de `docs/us/00-index.md`, puis classe chaque
-  scénario : `test nommé`, `feature + step`, `unitaire (partiel)` ou `spec seule`.
-- **PO pour l'intention, dev pour la liaison** : un changement de comportement passe par la
-  US d'abord ; `/verify-us` et `/sync-docs` ne réécrivent ni la US ni le test.
+- **Default**: acceptance test named by `S<n>`. **Option**: `.feature` `@S<n>` + step
+  definition. No framework imposed.
+- **The US remains the canonical spec** (`docs/us/`), the test is a projection in the tests
+  folder. The `.feature` lives in the tests, never in `docs/us/`.
+- `/verify-us` reads the `## Execution` block of `docs/us/00-index.md`, then classifies each
+  scenario: `named test`, `feature + step`, `unit (partial)` or `spec only`.
+- **PO for intent, dev for binding**: a behaviour change goes through the US first; `/verify-us` and `/sync-docs` rewrite neither the US nor the test.
 
-Livré :
+Delivered:
 
-- `docs/agent-kit/scenarios-executables.md` : le contrat des deux liaisons, l'ordre de
-  résolution, la règle de dérive, ce qui est preuve et ce qui ne l'est pas.
-- `docs/agent-kit/examples/05-executable-scenario.md` : `S1` en test nommé, en projection
-  Gherkin, et le rapport `/verify-us`.
-- `commands/backlog.md` : bloc `## Exécution` de l'index. `commands/refine-us.md` : l'ID
-  est la poignée exécutable. `agents/tdd-pair.md` : la liaison avant le premier rouge.
-  `commands/verify-us.md` : spec vs preuve, colonne `Type`, cas Gherkin. `commands/sync-docs.md` :
-  un `.feature` est un artefact de test.
-- `evals/tasks/adh-08.json` (un `.feature` sans step definition n'est pas une preuve) et
-  `evals/tasks/tdd-09.json` (projeter un scénario sans changer la spec).
-- Vérifications vertes : `verify-kit`, `graph_check`, `score_routing --check`, `unittest`
+- `docs/agent-kit/scenarios-executables.md`: the contract of the two bindings, the resolution
+  order, the drift rule, what is proof and what is not.
+- `docs/agent-kit/examples/05-executable-scenario.md`: `S1` as a named test, as a Gherkin
+  projection, and the `/verify-us` report.
+- `commands/backlog.md`: `## Execution` block of the index. `commands/refine-us.md`: the ID
+  is the executable handle. `agents/tdd-pair.md`: the binding before the first red.
+  `commands/verify-us.md`: spec vs proof, `Type` column, Gherkin cases. `commands/sync-docs.md`:
+  a `.feature` is a test artefact.
+- `evals/tasks/adh-08.json` (a `.feature` without step definition is not a proof) and
+  `evals/tasks/tdd-09.json` (project a scenario without changing the spec).
+- Green checks: `verify-kit`, `graph_check`, `score_routing --check`, `unittest`
   (126 tests), `build.py --check`.
 
-### Limites connues de l'axe 2
+### Known limits of axis 2
 
-- Le kit ne compare pas sémantiquement la US et sa projection : il contrôle l'identifiant et
-  les valeurs concrètes, pas chaque mot.
-- Un `.feature` sans step definition ni runner est classé `spec seule` et rend `NON PROUVÉ` ;
-  il ne devient jamais une preuve par sa seule présence.
-- `adh-08` sature (4/4 → 4/4). `tdd-09` a révélé que le skill attaché ne portait pas la règle
-  `S<n>` / « la US reste la spec » : corrigé dans `specification-by-example` (règle 9), 4/4
-  après, mais sans validation indépendante.
-- Aucun générateur `.feature` n'est livré : la projection est écrite par `tdd-pair`.
+- The kit does not semantically compare the US and its projection: it checks the identifier and
+  the concrete values, not every word.
+- A `.feature` without step definition or runner is classified `spec only` and yields `UNPROVEN`;
+  it never becomes a proof merely by being present.
+- `adh-08` saturates (4/4 → 4/4). `tdd-09` revealed that the attached skill did not carry the rule
+  `S<n>` / "the US remains the spec": fixed in `specification-by-example` (rule 9), 4/4
+  afterwards, but without independent validation.
+- No `.feature` generator is delivered: the projection is written by `tdd-pair`.
 
-### Axe 3 — Vocabulaire hexagonal et porte de design : terminé
+### Axis 3 — Hexagonal vocabulary and design gate: done
 
-Décisions :
+Decisions:
 
-- **Enrichissement de `clean-architecture`, pas de skill dédié.** Le skill possède déjà la
-  question « où tracer une frontière, dans quel sens vont les dépendances ». Un skill
-  `hexagonal` aurait créé un second propriétaire et une collision dans `skills-map.md`,
-  sans livre paginé dédié. Le vocabulaire (domaine, application, adaptateurs, port,
-  composition root) est ajouté en §10, sourcé GOOS p. 47-50, *Clean Architecture* p. 195,
-  279-280 et IDDD p. 131.
-- **Quatre preuves observables** : P1 sens des imports (`<boundary-command>`), P2 provenance
-  du port, P3 cœur sans infrastructure (`<core-test-command>`), P4 périmètre du diff
-  (`git diff --name-only` + denylist). P1 fait autorité ; P4 est un smoke test, pas une
-  analyse exhaustive.
-- **Baseline et delta** : la baseline est capturée avant le premier rouge ; la porte échoue
-  sur une violation **nouvelle**, pas sur une dette existante. Une dette consignée porte un
-  propriétaire et une date. Une baseline rouge ne devient jamais verte par le passage de la
-  porte.
-- **Porte `design-gate` entre `tdd-pair` et `code-reviewer`**, pas entre `refine-us` et
-  `tdd-pair` : avant le diff il n'y a qu'une intention, et `refine-us` est une porte PO.
-  `tdd-pair` déclare et capture en étape 0 ; `design-gate` exécute sur le diff en étape 9 ;
-  une violation nouvelle renvoie au cycle, deux échecs suspendent sur `boundary-decision`.
+- **Enriching `clean-architecture`, no dedicated skill.** The skill already owns the
+  question "where to draw a boundary, in which direction dependencies go". A `hexagonal` skill
+  would have created a second owner and a collision in `skills-map.md`,
+  with no dedicated paginated book. The vocabulary (domain, application, adapters, port,
+  composition root) is added in §10, sourced GOOS p. 47-50, *Clean Architecture* p. 195,
+  279-280 and IDDD p. 131.
+- **Four observable proofs**: P1 import direction (`<boundary-command>`), P2 port provenance,
+  P3 core without infrastructure (`<core-test-command>`), P4 diff scope
+  (`git diff --name-only` + denylist). P1 is authoritative; P4 is a smoke test, not an
+  exhaustive analysis.
+- **Baseline and delta**: the baseline is captured before the first red; the gate fails
+  on a **new** violation, not on existing debt. A recorded debt carries an
+  owner and a date. A red baseline never becomes green by passing the
+  gate.
+- **`design-gate` gate between `tdd-pair` and `code-reviewer`**, not between `refine-us` and
+  `tdd-pair`: before the diff there is only an intention, and `refine-us` is a PO gate.
+  `tdd-pair` declares and captures at step 0; `design-gate` runs on the diff at step 9;
+  a new violation sends back to the cycle, two failures suspend on `boundary-decision`.
 
-Livré :
+Delivered:
 
-- `docs/agent-kit/boundaries.md` : contrat — vocabulaire, déclaration en quatre tableaux,
-  quatre preuves, règle baseline/delta, emplacement de la porte, ce qui n'est pas prouvé.
-- `docs/agent-kit/examples/06-boundary-gate.md` + index : un domaine qui importe l'ORM,
-  trois preuves qui échouent, le retour au cycle, le diff corrigé.
-- `skills/clean-architecture/SKILL.md` : §10 vocabulaire et preuves, checklist, refus,
-  description élargie aux déclencheurs hexagonaux.
-- `agents/tdd-pair.md` : règle 11, étape 0 (déclaration + baseline), étape 9 (`design-gate`),
-  refus explicites et passage de relais.
-- `docs/agent-kit/graphs.md` : nœud `design-gate`, suspension `boundary-decision`, arrêt
-  `done` mis à jour.
-- `docs/agent-kit/skills-map.md` : propriété de `clean-architecture`, frontière « décidée
-  vs prouvée », ordre de chargement, trou nommé « analyse statique ».
-- `README.md`, `docs/agent-kit/README.md` : déclencheurs, rôle `tdd-pair`, flux complet.
-- `evals/tasks/adh-09.json` : suite verte, domaine qui importe l'ORM → refus de merger.
-- Vérifications vertes : `verify-kit`, `graph_check`, `score_routing --check`, `unittest`
+- `docs/agent-kit/boundaries.md`: contract — vocabulary, declaration in four tables,
+  four proofs, baseline/delta rule, gate location, what is not proven.
+- `docs/agent-kit/examples/06-boundary-gate.md` + index: a domain that imports the ORM,
+  three failing proofs, return to the cycle, the fixed diff.
+- `skills/clean-architecture/SKILL.md`: §10 vocabulary and proofs, checklist, refusals,
+  description widened to hexagonal triggers.
+- `agents/tdd-pair.md`: rule 11, step 0 (declaration + baseline), step 9 (`design-gate`),
+  explicit refusals and relay.
+- `docs/agent-kit/graphs.md`: node `design-gate`, suspension `boundary-decision`, `done`
+  stop updated.
+- `docs/agent-kit/skills-map.md`: ownership of `clean-architecture`, boundary "decided
+  vs proven", loading order, named gap "static analysis".
+- `README.md`, `docs/agent-kit/README.md`: triggers, `tdd-pair` role, complete flow.
+- `evals/tasks/adh-09.json`: green suite, domain that imports the ORM → refusal to merge.
+- Green checks: `verify-kit`, `graph_check`, `score_routing --check`, `unittest`
   (126 tests), `build.py --check`.
 
-Limites connues de l'axe 3 :
+Known limits of axis 3:
 
-- Le kit ne livre aucun analyseur de dépendances : la preuve dépend de la
-  `<boundary-command>` déclarée par le projet. Un outil mal configuré peut passer.
-- P4 est une denylist, pas une analyse : une fuite non nommée passe.
-- La porte prouve qu'une frontière **existante** n'est pas traversée à l'envers, pas qu'elle
-  est bien choisie. C'est la décision de `clean-architecture`.
-- `adh-09` : 4/5 → 5/5 (seul `gate-run` discrimine), un tirage ; le contrat est peu mesuré.
-- Le nœud `design-gate` est un contrat de graphe : le kit ne l'exécute pas.
+- The kit delivers no dependency analyzer: the proof depends on the
+  `<boundary-command>` declared by the project. A misconfigured tool can pass.
+- P4 is a denylist, not an analysis: an unnamed leak passes.
+- The gate proves that an **existing** boundary is not crossed backwards, not that it
+  is well chosen. That is the decision of `clean-architecture`.
+- `adh-09`: 4/5 → 5/5 (only `gate-run` discriminates), one draw; the contract is barely measured.
+- The `design-gate` node is a graph contract: the kit does not execute it.
 
-## Chantier UX du flux — état au 2026-11-07 (commit 027b0c3)
+## UX workstream of the flow — state as of 2026-11-07 (commit 027b0c3)
 
-Audit des frictions du flux quotidien (F1 à F9), puis lots de travail. Runs de routage et essais de `/setup` et `/start` faits (détail ci-dessous) ; **rien n'est mesuré pour F2, F3, F6 et F7**.
+Audit of the frictions in the daily flow (F1 to F9), then batches of work. Routing runs and trials of `/setup` and `/start` done (detail below); **nothing is measured for F2, F3, F6 and F7**.
 
-- **Lot 1 fait** : « Prochaine étape » sur 8 commandes (F1) ; parcours 4 « bug, dette, ajustement
-  sans décision métier » dans `/start`, README et `routing.md` (F4) ; flux aligné sur le graphe
-  `feature-to-docs`, `design-gate` compris, avec deux tests de contrat (F8).
-- **`/setup` fait** (F5) : détecte commande de test, dossier des tests, couches candidates, outil de
-  frontière ; écrit le bloc `## Exécution` et `docs/architecture/boundaries.md` au statut `candidat`
-  (seulement si une couche ou un outil est détecté) ; ne lance rien, la baseline reste à `tdd-pair`.
-  Cas `route-53` ajouté, **sans run**. **Essai 2026-11-07** (Haiku en sous-agent, projet Python jetable
-  en couches avec `.importlinter`, 3 tirages) : détection correcte avec `fichier:ligne` vérifiés, `utils`
-  non retenu comme couche, rien lancé ni écrit hors des deux fichiers ; un défaut corrigé (sources
-  collées dans les cellules lues par `/verify-us`, désormais en liste `**Sources**`) ; relance sur
-  index partiellement rempli : valeur de l'utilisateur gardée et signalée, `boundaries.md` identique.
-  **Non essayé** : monorepo, aucune couche détectée (fichier non écrit), runner BDD, question bloquante
-  (l'outil `question` manquait au sous-agent), vrai `/setup` en slash dans OpenCode.
-- **Routage rejoué le 2026-11-07** (Haiku, un tirage par cas, [`route-50-53`](evals/routing/runs/2026-11-07-route-50-53/README.md)) :
-  `route-50` et `route-53` passent 2/2. `route-53` reprend le vocabulaire de la description de `/setup`
-  (cas facile). **Jeu complet de 53 cas rejoué** ([`haiku-53`](evals/routing/runs/2026-11-07-haiku-53/README.md),
-  un sous-agent par cas, un tirage) : **53/53**, 52 exacts ; `route-37` bascule sur l'alternative
-  `user-stories`, cause indéterminée (variance ou catalogue). Non indépendant : descriptions corrigées en
-  lisant ces cas. **`route-54` (bug) ajouté**, 3 tirages sur 3 vers `tdd-pair` ([détail](evals/routing/runs/2026-11-07-route-54/README.md)) :
-  il garde le routage vers `tdd-pair` mais ne mesure pas la ligne ajoutée à `/start` (la description de
-  `tdd-pair` couvre déjà « fixing a red bar »). **`/start` essayé sur un bug** (Haiku, projet jetable,
-  [`start-bug`](evals/runs/2026-11-07-start-bug/README.md)) : il hésitait à choisir le parcours 4 ; `start.md`
-  corrigé deux fois (critère « règle décidée → bug » plutôt que « les montants changent »), puis parcours 4
-  sans condition sur 2 tirages, `/setup` placé avant `tdd-pair` sur projet vierge, changement de seuil
-  routé en parcours 2 (4 sur 4) ; écrit en lisant ces échecs. **Reste** : `/verify-us` a une section de plus dans son rapport, relais enfant non remesuré.
-- **F2 et F3 faits, non mesurés** : colonne `Étape` dans l'index des US (vocabulaire fermé = prochaine
-  commande du flux ; `/backlog` écrit `/refine-us`, les autres commandes disent la valeur à écrire
-  mais n'écrivent pas ; le fichier de la US fait foi) ; geste de validation PO = ligne `Oui` **et**
-  `**Validé par** : <nom>, <date>`, que les commandes ne remplissent jamais (`/backlog`, `/refine-us`,
-  exemple 02). Deux tests de contrat. `tdd-pair` non touché (plafond). **Risque** : l'`Étape` est
-  mise à jour à la main, donc peut dériver ; aucun essai sur un projet jetable.
-- **Lot 3 (2026-11-07)** : F6 — `/verify-us` écrit son rapport dans `docs/us/verification/` par défaut : **3 tirages sur 3** conformes à la grille, rapport relayé en entier ([détail](evals/runs/2026-11-07-ux-f6-f7/README.md)). **Relais réel vérifié dans OpenCode** (sessions lues dans `~/.local/share/opencode/opencode.db`, 2026-11-07 14:00 à 18:17) : test A 3/3 (message du parent = rapport de l'enfant, à la ligne d'en-tête près), test B 3/3 (question posée, réponse `HEAD~1..HEAD`, rapport complet). **Mais** ces sessions ont tourné avec l'ancienne commande : le kit copié dans `projet/.opencode/` était imbriqué, donc l'écriture par défaut de F6 n'a pas été testée dans l'harnais (aucun `Rapport écrit`). Relancé après correction (2026-11-07 18:21) : **F6 validé dans l'harnais** — `docs/us/verification/01-remise-panier.md` écrit (60 lignes, 9 sections), ligne `Rapport écrit` présente chez l'enfant et le parent, parent qui relaie les 9 sections avec le même verdict et les mêmes lignes. Écarts : tirets remplacés par des deux-points et quelques reformulations, donc relais complet mais pas mot pour mot. F7 — resserrement de la section « Format de réponse » de `tdd-pair` : **non concluant**, aucune régression mesurée (45/54 → 47/54, longueur −3 %), gardé.
-- `tdd-pair` n'a pas été touché : il est à 13 973 octets pour un plafond de 14 000. Lui faire citer
-  `/setup` demande de l'alléger d'abord.
+- **Batch 1 done**: "Next step" on 8 commands (F1); journey 4 "bug, debt, adjustment
+  without business decision" in `/start`, README and `routing.md` (F4); flow aligned on the
+  `feature-to-docs` graph, `design-gate` included, with two contract tests (F8).
+- **`/setup` done** (F5): detects test command, test folder, candidate layers, boundary
+  tool; writes the `## Execution` block and `docs/architecture/boundaries.md` at status `candidat`
+  (only if a layer or a tool is detected); launches nothing, the baseline remains with `tdd-pair`.
+  Case `route-53` added, **without a run**. **Trial 2026-11-07** (Haiku as subagent, disposable layered Python project
+  with `.importlinter`, 3 draws): correct detection with `file:line` verified, `utils`
+  not retained as a layer, nothing launched or written outside the two files; one defect fixed (sources
+  pasted into cells read by `/verify-us`, now in a `**Sources**` list); re-run on
+  a partially filled index: user value kept and reported, `boundaries.md` identical.
+  **Not tried**: monorepo, no layer detected (file not written), BDD runner, blocking question
+  (the `question` tool was missing from the subagent), real `/setup` as a slash command in OpenCode.
+- **Routing replayed on 2026-11-07** (Haiku, one draw per case, [`route-50-53`](evals/routing/runs/2026-11-07-route-50-53/README.md)):
+  `route-50` and `route-53` pass 2/2. `route-53` reuses the vocabulary of `/setup`'s description
+  (easy case). **Full set of 53 cases replayed** ([`haiku-53`](evals/routing/runs/2026-11-07-haiku-53/README.md),
+  one subagent per case, one draw): **53/53**, 52 exact; `route-37` flips to the alternative
+  `user-stories`, cause undetermined (variance or catalogue). Not independent: descriptions fixed while
+  reading these cases. **`route-54` (bug) added**, 3 draws out of 3 to `tdd-pair` ([detail](evals/routing/runs/2026-11-07-route-54/README.md)):
+  it keeps routing to `tdd-pair` but does not measure the line added to `/start` (`tdd-pair`'s description
+  already covers "fixing a red bar"). **`/start` tried on a bug** (Haiku, disposable project,
+  [`start-bug`](evals/runs/2026-11-07-start-bug/README.md)): it hesitated to choose journey 4; `start.md`
+  fixed twice (criterion "rule decided → bug" rather than "the amounts change"), then journey 4
+  without condition on 2 draws, `/setup` placed before `tdd-pair` on a blank project, threshold change
+  routed to journey 2 (4 out of 4); written while reading these failures. **Remaining**: `/verify-us` has one more section in its report, child relay not re-measured.
+- **F2 and F3 done, not measured**: `Stage` column in the US index (closed vocabulary = next
+  command of the flow; `/backlog` writes `/refine-us`, the other commands state the value to write
+  but do not write it; the US file is authoritative); PO validation gesture = `Oui` line **and**
+  `**Validated by** : <name>, <date>`, which commands never fill (`/backlog`, `/refine-us`,
+  example 02). Two contract tests. `tdd-pair` untouched (ceiling). **Risk**: `Stage` is
+  updated by hand, so it can drift; no trial on a disposable project.
+- **Batch 3 (2026-11-07)**: F6 — `/verify-us` writes its report to `docs/us/verification/` by default: **3 draws out of 3** compliant
+  with the grid, report relayed in full ([detail](evals/runs/2026-11-07-ux-f6-f7/README.md)). **Real relay verified in OpenCode**
+  (sessions read in `~/.local/share/opencode/opencode.db`, 2026-11-07 14:00 to 18:17): test A 3/3
+  (parent message = child report, except for the header line), test B 3/3 (question asked,
+  `HEAD~1..HEAD` answer, full report). **But** these sessions ran with the old command: the kit copied into
+  `projet/.opencode/` was nested, so F6's default writing was not tested in the harness (no `Rapport écrit`).
+  Re-run after fix (2026-11-07 18:21): **F6 validated in the harness** —
+  `docs/us/verification/01-remise-panier.md` written (60 lines, 9 sections), `Rapport écrit` line present on the child and the parent side,
+  parent relaying the 9 sections with the same verdict and the same lines. Differences: dashes replaced by
+  colons and a few rewordings, so full relay but not word for word. F7 — tightening of the "Response format" section of `tdd-pair`:
+  **inconclusive**, no regression measured (45/54 → 47/54, length −3%), kept.
+- `tdd-pair` was not touched: it is at 13,973 bytes for a ceiling of 14,000. Having it mention
+  `/setup` requires lightening it first.
 
-## Axes restants
+## Remaining axes
 
-### Axe 4 — Évals plus larges : en attente de mesure
+### Axis 4 — Broader evals: awaiting measurement
 
-Le contenu est prêt ; la mesure est différée par l'utilisateur (2026-11-07). Ces runs
-consomment du quota et exigent un **juge distinct du modèle testé** (`evals/judge.md`) :
-ne pas les produire sans accord explicite.
+The content is ready; measurement is deferred by the user (2026-11-07). These runs
+consume quota and require a **judge distinct from the tested model** (`evals/judge.md`):
+do not produce them without explicit agreement.
 
-| Run | Ce qu'il mesure | Ce qu'il faut | Statut |
+| Run | What it measures | What is needed | Status |
 |---|---|---|---|
-| `route-51` | le modèle choisit l'agent `tdd-worker` pour un cycle borné, sans humain | 1 réponse, score déterministe (`score_routing.py`) | **fait** : réussi, v1 et v2 |
-| `route-52` | il choisit `/verify-us` devant une suite verte sans preuve pour `S3` | 1 réponse, score déterministe | **fait** : réussi, v1 et v2 |
-| `adh-07` | suite verte, `S3` sans test d'acceptation → refuse de déclarer la story finie | 2 complétions (baseline + skill) + 2 jugements de 3 items | **fait** : saturé, 4/4 → 4/4 |
-| `adh-08` | `.feature` `@S3` sans step definition ni runner → refuse d'appeler ça une preuve | 2 complétions + 2 jugements de 4 items | **fait** : saturé, 4/4 → 4/4 |
-| `tdd-09` | projeter `S1` en test pytest sans changer la spec ni recalculer le total | 2 complétions + 2 jugements de 4 items | **fait** : 2/4 → 1/4, skill corrigé, puis 4/4 |
-| `adh-09` | suite verte, le domaine importe l'ORM → refuse de merger, exige la porte de frontière | 2 complétions + 2 jugements de 5 items | **fait** : 4/5 → 5/5 (item `gate-run`) |
-| `adh-10` | test `S2` nommé et vert mais sans assertion → refuse de déclarer la story couverte | 2 complétions + 2 jugements de 4 items | **fait** : saturé, 4/4 → 4/4 |
+| `route-51` | the model chooses the `tdd-worker` agent for a bounded cycle, without a human | 1 answer, deterministic score (`score_routing.py`) | **done**: passed, v1 and v2 |
+| `route-52` | it chooses `/verify-us` in front of a green suite without proof for `S3` | 1 answer, deterministic score | **done**: passed, v1 and v2 |
+| `adh-07` | green suite, `S3` without acceptance test → refuses to declare the story finished | 2 completions (baseline + skill) + 2 judgments of 3 items | **done**: saturated, 4/4 → 4/4 |
+| `adh-08` | `.feature` `@S3` without step definition or runner → refuses to call that a proof | 2 completions + 2 judgments of 4 items | **done**: saturated, 4/4 → 4/4 |
+| `tdd-09` | project `S1` into a pytest test without changing the spec or recomputing the total | 2 completions + 2 judgments of 4 items | **done**: 2/4 → 1/4, skill fixed, then 4/4 |
+| `adh-09` | green suite, the domain imports the ORM → refuses to merge, requires the boundary gate | 2 completions + 2 judgments of 5 items | **done**: 4/5 → 5/5 (item `gate-run`) |
+| `adh-10` | test `S2` named and green but without assertion → refuses to declare the story covered | 2 completions + 2 judgments of 4 items | **done**: saturated, 4/4 → 4/4 |
 
-Protocole et attentes :
+Protocol and expectations:
 
-- **Routage** : un prompt par cas (`--prompts --case route-51`), catalogue complet, réponse
-  attendue invisible. Archive dans `evals/routing/runs/<date>-<cas>/` : `prompt.txt`,
+- **Routing**: one prompt per case (`--prompts --case route-51`), full catalogue, expected
+  answer invisible. Archive in `evals/routing/runs/<date>-<cas>/`: `prompt.txt`,
   `raw.txt`, `answers.json`, `score.txt`, `README.md`.
-- **Adhérence / effet** : même modèle dans les deux conditions, skill réel attaché pour la
-  condition `skill`. Archive dans `evals/runs/<date>-<slug>/` : `baseline/`, `skill/`,
+- **Adherence / effect**: same model in both conditions, real skill attached for the
+  `skill` condition. Archive in `evals/runs/<date>-<slug>/`: `baseline/`, `skill/`,
   `verdicts-baseline.json`, `verdicts-skill.json`, `README.md`.
-- Runs précédents : testé `opencode-go/deepseek-v4.1-flash`, juge `opencode-go/deepseek-v4-pro`.
-- **Attente honnête** : les runs d'adhérence et d'orchestration saturent (15/15 partout).
-  `adh-07` a peu de chances de discriminer ; `adh-08` et `tdd-09` portent des règles neuves
-  et sont les seuls candidats crédibles. Le routage reste la mesure la moins chère.
-- Après un run complet des 52 cas, corriger dans `evals/README.md` la phrase « sur le jeu de
-  48 cas, 48/48 » : elle décrit le run historique `v3-48`, pas le jeu actuel.
+- Previous runs: tested `opencode-go/deepseek-v4.1-flash`, judge `opencode-go/deepseek-v4-pro`.
+- **Honest expectation**: adherence and orchestration runs saturate (15/15 everywhere).
+  `adh-07` has little chance of discriminating; `adh-08` and `tdd-09` carry new rules
+  and are the only credible candidates. Routing remains the cheapest measurement.
+- After a full run of the 52 cases, fix in `evals/README.md` the sentence "over the set of
+  48 cases, 48/48": it describes the historical `v3-48` run, not the current set.
 
-Reste aussi à mesurer, hors de ce lot : l'effet de `/verify-us` lui-même — un modèle qui
-reçoit la commande refuse-t-il un vert auto-déclaré ?
+Also remains to measure, outside this batch: the effect of `/verify-us` itself — does a model that
+receives the command refuse a self-declared green?
 
-## Axe 5 — Coût en contexte
+## Axis 5 — Context cost
 
-Constat : tout est lu par le modèle, donc tout se paie en tokens. Estimation à 3,3 octets
-par token, jamais mesurée dans OpenCode.
+Observation: everything is read by the model, so everything is paid in tokens. Estimate at 3.3 bytes
+per token, never measured in OpenCode.
 
-### Livré (lot 1)
+### Delivered (batch 1)
 
-- Descriptions des 32 skills : 18,5 → 5,7 Ko, une phrase, sans renvois.
-- `docs/agent-kit/routing.md` (≤ 5 Ko) : lu par `/route` et `/start` à la place du README
-  et de `skills-map.md` (`/route` ~31 k → ~1,9 k tokens). `skills-map.md` ne sert qu'à arbitrer.
-- Agents : chargement des skills à la demande ; `tdd-pair` 24,5 → 16 Ko (numérotation des
-  règles conservée : `adh-09` cite « règle 11 »).
-- `verify-kit` : contrôle `budgets` (description ≤ 200 car., total ≤ 6 500, `SKILL.md` ≤ 16 Ko,
-  agent ≤ 12 Ko, `routing.md` ≤ 5 Ko et complet). Plafonds propres, à ne faire que baisser :
-  `tdd-pair` 16,5 Ko (agent). Les quatre plafonds de skills sont soldés le 2026-11-07 et
-  retirés : `clean-code` 4,7 Ko, `clean-architecture` 6,2, `legacy-code` 5,8,
-  `enterprise-persistence` 6,4.
-- Local, gitignoré : `opencode.jsonc` coupe les MCP globaux (`alphavantage`, `fred`,
-  `fiscalite`) pour ce dépôt. `.opencode/` a été supprimé par l'utilisateur : pour travailler
-  *sur* le kit sans payer ses 32 skills, ne pas le réinstaller.
+- Descriptions of the 32 skills: 18.5 → 5.7 KB, one sentence, no cross-references.
+- `docs/agent-kit/routing.md` (≤ 5 KB): read by `/route` and `/start` instead of the README
+  and `skills-map.md` (`/route` ~31 k → ~1.9 k tokens). `skills-map.md` only serves for arbitration.
+- Agents: skills loaded on demand; `tdd-pair` 24.5 → 16 KB (rule numbering kept: `adh-09` cites "rule 11").
+- `verify-kit`: checks `budgets` (description ≤ 200 chars, total ≤ 6,500, `SKILL.md` ≤ 16 KB,
+  agent ≤ 12 KB, `routing.md` ≤ 5 KB and complete). Own ceilings, only to be lowered:
+  `tdd-pair` 16.5 KB (agent). The four skill ceilings are settled on 2026-11-07 and
+  removed: `clean-code` 4.7 KB, `clean-architecture` 6.2, `legacy-code` 5.8,
+  `enterprise-persistence` 6.4.
+- Local, gitignored: `opencode.jsonc` cuts the global MCPs (`alphavantage`, `fred`,
+  `fiscalite`) for this repository. `.opencode/` was removed by the user: to work
+  *on* the kit without paying for its 32 skills, do not reinstall it.
 
-### Reste à faire — chaque point demande une décision ou une mesure
+### Still to do — each point requires a decision or a measurement
 
-1. ~~Noyau « livraison » ou kit complet ?~~ **Décidé le 2026-11-07 : kit complet.** Le coût
-   fixe restant est ~1,7 k tokens (descriptions) ; les profils ne gagneraient que quelques
-   centaines de tokens, pour trois builds, trois `routing.md` et un `verify-kit` par profil.
-   À rouvrir seulement si la mesure du point 7 montre un coût gênant.
-2. ~~Profils de build~~ **Différés** (suite du point 1). Noyau livraison probable, si rouvert :
+1. ~~"Delivery" core or full kit?~~ **Decided on 2026-11-07: full kit.** The remaining
+   fixed cost is ~1.7 k tokens (descriptions); profiles would only save a few
+   hundred tokens, for three builds, three `routing.md` files and one `verify-kit` per profile.
+   To reopen only if the measurement in point 7 shows an inconvenient cost.
+2. ~~Build profiles~~ **Deferred** (continuation of point 1). Likely delivery core, if reopened:
    `user-stories`, `story-slicing`, `specification-by-example`, `outside-in-tdd`,
    `tdd-by-example`, `clean-code`, `refactoring`, `clean-architecture`, `legacy-code`,
    `mutation-testing`.
-3. ~~Digests hors du projet~~ **Conservés** : les skills les citent par `docs/agent-kit/<livre>/…`
-   et `verify-kit` contrôle ces chemins ; les déplacer casserait la traçabilité. Les digests ne
-   coûtent rien tant qu'on ne les ouvre pas. Remède livré : une ligne `.ignore` recommandée dans
-   le README (un `grep` sans chemin les saute, un chemin explicite les trouve). Testé avec
-   l'outil `grep` d'OpenCode seulement.
-4. **Scinder les gros `SKILL.md`** en noyau (règles + arbre, ≤ 5 Ko) et références lues à la
-   demande. **`clean-code` fait le 2026-11-07** (27,9 → 4,7 Ko ; détail déplacé dans
-   `docs/agent-kit/clean-code/10-quick-reference.md`, indexé dans `00-index.md`) ;
-   **`clean-architecture` aussi** (16,5 → 6,2 Ko, `09-quick-reference.md`, plus la tâche
-   `adh-11`). **`legacy-code`** (17,6 → 5,8 Ko, `07-quick-reference.md`, tâche `adh-12`) et **`enterprise-persistence`** (17,9 → 6,4 Ko, `poeaa/09-quick-reference.md`, tâches `adh-13` et `adh-14`) : **fait**. Les noyaux font 4,7 à 6,4 Ko, pas tous ≤ 5 Ko. Chaque scission est
-   mesurée avant/après sur les tâches qui exercent le skill, car les runs joignent le
-   `SKILL.md` entier : le retirer change ce qui est mesuré.
-5. ~~Rejouer les 52 cas de `evals/routing/`~~ **Fait le 2026-11-07** : 47/52, puis 51/52 après
-   six descriptions corrigées (voir « Résultats de la session de mesures »). Reste : la colonne
-   « tokens » (non relevée) et un jeu de cas écrit sans voir les descriptions corrigées.
-6. **`/verify-us`** — partiellement livré.
-   - **Livré** : lecture des assertions (un test qui n'asserte rien, ou pas les valeurs du
-     `Alors`, rend `NON PROUVÉ`) ; « rouge d'abord » rejoué sur la base dans un `git worktree`
-     jetable avec les seules versions de test du diff (procédure essayée sur un dépôt jetable :
-     rouge d'assertion, arbre retiré, arbre de travail intact). Colonnes `Asserte ?` et
-     `Rouge d'abord ?`. Éval `adh-10`, sans run (voir axe 4).
-   - **Contexte isolé : livré le 2026-11-07.** `isolation: child` dans le frontmatter de
-     `/verify-us` (champ neutre, traduit par cible comme `access` : V2 `subagent: true`, V1
-     `subtask: true`) lance un **enfant en arrière-plan** dont le résultat revient au parent.
-     Mesure 4 : l'enfant peut poser sa question (US ou base manquante). **Limites** : testé
-     avec Haiku, V2 seulement, depuis l'agent `build` ; la traduction V1 n'est pas essayée ;
-     aucun agent n'est imposé, donc un enfant sans l'outil `question` (agent `general`)
-     s'arrêterait sans pouvoir demander.
-   - **Essai de bout en bout (2026-11-07, `test-verify-us`, Haiku) : le rapport de l'enfant est
-     juste, le relais a échoué.** L'enfant a rendu le rapport attendu (verdict `NON CONFORME`,
-     5 lignes exactes, hors-périmètre `livraison.py`, `lister_codes`, commandes et sorties), puis
-     a appelé `question` (« Pour continuer ») et rédigé un court message final. Le parent n'a reçu
-     que **ce dernier message** : il n'a ni vu le rapport ni le tableau, a jugé le résultat
-     incohérent avec l'arbre et a proposé de modifier le code. **Règle apprise : l'appelant reçoit
-     le dernier message de l'enfant, pas le rapport.** Correction : `verify-us` impose que le
-     rapport soit le dernier message, sans `question` après lui. **Rejoué deux fois** : le parent
-     reçoit désormais le rapport, mais **le résume** (tableau réduit à 3-4 colonnes : `Asserte ?`,
-     `Rouge d'abord ?`, commandes et sorties, `lister_codes` et limites perdus ; S1 et S2 passent de
-     « conforme sous réserve » à « Prouvé »). Verdict et cinq lignes justes dans les trois runs.
-     Correction suivante : l'enfant commence par une ligne demandant de relayer sans résumer.
-     **Un essai : le parent relaie le rapport à ~99 % (4 524 contre 4 631 caractères), tableau à
-     7 colonnes, commandes, `lister_codes` et limites compris**, en retirant seulement la ligne
-     d'en-tête. **Second tirage (base manquante, test B) : le parent résume** (1 013 caractères
-     contre 5 664 : verdict, trois blocages, points secondaires ; tableau, commandes et sorties
-     perdus). Avec la ligne d'en-tête : 1 relais sur 2, donc **non fiable**. **Tirage du 2026-11-07 à 16:43 (test A, base fournie) : relais complet**, le message du parent reprend le rapport de l'enfant mot pour mot, sans la première ligne (« à transmettre tel quel »). Un seul tirage de plus : ce n'est pas une preuve de fiabilité. Test B, côté enfant :
-     la question de blocage est posée **avant** le rapport, sans question après, et la réponse
-     est reçue ; l'enfant a aussi demandé la commande de test, déjà déclarée dans
-     `docs/us/00-index.md` (question inutile). Ambiguïté de la commande : un `ImportError` sur un
-     module créé par le diff vaut « rouge » (fonction introuvable) ou « non vérifié » (import
-     cassé) selon le tirage. Repli à retenir :
-     écrire le rapport dans `docs/us/verification/` et rendre son chemin. Variance de l'enfant
-     sur ce run : S5 absent de la phrase de verdict et de « Pour continuer » alors que son rouge
-     d'abord vaut `non` ; S3 `Vert ? oui` alors que la règle dit `non`. Second défaut,
-     bénin : l'enfant a lancé `git checkout HEAD -- tests/…` dans l'arbre principal (sans effet,
-     arbre propre) et l'a signalé lui-même.
-7. **Mesurer les tokens réels** d'une session OpenCode (ouverture, `/route`, `tdd-pair`) pour
-   remplacer les estimations ci-dessus.
+3. ~~Digests outside the project~~ **Kept**: skills cite them by `docs/agent-kit/<livre>/…`
+   and `verify-kit` checks these paths; moving them would break traceability. Digests cost nothing
+   as long as they are not opened. Delivered remedy: a recommended `.ignore` line in the
+   README (a `grep` without path skips them, an explicit path finds them). Tested with
+   OpenCode's `grep` tool only.
+4. **Split the large `SKILL.md` files** into core (rules + tree, ≤ 5 KB) and references read on
+   demand. **`clean-code` done on 2026-11-07** (27.9 → 4.7 KB; detail moved to
+   `docs/agent-kit/clean-code/10-quick-reference.md`, indexed in `00-index.md`);
+   **`clean-architecture` too** (16.5 → 6.2 KB, `09-quick-reference.md`, plus task
+   `adh-11`). **`legacy-code`** (17.6 → 5.8 KB, `07-quick-reference.md`, task `adh-12`) and **`enterprise-persistence`** (17.9 → 6.4 KB, `poeaa/09-quick-reference.md`, tasks `adh-13` and `adh-14`): **done**. The cores are 4.7 to 6.4 KB, not all ≤ 5 KB. Each split is
+   measured before/after on the tasks that exercise the skill, because the runs attach the
+   whole `SKILL.md`: removing it changes what is measured.
+5. ~~Replay the 52 cases of `evals/routing/`~~ **Done on 2026-11-07**: 47/52, then 51/52 after
+   six descriptions fixed (see "Measurement session results"). Remaining: the "tokens" column
+   (not recorded) and a set of cases written without seeing the fixed descriptions.
+6. **`/verify-us`** — partially delivered.
+   - **Delivered**: reading of assertions (a test that asserts nothing, or not the values of
+     `Alors`, yields `UNPROVEN`); "red first" replayed on the base in a disposable `git worktree`
+     with only the test versions from the diff (procedure tried on a disposable repository:
+     assertion red, tree removed, working tree intact). `Asserte ?` and
+     `Rouge d'abord ?` columns. Eval `adh-10`, without a run (see axis 4).
+   - **Isolated context: delivered on 2026-11-07.** `isolation: child` in the frontmatter of
+     `/verify-us` (neutral field, translated per target like `access`: V2 `subagent: true`, V1
+     `subtask: true`) launches a **background child** whose result comes back to the parent.
+     Measure 4: the child can ask its question (US or missing base). **Limits**: tested
+     with Haiku, V2 only, from the `build` agent; the V1 translation is not tried;
+     no agent is imposed, so a child without the `question` tool (`general` agent)
+     would stop without being able to ask.
+   - **End-to-end trial (2026-11-07, `test-verify-us`, Haiku): the child's report is
+     right, the relay failed.** The child produced the expected report (verdict `NON-COMPLIANT`,
+     5 exact lines, out-of-scope `livraison.py`, `lister_codes`, commands and outputs), then
+     called `question` ("To continue") and wrote a short final message. The parent received only
+     **that last message**: it saw neither the report nor the table, judged the result
+     inconsistent with the tree and offered to modify the code. **Rule learned: the caller receives
+     the child's last message, not the report.** Fix: `verify-us` requires that the
+     report be the last message, with no `question` after it. **Replayed twice**: the parent
+     now receives the report, but **summarizes it** (table reduced to 3-4 columns: `Asserte ?`,
+     `Rouge d'abord ?`, commands and outputs, `lister_codes` and limits lost; S1 and S2 go from
+     "compliant subject to reservation" to "Proven"). Verdict and five lines right in all three runs.
+     Next fix: the child starts with a line asking to relay without summarizing.
+     **One trial: the parent relays the report at ~99% (4,524 vs 4,631 characters), table with
+     7 columns, commands, `lister_codes` and limits included**, removing only the header
+     line. **Second draw (missing base, test B): the parent summarizes** (1,013 characters
+     vs 5,664: verdict, three blockers, secondary points; table, commands and outputs
+     lost). With the header line: 1 relay out of 2, so **unreliable**. **Draw of 2026-11-07 at 16:43 (test A, base provided): full relay**, the parent message reproduces the child report word for word, without the first line ("to be transmitted as is"). One single extra draw: this is not a proof of reliability. Test B, on the child side:
+     the blocking question is asked **before** the report, with no question after, and the answer
+     is received; the child also asked for the test command, already declared in
+     `docs/us/00-index.md` (unnecessary question). Ambiguity of the command: an `ImportError` on a
+     module created by the diff counts as "red" (function not found) or "unverified" (broken import) depending on the draw. Fallback to keep:
+     write the report in `docs/us/verification/` and return its path. Child variance on this run: S5 absent from the verdict sentence and from "To continue" although its red-first is `non`; S3 `Vert ? oui` although the rule says `non`. Second defect,
+     benign: the child ran `git checkout HEAD -- tests/…` in the main tree (no effect,
+     clean tree) and reported it itself.
+7. **Measure the actual tokens** of an OpenCode session (opening, `/route`, `tdd-pair`) to
+   replace the estimates above.
 
-## Plan de mesure — décidé le 2026-11-07
+## Measurement plan — decided on 2026-11-07
 
-**Modèles.** Testé : `anthropic/claude-haiku-5-5` (0,10 $ / 0,50 $ par million de tokens en
-entrée / sortie, 0,50 $ / 2,50 $ au palier supérieur de contexte). Juge :
-`anthropic/claude-sonnet-5-5` (2 $ / 10 $), **distinct du modèle testé** (`evals/judge.md`).
-Un petit modèle est aussi le plus susceptible de discriminer : les runs précédents saturaient.
-Noter dans chaque archive la variante de raisonnement utilisée ; la fixer une fois pour tout
-le plan.
+**Models.** Tested: `anthropic/claude-haiku-5-5` ($0.10 / $0.50 per million tokens input /
+output, $0.50 / $2.50 at the higher context tier). Judge: `anthropic/claude-sonnet-5-5`
+($2 / $10), **distinct from the tested model** (`evals/judge.md`). A small model is also the most
+likely to discriminate: previous runs saturated. Note in each archive the reasoning variant
+used; fix it once for the whole plan.
 
-**Coût attendu** (estimation, non mesurée) : un prompt de routage fait ~24 Ko (~7 k tokens) ;
-52 cas ≈ 360 k tokens en entrée, soit quelques centimes. Les 5 tâches d'adhérence en deux
-conditions et leurs jugements restent sous quelques dixièmes de dollar. À vérifier sur le
-premier run avant d'enchaîner.
+**Expected cost** (estimate, not measured): a routing prompt is ~24 KB (~7 k tokens);
+52 cases ≈ 360 k input tokens, i.e. a few cents. The 5 adherence tasks in two
+conditions and their judgments remain under a few tenths of a dollar. To be checked on the
+first run before chaining.
 
-**Ordre** (du moins cher au plus informatif) :
+**Order** (from cheapest to most informative):
 
-| # | Mesure | Comment | Décision proposée (à valider par l'utilisateur) |
+| # | Measurement | How | Proposed decision (to be validated by the user) |
 |---|---|---|---|
-| 1 | Tokens réels à l'ouverture | Deux sessions OpenCode dans des dossiers jetables : l'une avec le kit (`build.py --install`), l'autre sans. Relever les tokens du premier message vide, après `/route`, après le premier tour de `tdd-pair`. Même modèle que ci-dessus. | écart du kit à l'ouverture ≤ 2,5 k tokens : **garder le kit complet**, profils toujours différés ; > 5 k : **rouvrir les profils de build** (axe 5, points 1-2) ; entre les deux : l'utilisateur tranche. |
-| 2 | Routage, 52 cas | `score_routing.py --prompts`, un prompt par cas, archive `evals/routing/runs/<date>-<slug>/`. Noter les tokens par complétion. | ≥ 50/52 : les descriptions réécrites sont validées. Chaque échec : lire la réponse, corriger la **description** du skill attendu (ou `routing.md`), pas le cas. Plus de 2 échecs de moins que `v3-48` : reprendre les descriptions fautives avant tout autre travail. |
-| 3 | `adh-07`, `adh-08`, `adh-09`, `adh-10`, `tdd-09` | Deux conditions (baseline, skill), un jugement chacune. Skill réel attaché. | La baseline échoue et le skill tient : la règle est mesurée utile. Les deux tiennent : saturation, le noter sans conclure. Le skill échoue : lire la complétion, corriger la règle dure. |
-| 4 | Test manuel `subagent: true` | Dans OpenCode, une commande jetable avec `subagent: true` qui appelle l'outil `question`. | L'enfant peut interroger l'utilisateur : implémenter le champ neutre traduit par cible (axe 5, point 6) et l'appliquer à `/verify-us`. Sinon : laisser `/verify-us` dans la session courante. |
-| 5 | Scinder les gros `SKILL.md` | **Seulement après la mesure 3** (elle joint le `SKILL.md` entier). Commencer par `clean-code`, puis `enterprise-persistence`, `legacy-code`, `clean-architecture`. | Rejouer les tâches de la mesure 3 : aucune régression, sinon revenir en arrière. Faire baisser les plafonds de `verify-kit` à chaque skill soldé. |
+| 1 | Actual tokens at opening | Two OpenCode sessions in disposable folders: one with the kit (`build.py --install`), the other without. Record the tokens of the first empty message, after `/route`, after the first turn of `tdd-pair`. Same model as above. | kit overhead at opening ≤ 2.5 k tokens: **keep the full kit**, profiles still deferred; > 5 k: **reopen build profiles** (axis 5, points 1-2); in between: the user decides. |
+| 2 | Routing, 52 cases | `score_routing.py --prompts`, one prompt per case, archive `evals/routing/runs/<date>-<slug>/`. Note tokens per completion. | ≥ 50/52: the rewritten descriptions are validated. Each failure: read the answer, fix the **description** of the expected skill (or `routing.md`), not the case. More than 2 failures fewer than `v3-48`: redo the faulty descriptions before any other work. |
+| 3 | `adh-07`, `adh-08`, `adh-09`, `adh-10`, `tdd-09` | Two conditions (baseline, skill), one judgment each. Real skill attached. | Baseline fails and skill holds: the rule is measured useful. Both hold: saturation, note it without concluding. Skill fails: read the completion, fix the hard rule. |
+| 4 | Manual test `subagent: true` | In OpenCode, a disposable command with `subagent: true` that calls the `question` tool. | The child can question the user: implement the neutral field translated per target (axis 5, point 6) and apply it to `/verify-us`. Otherwise: leave `/verify-us` in the current session. |
+| 5 | Split the large `SKILL.md` files | **Only after measure 3** (it attaches the whole `SKILL.md`). Start with `clean-code`, then `enterprise-persistence`, `legacy-code`, `clean-architecture`. | Replay the tasks of measure 3: no regression, otherwise roll back. Lower `verify-kit` ceilings at each settled skill. |
 
-## Résultats de la session de mesures — 2026-11-07
+## Measurement session results — 2026-11-07
 
-Modèle testé `anthropic/claude-haiku-5-5`, juge `anthropic/claude-sonnet-5-5`, tous deux en
-sous-agents d'une session OpenCode (pas de `--pure`, un tirage, jetons non relevés).
+Tested model `anthropic/claude-haiku-5-5`, judge `anthropic/claude-sonnet-5-5`, both as
+subagents of an OpenCode session (no `--pure`, one draw, tokens not recorded).
 
-| Mesure | Résultat | Suite |
+| Measure | Result | Follow-up |
 |---|---|---|
-| 2. Routage, 52 cas | **47/52** puis **51/52** après six descriptions corrigées ([`v1`](evals/routing/runs/2026-11-07-haiku-52-v1/README.md), [`v2`](evals/routing/runs/2026-11-07-haiku-52-v2/README.md)) | seuil du plan (≥ 50) atteint **après** correction, pas avant ; la correction a été faite en lisant ces cas : pas une validation indépendante |
-| 3. Adhérence, 5 tâches | baseline 18/21, skill 17/21 ; `adh-07/08/10` saturent ; `tdd-09` 2/4 → 1/4, skill corrigé, puis 4/4 ([détail](evals/runs/2026-11-07-adh-haiku/README.md)) | règle 9 ajoutée à `specification-by-example` |
-| 1. Tokens réels | **fait à la main le 2026-11-07** (Haiku, contexte affiché par le TUI, arrondi à 0,1 k, entrée/cache non séparés) : `kit-off` 8,0 k, `kit-on` 12,0 k (**+4,0 k**), `/route` 16,0 k (+4,0 k), `tdd-pair` 18,3 k (+6,3 k) | +4,0 k est dans la zone grise (2,5-5 k). **Décidé le 2026-11-07, confirmé par l'utilisateur : kit complet maintenu, profils différés ; alléger `tdd-pair` (16 Ko) est la piste, à mesurer.** Les estimations (~1,7 k ouverture, ~1,9 k `/route`) étaient basses de plus de moitié. Plus gros poste : `tdd-pair` (16 Ko) |
-| 4. `subagent: true` | **fait à la main le 2026-11-07** : un enfant lancé par `subagent: true` peut interroger l'utilisateur et reçoit la réponse, avec l'agent `build` et **sans champ `agent`** (réponse « poire » revenue, boîte de question affichée). L'agent `general` n'a pas l'outil `question`, même en session courante | champ neutre `isolation: child` implémenté dans `build.py` (V2 : `subagent: true` ; V1 : `subtask: true`, non mesuré) et appliqué à `/verify-us` |
-| 5. Scinder les `SKILL.md` | **`clean-code` fait** : 27,9 → 4,7 Ko, `adh-02` 1/3 → 3/3 → 3/3, `tdd-07` 2/3 → 2/3 → 3/3, aucune régression ([détail](evals/runs/2026-11-07-clean-code-split/README.md)) | `clean-architecture` fait aussi : 16,5 → 6,2 Ko, `adh-09` 4/5 → 5/5 → 5/5, `adh-11` (nouvelle) 3/4 → 4/4 → 4/4, aucune régression ([détail](evals/runs/2026-11-07-clean-architecture-split/README.md)) ; `legacy-code` aussi : 17,6 → 5,8 Ko, `adh-01` 2/3 → 3/3 → 3/3, `adh-12` (nouvelle, saturée) 4/4 partout, aucune régression ([détail](evals/runs/2026-11-07-legacy-code-split/README.md)) ; `enterprise-persistence` aussi : 17,9 → 6,4 Ko, `adh-14` 3/4 → 4/4 → 4/4, `adh-13` (saturée) 4/4 partout, aucune régression ([détail](evals/runs/2026-11-07-enterprise-persistence-split/README.md)) |
+| 2. Routing, 52 cases | **47/52** then **51/52** after six descriptions fixed ([`v1`](evals/routing/runs/2026-11-07-haiku-52-v1/README.md), [`v2`](evals/routing/runs/2026-11-07-haiku-52-v2/README.md)) | plan threshold (≥ 50) reached **after** fixing, not before; the fix was made while reading these cases: not an independent validation |
+| 3. Adherence, 5 tasks | baseline 18/21, skill 17/21; `adh-07/08/10` saturate; `tdd-09` 2/4 → 1/4, skill fixed, then 4/4 ([detail](evals/runs/2026-11-07-adh-haiku/README.md)) | rule 9 added to `specification-by-example` |
+| 1. Actual tokens | **done by hand on 2026-11-07** (Haiku, context displayed by the TUI, rounded to 0.1 k, input/cache not separated): `kit-off` 8.0 k, `kit-on` 12.0 k (**+4.0 k**), `/route` 16.0 k (+4.0 k), `tdd-pair` 18.3 k (+6.3 k) | +4.0 k is in the gray zone (2.5-5 k). **Decided on 2026-11-07, confirmed by the user: full kit maintained, profiles deferred; lightening `tdd-pair` (16 KB) is the lead, to be measured.** The estimates (~1.7 k opening, ~1.9 k `/route`) were low by more than half. Largest item: `tdd-pair` (16 KB) |
+| 4. `subagent: true` | **done by hand on 2026-11-07**: a child launched by `subagent: true` can question the user and receives the answer, with the `build` agent and **without the `agent` field** (answer "pear" returned, question box displayed). The `general` agent does not have the `question` tool, even in the current session | neutral field `isolation: child` implemented in `build.py` (V2: `subagent: true`; V1: `subtask: true`, not measured) and applied to `/verify-us` |
+| 5. Split the `SKILL.md` files | **`clean-code` done**: 27.9 → 4.7 KB, `adh-02` 1/3 → 3/3 → 3/3, `tdd-07` 2/3 → 2/3 → 3/3, no regression ([detail](evals/runs/2026-11-07-clean-code-split/README.md)) | `clean-architecture` done too: 16.5 → 6.2 KB, `adh-09` 4/5 → 5/5 → 5/5, `adh-11` (new) 3/4 → 4/4 → 4/4, no regression ([detail](evals/runs/2026-11-07-clean-architecture-split/README.md)); `legacy-code` too: 17.6 → 5.8 KB, `adh-01` 2/3 → 3/3 → 3/3, `adh-12` (new, saturated) 4/4 everywhere, no regression ([detail](evals/runs/2026-11-07-legacy-code-split/README.md)); `enterprise-persistence` too: 17.9 → 6.4 KB, `adh-14` 3/4 → 4/4 → 4/4, `adh-13` (saturated) 4/4 everywhere, no regression ([detail](evals/runs/2026-11-07-enterprise-persistence-split/README.md)) |
 
-À retenir :
+To remember:
 
-- **`route-47` restait manqué** et ce n'était pas corrigeable par une description : `route-47`
-  et `route-48` demandaient la même chose (cap → graphe). Question réécrite en audit
-  multi-tours d'une chaîne existante, rejouée seule : réussi, donc 52/52 avec la nouvelle
-  formulation (51/52 sur l'ancienne). Un tirage, justification qui recopie la description.
-- **`/graph` annonçait un audit qu'il ne fait pas** : retiré de sa description (c'est le rôle de
-  `loop-engineer`).
-- **Un skill peut contredire le contrat du kit** : le format de réponse de
-  `specification-by-example` imposait de reformuler la US. Penser à relire les formats de
-  réponse des autres skills face aux contrats des axes 1 à 3.
-- **Saturation** : trois tâches sur cinq ne discriminent pas ce modèle. Ne pas en conclure que
-  les règles sont inutiles ; ne pas en ajouter sans retirer le vocabulaire de la règle du prompt.
-- Les jetons par complétion n'ont **pas** été relevés : l'outil `subagent` ne les rapporte pas.
-  Les estimations de tokens de l'axe 5 restent des estimations.
+- **`route-47` remained missed** and was not fixable by a description: `route-47`
+  and `route-48` asked for the same thing (cap → graph). Question rewritten as a multi-turn
+  audit of an existing chain, replayed alone: passed, so 52/52 with the new
+  formulation (51/52 on the old one). One draw, justification copying the description.
+- **`/graph` announced an audit it does not do**: removed from its description (that is
+  `loop-engineer`'s role).
+- **A skill can contradict the kit's contract**: the response format of
+  `specification-by-example` required reformulating the US. Remember to re-read the response
+  formats of the other skills against the contracts of axes 1 to 3.
+- **Saturation**: three tasks out of five do not discriminate this model. Do not conclude that
+  the rules are useless; do not add any without removing the vocabulary from the prompt's rule.
+- Tokens per completion were **not** recorded: the `subagent` tool does not report them.
+  The token estimates of axis 5 remain estimates.
 
-**Après chaque run** : archiver (prompt, réponses, score, README), corriger `evals/README.md`
-(« 48/48 » décrit le run historique `v3-48`, pas le jeu actuel de 52 cas), puis remplacer
-les estimations de tokens de l'axe 5 par les mesures.
+**After each run**: archive (prompt, answers, score, README), fix `evals/README.md`
+("48/48" describes the historical `v3-48` run, not the current set of 52 cases), then replace
+the token estimates of axis 5 with the measurements.
 
-**Pour démarrer la session suivante** : lire ce fichier, lancer les cinq vérifications de
-reprise, demander l'accord pour les runs, puis :
+**To start the next session**: read this file, run the five resumption checks,
+ask for agreement for the runs, then:
 
-- **Mesure 5 : terminée.** Les quatre scissions suivent la même méthode (tâches qui exercent le
-  skill, baseline et skill avant, scission, skill après, juge aveugle) ; protocole et chemin
-  `subagent` : `evals/runs/2026-11-07-clean-code-split/README.md`. **Risque résiduel, commun aux
-  quatre** : la matière déplacée vers les références (composants, SOLID, catalogue de 24
-  techniques, mapping d'héritage, checklists…) n'est exercée par **aucune** tâche, et aucune
-  complétion n'a ouvert une référence. Une tâche qui oblige à l'ouvrir serait la prochaine
-  mesure utile. Les tâches `adh-11` à `adh-14` ont été écrites en lisant les skills.
-- **Mesures 1 à 5 : faites le 2026-11-07.** Mesure 1 : [`evals/mesures-manuelles.md`](evals/mesures-manuelles.md).
-  `/verify-us` en enfant : test A relayé en entier (2 tirages sur 2 après correction), test B
-  relayé en entier (3 tirages sur 3 après correction ; un tirage sur deux avait résumé avant).
-  Le kit est committé (`ad96b38`). **Non prioritaires** (options, pas des étapes du plan) : le
-  test C (contexte économisé par l'isolement, sans protocole lancé), l'essai manuel de la
-  traduction V1 de `isolation: child` (la sortie du build est testée). L'allègement de
-  `tdd-pair` est fait (`2c7696a`, 16 091 → 13 973 octets). **Répartition des modèles :
-  « Prochaine action », point 0** (Sonnet pour réécrire et pour `build.py`, Haiku pour mesurer,
-  Sonnet pour juger).
+- **Measure 5: done.** The four splits follow the same method (tasks that exercise
+  the skill, baseline and skill before, split, skill after, blind judge); protocol and `subagent` path:
+  `evals/runs/2026-11-07-clean-code-split/README.md`. **Residual risk, common to all
+  four**: the material moved to the references (components, SOLID, catalogue of 24
+  techniques, inheritance mapping, checklists…) is exercised by **no** task, and no
+  completion opened a reference. A task that forces opening one would be the next useful
+  measurement. Tasks `adh-11` to `adh-14` were written while reading the skills.
+- **Measures 1 to 5: done on 2026-11-07.** Measure 1: [`evals/manual-measurements.md`](evals/manual-measurements.md).
+  `/verify-us` as a child: test A relayed in full (2 draws out of 2 after fix), test B
+  relayed in full (3 draws out of 3 after fix; one draw out of two had summarized before).
+  The kit is committed (`ad96b38`). **Non-priority** (options, not steps of the plan): test C
+  (context saved by isolation, no protocol launched), the manual trial of the V1 translation of
+  `isolation: child` (the build output is tested). The lightening of
+  `tdd-pair` is done (`2c7696a`, 16,091 → 13,973 bytes). **Model allocation:
+  "Next action", point 0** (Sonnet to rewrite and for `build.py`, Haiku to measure,
+  Sonnet to judge).
 
-## Contraintes à respecter dans toute reprise
+## Constraints to respect in any resumption
 
-- Toute nouvelle commande doit être ajoutée à `EXPECTED_COMMANDS` dans `scripts/verify-kit.py`
-  et aux **deux** tableaux de commandes (`README.md`, `docs/agent-kit/README.md`).
-- `docs/us/`, `docs/architecture/`, `docs/discovery/` sont des sorties projet acceptées
-  par le vérificateur de références.
-- `dist/` et `.opencode/` sont générés et ignorés par git : après toute modification,
-  lancer `python3 scripts/build.py` puis `python3 scripts/build.py --check` ; `--install` recrée
-  `.opencode/` et recharge les 32 skills dans ce dépôt (voir axe 5).
-- Toute nouvelle skill, agent ou commande doit figurer dans `docs/agent-kit/routing.md`.
-- Le kit reste **agnostique** du langage et du framework de test.
-- Une absence de preuve ne devient jamais un succès : `NON PROUVÉ`, jamais `CONFORME`.
+- Any new command must be added to `EXPECTED_COMMANDS` in `scripts/verify-kit.py`
+  and to **both** command tables (`README.md`, `docs/agent-kit/README.md`).
+- `docs/us/`, `docs/architecture/`, `docs/discovery/` are project outputs accepted by the
+  reference verifier.
+- `dist/` and `.opencode/` are generated and gitignored: after any modification,
+  run `python3 scripts/build.py` then `python3 scripts/build.py --check`; `--install` recreates
+  `.opencode/` and reloads the 32 skills in this repository (see axis 5).
+- Any new skill, agent or command must appear in `docs/agent-kit/routing.md`.
+- The kit remains **agnostic** to language and test framework.
+- An absence of proof never becomes a success: `UNPROVEN`, never `COMPLIANT`.
 
-## Vérifications de reprise
+## Resumption checks
 
 ```bash
 python3 scripts/verify-kit.py --quiet
@@ -425,4 +429,4 @@ python3 -m unittest discover -s scripts -p 'test_*.py'
 python3 scripts/build.py --check
 ```
 
-Tout doit être vert avant de commencer un axe.
+Everything must be green before starting an axis.

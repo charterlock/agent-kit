@@ -1,18 +1,18 @@
-# Graphe d'orchestration — export CSV
+# Orchestration graph — CSV export
 
-*Exemple fictif. Produit par `/graph` sur le cap de l'US-01. Les commandes citées illustrent des portes ; elles ne viennent pas du kit.*
+*Fictitious example. Produced by `/graph` from the goal of US-01. The commands cited illustrate gates; they do not come from the kit.*
 
-**Cap** : livrer l'export CSV mensuel sans fausser les totaux du grand livre — donné par l'expert-comptable responsable de mission, le 2026-05-20.
+**Goal**: deliver the monthly CSV export without distorting the general ledger totals — given by the engagement lead accountant, on 2026-05-20.
 
-**Graphe** :
+**Graph**:
 
 ```graph
 graph: export-csv
-cap: livrer l'export CSV mensuel sans fausser les totaux du grand livre
+cap: deliver the monthly CSV export without distorting the general ledger totals
 start: acceptance
 
 node acceptance
-  does: écrire le test d'acceptation qui échoue — 1 248 factures de mars 2026, total 2 323 360,00 € HT
+  does: write the failing acceptance test — 1,248 invoices from March 2026, total 2,323,360.00 € excl. tax
   check: `pytest tests/acceptance/test_export_csv.py`
   gate: auto
   max: 3
@@ -20,7 +20,7 @@ node acceptance
   fail: suspend:test-design
 
 node implement
-  does: écrire l'export le plus petit qui fait passer le test
+  does: write the smallest export that makes the test pass
   check: `pytest tests/export`
   gate: auto
   max: 5
@@ -28,7 +28,7 @@ node implement
   fail: implement
 
 node mutation
-  does: vérifier que le test attrape une erreur de total ou de périmètre
+  does: verify that the test catches a total or scope error
   check: `mutmut run --paths-to-mutate app/export`
   gate: auto
   max: 2
@@ -36,35 +36,35 @@ node mutation
   fail: acceptance
 
 node review
-  does: relire le diff, la requête et le test
+  does: review the diff, the query and the test
   check: none
   gate: human:dev
-  sees: le diff, le test d'acceptation et les mutants survivants
+  sees: the diff, the acceptance test and the surviving mutants
   pass: stop:shipped
   fail: implement
 
 stop shipped
-  event: `pytest tests/acceptance` passe, aucun mutant survivant sur le total, et human:dev a approuvé
+  event: `pytest tests/acceptance` passes, no mutant survives on the total, and human:dev has approved
 
 suspend test-design
-  asks: le total du grand livre inclut-il les avoirs du mois ?
+  asks: does the general ledger total include the month's credit notes?
   owner: PO
   resume: acceptance
 ```
 
-**Portes** :
+**Gates**:
 
-| Nœud | Ce qui le vérifie | Qui décide de continuer |
+| Node | What checks it | Who decides to continue |
 |---|---|---|
-| `acceptance` | `pytest tests/acceptance/test_export_csv.py` | le code de sortie, sans jugement |
-| `implement` | `pytest tests/export` | le code de sortie, sans jugement |
-| `mutation` | `mutmut run --paths-to-mutate app/export` | le code de sortie, sans jugement |
-| `review` | le diff, le test et les mutants survivants | `human:dev` |
+| `acceptance` | `pytest tests/acceptance/test_export_csv.py` | the exit code, without judgment |
+| `implement` | `pytest tests/export` | the exit code, without judgment |
+| `mutation` | `mutmut run --paths-to-mutate app/export` | the exit code, without judgment |
+| `review` | the diff, the test and the surviving mutants | `human:dev` |
 
-**Ouvert** : `test-design` — « le total du grand livre inclut-il les avoirs du mois ? », owner PO, reprise sur `acceptance`. Tant que la question n'est pas tranchée, le test d'acceptation ne peut pas être écrit.
+**Open**: `test-design` — "does the general ledger total include the month's credit notes?", owner PO, resume on `acceptance`. As long as the question is not settled, the acceptance test cannot be written.
 
-**Non couvert** :
+**Not covered**:
 
-- Aucune porte ne prouve que le CSV s'ouvre correctement dans Excel sur un poste Windows : à vérifier à la main avant livraison.
-- Aucune porte ne prouve que le rapport des factures ignorées est lisible par l'assistant : seule une observation en situation le dira.
-- Le risque éditeur de la carte d'impact reste hors de ce graphe : il n'a pas de porte, donc pas de nœud.
+- No gate proves that the CSV opens correctly in Excel on a Windows machine: to be checked by hand before delivery.
+- No gate proves that the ignored-invoices report is readable by the assistant: only observation in situation will tell.
+- The vendor risk from the impact map remains outside this graph: it has no gate, hence no node.

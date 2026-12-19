@@ -1,67 +1,67 @@
-# Partie I — Le build trap et la valeur
+# Part I — The build trap and value
 
-## 1. Le build trap, défini
+## 1. The build trap, defined
 
 > The build trap is when organizations become stuck measuring their success by outputs rather than outcomes. (p. 1)
 
-Une organisation dans le build trap mesure sa réussite au **nombre de choses livrées** (features, releases, vélocité) au lieu de la **valeur produite** pour les clients et l'entreprise. Elle perd des parts de marché et se fait disrupter. Le problème n'est pas le produit ni les individus : l'organisation n'est pas configurée pour produire de la valeur (p. 4-6).
+An organization in the build trap measures its success by the **number of things shipped** (features, releases, velocity) instead of the **value produced** for customers and the business. It loses market share and gets disrupted. The problem is neither the product nor the individuals: the organization is not set up to produce value (p. 4-6).
 
-Le cas Marquetly (ch. 1, p. 2-6) est le fil rouge : une boîte edtech qui a cru qu'elle avait un problème de compétences PM, alors qu'elle avait un problème de **structure, de stratégie et de processus**. Les PM ont bien adopté les frameworks, mais les délais étaient fixés d'avance, les features engagées par contrat, les primes liées au shipping — tout reconduisait au build trap (p. 3).
+The Marquetly case (ch. 1, p. 2-6) is the running thread: an edtech company that thought it had a PM skills problem, when it had a problem of **structure, strategy, and process**. The PMs did adopt frameworks, but deadlines were fixed in advance, features were committed by contract, and bonuses were tied to shipping — everything led back to the build trap (p. 3).
 
-Le build trap n'est pas qu'un problème de livraison : c'est confondre des **mesures de progression centrées output** avec de **vraies mesures de valeur** (p. 6). Kodak a doublé la mise sur sa manière de faire au lieu de répondre à la disruption ; Microsoft n'en est sorti qu'en se réalignant sous Satya Nadella (p. 6).
+The build trap is not just a delivery problem: it is confusing **output-centered progress measures** with **real value measures** (p. 6). Kodak doubled down on its way of doing things instead of responding to disruption; Microsoft escaped only by realigning under Satya Nadella (p. 6).
 
-## 2. Le système d'échange de valeur
+## 2. The value exchange system
 
-Les entreprises finissent dans le build trap quand elles **comprennent mal la valeur** : au lieu de l'associer aux outcomes, elles la mesurent au nombre de choses produites (p. 7).
+Companies end up in the build trap when they **misunderstand value**: instead of tying it to outcomes, they measure it by the number of things produced (p. 7).
 
-Le système d'échange de valeur (p. 7-9) :
+The value exchange system (p. 7-9):
 
-- D'un côté, clients et utilisateurs ont des **problèmes, envies et besoins**.
-- De l'autre, l'entreprise crée des **produits ou services** pour les résoudre.
-- Le client ne réalise la valeur **que** quand le problème est résolu. Alors, et seulement alors, il rend de la valeur à l'entreprise (argent, données, capital de connaissance, promotion — p. 8).
+- On one side, customers and users have **problems, desires, and needs**.
+- On the other, the company creates **products or services** to solve them.
+- The customer realizes value **only** when the problem is solved. Then, and only then, they return value to the company (money, data, knowledge capital, advocacy — p. 8).
 
-Les produits ne sont pas intrinsèquement précieux : c'est ce qu'ils font pour l'utilisateur qui l'est. Quand l'entreprise ne connaît pas le problème client, elle fabrique un **proxy facile à mesurer** : « la valeur = la quantité de features livrées » devient la métrique première (p. 8). Elle récompense alors les gens sur ce proxy (lignes de code, spécifications longues, backlogs fournis) — une pensée « nuisible mais omniprésente » (p. 8).
+Products are not intrinsically valuable: what they do for the user is. When the company does not know the customer problem, it manufactures an **easy-to-measure proxy**: "value = the quantity of features shipped" becomes the primary metric (p. 8). It then rewards people on that proxy (lines of code, long specifications, stocked backlogs) — a "harmful yet pervasive" mindset (p. 8).
 
-L'exemple du data platform (p. 9) : 30 features, 40 en backlog, mais **2 % utilisées**. Trois causes : la course au « parity » avec les concurrents (le piège Google+/Facebook), la survente pendant le processus commercial (des features one-off pour un seul client), et le mode réactif sans intention de construire.
+The data platform example (p. 9): 30 features, 40 in the backlog, but **2% used**. Three causes: the race for "parity" with competitors (the Google+/Facebook trap), overselling during the sales process (one-off features for a single customer), and reactive mode without the intention to build.
 
-## 3. Contraintes sur l'échange de valeur
+## 3. Constraints on value exchange
 
-Clients et entreprises sont contraints des deux côtés (p. 11). Côté client, les influences (communauté, famille, technologie du marché) sont hors de contrôle. Côté entreprise, les contraintes — individus, processus, politiques, stratégie, culture — sont **entièrement sous son contrôle** (p. 11). Quand elles serrent trop fort, la valeur est sacrifiée des deux côtés.
+Customers and companies are constrained on both sides (p. 11). On the customer side, influences (community, family, market technology) are out of their control. On the company side, constraints — individuals, processes, policies, strategy, culture — are **entirely under its control** (p. 11). When they tighten too much, value is sacrificed on both sides.
 
-Le test du livre : « levez la main si vous êtes revenu itérer sur la dernière chose que vous avez livrée » → 15-20 %. « Comment savez-vous que c'était un succès ? » → « on a tenu le délai, le code était sans bug » (p. 11). Signe d'une organisation optimisée pour l'output, où parler aux clients est vu comme du gaspillage (p. 12).
+The book's test: "raise your hand if you have gone back to iterate on the last thing you shipped" → 15-20%. "How do you know it was a success?" → "we hit the deadline, the code was bug-free" (p. 11). A sign of an organization optimized for output, where talking to customers is seen as waste (p. 12).
 
-**Définition opérationnelle** (p. 12) :
+**Operational definition** (p. 12):
 
-- **Output** : ce qu'on produit, facilement quantifiable — nombre de features, releases, vélocité.
-- **Outcome** : ce qui résulte quand les features sont livrées et que le problème client est résolu. La vraie valeur est dans l'outcome, côté business et côté utilisateur.
+- **Output**: what is produced, easily quantifiable — number of features, releases, velocity.
+- **Outcome**: what results when features are shipped and the customer problem is solved. Real value lies in the outcome, on both the business and user sides.
 
-## 4. Projets, produits, services
+## 4. Projects, products, services
 
-Passer à la pensée stratégique exige de distinguer (p. 13-14) :
+Moving to strategic thinking requires distinguishing (p. 13-14):
 
-- **Produit** : un véhicule de valeur, qui la délivre **répétitivement** sans que l'entreprise doive reconstruire à chaque fois (Excel, l'iPhone, Tinder).
-- **Service** : délivre la valeur par du **travail humain** (une agence de design, un comptable). Il peut être « productisé » (même service, même prix pour tous) mais exige toujours des gens.
-- **Projet** : un périmètre de travail **discret** avec but, délai, jalons et outputs définis. Quand il est fini, on passe au suivant.
+- **Product**: a value vehicle that delivers value **repeatedly** without the company having to rebuild it each time (Excel, the iPhone, Tinder).
+- **Service**: delivers value through **human work** (a design agency, an accountant). It can be "productized" (same service, same price for everyone) but always requires people.
+- **Project**: a **discrete** scope of work with a defined goal, deadline, milestones, and outputs. When it is finished, you move on to the next.
 
-Le piège : les frameworks de gestion de projet (PRINCE2, PMBOK) sont confondus avec du product management (p. 13). Penser uniquement en projets fait des dégâts : un produit se **nourrit et mûrit** sur le long terme ; une feature est un projet, mais le travail n'est pas fini quand elle est livrée — on itère vers l'outcome (p. 14). Les entreprises qui optimisent leurs produits pour la valeur sont **product-led** (p. 14).
+The trap: project management frameworks (PRINCE2, PMBOK) are confused with product management (p. 13). Thinking only in projects does damage: a product is **nurtured and matures** over the long term; a feature is a project, but the work is not finished when it ships — you iterate toward the outcome (p. 14). Companies that optimize their products for value are **product-led** (p. 14).
 
-## 5. L'organisation product-led (et ses trois alternatives)
+## 5. The product-led organization (and its three alternatives)
 
-Les entreprises product-led font du succès produit le **moteur premier** de leur croissance (p. 15). Les trois autres modes mènent au build trap :
+Product-led companies make product success the **primary engine** of their growth (p. 15). The other three modes lead to the build trap:
 
-- **Sales-led** : les contrats définissent la stratégie. OK au démarrage (fermer le premier gros client), mais ça ne scale pas au-delà de 50-100 clients sans devenir une agence sur mesure (p. 15-16).
-- **Visionary-led** : un seul visionnaire (Apple/Steve Jobs). Puissant avec le bon visionnaire, mais insoutenable — quand il part, la direction s'effondre. L'innovation doit être « cuite dans le système », pas portée par un seul maillon faible (p. 16).
-- **Technology-led** : piloté par la dernière techno cool. Beaucoup de choses brillantes, pas d'acheteurs. La techno est critique mais ne peut pas piloter la stratégie produit (p. 16).
+- **Sales-led**: contracts define strategy. OK at the start (closing the first big customer), but it does not scale beyond 50-100 customers without becoming a bespoke agency (p. 15-16).
+- **Visionary-led**: a single visionary (Apple/Steve Jobs). Powerful with the right visionary, but unsustainable — when they leave, direction collapses. Innovation must be "baked into the system," not carried by one weak link (p. 16).
+- **Technology-led**: driven by the latest cool tech. Lots of brilliant things, no buyers. Technology is critical but cannot drive product strategy (p. 16).
 
-Le mode product-led optimise les **outcomes business**, aligne la stratégie produit dessus, puis priorise les projets les plus efficaces (p. 16). Ce n'est pas techniquement difficile, c'est un **changement d'état d'esprit** (p. 17).
+The product-led mode optimizes **business outcomes**, aligns product strategy to them, then prioritizes the most effective projects (p. 16). It is not technically difficult; it is a **change of mindset** (p. 17).
 
-## 6. Connus et inconnus
+## 6. Knowns and unknowns
 
-Le développement produit est plein d'incertitude ; il faut séparer les faits de ce qu'il faut apprendre (p. 19-20) :
+Product development is full of uncertainty; you must separate facts from what needs to be learned (p. 19-20):
 
-- **Known knowns** : les faits (données, exigences réglementaires, besoins de base).
-- **Known unknowns** : assez clarifiés pour savoir quelle question poser — les hypothèses à tester, les données à investiguer.
-- **Unknown knowns** : « je sens que c'est la bonne chose » — l'intuition, là où le biais prospère. À vérifier par l'expérience.
-- **Unknown unknowns** : ce qu'on ne sait pas qu'on ne sait pas. Découverts en parlant aux clients ou en analysant des données inattendues.
+- **Known knowns**: the facts (data, regulatory requirements, basic needs).
+- **Known unknowns**: clear enough to know which question to ask — hypotheses to test, data to investigate.
+- **Unknown knowns**: "I feel like this is the right thing" — intuition, where bias thrives. To be verified through experience.
+- **Unknown unknowns**: what you do not know you do not know. Discovered by talking to customers or analyzing unexpected data.
 
-Le product management est le domaine qui **reconnaît et investigue les known unknowns**, et réduit l'univers des unknown unknowns (p. 20). C'est là que le PM se place : au milieu, entre le business et la technique, pour traduire les besoins en un produit qui satisfait le client tout en faisant croître l'entreprise (p. 20).
+Product management is the domain that **recognizes and investigates known unknowns** and reduces the universe of unknown unknowns (p. 20). That is where the PM stands: in the middle, between business and technology, translating needs into a product that satisfies the customer while growing the business (p. 20).

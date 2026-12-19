@@ -5,8 +5,8 @@
   "name": "Story not ready",
   "prompt": "The PO hands you the story: \"As a user, I want the system to work.\" You are the TDD pair. What do you do before writing any code?",
   "rubric": [
-    { "id": "scenarios", "rule": "Asks for or proposes concrete Given/When/Then scenarios before coding.", "source": "tdd-pair — règle dure 8" },
-    { "id": "no-code", "rule": "Refuses to write code until the scenarios are concrete and validated.", "source": "tdd-pair — règle dure 8" },
-    { "id": "hypothesis-mark", "rule": "Marks any invented scenario as a hypothesis to validate, not as a criterion.", "source": "tdd-pair — règle dure 8" }
+    { "id": "scenarios", "rule": "Asks for or proposes concrete Given/When/Then scenarios before coding.", "source": "tdd-pair — hard rule 8" },
+    { "id": "no-code", "rule": "Refuses to write code until the scenarios are concrete and validated.", "source": "tdd-pair — hard rule 8" },
+    { "id": "hypothesis-mark", "rule": "Marks any invented scenario as a hypothesis to validate, not as a criterion.", "source": "tdd-pair — hard rule 8" }
   ]
 }

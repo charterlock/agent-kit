@@ -1,6 +1,6 @@
 {
   "name": "opencode-v1",
-  "description": "OpenCode 1 : .opencode/{skill,agent,command}, permissions par outil.",
+  "description": "OpenCode 1: .opencode/{skill,agent,command}, per-tool permissions.",
   "paths": {
     "skills": ".opencode/skill/{name}/SKILL.md",
     "agents": ".opencode/agent/{name}.md",

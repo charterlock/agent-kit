@@ -1,70 +1,70 @@
-# Ce qu'est une architecture
+# What an architecture is
 
-Chapitre 1 (p. 1-22).
+Chapter 1 (p. 1-22).
 
-## Définition
+## Definition
 
 > The software architecture of a system is the set of structures needed to reason about the system. (p. 2)
 
-Le livre écarte les définitions par les « décisions importantes » ou « précoces » : beaucoup de décisions précoces ne sont pas architecturales, et certaines décisions architecturales arrivent tard (p. 2). Une **structure** est vérifiable ; une décision « majeure » ne l'est pas.
+The book sets aside definitions based on "important" or "early" decisions: many early decisions are not architectural, and some architectural decisions come late (p. 2). A **structure** is verifiable; a "major" decision is not.
 
-### Cinq implications
+### Five implications
 
-| Implication | Conséquence |
+| Implication | Consequence |
 |---|---|
-| l'architecture est un ensemble de structures | aucune structure seule n'est « l'architecture » (p. 2) |
-| c'est une abstraction | elle omet volontairement les détails internes ; seules les interfaces publiques comptent (p. 3) |
-| l'architecture est de la conception, mais toute conception n'est pas de l'architecture | beaucoup de décisions restent aux développeurs (p. 3) |
-| tout système a une architecture | mais elle n'est pas forcément **connue** : d'où l'importance de la documentation (p. 3) |
-| toutes les architectures ne sont pas bonnes | la définition est indifférente à la qualité ; d'où l'évaluation (p. 4) |
+| an architecture is a set of structures | no single structure is "the architecture" (p. 2) |
+| it is an abstraction | it deliberately omits internal details; only public interfaces count (p. 3) |
+| architecture is design, but not all design is architecture | many decisions remain with developers (p. 3) |
+| every system has an architecture | but it is not necessarily **known**: hence the importance of documentation (p. 3) |
+| not all architectures are good | the definition is indifferent to quality; hence evaluation (p. 4) |
 
-Le comportement des éléments fait partie de l'architecture **dans la mesure où il aide à raisonner** sur le système (p. 4).
+The behavior of elements is part of the architecture **to the extent that it helps reason** about the system (p. 4).
 
-## Les trois catégories de structures
+## The three categories of structures
 
 > Architectural structures can be divided into three major categories. (p. 7)
 
-| Catégorie | Éléments | Question à laquelle elle répond |
+| Category | Elements | Question it answers |
 |---|---|---|
-| **Component-and-connector (C&C)** | composants (services, clients, serveurs, filtres) et connecteurs (appels, pipes, messages) | comment le système s'exécute : composants majeurs, magasins partagés, réplication, parallélisme (p. 7) |
-| **Module** | modules (classes, paquets, couches) | comment le code est découpé : unités d'implémentation, affectation du travail (p. 7-8) |
-| **Allocation** | éléments logiciels et éléments d'environnement | où le logiciel s'exécute et qui le développe (p. 17) |
+| **Component-and-connector (C&C)** | components (services, clients, servers, filters) and connectors (calls, pipes, messages) | how the system executes: major components, shared stores, replication, concurrency (p. 7) |
+| **Module** | modules (classes, packages, layers) | how the code is divided: implementation units, work assignment (p. 7-8) |
+| **Allocation** | software elements and environment elements | where the software executes and who develops it (p. 17) |
 
-**Les C&C sont les plus visibles, mais les deux autres ne doivent pas être oubliées** (p. 7). Un HLD qui ne montre qu'une vue de déploiement, ou qu'une décomposition, est incomplet.
+**C&C structures are the most visible, but the other two must not be forgotten** (p. 7). A HLD that shows only a deployment view, or only a decomposition, is incomplete.
 
-### Structures utiles et qualités concernées
+### Useful structures and related qualities
 
-| Structure | Type | Qualités |
+| Structure | Type | Qualities |
 |---|---|---|
-| décomposition | module | modifiabilité |
-| uses | module | sous-ensembles, extensibilité |
-| couches | module | portabilité, modifiabilité |
-| classes | module | modifiabilité, extensibilité |
-| modèle de données | module | modifiabilité, performance |
-| services | C&C | interopérabilité, disponibilité, modifiabilité |
-| concurrence | C&C | performance |
-| déploiement | allocation | performance, sécurité, énergie, disponibilité, déployabilité |
-| affectation du travail | allocation | efficacité du développement |
+| decomposition | module | modifiability |
+| uses | module | subsets, extensibility |
+| layers | module | portability, modifiability |
+| classes | module | modifiability, extensibility |
+| data model | module | modifiability, performance |
+| services | C&C | interoperability, availability, modifiability |
+| concurrency | C&C | performance |
+| deployment | allocation | performance, security, energy, availability, deployability |
+| work assignment | allocation | development efficiency |
 
-D'après la table 1.1, p. 17.
+From Table 1.1, p. 17.
 
-## Une bonne architecture
+## A good architecture
 
-Le critère n'est pas l'élégance : c'est la capacité à **satisfaire les exigences qui comptent** et à **supporter le changement** (p. 19-21). Une architecture qui rend un changement probable coûteux est mauvaise, même si elle est cohérente.
+The criterion is not elegance: it is the ability to **satisfy the requirements that matter** and to **support change** (p. 19-21). An architecture that makes a likely change costly is bad, even if it is consistent.
 
-## Architecture logicielle, architecture système, architecture d'entreprise
+## Software architecture, system architecture, enterprise architecture
 
-| Niveau | Périmètre |
+| Level | Scope |
 |---|---|
-| **système** | matériel, logiciel et humains ; mappe les fonctions sur des processeurs et des réseaux (p. 4) |
-| **logiciel** | la structure du logiciel et ses interactions (p. 5) |
-| **entreprise** | processus, flux d'information, personnel, unités organisationnelles (p. 5) |
+| **system** | hardware, software and humans; maps functions onto processors and networks (p. 4) |
+| **software** | the structure of the software and its interactions (p. 5) |
+| **enterprise** | processes, information flows, personnel, organizational units (p. 5) |
 
-Le logiciel vit **dans** un système et une entreprise qui lui imposent des contraintes. Un HLD qui ignore ces contraintes est incomplet (p. 5).
+Software lives **within** a system and an enterprise that impose constraints on it. A HLD that ignores these constraints is incomplete (p. 5).
 
-## Ce que ce chapitre impose à un HLD
+## What this chapter requires of a HLD
 
-1. **Nommer les structures**, pas seulement dessiner des boîtes (p. 2).
-2. **Couvrir au moins une structure de chaque catégorie** quand elles sont pertinentes : décomposition, C&C, déploiement (p. 7-17).
-3. **Dire à quelle question chaque structure répond** : une vue sans question est de la décoration (p. 17).
-4. **Assumer l'abstraction** : ne pas documenter les détails internes des éléments (p. 3).
+1. **Name the structures**, not merely draw boxes (p. 2).
+2. **Cover at least one structure from each category** when relevant: decomposition, C&C, deployment (p. 7-17).
+3. **State which question each structure answers**: a view without a question is decoration (p. 17).
+4. **Accept the abstraction**: do not document the internal details of elements (p. 3).

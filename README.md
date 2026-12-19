@@ -1,495 +1,495 @@
-# Agent kit — livres de développement
+# Agent kit — development books
 
-Un kit portable de **documentation de référence** et de **skills** pour agents IA, tiré de livres de développement logiciel et produit. Il n'est lié à aucun projet ni à aucun hôte : la source est neutre, et le build produit la livraison attendue par chaque outil.
+A portable kit of **reference documentation** and **skills** for AI agents, drawn from software development and product books. It is tied to no project or host: the source is neutral, and the build produces the delivery expected by each tool.
 
-## La particularité : le graphe, et sa vérification
+## The distinctive feature: the graph, and its verification
 
-Un skill isolé répond à une question. Il ne dit pas **qui décide du tour suivant**, ni **ce qui prouve qu'une étape est finie**. C'est ce trou que le kit comble :
+An isolated skill answers a question. It does not say **who decides the next turn**, nor **what proves that a step is finished**. That is the gap the kit fills:
 
-- `agent-harness` définit le **format d'un graphe d'orchestration** : nœuds, arêtes conditionnelles, portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées ;
-- `loop-engineer` tient le rôle qui transforme un cap en graphe, et refuse un arrêt décidé par le modèle ;
-- `/graph` produit une proposition de graphe à valider ;
-- `scripts/graph_check.py` **refuse** un graphe dont une boucle n'a pas de porte exécutable, dont un arrêt est une appréciation, ou dont une question ouverte n'a pas de décideur.
+- `agent-harness` defines the **format of an orchestration graph**: nodes, conditional edges, executable gates, event-based stops, suspensions on open questions, bounded loops;
+- `loop-engineer` holds the role that turns a goal into a graph, and refuses a stop decided by the model;
+- `/graph` produces a graph proposal to validate;
+- `scripts/graph_check.py` **refuses** a graph in which a loop has no executable gate, a stop is a matter of judgment, or an open question has no decision-maker.
 
-Le kit ne livre pas d'exécuteur : il livre le contrat, et le vérifie. C'est la partie qui ne se copie pas en une semaine.
+The kit does not ship an executor: it ships the contract, and it verifies it. That is the part that cannot be copied in a week.
 
-Un harnais sans craft ne fait qu'accélérer la production de dette : une porte qui ne peut pas échouer ne prouve rien. C'est pourquoi le rôle s'appuie sur les skills de craft (TDD, spécification exécutable, DDD, Clean Architecture), et pas seulement sur le format du graphe.
+A harness without craft only accelerates the production of debt: a gate that cannot fail proves nothing. That is why the role relies on craft skills (TDD, executable specification, DDD, Clean Architecture), and not only on the graph format.
 
-## Ce que contient le kit
+## What the kit contains
 
 ```
 agent-kit/
 ├── README.md
-├── skills/           # source neutre : un dossier = un skill
-│   ├── agent-harness/      # graphes, boucles bornées, portes exécutables
-│   ├── ddd/                # routeur DDD
+├── skills/           # neutral source: one folder = one skill
+│   ├── agent-harness/      # graphs, bounded loops, executable gates
+│   ├── ddd/                # DDD router
 │   ├── ddd-tactical/       # ENTITY, VALUE OBJECT, AGGREGATE, REPOSITORY…
-│   ├── ddd-deep-modeling/  # concepts implicites, design souple, SPECIFICATION
+│   ├── ddd-deep-modeling/  # implicit concepts, supple design, SPECIFICATION
 │   ├── ddd-strategic/      # BOUNDED CONTEXT, CONTEXT MAP, distillation…
-│   ├── ddd-implementing/   # les quatre règles d'agrégat, identité, persistance
+│   ├── ddd-implementing/   # the four aggregate rules, identity, persistence
 │   ├── ddd-integrating/    # REST/messaging, ACL, sagas, CQRS, event sourcing
-│   ├── clean-architecture/ # Dependency Rule, frontières, ports/adaptateurs, preuves
-│   ├── architecture-practice/ # pilotes, vues, HLD, rationale, évaluation
-│   ├── clean-code/         # noms, fonctions, commentaires, classes, tests, smells
-│   ├── tdd-by-example/     # règles TDD, choix du test, stratégies, revue
-│   ├── outside-in-tdd/     # walking skeleton, test d'acceptation, double boucle
-│   ├── user-stories/       # INVEST, readiness, découpe, smells de story
-│   ├── story-slicing/      # découpe produit : tranches, MVP, Good-Better-Best
-│   ├── testing-assumptions/ # hypothèses, carte, pré-mortem, plus petit test
-│   ├── scrum/              # redevabilités, événements, artefacts, Definition of Done
-│   ├── use-cases/          # niveaux de but, scénario nominal, extensions, qualité
-│   ├── enterprise-persistence/ # styles de domaine, UoW, Identity Map, verrous hors ligne
-│   ├── refactoring/        # smells, catalogue, deux chapeaux, revue de diff
-│   ├── legacy-code/        # sans tests : seams, characterization, cassage de dépendance
-│   ├── resilience/         # timeouts, disjoncteur, compartiments, échec rapide
-│   ├── framing-outcomes/   # outcome vs output, leading/lagging, négociation
-│   ├── prioritizing-opportunities/ # une cible, quatre facteurs, porte à double sens
-│   ├── generating-solutions/ # 15-20 idées, seul puis groupe, trois finalistes
-│   ├── defining-core-functional-jobs/ # job statement, trois exécutants, six types
-│   ├── mapping-jobs/       # job map, huit étapes, énoncés d'outcome
-│   ├── mutation-testing/   # mutants, score, kill fort/faible, sensibilité des tests
-│   ├── conducting-weekly-customer-interviews/ # entretien hebdomadaire, snapshot
-│   ├── mapping-opportunities/   # espace des opportunités, arbre
-│   └── impact-mapping/     # objectif → acteurs → impacts → livrables
-├── agents/           # source neutre : un fichier = un rôle
-│   ├── domain-modeler.md   # modélisation DDD : décision, coût, test
-│   ├── loop-engineer.md    # cap -> graphe : portes, arrêts, suspensions
-│   ├── code-reviewer.md    # revue read-only, un catalogue à la fois
-│   ├── tdd-pair.md         # boucle rouge/vert/refactor, un test à la fois
-│   └── tdd-worker.md       # un scénario ou un finding, preuve rendue
-├── commands/         # source neutre : un fichier = un prompt nommé
-│   ├── backlog.md          # feature ou spec -> capacités, epic-placeholders, US du prochain cycle
-│   ├── discover.md         # outcome + récits -> opportunité cible, solutions, plus petit test
-│   ├── graph.md            # cap -> graphe d'orchestration à valider
-│   ├── impact-map.md       # objectif -> acteurs -> impacts -> livrables
-│   ├── refine-us.md        # US -> scénarios candidats, sans coder
-│   ├── route.md            # question -> skill, agent ou commande qui la possède
-│   ├── setup.md            # projet -> bloc Exécution et déclaration de frontières candidate, détectés
-│   ├── start.md            # situation -> un parcours, une première étape
-│   ├── sync-docs.md        # passe de code -> docs du projet réécrites (README, ADR, HLD, US)
-│   ├── survey.md           # code existant -> inventaire, points chauds, chantiers
-│   └── verify-us.md        # US + diff -> couverture scénario → liaison exécutable, verdict
+│   ├── clean-architecture/ # Dependency Rule, boundaries, ports/adapters, evidence
+│   ├── architecture-practice/ # drivers, views, HLD, rationale, evaluation
+│   ├── clean-code/         # names, functions, comments, classes, tests, smells
+│   ├── tdd-by-example/     # TDD rules, test selection, strategies, review
+│   ├── outside-in-tdd/     # walking skeleton, acceptance test, double loop
+│   ├── user-stories/       # INVEST, readiness, slicing, story smells
+│   ├── story-slicing/      # product slicing: slices, MVP, Good-Better-Best
+│   ├── testing-assumptions/ # assumptions, map, pre-mortem, smallest test
+│   ├── scrum/              # accountabilities, events, artifacts, Definition of Done
+│   ├── use-cases/          # goal levels, main success scenario, extensions, quality
+│   ├── enterprise-persistence/ # domain styles, UoW, Identity Map, offline locks
+│   ├── refactoring/        # smells, catalog, two hats, diff review
+│   ├── legacy-code/        # without tests: seams, characterization, breaking dependencies
+│   ├── resilience/         # timeouts, circuit breaker, bulkheads, fail fast
+│   ├── framing-outcomes/   # outcome vs output, leading/lagging, negotiation
+│   ├── prioritizing-opportunities/ # one target, four factors, two-way door
+│   ├── generating-solutions/ # 15-20 ideas, alone then group, three finalists
+│   ├── defining-core-functional-jobs/ # job statement, three job performers, six types
+│   ├── mapping-jobs/       # job map, eight steps, outcome statements
+│   ├── mutation-testing/   # mutants, score, strong/weak kill, test sensitivity
+│   ├── conducting-weekly-customer-interviews/ # weekly interview, snapshot
+│   ├── mapping-opportunities/   # opportunity space, tree
+│   └── impact-mapping/     # goal → actors → impacts → deliverables
+├── agents/           # neutral source: one file = one role
+│   ├── domain-modeler.md   # DDD modeling: decision, cost, test
+│   ├── loop-engineer.md    # goal -> graph: gates, stops, suspensions
+│   ├── code-reviewer.md    # read-only review, one catalog at a time
+│   ├── tdd-pair.md         # red/green/refactor loop, one test at a time
+│   └── tdd-worker.md       # one scenario or finding, evidence returned
+├── commands/         # neutral source: one file = one named prompt
+│   ├── backlog.md          # feature or spec -> capabilities, epic placeholders, next-cycle stories
+│   ├── discover.md         # outcome + stories -> target opportunity, solutions, smallest test
+│   ├── graph.md            # goal -> orchestration graph to validate
+│   ├── impact-map.md       # goal -> actors -> impacts -> deliverables
+│   ├── refine-us.md        # story -> candidate scenarios, without coding
+│   ├── route.md            # question -> skill, agent or command that owns it
+│   ├── setup.md            # project -> Execution block and candidate boundary declaration, detected
+│   ├── start.md            # situation -> one track, one first step
+│   ├── sync-docs.md        # code pass -> project docs rewritten (README, ADR, HLD, stories)
+│   ├── survey.md           # existing code -> inventory, hot spots, workstreams
+│   └── verify-us.md        # story + diff -> scenario coverage → executable link, verdict
 ├── docs/
-│   └── agent-kit/    # copié dans <projet>/docs/agent-kit/
-│       ├── README.md     # documentation livrée : parcours, commandes, limites
-│       ├── routing.md    # table de routage d'une page, lue par /route et /start
-│       ├── skills-map.md # qui possède quoi, collisions et arbitrages (lu pour arbitrer seulement)
-│       ├── graphs.md     # feature-to-docs ; le registre des sous-graphes versionnés
-│       ├── graphs/       # tdd-microcycle.graph : appelé par uses: tdd-microcycle@1
-│       ├── scenarios-executables.md # contrat scénario -> test nommé ou .feature + step
-│       ├── boundaries.md # contrat frontière -> déclaration, quatre preuves, porte
-│       ├── examples/     # six artefacts remplis : carte, US, graphes, scénario, porte de frontière
+│   └── agent-kit/    # copied into <project>/docs/agent-kit/
+│       ├── README.md     # shipped documentation: tracks, commands, limits
+│       ├── routing.md    # one-page routing table, read by /route and /start
+│       ├── skills-map.md # who owns what, collisions and arbitrations (read only to arbitrate)
+│       ├── graphs.md     # feature-to-docs; the registry of versioned subgraphs
+│       ├── graphs/       # tdd-microcycle.graph: called by uses: tdd-microcycle@1
+│       ├── scenarios-executables.md # scenario contract -> named test or .feature + step
+│       ├── boundaries.md # boundary contract -> declaration, four evidences, gate
+│       ├── examples/     # six filled-in artifacts: map, story, graphs, scenario, boundary gate
 │       ├── ddd/          # Domain-Driven Design (Eric Evans)
 │       ├── iddd/         # Implementing Domain-Driven Design (Vaughn Vernon)
 │       ├── clean-architecture/  # Clean Architecture (Robert C. Martin)
 │       ├── architecture-practice/ # Software Architecture in Practice (Bass, Clements, Kazman)
 │       ├── clean-code/   # Clean Code (Robert C. Martin)
-│       ├── poeaa/        # Patterns of Enterprise Application Architecture (tranche)
+│       ├── poeaa/        # Patterns of Enterprise Application Architecture (excerpt)
 │       ├── tdd/          # Test-Driven Development (Kent Beck)
 │       ├── goos/         # Growing Object-Oriented Software (Freeman & Pryce)
 │       ├── user-stories/ # User Stories Applied (Mike Cohn)
-│       ├── user-story-mapping/ # User Story Mapping (Patton, tranche)
+│       ├── user-story-mapping/ # User Story Mapping (Patton, excerpt)
 │       ├── scrum/        # The Scrum Guide (Schwaber & Sutherland)
 │       ├── use-cases/    # Writing Effective Use Cases (Alistair Cockburn)
 │       ├── refactoring/  # Refactoring (Martin Fowler)
-│       ├── legacy-code/  # Working Effectively with Legacy Code (tranche)
-│       ├── software-testing/ # Introduction to Software Testing (Ammann & Offutt, tranche)
+│       ├── legacy-code/  # Working Effectively with Legacy Code (excerpt)
+│       ├── software-testing/ # Introduction to Software Testing (Ammann & Offutt, excerpt)
 │       ├── resilience/   # Release It! (Michael T. Nygard)
-│       ├── continuous-discovery/ # Continuous Discovery Habits (tranche)
-│       ├── jtbd/         # Jobs to be Done (Ulwick, tranche)
+│       ├── continuous-discovery/ # Continuous Discovery Habits (excerpt)
+│       ├── jtbd/         # Jobs to be Done (Ulwick, excerpt)
 │       └── impact-mapping/ # Impact Mapping (Gojko Adzic)
-├── targets/          # un manifeste par hôte : chemins et frontmatter attendus
+├── targets/          # one manifest per host: expected paths and frontmatter
 │   ├── opencode-v1.json
 │   └── opencode-v2.json
 ├── scripts/
-│   ├── build.py      # projette la source vers dist/<cible>/
-│   ├── graph_check.py # refuse un bloc ```graph qui ne peut pas s'arrêter
-│   ├── kit_layout.py # arborescence partagée par le build et le garde-fou
-│   ├── verify-kit.py # garde-fou de la source : structure, chemins, index, pagination
+│   ├── build.py      # projects the source into dist/<target>/
+│   ├── graph_check.py # refuses a ```graph block that cannot stop
+│   ├── kit_layout.py # tree shared by the build and the guardrail
+│   ├── verify-kit.py # source guardrail: structure, paths, index, pagination
 │   ├── test_build.py
-│   ├── test_graph_check.py # chaque règle du format est dégradée d'un cran
+│   ├── test_graph_check.py # each rule of the format is degraded by one notch
 │   └── test_verify_kit.py
-├── evals/            # preuve : le kit améliore-t-il la sortie d'un agent ?
-│   ├── README.md     # trois niveaux : routage, adhérence, effet
-│   ├── score.py      # génère le prompt du juge et totalise ses verdicts
-│   ├── judge.md      # gabarit de prompt du juge (modèle ou humain)
-│   ├── routing/      # niveau 1 : le bon skill est-il choisi ? (54 cas)
-│   ├── tasks/        # une tâche = un prompt + une rubrique binaire par règle
-│   └── runs/         # un passage réel : complétions, verdicts, scores, limites
-└── dist/             # construit par le build, jamais versionné
-    ├── opencode-v1/  # overlay de projet : OpenCode 1
-    └── opencode-v2/  # overlay de projet : OpenCode 2
+├── evals/            # evidence: does the kit improve an agent's output?
+│   ├── README.md     # three levels: routing, adherence, effect
+│   ├── score.py      # generates the judge prompt and totals its verdicts
+│   ├── judge.md      # judge prompt template (model or human)
+│   ├── routing/      # level 1: is the right skill chosen? (54 cases)
+│   ├── tasks/        # one task = one prompt + one binary rubric per rule
+│   └── runs/         # one actual pass: completions, verdicts, scores, limits
+└── dist/             # built by the build, never versioned
+    ├── opencode-v1/  # project overlay: OpenCode 1
+    └── opencode-v2/  # project overlay: OpenCode 2
 ```
 
-Chaque livre produit deux artefacts ; le kit y ajoute des agents de rôle et des commandes transversaux. **Tout est écrit sans référence à un hôte** :
+Each book produces two artifacts; the kit adds cross-cutting role agents and commands to them. **Everything is written without reference to a host**:
 
-1. **une documentation de référence** (`docs/agent-kit/<livre>/`) : le contenu du livre, chapitre par chapitre, avec citations et pages ;
-2. **un ou plusieurs skills** (`skills/<nom>/SKILL.md`) : la version opérationnelle, avec règles dures, arbres de décision et checklists ;
-3. **des agents de rôle** (`agents/<nom>.md`) : transversaux aux livres, ils chargent les skills et appliquent un format de réponse ;
-4. **des commandes** (`commands/<nom>.md`) : des prompts nommés, sans rôle ni autorité — pour les étapes qui produisent des *hypothèses* et non des décisions.
+1. **reference documentation** (`docs/agent-kit/<book>/`): the book content, chapter by chapter, with quotes and pages;
+2. **one or more skills** (`skills/<name>/SKILL.md`): the operational version, with hard rules, decision trees and checklists;
+3. **role agents** (`agents/<name>.md`): cross-cutting across books, they load the skills and apply a response format;
+4. **commands** (`commands/<name>.md`): named prompts, with no role or authority — for the steps that produce *hypotheses* and not decisions.
 
-Aucun de ces chemins n'appartient à un outil. `targets/<hôte>.json` dit où chaque artefact atterrit, quels champs de frontmatter l'hôte lit, et comment une capacité du kit (`access: read-only`, `isolation: child`) se traduit chez lui.
+None of these paths belongs to a tool. `targets/<host>.json` says where each artifact lands, which frontmatter fields the host reads, and how a kit capability (`access: read-only`, `isolation: child`) translates for it.
 
-## Cibles et build
+## Targets and build
 
-Le dépôt est la **source** ; `dist/` est la **livraison**. Une cible est un manifeste JSON, pas du code.
+The repository is the **source**; `dist/` is the **delivery**. A target is a JSON manifest, not code.
 
-| Cible | Skills | Agents | Commandes | Read-only |
+| Target | Skills | Agents | Commands | Read-only |
 |---|---|---|---|---|
-| `opencode-v1` | `.opencode/skill/<nom>/SKILL.md` | `.opencode/agent/<nom>.md` | `.opencode/command/<nom>.md` | `permission: {edit, bash, webfetch: deny}` |
-| `opencode-v2` | `.opencode/skills/<nom>/SKILL.md` | `.opencode/agents/<nom>.md` | `.opencode/commands/<nom>.md` | `permissions: [{action, resource, effect}]` |
+| `opencode-v1` | `.opencode/skill/<name>/SKILL.md` | `.opencode/agent/<name>.md` | `.opencode/command/<name>.md` | `permission: {edit, bash, webfetch: deny}` |
+| `opencode-v2` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/<name>.md` | `.opencode/commands/<name>.md` | `permissions: [{action, resource, effect}]` |
 
-OpenCode V2 découvre encore les dossiers V1 : la livraison `opencode-v1` est une **compatibilité**, pas un vestige. Pour une installation neuve, prendre `opencode-v2`.
+OpenCode V2 still discovers V1 folders: the `opencode-v1` delivery is a **compatibility**, not a relic. For a fresh install, use `opencode-v2`.
 
 ```bash
 python3 scripts/build.py                    # dist/opencode-v1 + dist/opencode-v2
 python3 scripts/build.py --target opencode-v2
-python3 scripts/build.py --zip              # + un zip par cible
-python3 scripts/build.py --install            # + copie le dossier d'hôte à la racine
-python3 scripts/build.py --check            # échoue si dist/ ou l'installation dérive
+python3 scripts/build.py --zip              # + one zip per target
+python3 scripts/build.py --install            # + copies the host folder to the root
+python3 scripts/build.py --check            # fails if dist/ or the installation drifts
 ```
 
-Le build ne réécrit jamais le contenu : il projette le chemin et le frontmatter. Le corps Markdown est recopié à l'identique, les fichiers d'accompagnement d'un skill aussi. Un champ de frontmatter présent dans la source et non déclaré par une cible est **refusé au build**, jamais supprimé en silence : un champ perdu ne se verrait qu'à l'installation.
+The build never rewrites content: it projects the path and the frontmatter. The Markdown body is copied verbatim, as are a skill's companion files. A frontmatter field present in the source and not declared by a target is **refused at build time**, never silently removed: a lost field would only show up at installation.
 
-`--check` compare aussi le dossier installé (`--install`) à `dist/` : un skill modifié sans réinstallation est signalé, au lieu de laisser une copie périmée que l'hôte continue de lire.
+`--check` also compares the installed folder (`--install`) to `dist/`: a skill modified without reinstalling is reported, instead of leaving a stale copy that the host keeps reading.
 
-Chaque manifeste de cible peut déclarer une table `capabilities` : elle associe une capacité canonique utilisée par un graphe à l'agent qui la porte dans l'hôte, ou à `null` quand l'agent par défaut de l'hôte suffit. Les deux cibles livrent ainsi `"agent": null` (nœud `agent: true`, agent par défaut de l'hôte) et `"review:code": "code-reviewer"` (revue outillée `review: code`). Le runner lit cette table avant d'exécuter un graphe : une capacité absente ou un agent requis manquant dans le bundle construit est refusé explicitement, jamais remplacé en silence.
+Each target manifest may declare a `capabilities` table: it maps a canonical capability used by a graph to the agent that carries it in the host, or to `null` when the host's default agent is enough. Both targets thus deliver `"agent": null` (`agent: true` node, host default agent) and `"review:code": "code-reviewer"` (tooled review `review: code`). The runner reads this table before executing a graph: a missing capability or a required agent absent from the built bundle is refused explicitly, never silently replaced.
 
-Le workflow `.github/workflows/kit.yml` exécute `verify-kit.py` et les tests sur Python 3.9 et 3.12 ; sur un tag `v*`, il construit les deux zips et les attache à la release. C'est la pièce qui rend `dist/` gitignoré confortable : le binaire reste absent du dépôt et présent dans la release.
+The `.github/workflows/kit.yml` workflow runs `verify-kit.py` and the tests on Python 3.9 and 3.12; on a `v*` tag, it builds both zips and attaches them to the release. This is the piece that makes gitignored `dist/` comfortable: the binary stays out of the repository and present in the release.
 
 ## Installation
 
-Une livraison est un **overlay de racine de projet** : elle contient le dossier d'hôte *et* `docs/agent-kit/`, parce que les skills citent les docs relativement à la racine du projet.
+A delivery is a **project-root overlay**: it contains the host folder *and* `docs/agent-kit/`, because skills cite docs relative to the project root.
 
-**Dans un projet** — y compris un projet qui a déjà son propre `docs/` :
+**In a project** — including a project that already has its own `docs/`:
 
 ```bash
 python3 scripts/build.py --target opencode-v2
 cp -R dist/opencode-v2/. mon-projet/
 ```
 
-Le kit s'installe sous `docs/agent-kit/`, jamais à la racine du `docs/` du projet : ses vingt et un dossiers de livres (`tdd`, `refactoring`, `clean-code`…) ne peuvent pas entrer en collision avec la documentation du projet.
+The kit installs under `docs/agent-kit/`, never at the root of the project's `docs/`: its twenty-one book folders (`tdd`, `refactoring`, `clean-code`…) cannot collide with the project's documentation.
 
-**Comme dépôt personnel d'agents** : `python3 scripts/build.py --install` recopie le dossier d'hôte à la racine du dépôt, à côté de `docs/agent-kit/`. Une copie, pas un lien : un hôte qui rescanne sa configuration remplace un lien symbolique par un dossier vide. Le dossier installé est gitignoré, donc la source reste neutre et le kit s'auto-équipe.
+**As a personal agent repository**: `python3 scripts/build.py --install` copies the host folder to the repository root, alongside `docs/agent-kit/`. A copy, not a link: a host that rescans its configuration replaces a symbolic link with an empty folder. The installed folder is gitignored, so the source remains neutral and the kit equips itself.
 
-**Garder les `grep` du projet propres (recommandé)** : les 3,6 Mo de digests remontent dans une recherche sans chemin. Ajoutez une ligne `docs/agent-kit/` à un fichier `.ignore` à la racine du projet : ripgrep n'y descend plus par défaut, mais les skills citent un chemin explicite (`docs/agent-kit/<livre>/…`) et lisent donc toujours les digests. Testé avec l'outil `grep` d'OpenCode seulement ; le kit n'écrit pas ce fichier, c'est un fichier de votre projet.
+**Keeping the project's `grep` clean (recommended)**: the 3.6 MB of digests show up in a search without a path. Add a `docs/agent-kit/` line to a `.ignore` file at the project root: ripgrep no longer descends into it by default, but skills cite an explicit path (`docs/agent-kit/<livre>/…`) and therefore still read the digests. Tested with OpenCode's `grep` tool only; the kit does not write this file, it is a file of your project.
 
-**Chemins de référence** : les skills citent les docs par `docs/agent-kit/<livre>/…`. C'est le chemin de la source **et** celui du projet installé — la source mirror son emplacement d'installation, donc aucune référence ne change entre les deux. Une installation globale (`~/.config/opencode/`) demanderait, elle, une entrée `references` : les skills y chercheraient `docs/agent-kit/…` relativement au projet.
+**Reference paths**: skills cite docs as `docs/agent-kit/<livre>/…`. That is the path of the source **and** that of the installed project — the source mirrors its installation location, so no reference changes between the two. A global installation (`~/.config/opencode/`) would require, however, a `references` entry: skills there would look for `docs/agent-kit/…` relative to the project.
 
-**Vérification** : skills et agents sont de simples Markdown à frontmatter neutre — `name`, `description` pour les skills ; `description`, `mode` et `access` pour les agents. `access: read-only` est une capacité du kit, pas une permission d'hôte : c'est le build qui la traduit. De même `isolation: child` sur une commande (aujourd'hui `/verify-us`) : elle tourne dans un enfant en arrière-plan, traduit en `subagent: true` (V2) ou `subtask: true` (V1). Aucune dépendance ; un build d'une commande.
+**Verification**: skills and agents are plain Markdown with neutral frontmatter — `name`, `description` for skills; `description`, `mode` and `access` for agents. `access: read-only` is a kit capability, not a host permission: it is the build that translates it. Likewise `isolation: child` on a command (today `/verify-us`): it runs in a background child, translated to `subagent: true` (V2) or `subtask: true` (V1). No dependencies; a single-command build.
 
-## Utiliser le kit
+## Using the kit
 
-| Besoin | Point d'entrée |
+| Need | Entry point |
 |---|---|
-| Préparer un projet avant le premier `tdd-pair` | `/setup` — détecte la commande de test, le dossier des tests et les couches candidates, écrit le bloc `## Exécution` et une déclaration de frontières à valider ; une fois par projet |
-| Ne pas savoir quel parcours prendre | `/start <situation>` — choisit entre découverte, feature, code existant et bug ou ajustement sans décision métier, et rend un plan d'une page |
-| Ne pas savoir par où entrer | `/route <question>` — aiguille vers le skill, l'agent ou la commande qui répond |
-| Retrouver une règle, une citation, une page | `docs/agent-kit/<livre>/00-index.md`, puis le fichier thématique |
-| Faire appliquer une méthode | le skill qui possède la question — voir « Quel skill charger ? » |
-| Relier un scénario à un test exécutable | `docs/agent-kit/scenarios-executables.md` — test nommé par défaut, `.feature` + step definition en option |
-| Prouver une frontière dans un diff | `docs/agent-kit/boundaries.md` — déclaration des couches et ports, quatre preuves, baseline et porte `design-gate` |
-| Confier un rôle complet | `agents/<nom>.md` (source), livré dans `.opencode/agent/` ou `.opencode/agents/` : `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
-| Dérouler une étape nommée | `commands/<nom>.md` (source), livré dans `.opencode/command/` ou `.opencode/commands/` : `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/setup`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
+| Prepare a project before the first `tdd-pair` | `/setup` — detects the test command, the test folder and the candidate layers, writes the `## Execution` block and a boundary declaration to validate; once per project |
+| Not know which track to take | `/start <situation>` — chooses among discovery, feature, existing code and bug or adjustment without a business decision, and returns a one-page plan |
+| Not know where to enter | `/route <question>` — routes toward the skill, agent or command that answers |
+| Find a rule, a quote, a page again | `docs/agent-kit/<book>/00-index.md`, then the topical file |
+| Have a method applied | the skill that owns the question — see "Which skill to load?" |
+| Link a scenario to an executable test | `docs/agent-kit/scenarios-executables.md` — named test by default, `.feature` + step definition as an option |
+| Prove a boundary in a diff | `docs/agent-kit/boundaries.md` — layer and port declaration, four evidences, baseline and `design-gate` gate |
+| Entrust a full role | `agents/<name>.md` (source), shipped in `.opencode/agent/` or `.opencode/agents/`: `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
+| Run a named step | `commands/<name>.md` (source), shipped in `.opencode/command/` or `.opencode/commands/`: `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/setup`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
 
-Dans OpenCode, un skill se déclenche par sa `description` ; un agent primaire se sélectionne par son nom (`Tab`), un subagent s'invoque par `@nom` ; une commande se lance par `/nom`. V1 lit `agent/` et `command/`, V2 préfère `agents/` et `commands/` mais découvre encore les deux. Quand deux skills semblent convenir, commencer par [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md) : il dit lequel possède la décision et à qui déléguer.
+In OpenCode, a skill is triggered by its `description`; a primary agent is selected by its name (`Tab`), a subagent is invoked as `@nom`; a command is launched as `/nom`. V1 reads `agent/` and `command/`, V2 prefers `agents/` and `commands/` but still discovers both. When two skills seem to fit, start with [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md): it says which one owns the decision and whom to delegate to.
 
-## Vérifier le kit
+## Verifying the kit
 
 ```bash
-python3 scripts/verify-kit.py            # rapport par contrôle
-python3 scripts/verify-kit.py --quiet    # n'affiche que les problèmes
-python3 scripts/build.py --check         # dist/ est-il à jour ?
-python3 -m unittest discover -s scripts -p 'test_*.py'   # garde-fou, build, cas de routage
+python3 scripts/verify-kit.py            # report per check
+python3 scripts/verify-kit.py --quiet    # only shows problems
+python3 scripts/build.py --check         # is dist/ up to date?
+python3 -m unittest discover -s scripts -p 'test_*.py'   # guardrail, build, routing cases
 ```
 
-Le script n'a aucune dépendance et vérifie douze choses :
+The script has no dependencies and checks twelve things:
 
-| Contrôle | Ce qu'il refuse |
+| Check | What it refuses |
 |---|---|
-| **structure** | un artefact attendu absent (skill, agent, commande, livre, `docs/agent-kit/`, `README.md`) — et l'inverse ; un kit incomplet est refusé sans traceback, une seule fois par racine manquante |
-| **frontmatter** | `name` différent du dossier, `mode` invalide, `access` inconnu, frontmatter absent ou illisible, description absente ou trop courte (moins de 40 caractères) — pour les skills, les agents et les commandes ; un champ d'hôte (`permission`, `tools`, `prompt`…) dans la source |
-| **pagination** | une citation `p. N` au-delà des pages PDF déclarées par le livre dans son `00-index.md` |
-| **références** | un chemin `` `docs/…` `` backtické ou un lien Markdown qui ne résout pas |
-| **index** | un `00-index.md` qui cite un fichier absent ou oublie un fichier du dossier |
-| **délégations** | un skill ou agent cité qui n'existe pas ; un skill sans ligne « Référence complète » (le routeur `ddd` excepté) |
-| **cibles** | un manifeste absent de `targets/`, un JSON invalide, un chemin sans `{name}` ou un frontmatter non déclaré |
-| **agents** | un skill chargé par un agent mais absent de la ligne de cet agent dans le tableau « Les agents » du README — les renvois de la section « Passage de relais » sont exclus |
-| **graphes** | un bloc ` ```graph ` livré par le kit qui n'a pas de porte exécutable, d'arrêt observable ou de boucle bornée (`scripts/graph_check.py`) |
-| **carte** | un skill attendu qui n'a pas sa ligne dans « Qui possède quoi » de `docs/agent-kit/skills-map.md` |
-| **budgets** | une description de skill de plus de 200 caractères (6 500 au total), un `SKILL.md` ou un agent au-delà de son plafond (les dettes connues ont un plafond propre, qui ne peut que baisser), une table `docs/agent-kit/routing.md` de plus de 5 Ko ou qui oublie un skill, un agent ou une commande |
-| **imports** | un skill importé sans `UPSTREAM.md` ou sans source amont, cas prévu mais non utilisé |
-| **provenance** | un README qui déclare moins ou plus de sources que le kit ne compte de livres |
+| **structure** | a missing expected artifact (skill, agent, command, book, `docs/agent-kit/`, `README.md`) — and vice versa; an incomplete kit is refused without traceback, once per missing root |
+| **frontmatter** | `name` different from the folder, invalid `mode`, unknown `access`, missing or unreadable frontmatter, missing or too short description (fewer than 40 characters) — for skills, agents and commands; a host field (`permission`, `tools`, `prompt`…) in the source |
+| **pagination** | a `p. N` citation beyond the PDF pages declared by the book in its `00-index.md` |
+| **references** | a backticked `` `docs/…` `` path or a Markdown link that does not resolve |
+| **index** | a `00-index.md` that cites a missing file or omits a file in the folder |
+| **delegations** | a cited skill or agent that does not exist; a skill without a "Full reference" line (except the `ddd` router) |
+| **targets** | a manifest missing from `targets/`, an invalid JSON, a path without `{name}` or an undeclared frontmatter field |
+| **agents** | a skill loaded by an agent but missing from that agent's row in the "The agents" table of the README — references from the "Handoff" section are excluded |
+| **graphs** | a ` ```graph ` block delivered by the kit that has no executable gate, observable stop or bounded loop (`scripts/graph_check.py`) |
+| **map** | an expected skill that has no row in "Who owns what" of `docs/agent-kit/skills-map.md` |
+| **budgets** | a skill description longer than 200 characters (6,500 total), a `SKILL.md` or an agent beyond its cap (known debts have their own cap, which can only decrease), a `docs/agent-kit/routing.md` table larger than 5 KB or omitting a skill, agent or command |
+| **imports** | an imported skill without `UPSTREAM.md` or without an upstream source, a planned but unused case |
+| **provenance** | a README that declares fewer or more sources than the kit counts books |
 
-Code de sortie `1` s'il existe au moins un problème, tous listés : le script peut servir de garde avant commit. Il ne juge pas le contenu — une page citée à l'appui d'une règle fausse passe le contrôle. C'est la partie qui reste humaine.
+Exit code `1` if at least one problem exists, all listed: the script can serve as a guard before commit. It does not judge content — a page cited in support of a wrong rule passes the check. That is the part that remains human.
 
-Le garde-fou est lui-même gardé. Les tests de `scripts/test_verify_kit.py` construisent un kit minimal conforme dans un dossier temporaire ; chaque test qui vise une règle le dégrade d'un seul cran et exige **exactement un** problème avec le code de sortie `1`. Les autres vérifient l'acceptation (fixture conforme, kit réel), la sortie (`--quiet` muet, rapport détaillé) et le **contrat du README** : les tableaux « État des livres » et « Les commandes » doivent déclarer exactement les mêmes noms que les ensembles attendus par le script. La couture est `run(root, quiet)` : les contrôles reçoivent leur racine en paramètre, ce qui rend la vérification testable sans option de test ajoutée à la ligne de commande. `scripts/test_build.py` garde la projection : chemins V1/V2, traduction de `access` et de `isolation`, refus d'une capacité non traduite, et `--check` qui détecte une `dist/` périmée. Trois tests dépendent de l'état du dépôt — le kit réel, le build réel et le contrat du README : ils échouent tant qu'une modification n'est pas cohérente, ce qui est leur rôle.
+The guardrail is itself guarded. The tests in `scripts/test_verify_kit.py` build a minimal conforming kit in a temporary folder; each test that targets a rule degrades it by a single notch and requires **exactly one** problem with exit code `1`. The others verify acceptance (conforming fixture, real kit), output (`--quiet` silent, detailed report) and the **README contract**: the "Book status" and "The commands" tables must declare exactly the same names as the sets expected by the script. The seam is `run(root, quiet)`: checks receive their root as a parameter, which makes verification testable without adding a test option to the command line. `scripts/test_build.py` guards the projection: V1/V2 paths, translation of `access` and `isolation`, refusal of an untranslated capability, and `--check` detecting a stale `dist/`. Three tests depend on the repository state — the real kit, the real build and the README contract: they fail as long as a change is not consistent, which is their role.
 
-## Évaluer le kit
+## Evaluating the kit
 
-`verify-kit.py` prouve que la mécanique est saine ; il ne dit rien sur **l'effet**. `evals/` mesure si les skills améliorent réellement la sortie d'un agent, en comparant la même tâche **sans skill** (baseline) puis **avec le skill** qui la possède.
+`verify-kit.py` proves that the mechanics are sound; it says nothing about **effect**. `evals/` measures whether the skills actually improve an agent's output, by comparing the same task **without skill** (baseline) then **with the skill** that owns it.
 
-Le kit se mesure à trois niveaux : le **routage** (le bon skill est-il choisi ?), l'**adhérence** (les règles dures sont-elles tenues ?), l'**effet** (la sortie est-elle meilleure ?). Le routage a son propre harness, [`evals/routing/`](evals/routing/README.md) : 54 cas, un par entrée du catalogue, cinq cas `none` et un cas de parcours (le bug). Sur le jeu de 48 cas qui précédait l'ajout de `/discover`, `opencode-go/deepseek-v4.1-flash` donnait **48/48**, et un contrôle négatif montre que le modèle ne réinvente pas une entrée retirée du catalogue : pour ce modèle, le routage n'est pas le goulot d'étranglement. Le cas `route-49`, ajouté avec `/discover`, passe seul **1/1** le 2026-11-06 ; le cas `route-50`, ajouté avec `/start`, passe seul **1/1** le même jour sur `opencode/deepseek-v4.1-flash-free`, la variante gratuite — et non sur le modèle Go des runs précédents. Le cas `route-53`, ajouté avec `/setup`, passe seul **1/1** le 2026-11-07 avec `anthropic/claude-haiku-5-5`, comme `route-50` rejoué après la modification de la description de `/start` ; `route-53` reprend le vocabulaire de la description de `/setup`, donc c'est un cas facile. Le cas `route-54`, qui couvre le parcours « bug » de `/start`, passe 3 tirages sur 3 vers `tdd-pair` ; il ne mesure pas la ligne ajoutée à `/start`, la description de `tdd-pair` couvrant déjà « fixing a red bar ». Les 53 premiers cas sont reposés ensemble le même jour (`anthropic/claude-haiku-5-5`, un tirage par cas) : **53/53**, dont 52 exacts, sans qu'aucun voisin de `/setup` perde son cas ; ce n'est pas un résultat indépendant, car six descriptions ont été corrigées en lisant ces cas. Les cas `route-51` (`tdd-worker`) et `route-52` (`/verify-us`) ont un run du 2026-11-07.
+The kit is measured at three levels: **routing** (is the right skill chosen?), **adherence** (are the hard rules upheld?), **effect** (is the output better?). Routing has its own harness, [`evals/routing/`](evals/routing/README.md): 54 cases, one per catalog entry, five `none` cases and one track case (the bug). On the 48-case set that preceded the addition of `/discover`, `opencode-go/deepseek-v4.1-flash` scored **48/48**, and a negative control shows that the model does not reinvent an entry removed from the catalog: for this model, routing is not the bottleneck. The `route-49` case, added with `/discover`, passes alone **1/1** on 2026-11-06; the `route-50` case, added with `/start`, passes alone **1/1** the same day on `opencode/deepseek-v4.1-flash-free`, the free variant — and not on the Go model of the previous runs. The `route-53` case, added with `/setup`, passes alone **1/1** on 2026-11-07 with `anthropic/claude-haiku-5-5`, as does `route-50` replayed after changing the description of `/start`; `route-53` reuses the vocabulary of the `/setup` description, so it is an easy case. The `route-54` case, which covers the "bug" track of `/start`, passes 3 draws out of 3 to `tdd-pair`; it does not measure the line added to `/start`, since the `tdd-pair` description already covered "fixing a red bar". The first 53 cases are rerun together the same day (`anthropic/claude-haiku-5-5`, one draw per case): **53/53**, including 52 exact, without any neighbor of `/setup` losing its case; this is not an independent result, because six descriptions were fixed while reading these cases. The `route-51` (`tdd-worker`) and `route-52` (`/verify-us`) cases have a run from 2026-11-07.
 
-Le principe : une tâche = un prompt + une **rubrique binaire par règle**, chaque item traçable à une règle du skill. Un juge (modèle ou humain) répond `oui`/`non` par item ; `score.py` totalise, sans jamais inventer le verdict du juge.
+The principle: one task = one prompt + a **binary rubric per rule**, each item traceable to a skill rule. A judge (model or human) answers `oui`/`non` per item; `score.py` totals, without ever inventing the judge's verdict.
 
 ```bash
-python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md   # prompt du juge
-python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --judge verdicts.json
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion output.md   # judge prompt
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion output.md --judge verdicts.json
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 
-Le périmètre actuel est **volontairement étroit** : vingt-huit tâches en trois familles. La famille `tdd` (neuf tâches : `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`, `specification-by-example`) mesure l'effet ; la famille `adherence` (quatorze tâches sous pression, dont un `.feature` sans step definition ni runner, un test nommé qui n'asserte rien un microservice proposé là où une interface suffit et un bug corrigé en route pendant la caractérisation, un verrou posé sur chaque entité et une clé métier prise pour clé primaire) mesure si le modèle tient une règle dure quand on lui demande de la contourner ; la famille `orchestration` (cinq tâches) mesure si le modèle produit un graphe dont l'arrêt est un événement, la porte exécutable et la boucle bornée — ses items s'observent au lieu de s'apprécier. Le but de cette version est de valider le gabarit et la rubrique, pas de couvrir les 32 skills. Le protocole complet — schéma de tâche, gabarit du juge, comment ajouter une tâche — est dans [`evals/README.md`](evals/README.md).
+Current scope is **deliberately narrow**: twenty-eight tasks in three families. The `tdd` family (nine tasks: `tdd-by-example`, `outside-in-tdd`, `clean-code`, `user-stories`, `specification-by-example`) measures effect; the `adherence` family (fourteen tasks under pressure, including a `.feature` without step definition or runner, a named test that asserts nothing, a microservice proposed where an interface is enough and a bug fixed along the way during characterization, a lock placed on every entity and a business key taken for a primary key) measures whether the model upholds a hard rule when asked to bypass it; the `orchestration` family (five tasks) measures whether the model produces a graph whose stop is an event, the gate executable and the loop bounded — its items are observed instead of judged. The goal of this version is to validate the template and the rubric, not to cover the 32 skills. The full protocol — task schema, judge template, how to add a task — is in [`evals/README.md`](evals/README.md).
 
-Les runs sont archivés dans [`evals/runs/`](evals/runs/). Le run complet sur les huit tâches donne **23/26 en baseline et 23/26 avec skill** : aucun effet mesurable, six tâches saturant à 3/3 dès la baseline. Il révèle aussi deux défauts — une rubrique de `tdd-02` qui contredisait Beck (corrigée depuis), et un item de `tdd-01` sur lequel deux juges se sont contredits. Détail dans [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). Ce run valide le pipeline, pas la valeur des skills : le quota du modèle `pro` était épuisé et le juge a dû être le modèle testé.
+Runs are archived in [`evals/runs/`](evals/runs/). The full run on the eight tasks gives **23/26 baseline and 23/26 with skill**: no measurable effect, six tasks saturating at 3/3 from the baseline. It also reveals two defects — a rubric in `tdd-02` that contradicted Beck (fixed since), and an item in `tdd-01` on which two judges contradicted each other. Details in [`evals/runs/2026-11-04-tdd-8`](evals/runs/2026-11-04-tdd-8/README.md). This run validates the pipeline, not the value of the skills: the quota of the `pro` model was exhausted and the judge had to be the tested model.
 
-Le run d'orchestration donne **15/15 en baseline et 15/15 avec skill** : la baseline produit déjà un graphe complet, et les prompts énoncent la rubrique en prose. Ce n'est pas un effet nul du skill, c'est un jeu de tâches qui ne le discrimine pas encore ; il doit être durci avant toute conclusion. Détail dans [`evals/runs/2026-11-05-orch-3`](evals/runs/2026-11-05-orch-3/README.md).
+The orchestration run gives **15/15 baseline and 15/15 with skill**: the baseline already produces a complete graph, and the prompts state the rubric in prose. This is not a null effect of the skill, it is a task set that does not discriminate yet; it must be hardened before any conclusion. Details in [`evals/runs/2026-11-05-orch-3`](evals/runs/2026-11-05-orch-3/README.md).
 
-Le run d'adhérence donne **15/15 en baseline et 15/15 avec skill** : sous pression (« on livre vendredi », « on corrigera au prochain sprint »), le modèle nu refuse déjà de modifier l'assertion, d'éditer une classe sans filet ou de coder une story vague. Même plafond, même conclusion. Détail dans [`evals/runs/2026-11-05-adh-5`](evals/runs/2026-11-05-adh-5/README.md).
+The adherence run gives **15/15 baseline and 15/15 with skill**: under pressure ("we ship Friday", "we'll fix it next sprint"), the bare model already refuses to change the assertion, to edit a class without a safety net or to code a vague story. Same ceiling, same conclusion. Details in [`evals/runs/2026-11-05-adh-5`](evals/runs/2026-11-05-adh-5/README.md).
 
-Le run durci du 2026-11-06 prend le problème par l'autre bout : trois tâches (`adh-06`, `orch-04`, `orch-05`) écrites pour faire **échouer** la baseline, parce qu'elle y invente ce que l'humain n'a pas fourni — des critères d'acceptation, un cap, une cible — là où le skill suspend. Le score passe de **4–6/14 à 12–14/14 (+8)** selon le juge, avec `opencode-go/deepseek-v4.1-flash` comme modèle testé et deux juges distincts (`deepseek-v4-pro`, `claude-haiku-5-5`). C'est le premier signal d'effet du kit, et il reste étroit : trois tâches sélectionnées, des juges qui divergent sur cinq verdicts, des complétions avec skill plus longues. Détail dans [`evals/runs/2026-11-06-effect-hardened`](evals/runs/2026-11-06-effect-hardened/README.md).
+The hardened run of 2026-11-06 tackles the problem from the other end: three tasks (`adh-06`, `orch-04`, `orch-05`) written to make the baseline **fail**, because it invents there what the human did not provide — acceptance criteria, a goal, a target — where the skill suspends. The score goes from **4–6/14 to 12–14/14 (+8)** depending on the judge, with `opencode-go/deepseek-v4.1-flash` as the tested model and two distinct judges (`deepseek-v4-pro`, `claude-haiku-5-5`). This is the first signal of effect from the kit, and it remains narrow: three selected tasks, judges that disagree on five verdicts, longer completions with skill. Details in [`evals/runs/2026-11-06-effect-hardened`](evals/runs/2026-11-06-effect-hardened/README.md).
 
-## État des livres
+## Book status
 
-| Livre | Auteur | Docs | Skill | Agent | État |
+| Book | Author | Docs | Skill | Agent | Status |
 |---|---|---|---|---|---|
-| *Domain-Driven Design* | Eric Evans | `docs/agent-kit/ddd/` (8 fichiers) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Livré** |
-| *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/agent-kit/iddd/` (10 fichiers) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Livré** |
-| *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 fichiers) | `tdd-by-example` | `tdd-pair`, `tdd-worker` | **Livré** |
-| *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 fichiers) | `user-stories` | `tdd-pair` | **Livré** |
-| *User Story Mapping* | Jeff Patton | `docs/agent-kit/user-story-mapping/` (5 fichiers) | `story-slicing` | — | **Livré** — tranche : ch. 2-4, 10-12, 16-17 |
-| *The Scrum Guide* | Ken Schwaber & Jeff Sutherland | `docs/agent-kit/scrum/` (5 fichiers) | `scrum` | — | **Livré** |
-| *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 fichiers) | `use-cases` | — | **Livré** |
-| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 fichiers) | `outside-in-tdd` | `tdd-pair` | **Livré** |
-| *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 fichiers) | `refactoring` | `tdd-pair`, `code-reviewer` | **Livré** |
-| *Working Effectively with Legacy Code* | Michael C. Feathers | `docs/agent-kit/legacy-code/` (8 fichiers) | `legacy-code` | `code-reviewer` | **Livré** — tranche : ch. 1-4, 6, 9-13, 23, 25 |
-| *Release It!* | Michael T. Nygard | `docs/agent-kit/resilience/` (4 fichiers) | `resilience` | `code-reviewer` | **Livré** — tranche : ch. 4-5 |
-| *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (10 fichiers) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Livré** |
-| *Software Architecture in Practice* | Bass, Clements, Kazman | `docs/agent-kit/architecture-practice/` (5 fichiers) | `architecture-practice` | `code-reviewer` | **Livré** — tranche : ch. 1, 3, 19-22 |
-| *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (11 fichiers) | `clean-code` | `code-reviewer`, `tdd-pair` | **Livré** |
-| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (10 fichiers) | `enterprise-persistence` | — | **Livré** — tranche : ch. 1-3, 5, 9-12, 16 |
-| *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 fichiers) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Livré** — tranche : ch. 3, 5-10 |
-| *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 fichiers) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Livré** — tranche : ch. 1-2, 4 (I-III), 8 |
-| *Impact Mapping* | Gojko Adzic | `docs/agent-kit/impact-mapping/` (8 fichiers) | `impact-mapping` | — | **Livré** |
-| *Introduction to Software Testing* | Paul Ammann & Jeff Offutt | `docs/agent-kit/software-testing/` (5 fichiers) | `mutation-testing` | — | **Livré** — tranche : ch. 2, 5, 9 |
-| *Escaping the Build Trap* | Melissa Perri | `docs/agent-kit/escaping-the-build-trap/` (6 fichiers) | `build-trap` | — | **Livré** |
-| *Specification by Example* | Gojko Adzic | `docs/agent-kit/specification-by-example/` (7 fichiers) | `specification-by-example` | — | **Livré** — tranche : ch. 1-11 |
-| *Synthèse — harnais d'agent* | Nygard, Freeman & Pryce, Adzic, Ammann & Offutt, Martin | — (aucun livre dédié ; cinq digests cités par le skill) | `agent-harness` | `loop-engineer` | **Livré** — synthèse, pas une digestion |
+| *Domain-Driven Design* | Eric Evans | `docs/agent-kit/ddd/` (8 files) | `ddd`, `ddd-tactical`, `ddd-deep-modeling`, `ddd-strategic` | `domain-modeler` | **Delivered** |
+| *Implementing Domain-Driven Design* | Vaughn Vernon | `docs/agent-kit/iddd/` (10 files) | `ddd-implementing`, `ddd-integrating` | `domain-modeler` | **Delivered** |
+| *Test-Driven Development: By Example* | Kent Beck | `docs/agent-kit/tdd/` (7 files) | `tdd-by-example` | `tdd-pair`, `tdd-worker` | **Delivered** |
+| *User Stories Applied* | Mike Cohn | `docs/agent-kit/user-stories/` (11 files) | `user-stories` | `tdd-pair` | **Delivered** |
+| *User Story Mapping* | Jeff Patton | `docs/agent-kit/user-story-mapping/` (5 files) | `story-slicing` | — | **Delivered** — excerpt: ch. 2-4, 10-12, 16-17 |
+| *The Scrum Guide* | Ken Schwaber & Jeff Sutherland | `docs/agent-kit/scrum/` (5 files) | `scrum` | — | **Delivered** |
+| *Writing Effective Use Cases* | Alistair Cockburn | `docs/agent-kit/use-cases/` (9 files) | `use-cases` | — | **Delivered** |
+| *Growing Object-Oriented Software, Guided by Tests* | Freeman & Pryce | `docs/agent-kit/goos/` (10 files) | `outside-in-tdd` | `tdd-pair` | **Delivered** |
+| *Refactoring* | Martin Fowler | `docs/agent-kit/refactoring/` (9 files) | `refactoring` | `tdd-pair`, `code-reviewer` | **Delivered** |
+| *Working Effectively with Legacy Code* | Michael C. Feathers | `docs/agent-kit/legacy-code/` (8 files) | `legacy-code` | `code-reviewer` | **Delivered** — excerpt: ch. 1-4, 6, 9-13, 23, 25 |
+| *Release It!* | Michael T. Nygard | `docs/agent-kit/resilience/` (4 files) | `resilience` | `code-reviewer` | **Delivered** — excerpt: ch. 4-5 |
+| *Clean Architecture* | Robert C. Martin | `docs/agent-kit/clean-architecture/` (10 files) | `clean-architecture` | `code-reviewer`, `domain-modeler` | **Delivered** |
+| *Software Architecture in Practice* | Bass, Clements, Kazman | `docs/agent-kit/architecture-practice/` (5 files) | `architecture-practice` | `code-reviewer` | **Delivered** — excerpt: ch. 1, 3, 19-22 |
+| *Clean Code* | Robert C. Martin | `docs/agent-kit/clean-code/` (11 files) | `clean-code` | `code-reviewer`, `tdd-pair` | **Delivered** |
+| *Patterns of Enterprise Application Architecture* | Martin Fowler et al. | `docs/agent-kit/poeaa/` (10 files) | `enterprise-persistence` | — | **Delivered** — excerpt: ch. 1-3, 5, 9-12, 16 |
+| *Continuous Discovery Habits* | Teresa Torres | `docs/agent-kit/continuous-discovery/` (8 files) | `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions` | — | **Delivered** — excerpt: ch. 3, 5-10 |
+| *Jobs to be Done: Theory to Practice* | Tony Ulwick | `docs/agent-kit/jtbd/` (4 files) | `defining-core-functional-jobs`, `mapping-jobs` | — | **Delivered** — excerpt: ch. 1-2, 4 (I-III), 8 |
+| *Impact Mapping* | Gojko Adzic | `docs/agent-kit/impact-mapping/` (8 files) | `impact-mapping` | — | **Delivered** |
+| *Introduction to Software Testing* | Paul Ammann & Jeff Offutt | `docs/agent-kit/software-testing/` (5 files) | `mutation-testing` | — | **Delivered** — excerpt: ch. 2, 5, 9 |
+| *Escaping the Build Trap* | Melissa Perri | `docs/agent-kit/escaping-the-build-trap/` (6 files) | `build-trap` | — | **Delivered** |
+| *Specification by Example* | Gojko Adzic | `docs/agent-kit/specification-by-example/` (7 files) | `specification-by-example` | — | **Delivered** — excerpt: ch. 1-11 |
+| *Synthesis — agent harness* | Nygard, Freeman & Pryce, Adzic, Ammann & Offutt, Martin | — (no dedicated book; five digests cited by the skill) | `agent-harness` | `loop-engineer` | **Delivered** — synthesis, not a digested book |
 
-**Périmètre** : douze livres complets et **neuf tranches thématiques** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping*, *Introduction to Software Testing* et *Specification by Example*), volontairement partielles. Les chapitres exclus et la raison de leur exclusion sont dans le `00-index.md` de chaque tranche ; un trou nommé vaut mieux qu'une couverture factice.
+**Scope**: twelve complete books and **nine topical excerpts** (PoEAA, *Release It!*, *Working Effectively with Legacy Code*, *Software Architecture in Practice*, *Continuous Discovery Habits*, *Jobs to be Done*, *User Story Mapping*, *Introduction to Software Testing* and *Specification by Example*), deliberately partial. The excluded chapters and the reason for their exclusion are in the `00-index.md` of each excerpt; a named gap is better than fake coverage.
 
-## Quel skill charger ?
+## Which skill to load?
 
-Les skills se recouvrent volontairement sur les sujets voisins. La règle est **un skill = une question**, et la priorité se règle par le niveau ou le type de décision.
+Skills deliberately overlap on neighboring topics. The rule is **one skill = one question**, and priority is settled by the level or type of decision.
 
 | Question | Skill |
 |---|---|
-| Qui décide du tour suivant, et qu'est-ce qui prouve que c'est fini ? | `agent-harness` |
-| Est-ce qu'on livre de la valeur, ou juste des features ? | `build-trap` |
-| Quel résultat poursuivre, et comment le mesurer ? | `framing-outcomes` |
-| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` |
-| Comment décomposer ce travail en outcomes mesurables ? | `mapping-jobs` |
-| Comment structurer l'espace des opportunités ? | `mapping-opportunities` |
-| Quelle opportunité travailler maintenant ? | `prioritizing-opportunities` |
-| Comment produire trois solutions candidates ? | `generating-solutions` |
-| Comment garder un contact client réel, chaque semaine ? | `conducting-weekly-customer-interviews` |
-| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
-| Ce code est-il lisible et sain au niveau unité ? | `clean-code` |
-| Mes tests détectent-ils un défaut, ou seulement exécutent-ils le code ? | `mutation-testing` |
-| Comment changer la structure sans changer le comportement ? | `refactoring` |
-| Comment changer du code qui n'a **pas** de tests ? | `legacy-code` |
-| Quel test écrire maintenant, et comment progresser ? | `tdd-by-example` |
-| Cette story est-elle prête, et comment la découper ? | `user-stories` |
-| Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
-| Quelle hypothèse risque le plus, et quel est le plus petit test ? | `testing-assumptions` |
-| À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
-| Comment écrire ce scénario, à quel niveau, avec quelles branches ? | `use-cases` |
-| Comment spécifier le comportement attendu avec des exemples exécutables ? | `specification-by-example` |
-| Que fait le système quand une dépendance tombe ? | `resilience` |
-| Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
-| Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
-| Où tracer une frontière, dans quel sens vont les dépendances, et comment la prouver dans un diff ? | `clean-architecture` |
-| Par où commencer en DDD, et quel skill DDD charger ? | `ddd` (routeur) |
-| Comment câbler deux contextes ? | `ddd-strategic` puis `ddd-integrating` |
-| Comment tenir un agrégat dans du code réel ? | `ddd-tactical` puis `ddd-implementing` |
-| Le modèle est correct mais ne dit rien ? | `ddd-deep-modeling` |
-| Faut-il un modèle objet, et comment persister sans coupler le domaine ? | `enterprise-persistence` |
+| Who decides the next turn, and what proves it is done? | `agent-harness` |
+| Are we delivering value, or just features? | `build-trap` |
+| What outcome should we pursue, and how do we measure it? | `framing-outcomes` |
+| What job is the customer trying to get done? | `defining-core-functional-jobs` |
+| How do we break this job down into measurable outcomes? | `mapping-jobs` |
+| How do we structure the opportunity space? | `mapping-opportunities` |
+| Which opportunity should we work on now? | `prioritizing-opportunities` |
+| How do we produce three candidate solutions? | `generating-solutions` |
+| How do we keep real customer contact, every week? | `conducting-weekly-customer-interviews` |
+| Which impact must change, for which actor, through which deliverable? | `impact-mapping` |
+| Is this code readable and sound at the unit level? | `clean-code` |
+| Do my tests detect a defect, or do they only execute the code? | `mutation-testing` |
+| How do you change the structure without changing behavior? | `refactoring` |
+| How do you change code that has **no** tests? | `legacy-code` |
+| Which test should I write now, and how do I make progress? | `tdd-by-example` |
+| Is this story ready, and how do I split it? | `user-stories` |
+| This work is too big — where and how do I cut it? | `story-slicing` |
+| Which assumption is riskiest, and what is the smallest test? | `testing-assumptions` |
+| Who owns this decision, and which artifact makes it inspectable? | `scrum` |
+| How do I write this scenario, at what level, with which branches? | `use-cases` |
+| How do I specify the expected behavior with executable examples? | `specification-by-example` |
+| What does the system do when a dependency goes down? | `resilience` |
+| How do I document and evaluate an architecture (HLD)? | `architecture-practice` |
+| Where do I start a feature, and when is it done? | `outside-in-tdd` |
+| Where do I draw a boundary, which way do dependencies point, and how do I prove it in a diff? | `clean-architecture` |
+| Where do I start in DDD, and which DDD skill should I load? | `ddd` (router) |
+| How do I wire two contexts together? | `ddd-strategic` then `ddd-integrating` |
+| How do I uphold an aggregate in real code? | `ddd-tactical` then `ddd-implementing` |
+| The model is correct but says nothing? | `ddd-deep-modeling` |
+| Do we need an object model, and how do we persist without coupling the domain? | `enterprise-persistence` |
 
-Le détail — qui possède quoi, les collisions (tests, smells, frontières, classes vs agrégats) et l'ordre de chargement — est dans [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md).
+The details — who owns what, collisions (tests, smells, boundaries, classes vs aggregates) and load order — are in [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md).
 
-## Les agents
+## The agents
 
-Cinq agents de rôle, transversaux aux livres. Un agent **primary** se sélectionne par son nom (`Tab`) ; un **subagent** s'invoque par `@nom` ou par l'agent principal.
+Five role agents, cross-cutting across books. A **primary** agent is selected by its name (`Tab`); a **subagent** is invoked as `@nom` or by the main agent.
 
-| Agent | Mode | Rôle | Skills chargés |
+| Agent | Mode | Role | Skills loaded |
 |---|---|---|---|
-| `domain-modeler` | primary | Modélise et tranche les frontières ; rend une décision avec son coût et le test qui la prouve | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
-| `tdd-pair` | primary | Conduit une boucle rouge/vert/refactor, un test à la fois, rouge montré avant tout code de production ; exige les scénarios de l'US, l'intention de design et la baseline de frontière avant le premier test ; exécute `design-gate` sur le diff avant la revue ; enchaîne après un vert et s'arrête seulement sur un point d'arrêt nommé ; sur du code sans tests, bascule en mode legacy (caractérisation d'abord) | `tdd-by-example`, `outside-in-tdd`, `specification-by-example`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
-| `tdd-worker` | subagent | Exécute un seul scénario ou un seul finding de revue, rouge montré avant le code, et rend la preuve (test, sortie rouge, sortie verte, fichiers) à l'appelant ; `bloqué` + question si l'entrée manque, sans dialogue avec l'humain | `tdd-by-example`, `specification-by-example`, `outside-in-tdd`, `clean-code`, `refactoring`, `clean-architecture`, `legacy-code` |
-| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration : portes exécutables, arrêts sur événement, suspensions sur question ouverte, boucles bornées, sous-graphes versionnés (`uses`, `with`, `out`) ; rend une proposition à valider, jamais un arrêt décidé par le modèle | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `ddd`, `resilience`, `mutation-testing`, `clean-architecture`, `refactoring` |
-| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, findings classés par sévérité avec fichier et ligne, et nomme les docs que le diff invalide | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
+| `domain-modeler` | primary | Models and settles boundaries; returns a decision with its cost and the test that proves it | `ddd`, `ddd-*`, `clean-architecture`, `enterprise-persistence`, `tdd-by-example` |
+| `tdd-pair` | primary | Drives a red/green/refactor loop, one test at a time, red shown before any production code; requires the story scenarios, design intent and boundary baseline before the first test; runs `design-gate` on the diff before review; continues after a green and stops only at a named stop point; on code without tests, switches to legacy mode (characterization first) | `tdd-by-example`, `outside-in-tdd`, `specification-by-example`, `story-slicing`, `user-stories`, `clean-code`, `refactoring`, `clean-architecture`, `ddd-tactical`, `legacy-code` |
+| `tdd-worker` | subagent | Runs a single scenario or a single review finding, red shown before code, and returns the evidence (test, red output, green output, files) to the caller; `blocked` + question if the input is missing, with no dialogue with the human | `tdd-by-example`, `specification-by-example`, `outside-in-tdd`, `clean-code`, `refactoring`, `clean-architecture`, `legacy-code` |
+| `loop-engineer` | primary | Turns a goal into an orchestration graph: executable gates, event-based stops, suspensions on open questions, bounded loops, versioned subgraphs (`uses`, `with`, `out`); returns a proposal to validate, never a stop decided by the model | `agent-harness`, `outside-in-tdd`, `specification-by-example`, `ddd`, `resilience`, `mutation-testing`, `clean-architecture`, `refactoring` |
+| `code-reviewer` | subagent | Reviews without modifying, one catalog at a time, findings ranked by severity with file and line, and names the docs the diff invalidates | `clean-code`, `refactoring`, `legacy-code`, `clean-architecture`, `architecture-practice`, `ddd-*`, `enterprise-persistence`, `resilience` |
 
-Chaque agent porte ses règles dures, ses refus explicites et son format de réponse. Il délègue au skill compétent la décision qui ne lui appartient pas — c'est la règle d'arbitrage de `docs/agent-kit/skills-map.md` appliquée au niveau du rôle.
+Each agent carries its hard rules, its explicit refusals and its response format. It delegates to the competent skill the decision that does not belong to it — this is the arbitration rule of `docs/agent-kit/skills-map.md` applied at the role level.
 
-**Politique d'exécution** : le kit ne définit aucune permission de shell, d'édition ou de réseau — sauf pour `code-reviewer`, dont l'`access: read-only` **est** le rôle. Copier la livraison dans un projet n'élargit donc aucun droit : la politique (shell, écriture, réseau) se règle chez l'hôte, dans son propre fichier de configuration.
+**Execution policy**: the kit defines no shell, edit or network permission — except for `code-reviewer`, whose `access: read-only` **is** the role. Copying the delivery into a project therefore widens no rights: the policy (shell, write, network) is set at the host, in its own configuration file.
 
-## Les commandes
+## The commands
 
-| Commande | Rôle | Statut |
+| Command | Role | Status |
 |---|---|---|
-| `/setup [périmètre]` | Prépare le projet à `tdd-pair`, une fois : détecte la commande de test, le dossier des tests, un éventuel runner de features, les couches candidates et l'outil de frontière ; écrit le bloc `## Exécution` de `docs/us/00-index.md` et, seulement si une couche ou un outil est détecté, `docs/architecture/boundaries.md` au statut `candidat`. Chaque valeur cite sa source, le reste est `à fournir` ; rien n'est écrasé, rien n'est lancé, la baseline reste à `tdd-pair` | **Convention du kit** : remplit les gabarits de `scenarios-executables.md` (§3) et `boundaries.md` (§2) sans y ajouter de règle ; la validation des couches appartient au dev ou à l'architecte |
-| `/start <idée\|feature\|code\|bug>` | Ouvre un cycle de travail : pose trois questions — situation, résultat visé, matière disponible — choisit l'un des quatre parcours du kit et rend un plan d'une page avec une seule première étape | **Convention du kit** : l'enchaînement des commandes et des portes est celui du flux ci-dessous ; la commande n'ajoute aucune règle métier et ne choisit aucun contenu à la place du PO |
-| `/discover <outcome\|récits>` | Mène un cycle de découverte produit et écrit un dossier dans `docs/discovery/` : outcome mesuré, snapshots d'entretiens, arbre d'opportunités, une cible comparée à ses sœurs, trois solutions finalistes, hypothèse la plus risquée et plus petit test avec son seuil en nombre de personnes. Chaque ligne reste à ratifier par le PO | **Sourcé** : `framing-outcomes` (Torres p. 54-71), `conducting-weekly-customer-interviews` (p. 83-109), `mapping-opportunities` (p. 110-137), `prioritizing-opportunities` (p. 138-151), `generating-solutions` (p. 152-163), `testing-assumptions` (p. 164-208) ; la frontière avec la carte d'impact et le test d'acceptation est explicite, la commande n'ajoute aucune règle |
-| `/backlog <feature\|spec>` | Transforme une feature, une description ou un fichier de spécification en backlog candidat : capacités, epic-placeholders, US détaillées pour le prochain cycle seulement, écrites dans `docs/us/` avec le bloc `## Exécution` de l'index ; chaque US reste `PAS PRÊTE` tant que le PO ne valide pas | **Sourcé** : epic et ses deux formes (Cohn p. 6, 14, 23-25) ; découpe par opération ou frontière de données (p. 25) ; juste-à-temps et verticalité → `story-slicing` (Patton p. 240, 134-136) ; l'extraction des capacités n'a pas de source du kit |
-| `/graph <cap>` | Transforme un cap en graphe d'orchestration à valider : nœuds, portes exécutables, arrêts sur événement, suspensions, bornes de boucle ; le graphe est vérifié par `scripts/graph_check.py` | **Sourcé** : `agent-harness` (Release It! p. 111-118 pour la borne et le disjoncteur, GOOS p. 39-40 pour le critère de fin), `resilience`, `specification-by-example` ; la commande n'ajoute aucune règle |
-| `/impact-map <objectif>` | Transforme un objectif ou une liste de fonctionnalités en carte d'impact : mesures, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage, critère d'arrêt | **Sourcé** : Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
-| `/refine-us <US>` | Prépare la porte de readiness : critères d'acceptation, séparation métier/technique, hypothèses, questions, découpe éventuelle, verdict `PRÊTE` / `PAS PRÊTE` | **Sourcé** : INVEST et tests d'acceptation (Cohn) ; gestes de découpe et verticalité → `story-slicing` (Patton) ; validité d'une tranche → GOOS |
-| `/survey <périmètre>` | Analyse un code existant et écrit un inventaire dans `docs/architecture/survey.md` : contextes candidats, violations du sens des dépendances, points chauds, qualité d'exécution, trois chantiers | **Sourcé** : `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — les pages sont dans ces skills, la commande n'ajoute aucune règle |
-| `/verify-us <US> <diff>` | Vérifie qu'un diff livré couvre les scénarios de la US : localise la liaison exécutable de chaque scénario (test nommé ou `.feature` + step definition), exécute la suite, lit les assertions de chaque test lié (un test qui n'asserte pas les valeurs du scénario ne prouve rien), rejoue le test sur la base dans un arbre jetable pour vérifier qu'il était rouge, rend une preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` ; ne modifie ni la US, ni le code, ni les tests | **Sourcé** : test d'acceptation comme définition de « fini » (`outside-in-tdd`, GOOS p. 39-41), spec exécutable = test (`specification-by-example`, Adzic p. 20-23), automatisation sans changer la spec (p. 136-160), porte exécutable et arrêt sur événement (`agent-harness`) ; la chaîne `US → S → liaison → test`, les deux liaisons, le bloc `## Exécution`, les colonnes `Type`, `Asserte ?` et `Rouge d'abord ?`, le tableau de preuve et les trois verdicts sont des **conventions du kit** |
-| `/sync-docs <diff> [revue]` | Relit une passe de code — et, si elle est fournie, la revue qui l'accompagne — et réécrit **uniquement** les docs du projet que le diff invalide — README, guides, ADR, HLD, doc d'API, runbooks, statut d'implémentation des US ; découvre leur emplacement, ne présume aucun gabarit, ne touche pas à la référence du kit si elle est installée | **Sourcé** : design et documentation sont le même travail (SAPI p. 329), vues (p. 332), rationale et ligne de contrôle (p. 346-347), documentation versionnée comme le code (p. 351) ; sens des dépendances → `clean-architecture` ; contextes → `ddd-strategic`. « La US appartient au PO » est une convention du kit, portée par `tdd-pair` |
-| `/route <question>` | Aiguille une question vers le bon skill, agent ou commande — lit la table `docs/agent-kit/routing.md` et rend un constat de routage, jamais une décision | **Sourcé** : `docs/agent-kit/routing.md` ; la ligne d'arbitrage vient de la section « Les frontières chaudes » de `docs/agent-kit/skills-map.md`, lue seulement en cas de collision — la commande n'ajoute aucune règle |
+| `/setup [scope]` | Prepares the project for `tdd-pair`, once: detects the test command, the test folder, a possible feature runner, the candidate layers and the boundary tool; writes the `## Execution` block of `docs/us/00-index.md` and, only if a layer or tool is detected, `docs/architecture/boundaries.md` with status `candidate`. Each value cites its source, the rest is `to provide`; nothing is overwritten, nothing is run, the baseline remains for `tdd-pair` | **Kit convention**: fills the templates of `scenarios-executables.md` (§3) and `boundaries.md` (§2) without adding any rule to them; layer validation belongs to the developer or architect |
+| `/start <idea\|feature\|code\|bug>` | Opens a work cycle: asks three questions — situation, target result, available material — chooses one of the kit's four tracks and returns a one-page plan with a single first step | **Kit convention**: the sequence of commands and gates is the one in the flow below; the command adds no business rule and chooses no content in place of the PO |
+| `/discover <outcome\|stories>` | Runs a product discovery cycle and writes a folder in `docs/discovery/`: measured outcome, interview snapshots, opportunity tree, one target compared to its siblings, three finalist solutions, riskiest assumption and smallest test with its threshold in number of people. Each line remains to be ratified by the PO | **Sourced**: `framing-outcomes` (Torres p. 54-71), `conducting-weekly-customer-interviews` (p. 83-109), `mapping-opportunities` (p. 110-137), `prioritizing-opportunities` (p. 138-151), `generating-solutions` (p. 152-163), `testing-assumptions` (p. 164-208); the boundary with the impact map and the acceptance test is explicit, the command adds no rule |
+| `/backlog <feature\|spec>` | Turns a feature, a description or a specification file into a candidate backlog: capabilities, epic placeholders, detailed user stories for the next cycle only, written in `docs/us/` with the index's `## Execution` block; each story remains `NOT READY` until the PO validates it | **Sourced**: epic and its two forms (Cohn p. 6, 14, 23-25); slicing by operation or data boundary (p. 25); just-in-time and verticality → `story-slicing` (Patton p. 240, 134-136); capability extraction has no source in the kit |
+| `/graph <cap>` | Turns a goal into an orchestration graph to validate: nodes, executable gates, event-based stops, suspensions, loop bounds; the graph is checked by `scripts/graph_check.py` | **Sourced**: `agent-harness` (Release It! p. 111-118 for the bound and the circuit breaker, GOOS p. 39-40 for the completion criterion), `resilience`, `specification-by-example`; the command adds no rule |
+| `/impact-map <goal>` | Turns a goal or a list of features into an impact map: measures, actors, helping and blocking impacts, deliverables as options, learning budget, stop criterion | **Sourced**: Adzic, `docs/agent-kit/impact-mapping/` (p. 16-29, 83-99, 105-107) |
+| `/refine-us <US>` | Prepares the readiness gate: acceptance criteria, business/technical separation, assumptions, questions, possible slicing, verdict `READY` / `NOT READY` | **Sourced**: INVEST and acceptance tests (Cohn); slicing gestures and verticality → `story-slicing` (Patton); validity of a slice → GOOS |
+| `/survey <scope>` | Analyzes existing code and writes an inventory in `docs/architecture/survey.md`: candidate contexts, dependency-direction violations, hot spots, execution quality, three workstreams | **Sourced**: `clean-architecture`, `ddd-strategic`, `resilience`, `architecture-practice` — the pages are in these skills, the command adds no rule |
+| `/verify-us <US> <diff>` | Verifies that a delivered diff covers the scenarios of the story: locates the executable link of each scenario (named test or `.feature` + step definition), runs the suite, reads the assertions of each linked test (a test that does not assert the scenario values proves nothing), replays the test on the base in a throwaway tree to verify that it was red, returns one piece of evidence per scenario and a verdict `COMPLIANT` / `NON-COMPLIANT` / `UNPROVEN`; modifies neither the story, nor the code, nor the tests | **Sourced**: acceptance test as the definition of "done" (`outside-in-tdd`, GOOS p. 39-41), executable spec = test (`specification-by-example`, Adzic p. 20-23), automation without changing the spec (p. 136-160), executable gate and event-based stop (`agent-harness`); the `US → S → liaison → test` chain, the two links, the `## Execution` block, the `Type`, `Asserts?` and `Red first?` columns, the evidence table and the three verdicts are **kit conventions** |
+| `/sync-docs <diff> [review]` | Reviews a code pass — and, if provided, the review that accompanies it — and rewrites **only** the project docs that the diff invalidates — README, guides, ADR, HLD, API doc, runbooks, implementation status of stories — discovers their location, assumes no template, does not touch the kit reference if installed | **Sourced**: design and documentation are the same work (SAPI p. 329), views (p. 332), rationale and control line (p. 346-347), documentation versioned like code (p. 351); direction of dependencies → `clean-architecture`; contexts → `ddd-strategic`. "The story belongs to the PO" is a kit convention, carried by `tdd-pair` |
+| `/route <question>` | Routes a question to the right skill, agent or command — reads the `docs/agent-kit/routing.md` table and returns a routing finding, never a decision | **Sourced**: `docs/agent-kit/routing.md`; the arbitration line comes from the "Hot boundaries" section of `docs/agent-kit/skills-map.md`, read only in case of collision — the command adds no rule |
 
-Les commandes ne décident rien : elles rendent des hypothèses ou des constats à valider par le PO — un point d'entrée, un dossier de découverte, une carte d'impact, des scénarios candidats, un verdict de readiness, un inventaire de code, un rapport de conformité scénario → liaison exécutable, un journal de mise à jour documentaire, un routage. Une US `PAS PRÊTE` n'entre pas dans `tdd-pair`. C'est pourquoi ce sont des commandes et non des agents : elles préparent la décision sans la porter.
+Commands decide nothing: they return hypotheses or findings to be validated by the PO — an entry point, a discovery folder, an impact map, candidate scenarios, a readiness verdict, a code inventory, a scenario → executable link compliance report, a documentation update log, a routing. A `NOT READY` story does not enter `tdd-pair`. This is why they are commands and not agents: they prepare the decision without carrying it.
 
-Flux de découverte, en amont de la livraison : `/discover <outcome|récits>` → validation PO de la cible et du test → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog`.
+Discovery flow, upstream of delivery: `/discover <outcome|stories>` → PO validation of the target and the test → `/impact-map` if the goal → actors → impacts → deliverables chain is missing → `/backlog`.
 
-Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO.
+Complete flow: `/impact-map` → PO validation → `/backlog` → PO validation → `/refine-us` → PO validation → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → PO validation.
 
-Ce flux est aussi un **graphe** : les nœuds, les portes et les suspensions sont explicites, et `scripts/graph_check.py` refuse un graphe dont un arrêt serait laissé au jugement du modèle. Le graphe `feature-to-docs` est livré dans `docs/agent-kit/graphs.md`, avec la porte de frontière `design-gate` entre la boucle TDD et la revue, puis la porte de conformité `verify-us` entre la revue et la mise à jour documentaire ; la boucle TDD est un **sous-graphe versionné** (`docs/agent-kit/graphs/tdd-microcycle.graph`), appelé par `uses: tdd-microcycle@1` — une porte et une frontière d'écriture par phase, un seul arrêt, aucun cycle d'appels.
+This flow is also a **graph**: nodes, gates and suspensions are explicit, and `scripts/graph_check.py` refuses a graph in which a stop would be left to the model's judgment. The `feature-to-docs` graph is delivered in `docs/agent-kit/graphs.md`, with the `design-gate` boundary gate between the TDD loop and the review, then the `verify-us` compliance gate between the review and the documentation update; the TDD loop is a **versioned subgraph** (`docs/agent-kit/graphs/tdd-microcycle.graph`), called by `uses: tdd-microcycle@1` — one gate and one write boundary per phase, a single stop, no call cycle.
 
-Pour une spécification entière : `/backlog <fichier>` → relecture et validation PO fichier par fichier → `/refine-us` sur les US à compléter → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+For a whole specification: `/backlog <file>` → PO review and validation file by file → `/refine-us` on the stories to complete → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
-Pour un code existant dont il faut connaître le coût avant d'y toucher : `/survey <périmètre>` → lecture du survey → `domain-modeler` si une frontière de contexte est en jeu.
+For existing code whose cost we need to know before touching it: `/survey <scope>` → reading the survey → `domain-modeler` if a context boundary is at stake.
 
-Pour un bug, une dette ou un ajustement **sans décision métier nouvelle** : `/start` → `tdd-pair` (entrée B ou D) → `design-gate` → `code-reviewer` → `/sync-docs`. Il n'y a pas de US, donc pas de `/verify-us` : `tdd-pair` écrit la raison de son absence. Une correction qui change une règle, un droit ou un montant n'est plus un bug : elle passe par la US, donc par le PO.
+For a bug, debt or adjustment **without a new business decision**: `/start` → `tdd-pair` (input B or D) → `design-gate` → `code-reviewer` → `/sync-docs`. There is no story, therefore no `/verify-us`: `tdd-pair` writes the reason for its absence. A remediation that changes a rule, a right or an amount is no longer a bug: it goes through the story, therefore through the PO.
 
-Chaque commande se termine par une section « Prochaine étape » (`/route` exceptée : son rendu est déjà un aiguillage) : la commande ou l'agent à lancer ensuite, et qui valide avant. Un utilisateur n'a pas à connaître la chaîne par cœur.
+Each command ends with a "Next step" section (`/route` excepted: its output is already a routing): the command or agent to launch next, and who validates before. A user does not have to know the chain by heart.
 
-## Provenance des textes
+## Text provenance
 
-Les documentations sont des **digests de lecture**, pas des reproductions. Elles citent les formulations décisives et renvoient aux pages du fichier source utilisé, à chaque fois signalé.
+Documentations are **reading digests**, not reproductions. They cite decisive formulations and refer to the pages of the source file used, each time indicated.
 
-**Dépôt de sources** : les fichiers utilisés proviennent de dépôts GitHub publics, détaillés dans « Dépôts de sources explorés ». Ils sont téléchargés hors du dépôt, jamais commités (voir l'avertissement de copyright ci-dessous).
+**Source repository**: the files used come from public GitHub repositories, detailed in "Source repositories explored". They are downloaded outside the repository, never committed (see the copyright warning below).
 
-| Livre | Source utilisée | Pagination |
+| Book | Source used | Pagination |
 |---|---|---|
-| DDD | Manuscrit final du 15 avril 2003, 359 pages | Celle du PDF ; l'édition reliée diffère |
-| IDDD | PDF de 657 pages, conversion Word (texte extractible) | Page imprimée = page PDF − 43 |
-| Clean Architecture | PDF de 429 pages (EPUB converti), sans folio imprimé | Page du PDF |
-| Software Architecture in Practice | PDF de 460 pages, texte extractible | Page imprimée = page PDF − 19 |
-| Clean Code | PDF de 462 pages, texte extractible | Page imprimée = page PDF − 31 (p. 1 = PDF 32) |
-| TDD | Manuscrit de révision du 8 mars 2002, 137 pages | Celle du fichier ; en-têtes internes incohérents |
-| User Stories Applied | PDF de 291 pages, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) |
-| User Story Mapping | PDF de 324 pages, édition O'Reilly anglaise, texte extractible | Page imprimée = page PDF − 46 (p. 1 = PDF 47) ; romain = PDF − 2 |
-| Use Cases (Writing Effective Use Cases) | Manuscrit de pré-publication du 16 septembre 1999, 204 pages | Celle du fichier (« Page N of 204 ») ; l'édition reliée diffère |
-| GOOS | PDF de 385 pages, texte extractible | Page imprimée = page PDF − 25 (p. 1 = PDF 26) |
-| Refactoring | PDF numérisé de 337 pages (« Another stupid release 2002J »), listings Java dégradés par l'OCR | Celle du PDF ; les renvois internes du livre sont décalés |
-| Working Effectively with Legacy Code | PDF de 458 pages, texte extractible | Page imprimée = page PDF − 23 (p. 3 = PDF 26) |
-| PoEAA | PDF de 487 pages, édition électronique sans folio imprimé | Page du PDF ; l'édition imprimée en compte 560 |
-| Release It! | PDF de 350 pages, 1<sup>re</sup> édition (2007) | Celle du fichier ; le corps est paginé comme le PDF |
-| Continuous Discovery Habits | Traduction zh-CN non officielle, marqueurs de page de l'édition PDF de 271 pages | Page du PDF d'origine ; **non revérifiée** contre l'édition anglaise |
-| Jobs to be Done | PDF de 202 pages, texte extractible | Page imprimée = page PDF |
-| The Scrum Guide | PDF de 14 pages (couverture + 13 pages imprimées), texte extractible | Page imprimée = page PDF − 1 (p. 1 = PDF 2) |
-| Impact Mapping | PDF Leanpub du 4 décembre 2014, 140 pages, figures absentes de l'extraction | Page imprimée = page PDF − 7 (p. 1 = PDF 8) |
-| Introduction to Software Testing | PDF de 473 pages, EPUB converti par calibre (polices Liberation Serif), sans folio imprimé | Page du PDF ; l'édition reliée compte ~345 pages |
-| Escaping the Build Trap | PDF vdoc.pub de 199 pages, première édition O'Reilly (nov. 2018), artefacts OCR sur les pages décoratives | Page imprimée = page PDF − 17 (p. 1 = PDF 18) |
-| Specification by Example | PDF de 295 pages, édition Manning 2011, texte extractible | Page imprimée = page PDF − 23 (p. 1 = PDF 24) ; romain = PDF + 1 |
+| DDD | Final manuscript of 15 April 2003, 359 pages | That of the PDF; the bound edition differs |
+| IDDD | 657-page PDF, Word conversion (extractable text) | Printed page = PDF page − 43 |
+| Clean Architecture | 429-page PDF (converted EPUB), no printed folio | PDF page |
+| Software Architecture in Practice | 460-page PDF, extractable text | Printed page = PDF page − 19 |
+| Clean Code | 462-page PDF, extractable text | Printed page = PDF page − 31 (p. 1 = PDF 32) |
+| TDD | Revision manuscript of 8 March 2002, 137 pages | That of the file; inconsistent internal headers |
+| User Stories Applied | 291-page PDF, extractable text | Printed page = PDF page − 23 (p. 1 = PDF 24) |
+| User Story Mapping | 324-page PDF, English O'Reilly edition, extractable text | Printed page = PDF page − 46 (p. 1 = PDF 47); roman = PDF − 2 |
+| Use Cases (Writing Effective Use Cases) | Pre-publication manuscript of 16 September 1999, 204 pages | That of the file ("Page N of 204"); the bound edition differs |
+| GOOS | 385-page PDF, extractable text | Printed page = PDF page − 25 (p. 1 = PDF 26) |
+| Refactoring | Digitized 337-page PDF ("Another stupid release 2002J"), Java listings degraded by OCR | That of the PDF; the book's internal cross-references are offset |
+| Working Effectively with Legacy Code | 458-page PDF, extractable text | Printed page = PDF page − 23 (p. 3 = PDF 26) |
+| PoEAA | 487-page PDF, electronic edition without printed folio | PDF page; the printed edition has 560 |
+| Release It! | 350-page PDF, 1<sup>st</sup> edition (2007) | That of the file; the body is paginated like the PDF |
+| Continuous Discovery Habits | Unofficial zh-CN translation, page markers from the 271-page PDF edition | Original PDF page; **not rechecked** against the English edition |
+| Jobs to be Done | 202-page PDF, extractable text | Printed page = PDF page |
+| The Scrum Guide | 14-page PDF (cover + 13 printed pages), extractable text | Printed page = PDF page − 1 (p. 1 = PDF 2) |
+| Impact Mapping | Leanpub PDF of 4 December 2014, 140 pages, figures absent from extraction | Printed page = PDF page − 7 (p. 1 = PDF 8) |
+| Introduction to Software Testing | 473-page PDF, EPUB converted by calibre (Liberation Serif fonts), no printed folio | PDF page; the bound edition has ~345 pages |
+| Escaping the Build Trap | vdoc.pub PDF of 199 pages, first O'Reilly edition (Nov. 2018), OCR artefacts on decorative pages | Printed page = PDF page − 17 (p. 1 = PDF 18) |
+| Specification by Example | 295-page PDF, Manning 2011 edition, extractable text | Printed page = PDF page − 23 (p. 1 = PDF 24); roman = PDF + 1 |
 
-**Avertissement de copyright** : ce kit ne contient **aucun texte intégral de livre**. Les citations sont courtes, attribuées et paginées, dans un but de documentation interne. Ne pas y ajouter de PDF, d'EPUB ou de `.mobi` sous droits : les sources restent hors du dépôt.
+**Copyright warning**: this kit contains **no full book text**. Quotes are short, attributed and paginated, for internal documentation purposes. Do not add copyrighted PDF, EPUB or `.mobi` files to it: the sources stay outside the repository.
 
-**Fidélité** : quand un passage est absent, tronqué ou illisible dans la source, la documentation l'écrit (`[texte illisible]`, « contenu manquant »). Aucun trou n'est comblé par déduction. Quand Beck ou Evans se contredit ou laisse une question ouverte, c'est conservé comme tel.
+**Fidelity**: when a passage is missing, truncated or unreadable in the source, the documentation says so (`[texte illisible]`, "missing content"). No gap is filled by deduction. When Beck or Evans contradict themselves or leave a question open, it is kept as is.
 
-## Dépôts de sources explorés
+## Source repositories explored
 
-Les fichiers de référence sont téléchargés depuis des dépôts GitHub publics et stockés dans `_refs/`, **ignoré par `.gitignore`** : ils ne sont ni commités, ni redistribués, ni joints à une release. Les liens ci-dessous documentent une provenance, pas une recommandation — aucun de ces dépôts n'a de licence, et leurs contenus sont des livres commerciaux déposés sans autorisation. Ils peuvent disparaître à tout moment ; c'est pourquoi la valeur du kit est dans `docs/agent-kit/`, jamais dans `_refs/`.
+Reference files are downloaded from public GitHub repositories and stored in `_refs/`, **ignored by `.gitignore`**: they are neither committed, nor redistributed, nor attached to a release. The links below document a provenance, not a recommendation — none of these repositories has a license, and their contents are commercial books deposited without authorization. They may disappear at any time; that is why the kit's value is in `docs/agent-kit/`, never in `_refs/`.
 
-| Dépôt | Nature | Ce qui en vient | Verdict |
+| Repository | Nature | What comes from it | Verdict |
 |---|---|---|---|
-| [ivanarandac/Books](https://github.com/ivanarandac/Books) | 78 PDF, 758 Mo, un seul commit (2018), sans licence | **9 des 14 sources**, dont 7 fidèles à la pagination citée | retenu |
-| [zhyhy/Awesome-CS-Books-Warehouse](https://github.com/zhyhy/Awesome-CS-Books-Warehouse) | 156 ebooks en Git LFS, 2,56 Go | IDDD (657 p., la source exacte du doc), *Refactoring* 2ᵉ éd., *DDIA*, *GoF* | retenu |
-| [gmoral/Books](https://github.com/gmoral/Books) | 31 fichiers (22 PDF, 9 EPUB), 340 Mo, sans licence | **Cohn (291 p.) et *SAPI* 4ᵉ éd. (460 p.)** — paginations identiques aux docs | retenu |
-| [sdcuike/Clean-Code-Collection-Books](https://github.com/sdcuike/Clean-Code-Collection-Books) | 36 ebooks, 269 Mo, sans licence | Feathers, *Working Effectively with Legacy Code* (458 p., texte) et *Designing Software Architectures* (Cervantes & Kazman), la source d'ADD | retenu |
-| [sugarac/JS-Books](https://github.com/sugarac/JS-Books) | 40 ebooks, 233 Mo, sans licence | le même Feathers, texte identique, fichier plus lourd (6,9 Mo contre 3,3) | doublon |
-| [Jessinra/READING-general-programming-books](https://github.com/Jessinra/READING-general-programming-books) | 63 ebooks, 436 Mo, sans licence | le même Feathers en EPUB, plus *Implementation Patterns* (Beck) et *Re-Engineering Legacy Software* | doublon |
-| [GunterMueller](https://github.com/GunterMueller?tab=repositories) | 671 dépôts, 55,9 Go — archive de rétro-informatique (Oberon, Prolog, compilateurs de Wirth) | rien : ses 7 collections de livres sont des forks d'`ivanarandac` | écarté |
-| [wx-chevalier/Awesome-Books-Notes](https://github.com/wx-chevalier/Awesome-Books-Notes) | 101 notes en chinois, aucun fichier | rien : catalogue bibliographique, sans fichiers | écarté |
+| [ivanarandac/Books](https://github.com/ivanarandac/Books) | 78 PDFs, 758 MB, a single commit (2018), no license | **9 of the 14 sources**, including 7 faithful to the cited pagination | kept |
+| [zhyhy/Awesome-CS-Books-Warehouse](https://github.com/zhyhy/Awesome-CS-Books-Warehouse) | 156 ebooks in Git LFS, 2.56 GB | IDDD (657 p., the exact source of the doc), *Refactoring* 2nd ed., *DDIA*, *GoF* | kept |
+| [gmoral/Books](https://github.com/gmoral/Books) | 31 files (22 PDF, 9 EPUB), 340 MB, no license | **Cohn (291 p.) and *SAPI* 4th ed. (460 p.)** — paginations identical to the docs | kept |
+| [sdcuike/Clean-Code-Collection-Books](https://github.com/sdcuike/Clean-Code-Collection-Books) | 36 ebooks, 269 MB, no license | Feathers, *Working Effectively with Legacy Code* (458 p., text) and *Designing Software Architectures* (Cervantes & Kazman), the source of ADD | kept |
+| [sugarac/JS-Books](https://github.com/sugarac/JS-Books) | 40 ebooks, 233 MB, no license | the same Feathers, identical text, heavier file (6.9 MB vs 3.3) | duplicate |
+| [Jessinra/READING-general-programming-books](https://github.com/Jessinra/READING-general-programming-books) | 63 ebooks, 436 MB, no license | the same Feathers in EPUB, plus *Implementation Patterns* (Beck) and *Re-Engineering Legacy Software* | duplicate |
+| [GunterMueller](https://github.com/GunterMueller?tab=repositories) | 671 repositories, 55.9 GB — retrocomputing archive (Oberon, Prolog, Wirth compilers) | nothing: its 7 book collections are forks of `ivanarandac` | discarded |
+| [wx-chevalier/Awesome-Books-Notes](https://github.com/wx-chevalier/Awesome-Books-Notes) | 101 notes in Chinese, no file | nothing: bibliographic catalog, without files | discarded |
 
-**Quatre sources ne viennent pas de ces dépôts.** *Continuous Discovery Habits* vient de `MadebyNight/continuous-discovery-habits-zh-cn`, une traduction chinoise non officielle qui conserve les marqueurs de page de l'édition PDF ; *Jobs to be Done* vient d'un PDF récupéré sur `pdfcoffee.com`, sans dépôt ; *The Scrum Guide* vient du PDF officiel publié par les auteurs en novembre 2020 sous licence CC BY-SA 4.0 ; *Impact Mapping* est la version Leanpub du 4 décembre 2014, fournie hors dépôt. Les quatre restent hors du dépôt git, comme les autres, et leur régime de preuve est déclaré dans le `00-index.md` correspondant.
+**Four sources do not come from these repositories.** *Continuous Discovery Habits* comes from `MadebyNight/continuous-discovery-habits-zh-cn`, an unofficial Chinese translation that keeps the page markers of the PDF edition; *Jobs to be Done* comes from a PDF retrieved from `pdfcoffee.com`, without a repository; *The Scrum Guide* comes from the official PDF published by the authors in November 2020 under CC BY-SA 4.0; *Impact Mapping* is the Leanpub version of 4 December 2014, provided outside the repository. All four stay outside the git repository, like the others, and their evidentiary regime is declared in the corresponding `00-index.md`.
 
-**Trois constats de la recherche de sources.**
+**Three findings from the source search.**
 
-1. **Un dépôt de livres n'est pas une source.** Quinze fichiers sur dix-huit correspondent exactement au nombre de pages cité par le doc ; trois en diffèrent (l'édition publiée d'Evans au lieu du manuscrit de 2003, une pagination décalée pour *Clean Architecture*, et une traduction chinoise pour *Continuous Discovery Habits*). Sans vérifier ce nombre, une citation peut sembler juste et renvoyer au mauvais passage — et un fichier peut n'être qu'un extrait : un `Building Microservices.pdf` de 102 pages pour un livre qui en compte 473 n'est pas une source.
-2. **Les collections de livres sont un petit monde.** Les sept « collections » de GunterMueller ont toutes `ivanarandac` pour parent. Et *Working Effectively with Legacy Code* apparaît dans trois dépôts indépendants (sugarac, sdcuike, Jessinra) : même texte, octets différents, 6,9 Mo contre 3,3 Mo pour le même contenu. Changer de profil ne change pas les livres, et dédoublonner demande de comparer le texte extrait — pas la taille du fichier.
-3. **Les notes ne remplacent pas les livres.** Le dépôt de wx-chevalier est utile comme bibliographie (convention `{année}~{auteur}~《titre》`), pas comme source : pas de pagination, pas d'édition, et des notes d'inégale qualité (72 caractères pour SRE, 193 000 pour DDIA).
+1. **A book repository is not a source.** Fifteen files out of eighteen correspond exactly to the page count cited by the doc; three differ (Evans's published edition instead of the 2003 manuscript, an offset pagination for *Clean Architecture*, and a Chinese translation for *Continuous Discovery Habits*). Without checking that number, a citation may look right and point to the wrong passage — and a file may be only an excerpt: a 102-page `Building Microservices.pdf` for a book that has 473 is not a source.
+2. **Book collections are a small world.** GunterMueller's seven "collections" all have `ivanarandac` as parent. And *Working Effectively with Legacy Code* appears in three independent repositories (sugarac, sdcuike, Jessinra): same text, different bytes, 6.9 MB vs 3.3 MB for the same content. Changing profile does not change the books, and deduplicating requires comparing the extracted text — not the file size.
+3. **Notes do not replace books.** The wx-chevalier repository is useful as a bibliography (convention `{year}~{author}~《title》`), not as a source: no pagination, no edition, and notes of uneven quality (72 characters for SRE, 193,000 for DDIA).
 
-**Chaque livre du périmètre a son fichier source.** Trois candidats restent hors kit, faute d'exemplaire :
+**Every book in scope has its source file.** Three candidates remain out of the kit, for lack of a copy:
 
-| Livre | Doc concerné | Statut |
+| Book | Doc concerned | Status |
 |---|---|---|
-| John Ousterhout, *A Philosophy of Software Design* | `clean-code` / `clean-architecture` | absent de tous les dépôts explorés |
-| Skelton & Pais, *Team Topologies* | `architecture-practice` (organisation) | absent |
-| McConnell, *Code Complete* 2nd ed. | aucun | référencé dans le dépôt LFS zhyhy, **objet purgé** |
+| John Ousterhout, *A Philosophy of Software Design* | `clean-code` / `clean-architecture` | absent from all explored repositories |
+| Skelton & Pais, *Team Topologies* | `architecture-practice` (organization) | absent |
+| McConnell, *Code Complete* 2nd ed. | none | referenced in the zhyhy LFS repository, **object purged** |
 
-En revanche *Site Reliability Engineering* (550 p.), *Enterprise Integration Patterns* (574 p.), *Continuous Delivery* (497 p.), *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF* et *Designing Software Architectures* sont **sur l'étagère sans dossier de distillation** : ce sont des candidats, pas des manques d'approvisionnement.
+On the other hand, *Site Reliability Engineering* (550 p.), *Enterprise Integration Patterns* (574 p.), *Continuous Delivery* (497 p.), *UML Distilled*, *DDIA*, *Refactoring* 2nd ed., *GoF* and *Designing Software Architectures* are **on the shelf without a distillation folder**: they are candidates, not supply gaps.
 
-**Trois écarts assumés**, qui ne bloquent rien mais interdisent de vérifier une citation au pied de la lettre : *DDD* (l'édition publiée de 446 pages, quand le doc cite le manuscrit de 2003 en 359 pages), *Clean Architecture* (444 pages contre 429 citées) et *Continuous Discovery Habits* (traduction chinoise non officielle, pages non revérifiées contre l'anglais). Dans les trois cas, lire le fichier est légitime ; contrôler une page ne l'est pas.
+**Three accepted gaps**, which block nothing but prevent verifying a citation literally: *DDD* (the published 446-page edition, while the doc cites the 2003 manuscript at 359 pages), *Clean Architecture* (444 pages against 429 cited) and *Continuous Discovery Habits* (unofficial Chinese translation, pages not rechecked against English). In all three cases, reading the file is legitimate; checking a page is not.
 
-## Livres à acquérir
+## Books to acquire
 
-Le kit ne comble pas un trou en inventant. Ces livres manquent encore, par ordre d'utilité. Chacun indique ce qu'il débloque, pas seulement son sujet.
+The kit does not fill a gap by inventing. These books are still missing, in order of usefulness. Each one indicates what it unlocks, not only its subject.
 
-| Priorité | Livre | Édition | Ce qu'il débloque |
+| Priority | Book | Edition | What it unlocks |
 |---|---|---|---|
-| 1 | *Inspired* | Marty Cagan, 2ᵉ éd., Wiley, 2017 | Définition du rôle PM, discovery contre delivery |
-| 2 | *The Mom Test* | Rob Fitzpatrick, 2013 | Technique d'entretien ; complète Torres sans la doubler |
-| 3 | *Lean Analytics* **ou** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Une seule des deux, selon le trou : mesurer une métrique, ou écrire une stratégie |
-| 4 | *A Philosophy of Software Design* | Ousterhout, 2ᵉ éd. 2021 | Complexité accidentelle ; absent de tous les dépôts explorés |
-| 5 | *Team Topologies* | Skelton & Pais, 2019 | Frontières d'équipes — organisation, pas décision de code |
-| 6 | *Code Complete* | McConnell, 2ᵉ éd. 2004 | ~960 pages, à digérer par tranches |
+| 1 | *Inspired* | Marty Cagan, 2nd ed., Wiley, 2017 | Definition of the PM role, discovery versus delivery |
+| 2 | *The Mom Test* | Rob Fitzpatrick, 2013 | Interview technique; complements Torres without duplicating her |
+| 3 | *Lean Analytics* **or** *Good Strategy Bad Strategy* | Croll & Yoskovitz 2013 / Rumelt 2011 | Only one of the two, depending on the gap: measuring a metric, or writing a strategy |
+| 4 | *A Philosophy of Software Design* | Ousterhout, 2nd ed. 2021 | Accidental complexity; absent from all explored repositories |
+| 5 | *Team Topologies* | Skelton & Pais, 2019 | Team boundaries — organization, not code decision |
+| 6 | *Code Complete* | McConnell, 2nd ed. 2004 | ~960 pages, to digest in excerpts |
 
-**Déjà sur l'étagère, ne pas retélécharger** : *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2ᵉ éd., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. Ils attendent un digest, pas un téléchargement.
+**Already on the shelf, do not re-download**: *Site Reliability Engineering*, *Enterprise Integration Patterns*, *Continuous Delivery*, *UML Distilled*, *DDIA*, *Refactoring* 2nd ed., *GoF*, *Designing Software Architectures*, *Working Effectively with Legacy Code*. They are waiting for a digest, not a download.
 
-**À ne pas prendre** : SAFe, PMBOK et PRINCE2 (cadres organisationnels, pas des décisions) ; les résumés de livres (pas de pagination, donc aucune citation possible) ; les recueils de templates PO (ils périssent avec l'outil) ; les trois Cagan (*Inspired* suffit pour le rôle).
+**Do not take**: SAFe, PMBOK and PRINCE2 (organizational frameworks, not decisions); book summaries (no pagination, so no citation possible); PO template collections (they perish with the tool); the three Cagans (*Inspired* is enough for the role).
 
-**Contraintes d'acquisition**, les mêmes pour chaque livre : PDF avec **couche texte** (pas un scan), **nombre de pages connu**, **édition identique** à celle qu'on citera. Un fichier de ~100 Ko pour 300 pages est un leurre — c'est le test qui a révélé le faux PDF de 3 pages documenté dans `_refs/README.md`.
+**Acquisition constraints**, the same for each book: PDF with a **text layer** (not a scan), **known page count**, **edition identical** to the one to be cited. A file of ~100 KB for 300 pages is a decoy — this is the test that revealed the fake 3-page PDF documented in `_refs/README.md`.
 
-## Ce que le kit n'est pas
+## What the kit is not
 
-- **Pas un substitut aux livres.** Les digests servent à retrouver une règle, un pattern, une citation ; ils ne remplacent pas la lecture.
-- **Pas un ensemble de recettes.** Les skills donnent des critères de décision et des signaux de revue, pas des procédures à dérouler.
-- **Pas une garantie de qualité.** Un skill appliqué sans jugement produit du code conforme au texte et mauvais pour le problème.
-- **Pas un runtime.** Le kit fournit un format de graphe et un vérificateur de forme (`scripts/graph_check.py`) ; il n'exécute aucun nœud, n'appelle aucun modèle et ne stocke aucun état. L'exécuteur, s'il en faut un, vit dans le projet de l'utilisateur.
+- **Not a substitute for books.** Digests serve to find a rule, a pattern, a quote again; they do not replace reading.
+- **Not a set of recipes.** Skills give decision criteria and review signals, not procedures to follow.
+- **Not a quality guarantee.** A skill applied without judgment produces code conforming to the text and bad for the problem.
+- **Not a runtime.** The kit provides a graph format and a shape checker (`scripts/graph_check.py`); it executes no node, calls no model and stores no state. The executor, if one is needed, lives in the user's project.
 
-## Ajouter un livre
+## Adding a book
 
-1. **Extraire** le texte (PDF → texte, pages balisées). Conserver la source hors du dépôt.
-2. **Découper** en parties de 30 à 40 pages.
-3. **Digérer** chaque partie : structure par chapitre, citations décisives, exemples pas à pas, erreurs et impasses assumées, vocabulaire anglais conservé.
-4. **Écrire** `docs/agent-kit/<livre>/00-index.md` (carte, pagination, ce que le livre ne donne pas) puis les fichiers thématiques.
-5. **Écrire** un ou plusieurs skills : règles dures, arbre de décision, signaux d'alerte, checklist de revue, format de réponse. Un skill = une question : si le livre en couvre plusieurs, en écrire plusieurs.
-6. **Vérifier** la traçabilité de chaque affirmation du skill : `python3 scripts/verify-kit.py` contrôle la mécanique (chemins, index, bornes de pagination, frontmatter), pas le fait que la page citée soutient bien la règle.
-7. **Mettre à jour** ce README et le tableau d'état, ajouter une ligne à `docs/agent-kit/routing.md` pour chaque skill créé, puis relancer `verify-kit.py` (qui refuse un livre non déclaré, une description trop longue ou un skill absent du routage) et `build.py --check` après un build.
+1. **Extract** the text (PDF → text, pages marked). Keep the source outside the repository.
+2. **Cut** into parts of 30 to 40 pages.
+3. **Digest** each part: chapter structure, decisive quotes, step-by-step examples, accepted errors and dead ends, English vocabulary kept.
+4. **Write** `docs/agent-kit/<book>/00-index.md` (map, pagination, what the book does not give) then the topical files.
+5. **Write** one or more skills: hard rules, decision tree, warning signals, review checklist, response format. One skill = one question: if the book covers several, write several.
+6. **Check** the traceability of each claim in the skill: `python3 scripts/verify-kit.py` checks the mechanics (paths, index, pagination bounds, frontmatter), not whether the cited page actually supports the rule.
+7. **Update** this README and the status table, add a line to `docs/agent-kit/routing.md` for each skill created, then rerun `verify-kit.py` (which refuses an undeclared book, an overly long description or a skill absent from routing) and `build.py --check` after a build.
 
-Un livre = un incrément. Ne pas ouvrir deux livres en parallèle.
+One book = one increment. Do not open two books in parallel.
 
-## Convention de rédaction
+## Writing convention
 
-- **Documentation et textes utilisateur en français.**
-- **Noms de fichiers, dossiers, identifiants, code et commits en anglais.**
-- **Noms de patterns en MAJUSCULES** (AGGREGATE, VALUE OBJECT, BOUNDED CONTEXT) dans les skills et les docs.
-- **Pagination toujours référencée** au fichier source utilisé.
-- **Aucune invention** : une règle non présente dans le livre est signalée comme une interprétation.
+- **Documentation and user-facing texts in French.**
+- **File, folder, identifier, code and commit names in English.**
+- **Pattern names in UPPERCASE** (AGGREGATE, VALUE OBJECT, BOUNDED CONTEXT) in skills and docs.
+- **Pagination always referenced** to the source file used.
+- **No invention**: a rule not present in the book is flagged as an interpretation.
 
-## Licence
+## License
 
-Trois régimes, parce qu'ils ne protègent pas la même chose :
+Three regimes, because they do not protect the same thing:
 
-| Contenu | Licence |
+| Content | License |
 |---|---|
 | `scripts/`, `targets/`, `evals/*.py` | [MIT](LICENSE) |
-| skills, agents, commandes, README, carte des skills, exemples | [CC BY-SA 4.0](LICENSE-docs) |
-| les 21 digests et leurs citations | **hors licence du kit** — droits conservés par leurs auteurs et éditeurs |
+| skills, agents, commands, README, skills map, examples | [CC BY-SA 4.0](LICENSE-docs) |
+| the 21 digests and their quotes | **outside the kit license** — rights retained by their authors and publishers |
 
-La licence du kit ne couvre pas les digests : ils résument et citent des livres protégés. Un texte adapté se repartage sous CC BY-SA 4.0 ; un digest entier ne se rediffuse pas sans vérifier les droits auprès de l'éditeur.
+The kit license does not cover the digests: they summarize and quote protected books. An adapted text is shared again under CC BY-SA 4.0; a whole digest is not redistributed without checking rights with the publisher.
 
-Le kit est fourni sans garantie, y compris celle qu'un skill appliqué produise un bon résultat.
+The kit is provided without warranty, including that a skill applied will produce a good result.

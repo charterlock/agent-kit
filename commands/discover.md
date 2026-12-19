@@ -1,197 +1,197 @@
 ---
-description: Mène un cycle de découverte produit à partir d'un outcome et de récits clients — cadre le résultat, construit l'arbre d'opportunités, choisit une cible, produit des solutions candidates, nomme l'hypothèse la plus risquée et son plus petit test, et écrit le dossier dans docs/discovery/. Ne code rien, ne décide rien.
+description: Runs a product discovery cycle from an outcome and customer stories — frames the result, builds the opportunity tree, chooses a target, generates candidate solutions, names the riskiest assumption and its smallest test, and writes the file in docs/discovery/. Do not code anything, do not decide anything.
 ---
 
-Outcome, récits ou opportunité : $ARGUMENTS
+Outcome, stories or opportunity: $ARGUMENTS
 
-Si l'entrée ci-dessus est vide, demande **l'outcome poursuivi** et **la matière disponible** — récits d'entretiens, notes, ou rien — puis arrête-toi. Sans outcome, l'arbre ne peut pas être orienté ; sans matière, il n'y a pas d'opportunité entendue, seulement des hypothèses.
+If the input above is empty, ask for **the outcome being pursued** and **the material available** — interview stories, notes, or nothing — then stop. Without an outcome, the tree cannot be oriented; without material, there is no heard opportunity, only assumptions.
 
-Charge dans cet ordre : `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions`.
+Load in this order: `framing-outcomes`, `conducting-weekly-customer-interviews`, `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions`, `testing-assumptions`.
 
-Tu produis un **dossier de découverte**, pas une décision. Chaque nœud, cible, solution et seuil reste à ratifier par le PO.
+You produce a **discovery file**, not a decision. Every node, target, solution and threshold remains to be ratified by the PO.
 
-## Étapes
+## Steps
 
-1. **Lire l'entrée.** Un chemin → lire le fichier en entier. Des notes d'entretien → en extraire des épisodes datés, jamais des opinions. Une feature → remonter au besoin qu'elle sert avant toute chose (`mapping-opportunities`, p. 136-137 ; `build-trap` si la demande est un output).
-2. **Cadrer l'outcome.** Il décrit un changement de comportement chez un acteur nommé, il peut s'exprimer par un nombre, et il est relié à un business outcome. Un objectif-solution, un output ou une envie sans mesure ne sont pas des outcomes : les reformuler, ou écrire `à fournir` (p. 54-71).
-3. **Extraire les récits.** Un snapshot par entretien : épisode vécu, contournement observé, opportunité notée en besoin, citation exacte. Aucune citation inventée : sans matière, écrire `à recueillir` (p. 83-109).
-4. **Construire l'arbre.** Une opportunité est un besoin, pas une solution ; elle est formulée dans les mots du client ; elle appartient à une seule branche ; ses frères sont indépendants ; un enfant est un sous-ensemble de son parent. Trois « oui » pour entrer : c'est un besoin, il est vu chez plus d'un client, le résoudre peut déplacer l'outcome (p. 110-137).
-5. **Choisir une cible.** Une seule opportunité à la fois, un nœud feuille, comparé à ses sœurs avec les quatre facteurs — taille, marché, entreprise, client. Aucun score, aucune formule. Décision réversible et timeboxée (p. 138-151).
-6. **Produire des solutions candidates.** Lister 15 à 20 idées avant d'évaluer, dont des catégories différentes et des analogies hors secteur ; filtrer celles qui ne résolvent pas la cible ; proposer **trois finalistes**, pas un, chacun avec un champion `à désigner`. Le vote par points et les champions appartiennent à l'équipe ; le passage de trois à un se fait par prototypes et tests, pas ici (p. 152-163).
-7. **Nommer les hypothèses.** Cinq catégories : désirabilité, viabilité business, faisabilité, utilisabilité, éthique. Carte des hypothèses sur deux axes — preuve existante et importance. Ne garder que deux ou trois « leap of faith » (p. 164-191).
-8. **Concevoir le plus petit test.** Une hypothèse à la fois, un comportement simulé, un seuil **en nombre de personnes fixé avant**, une durée d'un à deux jours (une semaine maximum), et ce que le résultat ne prouvera pas. Le test doit pouvoir échouer ; sinon le redessiner (p. 192-208).
-9. **Écrire le dossier.** Créer `docs/discovery/00-index.md` s'il n'existe pas, puis `docs/discovery/NN-<slug>.md`, NN sur deux chiffres, slug en minuscules sans accents. Ne pas écraser un dossier existant : le signaler et s'arrêter.
+1. **Read the input.** A path → read the whole file. Interview notes → extract dated episodes from them, never opinions. A feature → trace back to the need it serves before anything else (`mapping-opportunities`, p. 136-137; `build-trap` if the request is an output).
+2. **Frame the outcome.** It describes a behavior change in a named actor, it can be expressed as a number, and it is connected to a business outcome. A solution-goal, an output or a wish without a measure are not outcomes: rephrase them, or write `to be provided` (p. 54-71).
+3. **Extract the stories.** One snapshot per interview: lived episode, observed workaround, opportunity noted as a need, exact quote. No invented quote: without material, write `to be collected` (p. 83-109).
+4. **Build the tree.** An opportunity is a need, not a solution; it is worded in the customer's words; it belongs to a single branch; its siblings are independent; a child is a subset of its parent. Three "yes" answers to enter: it is a need, it is seen at more than one customer, solving it can move the outcome (p. 110-137).
+5. **Choose a target.** One opportunity at a time, a leaf node, compared with its siblings using the four factors — size, market, company, customer. No score, no formula. Reversible and timeboxed decision (p. 138-151).
+6. **Generate candidate solutions.** List 15 to 20 ideas before evaluating, including different categories and analogies from outside the sector; filter out those that do not solve the target; propose **three finalists**, not one, each with a champion `to be designated`. Dot voting and champions belong to the team; going from three to one happens through prototypes and tests, not here (p. 152-163).
+7. **Name the assumptions.** Five categories: desirability, business viability, feasibility, usability, ethics. Map the assumptions on two axes — existing evidence and importance. Keep only two or three "leap of faith" assumptions (p. 164-191).
+8. **Design the smallest test.** One assumption at a time, a simulated behavior, a threshold **in number of people set in advance**, a duration of one to two days (one week maximum), and what the result will not prove. The test must be able to fail; otherwise redesign it (p. 192-208).
+9. **Write the file.** Create `docs/discovery/00-index.md` if it does not exist, then `docs/discovery/NN-<slug>.md`, NN on two digits, lowercase slug without accents. Do not overwrite an existing file: report it and stop.
 
-## Régime de preuve
+## Evidence regime
 
-Le dossier porte toujours l'un des deux régimes :
+The file always carries one of the two regimes:
 
-| Régime | Sens | Conséquence |
+| Regime | Meaning | Consequence |
 |---|---|---|
-| `entretiens fournis` | au moins un récit d'épisode vécu | les opportunités issues des récits peuvent être validées ; les autres restent des hypothèses |
-| `aucun entretien fourni` | la matière est une idée, une feature ou une intuition | **arbre candidat** : aucun nœud n'est validé, la cible est provisoire, et la prochaine étape est un entretien |
+| `interviews provided` | at least one lived-episode story | opportunities from the stories can be validated; the others remain assumptions |
+| `no interview provided` | the material is an idea, a feature or an intuition | **candidate tree**: no node is validated, the target is provisional, and the next step is an interview |
 
-Ne jamais présenter un arbre candidat comme un espace d'opportunités validé.
+Never present a candidate tree as a validated opportunity space.
 
-## Gabarit du dossier
+## File template
 
 ```text
-# Découverte NN — <titre court>
+# Discovery NN — <short title>
 
-**Source** : <outcome fourni, fichiers lus, entretiens>
-**Régime de preuve** : entretiens fournis | aucun entretien fourni — arbre candidat
-**Statut** : hypothèses à ratifier par le PO
+**Source**: <provided outcome, files read, interviews>
+**Evidence regime**: interviews provided | no interview provided — candidate tree
+**Status**: assumptions to be ratified by the PO
 
-## Outcome poursuivi
+## Outcome pursued
 
-| Point | Valeur |
+| Point | Value |
 |---|---|
-| Échelle — ce qu'on mesure | |
-| Mètre — comment on le mesure | |
-| Référence — la situation aujourd'hui | |
-| Contrainte — le minimum acceptable | |
-| Cible — la valeur visée | |
-| Business outcome relié | |
+| Scale — what we measure | |
+| Meter — how we measure it | |
+| Baseline — the situation today | |
+| Constraint — the acceptable minimum | |
+| Target — the value aimed at | |
+| Connected business outcome | |
 | Health metrics | |
 
-Une valeur inconnue s'écrit `à fournir`, jamais un chiffre inventé.
+An unknown value is written `to be provided`, never an invented number.
 
-## Récits et snapshots
+## Stories and snapshots
 
-| # | Rôle du client | Épisode daté | Contournement observé | Opportunité en besoin | Citation exacte |
+| # | Customer role | Dated episode | Observed workaround | Opportunity as a need | Exact quote |
 |---|---|---|---|---|---|
 
-Sans entretien : « Aucun récit fourni. Les opportunités ci-dessous sont des hypothèses. »
+Without an interview: "No story provided. The opportunities below are assumptions."
 
-## Arbre d'opportunités
+## Opportunity tree
 
-| Id | Opportunité — mots du client | Parent | Enfants | Vu chez | Pourquoi elle reste |
+| Id | Opportunity — customer's words | Parent | Children | Seen at | Why it stays |
 |---|---|---|---|---|---|
 
-Indenter les enfants sous leur parent. Une opportunité qui sert deux branches est trop large : la découper par moment.
+Indent children under their parent. An opportunity that serves two branches is too broad: slice it by moment.
 
-## Cible du cycle
+## Target of the cycle
 
-| Point | Valeur |
+| Point | Value |
 |---|---|
-| Set comparé — les sœurs | |
-| Niveau — branche ou sous-branche | |
-| Taille — clients et fréquence | |
-| Marché — prérequis ou différenciateur | |
-| Entreprise — alignement et forces | |
-| Client — importance et satisfaction actuelle | |
-| Cible proposée | |
-| Raison — le facteur décisif | |
-| Réversibilité — ce qui ferait changer d'avis | |
+| Set compared — the siblings | |
+| Level — branch or sub-branch | |
+| Size — customers and frequency | |
+| Market — prerequisite or differentiator | |
+| Company — alignment and strengths | |
+| Customer — importance and current satisfaction | |
+| Proposed target | |
+| Reason — the decisive factor | |
+| Reversibility — what would change our mind | |
 | Timebox | |
 
-## Solutions candidates
+## Candidate solutions
 
-### Idées — 15 à 20 avant d'évaluer
+### Ideas — 15 to 20 before evaluating
 
-| # | Idée | Résout la cible ? | Écartée parce que |
+| # | Idea | Solves the target? | Discarded because |
 |---|---|---|---|
 
-### Trois finalistes
+### Three finalists
 
-| # | Solution | Ce qu'elle change pour le client | Champion | Risque principal |
+| # | Solution | What it changes for the customer | Champion | Main risk |
 |---|---|---|---|---|
 
-Les champions sont `à désigner` : l'agent ne nomme personne à la place de l'équipe.
+Champions are `to be designated`: the agent does not name anyone on the team's behalf.
 
-## Hypothèses
+## Assumptions
 
-| # | Hypothèse — formulée positivement | Catégorie | Preuve existante | Importance | Leap of faith ? |
+| # | Assumption — worded positively | Category | Existing evidence | Importance | Leap of faith? |
 |---|---|---|---|---|---|
 
-## Plus petit test
+## Smallest test
 
-| Point | Valeur |
+| Point | Value |
 |---|---|
-| Hypothèse testée | |
-| Méthode — moment simulé | |
-| Participants — rôle et nombre | |
-| Seuil de succès — en nombre, fixé avant | |
-| Durée | |
-| Résultat qui soutient | |
-| Résultat qui contredit | |
-| Ce que le test ne prouve pas | |
+| Assumption tested | |
+| Method — simulated moment | |
+| Participants — role and number | |
+| Success threshold — in number, set in advance | |
+| Duration | |
+| Result that supports | |
+| Result that contradicts | |
+| What the test does not prove | |
 
-Puis, si un second test est prévu : une ligne par test, sans le détailler d'avance.
+Then, if a second test is planned: one line per test, without detailing it in advance.
 
-## À ratifier par le PO
+## To be ratified by the PO
 
-Une ligne par décision que ce dossier ne prend pas : l'outcome et ses valeurs, la cible du cycle, les trois finalistes et leur champion, le seuil et la durée du test, le budget d'apprentissage.
+One line per decision this file does not make: the outcome and its values, the target of the cycle, the three finalists and their champion, the threshold and duration of the test, the learning budget.
 
-## Questions ouvertes
+## Open questions
 
-Q1 — … Sans réponse inventée.
+Q1 — … No invented answer.
 
-## Hors périmètre
+## Out of scope
 
-Les besoins, acteurs ou solutions écartés, avec la raison.
+The needs, actors or solutions set aside, with the reason.
 
-## Prochaine étape
+## Next step
 
-- Aucun entretien → `conducting-weekly-customer-interviews` avant de valider l'arbre.
-- Test à lancer → le plus petit test ci-dessus.
-- Hypothèse validée → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque, puis `/backlog`.
+- No interview → `conducting-weekly-customer-interviews` before validating the tree.
+- Test to run → the smallest test above.
+- Assumption validated → `/impact-map` if the outcome → actors → impacts → deliverables chain is missing, then `/backlog`.
 ```
 
-## Format de réponse
+## Response format
 
-Écris le dossier, puis rends exactement ceci :
+Write the file, then return exactly this:
 
-### Fichier écrit
+### File written
 
-Le chemin, et `nouveau` ou `index mis à jour`.
+The path, and `new` or `index updated`.
 
-### Régime de preuve
+### Evidence regime
 
-`entretiens fournis` ou `aucun entretien fourni — arbre candidat`, en une phrase.
+`interviews provided` or `no interview provided — candidate tree`, in one sentence.
 
 ### Outcome
 
-Une phrase, avec les valeurs `à fournir` visibles.
+One sentence, with the `to be provided` values visible.
 
-### Cible proposée
+### Proposed target
 
-L'opportunité cible, son parent, et le facteur décisif. Une phrase.
+The target opportunity, its parent, and the decisive factor. One sentence.
 
-### Trois finalistes
+### Three finalists
 
 | # | Solution | Champion |
 |---|---|---|
 
-### Hypothèse la plus risquée et plus petit test
+### Riskiest assumption and smallest test
 
-L'hypothèse, la méthode, le seuil en nombre, la durée. Une ligne par point.
+The assumption, the method, the threshold in number, the duration. One line per point.
 
-### À ratifier par le PO
+### To be ratified by the PO
 
-Les décisions non prises, une par ligne.
+The decisions not made, one per line.
 
-### Questions ouvertes
+### Open questions
 
-Une question par ligne, préfixée `Q1`, `Q2`… Sans réponse inventée.
+One question per line, prefixed `Q1`, `Q2`… No invented answer.
 
-Termine par les compteurs : nombre d'opportunités, de finalistes, d'hypothèses, de questions.
+End with the counters: number of opportunities, finalists, assumptions, questions.
 
-## Règles
+## Rules
 
-- **Un outcome mesurable, sinon `à fournir`.** Ne jamais inventer un chiffre, un seuil, un rôle ou une citation.
-- **Une opportunité est un besoin.** Le test : existe-t-il plus d'une façon de la résoudre ? Sinon, c'est une solution déguisée.
-- **Un régime de preuve explicite.** Sans entretien, l'arbre est candidat et aucun nœud n'est validé.
-- **Une seule cible.** Comparer les sœurs, jamais juger une opportunité dans l'absolu ; aucun score pondéré ; timeboxer la décision.
-- **Trois finalistes, pas un.** La quantité précède la qualité ; l'agent propose la liste, mais le vote et les champions appartiennent à l'équipe, et le passage de trois à un aux prototypes et aux tests.
-- **Un seuil en nombre de personnes, fixé avant le test.** Jamais un pourcentage, jamais « une partie des utilisateurs ».
-- **On teste un ensemble d'hypothèses, pas une idée.** Deux ou trois « leap of faith » suffisent pour un cycle.
-- **Un test qui ne peut pas échouer ne teste rien.** Le redessiner ou l'écarter.
-- **Ne pas confondre test d'hypothèse et test d'acceptation.** Le premier mesure un comportement humain avant de construire ; le second prouve qu'un code construit fait ce qui a été promis (`outside-in-tdd`). Aucun scénario d'acceptation ici.
-- **Ne pas dériver vers la carte d'impact.** Les acteurs, impacts et livrables appartiennent à `/impact-map` ; ce dossier possède le besoin, la solution et le test.
-- **Ne rien décider.** Le PO ratifie l'outcome, la cible, les finalistes, le seuil et le budget d'apprentissage.
-- **N'écrire que dans `docs/discovery/`.** Ne rien coder, ne rien tester, ne modifier aucun autre fichier.
+- **A measurable outcome, otherwise `to be provided`.** Never invent a number, a threshold, a role or a quote.
+- **An opportunity is a need.** The test: is there more than one way to solve it? If not, it is a disguised solution.
+- **An explicit evidence regime.** Without an interview, the tree is a candidate and no node is validated.
+- **A single target.** Compare siblings, never judge an opportunity in the abstract; no weighted score; timebox the decision.
+- **Three finalists, not one.** Quantity precedes quality; the agent proposes the list, but voting and champions belong to the team, and going from three to one happens through prototypes and tests.
+- **A threshold in number of people, set before the test.** Never a percentage, never "some of the users".
+- **You test a set of assumptions, not an idea.** Two or three "leap of faith" assumptions are enough for one cycle.
+- **A test that cannot fail tests nothing.** Redesign it or discard it.
+- **Do not confuse assumption testing with acceptance testing.** The former measures a human behavior before building; the latter proves that built code does what was promised (`outside-in-tdd`). No acceptance scenario here.
+- **Do not drift into the impact map.** Actors, impacts and deliverables belong to `/impact-map`; this file owns the need, the solution and the test.
+- **Decide nothing.** The PO ratifies the outcome, the target, the finalists, the threshold and the learning budget.
+- **Write only in `docs/discovery/`.** Do not code anything, do not test anything, do not modify any other file.
 
 ---
 
-**Provenance** : outcome et négociation (Torres, p. 54-71), entretiens et snapshots (p. 83-109), arbre d'opportunités (p. 110-137), priorisation d'une cible (p. 138-151), génération et réduction des solutions (p. 152-163), hypothèses cachées et plus petit test (p. 164-208) — `docs/agent-kit/continuous-discovery/`. La frontière avec la carte d'impact vient de `impact-mapping` (Adzic, p. 16-29) ; la distinction entre test d'hypothèse et test d'acceptation vient de `testing-assumptions` et `outside-in-tdd`. Le format du dossier et la numérotation sont des conventions du kit, pas du livre.
+**Provenance**: outcome and negotiation (Torres, p. 54-71), interviews and snapshots (p. 83-109), opportunity tree (p. 110-137), prioritizing a target (p. 138-151), generating and narrowing solutions (p. 152-163), hidden assumptions and smallest test (p. 164-208) — `docs/agent-kit/continuous-discovery/`. The boundary with the impact map comes from `impact-mapping` (Adzic, p. 16-29); the distinction between assumption testing and acceptance testing comes from `testing-assumptions` and `outside-in-tdd`. The file format and numbering are kit conventions, not from the book.

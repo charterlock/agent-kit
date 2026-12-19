@@ -1,47 +1,47 @@
-# Fondations : faute, défaillance, RIPR
+# Foundations: fault, failure, RIPR
 
-Chapitre 2 (p. 48-66 du PDF), section 2.1 « Software Testing Foundations ». Seul le modèle faute/défaillance est digéré ici ; les activités de test (2.2-2.6) restent hors tranche.
+Chapter 2 (p. 48-66 of the PDF), section 2.1 "Software Testing Foundations". Only the fault/failure model is digested here; the testing activities (2.2-2.6) remain outside the slice.
 
-## Tester, c'est observer, pas prouver
+## Testing is observing, not proving
 
-Le point de départ est une limite théorique :
+The starting point is a theoretical limit:
 
 > Testing can show only the presence of failures, not their absence. (p. 49)
 
-Trouver toutes les défaillances d'un programme est **indécidable** (p. 49). La suite du livre est une réponse à cette limite : si on ne peut pas prouver l'absence de faute, on peut au moins **choisir quels tests** écrire, selon un critère.
+Finding all the failures of a program is **undecidable** (p. 49). The rest of the book is an answer to that limit: if one cannot prove the absence of faults, one can at least **choose which tests** to write, according to a criterion.
 
-Trois définitions fixent le vocabulaire (p. 49) :
+Three definitions fix the vocabulary (p. 49):
 
-| Terme | Définition (résumé) |
+| Term | Definition (summary) |
 |---|---|
-| *Testing* (2.6) | Évaluer un logiciel en observant son exécution. |
-| *Test failure* (2.7) | Exécution d'un test qui aboutit à une défaillance logicielle. |
-| *Debugging* (2.8) | Trouver la faute à partir d'une défaillance. |
+| *Testing* (2.6) | Evaluating software by observing its execution. |
+| *Test failure* (2.7) | Execution of a test that results in a software failure. |
+| *Debugging* (2.8) | Finding the fault from a failure. |
 
-Tester et déboguer sont deux activités distinctes : le test observe, le débogage localise. Le livre les sépare dès le départ, et toute la mécanique de mutation reposera sur cette séparation (le mutant *remplace* le débogage : il dit « il y a une faute ici », sans la localiser dans le programme réel).
+Testing and debugging are two distinct activities: testing observes, debugging localizes. The book separates them from the start, and the whole mutation machinery will rest on that separation (the mutant *replaces* debugging: it says "there is a fault here", without localizing it in the real program).
 
-## Le modèle RIPR
+## The RIPR model
 
-Pour qu'une faute devienne une défaillance **observée**, quatre conditions doivent être réunies (p. 50) :
+For a fault to become an **observed** failure, four conditions must be met (p. 50):
 
-| Condition | Question | En mutation (ch. 9) |
+| Condition | Question | In mutation (ch. 9) |
 |---|---|---|
-| **R**eachability | Le test atteint-il l'endroit de la faute ? | Atteindre la ligne mutée. |
-| **I**nfection | L'état du programme devient-il incorrect après exécution de cet endroit ? | L'état après la ligne mutée diffère. |
-| **P**ropagation | L'état infecté se propage-t-il jusqu'à une sortie ou un état final incorrect ? | La sortie diffère. |
-| **R**evealability | Le testeur observe-t-il la partie incorrecte de l'état final ? | L'assertion lit la valeur qui a divergé. |
+| **R**eachability | Does the test reach the location of the fault? | Reach the mutated line. |
+| **I**nfection | Does the program state become incorrect after execution of that location? | The state after the mutated line differs. |
+| **P**ropagation | Does the infected state propagate to an output or an incorrect final state? | The output differs. |
+| **R**evealability | Does the tester observe the incorrect part of the final state? | The assertion reads the value that diverged. |
 
 > Collectively, these four conditions are known as the fault/failure model, or the RIPR model. (p. 50)
 
-La **revealability** est la condition qu'on oublie : si le testeur n'observe que la partie correcte de l'état final, la défaillance n'est pas révélée (p. 50). Un test peut atteindre, infecter et propager sans jamais *révéler* — c'est exactement ce qui distingue une couverture d'exécution d'une détection de défaut.
+**Revealability** is the condition one forgets: if the tester observes only the correct part of the final state, the failure is not revealed (p. 50). A test can reach, infect, and propagate without ever *revealing* — that is exactly what distinguishes execution coverage from defect detection.
 
-Le modèle tient aussi pour les **fautes d'omission** (le code manquant) : quand l'exécution traverse l'endroit où le code manquant aurait dû être, le compteur ordinal — qui fait partie de l'état — a nécessairement la mauvaise valeur (p. 50).
+The model also holds for **faults of omission** (missing code): when execution passes through the place where the missing code should have been, the ordinal counter — which is part of the state — necessarily has the wrong value (p. 50).
 
-## Pourquoi ce chapitre porte la mutation
+## Why this chapter underpins mutation
 
-La mutation (ch. 9) est la seule famille de critères du livre qui exige **les quatre** conditions : les critères de graphes n'exigent que la reachability, les critères logiques ajoutent l'infection, et seule la mutation exige la propagation jusqu'à la sortie (p. 318). Le chapitre 2 fournit donc le vocabulaire sans lequel « tuer un mutant » (reachability + infection + propagation) ne veut rien dire.
+Mutation (ch. 9) is the only family of criteria in the book that requires **all four** conditions: graph criteria require only reachability, logic criteria add infection, and only mutation requires propagation to the output (p. 318). Chapter 2 therefore provides the vocabulary without which "killing a mutant" (reachability + infection + propagation) means nothing.
 
-## Ce que le chapitre ne donne pas
+## What the chapter does not provide
 
-- **Aucun critère quantitatif** : RIPR est qualitatif. « Combien de tests » est laissé aux critères du chapitre 5 et suivants.
-- **La revealability est renvoyée au ch. 4** (automatisation) : le livre dit qu'elle sera traitée plus loin, sans la formaliser ici.
+- **No quantitative criterion**: RIPR is qualitative. "How many tests" is left to the criteria of chapter 5 and following.
+- **Revealability is referred to ch. 4** (automation): the book says it will be addressed later, without formalizing it here.

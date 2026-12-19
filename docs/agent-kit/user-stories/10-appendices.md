@@ -1,223 +1,223 @@
-# Annexes — XP et réponses (pages 231-262)
+# Appendices — XP and answers (pages 231-262)
 
-Dernier bloc du livre : une présentation d'Extreme Programming (annexe A, p. 233-243), puis les corrigés des questions posées à la fin de chaque chapitre (annexe B, p. 245-257). Ni l'une ni l'autre n'ajoute de méthode nouvelle. L'annexe A donne le cadre d'origine des stories ; l'annexe B rejoue, en format question-réponse, les critères déjà exposés dans les chapitres 1 à 16.
+Last block of the book: a presentation of Extreme Programming (appendix A, p. 233-243), then the answers to questions asked at the end of each chapter (appendix B, p. 245-257). Neither adds new method. Appendix A gives the original context of stories; appendix B replays, in question-and-answer format, the criteria already exposed in chapters 1 to 16.
 
-**Provenance** : pages PDF 254-285, soit les pages imprimées 231-262. Pagination : page imprimée = page PDF − 23. Le filigrane d'export (`ptg`, « From the Library of www.wowebook.com ») est retiré des citations. Les pages 232, 244 et 258 sont blanches et ne portent aucune mention utile. La fin du fichier source (p. 259-262) est la bibliographie, hors périmètre de ce digest.
+**Provenance**: PDF pages 254-285, that is printed pages 231-262. Pagination: printed page = PDF page − 23. The export watermark (`ptg`, "From the Library of www.wowebook.com") is removed from quotations. Pages 232, 244 and 258 are blank and carry no useful mention. The end of the source file (p. 259-262) is the bibliography, outside the scope of this digest.
 
-**Angle de lecture** : ce qui, dans ces deux annexes, sert à un agent qui doit **écrire, dimensionner, découper ou tester** une story. Les réponses portant sur la vélocité, les burndown charts, la planification de release ou les rituels Scrum sont volontairement laissées de côté : elles relèvent de l'organisation de projet, pas de la rédaction d'une story.
-
----
-
-## Annexe A — XP en bref (p. 233-243)
-
-Cohn ouvre par un avertissement de dosage : « You do not need to know much about Extreme Programming to read and benefit from this book » (p. 231). Les stories viennent de XP, mais le livre se lit sans XP. L'annexe est donc une mise en contexte, pas un prérequis.
-
-L'annexe suit un plan annoncé explicitement (p. 233) : les rôles, les douze pratiques, les valeurs.
-
-### Les rôles (p. 233-234)
-
-**Le client XP** (`XP customer`). Il est responsable de trois choses, énumérées d'un bloc : écrire les stories, les prioriser, et écrire puis exécuter les tests qui montrent que les stories ont été développées comme attendu (p. 233). Ce n'est pas nécessairement un utilisateur : à défaut, c'est souvent un chef de produit, un chef de projet ou un analyste métier.
-
-Le rôle peut être tenu par une **équipe cliente**, composée de plusieurs personnes fortement intéressées, souvent avec des testeurs pour aider à créer les tests d'acceptation. Règle dès qu'il y a plusieurs clients : « it is important that they speak with one voice », le plus souvent en désignant un individu comme *first among equals* (p. 233).
-
-**Le programmeur XP**. Le rôle couvre un spectre technique large : XP ne distingue pas programmeurs, concepteurs, administrateurs de base de données. Tous travaillent en équipe et partagent des responsabilités qui, ailleurs, seraient attribuées à des individus. Sur les tests, la formulation est nette : presque tous les processus attendent des tests unitaires, « XP takes this expectation seriously and programmers are expected to develop automated unit tests for everything they write » (p. 234).
-
-**Le coach et le chef de projet**. Rôles optionnels, parfois fusionnés. Le coach surveille l'usage des pratiques et « gently nudging them back on track when they stray » (p. 234). Le chef de projet est « more leader than manager » : il protège l'équipe de la bureaucratie et lève les obstacles.
-
-Ce que cela implique pour une story : la responsabilité d'écriture n'est pas celle du développeur. Elle est côté client, avec des testeurs en renfort pour la partie vérification.
-
-### Les douze pratiques (p. 234-240)
-
-Cohn prévient avant de les lister : les pratiques sont « highly synergistic and interdependent » (p. 234). Elles se soutiennent mutuellement — le refactoring est facilité par le binôme, le design simple, la propriété collective, l'intégration continue et les tests. D'où la conséquence pratique : ce n'est pas un buffet où l'on prend ses préférées. « After becoming experienced with XP, you may choose to drop or alter a practice but you really should delay customizing XP until becoming experienced with standard XP » (p. 234).
-
-La liste de la p. 234-235 comporte une coquille de composition : « team code ownership » y figure, alors que le corps du texte (p. 238) et le résumé (p. 242) disent « collective code ownership ». Même pratique, deux étiquettes.
-
-**1. Petites releases** (p. 235). Le projet avance par itérations de une à trois semaines. Une fonctionnalité décrite par une story est livrée **entièrement** dans une seule itération : « A team is not allowed to deliver half of a feature. Similarly, a team is not allowed to deliver the full feature but at half the quality. » À la fin de chaque itération, du code fonctionnel et testé, immédiatement utilisable.
-
-La durée d'itération est choisie au début et conservée ; typiquement une à deux semaines, jamais plus de quatre. Critère de choix : la plus courte possible qui livre encore une valeur tangible. En cas d'hésitation entre deux durées, prendre la plus courte (p. 235).
-
-L'itération est une **boîte temporelle ferme** : on ne décale pas la fin parce qu'il manque deux jours. « The amount of work the team does (but not the quality of that work) is adjusted to accommodate the iteration » (p. 235). C'est l'arbitrage fondateur : c'est le périmètre qui cède, jamais la qualité.
-
-**2. Le jeu de la planification** (p. 235-236). Nom XP de la planification de release et d'itération. Préalable : le client a écrit les stories sur des fiches, les développeurs ont porté l'estimation sur chaque fiche. Les développeurs estiment leur capacité pour l'itération ; le client choisit ses stories par priorité décroissante, à concurrence de cette capacité, sans la dépasser.
-
-Le plan de release qui émerge « almost certainly does not accurately reflect what will be developed and in what order ». C'est une hypothèse, révisée à chaque début d'itération au fil des priorités, de la vitesse observée et de la vraie valeur des estimations (p. 236). La planification d'itération, elle, sélectionne les stories prioritaires puis identifie les tâches nécessaires.
-
-**3. Refactoring** (p. 236). Restructurer ou réécrire le code pour améliorer sa structure sans changer son comportement externe. La dérive décrite est concrète : une méthode conçue pour un usage, retouchée pour un cas particulier, puis un autre, jusqu'à devenir « too fragile for further modification ».
-
-La formulation sur l'obligation est volontairement appuyée : « She's not encouraged to refactor it; she's required to refactor it » (p. 236). Le refactoring est présenté comme le substitut XP du design initial : plutôt que de deviner le comportement à l'avance, on garde le système dans un état qui « perfectly meets known, implemented requirements ».
-
-**4. Tests** (p. 236-237). Deux étages : tests unitaires automatisés côté développeurs, tests d'acceptation côté clients, souvent automatisés par les clients eux-mêmes ou avec de l'aide. Le renversement par rapport à la pratique traditionnelle est explicite : les tests passent devant, dans une pratique appelée *test-driven development*. Cycle court, « minutes, not hours », et une règle : aucun code opérationnel écrit sauf en réponse à un test qui échoue. On écrit le test, on vérifie qu'il échoue, puis seulement on écrit le code qui le fait passer.
-
-Cohn en tire deux promesses fortes : le TDD « guarantees that code will remain well factored and testable », et il rend le code maintenable parce qu'il est « effectively in a maintenance mode right from the start » (p. 237). Voir plus bas ce qu'il faut en faire.
-
-Côté client : pour chaque story, le client définit une série de tests qui déterminent si la story correspond à ses attentes et hypothèses. « In many ways, these customer-written acceptance tests replace the requirements documents of a waterfall process » (p. 237).
-
-**5. Programmation en binôme** (p. 237-238). Deux programmeurs, un clavier, un écran, deux cerveaux. L'un tape en pensant quelques lignes devant, l'autre regarde le code se former et pense plus large : où cela mène, quels problèmes arrivent. Les rôles et les partenaires tournent souvent.
-
-Cohn cite Cockburn et Williams (2001) : pour 15 % de temps de programmation en plus, moins de défauts, moins de code pour le même problème, des problèmes résolus plus vite, davantage de personnes qui comprennent chaque morceau, et une satisfaction au travail accrue (p. 237). L'argument XP spécifique est disciplinaire : refactoriser à chaque fois et écrire toujours le test d'abord demande « a tremendous amount of discipline » ; sans binôme, la tentation de sauter « Just this once… » est trop forte (p. 238).
-
-**6. Rythme soutenable** (p. 238). L'idée : un rythme régulier mais soutenu produit plus sur la durée qu'un rythme non tenable. Ce n'est pas une prescription de quarante heures : chaque équipe détermine son rythme, et il varie probablement selon les individus. Ordre de grandeur donné : environ six heures par jour de binôme, le reste en autres activités, parce que peu de gens tiennent cette intensité longtemps. Le coach surveille l'épuisement.
-
-**7. Propriété collective du code** (p. 238-239). Toute paire peut modifier n'importe quel code ; avec le refactoring, les paires sont même *attendues* à modifier du code qu'elles n'ont pas écrit. La propriété individuelle visait à garantir la cohérence du design ; en XP, « this burden is borne by test-driven development » : une bonne suite de tests unitaires empêche les effets de bord imprévus.
-
-**8. Standard de codage** (p. 239). Puisque le code est collectif, il faut des conventions : nommage des variables et méthodes, formatage des lignes. Une petite équipe soudée peut s'en passer et les faire vivre par folklore ; au-delà de quelques développeurs, mieux vaut les écrire, en restant bref et essentiel.
-
-**9. Design simple** (p. 239). Le design le plus simple qui livre les fonctionnalités demandées. Quatre contraintes, attribuées à Beck (2000) : le code opérationnel et le code de test expriment pleinement l'intention du programmeur ; pas de duplication ; le moins de classes possible ; le moins de méthodes possible.
-
-**10. Métaphore** (p. 239). Une image qui sert de cadre de référence pour tout le système. Exemple vécu par Cohn : le système comme un tableau noir, où diverses parties écrivent ; à la fin, l'utilisateur sauve le contenu ou l'efface. La métaphore simplifie la façon de penser le comportement.
-
-**11. Intégration continue** (p. 240). Les équipes XP intègrent au moins quotidiennement — Cohn répond à un dirigeant qui intègre une fois par mois. Le mécanisme décrit : un développeur termine une petite modification, la commit, un processus déclenche un build complet puis une suite de tests automatisés ; en cas d'échec, le développeur est prévenu par courriel. Les problèmes d'intégration sont traités un par un, par très petits lots, dès qu'ils apparaissent.
-
-**12. Client sur site** (p. 240). Le client s'assoit avec l'équipe, écrit les stories et les tests d'acceptation, et répond aux questions dès qu'elles se posent. Le mur entre exigences, développement et test disparaît. Cohn lie explicitement cette pratique à la méthode des stories : elle est « essential to successful use of the user story approach because of the many conversations that must occur between the customer and the developers » ; sans client sur site, les délais « will disrupt the predictable progress » (p. 240).
-
-### Les quatre valeurs (p. 240-241)
-
-**Communication.** Tous les modes ne se valent pas : le plus souhaitable est le face-à-face, où l'on parle, répond, gestualise et dessine au tableau ; les documents écrits viennent après. Le binôme est une pratique de communication.
-
-**Simplicité.** Rester focalisé sur le problème d'aujourd'hui, pas sur celui anticipé pour demain. Pas d'architecture prévue pour des fonctionnalités au-delà de l'itération courante : « doing the simplest thing that could possibly work » (p. 241).
-
-**Feedback.** Le plus immédiat possible : du binôme qui signale un problème, des tests automatisés, de l'intégration continue, et du client présent qui interagit et écrit les tests d'acceptation.
-
-**Courage.** Courage de refactoriser — adossé aux tests automatisés ; courage d'avancer sans architecture maître — adossé à la métaphore, au design simple, au refactoring et au TDD (p. 241).
-
-### Les cinq principes (p. 241-242)
-
-Cohn ajoute une couche : rapid feedback, assuming simplicity, incremental change, embracing change, doing quality work, attribués à Beck (2000).
-
-C'est là qu'il tranche un débat interne à la communauté : une équipe qui ne pratique que onze des douze pratiques fait-elle encore du XP ? Sa réponse est oui, à condition de vivre par les principes — retour rapide et apprentissage, simplicité d'abord, petits changements incrémentaux, acceptation du changement, exigence constante de qualité. « I think the answer is yes » (p. 241) : c'est une opinion assumée, pas un critère mesuré.
-
-### Ce que le résumé retient (p. 242-243)
-
-Trois points sur les rôles : le client écrit stories et tests d'acceptation et siège avec l'équipe ; la frontière programmeur/testeur est floue, les programmeurs testent leur propre code, les testeurs programment les tests d'acceptation ; coach et chef de projet guident et lèvent les obstacles. Puis les douze pratiques, les quatre valeurs, les cinq principes — sans ajout.
+**Reading angle**: what, in these two appendices, serves an agent that must **write, size, slice or test** a story. Answers concerning velocity, burndown charts, release planning or Scrum rituals are deliberately left aside: they belong to project organization, not story writing.
 
 ---
 
-## Annexe B — réponses choisies (p. 245-257)
+## Appendix A — XP in brief (p. 233-243)
 
-L'annexe B reprend les questions de fin de chapitre. Elle est utile moins par ses réponses — souvent déjà dans le corps du texte — que par les **cas concrets** qu'elle tranche. Sélection ci-dessous, limitée à l'écriture, la taille, la découpe et les tests.
+Cohn opens with a dosage warning: "You do not need to know much about Extreme Programming to read and benefit from this book" (p. 231). Stories come from XP, but the book can be read without XP. The appendix is therefore context, not a prerequisite.
 
-### Écrire une story
+The appendix follows an explicitly announced plan (p. 233): roles, the twelve practices, values.
 
-**« What are the three parts of a user story? »** — Réponse : « Card, Conversation, and Confirmation » (p. 245). Rappel sec des trois aspects, sans développement.
+### Roles (p. 233-234)
 
-**« Who is on the customer team? »** — Ceux qui garantissent que le logiciel répondra aux besoins des utilisateurs visés : testeurs, chef de produit, utilisateurs réels, concepteurs d'interaction (p. 245).
+**The XP customer** (`XP customer`). They are responsible for three things, listed in one block: write the stories, prioritize them, and write then run the tests showing that stories were developed as expected (p. 233). It is not necessarily a user: failing that, it is often a product manager, project manager or business analyst.
 
-**Le tri de dix stories** (question 1.3, p. 245-246). C'est l'exercice le plus directement réutilisable, parce qu'il montre le raisonnement sur des cas limites plutôt que la règle :
+The role can be held by a **customer team**, made of several strongly interested people, often with testers to help create acceptance tests. Rule as soon as there are several customers: "it is important that they speak with one voice", most often by designating one individual as *first among equals* (p. 233).
 
-| Story | Verdict de Cohn |
+**The XP programmer**. The role covers a broad technical spectrum: XP does not distinguish programmers, designers, database administrators. All work as a team and share responsibilities that elsewhere would be assigned to individuals. On tests, the wording is clear: almost all processes expect unit tests, "XP takes this expectation seriously and programmers are expected to develop automated unit tests for everything they write" (p. 234).
+
+**The coach and project manager**. Optional roles, sometimes merged. The coach watches practice usage and "gently nudging them back on track when they stray" (p. 234). The project manager is "more leader than manager": protecting the team from bureaucracy and removing obstacles.
+
+What this implies for a story: writing responsibility is not the developer's. It is on the customer side, with testers reinforcing the verification part.
+
+### The twelve practices (p. 234-240)
+
+Cohn warns before listing them: practices are "highly synergistic and interdependent" (p. 234). They support one another — refactoring is facilitated by pairing, simple design, collective ownership, continuous integration and tests. Hence the practical consequence: it is not a buffet where you take your favorites. "After becoming experienced with XP, you may choose to drop or alter a practice but you really should delay customizing XP until becoming experienced with standard XP" (p. 234).
+
+The list on p. 234-235 contains a composition typo: "team code ownership" appears there, whereas the body (p. 238) and summary (p. 242) say "collective code ownership". Same practice, two labels.
+
+**1. Small releases** (p. 235). The project advances by iterations of one to three weeks. A feature described by a story is delivered **entirely** in one iteration: "A team is not allowed to deliver half of a feature. Similarly, a team is not allowed to deliver the full feature but at half the quality." At the end of each iteration, working tested code, immediately usable.
+
+Iteration length is chosen at the start and kept; typically one to two weeks, never more than four. Selection criterion: the shortest possible that still delivers tangible value. In case of hesitation between two lengths, take the shorter (p. 235).
+
+The iteration is a **firm timebox**: you do not delay the end because two days are missing. "The amount of work the team does (but not the quality of that work) is adjusted to accommodate the iteration" (p. 235). It is the founding trade-off: scope yields, never quality.
+
+**2. The planning game** (p. 235-236). XP's name for release and iteration planning. Prerequisite: the customer has written stories on cards, developers have put estimates on each card. Developers estimate their capacity for the iteration; the customer chooses stories in decreasing priority, up to that capacity, without exceeding it.
+
+The release plan that emerges "almost certainly does not accurately reflect what will be developed and in what order". It is a hypothesis, revised at the start of each iteration according to priorities, observed speed and the true value of estimates (p. 236). Iteration planning selects priority stories then identifies necessary tasks.
+
+**3. Refactoring** (p. 236). Restructuring or rewriting code to improve its structure without changing external behavior. The drift described is concrete: a method designed for one use, tweaked for a special case, then another, until becoming "too fragile for further modification".
+
+The wording on the obligation is deliberately emphatic: "She's not encouraged to refactor it; she's required to refactor it" (p. 236). Refactoring is presented as XP's substitute for initial design: rather than guessing behavior in advance, the system is kept in a state that "perfectly meets known, implemented requirements".
+
+**4. Tests** (p. 236-237). Two tiers: automated unit tests on the developer side, acceptance tests on the customer side, often automated by the customers themselves or with help. The reversal compared to traditional practice is explicit: tests come first, in a practice called *test-driven development*. Short cycle, "minutes, not hours", and one rule: no production code written except in response to a failing test. You write the test, check it fails, then only write the code that makes it pass.
+
+Cohn draws two strong promises from it: TDD "guarantees that code will remain well factored and testable", and makes code maintainable because it is "effectively in a maintenance mode right from the start" (p. 237). See below what to make of this.
+
+Customer side: for each story, the customer defines a series of tests determining whether the story matches their expectations and assumptions. "In many ways, these customer-written acceptance tests replace the requirements documents of a waterfall process" (p. 237).
+
+**5. Pair programming** (p. 237-238). Two programmers, one keyboard, one screen, two brains. One types while thinking a few lines ahead, the other watches the code take shape and thinks broader: where it leads, what problems arise. Roles and partners often rotate.
+
+Cohn cites Cockburn and Williams (2001): for 15% more programming time, fewer defects, less code for the same problem, problems solved faster, more people understanding each piece, and higher job satisfaction (p. 237). The specific XP argument is disciplinary: refactoring every time and always writing the test first demands "a tremendous amount of discipline"; without pairing, the temptation to skip "Just this once…" is too strong (p. 238).
+
+**6. Sustainable pace** (p. 238). The idea: a regular but sustained pace produces more over time than an unsustainable pace. It is not a forty-hour prescription: each team determines its pace, and it probably varies across individuals. Order of magnitude given: about six hours per day of pairing, the rest in other activities, because few people sustain that intensity long. The coach watches for burnout.
+
+**7. Collective code ownership** (p. 238-239). Any pair may modify any code; with refactoring, pairs are even *expected* to modify code they did not write. Individual ownership aimed to guarantee design consistency; in XP, "this burden is borne by test-driven development": a good unit test suite prevents unexpected side effects.
+
+**8. Coding standard** (p. 239). Since code is collective, conventions are needed: naming variables and methods, line formatting. A small tight team can do without and let them live by folklore; beyond a few developers, better to write them, staying brief and essential.
+
+**9. Simple design** (p. 239). The simplest design that delivers the requested features. Four constraints, attributed to Beck (2000): production and test code fully express the programmer's intent; no duplication; as few classes as possible; as few methods as possible.
+
+**10. Metaphor** (p. 239). An image serving as a reference frame for the whole system. Example experienced by Cohn: the system as a blackboard, where various parts write; at the end, the user saves the content or erases it. The metaphor simplifies how behavior is thought about.
+
+**11. Continuous integration** (p. 240). XP teams integrate at least daily — Cohn answers a manager who integrates once a month. Mechanism described: a developer finishes a small change, commits it, a process triggers a full build then a suite of automated tests; on failure, the developer is notified by email. Integration problems are handled one by one, in very small batches, as they appear.
+
+**12. On-site customer** (p. 240). The customer sits with the team, writes stories and acceptance tests, and answers questions as they arise. The wall between requirements, development and testing disappears. Cohn explicitly links this practice to the story method: it is "essential to successful use of the user story approach because of the many conversations that must occur between the customer and the developers"; without an on-site customer, delays "will disrupt the predictable progress" (p. 240).
+
+### The four values (p. 240-241)
+
+**Communication.** Not all modes are equal: the most desirable is face-to-face, where you speak, answer, gesture and draw on the board; written documents come afterward. Pairing is a communication practice.
+
+**Simplicity.** Stay focused on today's problem, not tomorrow's anticipated one. No architecture planned for features beyond the current iteration: "doing the simplest thing that could possibly work" (p. 241).
+
+**Feedback.** As immediate as possible: from the pair signaling a problem, from automated tests, from continuous integration, and from the present customer who interacts and writes acceptance tests.
+
+**Courage.** Courage to refactor — backed by automated tests; courage to move forward without a master architecture — backed by metaphor, simple design, refactoring and TDD (p. 241).
+
+### The five principles (p. 241-242)
+
+Cohn adds a layer: rapid feedback, assuming simplicity, incremental change, embracing change, doing quality work, attributed to Beck (2000).
+
+This is where he settles an internal community debate: is a team practicing only eleven of the twelve practices still doing XP? His answer is yes, provided it lives by the principles — rapid feedback and learning, simplicity first, small incremental changes, acceptance of change, constant demand for quality. "I think the answer is yes" (p. 241): it is an accepted opinion, not a measured criterion.
+
+### What the summary retains (p. 242-243)
+
+Three points on roles: the customer writes stories and acceptance tests and sits with the team; the programmer/tester boundary is blurred, programmers test their own code, testers program acceptance tests; coach and project manager guide and remove obstacles. Then the twelve practices, four values, five principles — without addition.
+
+---
+
+## Appendix B — selected answers (p. 245-257)
+
+Appendix B takes up the end-of-chapter questions. It is useful less for its answers — often already in the body — than for the **concrete cases** it settles. Selection below, limited to writing, sizing, slicing and testing.
+
+### Writing a story
+
+**"What are the three parts of a user story?"** — Answer: "Card, Conversation, and Confirmation" (p. 245). A dry reminder of the three aspects, without development.
+
+**"Who is on the customer team?"** — Those who guarantee the software will meet the needs of intended users: testers, product manager, real users, interaction designers (p. 245).
+
+**Sorting ten stories** (question 1.3, p. 245-246). It is the most directly reusable exercise, because it shows reasoning on borderline cases rather than the rule:
+
+| Story | Cohn's verdict |
 |---|---|
-| L'utilisateur peut exécuter le système sous Windows XP et Linux | Bonne story |
-| Tout graphique et diagramme sera fait avec une bibliothèque tierce | Pas bonne : les utilisateurs ne se soucient pas de *comment* c'est fait |
-| L'utilisateur peut annuler jusqu'à cinquante commandes | Bonne story |
-| Le logiciel sera livré avant le 30 juin | Pas bonne : c'est une contrainte, à traiter en planification de release |
-| Le logiciel sera écrit en Java | Probablement pas bonne, mais cela dépend du produit : pour une bibliothèque vendue à des programmeurs Java, les utilisateurs s'en soucient |
-| L'utilisateur choisit son pays dans une liste déroulante | Bonne, mais peut-être un peu petite |
-| Le système utilisera Log4J pour journaliser les erreurs | Pas bonne telle qu'écrite : ne doit pas imposer Log4J |
-| L'utilisateur est invité à sauvegarder après 15 minutes sans sauvegarde | Bonne story |
-| L'utilisateur peut sélectionner une fonction « Export to XML » | Bonne story |
-| L'utilisateur peut exporter des données en XML | Bonne story |
+| The user can run the system on Windows XP and Linux | Good story |
+| All graphing and charting will be done using a third-party library | Not good: users do not care *how* it is done |
+| The user can undo up to fifty commands | Good story |
+| The software will be released by June 30 | Not good: it is a constraint, to handle in release planning |
+| The software will be written in Java | Probably not good, but depends on the product: for a library sold to Java programmers, users care |
+| The user chooses their country from a drop-down list | Good, but perhaps a little small |
+| The system will use Log4J to log errors | Not good as written: must not impose Log4J |
+| The user is prompted to save after 15 minutes without saving | Good story |
+| The user can select an "Export to XML" feature | Good story |
+| The user can export data as XML | Good story |
 
-Deux enseignements. D'abord, la frontière n'est pas « fonctionnel / technique » mais **« ce dont l'utilisateur se soucie »** : le choix de la langue ou de la bibliothèque passe si et seulement si c'est l'utilisateur qui en subit ou en recherche l'effet. Ensuite, une même intention peut s'écrire avec ou sans le mot « fonctionnalité » : « Export to XML » et « exporter des données en XML » sont toutes deux acceptées (p. 246).
+Two lessons. First, the boundary is not "functional / technical" but **"what the user cares about"**: the choice of language or library passes if and only if it is the user who experiences or seeks its effect. Second, the same intention can be written with or without the word "feature": "Export to XML" and "export data as XML" are both accepted (p. 246).
 
-**« What advantages do requirements conversations have over requirements documents? »** — Les documents écrits « imply a precision that they can't back ». Les stories, avec les fiches comme rappel pour tenir des conversations, évitent cette fausse apparence de précision. Écrire ne garantit pas que le client obtienne ce qu'il veut : « at best customers will get what was written down ». Les conversations fréquentes, surtout proches du développement de la fonctionnalité, produisent une compréhension plus grande et partagée (p. 246).
+**"What advantages do requirements conversations have over requirements documents?"** — Written documents "imply a precision that they can't back". Stories, with cards as reminders to hold conversations, avoid this false appearance of precision. Writing does not guarantee the customer gets what they want: "at best customers will get what was written down". Frequent conversations, especially close to feature development, produce greater shared understanding (p. 246).
 
-**« Why would you want to write tests on the back of a story card? »** — Parce que c'est un excellent moyen pour le client de communiquer ses attentes et ses hypothèses sur la story (p. 246).
+**"Why would you want to write tests on the back of a story card?"** — Because it is an excellent way for the customer to communicate their expectations and assumptions about the story (p. 246).
 
-**Le tri de cinq stories** (question 2.1, p. 246-247) :
+**Sorting five stories** (question 2.1, p. 246-247):
 
 | Story | Verdict |
 |---|---|
-| « L'utilisateur peut rapidement maîtriser le système » | À changer : ni « rapidement » ni « maîtriser » ne sont définis |
-| « L'utilisateur peut modifier l'adresse d'un CV » | Probablement trop petite, mais acceptable selon le temps d'implémentation |
-| « L'utilisateur peut ajouter, modifier et supprimer plusieurs CV » | Story composée : à découper |
-| « Le système calcule des approximations de point-selle pour des distributions de formes quadratiques en variables normales » | Si le client l'a écrite, il sait probablement ce que cela veut dire ; si les développeurs ne comprennent pas, le client doit la réécrire — ou au moins avoir une bonne conversation — pour qu'ils puissent l'estimer |
-| « Toutes les erreurs d'exécution sont journalisées de manière cohérente » | Acceptable telle quelle |
+| "A user can quickly master the system" | To change: neither "quickly" nor "master" is defined |
+| "A user can edit the address on a resume" | Probably too small, but acceptable depending on implementation time |
+| "A user can add, edit and delete multiple resumes" | Compound story: to slice |
+| "The system computes saddle-point approximations for quadratic-form distributions in normal variables" | If the customer wrote it, they probably know what it means; if developers do not understand, the customer must rewrite it — or at least have a good conversation — so they can estimate it |
+| "All runtime errors are logged in a consistent manner" | Acceptable as is |
 
-Le quatrième cas est le plus intéressant pour un agent : le critère n'est pas la simplicité du vocabulaire, mais **la capacité des développeurs à estimer**. Une story illisible pour l'équipe est un défaut, même si elle est exacte pour le client.
+The fourth case is the most interesting for an agent: the criterion is not vocabulary simplicity, but **the developers' ability to estimate**. A story unreadable to the team is a defect, even if accurate for the customer.
 
-**« What is wrong with the requirements statement, “All multipage reports should be numbered”? »** — « should be numbered » est ambigu : est-ce que les programmeurs doivent coder la fonctionnalité sans y être obligés ? Est-ce que les pages doivent être numérotées s'il reste de la place ? (p. 255). Le défaut n'est pas le « devrait » en soi, mais ce qu'il laisse indécidable.
+**"What is wrong with the requirements statement, 'All multipage reports should be numbered'?"** — "should be numbered" is ambiguous: must programmers code the feature without being obliged to? must pages be numbered if there is space left? (p. 255). The flaw is not "should" in itself, but what it leaves undecidable.
 
-### Dimensionner et fermer une story
+### Sizing and closing a story
 
-**« Which of these stories is appropriately sized and can be considered a closed story? »** (question 7.2, p. 250) :
+**"Which of these stories is appropriately sized and can be considered a closed story?"** (question 7.2, p. 250):
 
 | Story | Verdict |
 |---|---|
-| « L'utilisateur peut sauvegarder ses préférences » | Fermée ou non selon le système ; plutôt du côté petit, mais probablement acceptable selon le système et l'équipe |
-| « L'utilisateur peut changer la carte bancaire utilisée par défaut » | Fermée et correctement dimensionnée |
-| « L'utilisateur peut se connecter au système » | Non fermée et probablement trop petite |
+| "A user can save their preferences" | Closed or not depending on the system; rather on the small side, but probably acceptable depending on system and team |
+| "A user can change the default credit card" | Closed and correctly sized |
+| "A user can log in to the system" | Not closed and probably too small |
 
-Trois remarques. La fermeture n'est pas une propriété intrinsèque de la phrase : elle dépend du système (« depending on the system »). La taille non plus : le même énoncé peut être acceptable pour une équipe et trop petit pour une autre. Enfin, « se connecter » est l'exemple type de la story trop petite, non fermée.
+Three remarks. Closure is not an intrinsic property of the sentence: it depends on the system ("depending on the system"). Size is not either: the same statement can be acceptable for one team and too small for another. Finally, "log in" is the typical example of the too-small, non-closed story.
 
-**« What simple changes could improve the story “Users can post their resumes”? »** — Le problème est qu'on ne sait pas si un utilisateur peut poster plusieurs CV. La conversation le ferait probablement émerger, mais mieux vaut écrire : « A Job Seeker can post one or more resumes » (p. 250). Leçon : un pluriel implicite est une ambiguïté, pas un détail.
+**"What simple changes could improve the story 'Users can post their resumes'?"** — The problem is that we do not know whether a user can post several resumes. The conversation would probably bring it out, but better to write: "A Job Seeker can post one or more resumes" (p. 250). Lesson: an implicit plural is an ambiguity, not a detail.
 
-**« What should the team do if they are consistently running out of room to write on the story cards? »** — Utiliser des fiches plus petites, pour s'imposer la discipline de laisser les détails hors de la description (p. 255). La contrainte matérielle est ici un outil de rédaction, pas une gêne.
+**"What should the team do if they are consistently running out of room to write on the story cards?"** — Use smaller cards, to impose the discipline of leaving details out of the description (p. 255). The material constraint is here a writing tool, not an annoyance.
 
-**« What could cause the customer to have a difficult time prioritizing stories? »** — Les stories sont peut-être de la mauvaise taille, trop grandes ou trop petites, ou n'expriment pas clairement de valeur pour les utilisateurs ou les clients (p. 255). La difficulté à prioriser est donc un symptôme de rédaction ou de dimensionnement, pas seulement de gouvernance.
+**"What could cause the customer to have a difficult time prioritizing stories?"** — Stories may be the wrong size, too big or too small, or fail to clearly express value for users or customers (p. 255). Difficulty prioritizing is therefore a symptom of writing or sizing, not only of governance.
 
-**« What should you do if the team is consistently finding it difficult to plan the next iteration? »** — Envisager que trop de stories soient interdépendantes, ou trop petites, ou trop grandes (p. 255).
+**"What should you do if the team is consistently finding it difficult to plan the next iteration?"** — Consider that too many stories are interdependent, or too small, or too big (p. 255).
 
-**« Do you prefer to write stories on note cards or in a software system? »** — Les fiches papier l'emportent souvent par leur simplicité : leur espace limité aide à garder les stories brèves, et on peut les déplacer sur une table ou un mur pour planifier. Une équipe non colocalisée ou soumise à de strictes exigences de traçabilité préférera un logiciel (p. 256).
+**"Do you prefer to write stories on note cards or in a software system?"** — Paper cards often win through simplicity: their limited space helps keep stories brief, and they can be moved on a table or wall for planning. A non-colocated team or one subject to strict traceability requirements will prefer software (p. 256).
 
-### Découper
+### Slicing
 
-**« Break this epic up into appropriately sized component stories: “A user can make and change automated job search agents.” »** — Minimum deux stories, une pour créer, une pour modifier. Mais la découpe peut prendre plusieurs formes, « depending on how long the stories are likely to take to implement » (p. 246-247). Exemple donné :
+**"Break this epic up into appropriately sized component stories: 'A user can make and change automated job search agents.'"** — Minimum two stories, one to create, one to edit. But slicing can take several forms, "depending on how long the stories are likely to take to implement" (p. 246-247). Example given:
 
-- créer un agent de recherche automatique ;
-- éditer les paramètres de recherche de l'agent ;
-- changer les heures d'exécution de l'agent ;
-- changer la façon dont les résultats de l'agent sont rapportés.
+- create an automated search agent;
+- edit the agent's search parameters;
+- change the agent's run times;
+- change how the agent's results are reported.
 
-La découpe suit donc les **axes de variation fonctionnelle**, et son grain est calibré sur la durée d'implémentation, pas sur une nomenclature.
+Slicing therefore follows **axes of functional variation**, and its grain is calibrated on implementation duration, not on a nomenclature.
 
-**« Assume the story “A Job Seeker can search for open jobs” is too large to fit into one iteration. How would you split it? »** — Découpe possible selon les paramètres de recherche (lieu, mots-clés, intitulé de poste, salaire), et selon la présentation des résultats. Cohn propose une première story avec une liste très simple des postes trouvés, puis des stories d'enrichissement : plus de détails par poste, tri choisi par l'utilisateur, champs affichés, lien vers une fiche complète (p. 249-250). La première tranche est volontairement minimale ; les suivantes ajoutent de la valeur sans refaire la première.
+**"Assume the story 'A Job Seeker can search for open jobs' is too large to fit into one iteration. How would you split it?"** — Possible slicing by search parameters (location, keywords, job title, salary), and by results presentation. Cohn proposes a first story with a very simple list of found positions, then enrichment stories: more detail per position, user-chosen sorting, displayed fields, link to a full page (p. 249-250). The first slice is deliberately minimal; following ones add value without redoing the first.
 
-**« How do you know if you are splitting too many stories? »** — Il faut s'en remettre à son intuition (« you have to rely on your gut feel »). Découper souvent est légitime quand la story a été écrite exprès comme une épopée, ou quand elle est trop grosse pour une itération. Si l'on découpe fréquemment pour d'autres raisons, c'est probablement trop (p. 255). Cohn ne fournit aucun seuil.
+**"How do you know if you are splitting too many stories?"** — You have to rely on gut feel ("you have to rely on your gut feel"). Splitting often is legitimate when the story was written deliberately as an epic, or when it is too big for an iteration. If you split frequently for other reasons, it is probably too much (p. 255). Cohn provides no threshold.
 
-### Tester
+### Testing
 
-**« Who specifies the tests? Who helps? »** — Le client spécifie les tests. Il travaille généralement avec un programmeur ou un testeur pour les créer, mais « minimally the customer needs to specify the tests that will be used to know when a story has been correctly developed » (p. 249).
+**"Who specifies the tests? Who helps?"** — The customer specifies the tests. They generally work with a programmer or tester to create them, but "minimally the customer needs to specify the tests that will be used to know when a story has been correctly developed" (p. 249).
 
-**« Why specify tests before the stories are coded? »** — Parce que c'est « a useful and effective method for communicating the customer's assumptions about the new functionality » (p. 249). La justification est celle de la communication, pas de la prévention des bugs.
+**"Why specify tests before the stories are coded?"** — Because it is "a useful and effective method for communicating the customer's assumptions about the new functionality" (p. 249). The justification is communication, not bug prevention.
 
-**« How would you test the constraint “The software will be easy to use”? »** — Il faut d'abord définir « facile à utiliser » : un utilisateur expérimenté qui fait les tâches courantes en un minimum de frappes, ou un nouvel utilisateur qui atteint vite un niveau de maîtrise ? Le plus souvent, c'est la seconde lecture. D'où un test possible : un nouvel utilisateur peut chercher un emploi, s'inscrire et poster son CV dans les trente minutes suivant sa première exposition au système (p. 250). Ces tests ne passent pas dans les builds nocturnes ; ils se vérifient par des tests d'utilisabilité occasionnels, en observant de nouveaux utilisateurs.
+**"How would you test the constraint 'The software will be easy to use'?"** — First define "easy to use": an experienced user doing common tasks in a minimum of keystrokes, or a new user quickly reaching a level of mastery? Most often it is the second reading. Hence a possible test: a new user can search for a job, register and post their resume within thirty minutes of first exposure to the system (p. 250). These tests do not run in nightly builds; they are checked by occasional usability tests, observing new users.
 
-**« How should you handle a requirement for a system to scale up to use by 1,000 concurrent users? »** — L'écrire comme une contrainte, puis l'accompagner des tests adéquats : commencer par un test à 100 utilisateurs simultanés dans une itération, et monter progressivement jusqu'à 1 000 sur plusieurs itérations (p. 256). La contrainte n'est pas une story, mais elle se vérifie par paliers.
+**"How should you handle a requirement for a system to scale up to use by 1,000 concurrent users?"** — Write it as a constraint, then accompany it with adequate tests: start with a test at 100 simultaneous users in one iteration, and rise gradually to 1,000 over several iterations (p. 256). The constraint is not a story, but it is verified in stages.
 
 ---
 
-## Ce que le livre affirme sans le prouver
+## What the book asserts without proving
 
-Cette section isole les affirmations que Cohn énonce comme des évidences et qui, dans ces deux annexes, ne sont adossées à aucune mesure.
+This section isolates the assertions Cohn states as obvious and which, in these two appendices, rest on no measurement.
 
-- **La synergie des douze pratiques.** « highly synergistic and interdependent », et l'interdiction de choisir ses préférées (p. 234) : c'est un argument de conception, pas un résultat. Aucune donnée sur ce que coûte l'omission d'une pratique.
-- **Le TDD garantit un code bien structuré et testable** (p. 237). « Guarantees » est un mot fort, sans preuve ni condition. Le livre ne discute ni les cas où la suite de tests survit au code qu'elle ne décrit plus, ni le coût de maintenance des tests.
-- **Le chiffre de 15 % pour le binôme** (p. 237) vient d'une seule étude citée (Cockburn et Williams, 2001), résumée en cinq bénéfices. Les conditions de l'étude ne sont pas discutées, pas plus que leur transférabilité.
-- **Le client sur site est essentiel** au succès de l'approche stories, faute de quoi les délais perturbent la progression (p. 240). L'affirmation est catégorique ; aucun cas de client distant qui fonctionne n'est examiné.
-- **Le rythme soutenable produit plus sur la durée** (p. 238). C'est présenté comme une croyance d'équipe (« The belief is »), et le livre ne va pas plus loin.
-- **La propriété collective est sûre parce que les tests unitaires empêchent les effets de bord** (p. 239). Cela suppose une suite de tests exhaustive, hypothèse jamais quantifiée.
-- **Onze pratiques sur douze suffisent si l'on vit les principes** (p. 241). Cohn le dit lui-même comme une opinion (« I think »), et les cinq principes sont assez généraux pour être invoqués par presque n'importe quelle équipe.
-- **Les verdicts de l'annexe B.** « Probablement trop petite », « peut ou non être fermée », « dépend du système » : ce sont des jugements pédagogiques sur des exemples choisis, pas des règles issues d'un corpus. La réponse sur la découpe excessive l'avoue : « you have to rely on your gut feel » (p. 255).
-- **Le lien entre difficulté à prioriser et taille des stories** (p. 255) est une inférence plausible, pas une observation.
+- **The synergy of the twelve practices.** "highly synergistic and interdependent", and the prohibition on choosing favorites (p. 234): it is a design argument, not a result. No data on what omitting a practice costs.
+- **TDD guarantees well-structured, testable code** (p. 237). "Guarantees" is a strong word, without proof or condition. The book discusses neither cases where the test suite outlives the code it no longer describes, nor test maintenance cost.
+- **The 15% figure for pairing** (p. 237) comes from a single cited study (Cockburn and Williams, 2001), summarized in five benefits. The study's conditions are not discussed, nor their transferability.
+- **The on-site customer is essential** to the success of the story approach, otherwise delays disrupt progress (p. 240). The claim is categorical; no working remote-customer case is examined.
+- **Sustainable pace produces more over time** (p. 238). It is presented as a team belief ("The belief is"), and the book goes no further.
+- **Collective ownership is safe because unit tests prevent side effects** (p. 239). This assumes an exhaustive test suite, an assumption never quantified.
+- **Eleven practices out of twelve suffice if you live the principles** (p. 241). Cohn says it himself as an opinion ("I think"), and the five principles are general enough to be invoked by almost any team.
+- **The verdicts in appendix B.** "Probably too small", "may or may not be closed", "depends on the system": these are pedagogical judgments on chosen examples, not rules derived from a corpus. The answer on excessive slicing admits it: "you have to rely on your gut feel" (p. 255).
+- **The link between difficulty prioritizing and story size** (p. 255) is a plausible inference, not an observation.
 
-## Ce qu'un agent peut conclure, et ce qu'il ne peut pas
+## What an agent can conclude, and what it cannot
 
-**Ce qu'il peut conclure.**
+**What it can conclude.**
 
-1. **Le rôle d'écriture est côté client.** Si l'agent rédige une story, il le fait en tenant le rôle du client ou en préparant sa décision — pas en se substituant silencieusement à lui. La story doit rester vérifiable par des tests que le client reconnaît (p. 233, 237, 249).
-2. **Le critère de bonne story est l'effet pour l'utilisateur, pas la pureté technique.** Une contrainte de plateforme, de langue ou de bibliothèque peut être acceptable si les utilisateurs visés s'en soucient (p. 245-246) ; sinon elle sort de la story et va en contrainte ou en décision technique.
-3. **Une story doit pouvoir être estimée par l'équipe.** Si les développeurs ne comprennent pas l'énoncé, la bonne action est de réécrire ou de converser, pas de forcer l'estimation (p. 246). C'est un critère opérationnel utilisable avant toute estimation.
-4. **La fermeture et la taille sont contextuelles.** « Se connecter » est l'exemple canonique de la story trop petite et non fermée (p. 250) ; « modifier la carte bancaire par défaut » est l'exemple de la story correctement dimensionnée. Mais Cohn répète « depending on the system » : aucun seuil universel n'est donné.
-5. **La découpe suit des axes fonctionnels et se calibre sur la durée.** Les exemples donnés découpent par paramètre, par opération (créer / modifier), par mode de présentation, et livrent d'abord la version la plus simple (p. 246-247, 249-250). Découper horizontalement par couche technique n'apparaît nulle part.
-6. **Écrire les tests avant le code est d'abord un acte de communication.** La raison invoquée est de rendre explicites les hypothèses du client (p. 249), pas d'améliorer la couverture.
-7. **Une contrainte non fonctionnelle se traite par paliers testables**, pas par une story unique : commencer bas et progresser par itérations (p. 256).
-8. **La contrainte matérielle est un outil.** Des fiches petites forcent la brièveté (p. 255) ; le support n'est pas neutre sur le niveau de détail.
+1. **The writing role is on the customer side.** If the agent drafts a story, it does so holding the customer's role or preparing their decision — not silently substituting for them. The story must remain verifiable by tests the customer recognizes (p. 233, 237, 249).
+2. **The criterion for a good story is the effect for the user, not technical purity.** A platform, language or library constraint can be acceptable if the intended users care about it (p. 245-246); otherwise it leaves the story and goes into a constraint or a technical decision.
+3. **A story must be estimatable by the team.** If developers do not understand the statement, the right action is to rewrite or converse, not to force the estimate (p. 246). It is an operational criterion usable before any estimation.
+4. **Closure and size are contextual.** "Log in" is the canonical example of the too-small, non-closed story (p. 250); "change the default credit card" is the example of the correctly sized story. But Cohn repeats "depending on the system": no universal threshold is given.
+5. **Slicing follows functional axes and is calibrated on duration.** The examples given slice by parameter, by operation (create / edit), by presentation mode, and deliver the simplest version first (p. 246-247, 249-250). Horizontal slicing by technical layer appears nowhere.
+6. **Writing tests before code is first an act of communication.** The reason invoked is to make the customer's assumptions explicit (p. 249), not to improve coverage.
+7. **A non-functional constraint is handled in testable stages**, not as a single story: start low and progress by iterations (p. 256).
+8. **The material constraint is a tool.** Small cards force brevity (p. 255); the medium is not neutral on the level of detail.
 
-**Ce qu'il ne peut pas conclure.**
+**What it cannot conclude.**
 
-- **Aucun seuil de taille.** Le livre ne dit jamais « une story doit tenir en X jours » ni « au-delà de Y points, découper ». Les exemples sont jugés au cas par cas, avec des « probablement ».
-- **Aucune recette de découpe exhaustive.** Quatre exemples dans l'annexe B, pas un catalogue. Un agent qui prétend appliquer « la méthode Cohn » de découpe extrapole.
-- **Aucune preuve que ces pratiques produisent les résultats annoncés.** Ni les 15 %, ni la garantie TDD, ni l'effet du client sur site ne sont étayés dans ces pages.
-- **Aucune obligation d'adopter XP en entier.** Cohn lui-même ouvre la porte à onze pratiques sur douze (p. 241) ; l'annexe A est un contexte, pas un cahier des charges pour un agent.
-- **Rien sur le format contemporain des stories.** Pas de « En tant que… je veux… afin de… », pas de Given/When/Then, pas de definition of ready. L'annexe parle de fiches, de conversations et de tests d'acceptation.
-- **Rien sur l'usage de l'IA ou d'un agent rédacteur.** Le livre suppose un client humain présent, une équipe colocalisée et des conversations synchrones ; le cas d'un agent qui écrit seul une story n'est pas traité et ne peut pas être couvert par analogie sans le dire.
+- **No size threshold.** The book never says "a story must fit in X days" or "beyond Y points, slice". The examples are judged case by case, with "probably".
+- **No exhaustive slicing recipe.** Four examples in appendix B, not a catalog. An agent claiming to apply "Cohn's method" of slicing extrapolates.
+- **No proof that these practices produce the announced results.** Neither the 15%, nor the TDD guarantee, nor the on-site customer effect are supported in these pages.
+- **No obligation to adopt XP entirely.** Cohn himself opens the door to eleven practices out of twelve (p. 241); appendix A is context, not a specification for an agent.
+- **Nothing on the contemporary format of stories.** No "As a… I want… so that…", no Given/When/Then, no definition of ready. The appendix speaks of cards, conversations and acceptance tests.
+- **Nothing on the use of AI or a drafting agent.** The book assumes a present human customer, a colocated team and synchronous conversations; the case of an agent writing a story alone is not addressed and cannot be covered by analogy without saying so.

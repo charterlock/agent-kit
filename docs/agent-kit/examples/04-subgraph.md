@@ -1,18 +1,18 @@
-# Sous-graphe — un scénario appelé par un graphe parent
+# Subgraph — a scenario called by a parent graph
 
-*Exemple fictif. Le parent appelle `tdd-microcycle@1` pour un scénario, puis fait relire la preuve. Les commandes citées illustrent des portes ; elles ne viennent pas du kit.*
+*Fictitious example. The parent calls `tdd-microcycle@1` for one scenario, then has the evidence reviewed. The commands cited illustrate gates; they do not come from the kit.*
 
-**Cap** : livrer le scénario S1 de l'export CSV en appelant le micro-cycle TDD, sans recopier ses phases — donné par l'expert-comptable, le 2026-05-20.
+**Goal**: deliver scenario S1 of the CSV export by calling the TDD micro-cycle, without copying its phases — given by the accountant, on 2026-05-20.
 
-**Graphe** :
+**Graph**:
 
 ```graph
 graph: export-csv-scenario
-cap: livrer le scénario S1 de l'export CSV en appelant le micro-cycle TDD
+cap: deliver scenario S1 of the CSV export by calling the TDD micro-cycle
 start: s1
 
 node s1
-  does: faire exécuter S1 par tdd-worker
+  does: have tdd-worker execute S1
   uses: tdd-microcycle@1
   with: scenario=S1, test-command=`pytest tests/acceptance/test_export_csv.py -k S1`, test-path=tests/, src-path=app/
   out: s1-proof
@@ -21,38 +21,38 @@ node s1
   fail: suspend:scenario-design
 
 node review
-  does: relire le diff et la preuve rouge
+  does: review the diff and the red evidence
   check: none
   gate: human:dev
-  sees: le diff, le test, la sortie rouge et la sortie verte
+  sees: the diff, the test, the red output and the green output
   pass: stop:done
   fail: s1
 
 stop done
-  event: `pytest tests/acceptance/test_export_csv.py -k S1` passe et human:dev a approuvé
+  event: `pytest tests/acceptance/test_export_csv.py -k S1` passes and human:dev has approved
 
 suspend scenario-design
-  asks: le scénario S1 est-il complet, et la couture est-elle choisie ?
+  asks: is scenario S1 complete, and is the seam chosen?
   owner: dev
   resume: s1
 ```
 
-**Portes** :
+**Gates**:
 
-| Nœud | Ce qui le vérifie | Qui décide de continuer |
+| Node | What checks it | Who decides to continue |
 |---|---|---|
-| `s1` | les portes de `tdd-microcycle@1` : `red` échoue sur une assertion, `green` passe, `refactor` reste vert | le code de sortie, via le sous-graphe |
-| `review` | le diff, le test et les sorties rouge/verte | `human:dev` |
+| `s1` | the gates of `tdd-microcycle@1`: `red` fails on an assertion, `green` passes, `refactor` stays green | the exit code, through the subgraph |
+| `review` | the diff, the test and the red/green outputs | `human:dev` |
 
-**Composition** :
+**Composition**:
 
-- `uses: tdd-microcycle@1` — sous-graphe versionné, livré dans `docs/agent-kit/graphs/tdd-microcycle.graph`.
-- `with` fournit les quatre entrées : `scenario`, `test-command`, `test-path`, `src-path`.
-- `out: s1-proof` lie les sorties du sous-graphe.
-- Le nœud `s1` n'a **ni `check` ni `gate`** : la porte est celle des phases du sous-graphe.
-- `max: 2` borne les réessais de l'appel ; `max-depth` borne la profondeur (défaut 8).
+- `uses: tdd-microcycle@1` — versioned subgraph, shipped in `docs/agent-kit/graphs/tdd-microcycle.graph`.
+- `with` provides the four inputs: `scenario`, `test-command`, `test-path`, `src-path`.
+- `out: s1-proof` binds the subgraph outputs.
+- The `s1` node has **neither `check` nor `gate`**: the gate is that of the subgraph phases.
+- `max: 2` bounds retries of the call; `max-depth` bounds the depth (default 8).
 
-**Non couvert** :
+**Not covered**:
 
-- Le rejeu du test sur le code d'avant le correctif reste une commande de CI : le sous-graphe prouve le rouge dans la session, pas l'ordre des commits.
-- La lecture du CSV dans Excel reste une vérification humaine, hors graphe.
+- Replaying the test on the code from before the fix remains a CI command: the subgraph proves red in the session, not the order of commits.
+- Reading the CSV in Excel remains a human check, outside the graph.

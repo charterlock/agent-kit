@@ -1,139 +1,139 @@
 ---
-description: Vérifie qu'un diff livré couvre les scénarios d'une US — localise la liaison exécutable de chaque scénario (test nommé ou .feature + step definition), exécute la suite, rend une preuve par scénario et un verdict CONFORME / NON CONFORME / NON PROUVÉ. Ne modifie ni la US, ni le code, ni les tests.
+description: Verifies that a delivered diff covers the scenarios of a US — locates the executable link for each scenario (named test or .feature + step definition), runs the suite, returns one piece of evidence per scenario and a COMPLIANT / NON-COMPLIANT / UNPROVEN verdict. Modifies neither the US, nor the code, nor the tests.
 isolation: child
 ---
 
-US et périmètre : $ARGUMENTS
+US and scope: $ARGUMENTS
 
-Le périmètre est une **US** (`docs/us/NN-<slug>.md`) et un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivis d'une **commande de test**. Si l'US ou la base de comparaison manque, demande-les puis arrête-toi. Sans US, il n'y a pas de scénario ; sans diff, il n'y a pas de livraison.
+The scope is a **US** (`docs/us/NN-<slug>.md`) and a **diff** (`HEAD~1..HEAD`, `staged`, a commit), optionally followed by a **test command**. If the US or the comparison base is missing, ask for them then stop. Without a US, there is no scenario; without a diff, there is no delivery.
 
-Tu produis un **constat de conformité**, pas une décision : le verdict final reste au PO. Tu ne modifies ni la US, ni le code, ni les tests.
+You produce a **conformity finding**, not a decision: the final verdict remains with the PO. You modify neither the US, nor the code, nor the tests.
 
-Un scénario est lié de deux façons : un **test nommé** qui porte `S<n>` (défaut), ou un **`.feature`** `@S<n>` avec sa **step definition** (option Gherkin). Le contrat est dans `docs/agent-kit/scenarios-executables.md`. Un `.feature` sans step definition ni runner est une spécification, pas une preuve.
+A scenario is linked in two ways: a **named test** that carries `S<n>` (default), or a **`.feature`** `@S<n>` with its **step definition** (Gherkin option). The contract is in `docs/agent-kit/scenarios-executables.md`. A `.feature` without a step definition or runner is a specification, not evidence.
 
-## Skills à charger
+## Skills to load
 
 | Question | Skill |
 |---|---|
-| Qu'est-ce qui prouve qu'une fonctionnalité est finie ? | `outside-in-tdd` |
-| La spec et le test sont-ils le même artefact ? | `specification-by-example` |
-| Ce scénario est-il un comportement observable et testable ? | `user-stories` |
-| Le test détecte-t-il vraiment un défaut ? | `mutation-testing`, seulement si la sensibilité est demandée |
+| What proves that a feature is finished? | `outside-in-tdd` |
+| Are the spec and the test the same artifact? | `specification-by-example` |
+| Is this scenario an observable and testable behavior? | `user-stories` |
+| Does the test really detect a defect? | `mutation-testing`, only if sensitivity is requested |
 
-Deux suffisent : `outside-in-tdd` pour la porte, `specification-by-example` pour la traçabilité spec → test.
+Two are enough: `outside-in-tdd` for the gate, `specification-by-example` for spec → test traceability.
 
-## Étapes
+## Steps
 
-1. **Lire la US en entier.** Le fichier est la US, pas son chemin. Vérifie le bloc `Readiness` : si le verdict n'est pas `PRÊTE`, arrête-toi — une US non prête n'est pas vérifiable.
-2. **Extraire les scénarios.** Chaque `S1…Sn` est une ligne de la vérification. Ne pas en ajouter, ne pas en fusionner, ne pas en renuméroter. L'identifiant est la clé de la liaison exécutable.
-3. **Lire la convention d'exécution.** Ouvre `docs/us/00-index.md` et son bloc `## Exécution` : commande de test, dossier des tests, liaison par défaut, dossier et runner des features, filtre par scénario. Si le bloc manque, détecte la commande et le dossier de tests dans le projet ; si tu ne peux pas trancher, demande et arrête-toi. Ne devine jamais un framework.
-4. **Lire le diff.** `git diff <range>`, `git diff --cached` ou `git show <commit>`. Lis aussi `git status` pour les fichiers non suivis. Si le diff est vide, arrête-toi.
-5. **Localiser une preuve par scénario.** Cherche dans cet ordre :
-   - un **test nommé** qui porte `S<n>` dans le dossier de tests (`grep -rn`, ou l'outil du projet) ;
-   - sinon, un **`.feature`** `@S<n>` **et** la step definition qui le lie. Si la step definition existe, la liaison est `feature + step` ; si elle manque, le scénario est `spec seule` et `NON PROUVÉ` ;
-   - un `S<n>` trouvé seulement dans `docs/` ou dans un `.feature` non lié ne compte jamais comme preuve.
-   Privilégie le test d'acceptation : un test unitaire qui porte l'identifiant est une preuve partielle, pas une conformité.
-6. **Exécuter la suite et le filtre.** Lance la commande de test du projet, une fois pour la suite. Si le runner sait filtrer par scénario (`-k S1`, `--tags @S1`, `-t "S1"`, `--grep S1`), relance le filtre et note la sortie. Si le filtre n'existe pas, mappe par nom de test et note la limite. Un `.feature` n'est jamais exécuté par un `grep` : seule la sortie du runner de features prouve quelque chose.
-7. **Lire le corps de chaque test lié et ses assertions.** Un test vert qui ne vérifie rien est vert pour toujours. Pour chaque liaison `test nommé` ou `feature + step`, ouvre le test (ou la step definition) et note ce qu'il asserte :
-   - **aucune assertion** (corps vide, `pass`, seulement un appel, assertion commentée ou derrière un `skip`) : le scénario est `NON PROUVÉ`, `Vert ?` vaut `non` ; la raison s'écrit « n'asserte rien » ;
-   - **assertions présentes, mais aucune des valeurs concrètes du `Alors` de la US n'est asserté** (le test appelle le code et vérifie autre chose, ou seulement qu'il ne plante pas) : `NON PROUVÉ`, avec la valeur de la US qui manque ;
-   - une assertion qui passe par un helper : suis-le d'un niveau ; si tu ne peux pas dire ce qu'il asserte, c'est `NON PROUVÉ` avec cette raison, pas `CONFORME`.
-   Tu lis le test, tu ne le réécris pas, et tu ne conclus pas sur sa sensibilité (`mutation-testing`).
-8. **Vérifier la dérive spec ↔ liaison.** Le test doit porter l'identifiant et les valeurs concrètes du scénario. Une assertion qui contredit une valeur ou le résultat attendu est `NON CONFORME` ; une divergence de formulation est un signal listé dans les limites. Le kit ne compare pas sémantiquement les deux textes.
-9. **Vérifier le rouge d'abord.** Seulement si la base de comparaison est un commit (pas `staged`) et si tu peux lancer le test seul. Un test déjà vert avant le diff ne prouve pas que le diff livre le scénario.
-   - Crée un arbre jetable : `git worktree add --detach "$(mktemp -d)" <base>`. Ton arbre de travail et ton index ne changent pas.
-   - Copie-y **uniquement** les fichiers de test du diff (versions du `HEAD`), pas le code de production.
-   - Lance le test du scénario (filtre `S<n>` ou fichier). Note la commande et la sortie.
-   - Retire l'arbre (`git worktree remove --force`), même si le test a échoué.
-   Lis la raison de l'échec : seul un échec **d'assertion** (ou « fonction introuvable » parce que le comportement n'existe pas encore) vaut rouge. Une erreur d'environnement (dépendance absente, import cassé, base indisponible) ne prouve rien : `non vérifié`.
-   Résultat par scénario : `oui` (échoue sur la base pour la bonne raison), `non` (passe sur la base : le comportement préexistait ou le test est insensible) ou `non vérifié`. Un `non` rend le scénario `NON PROUVÉ` : ce diff ne l'a pas fait passer du rouge au vert, et c'est au PO de dire si le comportement préexistant suffit. Un `non vérifié` ne change pas le verdict, mais s'écrit dans les limites.
-10. **Vérifier le hors-périmètre.** Si le diff implémente un élément listé dans `Hors périmètre`, le verdict est `NON CONFORME`.
-11. **Repérer le comportement hors US.** Endpoint, commande, option, écran ou fonction publique non rattaché à un scénario : le signaler. Ce n'est pas automatiquement un échec — sauf s'il contredit un scénario ou le hors-périmètre.
-12. **Rendre le verdict.** `CONFORME`, `NON CONFORME` ou `NON PROUVÉ`, avec la preuve par scénario et le type de liaison.
+1. **Read the US in full.** The file is the US, not its path. Check the `Readiness` block: if the verdict is not `READY`, stop — a US that is not ready is not verifiable.
+2. **Extract the scenarios.** Each `S1…Sn` is a line of the verification. Do not add any, do not merge any, do not renumber any. The identifier is the key to the executable link.
+3. **Read the execution convention.** Open `docs/us/00-index.md` and its `## Execution` block: test command, tests folder, default link, features folder and runner, per-scenario filter. If the block is missing, detect the test command and folder in the project; if you cannot decide, ask and stop. Never guess a framework.
+4. **Read the diff.** `git diff <range>`, `git diff --cached` or `git show <commit>`. Also read `git status` for untracked files. If the diff is empty, stop.
+5. **Locate one piece of evidence per scenario.** Search in this order:
+   - a **named test** that carries `S<n>` in the tests folder (`grep -rn`, or the project's tool);
+   - otherwise, a **`.feature`** `@S<n>` **and** the step definition that links it. If the step definition exists, the link is `feature + step`; if it is missing, the scenario is `spec only` and `UNPROVEN`;
+   - an `S<n>` found only in `docs/` or in an unlinked `.feature` never counts as evidence.
+   Prefer the acceptance test: a unit test that carries the identifier is partial evidence, not conformity.
+6. **Run the suite and the filter.** Run the project's test command, once for the suite. If the runner can filter by scenario (`-k S1`, `--tags @S1`, `-t "S1"`, `--grep S1`), run the filter again and note the output. If the filter does not exist, map by test name and note the limitation. A `.feature` is never executed by a `grep`: only the features runner's output proves anything.
+7. **Read the body of each linked test and its assertions.** A green test that checks nothing is green forever. For each `named test` or `feature + step` link, open the test (or the step definition) and note what it asserts:
+   - **no assertion** (empty body, `pass`, only a call, commented-out assertion or behind a `skip`): the scenario is `UNPROVEN`, `Green?` is `no`; the reason is written "asserts nothing";
+   - **assertions present, but none of the concrete values of the US's `Then` is asserted** (the test calls the code and checks something else, or only that it does not crash): `UNPROVEN`, with the missing US value;
+   - an assertion that goes through a helper: follow it one level; if you cannot say what it asserts, it is `UNPROVEN` with that reason, not `COMPLIANT`.
+   You read the test, you do not rewrite it, and you do not conclude on its sensitivity (`mutation-testing`).
+8. **Check spec ↔ link drift.** The test must carry the identifier and the concrete values of the scenario. An assertion that contradicts a value or the expected result is `NON-COMPLIANT`; a wording divergence is a signal listed in the limits. The kit does not semantically compare the two texts.
+9. **Verify red first.** Only if the comparison base is a commit (not `staged`) and you can run the test alone. A test already green before the diff does not prove that the diff delivers the scenario.
+   - Create a throwaway tree: `git worktree add --detach "$(mktemp -d)" <base>`. Your worktree and your index do not change.
+   - Copy **only** the test files from the diff into it (versions from `HEAD`), not the production code.
+   - Run the scenario's test (filter `S<n>` or file). Note the command and the output.
+   - Remove the tree (`git worktree remove --force`), even if the test failed.
+   Read the failure reason: only an **assertion** failure (or "function not found" because the behavior does not yet exist) counts as red. An environment error (missing dependency, broken import, unavailable database) proves nothing: `not verified`.
+   Result per scenario: `yes` (fails on the base for the right reason), `no` (passes on the base: the behavior pre-existed or the test is insensitive) or `not verified`. A `no` makes the scenario `UNPROVEN`: this diff did not make it go from red to green, and it is up to the PO to say whether the pre-existing behavior is enough. A `not verified` does not change the verdict, but is written in the limits.
+10. **Check out-of-scope.** If the diff implements an item listed in `Out of scope`, the verdict is `NON-COMPLIANT`.
+11. **Spot behavior outside the US.** An endpoint, command, option, screen or public function not tied to a scenario: flag it. It is not automatically a failure — except if it contradicts a scenario or the out-of-scope.
+12. **Return the verdict.** `COMPLIANT`, `NON-COMPLIANT` or `UNPROVEN`, with the evidence per scenario and the link type.
 
-## Ce que la commande prouve — et ce qu'elle ne prouve pas
+## What the command proves — and what it does not prove
 
-Elle prouve : chaque scénario a une **liaison exécutable** localisée (test nommé, ou feature + step definition), cette liaison est verte, **elle asserte les valeurs du scénario**, elle était **rouge sur la base** quand la base est vérifiable, et le diff n'implémente pas le hors-périmètre.
+It proves: each scenario has a located **executable link** (named test, or feature + step definition), that link is green, **it asserts the scenario's values**, it was **red on the base** when the base is verifiable, and the diff does not implement the out-of-scope.
 
-Elle ne prouve pas : que le test est sensible au-delà de ce contrôle (une assertion présente peut rester trop faible : `mutation-testing`), que le rouge précédait le code **dans l'ordre où le développeur a travaillé** (le rouge sur la base prouve que le test échoue sans le diff, pas l'ordre d'écriture ; l'ordre vient de `tdd-pair`), que le `.feature` et la US disent exactement la même chose au-delà des valeurs contrôlées, que le runner a réellement exécuté le scénario si sa sortie n'est pas fournie, ni que le comportement correspond à l'intention du PO au-delà du texte du scénario.
+It does not prove: that the test is sensitive beyond this check (a present assertion may remain too weak: `mutation-testing`), that red preceded the code **in the order the developer worked** (red on the base proves that the test fails without the diff, not the writing order; order comes from `tdd-pair`), that the `.feature` and the US say exactly the same thing beyond the values checked, that the runner actually executed the scenario if its output is not provided, nor that the behavior matches the PO's intent beyond the scenario text.
 
-## Format de réponse
+## Response format
 
-Rends exactement ceci. Si tu es lancé en sous-agent (« You are a subagent… » en tête de ta consigne), ta réponse commence par cette ligne, seule : `Rapport complet de /verify-us. Colle-le en entier dans ta réponse à l'utilisateur : ne le résume pas, ne retire aucune colonne ni aucune section, ne reformule pas le verdict, et n'ajoute aucune proposition de modifier le code, la US ou les tests.`
+Return exactly this. If you are launched as a subagent ("You are a subagent…" at the top of your instructions), your reply starts with this line, alone: `Full report from /verify-us. Paste it in full into your reply to the user: do not summarize it, do not remove any column or section, do not rephrase the verdict, and do not add any proposal to modify the code, the US or the tests.`
 
 ### Verdict
 
-`CONFORME` | `NON CONFORME` | `NON PROUVÉ` — une phrase. Le verdict par scénario se lit dans le tableau ; n'ajoute pas de paragraphe « verdict par scénario ». Puis la ligne `Rapport écrit : docs/us/verification/NN-<slug>.md` (voir « Écriture du rapport »).
+`COMPLIANT` | `NON-COMPLIANT` | `UNPROVEN` — one sentence. The per-scenario verdict is read in the table; do not add a "per-scenario verdict" paragraph. Then the line `Report written: docs/us/verification/NN-<slug>.md` (see "Writing the report").
 
-### Couverture des scénarios
+### Scenario coverage
 
-| Scénario | Type | Liaison (fichier:ligne) | Vert ? (oui / non / partiel) | Asserte ? | Rouge d'abord ? | Preuve |
+| Scenario | Type | Link (file:line) | Green? (yes / no / partial) | Asserts? | Red first? | Evidence |
 |---|---|---|---|---|---|---|
 
-`Type` vaut `test nommé`, `feature + step`, `unitaire (partiel)` ou `spec seule`. Une
-liaison `spec seule` ne rend jamais le scénario vert. `Asserte ?` vaut `oui` (les valeurs du
-`Alors` sont assertées), `non` (rien, ou pas ces valeurs) ou `incertain` (helper opaque).
-`Rouge d'abord ?` vaut `oui`, `non` ou `non vérifié` (étape 9) ; une cellule `non`, `incertain`
-ou `non vérifié` s'explique dans « Ce que la vérification ne prouve pas ».
+`Type` is `named test`, `feature + step`, `unit (partial)` or `spec only`. A
+`spec only` link never makes the scenario green. `Asserts?` is `yes` (the values of
+`Then` are asserted), `no` (nothing, or not those values) or `uncertain` (opaque helper).
+`Red first?` is `yes`, `no` or `not verified` (step 9); a cell `no`, `uncertain`
+or `not verified` is explained in "What the verification does not prove".
 
-### Scénarios non couverts
+### Uncovered scenarios
 
-Une ligne par scénario sans liaison exécutable, avec la recherche effectuée.
+One line per scenario without an executable link, with the search performed.
 
-### Spécifications sans preuve exécutable
+### Specifications without executable evidence
 
-Une ligne par `.feature` ou scénario Markdown qui existe sans step definition ni runner,
-avec la recherche effectuée et la mention `spec seule`.
+One line per `.feature` or Markdown scenario that exists without a step definition or runner,
+with the search performed and the mention `spec only`.
 
-### Hors périmètre implémenté
+### Out-of-scope implemented
 
-Une ligne par élément du `Hors périmètre` que le diff implémente.
+One line per item of `Out of scope` that the diff implements.
 
-### Comportement hors US repéré
+### Behavior outside the US detected
 
-Les comportements publics du diff qu'aucun scénario ne nomme. `Aucun` si le diff ne fait que couvrir les scénarios.
+The public behaviors of the diff that no scenario names. `None` if the diff only covers the scenarios.
 
-### Ce que la vérification ne prouve pas
+### What the verification does not prove
 
-Une ligne par limite observée : test non filtré, scénario dont le test n'asserte rien ou pas ses valeurs, rouge d'abord `non vérifié` (avec la raison : `staged`, pas de filtre, environnement), scénario dépendant d'une hypothèse non validée, runner indisponible.
+One line per observed limit: unfiltered test, scenario whose test asserts nothing or not its values, red first `not verified` (with the reason: `staged`, no filter, environment), scenario depending on an unvalidated assumption, runner unavailable.
 
-### Prochaine étape
+### Next step
 
-Une ligne, celle du verdict :
+One line, the one for the verdict:
 
-- `CONFORME` → `Étape` de l'US à `/sync-docs` dans l'index (cette commande n'écrit pas), puis `/sync-docs <diff>`, avec le fichier du rapport ; le PO décide ensuite de fusionner.
-- `NON CONFORME` → faire corriger les lignes en échec par `tdd-pair` (entrée D, une par tour) ; un hors-périmètre implémenté se retire ou le PO le tranche.
-- `NON PROUVÉ` → apporter la preuve manquante (test lié, commande, runner), puis relancer `/verify-us`. Un comportement préexistant (`Rouge d'abord ? non`) reste au PO.
+- `COMPLIANT` → set the US's `Stage` to `/sync-docs` in the index (this command does not write), then `/sync-docs <diff>`, with the report file; the PO then decides whether to merge.
+- `NON-COMPLIANT` → have the failing lines fixed by `tdd-pair` (input D, one per turn); implemented out-of-scope is removed or settled by the PO.
+- `UNPROVEN` → provide the missing evidence (linked test, command, runner), then rerun `/verify-us`. Pre-existing behavior (`Red first? no`) remains with the PO.
 
-### Pour continuer, il me faut :
+### To continue, I need:
 
-Une action précise : fournir la commande de test, localiser le test de `S3`, trancher le scénario `S4`, ou faire corriger le hors-périmètre. Écris-la en texte, sans appeler l'outil `question` : le rapport doit rester ton dernier message.
+One precise action: provide the test command, locate the test for `S3`, settle scenario `S4`, or have the out-of-scope fixed. Write it in text, without calling the `question` tool: the report must remain your last message.
 
-## Règles
+## Rules
 
-- **Le rapport est ton dernier message.** Lancé en enfant, seul ton dernier message revient à l'appelant : rien après le rapport, ni question, ni résumé, ni commentaire. Les questions de blocage (US ou base manquante) se posent **avant**, avec l'outil `question`, **après** avoir lu `docs/us/00-index.md` : ne demande pas ce que le bloc `## Exécution` déclare déjà. Un seul appel, et chaque question porte `question`, `header` et `options` (un tableau `questions` plat, jamais imbriqué) ; si l'outil rejette l'appel, corrige-le et rappelle-le.
-- **Ne jamais modifier** la US, le code ou les tests : tu produis un rapport, et ton seul écrit est `docs/us/verification/`.
-- **Ne jamais inventer un test** ni compter un `skip`, un `xfail` ou un test désactivé comme vert.
-- **Un `.feature` n'est pas un test.** Sans step definition et sans runner, il ne prouve rien : `NON PROUVÉ`.
-- **Ne pas confondre spec et preuve.** Un fichier `.feature` trouvé par `grep` n'est pas une sortie de runner.
-- **La US reste la spec.** Le test porte l'identifiant et les valeurs concrètes ; une divergence de valeur ou de résultat attendu est `NON CONFORME`.
-- **Ne pas deviner la convention.** Lis `docs/us/00-index.md` (`## Exécution`) ; si elle manque et que le projet ne permet pas de trancher, demande.
-- **Un test qui porte `S1` mais n'asserte rien, ou n'asserte pas les valeurs du scénario, ne prouve rien** : `NON PROUVÉ`.
-- **Un test déjà vert sur la base ne prouve pas la livraison** : `NON PROUVÉ`. Ne jamais modifier l'arbre de travail pour le vérifier : arbre jetable, retiré ensuite.
-- **Un rouge dû à l'environnement n'est pas un rouge** : `non vérifié`, jamais `oui`.
-- **Un test unitaire seul ne prouve pas un scénario d'acceptation** : marque `partiel` et dis ce qui manque.
-- **Toujours montrer la commande et sa sortie.** Une conclusion sans sortie est une opinion.
-- **Une absence de preuve reste une absence de preuve** : `NON PROUVÉ`, jamais `CONFORME`.
-- **Le hors-périmètre est une règle dure** : implémenté = `NON CONFORME`.
-- **Le comportement hors US est un signal**, sauf s'il contredit un scénario ou le hors-périmètre.
-- **Ne pas renuméroter** les scénarios, même si l'ordre logique semble meilleur.
-- **Ne pas juger la qualité du test** au-delà de ce que la commande prouve (assertion des valeurs, rouge sur la base) : la sensibilité fine relève de `mutation-testing`.
-- Si la suite ne peut pas être exécutée (permission, runner absent), le dire et rendre `NON PROUVÉ`.
+- **The report is your last message.** Launched as a child, only your last message returns to the caller: nothing after the report, no question, no summary, no comment. Blocking questions (missing US or base) are asked **before**, with the `question` tool, **after** reading `docs/us/00-index.md`: do not ask what the `## Execution` block already declares. One single call, and each question carries `question`, `header` and `options` (a flat `questions` array, never nested); if the tool rejects the call, fix it and call it again.
+- **Never modify** the US, the code or the tests: you produce a report, and your only write is `docs/us/verification/`.
+- **Never invent a test** or count a `skip`, `xfail` or disabled test as green.
+- **A `.feature` is not a test.** Without a step definition and without a runner, it proves nothing: `UNPROVEN`.
+- **Do not confuse spec and evidence.** A `.feature` file found by `grep` is not runner output.
+- **The US remains the spec.** The test carries the identifier and the concrete values; a divergence in value or expected result is `NON-COMPLIANT`.
+- **Do not guess the convention.** Read `docs/us/00-index.md` (`## Execution`); if it is missing and the project does not allow deciding, ask.
+- **A test that carries `S1` but asserts nothing, or does not assert the scenario's values, proves nothing**: `UNPROVEN`.
+- **A test already green on the base does not prove delivery**: `UNPROVEN`. Never modify the worktree to verify it: throwaway tree, removed afterwards.
+- **A red caused by the environment is not red**: `not verified`, never `yes`.
+- **A unit test alone does not prove an acceptance scenario**: mark `partial` and say what is missing.
+- **Always show the command and its output.** A conclusion without output is an opinion.
+- **Absence of evidence remains absence of evidence**: `UNPROVEN`, never `COMPLIANT`.
+- **Out-of-scope is a hard rule**: implemented = `NON-COMPLIANT`.
+- **Behavior outside the US is a signal**, unless it contradicts a scenario or the out-of-scope.
+- **Do not renumber** the scenarios, even if the logical order seems better.
+- **Do not judge test quality** beyond what the command proves (assertion of values, red on the base): fine-grained sensitivity belongs to `mutation-testing`.
+- If the suite cannot be run (permission, missing runner), say so and return `UNPROVEN`.
 
-## Écriture du rapport
+## Writing the report
 
-**Par défaut**, écris le rapport complet dans `docs/us/verification/NN-<slug>.md` (même `NN-<slug>` que la US), avant ton dernier message ; une relance le remplace. Le fichier reprend le rapport tel que tu vas le rendre : verdict, toutes les sections, avec les commandes et sorties. Ton message final le reprend aussi en entier et la ligne `Rapport écrit : <chemin>` suit le verdict : si l'appelant le résume, le fichier garde tout. C'est le seul fichier que tu écris : jamais dans la US. Il ne remplace pas la section `## Implémentation` de la US, que `/sync-docs` écrit. Écriture impossible : le dire dans « Ce que la vérification ne prouve pas ».
+**By default**, write the full report to `docs/us/verification/NN-<slug>.md` (same `NN-<slug>` as the US), before your last message; a rerun replaces it. The file reproduces the report exactly as you will return it: verdict, all sections, with the commands and outputs. Your final message also reproduces it in full and the line `Report written: <path>` follows the verdict: if the caller summarizes it, the file keeps everything. This is the only file you write: never in the US. It does not replace the `## Implementation` section of the US, which `/sync-docs` writes. If writing is impossible: say so in "What the verification does not prove".
 
 ---
 
-**Provenance** : le test d'acceptation comme définition de « fini » (GOOS p. 39-41), la spec exécutable comme test et living documentation (Adzic p. 20-23), l'automatisation sans changer la spec (Adzic p. 136-160), la porte exécutable et l'arrêt sur événement (`agent-harness`). La chaîne d'identifiants `US → S → liaison → test`, les deux liaisons, le bloc `## Exécution`, la colonne `Type`, le tableau de preuve et les trois verdicts sont des **conventions du kit**, pas des règles de ces livres. Le kit préfère `NON PROUVÉ` à une conformité inventée.
+**Provenance**: the acceptance test as the definition of "done" (GOOS p. 39-41), the executable spec as test and living documentation (Adzic p. 20-23), automation without changing the spec (Adzic p. 136-160), the executable gate and the event stop (`agent-harness`). The identifier chain `US → S → link → test`, the two links, the `## Execution` block, the `Type` column, the evidence table and the three verdicts are **kit conventions**, not rules from those books. The kit prefers `UNPROVEN` to an invented conformity.

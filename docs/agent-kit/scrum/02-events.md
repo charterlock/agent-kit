@@ -1,131 +1,131 @@
-# Les cinq événements
+# The five events
 
-Le Sprint est le conteneur ; les quatre autres événements sont les occasions formelles d'inspecter et d'adapter. Le guide est explicite sur ce qu'une suppression coûte :
+The Sprint is the container; the four other events are the formal occasions to inspect and adapt. The guide is explicit about what dropping one costs:
 
-> « Each event in Scrum is a formal opportunity to inspect and adapt Scrum artifacts. These events are specifically designed to enable the transparency required. Failure to operate any events as prescribed results in lost opportunities to inspect and adapt. » (p. 7)
+> "Each event in Scrum is a formal opportunity to inspect and adapt Scrum artifacts. These events are specifically designed to enable the transparency required. Failure to operate any events as prescribed results in lost opportunities to inspect and adapt." (p. 7)
 
-Un événement n'est donc pas une réunion facultative. Le guide ajoute qu'ils servent à créer de la régularité et à **réduire le besoin de réunions non définies par Scrum** (p. 7).
+An event is therefore not an optional meeting. The guide adds that they serve to create regularity and to **reduce the need for meetings not defined by Scrum** (p. 7).
 
-## 1. Le Sprint comme conteneur
+## 1. The Sprint as container
 
-> « Sprints are the heartbeat of Scrum, where ideas are turned into value. » (p. 7)
+> "Sprints are the heartbeat of Scrum, where ideas are turned into value." (p. 7)
 
-| Règle | Ce que le guide dit | Page |
+| Rule | What the guide says | Page |
 |---|---|---|
-| **Durée** | Événements de longueur fixe, **un mois ou moins**, pour créer de la consistance. | 7 |
-| **Enchaînement** | Un nouveau Sprint commence immédiatement après la conclusion du précédent. | 7 |
-| **Contenu** | Tout le travail nécessaire au Product Goal, y compris Planning, Daily, Review et Retrospective, se fait dans le Sprint. | 7 |
-| **Pendant le Sprint** | Aucun changement qui mettrait le Sprint Goal en danger ; la qualité ne baisse pas ; le Product Backlog est affiné si besoin ; le périmètre peut être clarifié et renégocié avec le PO. | 7-8 |
-| **Prévisibilité** | Le Sprint garantit une inspection et une adaptation du progrès vers le Product Goal au moins une fois par mois calendaire. | 7-8 |
-| **Sprint trop long** | Le Sprint Goal peut devenir invalide, la complexité et le risque augmentent ; des Sprints plus courts créent plus de cycles d'apprentissage. | 8 |
-| **Annulation** | Un Sprint peut être annulé si le Sprint Goal devient obsolète ; **seul le Product Owner** a cette autorité. | 8 |
+| **Duration** | Fixed-length events, **one month or less**, to create consistency. | 7 |
+| **Sequence** | A new Sprint starts immediately after the conclusion of the previous one. | 7 |
+| **Content** | All the work needed for the Product Goal, including Planning, Daily, Review, and Retrospective, happens within the Sprint. | 7 |
+| **During the Sprint** | No change that would endanger the Sprint Goal; quality does not decrease; the Product Backlog is refined as needed; scope may be clarified and renegotiated with the PO. | 7-8 |
+| **Predictability** | The Sprint guarantees inspection and adaptation of progress toward the Product Goal at least once per calendar month. | 7-8 |
+| **Sprint too long** | The Sprint Goal may become invalid, complexity and risk increase; shorter Sprints create more learning cycles. | 8 |
+| **Cancellation** | A Sprint may be cancelled if the Sprint Goal becomes obsolete; **only the Product Owner** has that authority. | 8 |
 
-Le guide compare le Sprint à un « petit projet » (p. 8). Il mentionne aussi les pratiques de prévision — burn-downs, burn-ups, flux cumulés — comme utiles mais **subordonnées à l'empirisme** : elles ne remplacent pas le fait que, dans un environnement complexe, seul le passé éclaire la décision (p. 8).
+The guide compares the Sprint to a "short project" (p. 8). It also mentions forecasting practices — burn-downs, burn-ups, cumulative flow — as useful but **subordinate to empiricism**: they do not replace the fact that, in a complex environment, only the past informs the decision (p. 8).
 
-**Point de vigilance** : « aucun changement qui mettrait le Sprint Goal en danger » n'est pas « aucun changement ». Le guide autorise explicitement la clarification et la renégociation du périmètre avec le PO (p. 7-8). Refuser tout ajustement est une sur-interprétation.
+**Point of vigilance**: "no change that would endanger the Sprint Goal" is not "no change". The guide explicitly authorizes clarifying and renegotiating scope with the PO (p. 7-8). Refusing any adjustment is an over-interpretation.
 
-## 2. Les cinq événements en un tableau
+## 2. The five events in one table
 
-| Événement | But | Qui | Timebox (Sprint d'un mois) | Sortie | Page |
+| Event | Purpose | Who | Timebox (one-month Sprint) | Output | Page |
 |---|---|---|---|---|---|
-| **Sprint** | Conteneur de tous les autres événements ; transformer les idées en valeur. | Toute l'équipe | 1 mois ou moins | Un Increment | 7-8 |
-| **Sprint Planning** | Poser le travail du Sprint : pourquoi, quoi, comment. | Toute l'équipe ; le PO s'assure que les participants sont prêts à discuter des items les plus importants ; d'autres personnes peuvent être invitées pour avis. | 8 heures maximum | Sprint Backlog | 8-9 |
-| **Daily Scrum** | Inspecter le progrès vers le Sprint Goal et adapter le Sprint Backlog. | Developers ; PO et SM y participent **comme Developers** s'ils travaillent sur des items. | 15 minutes | Un plan actionnable pour le jour suivant | 9 |
-| **Sprint Review** | Inspecter le résultat du Sprint et déterminer les adaptations futures. | Équipe Scrum + parties prenantes clés. | 4 heures maximum | Backlog ajusté, compréhension partagée de la suite | 9 |
-| **Sprint Retrospective** | Planifier des moyens d'augmenter la qualité et l'efficacité. | Équipe Scrum. | 3 heures maximum | Changements les plus utiles, éventuellement ajoutés au Sprint Backlog suivant | 10 |
+| **Sprint** | Container of all the other events; turn ideas into value. | The whole team | 1 month or less | An Increment | 7-8 |
+| **Sprint Planning** | Lay out the work of the Sprint: why, what, how. | The whole team; the PO ensures that participants are ready to discuss the most important items; other people may be invited for advice. | 8 hours maximum | Sprint Backlog | 8-9 |
+| **Daily Scrum** | Inspect progress toward the Sprint Goal and adapt the Sprint Backlog. | Developers; the PO and SM take part **as Developers** if they work on items. | 15 minutes | An actionable plan for the next day | 9 |
+| **Sprint Review** | Inspect the outcome of the Sprint and determine future adaptations. | Scrum Team + key stakeholders. | 4 hours maximum | Adjusted backlog, shared understanding of what comes next | 9 |
+| **Sprint Retrospective** | Plan ways to increase quality and effectiveness. | Scrum Team. | 3 hours maximum | Most helpful changes, possibly added to the next Sprint Backlog | 10 |
 
 ## 3. Sprint Planning
 
-> « Sprint Planning initiates the Sprint by laying out the work to be performed for the Sprint. This resulting plan is created by the collaborative work of the entire Scrum Team. » (p. 8)
+> "Sprint Planning initiates the Sprint by laying out the work to be performed for the Sprint. This resulting plan is created by the collaborative work of the entire Scrum Team." (p. 8)
 
-Le Planning traite trois sujets, dans cet ordre :
+Planning addresses three topics, in this order:
 
-### Sujet 1 — Pourquoi ce Sprint est-il utile ?
+### Topic 1 — Why is this Sprint valuable?
 
-Le PO propose comment le produit peut augmenter sa valeur et son utilité dans le Sprint courant ; toute l'équipe collabore pour définir un **Sprint Goal** qui communique pourquoi le Sprint est utile aux parties prenantes (p. 8).
+The PO proposes how the product can increase its value and usefulness in the current Sprint; the whole team collaborates to define a **Sprint Goal** that communicates why the Sprint is valuable to stakeholders (p. 8).
 
-> « The Sprint Goal must be finalized prior to the end of Sprint Planning. » (p. 8)
+> "The Sprint Goal must be finalized prior to the end of Sprint Planning." (p. 8)
 
-### Sujet 2 — Que peut-on faire dans ce Sprint ?
+### Topic 2 — What can be done in this Sprint?
 
-Les Developers sélectionnent les items du Product Backlog à inclure, en discussion avec le PO ; l'équipe peut affiner ces items pendant le processus (p. 8). La confiance dans la prévision augmente avec la connaissance de la performance passée, de la capacité à venir et du DoD (p. 8).
+The Developers select the Product Backlog items to include, in discussion with the PO; the team may refine those items during the process (p. 8). Confidence in the forecast increases with knowledge of past performance, upcoming capacity, and the DoD (p. 8).
 
-### Sujet 3 — Comment le travail choisi sera-t-il fait ?
+### Topic 3 — How will the chosen work be done?
 
-Pour chaque item sélectionné, les Developers planifient le travail nécessaire pour créer un Increment conforme au DoD ; ils décomposent souvent en éléments d'un jour ou moins (p. 9).
+For each selected item, the Developers plan the work needed to create an Increment that meets the DoD; they often break it down into elements of one day or less (p. 9).
 
-> « How this is done is at the sole discretion of the Developers. No one else tells them how to turn Product Backlog items into Increments of value. » (p. 9)
+> "How this is done is at the sole discretion of the Developers. No one else tells them how to turn Product Backlog items into Increments of value." (p. 9)
 
-Le **Sprint Backlog** est composé du Sprint Goal, des items sélectionnés et du plan pour les livrer (p. 9). Le Planning est timeboxé à **8 heures maximum** pour un Sprint d'un mois ; pour un Sprint plus court, l'événement est généralement plus court (p. 9).
+The **Sprint Backlog** is composed of the Sprint Goal, the selected items, and the plan to deliver them (p. 9). Planning is timeboxed to **8 hours maximum** for a one-month Sprint; for a shorter Sprint, the event is generally shorter (p. 9).
 
 ## 4. Daily Scrum
 
-> « The purpose of the Daily Scrum is to inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary, adjusting the upcoming planned work. » (p. 9)
+> "The purpose of the Daily Scrum is to inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary, adjusting the upcoming planned work." (p. 9)
 
-| Règle | Ce que le guide dit | Page |
+| Rule | What the guide says | Page |
 |---|---|---|
-| Durée | 15 minutes. | 9 |
-| Participants | Les Developers de l'équipe Scrum. | 9 |
-| PO et SM | S'ils travaillent activement sur des items du Sprint Backlog, ils participent **en tant que Developers**. | 9 |
-| Lieu et heure | Même heure et même lieu chaque jour ouvré, pour réduire la complexité. | 9 |
-| Structure | Les Developers choisissent la structure et les techniques, tant que le Daily se concentre sur le progrès vers le Sprint Goal et produit un plan actionnable pour le jour suivant. | 9 |
-| Effet attendu | Améliore la communication, identifie les obstacles, favorise la décision rapide et élimine le besoin d'autres réunions. | 9 |
+| Duration | 15 minutes. | 9 |
+| Participants | The Developers of the Scrum Team. | 9 |
+| PO and SM | If they actively work on Sprint Backlog items, they take part **as Developers**. | 9 |
+| Place and time | Same time and same place every working day, to reduce complexity. | 9 |
+| Structure | The Developers choose the structure and techniques, as long as the Daily focuses on progress toward the Sprint Goal and produces an actionable plan for the next day. | 9 |
+| Expected effect | Improves communication, identifies impediments, promotes quick decisions, and eliminates the need for other meetings. | 9 |
 
-Le guide précise que le Daily **n'est pas le seul moment** où les Developers peuvent ajuster leur plan ; ils se réunissent souvent dans la journée pour des discussions plus détaillées (p. 9).
+The guide specifies that the Daily **is not the only time** the Developers may adjust their plan; they often meet during the day for more detailed discussions (p. 9).
 
-**Ce que le Daily n'est pas** : un rapport de statut à un manager. Le texte le réserve aux Developers, leur laisse la structure, et demande un plan pour le jour suivant — pas une justification du travail passé (p. 9).
+**What the Daily is not**: a status report to a manager. The text reserves it for the Developers, leaves them the structure, and asks for a plan for the next day — not a justification of past work (p. 9).
 
 ## 5. Sprint Review
 
-> « The purpose of the Sprint Review is to inspect the outcome of the Sprint and determine future adaptations. » (p. 9)
+> "The purpose of the Sprint Review is to inspect the outcome of the Sprint and determine future adaptations." (p. 9)
 
-L'équipe présente les résultats aux parties prenantes clés et discute du progrès vers le Product Goal (p. 9). Les participants examinent ce qui a été accompli et ce qui a changé dans l'environnement, puis collaborent sur la suite ; le Product Backlog peut être ajusté pour saisir de nouvelles opportunités (p. 9).
+The team presents the results to key stakeholders and discusses progress toward the Product Goal (p. 9). Participants examine what was accomplished and what changed in the environment, then collaborate on what comes next; the Product Backlog may be adjusted to seize new opportunities (p. 9).
 
-> « The Sprint Review is a working session and the Scrum Team should avoid limiting it to a presentation. » (p. 9)
+> "The Sprint Review is a working session and the Scrum Team should avoid limiting it to a presentation." (p. 9)
 
-C'est l'avant-dernier événement du Sprint (la Retrospective est le dernier) et il est timeboxé à **4 heures maximum** pour un Sprint d'un mois (p. 9).
+It is the second-to-last event of the Sprint (the Retrospective is the last) and is timeboxed to **4 hours maximum** for a one-month Sprint (p. 9).
 
 ## 6. Sprint Retrospective
 
-> « The purpose of the Sprint Retrospective is to plan ways to increase quality and effectiveness. » (p. 10)
+> "The purpose of the Sprint Retrospective is to plan ways to increase quality and effectiveness." (p. 10)
 
-L'équipe inspecte comment le dernier Sprint s'est déroulé : individus, interactions, processus, outils et Definition of Done (p. 10). Les éléments inspectés varient selon le domaine. Les hypothèses qui ont égaré l'équipe sont identifiées et leurs origines explorées ; l'équipe discute de ce qui a bien marché, des problèmes rencontrés et de la manière dont ils ont été — ou non — résolus (p. 10).
+The team inspects how the last Sprint went: individuals, interactions, processes, tools, and Definition of Done (p. 10). The items inspected vary by domain. Assumptions that misled the team are identified and their origins explored; the team discusses what went well, the problems encountered, and how they were — or were not — resolved (p. 10).
 
-> « The Scrum Team identifies the most helpful changes to improve its effectiveness. The most impactful improvements are addressed as soon as possible. They may even be added to the Sprint Backlog for the next Sprint. » (p. 10)
+> "The Scrum Team identifies the most helpful changes to improve its effectiveness. The most impactful improvements are addressed as soon as possible. They may even be added to the Sprint Backlog for the next Sprint." (p. 10)
 
-La Retrospective **conclut** le Sprint. Elle est timeboxée à **3 heures maximum** pour un Sprint d'un mois (p. 10).
+The Retrospective **concludes** the Sprint. It is timeboxed to **3 hours maximum** for a one-month Sprint (p. 10).
 
-## 7. Timeboxes : ce que le guide dit, et ce qu'il ne dit pas
+## 7. Timeboxes: what the guide says, and what it does not say
 
-| Question | Réponse du guide | Page |
+| Question | Guide's answer | Page |
 |---|---|---|
-| Durée maximale du Sprint | Un mois ou moins. | 7 |
-| Planning pour un Sprint d'un mois | 8 heures maximum. | 9 |
+| Maximum Sprint duration | One month or less. | 7 |
+| Planning for a one-month Sprint | 8 hours maximum. | 9 |
 | Daily | 15 minutes. | 9 |
-| Review pour un Sprint d'un mois | 4 heures maximum. | 9 |
-| Retrospective pour un Sprint d'un mois | 3 heures maximum. | 10 |
-| Formule pour un Sprint plus court | Le guide dit seulement « usually shorter ». **Aucune formule proportionnelle n'est donnée.** | 9, 10 |
-| Horaire des événements | « Optimally » tous au même moment et au même endroit, pour réduire la complexité. Ce n'est pas une obligation. | 7 |
+| Review for a one-month Sprint | 4 hours maximum. | 9 |
+| Retrospective for a one-month Sprint | 3 hours maximum. | 10 |
+| Formula for a shorter Sprint | The guide only says "usually shorter". **No proportional formula is given.** | 9, 10 |
+| Schedule of events | "Optimally" all at the same time and place, to reduce complexity. This is not an obligation. | 7 |
 
-**Ne pas inventer** de règle du type « 5 % du Sprint » ou « timebox = durée du Sprint / 5 ». Le guide ne la fournit pas. Un agent peut proposer une durée, mais doit la présenter comme une hypothèse de facilitation, pas comme une règle Scrum.
+**Do not invent** a rule such as "5% of the Sprint" or "timebox = Sprint duration / 5". The guide does not provide it. An agent may propose a duration, but must present it as a facilitation hypothesis, not as a Scrum rule.
 
-## 8. Signaux d'alerte
+## 8. Warning signs
 
-| Signal observé | Ce que le guide oppose | Page |
+| Signal observed | What the guide opposes to it | Page |
 |---|---|---|
-| Le Daily est un rapport au manager. | Daily de 15 minutes pour les Developers, structure choisie par eux, plan pour le jour suivant. | 9 |
-| La Review est une présentation PowerPoint. | « Working session », éviter de la limiter à une présentation. | 9 |
-| La Review sert de porte de mise en production. | L'Increment peut être livré avant la fin du Sprint ; la Review n'est pas une porte. | 9, 12 |
-| La Retrospective est supprimée faute de temps. | Elle conclut le Sprint ; la supprimer, c'est perdre une occasion d'inspection et d'adaptation. | 7, 10 |
-| Le Sprint dure deux mois. | Un mois ou moins. | 7 |
-| Le Sprint Goal est réécrit chaque jour. | Le Sprint Goal est finalisé avant la fin du Planning ; le périmètre se négocie sans l'affecter. | 8, 11 |
-| Un manager annule le Sprint. | Seul le PO a cette autorité. | 8 |
-| Les événements sont déplacés ou fusionnés pour « gagner du temps ». | Chaque événement est une occasion formelle ; ne pas les tenir comme prescrit fait perdre inspection et adaptation. | 7 |
+| The Daily is a report to the manager. | 15-minute Daily for the Developers, structure chosen by them, plan for the next day. | 9 |
+| The Review is a PowerPoint presentation. | "Working session", avoid limiting it to a presentation. | 9 |
+| The Review serves as a deployment gate. | The Increment may be delivered before the end of the Sprint; the Review is not a gate. | 9, 12 |
+| The Retrospective is dropped for lack of time. | It concludes the Sprint; dropping it means losing an opportunity for inspection and adaptation. | 7, 10 |
+| The Sprint lasts two months. | One month or less. | 7 |
+| The Sprint Goal is rewritten every day. | The Sprint Goal is finalized before the end of Planning; scope is negotiated without affecting it. | 8, 11 |
+| A manager cancels the Sprint. | Only the PO has that authority. | 8 |
+| Events are moved or merged to "save time". | Each event is a formal occasion; failing to hold them as prescribed loses inspection and adaptation. | 7 |
 
-## 9. Ce que le guide ne fournit pas
+## 9. What the guide does not provide
 
-- **Aucun ordre du jour type.** Le Planning a trois sujets, pas un déroulé minuté ; le Daily n'a pas de structure imposée (p. 8-9).
-- **Aucune technique d'animation.** Ni facilitation, ni vote, ni ice-breaker.
-- **Aucune règle de participation des absents.** Le guide nomme les participants, pas les procurations.
-- **Aucun outil.** Ni tableau, ni logiciel, ni format de compte rendu.
-- **Aucune métrique de Sprint.** Le guide mentionne des pratiques de prévision (p. 8) sans imposer d'indicateur.
+- **No standard agenda.** Planning has three topics, not a timed walkthrough; the Daily has no imposed structure (p. 8-9).
+- **No facilitation technique.** No facilitation, voting, or ice-breaker.
+- **No rule for absent participants.** The guide names the participants, not proxies.
+- **No tool.** No board, no software, no minute format.
+- **No Sprint metric.** The guide mentions forecasting practices (p. 8) without imposing any indicator.

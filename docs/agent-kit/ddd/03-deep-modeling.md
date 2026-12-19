@@ -1,165 +1,165 @@
-# Partie III (1/2) — Modèle profond, concepts implicites (p. 133-169)
+# Part III (1/2) — Deep model, implicit concepts (p. 133-169)
 
-Thèse de la partie : les bons modèles ne se déduisent pas des exigences, ils se **découvrent** par itérations, en broyant de la connaissance et en refactorant.
+Thesis of the part: good models are not deduced from requirements; they are **discovered** through iterations, by crunching knowledge and refactoring.
 
 ---
 
-## 1. Le refactoring vers l'insight (p. 133-135)
+## 1. Refactoring toward insight (p. 133-135)
 
-Le refactoring « reconçoit sans changer la fonctionnalité ». Deux niveaux au-dessus du micro-refactoring :
-- **refactoring vers les patterns** : cible technique de plus haut niveau ;
-- **refactoring vers un modèle plus profond** : « les refactorings qui ont le plus grand impact sont ceux motivés par de nouvelles perspectives sur le domaine » (p. 133).
+Refactoring "re-designs without changing functionality." Two levels above micro-refactoring:
+- **refactoring toward patterns**: a higher-level technical target;
+- **refactoring toward a deeper model**: "the refactorings with the greatest impact are those motivated by new insights into the domain" (p. 133).
 
-Point essentiel pour un agent : **ne pas chercher une recette**. « La modélisation est aussi intrinsèquement non structurée que n'importe quelle exploration » (p. 133-134).
+Key point for an agent: **do not look for a recipe**. "Modeling is as inherently unstructured as any exploration" (p. 133-134).
 
-**Modèle profond** (p. 134) : « une expression limpide des préoccupations premières des experts du domaine et de leur connaissance la plus pertinente, se débarrassant des aspects superficiels ». Signature pratique : **un langage simple que les experts métier aiment utiliser**.
+**Deep model** (p. 134): "a lucid expression of the primary concerns of domain experts and their most relevant knowledge, shedding superficial aspects." Practical signature: **a simple language that business experts like to use**.
 
-**Boucle** : un modèle profond rend un design expressif possible ; un design souple nourrit en retour la découverte. « Un gant bien usé devient souple aux points où les doigts se plient » (p. 135).
+**Loop**: a deep model makes an expressive design possible; a supple design in turn feeds discovery. "A well-worn glove becomes supple where the fingers bend" (p. 135).
 
 ---
 
 ## 2. Breakthrough (p. 136-144)
 
-**Les rendements ne sont pas linéaires** (p. 136) : longtemps de petits gains, parfois « un choc ». « Ce n'est pas une technique ; c'est un événement. »
+**Returns are not linear** (p. 136): long periods of small gains, sometimes "a shock." "It is not a technique; it is an event."
 
-**Le cas des prêts syndiqués** — la démonstration la plus utile :
-- Modèle initial : `Facility` (limite), `Loan` (montant), `Investment`, `Loan Investment` (investisseur).
-- Symptômes : « nous trébuchions sans cesse sur des exigences inattendues qui compliquaient la conception » ; et des **incohérences d'arrondi** qui résistent à des algorithmes de plus en plus complexes. « Dans une affaire de 100 M$, personne ne se soucie de où vont les centimes, mais ils ne font pas confiance à un logiciel incapable d'en rendre compte méticuleusement » (p. 137).
-- Diagnostic : le modèle liait la facility et les parts de prêt **d'une manière qui ne correspondait pas au métier**.
-- Percée : les « Investments » et « Loan Investments » n'étaient que deux cas d'un concept général — les **parts**. « Des parts d'une facility, des parts d'un prêt, des parts d'une distribution. Des parts de toute valeur divisible » (p. 140).
-- Résultat : `Share Pie` avec `prorate`, `plus`, `minus`, invariant `{sum of Share.amount = 1}` ; le `Loan Adjustment` disparaît, « une grande quantité de logique de cas particuliers est éliminée ».
-- Deux signaux a posteriori très instructifs :
-  - « Loan investment » n'était **pas un terme bancaire**. Les experts avaient dit qu'ils ne le comprenaient pas ; ils s'étaient rangés à l'avis des développeurs. « En réalité, nous l'avions créé sur la base de notre compréhension incomplète du domaine » (p. 141).
-  - Les experts disaient souvent que les diagrammes étaient « trop techniques ». « J'en suis venu à considérer de telles mises en garde comme un avertissement que le modèle n'est pas juste ou n'est pas bien exprimé » (p. 141).
+**The syndicated loans case** — the most useful demonstration:
+- Initial model: `Facility` (limit), `Loan` (amount), `Investment`, `Loan Investment` (investor).
+- Symptoms: "we kept stumbling over unexpected requirements that complicated the design"; and **rounding inconsistencies** that resist increasingly complex algorithms. "In a $100M deal, nobody cares where the pennies go, but they do not trust software that cannot account for them meticulously" (p. 137).
+- Diagnosis: the model linked the facility and loan shares **in a way that did not match the business**.
+- Breakthrough: "Investments" and "Loan Investments" were only two cases of a general concept — **shares**. "Shares of a facility, shares of a loan, shares of a distribution. Shares of any divisible value" (p. 140).
+- Result: `Share Pie` with `prorate`, `plus`, `minus`, invariant `{sum of Share.amount = 1}`; `Loan Adjustment` disappears, "a great deal of special-case logic is eliminated."
+- Two very instructive hindsight signals:
+  - "Loan investment" was **not a banking term**. The experts had said they did not understand it; they had deferred to the developers. "In reality, we had created it based on our incomplete understanding of the domain" (p. 141).
+  - Experts often said the diagrams were "too technical." "I came to regard such warnings as a signal that the model is not right or is not well expressed" (p. 141).
 
-**La décision de refactorer** (p. 141-142) : trois semaines sans points d'arrêt stables, aucune couverture de tests à l'époque, peur réelle. La décision est prise sur quatre questions : combien de temps pour retrouver la fonctionnalité ? peut-on résoudre sans ? pourra-t-on avancer sans ? est-ce la bonne chose à faire ? Puis le chef de projet prend la pression à son compte. Fait en trois semaines, « étonnamment sans heurt ».
+**The decision to refactor** (p. 141-142): three weeks without stable stopping points, no test coverage at the time, real fear. The decision rests on four questions: how long to regain functionality? can it be solved without? can we move forward without? is it the right thing to do? Then the project lead takes on the pressure personally. Done in three weeks, "surprisingly smoothly."
 
-**Enseignements opératoires** :
-- Ne pas se paralyser à vouloir provoquer une percée : pousser les leviers prévisibles (knowledge crunching, langage, concepts explicites, design souple, distillation) — « généralement un précurseur des percées » (p. 143).
-- Documenter la décision et son coût, pas seulement l'élégance du nouveau modèle.
-- Après une percée, une **cascade** est fréquente : chez les prêts, un ENTITY manquant (« Transaction ») est apparu ensuite, quand le champ de vision s'est clarifié (p. 143).
-
----
-
-## 3. Rendre les concepts implicites explicites (p. 145)
-
-« Ce processus entre vraiment en action quand un concept important est reconnu et rendu explicite. » Quatre sources, à mobiliser dans cet ordre :
-
-### 3.1 Écouter le langage (p. 145-148)
-
-Signaux : un terme qui résume quelque chose de compliqué ; une correction diplomatique de votre vocabulaire ; l'air perplexe qui disparaît quand vous employez une certaine phrase ; un terme utilisé par les experts **et** les développeurs mais absent de la conception.
-
-**Pas** le « les noms sont des objets » : entendre un mot ne donne qu'une **piste**, à tailler par la conversation.
-
-**Cas de l'`Itinerary`** (p. 146-147) : l'expert demande la date de chargement pour chaque étape ; le développeur répond que c'est dérivable et que « la table est normalisée ». L'expert emploie le mot « itinéraire ». Le développeur objecte que c'est « juste un rapport ». Puis comprend : « cet itinéraire est vraiment le lien entre la réservation et les opérations ». Six bénéfices immédiats : interface du service plus expressive, découplage du moteur de routage et des tables, relation claire entre deux applications, duplication supprimée, logique métier rapatriée dans le domaine, langage élargi.
-
-Critère de réussite : « il y a un changement dans la qualité de la discussion » (p. 145).
-
-### 3.2 Scruter la gêne (p. 148-152)
-
-« L'endroit où creuser, c'est la partie la plus gênante de votre conception » : les procédures compliquées à expliquer, l'endroit où chaque nouvelle exigence ajoute de la complexité.
-
-**Cas des intérêts calculés de travers** (p. 148-152) : le modèle a `Interest Calculator` / `Fee Calculator` et deux historiques de paiement. Le point dur : les paiements qui ne tombent pas à échéance. L'expert corrige le cadrage — « ce ne sont pas des cas particuliers, il y a beaucoup de flexibilité » — puis emploie le mot **accrual** : « nos intérêts gagnés et le paiement sont des écritures tout à fait séparées ». Première tentative rejetée par l'expert : « vous l'avez juste déplacé d'un endroit à un autre ». Puis : « cet agrégat que vous avez ici est un peu **gênant** ».
-
-Le mot « gênant » dans la bouche de l'expert est le signal. Résultat : `Asset` → `Accrual Schedule` (Daily Compound Interest, Monthly Fee) → `Income Accrual` → `Payment`. Cinq gains : vocabulaire enrichi, accumulation et paiement découplés, connaissance du grand livre rapatriée dans le domaine, frais et intérêts réunis sans duplication, extension par nouvelles schedules.
-
-### 3.3 Contempler les contradictions (p. 152)
-
-Deux experts, ou le même expert à deux moments, énoncent des choses logiquement incompatibles. Beaucoup ne sont que des variations de vocabulaire ; « mais il y a un résidu où deux déclarations factuelles semblent se contredire ».
-
-Le modèle est le **paradoxe de Galilée** : la Terre semble immobile, pourtant elle tourne. Tenir les deux énoncés simultanément produit le référentiel inertiel.
-
-Deux précautions : « il n'est pas pratique de réconcilier toutes les contradictions, et ce n'est peut-être même pas souhaitable » (renvoi au ch. 14 : plusieurs contextes peuvent coexister) ; et la contemplation reste utile même sans résolution.
-
-### 3.4 Lire le livre (p. 153)
-
-Le domaine a une littérature. Exemple : la développeuse sans accès à l'expert trouve l'**accrual basis accounting** dans un ouvrage de comptabilité et n'a plus à réinventer la discipline.
-
-Deux règles : toujours distiller avec les experts *de votre* problème ; et reconnaître ce que la lecture n'a pas résolu (dans l'exemple, les « Calculators » survivent, la connaissance des grands livres reste hors du domaine).
-
-Effet secondaire sous-estimé : l'expert, voyant un développeur s'intéresser au métier, répond ensuite avec empressement.
-
-### 3.5 Essayer, encore (p. 154)
-
-« Je peux suivre une demi-douzaine de pistes en conversation avant d'en trouver une qui semble assez claire pour être essayée. Je finirai par remplacer celle-là au moins une fois. » Chaque changement intègre un insight ; chaque refactoring laisse le design plus souple pour le suivant.
-
-« Essayer d'éviter les faux pas en conception aboutira à un résultat de moindre qualité parce qu'il sera fondé sur moins d'expérience » (p. 155).
+**Operational lessons**:
+- Do not paralyze yourself trying to provoke a breakthrough: push the predictable levers (knowledge crunching, language, explicit concepts, supple design, distillation) — "generally a precursor of breakthroughs" (p. 143).
+- Document the decision and its cost, not only the elegance of the new model.
+- After a breakthrough, a **cascade** is common: in the loans case, a missing ENTITY ("Transaction") appeared afterward, when the field of vision became clearer (p. 143).
 
 ---
 
-## 4. Contraintes explicites (p. 155)
+## 3. Making implicit concepts explicit (p. 145)
 
-Une contrainte est une catégorie de concept à part entière. Extraire une règle dans une méthode au nom révélateur (`constrainedToCapacity(volume)`) la rend discutable et lui donne de la place pour grandir (p. 156).
+"This process really kicks in when an important concept is recognized and made explicit." Four sources, to be used in this order:
 
-**Trois signaux qu'une méthode ne suffit plus** :
-1. évaluer la contrainte exige des données étrangères à la définition de l'objet ;
-2. des règles liées apparaissent dans plusieurs objets, forçant la duplication ou un héritage artificiel ;
-3. la contrainte est proéminente dans le domaine mais cachée dans du code procédural.
+### 3.1 Listen to the language (p. 145-148)
 
-Alors : la factoriser en objet explicite, avec les invariants écrits (`{sum(cargo.size) < voyage.capacity * 1.1}` pour le surbooking).
+Signals: a term that summarizes something complicated; a diplomatic correction of your vocabulary; the puzzled look that disappears when you use a certain phrase; a term used by experts **and** developers but absent from the design.
+
+**Not** "nouns are objects": hearing a word gives only a **lead**, to be shaped by conversation.
+
+**The `Itinerary` case** (p. 146-147): the expert asks for the loading date for each leg; the developer answers that it is derivable and "the table is normalized." The expert uses the word "itinerary." The developer objects that it is "just a report." Then understands: "this itinerary is really the link between the booking and the operations." Six immediate benefits: more expressive service interface, decoupling of the routing engine and the tables, clear relationship between two applications, eliminated duplication, business logic brought back into the domain, expanded language.
+
+Success criterion: "there is a change in the quality of the discussion" (p. 145).
+
+### 3.2 Scrutinize the awkwardness (p. 148-152)
+
+"The place to dig is the most awkward part of your design": the procedures that are complicated to explain, the place where each new requirement adds complexity.
+
+**The case of miscalculated interest** (p. 148-152): the model has `Interest Calculator` / `Fee Calculator` and two payment histories. The sticking point: payments that do not fall on the due date. The expert corrects the framing — "these are not special cases, there is a lot of flexibility" — then uses the word **accrual**: "our earned interest and the payment are quite separate entries." First attempt rejected by the expert: "you just moved it from one place to another." Then: "this aggregate you have here is a bit **awkward**."
+
+The word "awkward" in the expert's mouth is the signal. Result: `Asset` → `Accrual Schedule` (Daily Compound Interest, Monthly Fee) → `Income Accrual` → `Payment`. Five gains: enriched vocabulary, decoupled accrual and payment, ledger knowledge brought back into the domain, fees and interest unified without duplication, extension through new schedules.
+
+### 3.3 Contemplate contradictions (p. 152)
+
+Two experts, or the same expert at two moments, state logically incompatible things. Many are only vocabulary variations; "but there is a residue where two factual statements seem to contradict each other."
+
+The model is **Galileo's paradox**: the Earth seems motionless, yet it turns. Holding both statements at once produces the inertial frame.
+
+Two precautions: "it is impractical to reconcile all contradictions, and it may not even be desirable" (refer to ch. 14: several contexts can coexist); and contemplation remains useful even without resolution.
+
+### 3.4 Read the book (p. 153)
+
+The domain has a literature. Example: the developer with no access to the expert finds **accrual basis accounting** in an accounting book and no longer has to reinvent the discipline.
+
+Two rules: always distill with the experts *of your* problem; and acknowledge what reading has not resolved (in the example, the "Calculators" survive, ledger knowledge remains outside the domain).
+
+Underestimated side effect: the expert, seeing a developer take an interest in the business, then responds eagerly.
+
+### 3.5 Try again (p. 154)
+
+"I can follow half a dozen leads in conversation before I find one that seems clear enough to try. I will end up replacing that one at least once." Each change integrates an insight; each refactoring leaves the design more supple for the next.
+
+"Trying to avoid missteps in design will lead to a lower-quality result because it will be founded on less experience" (p. 155).
 
 ---
 
-## 5. Les processus comme objets du domaine (p. 157)
+## 4. Explicit constraints (p. 155)
 
-Avertissement préalable : « nous ne voulons pas faire des procédures un aspect proéminent de notre modèle ». Il s'agit des processus qui **existent dans le domaine**.
+A constraint is a category of concept in its own right. Extracting a rule into a method with a revealing name (`constrainedToCapacity(volume)`) makes it discussable and gives it room to grow (p. 156).
 
-Deux traitements : un SERVICE de domaine (algorithme complexe encapsulé) ou un objet à part entière quand plusieurs façons d'exécuter le processus existent (chaque variante devient une STRATEGY).
+**Three signals that a method is no longer enough**:
+1. evaluating the constraint requires data foreign to the object's definition;
+2. related rules appear in several objects, forcing duplication or artificial inheritance;
+3. the constraint is prominent in the domain but hidden in procedural code.
 
-**Le critère, à retenir tel quel** :
-> « Est-ce quelque chose dont les experts du domaine parlent, ou est-ce juste une partie du mécanisme du programme informatique ? » (p. 157)
+Then: factor it into an explicit object, with written invariants (`{sum(cargo.size) < voyage.capacity * 1.1}` for overbooking).
+
+---
+
+## 5. Processes as domain objects (p. 157)
+
+Preliminary warning: "we do not want to make procedures a prominent aspect of our model." This concerns processes that **exist in the domain**.
+
+Two treatments: a domain SERVICE (complex algorithm encapsulated) or a full-fledged object when several ways of executing the process exist (each variant becomes a STRATEGY).
+
+**The criterion, to be retained as is**:
+> "Is this something that domain experts talk about, or is it just part of the mechanics of the computer program?" (p. 157)
 
 ---
 
 ## 6. SPECIFICATION (p. 157-169)
 
-### Problème
+### Problem
 
-Une méthode de test simple (`isOverdue`) devient `isDelinquent`, puis gère les délais de grâce, l'historique de paiement, les politiques par ligne de produit. « La clarté d'Invoice comme demande de paiement sera bientôt perdue dans la masse même du code d'évaluation des règles » (p. 157). La refactorer vers la couche application est **pire** : « les règles ont été séparées de la couche domaine, laissant derrière un objet de données mort ».
+A simple test method (`isOverdue`) becomes `isDelinquent`, then handles grace periods, payment history, policies per product line. "The clarity of Invoice as a request for payment will soon be lost in the sheer bulk of the rule-evaluation code" (p. 157). Refactoring it toward the application layer is **worse**: "rules were separated from the domain layer, leaving behind a dead data object."
 
-### Définition
+### Definition
 
-> « Une SPECIFICATION énonce une contrainte sur l'état d'un **autre** objet, qui peut ou non être présente. […] Une SPECIFICATION peut tester n'importe quel objet pour voir s'il satisfait les critères spécifiés » (p. 158).
+> "A SPECIFICATION states a constraint on the state of **another** object, which may or may not be present. […] A SPECIFICATION can test any object to see if it satisfies the specified criteria" (p. 158).
 
-**Therefore (p. 159)** : créer des VALUE OBJECTS explicites, de type prédicat, à usage spécialisé.
+**Therefore (p. 159)**: create explicit VALUE OBJECTS of predicate type, for specialized use.
 
-### Les trois usages unifiés (p. 159)
+### The three unified usages (p. 159)
 
 | Usage | Question |
 |---|---|
-| Validation | L'objet satisfait-il ce qu'on exige de lui ? |
-| Sélection | Quels objets de cette collection satisfont le critère ? |
-| Construction à la demande | Construire un objet qui satisfera le critère |
+| Validation | Does the object satisfy what is required of it? |
+| Selection | Which objects in this collection satisfy the criterion? |
+| Construction to order | Build an object that will satisfy the criterion |
 
-« Ces trois usages sont les mêmes sur le plan conceptuel. » Sans le pattern, la même règle apparaît sous des habillages différents, voire contradictoires.
+"These three usages are conceptually the same." Without the pattern, the same rule appears in different, even contradictory, guises.
 
-### Rapport à l'invariant — distinction à ne pas confondre
+### Relationship to the invariant — a distinction not to confuse
 
 | | Invariant | SPECIFICATION |
 |---|---|---|
-| Qui le porte | L'objet lui-même | Un objet séparé |
-| Qui le fait respecter | L'objet, à chaque opération | Personne : elle **constate** |
-| Portée | Son propre état | L'état d'un **autre** objet |
+| Who carries it | The object itself | A separate object |
+| Who enforces it | The object, on every operation | No one: it **observes** |
+| Scope | Its own state | The state of **another** object |
 | Page | 156, 179 | 158 |
 
-Un `Bucket` garantit `{contents <= capacity}` ; une SPECIFICATION dit si un candidat satisfait un critère, sans le modifier.
+A `Bucket` guarantees `{contents <= capacity}`; a SPECIFICATION says whether a candidate satisfies a criterion, without modifying it.
 
-### Extension déclarative (p. 193-199, détaillée dans `04`)
+### Declarative extension (p. 193-199, detailed in `04`)
 
-Les prédicats sont **clos** sous `and`, `or`, `not` : on peut les combiner sans introduire de concept nouveau. C'est là que la SPECIFICATION rejoint CLOSURE OF OPERATIONS.
+Predicates are **closed** under `and`, `or`, `not`: they can be combined without introducing a new concept. This is where SPECIFICATION meets CLOSURE OF OPERATIONS.
 
-### Coût, à ne pas oublier
+### Cost, not to be forgotten
 
-Une implémentation trop élaborée « a produit des millions d'objets très fins qui ont contribué à plomber le système » (p. 196). Règle : n'implémenter que les opérateurs réellement nécessaires ; `and` suffit souvent.
+An overly elaborate implementation "produced millions of very fine-grained objects that helped bring the system down" (p. 196). Rule: implement only the operators actually needed; `and` is often enough.
 
 ---
 
-## Checklist — appliquer cette partie
+## Checklist — applying this part
 
-- [ ] Chaque terme du métier employé par les experts existe-t-il dans le code ou le glossaire ?
-- [ ] La zone la plus pénible du code a-t-elle été examinée pour un concept manquant (plutôt que refactorée mécaniquement) ?
-- [ ] Les règles métier sont-elles nommées, ou cachées dans des `if` et des requêtes ?
-- [ ] Les contraintes proéminentes du domaine sont-elles des objets, ou du code procédural ?
-- [ ] Les processus modélisés sont-ils ceux dont parlent les experts, ou des détails d'implémentation ?
-- [ ] Une règle de sélection et une règle de validation identiques sont-elles exprimées une seule fois ?
-- [ ] Le modèle proposé tient-il dans une phrase que l'expert peut répéter ?
+- [ ] Does every business term used by experts exist in the code or the glossary?
+- [ ] Has the most painful area of the code been examined for a missing concept (rather than mechanically refactored)?
+- [ ] Are business rules named, or hidden in `if`s and queries?
+- [ ] Are the domain's prominent constraints objects, or procedural code?
+- [ ] Are the modeled processes those the experts talk about, or implementation details?
+- [ ] Is an identical selection rule and validation rule expressed only once?
+- [ ] Does the proposed model fit in one sentence the expert can repeat?

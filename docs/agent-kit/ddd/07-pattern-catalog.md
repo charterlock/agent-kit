@@ -1,105 +1,105 @@
-# Catalogue des patterns
+# Pattern catalog
 
-Une ligne par pattern. **La colonne « s'abstenir » est la plus importante** : Evans consacre plus de texte aux précautions qu'aux recettes, et la plupart des dégâts du DDD viennent de patterns appliqués hors de leur condition.
+One row per pattern. **The "refrain" column is the most important**: Evans devotes more text to precautions than to recipes, and most DDD damage comes from patterns applied outside their condition.
 
-Colonnes : **Question** = le symptôme qui doit déclencher la recherche ; **Utiliser** = la condition nécessaire ; **S'abstenir** = le signal d'arrêt.
-
----
-
-## Partie I — Langage et modèle
-
-| Pattern | Page | Question | Utiliser | S'abstenir |
-|---|---|---|---|---|
-| **UBIQUITOUS LANGUAGE** | 25 | Deux personnes emploient le même mot pour deux choses, ou deux mots pour la même chose | Le modèle existe et l'équipe est pluridisciplinaire | Jamais. C'est le seul pattern sans condition |
-| **MODEL-DRIVEN DESIGN** | 38 | Le modèle vit dans un document, le code vit sa vie | Le domaine a une complexité réelle à maîtriser | Domaine trivial, CRUD, ou équipe sans accès aux experts |
-| **HANDS-ON MODELERS** | 47 | Le modélisateur ne code pas, le codeur ne modélise pas | Toujours, dans une équipe qui pratique le DDD | Organisation où le code est sous-traité hors de portée |
+Columns: **Question** = the symptom that should trigger the search; **Use** = the necessary condition; **Refrain** = the stop signal.
 
 ---
 
-## Partie II — Building blocks
+## Part I — Language and model
 
-| Pattern | Page | Question | Utiliser | S'abstenir |
+| Pattern | Page | Question | Use | Refrain |
 |---|---|---|---|---|
-| **LAYERED ARCHITECTURE** | 52 | Le code métier connaît HTTP, le SQL ou le framework | Il y a une logique de domaine à isoler | Application de saisie/affichage à règles rares → SMART UI assumée |
-| **SMART UI** *(anti-pattern assumé)* | 57 | — | Projet simple, dominé par la présentation, équipe non formée à l'objet | Dès qu'il y a des règles qui se contredisent : « l'essentiel de ce livre n'est pas applicable » |
-| **ENTITY** | 65 | Faut-il suivre cet objet dans le temps, malgré les changements d'attributs ? | L'identité a un sens métier (compte, commande, client) | Quand seuls les attributs comptent, ou quand l'identité est un artefact de la base |
-| **VALUE OBJECT** | 70 | Deux instances interchangeables sont-elles équivalentes ? | L'objet décrit une mesure, un montant, une plage, une adresse dans un contexte donné | Quand l'objet a un cycle de vie ou une continuité à préserver |
-| **SERVICE** | 75 | L'opération ne va ni à une ENTITY ni à un VALUE OBJECT | Trois critères cumulés : concept du domaine, interface en termes du modèle, sans état | Quand le comportement peut vivre dans un objet ; jamais comme fosse à procédures |
-| **MODULES** | 79 | On ne sait plus où chercher, ou les concepts sont éparpillés | La cohésion conceptuelle est identifiable et raconte une histoire | Découpage par couche technique (`controllers`, `helpers`) ou par type de fichier |
-| **AGGREGATE** | 89 | Deux modifications concurrentes peuvent casser une règle sans que personne ne le sache | Un invariant réel doit être vrai au commit | Pour « regrouper ce qui va ensemble » sans invariant ; frontière plus large que la contention réelle |
-| **FACTORY** | 98 | La création est complexe, conditionnelle, ou cache une hiérarchie | Le client ne doit pas connaître les classes concrètes | Constructeur simple suffit (pas de hiérarchie, tous les attributs disponibles) |
-| **REPOSITORY** | 106 | Il faut retrouver un objet sans traverser tout le graphe | Un accès global est réellement nécessaire, sur une **racine** | Par entité, pour les objets internes, ou comme passerelle SQL |
+| **UBIQUITOUS LANGUAGE** | 25 | Two people use the same word for two things, or two words for the same thing | The model exists and the team is multidisciplinary | Never. It is the only pattern without a condition |
+| **MODEL-DRIVEN DESIGN** | 38 | The model lives in a document, the code lives its own life | The domain has real complexity to master | Trivial domain, CRUD, or team with no access to experts |
+| **HANDS-ON MODELERS** | 47 | The modeler does not code, the coder does not model | Always, in a team practicing DDD | Organization where code is subcontracted out of reach |
 
 ---
 
-## Partie III — Modèle profond et design souple
+## Part II — Building blocks
 
-| Pattern / technique | Page | Question | Utiliser | S'abstenir |
+| Pattern | Page | Question | Use | Refrain |
 |---|---|---|---|---|
-| **Knowledge crunching** *(pratique)* | 15 | Le modèle n'a pas été confronté à des scénarios réels | Toujours, avant de figer un modèle | Jamais — mais ne pas confondre avec des réunions sans code |
-| **Breakthrough** *(événement)* | 136 | Les exigences inattendues compliquent sans cesse le design | On ne le provoque pas ; on pousse les leviers (langage, concepts explicites, design souple) | Chercher à tout prix une percée : « ce n'est pas une technique, c'est un événement » |
-| **Implicit concepts** *(technique)* | 145 | Un mot du métier est absent du code, ou une zone du code est pénible | Il y a un expert accessible et du temps pour plusieurs essais | Quand la gêne vient d'un problème technique, pas du modèle |
-| **SPECIFICATION** | 158 | La même règle apparaît en validation, en sélection et en construction | Un critère doit être testé sur un **autre** objet, ou composé | Règle interne à un seul objet (invariant) ; besoin d'un seul opérateur `if` |
-| **INTENTION-REVEALING INTERFACES** | 172 | Il faut lire l'implémentation pour utiliser une classe | Toujours, sur les interfaces publiques du domaine | Jamais — c'est un standard, pas une option |
-| **SIDE-EFFECT-FREE FUNCTIONS** | 175 | Impossible d'anticiper l'effet d'un appel | Calculs composables, valeur renvoyée | Quand l'opération **est** un changement d'état : alors une commande simple |
-| **ASSERTIONS** | 179 | Une commande délègue et personne ne sait ce qu'elle garantit | Il y a des post-conditions utiles à énoncer | Quand l'assertion n'est pas exprimable sans décrire la procédure |
-| **CONCEPTUAL CONTOURS** | 183 | Le découpage suit le code existant, pas le domaine | Un refactoring a révélé des axes de changement stables | Chercher une granularité uniforme « par principe » |
-| **STANDALONE CLASSES** | 188 | Une classe de calcul traîne dix dépendances | Le calcul délicat peut s'isoler derrière peu de concepts | Si l'isolement « nivelle le modèle vers le bas » en primitives |
-| **CLOSURE OF OPERATIONS** | 190 | Le client manipule des itérateurs, des boucles, des accumulateurs | Opération sur un VALUE OBJECT, dont le résultat est du même type | Sur une ENTITY dont le cycle de vie a un sens métier |
-| **Declarative design** | 192 | Le code client devrait se lire comme une spécification | Comme **style** visé, à partir d'interfaces révélatrices et de fonctions pures | Framework déclaratif large : « un langage pas assez expressif » + « génération destructrice » |
-| **Analysis patterns** | 207 | Un problème de modélisation classique se présente (comptabilité, inventaire) | Comme source d'idées et de vocabulaire, à adapter | Comme solution prête à l'emploi ; comme modèle importé hors contexte |
-| **STRATEGY** *(domain pattern)* | 219 | Des `if` sur un critère de choix sont dispersés dans un service | Le choix est une politique métier réelle et explicite | Si c'est une variation purement technique, ou si une seule politique existe |
-| **COMPOSITE** *(domain pattern)* | 223 | Il faut agréger récursivement une hiérarchie tout-partie | Vraie hiérarchie tout-partie **et** abstraction commune aux feuilles et conteneurs | Récursion commode sans parenté conceptuelle ; « un design pattern ne devrait être appliqué que lorsqu'il est nécessaire » |
-| **FLYWEIGHT** *(hors domaine)* | 229 | Un VALUE OBJECT coûteux est instancié en masse | Option d'implémentation des VALUE OBJECTS uniquement | Jamais comme domain pattern : aucune correspondance conceptuelle |
+| **LAYERED ARCHITECTURE** | 52 | Business code knows HTTP, SQL, or the framework | There is domain logic to isolate | Data-entry/display application with rare rules → accepted SMART UI |
+| **SMART UI** *(accepted anti-pattern)* | 57 | — | Simple project dominated by presentation, team untrained in objects | As soon as rules contradict one another: "most of this book does not apply" |
+| **ENTITY** | 65 | Must this object be tracked through time, despite attribute changes? | Identity has business meaning (account, order, customer) | When only attributes matter, or identity is a database artifact |
+| **VALUE OBJECT** | 70 | Are two interchangeable instances equivalent? | The object describes a measure, amount, range, address in a given context | When the object has a life cycle or continuity to preserve |
+| **SERVICE** | 75 | The operation belongs neither to an ENTITY nor to a VALUE OBJECT | Three cumulative criteria: domain concept, interface in model terms, stateless | When behavior can live in an object; never as a procedure dump |
+| **MODULES** | 79 | You no longer know where to look, or concepts are scattered | Conceptual cohesion is identifiable and tells a story | Splitting by technical layer (`controllers`, `helpers`) or by file type |
+| **AGGREGATE** | 89 | Two concurrent modifications can break a rule without anyone knowing | A real invariant must hold at commit | To "group what goes together" with no invariant; boundary wider than actual contention |
+| **FACTORY** | 98 | Creation is complex, conditional, or hides a hierarchy | The client must not know concrete classes | A simple constructor suffices (no hierarchy, all attributes available) |
+| **REPOSITORY** | 106 | An object must be found without traversing the whole graph | Global access is genuinely needed, on a **root** | Per entity, for internal objects, or as an SQL gateway |
 
 ---
 
-## Partie IV — Design stratégique
+## Part III — Deep model and supple design
 
-### Frontières et intégration
-
-| Pattern | Page | Question | Utiliser | S'abstenir |
+| Pattern / technique | Page | Question | Use | Refrain |
 |---|---|---|---|---|
-| **BOUNDED CONTEXT** | 239 | Deux équipes croient partager un modèle et se contredisent | Dès qu'un modèle a une applicabilité limitée, sur un grand projet | Jamais, en principe — mais ne pas le confondre avec un MODULE ni en faire un découpage technique |
-| **CONTINUOUS INTEGRATION** | 243 | Le modèle se fragmente à l'intérieur d'une équipe | Plusieurs personnes dans un même contexte | Entre contextes : la traduction n'a pas à suivre le même rythme |
-| **CONTEXT MAP** | 244 | Personne ne sait où s'arrête chaque modèle | Toujours, sur un projet à plusieurs modèles — y compris les modèles implicites | Ne pas l'utiliser pour prescrire l'organisation cible, ni avant que la réalité ait changé |
-| **SHARED KERNEL** | 251 | Deux équipes dupliquent et se coordonnent mal | Sous-ensemble commun identifié, technologies compatibles, coordination étroite possible | Technologies hétérogènes ; absence de processus d'intégration ; kernel instable |
-| **CUSTOMER/SUPPLIER** | 252 | Dépendance à sens unique, l'aval subit les priorités de l'amont | Même management ou rôles client/fournisseur réels ; budget et tests d'acceptation possibles | Pas de direction commune : la relation sera fictive |
-| **CONFORMIST** | 256 | L'amont ne veut pas collaborer, son design est raisonnablement compatible | Interface large, modèle amont acceptable, dépendance indispensable | Design amont franchement mauvais ou paradigme inutilisable → ACL |
-| **ANTICORRUPTION LAYER** | 258 | Le modèle legacy « fuit » dans le nouveau | Grand écart conceptuel, intégration indispensable, interface petite ou système mal conçu | Interface propre et stable ; coût disproportionné par rapport au bénéfice (« Grande Muraille ») |
-| **SEPARATE WAYS** | 261 | Y a-t-il vraiment besoin d'intégrer ? | Les trois « aucun » : pas d'appel, pas d'interaction d'objets, pas de partage de données | Si l'on pressent un besoin d'intégration futur structurant : la fusion sera très coûteuse |
-| **OPEN HOST SERVICE** | 263 | Chaque consommateur demande un traducteur sur mesure | Ressource cohérente en SERVICES + nombre significatif d'intégrations | Un ou deux intégrateurs ; besoins trop idiosyncratiques |
-| **PUBLISHED LANGUAGE** | 264 | Le langage d'échange se confond avec le modèle d'un acteur | Échanges multipartites, besoin de stabilité du medium | Si un standard existant convient : l'utiliser plutôt que créer |
+| **Knowledge crunching** *(practice)* | 15 | The model has not been confronted with real scenarios | Always, before freezing a model | Never — but do not confuse with meetings without code |
+| **Breakthrough** *(event)* | 136 | Unexpected requirements keep complicating the design | It is not provoked; push the levers (language, explicit concepts, supple design) | Seeking a breakthrough at all costs: "it is not a technique, it is an event" |
+| **Implicit concepts** *(technique)* | 145 | A business word is missing from the code, or an area of code is painful | There is an accessible expert and time for several tries | When the awkwardness comes from a technical problem, not the model |
+| **SPECIFICATION** | 158 | The same rule appears in validation, selection, and construction | A criterion must be tested on **another** object, or composed | Rule internal to a single object (invariant); need for a single `if` operator |
+| **INTENTION-REVEALING INTERFACES** | 172 | You must read the implementation to use a class | Always, on public domain interfaces | Never — it is a standard, not an option |
+| **SIDE-EFFECT-FREE FUNCTIONS** | 175 | Impossible to anticipate the effect of a call | Composable computations, returned value | When the operation **is** a state change: then a simple command |
+| **ASSERTIONS** | 179 | A command delegates and nobody knows what it guarantees | There are useful post-conditions to state | When the assertion cannot be expressed without describing the procedure |
+| **CONCEPTUAL CONTOURS** | 183 | The split follows existing code, not the domain | A refactoring revealed stable axes of change | Seeking uniform granularity "on principle" |
+| **STANDALONE CLASSES** | 188 | A computation class drags ten dependencies | The delicate computation can be isolated behind few concepts | If isolation "levels the model down" to primitives |
+| **CLOSURE OF OPERATIONS** | 190 | The client handles iterators, loops, accumulators | Operation on a VALUE OBJECT, whose result is of the same type | On an ENTITY whose life cycle has business meaning |
+| **Declarative design** | 192 | Client code should read like a specification | As a target **style**, from intention-revealing interfaces and pure functions | Broad declarative framework: "a language not expressive enough" + "destructive generation" |
+| **Analysis patterns** | 207 | A classic modeling problem arises (accounting, inventory) | As a source of ideas and vocabulary, to adapt | As a ready-made solution; as a model imported out of context |
+| **STRATEGY** *(domain pattern)* | 219 | `if`s on a selection criterion are scattered in a service | The choice is a real, explicit business policy | If it is a purely technical variation, or if only one policy exists |
+| **COMPOSITE** *(domain pattern)* | 223 | A whole-part hierarchy must be aggregated recursively | A real whole-part hierarchy **and** an abstraction common to leaves and containers | Convenient recursion without conceptual kinship; "a design pattern should only be applied when it is necessary" |
+| **FLYWEIGHT** *(outside domain)* | 229 | An expensive VALUE OBJECT is instantiated en masse | Implementation option for VALUE OBJECTS only | Never as a domain pattern: no conceptual correspondence |
+
+---
+
+## Part IV — Strategic design
+
+### Boundaries and integration
+
+| Pattern | Page | Question | Use | Refrain |
+|---|---|---|---|---|
+| **BOUNDED CONTEXT** | 239 | Two teams think they share a model and contradict each other | As soon as a model has limited applicability, on a large project | Never, in principle — but do not confuse it with a MODULE or make it a technical split |
+| **CONTINUOUS INTEGRATION** | 243 | The model fragments within a team | Several people in the same context | Between contexts: translation does not have to keep the same pace |
+| **CONTEXT MAP** | 244 | No one knows where each model ends | Always, on a project with several models — including implicit ones | Do not use it to prescribe the target organization, nor before reality has changed |
+| **SHARED KERNEL** | 251 | Two teams duplicate and coordinate poorly | An identified common subset, compatible technologies, close coordination possible | Heterogeneous technologies; no integration process; unstable kernel |
+| **CUSTOMER/SUPPLIER** | 252 | One-way dependency, downstream suffers upstream priorities | Same management or real customer/supplier roles; budget and acceptance tests possible | No common direction: the relationship will be fictitious |
+| **CONFORMIST** | 256 | Upstream does not want to collaborate, its design is reasonably compatible | Broad interface, acceptable upstream model, indispensable dependency | Frankly bad upstream design or unusable paradigm → ACL |
+| **ANTICORRUPTION LAYER** | 258 | The legacy model "leaks" into the new one | Wide conceptual gap, indispensable integration, small interface or poorly designed system | Clean and stable interface; cost disproportionate to benefit ("Great Wall") |
+| **SEPARATE WAYS** | 261 | Is there really a need to integrate? | The three "no"s: no call, no object interaction, no data sharing | If a structuring future integration need is foreseen: merging will be very costly |
+| **OPEN HOST SERVICE** | 263 | Each consumer asks for a custom translator | A coherent resource in SERVICES + a significant number of integrations | One or two integrators; overly idiosyncratic needs |
+| **PUBLISHED LANGUAGE** | 264 | The exchange language is confused with one actor's model | Multi-party exchanges, need for medium stability | If an existing standard fits: use it rather than create one |
 
 ### Distillation
 
-| Pattern | Page | Question | Utiliser | S'abstenir |
+| Pattern | Page | Question | Use | Refrain |
 |---|---|---|---|---|
-| **CORE DOMAIN** | 282 | Tout semble également important, et le cœur est confié aux moins expérimentés | Toujours, sur un système qui doit différencier | Confondre cœur et « ce qui est gros » ou « ce qui est technique » |
-| **GENERIC SUBDOMAINS** | 285 | Un sous-domaine ajoute de la complexité sans connaissance spécialisée | Concept cohésif, non motivateur, exprimable sans trace du métier | Si le sous-domaine est en réalité un différenciateur déguisé |
-| **DOMAIN VISION STATEMENT** | 290 | La valeur du système ne se laisse pas expliquer sans étudier le modèle | Document d'une page, tôt, révisable | Y mettre l'UI, l'infra, les SLA : ce n'est plus une vision du cœur |
-| **HIGHLIGHTED CORE** | 293 | Chaque développeur doit filtrer mentalement pour savoir ce qui est central | Document de 3-7 pages + marquage ; gouvernance par la consultation | Multiplier les sources d'information — « cela défait le but même » |
-| **COHESIVE MECHANISMS** | 295 | Un mécanisme complexe noie le « quoi » sous le « comment » | Un formalisme reconnu (graphe, prédicats, arithmétique) résout ce que le modèle énonce | Mécanisme « fourre-tout » mêlant logique métier et calcul |
-| **SEGREGATED CORE** | 298 | Un grand contexte critique a son cœur noyé dans le support | Décision collective, plusieurs refactorings acceptés | Équipe non coordonnée : « un individu ne peut agir unilatéralement » |
-| **ABSTRACT CORE** | 305 | Même le cœur est trop détaillé pour être communiqué | Les interfaces polymorphes correspondent à des concepts fondamentaux | Déplacer mécaniquement les classes les plus référencées : « un désordre dénué de sens » |
+| **CORE DOMAIN** | 282 | Everything seems equally important, and the core is entrusted to the least experienced | Always, on a system that must differentiate itself | Confusing core with "what is big" or "what is technical" |
+| **GENERIC SUBDOMAINS** | 285 | A subdomain adds complexity without specialized knowledge | A cohesive, non-motivating concept, expressible without trace of the business | If the subdomain is actually a disguised differentiator |
+| **DOMAIN VISION STATEMENT** | 290 | The system's value cannot be explained without studying the model | One-page document, early, revisable | Putting UI, infra, SLA in it: it is no longer a vision of the core |
+| **HIGHLIGHTED CORE** | 293 | Every developer must mentally filter to know what is central | 3-7 page document + marking; governance by consultation | Multiplying information sources — "that defeats the very purpose" |
+| **COHESIVE MECHANISMS** | 295 | A complex mechanism drowns the "what" under the "how" | A recognized formalism (graph, predicates, arithmetic) solves what the model states | A catch-all mechanism mixing business logic and computation |
+| **SEGREGATED CORE** | 298 | A large critical context has its core drowned in support | Collective decision, several accepted refactorings | Uncoordinated team: "an individual cannot act unilaterally" |
+| **ABSTRACT CORE** | 305 | Even the core is too detailed to be communicated | Polymorphic interfaces correspond to fundamental concepts | Mechanically moving the most-referenced classes: "a meaningless jumble" |
 
-### Structure à grande échelle
+### Large-scale structure
 
-| Pattern | Page | Question | Utiliser | S'abstenir |
+| Pattern | Page | Question | Use | Refrain |
 |---|---|---|---|---|
-| **LARGE-SCALE STRUCTURE** | 308 | Les modules existent mais personne ne saisit l'ensemble | Système assez gros pour que le design perde sa cohérence | Système simple : « less is more » ; une structure mal ajustée est pire que rien |
-| **EVOLVING ORDER** | 310 | L'architecture est un carcan dont les managers croient qu'elle est finie | Toujours, comme discipline de révision | Jamais d'architecture imposée en amont sur le domaine |
-| **SYSTEM METAPHOR** | 312 | Une analogie concrète éclaire le système et oriente les décisions | L'analogie capture l'imagination et se révèle juste à l'usage | Analogie séduisante mais non pertinente ; « toutes les métaphores portent des bagages » |
-| **RESPONSIBILITY LAYERS** | 315 | Certaines parties changent à des rythmes et pour des causes différentes | Strates naturelles, racontant une histoire du domaine, définies par les préoccupations des utilisateurs | Au-delà de quatre ou cinq couches ; layering déduit des seules dépendances |
-| **KNOWLEDGE LEVEL** | 326 | Un méta-niveau rendrait le modèle configurable | Cas rare où la variabilité est réellement de nature méta | « Ce patron doit être utilisé avec parcimonie » — indirection, compétences, migrations |
-| **PLUGGABLE COMPONENT FRAMEWORK** | 333 | Plusieurs applications matures du même domaine, besoin de composants interchangeables | ABSTRACT CORE au sein d'un SHARED KERNEL, modèle très mûr | « Ni la première structure du projet, ni la seconde » — le raffinement est gelé |
+| **LARGE-SCALE STRUCTURE** | 308 | Modules exist but no one grasps the whole | A system large enough for the design to lose coherence | Simple system: "less is more"; a poorly fitted structure is worse than none |
+| **EVOLVING ORDER** | 310 | Architecture is a straitjacket managers believe is finished | Always, as a discipline of revision | Never an architecture imposed upfront on the domain |
+| **SYSTEM METAPHOR** | 312 | A concrete analogy clarifies the system and guides decisions | The analogy captures the imagination and proves right in use | A seductive but irrelevant analogy; "all metaphors carry baggage" |
+| **RESPONSIBILITY LAYERS** | 315 | Some parts change at different paces and for different reasons | Natural strata telling a story of the domain, defined by user concerns | Beyond four or five layers; layering inferred from dependencies alone |
+| **KNOWLEDGE LEVEL** | 326 | A meta-level would make the model configurable | The rare case where variability is truly meta in nature | "This pattern should be used sparingly" — indirection, skills, migrations |
+| **PLUGGABLE COMPONENT FRAMEWORK** | 333 | Several mature applications of the same domain, need for interchangeable components | ABSTRACT CORE within a SHARED KERNEL, very mature model | "Neither the first structure of the project, nor the second" — refinement is frozen |
 
 ---
 
-## Les cinq règles d'import, à appliquer avant d'employer un pattern
+## The five import rules, to apply before using a pattern
 
-1. **Le pattern dit-il quelque chose du domaine conceptuel ?** Sinon, c'est de la technique, pas du DDD (p. 229).
-2. **Est-ce une vraie parenté conceptuelle ?** Sinon, COMPOSITE, STRATEGY et les autres deviennent des détours (p. 223).
-3. **Est-ce nécessaire maintenant ?** « Un design pattern ne devrait être appliqué que lorsqu'il est nécessaire » (p. 228).
-4. **Quel est le coût assumé, et est-il écrit ?** Tout pattern échange de la liberté contre de la clarté (p. 260, 322).
-5. **Le pattern est-il visible dans le dépôt ?** Une structure que rien ne montre n'est pas opérante (p. 304, 319).
+1. **Does the pattern say something about the conceptual domain?** Otherwise it is technique, not DDD (p. 229).
+2. **Is it a real conceptual kinship?** Otherwise COMPOSITE, STRATEGY, and the others become detours (p. 223).
+3. **Is it necessary now?** "A design pattern should only be applied when it is necessary" (p. 228).
+4. **What is the accepted cost, and is it written down?** Every pattern trades freedom for clarity (p. 260, 322).
+5. **Is the pattern visible in the repository?** A structure that nothing shows is not operative (p. 304, 319).

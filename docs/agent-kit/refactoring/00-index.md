@@ -1,84 +1,84 @@
-# Refactoring — carte de lecture
+# Refactoring — reading map
 
-Référence de travail pour les agents qui doivent **modifier du code existant sans en changer le comportement observable**.
+Working reference for agents that must **change existing code without changing its observable behavior**.
 
-**Source** : Martin Fowler, avec Kent Beck, John Brant, William Opdyke et Don Roberts, *Refactoring: Improving the Design of Existing Code*, Addison-Wesley, 1999. Le fichier utilisé est un PDF de **337 pages**, numérisé et non paginé comme l'édition imprimée (page de garde : « Another stupid release 2002J »).
+**Source**: Martin Fowler, with Kent Beck, John Brant, William Opdyke, and Don Roberts, *Refactoring: Improving the Design of Existing Code*, Addison-Wesley, 1999. The file used is a **337-page** PDF, scanned and not paginated like the printed edition (cover page: "Another stupid release 2002J").
 
-**Conséquences de lecture, à ne jamais oublier** :
+**Consequences for reading, never to forget**:
 
-1. Les numéros de page cités (`p. 90`) renvoient à **ce** fichier, pas à l'édition Addison-Wesley. Les renvois internes du livre (« see page 61 ») utilisent la pagination imprimée et sont donc **décalés** ; se fier aux titres.
-2. Les **listings Java sont dégradés par l'OCR** : accolades manquantes, concaténations coupées, fragments déplacés, lignes dupliquées. La prose, les noms de méthodes et les mechanics sont lisibles ; le code n'est **pas recopiable tel quel**. Les passages irrécupérables sont signalés `[texte illisible]`.
-3. Le livre contient de **vraies erreurs de code** (voir `01-principles.md` § errata) : `setCustomer` utilisant le champ au lieu du paramètre (p. 143), `int` au lieu de `double` dans l'exemple d'ouverture (p. 20), etc. Ne pas les reproduire.
-4. Les erreurs, impasses et désaccords entre auteurs sont **conservés** : ce sont des données de méthode. Le chapitre 13 (Opdyke) et le chapitre 14 (Roberts & Brant) se contredisent explicitement sur le degré de sûreté requis.
+1. The cited page numbers (`p. 90`) refer to **this** file, not to the Addison-Wesley edition. The book's internal cross-references ("see page 61") use the printed pagination and are therefore **offset**; rely on the headings.
+2. The **Java listings are degraded by OCR**: missing braces, broken concatenations, displaced fragments, duplicated lines. The prose, method names, and mechanics are readable; the code is **not copyable as is**. Unrecoverable passages are flagged `[unreadable text]`.
+3. The book contains **genuine code errors** (see `01-principles.md` § errata): `setCustomer` using the field instead of the parameter (p. 143), `int` instead of `double` in the opening example (p. 20), etc. Do not reproduce them.
+4. Errors, dead ends, and disagreements between authors are **kept**: they are method data. Chapter 13 (Opdyke) and chapter 14 (Roberts & Brant) explicitly contradict each other on the required degree of safety.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Contenu | Pages |
+| File | Content | Pages |
 |---|---|---|
-| `01-principles.md` | Définitions, deux chapeaux, pourquoi/quand refactorer, Rule of Three, indirection, limites, design, performance, histoire | 46-62 |
-| `02-first-example.md` | L'exemple du vidéo-club pas à pas : les 16 refactorings appliqués, l'échec de l'héritage, le passage à State | 13-45 |
-| `03-smells.md` | Les 22 bad smells : définition, ce qu'ils signalent, refactorings associés, tableau de triage | 63-72 |
-| `04-catalog-composing-moving.md` | Ch. 6-7 : méthodes, déplacement de responsabilités (17 refactorings) | 89-137 |
-| `05-catalog-data-conditions.md` | Ch. 8-9 : organisation des données, conditionnelles (24 refactorings) | 138-219 |
-| `06-catalog-calls-generalization.md` | Ch. 10-11 : appels de méthodes, généralisation (27 refactorings) | 220-292 |
-| `07-big-refactorings-and-tools.md` | Ch. 12-15 : grands refactorings, réalité industrielle, outils, rythme | 293-337 |
-| `08-glossary.md` | Lexique anglais → français, avec la page de définition | — |
+| `01-principles.md` | Definitions, two hats, why/when to refactor, Rule of Three, indirection, limits, design, performance, history | 46-62 |
+| `02-first-example.md` | The video store example, step by step: the 16 refactorings applied, the failure of inheritance, the move to State | 13-45 |
+| `03-smells.md` | The 22 bad smells: definition, what they signal, related refactorings, triage table | 63-72 |
+| `04-catalog-composing-moving.md` | Ch. 6-7: methods, moving responsibilities (17 refactorings) | 89-137 |
+| `05-catalog-data-conditions.md` | Ch. 8-9: organizing data, conditionals (24 refactorings) | 138-219 |
+| `06-catalog-calls-generalization.md` | Ch. 10-11: method calls, generalization (27 refactorings) | 220-292 |
+| `07-big-refactorings-and-tools.md` | Ch. 12-15: big refactorings, industrial reality, tools, rhythm | 293-337 |
+| `08-glossary.md` | English → French glossary, with the definition page | — |
 
-Le kit opérationnel correspondant est le skill `refactoring`.
+The corresponding operational kit is the `refactoring` skill.
 
-## La structure du livre
+## The structure of the book
 
-| Partie | Contenu | Pages | À quoi elle sert |
+| Part | Content | Pages | What it is for |
 |---|---|---|---|
-| Ch. 1 | Un exemple complet, puis les principes | 13-45 | Voir le **rythme** avant la théorie |
-| Ch. 2 | Principles in Refactoring | 46-62 | Savoir pourquoi, quand, et surtout quand **ne pas** |
-| Ch. 3 | Bad Smells in Code | 63-72 | Diagnostiquer avant d'opérer |
-| Ch. 4 | Building Tests | 73-84 | Construire le filet de sécurité |
-| Ch. 5 | Toward a Catalog | 85-88 | Lire une fiche de refactoring |
-| Ch. 6-11 | Le catalogue | 89-292 | Appliquer un refactoring nommé |
-| Ch. 12 | Big Refactorings | 293-310 | Conduire un chantier de plusieurs semaines |
-| Ch. 13 | Refactoring, Reuse, and Reality (Opdyke) | 311-327 | Comprendre les résistances et le coût réel |
-| Ch. 14 | Refactoring Tools (Roberts & Brant) | 328-332 | Savoir ce qu'un outil peut et ne peut pas garantir |
-| Ch. 15 | Putting It All Together (Beck) | 333-335 | Apprendre le **rythme**, pas seulement les notes |
+| Ch. 1 | A complete example, then the principles | 13-45 | See the **rhythm** before the theory |
+| Ch. 2 | Principles in Refactoring | 46-62 | Know why, when, and above all when **not** to |
+| Ch. 3 | Bad Smells in Code | 63-72 | Diagnose before operating |
+| Ch. 4 | Building Tests | 73-84 | Build the safety net |
+| Ch. 5 | Toward a Catalog | 85-88 | Read a refactoring entry |
+| Ch. 6-11 | The catalog | 89-292 | Apply a named refactoring |
+| Ch. 12 | Big Refactorings | 293-310 | Run a project lasting several weeks |
+| Ch. 13 | Refactoring, Reuse, and Reality (Opdyke) | 311-327 | Understand resistance and the real cost |
+| Ch. 14 | Refactoring Tools (Roberts & Brant) | 328-332 | Know what a tool can and cannot guarantee |
+| Ch. 15 | Putting It All Together (Beck) | 333-335 | Learn the **rhythm**, not just the notes |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier |
+| Concrete question | File |
 |---|---|
-| « Ce code sent mauvais : par où commencer ? » | `03-smells.md` (tableau de triage) |
-| « Ai-je le droit de refactorer maintenant ? » | `01-principles.md` § quand refactorer / quand s'abstenir |
-| « Comment découper cette méthode trop longue ? » | `04` § Extract Method, `05` § Decompose Conditional |
-| « Où doit vivre cette méthode ? » | `04` § Move Method, `03` § Feature Envy |
-| « Faut-il un héritage ou une délégation ? » | `06` § Extract Superclass / Replace Inheritance with Delegation |
-| « Comment remplacer ce `switch` ? » | `05` § Replace Type Code… et Replace Conditional with Polymorphism |
-| « Ce refactoring est-il sûr ? » | `01` § problèmes, `07` § sûreté, skill § règles dures |
-| « Combien de temps ça prend ? » | `07` § big refactorings, `01` § dette |
-| « Mon collègue ne comprend pas ce que je fais » | `07` § ch. 15 (duets), `01` § revue de code |
+| "This code smells bad: where do I start?" | `03-smells.md` (triage table) |
+| "Am I allowed to refactor now?" | `01-principles.md` § when to refactor / when to refrain |
+| "How do I split up this overly long method?" | `04` § Extract Method, `05` § Decompose Conditional |
+| "Where should this method live?" | `04` § Move Method, `03` § Feature Envy |
+| "Do I need inheritance or delegation?" | `06` § Extract Superclass / Replace Inheritance with Delegation |
+| "How do I replace this `switch`?" | `05` § Replace Type Code… and Replace Conditional with Polymorphism |
+| "Is this refactoring safe?" | `01` § problems, `07` § safety, skill § hard rules |
+| "How long does it take?" | `07` § big refactorings, `01` § debt |
+| "My colleague doesn't understand what I'm doing" | `07` § ch. 15 (duets), `01` § code review |
 
-## Trois parcours de lecture
+## Three reading paths
 
-**Agent qui doit ajouter une fonctionnalité dans du code existant** — `01` § deux chapeaux et quand refactorer, `03` pour diagnostiquer, puis la fiche du catalogue concerné. Lire `02` une fois pour voir le rythme réel.
+**Agent that must add a feature to existing code** — `01` § two hats and when to refactor, `03` to diagnose, then the entry in the relevant catalog. Read `02` once to see the real rhythm.
 
-**Agent qui doit nettoyer un module sans changer son comportement** — `01` § tests et limites, `03`, puis `04` à `06` selon la zone. Terminer par `07` § ch. 15 (savoir s'arrêter).
+**Agent that must clean up a module without changing its behavior** — `01` § tests and limits, `03`, then `04` through `06` depending on the area. Finish with `07` § ch. 15 (knowing when to stop).
 
-**Agent qui relit une proposition de refactoring** — `01` § quand ne pas refactorer et § performance, `03`, `07` § sûreté et outils. Vérifier qu'aucune fonctionnalité n'a été ajoutée sous couvert de refactoring.
+**Agent reviewing a refactoring proposal** — `01` § when not to refactor and § performance, `03`, `07` § safety and tools. Check that no feature has been added under the guise of refactoring.
 
-## Les cinq idées que le livre répète
+## The five ideas the book repeats
 
-1. **Le comportement observable ne change pas.** « Refactoring (noun): a change made to the internal structure of software to make it easier to understand and cheaper to modify without changing its observable behavior » (p. 46). Un refactoring qui change un résultat, une API publique ou un test n'en est plus un.
-2. **Le rythme, pas les notes.** « The most important lesson from this example is the rhythm of refactoring: test, small change, test, small change, test, small change » (p. 45). Et : « It is the rhythm that makes for refactoring, not the individual notes » (p. 333).
-3. **Refactorer d'abord pour ajouter ensuite.** « When you find you have to add a feature to a program, and the program's code is not structured in a convenient way to add the feature, first refactor the program to make it easy to add the feature, then add the feature » (p. 17).
-4. **Pas de créneau dédié.** « Refactoring is something you do all the time in little bursts. You don't decide to refactor, you refactor because you want to do something else » (p. 49). Corollaire : « A big refactoring is a recipe for disaster » (p. 335) — sauf grignotage guidé par un besoin.
-5. **Le refactoring n'est pas une garantie.** « Refactoring is a means rather than an end » (p. 320). Il ne remplace ni les tests, ni le design initial, ni la mesure de performance.
+1. **Observable behavior does not change.** "Refactoring (noun): a change made to the internal structure of software to make it easier to understand and cheaper to modify without changing its observable behavior" (p. 46). A refactoring that changes a result, a public API, or a test is no longer one.
+2. **The rhythm, not the notes.** "The most important lesson from this example is the rhythm of refactoring: test, small change, test, small change, test, small change" (p. 45). And: "It is the rhythm that makes for refactoring, not the individual notes" (p. 333).
+3. **Refactor first, then add.** "When you find you have to add a feature to a program, and the program's code is not structured in a convenient way to add the feature, first refactor the program to make it easy to add the feature, then add the feature" (p. 17).
+4. **No dedicated slot.** "Refactoring is something you do all the time in little bursts. You don't decide to refactor, you refactor because you want to do something else" (p. 49). Corollary: "A big refactoring is a recipe for disaster" (p. 335) — except for nibbling guided by a need.
+5. **Refactoring is not a guarantee.** "Refactoring is a means rather than an end" (p. 320). It replaces neither tests, nor initial design, nor performance measurement.
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucun seuil objectif pour les smells.** « No set of metrics rivals informed human intuition » (p. 63) ; le lecteur doit calibrer ses propres seuils.
-- **Aucune règle pour choisir entre réécrire et refactorer.** « I admit that I don't really have good guidelines for it » (p. 56) ; seul signe net : le code ne fonctionne pas.
-- **Aucune procédure pour la concurrence ni le distribué.** Les mechanics sont écrites pour le **mono-processus** ; en distribué, « there are different refactorings for those flavors of programming, but those are topics for another book » (p. 87).
-- **Aucune garantie de préservation totale du comportement.** « Total preservation of behavior is impossible to achieve » (p. 331) ; les outils sont « reasonably accurate » (p. 331), pas prouvés.
-- **Aucune recette pour les grands refactorings.** « the steps aren't nearly as carefully spelled out » (p. 293) ; les exemples sont des croquis, parfois interrompus.
-- **Aucun critère de choix entre State et Strategy.** « State and strategy are very similar, so the refactoring is the same whichever you use, and it doesn't really matter » (p. 184), malgré l'hésitation reconnue du chapitre 1 (p. 38-39).
-- **Aucun catalogue exhaustif.** « This catalog is by no means comprehensive or watertight » (p. 85) ; les patterns du Gang of Four ne sont pas tous couverts (p. 88).
+- **No objective threshold for smells.** "No set of metrics rivals informed human intuition" (p. 63); readers must calibrate their own thresholds.
+- **No rule for choosing between rewriting and refactoring.** "I admit that I don't really have good guidelines for it" (p. 56); the only clear sign: the code does not work.
+- **No procedure for concurrency or distributed systems.** The mechanics are written for **single-process** systems; in distributed systems, "there are different refactorings for those flavors of programming, but those are topics for another book" (p. 87).
+- **No guarantee of total behavior preservation.** "Total preservation of behavior is impossible to achieve" (p. 331); tools are "reasonably accurate" (p. 331), not proven.
+- **No recipe for big refactorings.** "the steps aren't nearly as carefully spelled out" (p. 293); the examples are sketches, sometimes interrupted.
+- **No criterion for choosing between State and Strategy.** "State and strategy are very similar, so the refactoring is the same whichever you use, and it doesn't really matter" (p. 184), despite the acknowledged hesitation in chapter 1 (p. 38-39).
+- **No exhaustive catalog.** "This catalog is by no means comprehensive or watertight" (p. 85); the Gang of Four patterns are not all covered (p. 88).
 
-Un agent qui applique ce livre doit donc **nommer le refactoring, énoncer pourquoi, vérifier le filet de tests, et s'arrêter** quand il ne peut plus prouver la préservation du comportement. S'il ne peut pas le prouver, il ne refactore pas : il propose, ou il écrit un test d'abord.
+An agent applying this book must therefore **name the refactoring, state why, check the test safety net, and stop** when it can no longer prove behavior preservation. If it cannot prove it, it does not refactor: it proposes, or it writes a test first.

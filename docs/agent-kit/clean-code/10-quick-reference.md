@@ -1,242 +1,242 @@
-# Clean Code — référence rapide
+# Clean Code — quick reference
 
-Synthèse écrite par le kit à partir des chapitres 2 à 17 du livre. **Ce n'est pas un chapitre du livre** : les pages citées (`p. 34`) renvoient à la page imprimée, comme dans les autres fichiers de ce dossier (voir `00-index.md`).
+Summary written by the kit from chapters 2 to 17 of the book. **This is not a chapter of the book**: the cited pages (`p. 34`) refer to the printed page, as in the other files of this folder (see `00-index.md`).
 
-Le skill `clean-code` charge ce fichier à la demande : il porte le détail (noms, fonctions, commentaires, formatage, objets et erreurs, tests et classes, systèmes, triage des smells, checklist, refus et limites). La numérotation des sections est celle de l'ancien `SKILL.md`, pour que les renvois `clean-code § 9` (tests et classes) restent valables.
+The `clean-code` skill loads this file on demand: it carries the detail (names, functions, comments, formatting, objects and errors, tests and classes, systems, smell triage, checklist, refusals and limits). The section numbering is that of the old `SKILL.md`, so that the `clean-code § 9` references (tests and classes) remain valid.
 
-## 2. Avant d'écrire : cinq questions
+## 2. Before writing: five questions
 
-| Question | Si la réponse est non |
+| Question | If the answer is no |
 |---|---|
-| Puis-je nommer l'unité par son intention, sans commentaire ? | Le nom est à revoir avant d'écrire le corps. |
-| La fonction fait-elle une seule chose, à un niveau d'abstraction ? | La découper ou changer son nom. |
-| Les erreurs sont-elles exprimées comme des exceptions, avec leur contexte ? | Revoir le chemin d'erreur avant de coder le chemin nominal. |
-| Puis-je tester ce comportement sans démarrer l'UI, la base ou le réseau ? | La dépendance est au mauvais endroit : frontière ou injection. |
-| Le changement est-il couvert par un test qui échoue aujourd'hui ? | Écrire le test d'abord (ou charger `tdd-by-example`). |
+| Can I name the unit by its intention, without a comment? | The name must be reviewed before writing the body. |
+| Does the function do a single thing, at one level of abstraction? | Split it or change its name. |
+| Are errors expressed as exceptions, with their context? | Review the error path before coding the nominal path. |
+| Can I test this behavior without starting the UI, the database or the network? | The dependency is in the wrong place: boundary or injection. |
+| Is the change covered by a test that fails today? | Write the test first (or load `tdd-by-example`). |
 
-**Quand ne pas toucher** : si le code fonctionne, que le changement demandé n'exige pas cette zone, et qu'aucun test ne couvre la modification, ne pas « nettoyer en passant ». Le Boy Scout Rule autorise un nettoyage local et sûr, pas un chantier.
+**When not to touch**: if the code works, the requested change does not require this area, and no test covers the modification, do not "clean up along the way". The Boy Scout Rule authorizes a local and safe cleanup, not a construction site.
 
-## 4. Noms
+## 4. Names
 
-| Règle | Mauvais | Bon | Page |
+| Rule | Bad | Good | Page |
 |---|---|---|---|
-| Révéler l'intention | `d`, `elapsed` | `elapsedTimeInDays` | 18 |
-| Éviter la désinformation | `hp`, `accountList` (un `Map`) | `hitsPerPage`, `accounts` | 19 |
-| Distinctions réelles | `a1`, `a2`, `data`, `data2` | `source`, `destination` | 20 |
-| Prononçable | `genymdhms` | `generationTimestamp` | 21 |
-| Recherchable | `7` | `MAX_CLASSES_PER_STUDENT` | 22 |
-| Pas d'encodage | `m_dsc`, `strName`, `iCount` | `description`, `name`, `count` | 23-24 |
-| Pas de carte mentale | `r` pour l'URL racine | `rootUrl` | 25 |
-| Classe = nom ; méthode = verbe | `Manager`, `Processor` | `Customer`, `calculatePay` | 25 |
-| Un mot par concept | `fetch`, `retrieve`, `get` pour la même idée | un seul verbe | 26 |
-| Pas de calembour | `add` qui concatène et additionne | `append` / `add` | 26 |
-| Domaine solution puis problème | `AccountVisitor` | `Customer` si le métier le dit | 27 |
-| Contexte explicite | `state` seul | `addressState` | 27-29 |
-| Pas de contexte gratuit | `GSDAccountAddress` | `Address` dans `GSDAccount` | 29 |
+| Reveal intent | `d`, `elapsed` | `elapsedTimeInDays` | 18 |
+| Avoid disinformation | `hp`, `accountList` (a `Map`) | `hitsPerPage`, `accounts` | 19 |
+| Real distinctions | `a1`, `a2`, `data`, `data2` | `source`, `destination` | 20 |
+| Pronounceable | `genymdhms` | `generationTimestamp` | 21 |
+| Searchable | `7` | `MAX_CLASSES_PER_STUDENT` | 22 |
+| No encoding | `m_dsc`, `strName`, `iCount` | `description`, `name`, `count` | 23-24 |
+| No mental mapping | `r` for the root URL | `rootUrl` | 25 |
+| Class = noun; method = verb | `Manager`, `Processor` | `Customer`, `calculatePay` | 25 |
+| One word per concept | `fetch`, `retrieve`, `get` for the same idea | a single verb | 26 |
+| No pun | `add` that concatenates and adds | `append` / `add` | 26 |
+| Solution domain then problem domain | `AccountVisitor` | `Customer` if the business says so | 27 |
+| Explicit context | `state` alone | `addressState` | 27-29 |
+| No gratuitous context | `GSDAccountAddress` | `Address` in `GSDAccount` | 29 |
 
-**Test rapide** : un nom est bon si un lecteur qui ne connaît pas le module peut dire ce que fait l'unité, sans ouvrir son corps. Si un commentaire est nécessaire pour expliquer le nom, le nom a échoué.
+**Quick test**: a name is good if a reader who does not know the module can say what the unit does, without opening its body. If a comment is necessary to explain the name, the name has failed.
 
-## 5. Fonctions
+## 5. Functions
 
-- **Petite** : rarement plus de 20 lignes (p. 34) ; chaque fonction doit tenir dans une hauteur d'écran et raconter une seule histoire.
-- **Une chose** : « Do One Thing » (p. 35). Critère : on ne peut pas en extraire une autre fonction sans décrire ce qu'elle fait par un nom qui n'est pas une reformulation de la fonction.
-- **Un niveau d'abstraction** : ne pas mélanger politique et détail dans le même corps (p. 36).
-- **Stepdown rule** : lire le fichier de haut en bas, chaque fonction appelant les fonctions du niveau inférieur, déclarées juste après (p. 37).
-- **Sections** : une fonction qui a des sections (`// setup`, `// compute`, `// cleanup`) fait plusieurs choses (p. 36).
-- **`switch`** : acceptable à un seul endroit, pour créer des objets polymorphes ; ailleurs, préférer le polymorphisme (p. 37-39, 299).
-- **Arguments** : 0 idéal, 1 bien, 2 acceptable, 3 à justifier, au-delà refuser (p. 40-42). Un booléen est un sélecteur déguisé (p. 41).
-- **Pas d'effet de bord** : une fonction qui change l'état global, un paramètre ou l'heure système doit le dire (p. 44).
-- **CQS** : `boolean set(...)` est un piège ; séparer la commande de la requête (p. 45).
-- **Erreurs** : exceptions, `try/catch` extrait dans une fonction, une seule chose par fonction de traitement d'erreur (p. 46-48).
-- **DRY** : toute duplication est une abstraction manquée (p. 48).
-- **Pas de `goto`/de sortie structurée fragile** : une seule entrée, une seule sortie si possible (p. 48-49).
+- **Small**: rarely more than 20 lines (p. 34); each function must fit in one screen height and tell a single story.
+- **One thing**: "Do One Thing" (p. 35). Criterion: one cannot extract from it another function without describing what it does by a name that is not a restatement of the function.
+- **One level of abstraction**: do not mix policy and detail in the same body (p. 36).
+- **Stepdown rule**: read the file from top to bottom, each function calling the functions of the lower level, declared just after (p. 37).
+- **Sections**: a function that has sections (`// setup`, `// compute`, `// cleanup`) does several things (p. 36).
+- **`switch`**: acceptable in a single place, to create polymorphic objects; elsewhere, prefer polymorphism (p. 37-39, 299).
+- **Arguments**: 0 ideal, 1 good, 2 acceptable, 3 to justify, beyond that refuse (p. 40-42). A boolean is a disguised selector (p. 41).
+- **No side effect**: a function that changes global state, a parameter or system time must say so (p. 44).
+- **CQS**: `boolean set(...)` is a trap; separate command and query (p. 45).
+- **Errors**: exceptions, `try/catch` extracted into a function, one single thing per error-handling function (p. 46-48).
+- **DRY**: all duplication is a missed abstraction (p. 48).
+- **No `goto`/fragile structured exit**: one entry, one exit if possible (p. 48-49).
 
-## 6. Commentaires
+## 6. Comments
 
-**Décision** : avant d'écrire, tenter de remplacer par un nom, une variable ou une fonction. Si le remplacement réussit, pas de commentaire.
+**Decision**: before writing, try to replace with a name, a variable or a function. If the replacement succeeds, no comment.
 
-| Commentaire | Verdict | Page |
+| Comment | Verdict | Page |
 |---|---|---|
-| Légal, informatif, intention, clarification, avertissement, TODO actionnable, amplification, Javadoc public | Autorisé, avec parcimonie | 55-59 |
-| Redondant, bavard, trompeur, obligatoire, journal, bruit, code commenté, marqueur de position, accolade fermante, byline, HTML, information non locale, trop d'information, en-tête de fonction, Javadoc non public | À supprimer ou réécrire | 59-71 |
-| Explication d'un bloc de code | Remplacer par une fonction/variable nommée | 54-55, 67 |
-| TODO | Doit porter une condition de disparition et un responsable | 58 |
+| Legal, informative, intention, clarification, warning, actionable TODO, amplification, public Javadoc | Allowed, sparingly | 55-59 |
+| Redundant, rambling, misleading, mandated, journal, noise, commented-out code, position marker, closing brace, byline, HTML, nonlocal information, too much information, function header, nonpublic Javadoc | To delete or rewrite | 59-71 |
+| Explanation of a code block | Replace with a named function/variable | 54-55, 67 |
+| TODO | Must carry a disappearance condition and an owner | 58 |
 
-Un commentaire utile dit **pourquoi**, pas **quoi**. Le modèle est le commentaire sur la racine carrée (p. 73) : une décision, sa justification, son coût.
+A useful comment says **why**, not **what**. The model is the comment on the square root (p. 73): a decision, its justification, its cost.
 
-## 7. Formatage
+## 7. Formatting
 
-- **Conformer, pas imposer** : détecter `.editorconfig`, le formateur et le style du dépôt (p. 90). Un diff de formatage global masque le vrai changement.
-- **Vertical** : concepts séparés par des blancs, code lié densifié, distance courte entre déclaration et usage, ordre de haut niveau vers bas niveau (p. 76-85).
-- **Horizontal** : largeur raisonnable (pas 150 colonnes, p. 85), pas d'alignement des déclarations (p. 87), indentation systématique, pas de portée factice (p. 88-90).
-- **Fichier** : les petits fichiers sont plus faciles à comprendre ; un fichier de 500 lignes est un signal, pas une faute automatique (p. 76-77).
-- **Règle de l'agent** : ne pas reformater hors périmètre ; ne pas introduire son style dans un dépôt existant.
+- **Conform, do not impose**: detect `.editorconfig`, the formatter and the repository style (p. 90). A global formatting diff hides the real change.
+- **Vertical**: concepts separated by blanks, related code densified, short distance between declaration and use, high-level to low-level order (p. 76-85).
+- **Horizontal**: reasonable width (not 150 columns, p. 85), no alignment of declarations (p. 87), systematic indentation, no dummy scope (p. 88-90).
+- **File**: small files are easier to understand; a 500-line file is a signal, not an automatic fault (p. 76-77).
+- **Agent rule**: do not reformat out of scope; do not introduce one's style into an existing repository.
 
-## 8. Objets, erreurs, frontières
+## 8. Objects, errors, boundaries
 
-**Ici, « frontières » signifie frontières avec le code tiers** (API, bibliothèque, code non écrit). Les frontières entre composants et le sens des dépendances sont dans `clean-architecture`.
+**Here, "boundaries" means boundaries with third-party code** (API, library, code not yet written). Boundaries between components and dependency direction are in `clean-architecture`.
 
-**Objets vs structures de données** (p. 93-101) :
-- Une structure expose ses données et n'a pas de comportement ; un objet cache ses données et expose du comportement.
-- Ne pas produire d'hybride (données publiques + méthodes métier) : il cumule les inconvénients.
-- **Law of Demeter** : un module ne connaît que ses collaborateurs immédiats (p. 97-99). `a.getB().getC().doSomething()` est un train wreck ; demander à `a` de faire l'action.
-- DTO : structure sans logique, pour transporter ; Active Record : DTO + accès base, à ne pas laisser devenir le modèle métier (p. 100-101). Pour la lecture Fowler — objet de domaine avec accès base — et ses conditions d'emploi, voir `enterprise-persistence`.
+**Objects vs data structures** (p. 93-101):
+- A structure exposes its data and has no behavior; an object hides its data and exposes behavior.
+- Do not produce a hybrid (public data + business methods): it combines the drawbacks.
+- **Law of Demeter**: a module knows only its immediate collaborators (p. 97-99). `a.getB().getC().doSomething()` is a train wreck; ask `a` to do the action.
+- DTO: structure without logic, for transport; Active Record: DTO + database access, not to be allowed to become the business model (p. 100-101). For Fowler's reading — domain object with database access — and its conditions of use, see `enterprise-persistence`.
 
-**Erreurs** (p. 103-112) :
-- Exception plutôt que code de retour (p. 104).
-- Écrire `try/catch/finally` d'abord : le chemin d'erreur fait partie du contrat (p. 105).
-- Unchecked par défaut ; checked seulement si l'appelant peut réellement réagir (p. 106).
-- Fournir le contexte : l'opération, les valeurs, l'identifiant (p. 107).
-- Classes d'exception définies par le besoin de l'appelant, pas par la source technique (p. 107-109).
-- Flux normal séparé : Special Case pattern plutôt que `if (x == null)` partout (p. 109-110).
-- Ne pas retourner `null`, ne pas passer `null` (p. 110-111).
+**Errors** (p. 103-112):
+- Exception rather than return code (p. 104).
+- Write `try/catch/finally` first: the error path is part of the contract (p. 105).
+- Unchecked by default; checked only if the caller can really react (p. 106).
+- Provide context: the operation, the values, the identifier (p. 107).
+- Exception classes defined by the caller's need, not by the technical source (p. 107-109).
+- Separate normal flow: Special Case pattern rather than `if (x == null)` everywhere (p. 109-110).
+- Do not return `null`, do not pass `null` (p. 110-111).
 
-**Frontières** (p. 113-120) :
-- Envelopper l'API tierce dans une interface au vocabulaire du projet (p. 114-115).
-- Écrire des **learning tests** : ils documentent le comportement réel de la dépendance et servent de tests de régression au changement de version (p. 116-118).
-- Pour du code qui n'existe pas encore, définir l'interface dont on a besoin et un adaptateur de test (p. 118-119).
-- Une frontière propre isole le détail ; elle ne fuit pas dans le domaine (p. 120).
+**Boundaries** (p. 113-120):
+- Wrap the third-party API in an interface with the project's vocabulary (p. 114-115).
+- Write **learning tests**: they document the real behavior of the dependency and serve as regression tests on version change (p. 116-118).
+- For code that does not exist yet, define the interface one needs and a test adapter (p. 118-119).
+- A clean boundary isolates the detail; it does not leak into the domain (p. 120).
 
-## 9. Tests et classes
+## 9. Tests and classes
 
-**Ici, on juge le test comme unité de code** : nom, taille, un concept, duplication, F.I.R.S.T., DSL. Trois questions voisines appartiennent ailleurs : le **cycle test-first** et la taille du pas sont dans `tdd-by-example` ; l'entrée d'une fonctionnalité (test d'acceptation, WALKING SKELETON) et le critère de fin sont dans `outside-in-tdd` ; la mécanique d'un refactoring est dans `refactoring`. Ne pas appliquer deux grilles dans la même passe : dire laquelle sert de grille, garder l'autre comme signal.
+**Here, the test is judged as a unit of code**: name, size, one concept, duplication, F.I.R.S.T., DSL. Three neighboring questions belong elsewhere: the **test-first cycle** and step size are in `tdd-by-example`; the entry of a feature (acceptance test, WALKING SKELETON) and the completion criterion are in `outside-in-tdd`; the mechanics of a refactoring are in `refactoring`. Do not apply two grids in the same pass: say which one serves as the grid, keep the other as a signal.
 
-**Tests** (p. 121-133) :
-- **Trois lois** : pas de code de production sans test rouge ; pas plus de test qu'il n'en faut pour échouer ; pas plus de code qu'il n'en faut pour passer (p. 122).
-- **Tests propres** : même niveau d'exigence que le code de production ; sinon ils pourrissent et sont abandonnés (p. 123-124).
-- **Un concept par test** (p. 131-132), pas nécessairement une assertion : « one assert per test » est une heuristique, pas un dogme (p. 130-131).
-- **F.I.R.S.T.** : Fast, Independent, Repeatable, Self-Validating, Timely (p. 132-133).
-- **DSL de test** : construire un vocabulaire métier pour les tests, plutôt que répéter la mécanique (p. 127).
+**Tests** (p. 121-133):
+- **Three laws**: no production code without a red test; no more test than needed to fail; no more code than needed to pass (p. 122).
+- **Clean tests**: same level of requirement as production code; otherwise they rot and are abandoned (p. 123-124).
+- **One concept per test** (p. 131-132), not necessarily one assertion: "one assert per test" is a heuristic, not a dogma (p. 130-131).
+- **F.I.R.S.T.**: Fast, Independent, Repeatable, Self-Validating, Timely (p. 132-133).
+- **Test DSL**: build a business vocabulary for tests, rather than repeating the mechanics (p. 127).
 
-**Classes** (p. 135-152) :
-- Le SRP est ici celui de la **classe** ; sa version composant/architecture est dans `clean-architecture` § 5 (`docs/agent-kit/clean-architecture/09-quick-reference.md`).
-- Un AGGREGATE DDD n'est pas une « grosse classe » : c'est une frontière de consistance transactionnelle, qui peut contenir plusieurs entités. Ne pas le découper pour satisfaire « classe petite » ; voir `ddd-tactical` § 2.
-- Petite par les **responsabilités**, pas par le nombre de lignes (p. 136-138).
-- **SRP** : une seule raison de changer, c'est-à-dire un seul acteur (p. 138-140).
-- **Cohésion** : si une méthode n'utilise presque aucun champ, la classe a plusieurs centres ; extraire (p. 140-141).
-- Découper selon les **axes de changement** probables, pas selon une symétrie esthétique (p. 147-149).
-- **Isoler du changement** : dépendre d'interfaces stables, pas de classes concrètes volatiles (p. 149-150).
+**Classes** (p. 135-152):
+- SRP here is that of the **class**; its component/architecture version is in `clean-architecture` § 5 (`docs/agent-kit/clean-architecture/09-quick-reference.md`).
+- A DDD AGGREGATE is not a "big class": it is a transactional consistency boundary, which can contain several entities. Do not split it to satisfy "small class"; see `ddd-tactical` § 2.
+- Small by **responsibilities**, not by number of lines (p. 136-138).
+- **SRP**: a single reason to change, that is, a single actor (p. 138-140).
+- **Cohesion**: if a method uses almost no field, the class has several centers; extract (p. 140-141).
+- Split according to likely **axes of change**, not aesthetic symmetry (p. 147-149).
+- **Isolate from change**: depend on stable interfaces, not volatile concrete classes (p. 149-150).
 
-## 10. Systèmes, émergence, concurrence
+## 10. Systems, emergence, concurrency
 
-**Ici, « systèmes » signifie composition au niveau code** : `main`, factories, injection, AOP. La direction des dépendances, les composants et les détails architecturaux sont dans `clean-architecture`.
+**Here, "systems" means composition at the code level**: `main`, factories, injection, AOP. Dependency direction, components and architectural details are in `clean-architecture`.
 
-**Systèmes** (p. 153-170) :
-- Séparer **construction** et **usage** : `main` compose, le reste ne connaît que des abstractions (p. 154-155).
-- Factories et injection de dépendances pour retarder le choix des implémentations (p. 155-157).
-- Ne pas laisser les préoccupations transverses (logs, sécurité, transactions) envahir le domaine : proxies, AOP, AspectJ, avec le coût de chaque option (p. 160-166).
-- Tester l'architecture par les scénarios, pas seulement les unités (p. 166-167).
-- Standards et DSL seulement s'ils apportent une valeur démontrable (p. 168-169).
+**Systems** (p. 153-170):
+- Separate **construction** and **use**: `main` composes, the rest knows only abstractions (p. 154-155).
+- Factories and dependency injection to defer the choice of implementations (p. 155-157).
+- Do not let cross-cutting concerns (logs, security, transactions) invade the domain: proxies, AOP, AspectJ, with the cost of each option (p. 160-166).
+- Test the architecture through scenarios, not only units (p. 166-167).
+- Standards and DSLs only if they bring demonstrable value (p. 168-169).
 
-**Design émergent** (p. 171-176) — dans cet ordre :
-1. **Tous les tests passent** (p. 172).
-2. **Pas de duplication** (p. 173).
-3. **Expressif** : noms, petites fonctions, tests comme documentation (p. 175).
-4. **Minimal** : moins de classes et de méthodes, sans sacrifier les trois premiers (p. 176).
+**Emergent design** (p. 171-176) — in this order:
+1. **All tests pass** (p. 172).
+2. **No duplication** (p. 173).
+3. **Expressive**: names, small functions, tests as documentation (p. 175).
+4. **Minimal**: fewer classes and methods, without sacrificing the first three (p. 176).
 
-**Concurrence** (p. 177-192) :
-- La concurrence ajoute des chemins d'exécution, des interblocages et des échecs non reproductibles (p. 178-180).
-- **SRP** : isoler le code concurrent du reste (p. 181).
-- **Limiter la portée des données** partagées ; **copier** plutôt que partager ; rendre les threads aussi indépendants que possible (p. 181-182).
-- Connaître sa bibliothèque (collections thread-safe) et ses modèles : producteur-consommateur, lecteurs-écrivains, philosophes (p. 182-184).
-- Se méfier des dépendances entre méthodes synchronisées ; garder les sections synchronisées courtes (p. 185).
-- L'arrêt correct est difficile : gérer l'interruption, les drapeaux, les ressources (p. 186).
-- **Tester le code threadé** : d'abord le code non threadé, rendre le thread pluggable et tunable, exécuter plus de threads que de processeurs, sur plusieurs plateformes, instrumenter pour provoquer les échecs (p. 186-190).
-- Pour les chemins d'exécution, le verrouillage et le deadlock : annexe A (p. 317-348).
+**Concurrency** (p. 177-192):
+- Concurrency adds execution paths, deadlocks and non-reproducible failures (p. 178-180).
+- **SRP**: isolate concurrent code from the rest (p. 181).
+- **Limit the scope** of shared data; **copy** rather than share; make threads as independent as possible (p. 181-182).
+- Know one's library (thread-safe collections) and models: producer-consumer, readers-writers, philosophers (p. 182-184).
+- Beware dependencies between synchronized methods; keep synchronized sections short (p. 185).
+- Correct shutdown is difficult: handle interruption, flags, resources (p. 186).
+- **Test threaded code**: non-threaded code first, make threading pluggable and tunable, run more threads than processors, on several platforms, instrument to provoke failures (p. 186-190).
+- For execution paths, locking and deadlock: appendix A (p. 317-348).
 
-## 11. Triage rapide des smells
+## 11. Quick smell triage
 
-**Deux catalogues distincts.** Ici : les 66 heuristiques de Martin (ch. 17), utiles pour **nommer** un symptôme de revue. Les 22 smells de Fowler et les mechanics associées sont dans `refactoring`, utiles pour **choisir une transformation**. Ne pas fusionner les numérotations ; dire laquelle sert de grille.
+**Two distinct catalogs.** Here: Martin's 66 heuristics (ch. 17), useful for **naming** a review symptom. Fowler's 22 smells and the associated mechanics are in `refactoring`, useful for **choosing a transformation**. Do not merge the numbering; say which one serves as the grid.
 
-| Signal | Première question | Premier geste | Doc / page |
+| Signal | First question | First gesture | Doc / page |
 |---|---|---|---|
-| Nom obscur ou trompeur | Que veut dire ce nom pour un nouveau lecteur ? | Renommer | 02 / 18-27 |
-| Fonction longue | Combien d'abstractions dans le corps ? | Extraire par intention | 02 / 34-39 |
-| Booléen en argument | Combien de comportements dans la fonction ? | Découper | 02 / 41 |
-| Commentaire explicatif | Peut-on l'exprimer par un nom ? | Renommer ou extraire | 03 / 54-55, 67 |
-| Code commenté | Qui le réclame ? | Supprimer | 03 / 68 |
-| Duplication | Quelle abstraction manque ? | Extraire, puis DRY | 06 / 173 ; 08 / 289 |
-| `switch` sur un type | Le type change-t-il souvent ? | Polymorphisme | 02 / 37-39 ; 08 / 299 |
-| `null` testé partout | Quel est l'objet neutre ? | Special Case / Null Object | 04 / 109-111 |
-| Code d'erreur | L'appelant sait-il quoi faire ? | Exception avec contexte | 04 / 104-109 |
-| API tierce partout | Peut-on la remplacer ? | Adapter + learning tests | 04 / 114-120 |
-| Classe qui change pour plusieurs acteurs | Qui demande les changements ? | SRP, extraire | 05 / 138-141 |
-| Tests lents/fragiles | Que teste-t-on vraiment ? | Isoler, F.I.R.S.T. | 05 / 121-133 |
-| Construction mêlée à l'usage | Où est le `main` ? | Factory / DI | 06 / 154-157 |
-| Bug de timing | Quelle donnée est partagée ? | Réduire le partage, verrouiller | 06 / 181-190 ; 09 / 317-348 |
-| Classe/Module qui fuit une frontière | Est-ce une question d'architecture ? | Charger `clean-architecture` | — |
+| Obscure or misleading name | What does this name mean to a new reader? | Rename | 02 / 18-27 |
+| Long function | How many abstractions in the body? | Extract by intention | 02 / 34-39 |
+| Boolean argument | How many behaviors in the function? | Split | 02 / 41 |
+| Explanatory comment | Can it be expressed by a name? | Rename or extract | 03 / 54-55, 67 |
+| Commented-out code | Who is asking for it? | Delete | 03 / 68 |
+| Duplication | Which abstraction is missing? | Extract, then DRY | 06 / 173; 08 / 289 |
+| `switch` on a type | Does the type change often? | Polymorphism | 02 / 37-39; 08 / 299 |
+| `null` tested everywhere | What is the neutral object? | Special Case / Null Object | 04 / 109-111 |
+| Error code | Does the caller know what to do? | Exception with context | 04 / 104-109 |
+| Third-party API everywhere | Can it be replaced? | Adapter + learning tests | 04 / 114-120 |
+| Class that changes for several actors | Who requests the changes? | SRP, extract | 05 / 138-141 |
+| Slow/fragile tests | What is really being tested? | Isolate, F.I.R.S.T. | 05 / 121-133 |
+| Construction mixed with use | Where is `main`? | Factory / DI | 06 / 154-157 |
+| Timing bug | Which data is shared? | Reduce sharing, lock | 06 / 181-190; 09 / 317-348 |
+| Class/module leaking a boundary | Is this an architecture question? | Load `clean-architecture` | — |
 
-Le catalogue complet (66 entrées C/E/F/G/J/N/T) est dans `docs/agent-kit/clean-code/08-smells-and-heuristics.md`. Citer le code d'une entrée (`G30`) dans une revue est plus utile qu'une opinion : cela circonscrit le problème et renvoie à une définition partagée.
+The complete catalog (66 entries C/E/F/G/J/N/T) is in `docs/agent-kit/clean-code/08-smells-and-heuristics.md`. Citing the code of an entry (`G30`) in a review is more useful than an opinion: it circumscribes the problem and refers to a shared definition.
 
-## 12. Checklist de revue
+## 12. Review checklist
 
-**Noms**
-- [ ] Chaque nom révèle-t-il l'intention, sans commentaire ?
-- [ ] Aucun nom ne ment sur le type, le contenu ou l'effet ?
-- [ ] Un seul mot par concept dans le module ?
-- [ ] Pas d'encodage de type, de préfixe de membre ou de carte mentale ?
+**Names**
+- [ ] Does each name reveal intention, without a comment?
+- [ ] Does no name lie about the type, content or effect?
+- [ ] One word per concept in the module?
+- [ ] No type encoding, member prefix or mental mapping?
 
-**Fonctions**
-- [ ] La fonction fait-elle une chose, à un niveau d'abstraction ?
-- [ ] Tient-elle dans un écran, sans sections ?
-- [ ] Zéro à deux arguments ; aucun booléen de sélection ?
-- [ ] Aucun effet de bord non annoncé ; commande et requête séparées ?
-- [ ] Le chemin d'erreur est-il une exception, avec contexte ?
+**Functions**
+- [ ] Does the function do one thing, at one level of abstraction?
+- [ ] Does it fit in one screen, without sections?
+- [ ] Zero to two arguments; no selection boolean?
+- [ ] No unannounced side effect; command and query separated?
+- [ ] Is the error path an exception, with context?
 
-**Commentaires**
-- [ ] Chaque commentaire restant dit-il *pourquoi*, et est-il exact ?
-- [ ] Aucun code commenté, aucun journal, aucune byline, aucun HTML ?
-- [ ] Les TODO portent-ils une condition de disparition ?
+**Comments**
+- [ ] Does each remaining comment say *why*, and is it accurate?
+- [ ] No commented-out code, no journal, no byline, no HTML?
+- [ ] Do the TODOs carry a disappearance condition?
 
-**Objets et erreurs**
-- [ ] Pas d'hybride données + comportement ?
-- [ ] Pas de train wreck (`a.getB().getC()`) ?
-- [ ] Pas de `null` retourné ou passé ?
-- [ ] Les exceptions sont-elles définies par le besoin de l'appelant ?
+**Objects and errors**
+- [ ] No data + behavior hybrid?
+- [ ] No train wreck (`a.getB().getC()`)?
+- [ ] No `null` returned or passed?
+- [ ] Are exceptions defined by the caller's need?
 
-**Tests et classes**
-- [ ] Le test échoue-t-il avant le code ?
-- [ ] Le test teste-t-il un concept, pas une méthode ?
-- [ ] Les tests sont-ils rapides, indépendants, répétables, auto-validants ?
-- [ ] La classe a-t-elle un seul acteur et une cohésion réelle ?
+**Tests and classes**
+- [ ] Does the test fail before the code?
+- [ ] Does the test test a concept, not a method?
+- [ ] Are tests fast, independent, repeatable, self-validating?
+- [ ] Does the class have a single actor and real cohesion?
 
-**Concurrence et système**
-- [ ] Le code concurrent est-il isolé et la donnée partagée limitée ?
-- [ ] Les sections synchronisées sont-elles courtes ?
-- [ ] L'arrêt et les interruptions sont-ils traités ?
-- [ ] La construction est-elle séparée de l'usage ?
+**Concurrency and system**
+- [ ] Is concurrent code isolated and shared data limited?
+- [ ] Are synchronized sections short?
+- [ ] Are shutdown and interruptions handled?
+- [ ] Is construction separated from use?
 
 **Diff**
-- [ ] Aucun reformatage hors périmètre ?
-- [ ] Le style suit-il la configuration du dépôt ?
-- [ ] Le changement est-il réversible et testé ?
+- [ ] No reformatting out of scope?
+- [ ] Does the style follow the repository configuration?
+- [ ] Is the change reversible and tested?
 
-## 13. Ce que l'agent doit refuser
+## 13. What the agent must refuse
 
-- **« Je nettoierai plus tard. »** — « Later equals never » (p. 4). Le nettoyage différé n'a pas de date ; ou c'est maintenant, ou c'est un ticket explicite.
-- **« Le commentaire explique le code, c'est suffisant. »** — Non : si le code a besoin d'une explication, c'est le code qu'il faut changer (p. 54-55).
-- **« J'ai laissé le code commenté au cas où. »** — Supprimer ; Git le retrouve (p. 68).
-- **« Les tests marchent, peu importe leur qualité. »** — Des tests sales finissent par être abandonnés (p. 123-124).
-- **« J'ajouterai les tests après le refactoring. »** — Ce n'est pas un refactoring sûr ; charger `refactoring` et écrire le filet d'abord.
-- **« Plus de trois arguments, mais c'est plus simple. »** — Ce n'est pas plus simple pour l'appelant (p. 40-42) ; objet de paramètres ou découpage.
-- **« Je retourne `null`, l'appelant n'a qu'à vérifier. »** — Non (p. 110-111) ; objet vide, `Optional`/`Maybe` ou exception.
-- **« J'utilise des exceptions checked partout pour être sûr. »** — Non : elles obligent l'appelant à gérer ce qu'il ne peut pas gérer (p. 106).
-- **« La concurrence, c'est juste ajouter des threads. »** — Non : chemins, verrous, deadlocks, tests dédiés (p. 178-190).
-- **« Je reformate tout le fichier pendant que j'y suis. »** — Bruit dans le diff, style imposé (p. 90) ; limiter au périmètre.
-- **« J'applique les 66 heuristiques à ce fichier. »** — Non : ce sont des signaux à instruire, pas une checklist (p. 285-286, 314). Traiter ce qui bloque le changement.
-- **« Clean Code est une norme mesurable. »** — Non : les seuils sont indicatifs, sans étude contrôlée (p. 34, 76) ; le livre assume une part de conviction.
+- **"I'll clean it up later."** — "Later equals never" (p. 4). Deferred cleanup has no date; either it is now, or it is an explicit ticket.
+- **"The comment explains the code, that's enough."** — No: if the code needs an explanation, it is the code that must change (p. 54-55).
+- **"I left the code commented out just in case."** — Delete; Git finds it again (p. 68).
+- **"The tests work, whatever their quality."** — Dirty tests end up being abandoned (p. 123-124).
+- **"I'll add the tests after the refactoring."** — That is not a safe refactoring; load `refactoring` and write the safety net first.
+- **"More than three arguments, but it's simpler."** — It is not simpler for the caller (p. 40-42); parameter object or split.
+- **"I return `null`, the caller just has to check."** — No (p. 110-111); empty object, `Optional`/`Maybe` or exception.
+- **"I use checked exceptions everywhere to be sure."** — No: they force the caller to handle what it cannot handle (p. 106).
+- **"Concurrency is just adding threads."** — No: paths, locks, deadlocks, dedicated tests (p. 178-190).
+- **"I reformat the whole file while I'm at it."** — Noise in the diff, imposed style (p. 90); limit to scope.
+- **"I apply the 66 heuristics to this file."** — No: they are signals to investigate, not a checklist (p. 285-286, 314). Handle what blocks change.
+- **"Clean Code is a measurable standard."** — No: the thresholds are indicative, without a controlled study (p. 34, 76); the book accepts a share of conviction.
 
-## 15. Limites à énoncer, jamais à masquer
+## 15. Limits to state, never to hide
 
-| Limite | Conséquence pratique |
+| Limit | Practical consequence |
 |---|---|
-| Seuils non empiriques | 20 lignes, 500 lignes, 150 colonnes sont des signaux, pas des normes (p. 34, 76, 85). |
-| Exemples datés | Java 5, JUnit 3/4, log4j 1.x, EJB2, AOP par proxies : le raisonnement se transpose, le code non. |
-| Contradictions internes | « one assert per test » vs « single concept » (p. 130-132) ; polymorphisme vs `switch` (p. 37-39, 299). |
-| Pas de méthode de migration | Le chapitre 16 nettoie une bibliothèque, pas un monolithe ou une base (p. 267-284). |
-| Pas de mesure | Aucune étude contrôlée ; l'auteur revendique l'expérience et le « code-sense » (p. 6-7, 34). |
-| Pas d'architecture | Les frontières entre composants, la Dependency Rule et les détails sont dans `clean-architecture`. |
-| Pas de mécanique de refactoring | Les transformations nommées, les mechanics et la préservation du comportement sont dans `refactoring`. |
-| Concurrence partielle | Le chapitre 13 renvoie à l'annexe A pour les chemins, le verrouillage et le deadlock (p. 190, 317-348). |
-| Contexte 2008 | Rien sur la sécurité, les performances mesurées, les systèmes distribués, la cohérence des données. |
-| Pas de mutation testing | T2 (couverture) révèle le code non exécuté, pas les assertions faibles ; la sensibilité des tests est dans `mutation-testing`. |
+| Non-empirical thresholds | 20 lines, 500 lines, 150 columns are signals, not standards (p. 34, 76, 85). |
+| Dated examples | Java 5, JUnit 3/4, log4j 1.x, EJB2, proxy-based AOP: the reasoning transposes, the code does not. |
+| Internal contradictions | "one assert per test" vs "single concept" (p. 130-132); polymorphism vs `switch` (p. 37-39, 299). |
+| No migration method | Chapter 16 cleans a library, not a monolith or a database (p. 267-284). |
+| No measurement | No controlled study; the author claims experience and "code-sense" (p. 6-7, 34). |
+| No architecture | Boundaries between components, the Dependency Rule and details are in `clean-architecture`. |
+| No refactoring mechanics | Named transformations, mechanics and behavior preservation are in `refactoring`. |
+| Partial concurrency | Chapter 13 refers to appendix A for paths, locking and deadlock (p. 190, 317-348). |
+| 2008 context | Nothing on security, measured performance, distributed systems, data consistency. |
+| No mutation testing | T2 (coverage) reveals unexecuted code, not weak assertions; test sensitivity is in `mutation-testing`. |

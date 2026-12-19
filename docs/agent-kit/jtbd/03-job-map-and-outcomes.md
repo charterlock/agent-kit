@@ -1,97 +1,97 @@
-# Job map et énoncés d'outcome — chapitre 4 (III)
+# Job map and outcome statements — chapter 4 (III)
 
-Source : Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination :
-pages 91-95 et 189-191 de l'édition PDF de 202 pages (page imprimée = page PDF).
+Source: Anthony W. Ulwick, *Jobs to be Done: Theory to Practice*, Strategyn, 2016. Pagination:
+pages 91-95 and 189-191 of the 202-page PDF edition (printed page = PDF page).
 
-## Le job map (p. 91-93)
+## The job map (p. 91-93)
 
-Une fois le job fonctionnel défini, on le décompose en une **job map** : une représentation visuelle
-du job, découpé en étapes discrètes, qui explique ce que le client cherche à faire.
+Once the functional job is defined, you break it down into a **job map**: a visual representation
+of the job, split into discrete steps, explaining what the customer is trying to do.
 
-Trois distinctions à tenir :
+Three distinctions to maintain:
 
-| Ce que la job map est | Ce qu'elle n'est pas |
+| What the job map is | What it is not |
 |---|---|
-| Une vue des **besoins** : ce que le client cherche à accomplir | Une vue des **actions** : ce qu'il fait avec l'écran (p. 91) |
-| Une décomposition du **job fonctionnel** | Un **parcours client** : achat, réception, installation, usage, maintenance sont des jobs de consommation, traités séparément (p. 91-92) |
-| Un flux idéal, valable quelles que soient les solutions | Une description d'un produit ou d'un concurrent (p. 92) |
+| A view of **needs**: what the customer is trying to accomplish | A view of **actions**: what they do with the screen (p. 91) |
+| A decomposition of the **functional job** | A **customer journey**: purchase, receipt, installation, use, maintenance are consumption jobs, handled separately (p. 91-92) |
+| An ideal flow, valid regardless of solutions | A description of a product or a competitor (p. 92) |
 
-L'exemple du livre : on ne dit pas que l'anesthésiste « regarde l'écran » — c'est une action, donc
-une vue solution. On dit qu'il « surveille les signes vitaux du patient » — c'est le but sous-
-jacent (p. 91).
+The book's example: you do not say that the anesthetist "looks at the screen" — that is an action, hence
+a solution view. You say they "monitor the patient's vital signs" — that is the underlying
+goal (p. 91).
 
-Une job map complète décrit le **flux de processus idéal** : toutes les étapes, dans l'ordre le
-plus efficace (p. 92). Elle sert trois choses (p. 92) :
+A complete job map describes the **ideal process flow**: all steps, in the most
+efficient order (p. 92). It serves three purposes (p. 92):
 
-1. elle fixe la stratégie de long terme — une solution qui fait tout le job sur une plateforme ;
-2. elle révèle des trous et des inefficacités dans les offres existantes ;
-3. elle sert de cadre pour capturer les outcomes, **avant** de commencer à les rédiger.
+1. it sets the long-term strategy — a solution that does the whole job on one platform;
+2. it reveals gaps and inefficiencies in existing offerings;
+3. it serves as a framework to capture outcomes, **before** starting to write them.
 
-## Les huit étapes universelles (p. 93)
+## The eight universal steps (p. 93)
 
-L'analyse de centaines de jobs montre que tous se décomposent en tout ou partie de huit étapes :
+Analysis of hundreds of jobs shows that all of them break down into all or part of eight steps:
 
-| Étape | Ce qu'elle couvre (exemples du livre) |
+| Step | What it covers (examples from the book) |
 |---|---|
-| **Define** | Planifier, sélectionner, déterminer |
-| **Locate** | Rassembler, accéder, recevoir |
-| **Prepare** | Installer, organiser, examiner |
-| **Confirm** | Valider, prioriser, décider |
-| **Execute** | Exécuter, transacter, administrer |
-| **Monitor** | Vérifier, suivre, contrôler |
-| **Modify** | Mettre à jour, ajuster, maintenir |
-| **Conclude** | Stocker, finir, clore |
+| **Define** | Plan, select, determine |
+| **Locate** | Gather, access, receive |
+| **Prepare** | Install, organize, examine |
+| **Confirm** | Validate, prioritize, decide |
+| **Execute** | Execute, transact, administer |
+| **Monitor** | Verify, track, control |
+| **Modify** | Update, adjust, maintain |
+| **Conclude** | Store, finish, close |
 
-Ce ne sont pas des étapes de produit : ce sont les étapes **du job**, indépendantes de la solution.
+These are not product steps: they are the steps **of the job**, independent of the solution.
 
-## L'énoncé d'outcome (p. 94)
+## The outcome statement (p. 94)
 
-Forme canonique :
+Canonical form:
 
 ```
-Énoncé d'outcome = direction d'amélioration + métrique de performance
-                 + objet de contrôle + clarificateur de contexte
+Outcome statement = direction of improvement + performance metric
+                  + object of control + context clarifier
 ```
 
-Exemple du livre, pour le job « écouter de la musique » :
-« **Minimiser** la **probabilité** que la musique **sonne déformée** **quand elle est jouée à fort
-volume**. »
+Example from the book, for the job "listen to music":
+"**Minimize** the **probability** that the music **sounds distorted** **when played at high
+volume**."
 
-| Composant | Rôle | Exemple |
+| Component | Role | Example |
 |---|---|---|
-| Direction | Minimiser / maximiser / augmenter / réduire | « minimiser » |
-| Métrique de performance | Temps, probabilité, quantité | « la probabilité » |
-| Objet de contrôle | Ce sur quoi on agit | « que la musique sonne déformée » |
-| Contexte | Quand, où, dans quelle condition | « à fort volume » |
+| Direction | Minimize / maximize / increase / reduce | "minimize" |
+| Performance metric | Time, probability, quantity | "the probability" |
+| Object of control | What is acted upon | "that the music sounds distorted" |
+| Context | When, where, under what condition | "at high volume" |
 
-## Les règles de rédaction (p. 58, 94)
+## Writing rules (p. 58, 94)
 
-Un énoncé d'outcome doit être :
+An outcome statement must be:
 
-- **mesurable** — on peut le noter ;
-- **contrôlable** — l'entreprise peut agir dessus ;
-- **actionnable** — il oriente une décision ;
-- **sans solution** — aucun nom de produit, d'écran, de technologie ;
-- **stable dans le temps** — les outcomes ne changent pas ; les solutions qui les adressent, oui
+- **measurable** — it can be scored;
+- **controllable** — the company can act on it;
+- **actionable** — it guides a decision;
+- **solution-free** — no product, screen or technology name;
+- **stable over time** — outcomes do not change; the solutions that address them do
   (p. 95).
 
-La structure rigide n'est pas cosmétique : une variation de syntaxe ou de vocabulaire modifie les
-notes d'importance et de satisfaction, donc la priorisation (p. 94).
+The rigid structure is not cosmetic: a variation in syntax or vocabulary changes the
+importance and satisfaction scores, hence prioritization (p. 94).
 
-## Combien, et pour quoi faire
+## How many, and what for
 
-- **50 à 150 outcomes** par job fonctionnel (p. 57, 93).
-- Ils se capturent étape par étape, à partir de la job map (p. 93).
-- Un ensemble complet est un **actif durable** : les outcomes ne vieillissent pas (p. 95).
-- L'opportunité se définit ensuite comme un outcome **important et mal satisfait** — ou
-  **peu important et très bien satisfait** (sur-servi) (p. 191).
+- **50 to 150 outcomes** per functional job (p. 57, 93).
+- They are captured step by step, from the job map (p. 93).
+- A complete set is a **lasting asset**: outcomes do not age (p. 95).
+- Opportunity is then defined as an outcome that is **important and poorly satisfied** — or
+  **unimportant and very well satisfied** (overserved) (p. 191).
 
-## Ce que ce fichier ne couvre pas
+## What this file does not cover
 
-- **Comment prioriser** les outcomes : algorithme d'opportunité (p. 191) et paysage
-  d'opportunités, non digérés.
-- **Comment segmenter** : segmentation par outcomes (p. 95-99), non digérée.
-- **Comment générer des solutions** à partir des outcomes : déclencheurs de créativité et ODI,
-  non digérés.
-- **Le format des jobs émotionnels et sociaux** : le livre les cite (p. 58-59) sans donner la
-  structure complète de leurs énoncés ; ne pas l'inventer.
+- **How to prioritize** outcomes: opportunity algorithm (p. 191) and opportunity
+  landscape, not digested.
+- **How to segment**: outcome-based segmentation (p. 95-99), not digested.
+- **How to generate solutions** from outcomes: creativity triggers and ODI,
+  not digested.
+- **The format of emotional and social jobs**: the book mentions them (p. 58-59) without giving the
+  complete structure of their statements; do not invent it.

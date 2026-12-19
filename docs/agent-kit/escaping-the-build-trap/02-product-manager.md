@@ -1,45 +1,45 @@
-# Partie II — Le rôle du product manager
+# Part II — The product manager role
 
-## 7. Les archétypes du mauvais PM
+## 7. Bad PM archetypes
 
-Le product management ne s'apprend pas à l'école ; ce qu'on apprend est tactile (rédiger des specs, planifier des réunions, tester l'acceptation) — hérité d'un environnement Waterfall où le premier réflexe est « satisfais toujours ton stakeholder » (p. 25). Agile ne répare pas : il optimise la production du logiciel mais ignore le travail amont de génération et validation d'idées, pièce perdue en route (p. 26). Trois archétypes en sortent :
+Product management is not learned at school; what gets learned is tactile (writing specs, scheduling meetings, acceptance testing) — inherited from a Waterfall environment where the first reflex is "always satisfy your stakeholder" (p. 25). Agile does not fix it: it optimizes software production but ignores the upstream work of generating and validating ideas, the missing piece along the way (p. 26). Three archetypes result:
 
-- **Le mini-CEO** (p. 26-27) : 90 % des offres d'emploi décrivent le PM comme « CEO du produit ». Faux : le PM n'a pas d'autorité sur les gens, il doit **influencer**. L'archétype arrogant qui en découle (Nick, « le prochain Steve Jobs ») aliène l'équipe. Le remède : écouter, impliquer, tomber amoureux des problèmes, chercher la donnée plutôt que l'opinion (p. 27).
-- **Le serveur (waiter)** (p. 28-29) : un preneur de commandes. Pas de but, pas de vision, pas de décision. La priorisation devient un concours de popularité. Il demande « que voulez-vous ? » au lieu de découvrir le problème — et aboutit au **product death cycle** de David Bland : implémenter des idées sans les valider (p. 28-29). Ce n'est pas au client d'inventer sa solution, c'est votre travail.
-- **L'ancien chef de projet** (p. 29-30) : responsable du *quand* (quand est-ce fini ?), pas du *pourquoi* (pourquoi construisons-nous ça ?). Répondre au pourquoi exige un état d'esprit stratégique qui comprend client, business, marché et organisation.
+- **The mini-CEO** (p. 26-27): 90% of job postings describe the PM as "CEO of the product." False: the PM has no authority over people, they must **influence**. The resulting arrogant archetype (Nick, "the next Steve Jobs") alienates the team. The remedy: listen, involve, fall in love with problems, seek data rather than opinion (p. 27).
+- **The waiter** (p. 28-29): an order taker. No goal, no vision, no decision. Prioritization becomes a popularity contest. They ask "what do you want?" instead of discovering the problem — and end up in David Bland's **product death cycle**: implementing ideas without validating them (p. 28-29). Inventing the solution is not the customer's job; it is yours.
+- **The former project manager** (p. 29-30): responsible for *when* (when is it done?), not *why* (why are we building this?). Answering why requires a strategic mindset that understands the customer, the business, the market, and the organization.
 
-## 8. Le bon PM
+## 8. The good PM
 
-Le PM travaille avec l'équipe pour créer le bon produit, qui équilibre besoins business et problèmes utilisateurs (p. 31). Points clés :
+The PM works with the team to create the right product, balancing business needs and user problems (p. 31). Key points:
 
-- **Le titre est trompeur** : le PM n'est pas un manager au sens hiérarchique, il n'a pas d'autorité directe ; il **convainc** (p. 31).
-- **Il possède le *pourquoi***, l'équipe possède collectivement le *quoi* (p. 31-32).
-- **Tech literate, pas tech fluent** (p. 33) : assez pour discuter avec les devs et arbitrer, sans coder — sauf produit très technique. Idem pour le marché : il apprend, il exploite les experts.
-- **Ni expert tech ni expert marché** : c'est un expert en product management. Marquetly a recruté des marketeurs comme PM ; ils ont fini déplacés vers le contenu (p. 33).
+- **The title is misleading**: the PM is not a manager in the hierarchical sense, has no direct authority; they **persuade** (p. 31).
+- **They own the *why***; the team collectively owns the *what* (p. 31-32).
+- **Tech literate, not tech fluent** (p. 33): enough to discuss with devs and arbitrate, without coding — except for very technical products. Same for the market: they learn and leverage experts.
+- **Neither a tech expert nor a market expert**: they are an expert in product management. Marquetly hired marketers as PMs; they ended up moved to content (p. 33).
 
-**Commencer par pourquoi** (p. 36-37) : avant de solutionner, poser — pourquoi ce projet ? quel résultat espéré ? à quoi ressemble le succès ? que se passe-t-il si personne ne s'en sert ? Chaque question est un risque qui peut tuer le projet. Sauter ces questions invite le biais ; le seul remède au biais est d'apprendre des utilisateurs et d'expérimenter (p. 36).
+**Start with why** (p. 36-37): before solving, ask — why this project? what result is expected? what does success look like? what happens if nobody uses it? Each question is a risk that can kill the project. Skipping these questions invites bias; the only remedy for bias is learning from users and experimenting (p. 36).
 
-**Product owner ≠ product manager** (p. 37) : le PO (rôle Scrum) gère le backlog, le groom, accepte les stories. Le PM, lui, répond aux questions que Scrum laisse ouvertes — comment déterminer la valeur ? mesurer le succès ? s'assurer qu'on construit la bonne chose ? pricer ? construire ou acheter ? **Le product owner est un rôle qu'on joue dans une équipe Scrum ; le product manager est un métier.** Le PM existe avec ou sans Scrum (p. 37).
+**Product owner ≠ product manager** (p. 37): the PO (Scrum role) manages the backlog, grooms it, accepts stories. The PM answers the questions Scrum leaves open — how to determine value? how to measure success? how to ensure we build the right thing? how to price? build or buy? **The product owner is a role played on a Scrum team; the product manager is a profession.** The PM exists with or without Scrum (p. 37).
 
-**SAFe, point faible** (p. 39) : SAFe fait du PM le manager des PO, PM tourné vers l'extérieur et PO vers l'intérieur. Résultat : PO déconnectés des utilisateurs, exigences « waterfallées », personne ne valide. Si quelqu'un passe 40 h/semaine à écrire des user stories, vous êtes certainement dans le build trap (p. 39).
+**SAFe, the weak point** (p. 39): SAFe makes the PM the manager of POs, PM looking outward and PO inward. Result: POs disconnected from users, requirements "waterfalled," no one validates. If someone spends 40 hours a week writing user stories, you are certainly in the build trap (p. 39).
 
-## 9. Le chemin de carrière PM
+## 9. The PM career path
 
-Le travail se décompose en trois registres (p. 41) : **tactique** (construire et sortir des features), **stratégique** (positionner le produit pour gagner), **opérationnel** (relier la stratégie au tactique, la roadmap). Plus on monte, plus on quitte le tactique pour le stratégique.
+The work breaks down into three registers (p. 41): **tactical** (build and ship features), **strategic** (position the product to win), **operational** (connect strategy to tactics, the roadmap). The higher you go, the more you leave tactics for strategy.
 
-- **Associate PM** : niveau d'entrée, quasi inexistant hors Microsoft/Google. À créer : paire un junior avec un senior (p. 42-43).
-- **PM** : sur le terrain, une feature ou un ensemble de features, horizon trimestriel ; plus opérationnel que stratégique. Le danger : être 100 % opérationnel (p. 43).
-- **Senior PM** : plus de scope ou produit plus complexe, contributeur individuel sans management de gens — l'équivalent de l'architecte côté dev (p. 44).
-- **Director of Product** : premier niveau de management de gens, un groupe de PM alignés sur un produit, horizon d'un an (p. 45).
-- **VP of Product** : stratégie et opérations d'une ligne de produit entière ; relie les buts de l'entreprise à la croissance de sa ligne ; responsable financier de la ligne en entreprise (p. 45-46).
-- **CPO** : tout le portefeuille, un siège à la table exécutive, interface avec le board. Trois traits : inspirer confiance, faire preuve d'empathie, être tenace et résilient (p. 46-47).
+- **Associate PM**: entry level, almost nonexistent outside Microsoft/Google. To be created: pair a junior with a senior (p. 42-43).
+- **PM**: in the field, one feature or set of features, quarterly horizon; more operational than strategic. The danger: being 100% operational (p. 43).
+- **Senior PM**: larger scope or more complex product, individual contributor without people management — the dev-side equivalent of an architect (p. 44).
+- **Director of Product**: first level of people management, a group of PMs aligned on a product, one-year horizon (p. 45).
+- **VP of Product**: strategy and operations for an entire product line; connects company goals to the growth of that line; financially responsible for the line in the company (p. 45-46).
+- **CPO**: the whole portfolio, a seat at the executive table, interface with the board. Three traits: inspire trust, show empathy, be tenacious and resilient (p. 46-47).
 
-## 10. Organiser les équipes
+## 10. Organizing teams
 
-Trois façons d'organiser : par **value stream**, par **feature**, par **composant technique** (p. 49). Marquetly était organisé par composants — une PO « possédait » une API de login en régime stable et fabriquait du travail pour occuper son équipe (p. 49). Organiser par features promeut aussi un état d'esprit output : on cherche à développer plus de choses dans sa tranche de produit (p. 50).
+Three ways to organize: by **value stream**, by **feature**, by **technical component** (p. 49). Marquetly was organized by components — a PO "owned" a login API in steady state and manufactured work to keep their team busy (p. 49). Organizing by features also promotes an output mindset: you seek to build more things in your slice of the product (p. 50).
 
-**Le bon principe : organiser autour de la valeur.** Une **value stream** est l'ensemble des activités qui délivrent la valeur au client — du problème découvert jusqu'au produit livré (p. 51). TransferWise organise ses ~12 équipes autour d'objectifs stratégiques (rétention, nouvelles devises, acquisition), chacune jugée sur ses outcomes et libre de travailler à travers tous les produits (p. 50).
+**The right principle: organize around value.** A **value stream** is the set of activities that deliver value to the customer — from the discovered problem to the delivered product (p. 51). TransferWise organizes its ~12 teams around strategic objectives (retention, new currencies, acquisition), each judged on its outcomes and free to work across all products (p. 50).
 
-Un produit n'est pas une app ou une interface : c'est un **véhicule de valeur** (p. 51). Pour une assurance auto, l'app iPhone n'est qu'un morceau de la value stream de l'assurance. On peut avoir un PM sur l'app, mais il doit être rattaché à la division qui porte la vraie valeur (p. 51).
+A product is not an app or an interface: it is a **value vehicle** (p. 51). For car insurance, the iPhone app is only one piece of the insurance value stream. You can have a PM on the app, but that PM must be attached to the division that carries the real value (p. 51).
 
-Restructurer autour de la valeur révèle qu'on a souvent **trop de gens** : Marquetly est passé de 20 équipes composants à moins d'équipes value stream. Pandora a atteint 70 M d'utilisateurs mensuels avec 40 ingénieurs en priorisant impitoyablement chaque trimestre — la petitesse a forcé la concentration (p. 53-54).
+Restructuring around value reveals that there are often **too many people**: Marquetly went from 20 component teams to fewer value-stream teams. Pandora reached 70M monthly users with 40 engineers by ruthlessly prioritizing every quarter — smallness forced focus (p. 53-54).

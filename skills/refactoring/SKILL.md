@@ -1,190 +1,190 @@
 ---
 name: refactoring
-description: Changer la structure sans changer le comportement — smells de Fowler, mechanics, tests avant et après. Quand on restructure du code qui marche ou revoit un diff « refactoring ».
+description: Changing structure without changing behavior — Fowler smells, mechanics, tests before and after. When restructuring working code or reviewing a "refactoring" diff.
 ---
 
-# Refactoring — la méthode de Martin Fowler
+# Refactoring — Martin Fowler's method
 
-Référence complète : `docs/agent-kit/refactoring/` (`01-principles.md` pour les règles, `03-smells.md` pour le diagnostic, `04` à `06` pour le catalogue, `07` pour les grands chantiers et les outils).
+Full reference: `docs/agent-kit/refactoring/` (`01-principles.md` for the rules, `03-smells.md` for diagnosis, `04` to `06` for the catalog, `07` for large-scale work and tools).
 
-**Périmètre** : ce skill possède la **transformation qui préserve le comportement** et le catalogue de Fowler (22 smells, mechanics nommées). Les 66 heuristiques de Martin et la qualité unitaire sont dans `clean-code` ; le cycle test-first est dans `tdd-by-example` ; les frontières de composants sont dans `clean-architecture`. Le Boy Scout Rule de `clean-code` ne dispense pas du filet de tests : voir `docs/agent-kit/skills-map.md`.
+**Scope**: this skill owns the **behavior-preserving transformation** and Fowler's catalog (22 smells, named mechanics). Martin's 66 heuristics and unit-level quality are in `clean-code`; the test-first cycle is in `tdd-by-example`; component boundaries are in `clean-architecture`. The Boy Scout Rule from `clean-code` does not exempt you from the safety net of tests: see `docs/agent-kit/skills-map.md`.
 
-**Postulat de lecture** : le refactoring n'est pas du nettoyage esthétique. C'est une technique qui exige un **filet de tests**, un **comportement observable inchangé** et un **rythme** de petits pas. Un agent qui restructure sans pouvoir prouver la préservation du comportement ne refactore pas : il réécrit, ou il improvise.
+**Reading premise**: refactoring is not aesthetic cleanup. It is a technique that requires a **test safety net**, **unchanged observable behavior**, and a **rhythm** of small steps. An agent that restructures without being able to prove behavior preservation is not refactoring: it is rewriting, or improvising.
 
-**Deux catalogues, deux usages.** Ce skill emploie les **22 smells de Fowler** et leurs mechanics. Les **66 heuristiques de Martin** (ch. 17 de *Clean Code*) servent à nommer un symptôme de revue, pas à choisir une transformation : elles sont dans `clean-code`. Le Boy Scout Rule de `clean-code` ne dispense pas du filet de tests décrit ci-dessous.
+**Two catalogs, two uses.** This skill uses **Fowler's 22 smells** and their mechanics. **Martin's 66 heuristics** (ch. 17 of *Clean Code*) are for naming a review symptom, not for choosing a transformation: they are in `clean-code`. The Boy Scout Rule from `clean-code` does not exempt you from the test safety net described below.
 
-## 1. Les règles dures
+## 1. Hard rules
 
-1. **Aucun refactoring sans tests.** « If you want to refactor, the essential precondition is having solid tests » (p. 73). Si les tests manquent, on les écrit d'abord — ou on refuse.
-2. **Le comportement observable ne change pas.** Ni résultat, ni API publique, ni effet de bord visible. « Any user, whether an end user or another programmer, cannot tell that things have changed » (p. 47).
-3. **Un seul chapeau à la fois.** Ajouter une fonctionnalité **ou** refactorer, jamais les deux dans le même pas. « You should always be aware of which hat you're wearing » (p. 47).
-4. **Petits pas, compilés et testés.** « Refactoring changes the programs in small steps » (p. 21). Si un pas casse, le repli est immédiat.
-5. **S'arrêter quand on ne peut plus prouver.** « Stopping is the strongest move in the refactorer's repertoire » (p. 333). Un refactoring inachevé mais vert se livre ; un refactoring dont on n'est plus sûr se jette.
-6. **Nommer le refactoring.** « The name is important to building a vocabulary of refactorings » (p. 85). Un diff qui ne porte pas de nom est suspect.
-7. **Refactorer d'abord, ajouter ensuite.** « First refactor the program to make it easy to add the feature, then add the feature » (p. 17).
+1. **No refactoring without tests.** "If you want to refactor, the essential precondition is having solid tests" (p. 73). If tests are missing, write them first — or refuse.
+2. **Observable behavior does not change.** Not the result, not the public API, not a visible side effect. "Any user, whether an end user or another programmer, cannot tell that things have changed" (p. 47).
+3. **One hat at a time.** Add a feature **or** refactor, never both in the same step. "You should always be aware of which hat you're wearing" (p. 47).
+4. **Small steps, compiled and tested.** "Refactoring changes the programs in small steps" (p. 21). If a step breaks, the rollback is immediate.
+5. **Stop when you can no longer prove it.** "Stopping is the strongest move in the refactorer's repertoire" (p. 333). An unfinished but green refactoring can be delivered; a refactoring you are no longer sure of is thrown away.
+6. **Name the refactoring.** "The name is important to building a vocabulary of refactorings" (p. 85). A diff with no name is suspect.
+7. **Refactor first, add afterwards.** "First refactor the program to make it easy to add the feature, then add the feature" (p. 17).
 
-## 2. Avant de commencer : quatre questions
+## 2. Before starting: four questions
 
-| Question | Si la réponse est non |
+| Question | If the answer is no |
 |---|---|
-| Ai-je un test qui échoue si je casse ce comportement ? | Écrire le test, ou refuser. |
-| Puis-je nommer le refactoring que je vais appliquer ? | Lire `03-smells.md` et la fiche correspondante, ou ne pas toucher. |
-| Le code fonctionne-t-il déjà correctement ? | Ne pas refactorer : « code has to work mostly correctly before you refactor » (p. 56). |
-| Suis-je en train d'ajouter du comportement ? | Enlever le chapeau refactoring, ou sortir le changement de comportement du diff. |
+| Do I have a test that fails if I break this behavior? | Write the test, or refuse. |
+| Can I name the refactoring I am about to apply? | Read `03-smells.md` and the matching entry, or do not touch anything. |
+| Does the code already work correctly? | Do not refactor: "code has to work mostly correctly before you refactor" (p. 56). |
+| Am I adding behavior? | Take off the refactoring hat, or move the behavior change out of the diff. |
 
-**Quand ne pas refactorer** (p. 56-57) : quand il faut réécrire, près d'une échéance, ou quand le code ne fonctionne pas. Mais : « Not having enough time usually is a sign that you need to do some refactoring » (p. 57).
+**When not to refactor** (p. 56-57): when you need to rewrite, near a deadline, or when the code does not work. But: "Not having enough time usually is a sign that you need to do some refactoring" (p. 57).
 
-**Déclencheur GOOS — le test difficile.** Un test **difficile à écrire** est un signal sur le design du code de production, pas une raison de compliquer le test : « When we find a feature that's difficult to test, we don't just ask ourselves how to test it, but also why is it difficult to test » (GOOS, p. 44). Le refactor se fait **avant** de poursuivre la fonctionnalité, pendant que le problème est frais. Cela ne dispense pas des quatre questions ci-dessus : il faut un test vert qui protège le comportement avant de toucher la structure.
+**GOOS trigger — the difficult test.** A test that is **difficult to write** is a signal about the production code's design, not a reason to complicate the test: "When we find a feature that's difficult to test, we don't just ask ourselves how to test it, but also why is it difficult to test" (GOOS, p. 44). The refactor happens **before** continuing the feature, while the problem is fresh. This does not exempt you from the four questions above: you need a green test protecting the behavior before touching the structure.
 
-## 3. Diagnostiquer avant d'opérer
+## 3. Diagnose before operating
 
-Le smell est une **hypothèse**, pas un verdict : « no set of metrics rivals informed human intuition » (p. 63). Ne jamais refactorer sur la seule base d'un compteur.
+A smell is a **hypothesis**, not a verdict: "no set of metrics rivals informed human intuition" (p. 63). Never refactor on the basis of a counter alone.
 
-### Arbre de décision
+### Decision tree
 
 ```
-Le code gêne un changement précis ?
-├─ Non → ne pas refactorer. Pas de créneau dédié.
-└─ Oui → quel est le symptôme dominant ?
-   ├─ Une méthode trop longue / un commentaire explique un bloc
-   │  → Extract Method, puis Replace Temp with Query si les temporaires gênent
-   ├─ Le comportement est ailleurs que dans les données qu'il utilise
-   │  → Move Method (ou Move Field d'abord)
-   ├─ Une classe change pour plusieurs raisons / trop de champs
-   │  → Extract Class ; si elle ne sert plus → Inline Class
-   ├─ Un changement touche dix classes
-   │  → Move Method / Move Field pour regrouper, puis Inline Class si utile
-   ├─ Un switch sur un type
-   │  → Replace Type Code with Subclasses (ou State/Strategy si le code change)
-   │     puis Replace Conditional with Polymorphism
-   ├─ Les mêmes 3-4 données voyagent ensemble
+Does the code get in the way of a specific change?
+├─ No → do not refactor. No dedicated slot.
+└─ Yes → what is the dominant symptom?
+   ├─ A method that is too long / a comment explains a block
+   │  → Extract Method, then Replace Temp with Query if the temporaries get in the way
+   ├─ Behavior is elsewhere than in the data it uses
+   │  → Move Method (or Move Field first)
+   ├─ A class changes for several reasons / too many fields
+   │  → Extract Class; if it is no longer used → Inline Class
+   ├─ A change touches ten classes
+   │  → Move Method / Move Field to group them, then Inline Class if useful
+   ├─ A switch on a type
+   │  → Replace Type Code with Subclasses (or State/Strategy if the code changes)
+   │     then Replace Conditional with Polymorphism
+   ├─ The same 3-4 data items travel together
    │  → Extract Class, Introduce Parameter Object, Preserve Whole Object
-   ├─ Une signature à rallonge
+   ├─ An overlong signature
    │  → Preserve Whole Object / Replace Parameter with Method / Introduce Parameter Object
-   ├─ Deux hiérarchies grandissent ensemble
-   │  → Tease Apart Inheritance (grand refactoring) ou Move Method/Move Field
-   ├─ Héritage refusé (sous-classe utilise une partie seulement)
-   │  → Push Down Method/Field ; si c'est l'interface qui est refusée →
+   ├─ Two hierarchies grow together
+   │  → Tease Apart Inheritance (big refactoring) or Move Method/Move Field
+   ├─ Refused inheritance (subclass uses only part of it)
+   │  → Push Down Method/Field; if it is the interface that is refused →
    │     Replace Inheritance with Delegation
-   ├─ Délégation excessive / chaîne de getters
-   │  → Remove Middle Man ou Hide Delegate, selon le dosage voulu
-   └─ Un `null` testé partout
+   ├─ Excessive delegation / getter chain
+   │  → Remove Middle Man or Hide Delegate, depending on the desired dosage
+   └─ A `null` tested everywhere
       → Introduce Null Object
 ```
 
-**Règle de tri** : traiter d'abord le smell qui **bloque le changement demandé**, pas le plus visible. « You don't decide to refactor, you refactor because you want to do something else » (p. 49).
+**Triage rule**: deal first with the smell that **blocks the requested change**, not the most visible one. "You don't decide to refactor, you refactor because you want to do something else" (p. 49).
 
-### Tableau de triage rapide
+### Quick triage table
 
-| Smell observé | Premier geste |
+| Smell observed | First move |
 |---|---|
-| Code dupliqué | Localiser la duplication exacte → `Extract Method`, `Pull Up Method` |
-| Méthode longue | Nommer l'intention → `Extract Method` |
-| Classe trop grosse | Chercher les groupes de champs → `Extract Class` |
-| Paramètres trop nombreux | Vérifier si la donnée existe déjà → `Preserve Whole Object` |
-| Changement divergent | Séparer les causes → `Extract Class` |
-| Chirurgie au fusil | Regrouper → `Move Method`, `Move Field` |
-| Feature Envy | Déplacer → `Move Method` |
-| Data clumps | Créer l'objet manquant → `Introduce Parameter Object` |
-| Primitive obsession | Enrichir le type → `Replace Data Value with Object` |
-| `switch` sur un type | Construire la hiérarchie → `Replace Type Code with…` |
-| Hiérarchies parallèles | Casser le parallélisme → `Tease Apart Inheritance` |
-| Classe paresseuse | `Collapse Hierarchy`, `Inline Class` |
-| Généralité spéculative | Vérifier l'usage réel → `Collapse Hierarchy`, `Remove Parameter` |
-| Champ temporaire | Isoler l'algorithme → `Extract Class` |
-| Chaîne de messages | Cacher le délégué, ou déplacer le comportement |
+| Duplicated code | Locate the exact duplication → `Extract Method`, `Pull Up Method` |
+| Long method | Name the intention → `Extract Method` |
+| Large class | Look for field groups → `Extract Class` |
+| Too many parameters | Check whether the data already exists → `Preserve Whole Object` |
+| Divergent change | Separate the causes → `Extract Class` |
+| Shotgun surgery | Group them → `Move Method`, `Move Field` |
+| Feature Envy | Move → `Move Method` |
+| Data clumps | Create the missing object → `Introduce Parameter Object` |
+| Primitive obsession | Enrich the type → `Replace Data Value with Object` |
+| `switch` on a type | Build the hierarchy → `Replace Type Code with…` |
+| Parallel hierarchies | Break the parallelism → `Tease Apart Inheritance` |
+| Lazy class | `Collapse Hierarchy`, `Inline Class` |
+| Speculative generality | Check actual usage → `Collapse Hierarchy`, `Remove Parameter` |
+| Temporary field | Isolate the algorithm → `Extract Class` |
+| Message chain | Hide the delegate, or move the behavior |
 | Middle Man | `Remove Middle Man` |
-| Intimité inconvenante | `Move Method`, `Move Field`, `Change Bidirectional…` |
-| Interfaces divergentes | `Rename Method`, `Extract Superclass` |
-| Bibliothèque incomplète | `Introduce Foreign Method`, `Introduce Local Extension` |
-| Data class | Lui donner des responsabilités → `Move Method` |
-| Héritage refusé | `Push Down…`, `Replace Inheritance with Delegation` |
-| Commentaire explicatif | Le remplacer par du code → `Extract Method`, `Rename Method` |
+| Inappropriate intimacy | `Move Method`, `Move Field`, `Change Bidirectional…` |
+| Divergent interfaces | `Rename Method`, `Extract Superclass` |
+| Incomplete library | `Introduce Foreign Method`, `Introduce Local Extension` |
+| Data class | Give it responsibilities → `Move Method` |
+| Refused inheritance | `Push Down…`, `Replace Inheritance with Delegation` |
+| Explanatory comment | Replace it with code → `Extract Method`, `Rename Method` |
 
-## 4. Conduire un refactoring
+## 4. Running a refactoring
 
-1. **Écrire ou vérifier le test** qui couvre la zone. S'il n'existe pas, le premier pas est d'en écrire un — et c'est un changement de chapeau.
-2. **Nommer** le refactoring et sa fiche.
-3. **Appliquer les mechanics** une étape à la fois. Les mechanics sont un aide-mémoire : « if I run into a bug, I back out the step and take the smaller steps » (p. 85).
-4. **Compiler et tester après chaque étape** qui le permet.
-5. **Supprimer les restes** : délégation temporaire, paramètre factice, ancienne méthode `deprecated`.
-6. **Relire le diff** : aucune ligne ne doit ajouter de comportement.
-7. **S'arrêter** dès que l'objectif fonctionnel est atteint.
+1. **Write or check the test** covering the area. If it does not exist, the first step is to write one — and that is a change of hat.
+2. **Name** the refactoring and its entry.
+3. **Apply the mechanics** one step at a time. The mechanics are a memory aid: "if I run into a bug, I back out the step and take the smaller steps" (p. 85).
+4. **Compile and test after each step** that allows it.
+5. **Delete leftovers**: temporary delegation, dummy parameter, old `deprecated` method.
+6. **Reread the diff**: no line may add behavior.
+7. **Stop** as soon as the functional objective is reached.
 
-**Rythme** : « test, small change, test, small change, test, small change » (p. 45). « It is the rhythm that makes for refactoring, not the individual notes » (p. 333).
+**Rhythm**: "test, small change, test, small change, test, small change" (p. 45). "It is the rhythm that makes for refactoring, not the individual notes" (p. 333).
 
-**Si un test casse** : ne pas déboguer en avant. « Go back to your last known good configuration. Replay your changes one by one. Run the tests after each one » (p. 334).
+**If a test breaks**: do not debug forward. "Go back to your last known good configuration. Replay your changes one by one. Run the tests after each one" (p. 334).
 
-## 5. Refactoring ou fonctionnalité : la frontière
+## 5. Refactoring or feature: the boundary
 
 | Situation | Verdict |
 |---|---|
-| Renommer, déplacer, extraire, inline | Refactoring |
-| Ajouter une méthode, un paramètre, un cas | Fonctionnalité — autre chapeau |
-| Remplacer un `switch` par du polymorphisme **sans changer les résultats** | Refactoring |
-| Changer une règle métier « pendant qu'on y est » | Fonctionnalité — à sortir du diff |
-| Transformer `Employee`/`Department` en composite | « not strictly a refactoring » (p. 276) |
-| Corriger un bug découvert en route | Fonctionnalité — noter sur une liste, finir le refactoring |
-| Adapter un test parce qu'une interface a changé | Autorisé, et expliqué |
-| Adapter un test pour qu'il passe | Interdit |
+| Rename, move, extract, inline | Refactoring |
+| Add a method, a parameter, a case | Feature — different hat |
+| Replace a `switch` with polymorphism **without changing results** | Refactoring |
+| Change a business rule "while we're at it" | Feature — move out of the diff |
+| Turn `Employee`/`Department` into a composite | "not strictly a refactoring" (p. 276) |
+| Fix a bug discovered along the way | Feature — note it on a list, finish the refactoring |
+| Adapt a test because an interface changed | Allowed, and explained |
+| Adapt a test so that it passes | Forbidden |
 
-Dispositif du livre : une liste à côté de l'écran — « I always have an index card beside my computer » — des bugs et idées à traiter après (p. 335).
+The book's device: a list beside the screen — "I always have an index card beside my computer" — of bugs and ideas to deal with afterwards (p. 335).
 
-## 6. Ce qu'un refactoring n'est pas
+## 6. What a refactoring is not
 
-- **Pas une optimisation.** L'optimisation change la structure pour la performance, souvent au prix de la lisibilité (p. 47). Mesurer d'abord : « measure performance, don't speculate » (p. 59).
-- **Pas une réécriture.** La réécriture repart de zéro et laisse deux questions sans réponse : « Who will foot the bill? How can you be sure that the new system does everything the old system used to do? » (p. 313).
-- **Pas un substitut au design.** « Refactoring is a complement to design » (p. 57) ; il autorise un design initial simple, pas un design absent.
-- **Pas une garantie.** « Refactoring is a means rather than an end » (p. 320).
-- **Pas un chantier décrété.** « A big refactoring is a recipe for disaster » (p. 335). Un grand refactoring se grignote, guidé par un besoin.
+- **Not an optimization.** Optimization changes structure for performance, often at the cost of readability (p. 47). Measure first: "measure performance, don't speculate" (p. 59).
+- **Not a rewrite.** A rewrite starts from scratch and leaves two questions unanswered: "Who will foot the bill? How can you be sure that the new system does everything the old system used to do?" (p. 313).
+- **Not a substitute for design.** "Refactoring is a complement to design" (p. 57); it allows a simple initial design, not an absent design.
+- **Not a guarantee.** "Refactoring is a means rather than an end" (p. 320).
+- **Not a decreed large-scale project.** "A big refactoring is a recipe for disaster" (p. 335). A big refactoring is nibbled away, guided by a need.
 
-## 7. Limites à énoncer, jamais à masquer
+## 7. Limits to state, never to hide
 
-| Limite | Conséquence pratique |
+| Limit | Practical consequence |
 |---|---|
-| Bases de données | Le **comportement** se déplace librement, les **champs** non : passer par des accesseurs et migrer en une fois (p. 54). |
-| Interfaces publiées | Garder l'ancienne, la marquer `deprecated`, ne jamais recopier le corps (p. 55). |
-| Concurrence | Les mechanics supposent le mono-processus (p. 87) ; les refactorings de listes de paramètres sont risqués (p. 220) ; `Separate Query from Modifier` exige une méthode tierce synchronisée (p. 228). |
-| Réflexion / appels dynamiques | Un renommage casse les appels par chaîne sans que le compilateur le voie (p. 87, 331). |
-| Temps réel dur | Un refactoring qui change quelques millisecondes peut être incorrect (p. 331). |
-| Préservation totale | « Total preservation of behavior is impossible to achieve » (p. 331). |
-| Polymorphisme | `Move Method` échoue si le polymorphisme n'est pas exprimable sur la cible (p. 116). |
-| Wrapper | `Introduce Local Extension` ne rend pas le wrapper transparent pour les méthodes prenant l'original en argument, ni pour `equals` (p. 136). |
+| Databases | **Behavior** moves freely, **fields** do not: go through accessors and migrate in one go (p. 54). |
+| Published interfaces | Keep the old one, mark it `deprecated`, never copy the body (p. 55). |
+| Concurrency | Mechanics assume a single process (p. 87); parameter-list refactorings are risky (p. 220); `Separate Query from Modifier` requires a synchronized third method (p. 228). |
+| Reflection / dynamic calls | A rename breaks calls by string without the compiler seeing it (p. 87, 331). |
+| Hard real time | A refactoring that changes a few milliseconds can be incorrect (p. 331). |
+| Total preservation | "Total preservation of behavior is impossible to achieve" (p. 331). |
+| Polymorphism | `Move Method` fails if polymorphism is not expressible on the target (p. 116). |
+| Wrapper | `Introduce Local Extension` does not make the wrapper transparent for methods taking the original as an argument, nor for `equals` (p. 136). |
 
-## 8. Checklist de revue d'une proposition de refactoring
+## 8. Review checklist for a proposed refactoring
 
-- [ ] Le diff ne contient-il **aucun** changement de comportement observable ?
-- [ ] Le refactoring est-il **nommé** (dans le commit, la PR ou le commentaire) ?
-- [ ] Les tests couvraient-ils la zone **avant** le premier changement ?
-- [ ] Les étapes sont-elles petites, compilées et testées ?
-- [ ] Les délégations temporaires et paramètres factices ont-ils été supprimés ?
-- [ ] Aucune méthode `deprecated` n'a-t-elle été ajoutée sans raison d'interface publiée ?
-- [ ] Aucun test n'a-t-il été affaibli, commenté ou supprimé ?
-- [ ] Aucune fonctionnalité, aucun correctif de bug ne s'est-il glissé dans le diff ?
-- [ ] Le découpage est-il réversible (un seul refactoring par commit) ?
-- [ ] Les limites ci-dessus sont-elles respectées (concurrence, API publiée, réflexion, base de données) ?
-- [ ] Le refactoring s'arrête-t-il au bon endroit, ou continue-t-il « tant qu'on y est » ?
+- [ ] Does the diff contain **no** observable behavior change?
+- [ ] Is the refactoring **named** (in the commit, PR, or comment)?
+- [ ] Did the tests cover the area **before** the first change?
+- [ ] Are the steps small, compiled, and tested?
+- [ ] Have temporary delegations and dummy parameters been removed?
+- [ ] Has no `deprecated` method been added without a published-interface reason?
+- [ ] Was no test weakened, commented out, or deleted?
+- [ ] Did no feature or bug fix slip into the diff?
+- [ ] Is the split reversible (one refactoring per commit)?
+- [ ] Are the limits above respected (concurrency, published API, reflection, database)?
+- [ ] Does the refactoring stop at the right place, or continue "while we're at it"?
 
-## 9. Ce que l'agent doit refuser
+## 9. What the agent must refuse
 
-- **« Je refactore d'abord, j'écrirai les tests après. »** — Non : les tests sont la précondition (p. 73).
-- **« Le comportement change un peu, mais c'est mieux. »** — Alors ce n'est pas un refactoring : c'est un changement de fonctionnalité, à annoncer et à tester comme tel.
-- **« J'ai renommé, déplacé et ajouté une option dans le même commit. »** — Deux chapeaux : découper.
-- **« J'ai adapté le test pour qu'il passe. »** — Interdit. Un test ne change que si l'interface change légitimement, et cela se justifie.
-- **« Le code est mauvais, je réécris tout. »** — « I admit that I don't really have good guidelines for it » (p. 56). Le refactoring est le compromis par défaut ; la réécriture se justifie, elle ne se décrète pas.
-- **« Je nettoie tout le module tant que j'y suis. »** — « Don't. [...] A big refactoring is a recipe for disaster » (p. 335).
-- **« L'outil garantit que le comportement est préservé. »** — Non : « reasonably accurate », pas prouvé (p. 331).
-- **« Ce refactoring est sûr, je n'ai pas besoin de relancer les tests. »** — Faux, sauf outil automatique sur un refactoring qu'il sait faire (p. 328). Un agent n'est pas cet outil.
+- **"I'll refactor first, I'll write the tests afterwards."** — No: tests are the precondition (p. 73).
+- **"Behavior changes a little, but it's better."** — Then it is not a refactoring: it is a feature change, to be announced and tested as such.
+- **"I renamed, moved, and added an option in the same commit."** — Two hats: split it.
+- **"I adapted the test so that it passes."** — Forbidden. A test changes only if the interface legitimately changes, and that must be justified.
+- **"The code is bad, I'm rewriting everything."** — "I admit that I don't really have good guidelines for it" (p. 56). Refactoring is the default compromise; a rewrite is justified, it is not decreed.
+- **"I'm cleaning up the whole module while I'm at it."** — "Don't. [...] A big refactoring is a recipe for disaster" (p. 335).
+- **"The tool guarantees behavior is preserved."** — No: "reasonably accurate", not proven (p. 331).
+- **"This refactoring is safe, I don't need to rerun the tests."** — False, except for an automated tool on a refactoring it knows how to do (p. 328). An agent is not that tool.
 
-## 10. Format de réponse attendu
+## 10. Expected response format
 
-Quand tu appliques ce skill, montre :
+When you apply this skill, show:
 
-1. **Le smell observé** et le symptôme concret (fichier, lignes, ce qui bloque le changement).
-2. **Le refactoring choisi**, nommé, avec sa fiche de référence et pourquoi lui plutôt qu'un autre.
-3. **L'état des tests** avant de commencer : lesquels couvrent la zone, lesquels manquent.
-4. **Les étapes** appliquées, chacune petite, avec le résultat de compilation et de test.
-5. **Le diff final** : ce qui a été déplacé, renommé, supprimé, et la preuve qu'aucun comportement n'a changé.
-6. **Ce qui n'a pas été fait** : refactorings identifiés mais hors périmètre, bugs découverts et notés, limites rencontrées.
+1. **The smell observed** and the concrete symptom (file, lines, what blocks the change).
+2. **The refactoring chosen**, named, with its reference entry and why it rather than another.
+3. **The test status** before starting: which cover the area, which are missing.
+4. **The steps** applied, each small, with the compile and test result.
+5. **The final diff**: what was moved, renamed, deleted, and the proof that no behavior changed.
+6. **What was not done**: refactorings identified but out of scope, bugs discovered and noted, limits encountered.
 
-Si une étape ne peut pas être faite — pas de test, comportement non observable, polymorphisme non exprimable, dépendance à une API publiée —, l'écrire explicitement plutôt que de la sauter.
+If a step cannot be taken — no test, unobservable behavior, polymorphism not expressible, dependency on a published API —, write it explicitly rather than skipping it.

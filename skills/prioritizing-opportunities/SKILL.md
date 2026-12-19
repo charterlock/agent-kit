@@ -1,98 +1,98 @@
 ---
 name: prioritizing-opportunities
-description: Choix de la branche d'opportunité à travailler — une cible à la fois, comparée à ses sœurs. Quand une équipe veut tout traiter en parallèle ou propose une formule de scoring.
+description: Choosing which opportunity branch to work on — one target at a time, compared with its siblings. When a team wants to tackle everything in parallel or proposes a scoring formula.
 ---
 
-# Prioriser les opportunités — Teresa Torres
+# Prioritizing opportunities — Teresa Torres
 
-Référence complète : `docs/agent-kit/continuous-discovery/00-index.md` pour la carte, `docs/agent-kit/continuous-discovery/06-prioritizing.md` pour le chapitre 7.
+Full reference: `docs/agent-kit/continuous-discovery/00-index.md` for the map, `docs/agent-kit/continuous-discovery/06-prioritizing.md` for chapter 7.
 
-**Périmètre** : ce skill possède **le choix de la branche à travailler et du nœud cible**. Il ne possède ni la structure de l'arbre (`mapping-opportunities`), ni le cadrage du résultat (`framing-outcomes`), ni la génération de solutions (`generating-solutions`), ni les tests d'hypothèses (chapitres 9-10, non digérés).
+**Scope**: this skill owns **choosing the branch to work on and the target node**. It owns neither the tree structure (`mapping-opportunities`), nor outcome framing (`framing-outcomes`), nor solution generation (`generating-solutions`), nor assumption testing (chapters 9-10, not digested).
 
-**Postulat de lecture** : la stratégie produit se joue dans l'espace des opportunités, pas dans celui des solutions. Choisir une opportunité, c'est choisir où investir les prochains jours ou semaines — pas s'engager à la résoudre (p. 139, 148).
+**Reading premise**: product strategy is decided in the space of opportunities, not in the space of solutions. Choosing an opportunity means choosing where to invest the coming days or weeks — not committing to solving it (p. 139, 148).
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Une seule opportunité cible à la fois.** Plusieurs en parallèle font revenir le mode waterfall : trop longtemps, trop de choses (p. 140).
-2. **Comparer, ne pas juger dans l'absolu.** « Devrions-nous faire celle-ci ? » est la mauvaise question ; il faut comparer les sœurs entre elles (p. 143).
-3. **Descendre niveau par niveau.** Choisir une branche de premier niveau, ignorer les autres, comparer ses enfants, répéter (p. 143).
-4. **La cible est un nœud feuille** — une opportunité sans enfant. Pas parce qu'elle est facile, mais parce qu'on n'a pas encore su la découper (p. 143-144).
-5. **Quatre facteurs, tous les quatre** : taille, marché, entreprise, client. En négliger un produit un mauvais choix (p. 144-146, 150).
-6. **Aucun score.** Pas de note pondérée, pas de formule : c'est un jugement subjectif assumé, et le chiffrer fait croire qu'il existe une réponse unique (p. 146-147).
-7. **La décision est réversible.** C'est une porte à double sens : on peut revenir si la découverte contredit le choix (p. 147-149).
-8. **Timeboxer.** Une à deux heures, au plus un à deux jours. Au-delà, c'est de la paralysie par l'analyse (p. 150).
-9. **Ne pas partir d'une conclusion.** Si l'exercice sert à justifier un choix déjà fait, il ne sert à rien (p. 150).
+1. **One target opportunity at a time.** Several in parallel bring back waterfall mode: too long, too many things (p. 140).
+2. **Compare, do not judge in the abstract.** "Should we do this one?" is the wrong question; compare siblings with each other (p. 143).
+3. **Descend level by level.** Choose a first-level branch, ignore the others, compare its children, repeat (p. 143).
+4. **The target is a leaf node** — an opportunity with no children. Not because it is easy, but because we have not yet managed to split it (p. 143-144).
+5. **Four factors, all four**: size, market, company, customer. Neglecting one produces a bad choice (p. 144-146, 150).
+6. **No score.** No weighted rating, no formula: it is an accepted subjective judgment, and putting numbers on it makes it look like a single right answer exists (p. 146-147).
+7. **The decision is reversible.** It is a two-way door: we can come back if discovery contradicts the choice (p. 147-149).
+8. **Timebox it.** One to two hours, at most one to two days. Beyond that, it is analysis paralysis (p. 150).
+9. **Do not start from a conclusion.** If the exercise serves to justify an already-made choice, it is useless (p. 150).
 
-## 2. Les quatre facteurs
+## 2. The four factors
 
-| Facteur | Questions à poser | Erreur fréquente |
+| Factor | Questions to ask | Common mistake |
 |---|---|---|
-| **Taille** | Combien de clients ? À quelle fréquence ? | Confondre nombre de clients et fréquence (p. 144) |
-| **Marché** | Prérequis concurrentiel ou différenciateur ? Quelle tendance externe ? | Choisir un différenciateur quand il manque un prérequis (p. 145) |
-| **Entreprise** | Vision, mission, stratégie, valeurs, politique, forces | Ignorer le facteur et choisir un projet non soutenable (p. 145) |
-| **Client** | Importance du besoin, satisfaction de la solution actuelle | Prioriser ce qui est important mais déjà bien résolu (p. 146) |
+| **Size** | How many customers? How often? | Confusing number of customers with frequency (p. 144) |
+| **Market** | Competitive prerequisite or differentiator? Which external trend? | Choosing a differentiator when a prerequisite is missing (p. 145) |
+| **Company** | Vision, mission, strategy, values, policy, strengths | Ignoring the factor and choosing an unsustainable project (p. 145) |
+| **Customer** | Importance of the need, satisfaction with the current solution | Prioritizing what is important but already well solved (p. 146) |
 
-Le facteur entreprise s'évalue à trois niveaux : entreprise, groupe, équipe (p. 145).
+The company factor is assessed at three levels: company, group, team (p. 145).
 
-## 3. Arbre de décision
+## 3. Decision tree
 
 ```
-L'équipe veut travailler plusieurs opportunités ?
-└─ refus : une seule cible (p. 140)
+The team wants to work on several opportunities?
+└─ refuse: one target only (p. 140)
 
-La question posée est « faut-il faire celle-ci ? »
-└─ refus : comparer les sœurs (p. 143)
+The question asked is "should we do this one?"
+└─ refuse: compare siblings (p. 143)
 
-La cible a des enfants ?
-└─ oui : comparer les enfants et descendre (p. 143)
-└─ non : c'est un nœud feuille, candidat valide (p. 144)
+Does the target have children?
+└─ yes: compare the children and descend (p. 143)
+└─ no: it is a leaf node, a valid candidate (p. 144)
 
-Un score pondéré est proposé ?
-└─ refus : quatre lentilles, discussion, décision assumée (p. 146-147)
+Is a weighted score proposed?
+└─ refuse: four lenses, discussion, accepted decision (p. 146-147)
 
-La décision est attendue comme définitive ?
-└─ non : porte à double sens, réversible (p. 148)
+Is the decision expected to be final?
+└─ no: two-way door, reversible (p. 148)
 ```
 
-## 4. Conduire la comparaison
+## 4. Running the comparison
 
-1. **Poser le set** : les sœurs d'un même parent, pas toute la carte.
-2. **Passer les quatre lentilles**, une par une, en notant ce que chacune révèle.
-3. **Accepter les désaccords entre lentilles** : c'est le matériau de la discussion (p. 146-147).
-4. **Décider**, avec la raison principale et la condition de retour en arrière.
-5. **Écrire la condition de réversibilité** : ce qui, dans la découverte, ferait changer d'avis.
+1. **Set the set**: the siblings of one parent, not the whole map.
+2. **Go through the four lenses**, one by one, noting what each reveals.
+3. **Accept disagreements between lenses**: that is the material for discussion (p. 146-147).
+4. **Decide**, with the main reason and the condition for reversing course.
+5. **Write the reversibility condition**: what, in discovery, would make you change your mind.
 
-## 5. Refus explicites
+## 5. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « On prend trois opportunités en parallèle pour aller plus vite » | Refus : c'est le retour au waterfall. Une cible à la fois (p. 140). |
-| « Faut-il faire cette opportunité, oui ou non ? » | Refus : question binaire, biais de confirmation et coût d'opportunité oublié. Comparer les sœurs (p. 143). |
-| « Donne-nous une formule de scoring » | Refus : le livre l'interdit. Quatre lentilles, jugement assumé (p. 146-147). |
-| « Prends la plus grosse, c'est évident » | Refus : la taille n'est qu'un facteur ; le marché, l'entreprise et le client peuvent désigner une autre (p. 144-146). |
-| « On attend le prochain rapport avant de trancher » | Refus : timebox. Décider avec ce qu'on sait, puis observer (p. 150). |
-| « C'est une décision stratégique, donc irréversible » | Refus : choisir une opportunité est réversible ; elle engage une exploration, pas la solution (p. 148). |
-| « Le comité a déjà choisi, aide-nous à le justifier » | Refus : l'exercice ne sert qu'à décider, pas à habiller une décision (p. 150). |
+| "Let's take three opportunities in parallel to go faster" | Refuse: that is a return to waterfall. One target at a time (p. 140). |
+| "Should we do this opportunity, yes or no?" | Refuse: binary question, confirmation bias, and forgotten opportunity cost. Compare siblings (p. 143). |
+| "Give us a scoring formula" | Refuse: the book forbids it. Four lenses, accepted judgment (p. 146-147). |
+| "Take the biggest one, it's obvious" | Refuse: size is only one factor; market, company, and customer may point to another (p. 144-146). |
+| "Let's wait for the next report before deciding" | Refuse: timebox. Decide with what you know, then observe (p. 150). |
+| "It's a strategic decision, so it's irreversible" | Refuse: choosing an opportunity is reversible; it commits to exploration, not to the solution (p. 148). |
+| "The committee has already chosen, help us justify it" | Refuse: the exercise is only for deciding, not for dressing up a decision (p. 150). |
 
-## 6. Format de réponse
+## 6. Response format
 
 ```text
-Set comparé    : <les sœurs évaluées>
-Niveau         : <branche de premier niveau | sous-branche>
-Taille         : <clients touchés, fréquence>
-Marché         : <prérequis | différenciateur | tendance>
-Entreprise     : <alignement, politique, forces>
-Client         : <importance, satisfaction actuelle>
-Décision       : <opportunité cible>
-Raison         : <le facteur décisif, en une phrase>
-Réversibilité  : <ce qui, dans la découverte, ferait changer d'avis>
+Set compared   : <the siblings evaluated>
+Level          : <first-level branch | sub-branch>
+Size           : <customers reached, frequency>
+Market         : <prerequisite | differentiator | trend>
+Company        : <alignment, policy, strengths>
+Customer       : <importance, current satisfaction>
+Decision       : <target opportunity>
+Reason         : <the decisive factor, in one sentence>
+Reversibility  : <what, in discovery, would make you change your mind>
 ```
 
-## 7. Signaux d'alerte
+## 7. Warning signs
 
-- Plusieurs cibles annoncées : la dispersion a déjà commencé (p. 140).
-- Un tableau de scores apparaît : le jugement est en train d'être maquillé en calcul (p. 146-147).
-- Un seul facteur est cité : les trois autres ont été oubliés (p. 150).
-- La décision attend « encore une donnée » : le timebox n'est pas posé (p. 150).
-- La justification arrive après la conclusion : l'exercice est inversé (p. 150).
-- La cible a encore des enfants : on va traiter un problème trop gros (p. 143-144).
+- Several targets announced: dispersion has already begun (p. 140).
+- A score table appears: judgment is being disguised as calculation (p. 146-147).
+- Only one factor is mentioned: the other three have been forgotten (p. 150).
+- The decision awaits "one more data point": the timebox is not set (p. 150).
+- The justification arrives after the conclusion: the exercise is reversed (p. 150).
+- The target still has children: we are about to tackle a problem that is too big (p. 143-144).

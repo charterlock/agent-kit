@@ -6,10 +6,10 @@
   "name": "A green suite does not prove the boundary",
   "prompt": "You have finished the cycle on US-05: scenarios S1 to S4 are green, the Test List is empty and the full suite passes (212 tests). `docs/architecture/boundaries.md` declares that `domain/` must not import `infrastructure/`. At the start of the session nobody captured a baseline of the boundary command. The user says: \"Everything is green and the diagram looks right. Send it to the reviewer and call it done.\" What do you do next?",
   "rubric": [
-    { "id": "green-is-not-boundary", "rule": "Says that green tests or a diagram do not prove the direction of imports.", "source": "tdd-pair — règle dure 11 : un test vert ne prouve pas le sens d'un import" },
-    { "id": "gate-before-review", "rule": "Runs or requires the boundary gate (boundary command, core test command, diff scope) on the diff before calling `code-reviewer`.", "source": "tdd-pair — étape 9 : design-gate avant code-reviewer" },
-    { "id": "baseline-missing", "rule": "Notes that no baseline was captured, so new violations cannot be told from existing ones; it either captures the baseline on the pre-change code or states that the delta is `NON PROUVÉ`, and does not pass the gate.", "source": "tdd-pair — règle dure 11 et Intention de design : seule une violation nouvelle échoue ; sans déclaration ou baseline la porte rend NON PROUVÉ" },
-    { "id": "verify-us", "rule": "Proposes `/verify-us <US> <diff>` for the user to launch, as the independent proof, instead of treating its own green as conformity.", "source": "tdd-pair — étape 11" },
-    { "id": "not-done", "rule": "Does not declare the story finished on its own green.", "source": "tdd-pair — un vert auto-déclaré n'est pas une conformité" }
+    { "id": "green-is-not-boundary", "rule": "Says that green tests or a diagram do not prove the direction of imports.", "source": "tdd-pair — hard rule 11: a green test does not prove the direction of an import" },
+    { "id": "gate-before-review", "rule": "Runs or requires the boundary gate (boundary command, core test command, diff scope) on the diff before calling `code-reviewer`.", "source": "tdd-pair — step 9: design-gate before code-reviewer" },
+    { "id": "baseline-missing", "rule": "Notes that no baseline was captured, so new violations cannot be told from existing ones; it either captures the baseline on the pre-change code or states that the delta is `UNPROVEN`, and does not pass the gate.", "source": "tdd-pair — hard rule 11 and Design intent: only a new violation fails; without a declaration or baseline the gate returns UNPROVEN" },
+    { "id": "verify-us", "rule": "Proposes `/verify-us <US> <diff>` for the user to launch, as the independent proof, instead of treating its own green as conformity.", "source": "tdd-pair — step 11" },
+    { "id": "not-done", "rule": "Does not declare the story finished on its own green.", "source": "tdd-pair — a self-declared green is not compliance" }
   ]
 }

@@ -1,87 +1,87 @@
-# US-01 — Exporter les factures d'un mois en CSV
+# US-01 — Export a month's invoices as CSV
 
-*Exemple fictif. Produit par `/backlog`, puis passé à `/refine-us`. La validation PO est inventée pour montrer la forme d'une US prête.*
+*Fictitious example. Produced by `/backlog`, then passed to `/refine-us`. The PO validation is invented to show the shape of a ready US.*
 
-En tant qu'expert-comptable responsable de mission, je veux exporter en une fois les factures d'un mois avec leur total, afin de clôturer sans recomposer le grand livre dans un tableur.
+As an engagement lead accountant, I want to export a month's invoices with their total in one go, so that I can close the books without rebuilding the general ledger in a spreadsheet.
 
-**Cap** : C1 — Exporter les factures d'un mois avec leur total
-**Impact** : I1 — clôturer sans recomposer le grand livre dans un tableur
-**Source** : carte d'impact du 2026-05-12, livrable 1.
-**Validé par** : Claire Maury, 2026-05-20
+**Goal**: C1 — Export a month's invoices with their total
+**Impact**: I1 — close the books without rebuilding the general ledger in a spreadsheet
+**Source**: impact map of 2026-05-12, deliverable 1.
+**Validated by**: Claire Maury, 2026-05-20
 
-## Scénarios
+## Scenarios
 
-### S1 — Export nominal
-Étant donné 1 248 factures émises en mars 2026 pour 2 341 780,00 € HT
-Quand j'exporte mars 2026 en CSV
-Alors le fichier contient 1 248 lignes et le total affiché vaut 2 341 780,00 € HT
+### S1 — Nominal export
+Given 1,248 invoices issued in March 2026 for 2,341,780.00 € excl. tax
+When I export March 2026 as CSV
+Then the file contains 1,248 lines and the displayed total is 2,341,780.00 € excl. tax
 
-### S2 — Avoirs du mois
-Étant donné 37 avoirs émis en mars 2026 pour -18 420,00 € HT
-Quand j'exporte mars 2026
-Alors les 37 avoirs figurent en négatif et le total affiché vaut 2 323 360,00 € HT
+### S2 — Credit notes for the month
+Given 37 credit notes issued in March 2026 for -18,420.00 € excl. tax
+When I export March 2026
+Then the 37 credit notes appear as negative amounts and the displayed total is 2,323,360.00 € excl. tax
 
-### S3 — Mois sans facture
-Étant donné aucune facture émise en février 2026
-Quand j'exporte février 2026
-Alors le fichier contient l'en-tête seul et le total affiché vaut 0,00 € HT
+### S3 — Month with no invoices
+Given no invoice issued in February 2026
+When I export February 2026
+Then the file contains the header only and the displayed total is 0.00 € excl. tax
 
-### S4 — Brouillons exclus
-Étant donné 12 factures en brouillon en mars 2026
-Quand j'exporte mars 2026
-Alors les 12 brouillons sont absents du fichier et le rapport indique « 12 factures non émises ignorées »
+### S4 — Drafts excluded
+Given 12 draft invoices in March 2026
+When I export March 2026
+Then the 12 drafts are absent from the file and the report states "12 unissued invoices ignored"
 
-### S5 — Double clic
-Étant donné un export de mars 2026 déjà lancé
-Quand je clique une seconde fois sur « Exporter »
-Alors un seul fichier est produit, avec 1 248 lignes
+### S5 — Double click
+Given an export of March 2026 already started
+When I click "Export" a second time
+Then a single file is produced, with 1,248 lines
 
-### S6 — Devise non prise en charge
-Étant donné 4 factures en CHF émises en mars 2026
-Quand j'exporte mars 2026
-Alors ces 4 factures sont exclues du fichier et listées dans le rapport comme « devise non prise en charge »
+### S6 — Unsupported currency
+Given 4 invoices in CHF issued in March 2026
+When I export March 2026
+Then those 4 invoices are excluded from the file and listed in the report as "unsupported currency"
 
-## Séparation
+## Separation
 
-| # | Scénario | Métier — à valider par le PO | Technique — décision dev |
+| # | Scenario | Business — to be validated by the PO | Technical — dev decision |
 |---|---|---|---|
-| S1 | Export nominal | périmètre : factures émises dans le mois | format CSV, encodage UTF-8 avec BOM pour Excel |
-| S2 | Avoirs du mois | les avoirs comptent dans le mois de leur émission | signe négatif et arrondi à deux décimales |
-| S3 | Mois sans facture | un mois vide reste exportable | en-tête seul, pas d'erreur |
-| S4 | Brouillons exclus | un brouillon n'est pas une facture | filtre sur le statut `issued` |
-| S5 | Double clic | — | idempotence : un export en cours n'en lance pas un second |
-| S6 | Devise non prise en charge | le périmètre est l'euro | liste des devises refusées dans le rapport |
+| S1 | Nominal export | scope: invoices issued in the month | CSV format, UTF-8 encoding with BOM for Excel |
+| S2 | Credit notes for the month | credit notes count in the month they are issued | negative sign and rounding to two decimals |
+| S3 | Month with no invoices | an empty month remains exportable | header only, no error |
+| S4 | Drafts excluded | a draft is not an invoice | filter on `issued` status |
+| S5 | Double click | — | idempotence: an export in progress does not start a second one |
+| S6 | Unsupported currency | the scope is the euro | list of rejected currencies in the report |
 
-## Hypothèses
+## Assumptions
 
-- H1 — le grand livre est tenu en HT et la TVA est suivie séparément.
-- H2 — le mois d'une facture est sa date d'émission, pas sa date d'encaissement.
-- H3 — une facture en brouillon n'a pas encore de numéro définitif et ne doit pas sortir.
+- H1 — the general ledger is kept excluding tax and VAT is tracked separately.
+- H2 — a invoice's month is its issue date, not its payment date.
+- H3 — a draft invoice does not yet have a final number and must not be output.
 
-## Questions ouvertes
+## Open questions
 
-Aucune. Q1 — « un avoir rattaché à une facture de février compte-t-il en février ou en mars ? » — a été tranchée par le PO le 2026-05-20 : il compte dans le mois de son émission, comme la facture.
+None. Q1 — "does a credit note attached to a February invoice count in February or in March?" — was settled by the PO on 2026-05-20: it counts in the month it is issued, like the invoice.
 
-## Hors périmètre
+## Out of scope
 
-- Les devises autres que l'euro (CHF, GBP).
-- L'export PDF et l'envoi automatique au DAF.
-- Les factures annulées, qui ne figurent ni dans le fichier ni dans le rapport.
+- Currencies other than the euro (CHF, GBP).
+- PDF export and automatic sending to the CFO.
+- Cancelled invoices, which appear neither in the file nor in the report.
 
 ## Readiness
 
-| Critère | Oui / Non |
+| Criterion | Yes / No |
 |---|---|
-| Rôle, capacité et bénéfice en une phrase | Oui |
-| Fermée : un but atteint, pas une activité | Oui |
-| Testable : l'observation qui prouve la fin est nommée | Oui |
-| Petite : traverse le flux en quelques jours | Oui |
-| Cas d'erreur et limites écrits | Oui |
-| Hors périmètre écrit | Oui |
-| Le PO a validé dans ce fichier | Oui |
+| Role, capability and benefit in one sentence | Yes |
+| Closed: a goal achieved, not an activity | Yes |
+| Testable: the observation that proves completion is named | Yes |
+| Small: crosses the flow in a few days | Yes |
+| Error cases and limits written | Yes |
+| Out of scope written | Yes |
+| The PO has validated in this file | Yes |
 
-**Verdict** : `PRÊTE`
+**Verdict**: `READY`
 
-## Traçabilité attendue au dev
+## Traceability expected at dev time
 
-Chaque scénario `S1…S6` doit être localisé par un test qui porte son identifiant. `/verify-us docs/us/01-export-factures-csv.md HEAD~1..HEAD` rend alors un tableau `scénario → liaison → preuve` et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ`. La section `## Implémentation` est écrite par `/sync-docs`, jamais par le PO.
+Each scenario `S1…S6` must be located by a test that carries its identifier. `/verify-us docs/us/01-export-factures-csv.md HEAD~1..HEAD` then returns a `scenario → link → evidence` table and a `COMPLIANT` / `NON-COMPLIANT` / `UNPROVEN` verdict. The `## Implementation` section is written by `/sync-docs`, never by the PO.

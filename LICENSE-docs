@@ -1,30 +1,30 @@
-# Licence des textes
+# Documentation license
 
-Les textes originaux du kit — skills, agents, commandes, carte des skills,
-README, documentation livrée et exemples — sont mis à disposition selon les
-termes de la licence **Creative Commons Attribution - Partage dans les Mêmes
-Conditions 4.0 International (CC BY-SA 4.0)**.
+The original texts of the kit — skills, agents, commands, skills map,
+README, delivered documentation and examples — are made available under the
+terms of the **Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0)**.
 
-Pour voir une copie de cette licence, visitez
-<https://creativecommons.org/licenses/by-sa/4.0/deed.fr> ou envoyez une lettre
-à Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+To view a copy of this license, visit
+<https://creativecommons.org/licenses/by-sa/4.0/deed.fr> or send a letter
+to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
 
-Le texte juridique complet fait foi : <https://creativecommons.org/licenses/by-sa/4.0/legalcode.fr>.
+The full legal text is authoritative: <https://creativecommons.org/licenses/by-sa/4.0/legalcode.fr>.
 
-## Ce que cette licence ne couvre pas
+## What this license does not cover
 
-- **Les 21 digests et leurs citations.** Ils résument et citent des livres
-  protégés. Leurs droits restent ceux de leurs auteurs et éditeurs ; le kit ne
-  les sous-licencie pas et ne les place pas sous CC BY-SA 4.0.
-- **Les marques et les noms des livres**, qui restent la propriété de leurs
-  titulaires.
-- **Le code des scripts** (`scripts/`, `targets/`, `evals/*.py`), couvert par la
-  licence MIT du fichier `LICENSE`.
+- **The 21 digests and their quotations.** They summarize and quote
+  copyrighted books. Their rights remain those of their authors and publishers; the kit
+  does not sublicense them and does not place them under CC BY-SA 4.0.
+- **Trademarks and book titles**, which remain the property of their
+  respective owners.
+- **The script code** (`scripts/`, `targets/`, `evals/*.py`), covered by the
+  MIT license in the `LICENSE` file.
 
-## Citer et réutiliser
+## Attribution and reuse
 
-Attribution : nomme le kit, cite la source et indique si tu as modifié le
-texte. Si tu rediffuses un texte adapté, place-le sous la même licence.
+Attribution: name the kit, cite the source and indicate whether you modified the
+text. If you redistribute an adapted text, place it under the same license.
 
-Pour réutiliser un digest entier ou une citation longue, vérifie les droits
-auprès de l'éditeur du livre : la licence du kit ne t'en donne pas le droit.
+To reuse an entire digest or a long quotation, check the rights
+with the book's publisher: the kit's license does not give you that right.

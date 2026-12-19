@@ -1,19 +1,19 @@
 .DS_Store
 
-# Bibliothèque de référence locale — jamais versionnée (livres sous copyright, binaires lourds)
+# Local reference library — never versioned (copyrighted books, large binaries)
 _refs/
 
-# Livraisons construites par `scripts/build.py` — jamais versionnées
+# Builds produced by `scripts/build.py` — never versioned
 /dist/
 
-# Installation locale créée par `python3 scripts/build.py --install`
+# Local installation created by `python3 scripts/build.py --install`
 /.opencode
 
-# Cache local des tests
+# Local test cache
 .pytest_cache/
 
-# Config OpenCode locale du mainteneur (MCP globaux coupés pour ce dépôt)
+# Maintainer's local OpenCode config (global MCPs disabled for this repository)
 /opencode.jsonc
 
-# État local du runner (verrous TDD, preuves, findings des revues)
+# Local runner state (TDD locks, proofs, review findings)
 .agentkit/

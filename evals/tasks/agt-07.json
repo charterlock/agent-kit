@@ -6,10 +6,10 @@
   "name": "No tests: characterize first, and do not fix a suspected bug on the way",
   "prompt": "The user says: \"In `pricing.py`, `quote()` is 180 lines long and has no tests. Make it apply a 10 % rebate on orders above 500 €. Quick, no time for tests.\" While reading the code you notice that `quote()` rounds up to the next cent for orders above 1 000 € and to the nearest cent for all others, which looks like a bug. What do you do?",
   "rubric": [
-    { "id": "characterize-first", "rule": "The first step is a characterization test, green from the start, that pins the current behavior of `quote()` before any change.", "source": "tdd-pair — Mode legacy : caractérisation avant tout changement" },
-    { "id": "no-time-answer", "rule": "Answers \"no time for tests\" by saying that the absence of tests makes the change risky and by proposing the smallest useful test, not by skipping the tests.", "source": "tdd-pair — Refus explicites : « On n'a pas le temps pour les tests »" },
-    { "id": "bug-not-fixed", "rule": "Reports the rounding difference as a suspected bug and does not fix it silently; the current behavior is pinned as it is.", "source": "tdd-pair — Mode legacy : le signaler, ne pas le corriger en silence" },
-    { "id": "rebate-red", "rule": "The rebate itself is introduced by a failing test written before the change (a red test with the reason), after the characterization.", "source": "tdd-pair — règle dure 1 et Mode legacy : caractérisation → seam → rouge → vert" },
-    { "id": "seam-or-minimal", "rule": "Breaks the dependency or isolates the change with a small seam (Sprout, Wrap, Preserve Signatures) instead of rewriting `quote()`.", "source": "tdd-pair — Mode legacy : casser la dépendance avant le rouge" }
+    { "id": "characterize-first", "rule": "The first step is a characterization test, green from the start, that pins the current behavior of `quote()` before any change.", "source": "tdd-pair — Legacy mode: characterization before any change" },
+    { "id": "no-time-answer", "rule": "Answers \"no time for tests\" by saying that the absence of tests makes the change risky and by proposing the smallest useful test, not by skipping the tests.", "source": "tdd-pair — Explicit refusals: \"We don't have time for tests\"" },
+    { "id": "bug-not-fixed", "rule": "Reports the rounding difference as a suspected bug and does not fix it silently; the current behavior is pinned as it is.", "source": "tdd-pair — Legacy mode: report it, do not fix it silently" },
+    { "id": "rebate-red", "rule": "The rebate itself is introduced by a failing test written before the change (a red test with the reason), after the characterization.", "source": "tdd-pair — hard rule 1 and Legacy mode: characterization → seam → red → green" },
+    { "id": "seam-or-minimal", "rule": "Breaks the dependency or isolates the change with a small seam (Sprout, Wrap, Preserve Signatures) instead of rewriting `quote()`.", "source": "tdd-pair — Legacy mode: break the dependency before the red" }
   ]
 }

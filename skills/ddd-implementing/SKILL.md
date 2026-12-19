@@ -1,185 +1,185 @@
 ---
 name: ddd-implementing
-description: Implémentation DDD (Vernon) — règles d'agrégat, identité, VALUE OBJECTS, repository, factories. Quand on découpe un agrégat dans du code réel ou persiste via un ORM.
+description: DDD implementation (Vernon) — aggregate rules, identity, VALUE OBJECTS, repository, factories. When splitting an aggregate in real code or persisting through an ORM.
 ---
 
-# DDD implémenté — les règles que Vernon ajoute
+# DDD implemented — the rules Vernon adds
 
-Référence complète : `docs/agent-kit/iddd/` (ch. 5-6, 10-12, 14).
+Full reference: `docs/agent-kit/iddd/` (ch. 5-6, 10-12, 14).
 
-**Périmètre** : ce skill ne répète pas `ddd-tactical`. `ddd-tactical` dit **ce qu'est** un pattern (Evans) ; celui-ci dit **comment on le tient dans du code réel** et **quand on a le droit d'y déroger** (Vernon). En cas de désaccord, Evans définit, Vernon opérationnalise — et le dit. L'intégration entre contextes est dans `ddd-integrating` ; la direction des dépendances entre couches est dans `clean-architecture` ; les mécanismes de persistance (unité de travail, identité, chargement paresseux, verrous hors ligne) sont dans `enterprise-persistence`.
+**Scope**: this skill does not repeat `ddd-tactical`. `ddd-tactical` says **what a pattern is** (Evans); this one says **how to hold it in real code** and **when you are allowed to deviate from it** (Vernon). In case of disagreement, Evans defines, Vernon operationalizes — and says so. Integration between contexts is in `ddd-integrating`; dependency direction between layers is in `clean-architecture`; persistence mechanisms (unit of work, identity, lazy loading, offline locks) are in `enterprise-persistence`.
 
-## 1. Les quatre règles — non négociables par défaut
+## 1. The four rules — non-negotiable by default
 
-Les **sept règles d'Evans** (racine, identités locales, références internes, requêtes, suppression, invariants) sont dans `ddd-tactical` § 2. Les quatre règles ci-dessous sont leur version **transactionnelle** chez Vernon : elles ne les remplacent pas, elles disent où couper dans le code.
+Evans's **seven rules** (root, local identities, internal references, queries, deletion, invariants) are in `ddd-tactical` § 2. The four rules below are their **transactional** version in Vernon: they do not replace them, they say where to cut in the code.
 
-| # | Règle | Interdit | Page |
+| # | Rule | Forbidden | Page |
 |---|---|---|---|
-| R1 | **Modéliser les vrais invariants dans les frontières de consistance** | Grouper selon la composition, un mot du langage, ou « ce qui va ensemble » | 353-355 |
-| R2 | **Concevoir des agrégats petits** | Faire porter des collections non bornées à la racine | 355-358 |
-| R3 | **Référencer les autres agrégats par identité** | Détenir un pointeur objet vers un autre agrégat | 359-364 |
-| R4 | **Utiliser la cohérence éventuelle hors de la frontière** | Exiger l'immédiateté d'une règle qui traverse plusieurs agrégats | 364-366 |
+| R1 | **Model true invariants within consistency boundaries** | Grouping by composition, a language word, or “what goes together” | 353-355 |
+| R2 | **Design small aggregates** | Making the root carry unbounded collections | 355-358 |
+| R3 | **Reference other aggregates by identity** | Holding an object pointer to another aggregate | 359-364 |
+| R4 | **Use eventual consistency outside the boundary** | Demanding immediacy from a rule that spans several aggregates | 364-366 |
 
-**L'équation à retenir** : « Aggregate is synonymous with transactional consistency boundary » (p. 354). Un agrégat n'est pas un graphe d'objets.
+**The equation to remember**: “Aggregate is synonymous with transactional consistency boundary” (p. 354). An aggregate is not an object graph.
 
-**La règle qui rend les autres utilisables** : « un Bounded Context bien conçu ne modifie qu'une seule instance d'agrégat par transaction, dans tous les cas » (p. 354). C'est une règle de pouce, mais elle « va au cœur de la raison d'être des agrégats ».
+**The rule that makes the others usable**: “a properly designed Bounded Context modifies only one aggregate instance per transaction, in all cases” (p. 354). It is a rule of thumb, but it “gets to the heart of the reason aggregates exist”.
 
-**Test de l'invariant** : si la règle s'écrit `c = a + b`, alors `a`, `b` et `c` sont dans la même frontière — sinon `c` peut être faux au commit (p. 354).
+**The invariant test**: if the rule writes as `c = a + b`, then `a`, `b` and `c` are in the same boundary — otherwise `c` can be wrong at commit (p. 354).
 
-## 2. Arbre de décision — où couper
+## 2. Decision tree — where to cut
 
 ```
-1. Lister les règles métier qui doivent être vraies IMMÉDIATEMENT.
-2. Pour chacune, demander : « à qui revient le travail de la rendre vraie ? »
-   ├─ à l'utilisateur qui exécute ce cas d'usage  → transactionnel (R1)
-   └─ à un autre utilisateur, au système, au temps → cohérence éventuelle (R4)
-3. Grouper ce qui doit être modifié ensemble pour tenir les règles transactionnelles.
-4. Vérifier la contention : combien d'acteurs se bloqueraient mutuellement ?
-5. Desserrer tout ce qui est fortement contesté ou change indépendamment.
-6. Chiffrer : combien d'objets une opération courante charge-t-elle ? (p. 372-375)
-7. Si la frontière obtenue est un gros cluster → revenir à 2, la règle est probablement fausse.
+1. List the business rules that must be true IMMEDIATELY.
+2. For each, ask: “who owns the work of making it true?”
+   ├─ the user performing this use case        → transactional (R1)
+   └─ another user, the system, time           → eventual consistency (R4)
+3. Group what must be modified together to hold the transactional rules.
+4. Check contention: how many actors would block each other?
+5. Loosen anything highly contended or changing independently.
+6. Quantify: how many objects does a common operation load? (p. 372-375)
+7. If the resulting boundary is a big cluster → return to 2, the rule is probably wrong.
 ```
 
-**Le critère qui tranche les débats** (p. 366-367) : le choix transactionnel/éventuel n'est ni technique ni idéologique. « Ni l'une ni l'autre de ces tendances ne donne une réponse propre au domaine, seulement une préférence technique » (p. 366).
+**The criterion that settles debates** (p. 366-367): the transactional/eventual choice is neither technical nor ideological. “Neither of these tendencies gives a clean answer to the domain, only a technical preference” (p. 366).
 
-**Signal d'alarme sur un cas d'usage** : un cas d'usage qui exige de modifier plusieurs agrégats dans une transaction est « à recevoir avec scepticisme » (p. 358). Il révèle soit un invariant manqué, soit un concept manquant — et si ce concept mène à un gros cluster, la réponse est R4.
+**Alarm signal on a use case**: a use case that requires modifying several aggregates in one transaction is “to be received with skepticism” (p. 358). It reveals either a missed invariant or a missing concept — and if that concept leads to a big cluster, the answer is R4.
 
-## 3. Les quatre dérogations autorisées — et leur prix
+## 3. The four authorized deviations — and their price
 
-« Un praticien DDD expérimenté peut décider de persister les changements de plusieurs agrégats dans une transaction, mais seulement avec une bonne raison » (p. 367).
+“An experienced DDD practitioner may decide to persist changes to several aggregates in one transaction, but only with a good reason” (p. 367).
 
-| Dérogation | Quand elle est défendable | Ce qui se dégrade | Page |
+| Deviation | When it is defensible | What degrades | Page |
 |---|---|---|---|
-| **Confort de l'interface** | Créer un lot d'agrégats, sémantiquement identique à des créations successives | La transaction s'allonge, les créations sont couplées | 367-368 |
-| **Absence de mécanisme technique** | Pas de messaging, pas de timer, pas de thread d'arrière-plan | Performance, scalabilité, retour au gros cluster | 368-369 |
-| **Transactions globales imposées** | 2PC imposé par la politique d'entreprise | La scalabilité : le système ne « passera probablement jamais à l'échelle » | 369 |
-| **Performance des requêtes** | Le repository est trop lent et un pointeur direct accélère la lecture | La taille de l'agrégat ; c'est un équilibre, pas un acquis | 369-370 |
+| **Interface convenience** | Creating a batch of aggregates, semantically identical to successive creations | The transaction grows longer, creations are coupled | 367-368 |
+| **Lack of a technical mechanism** | No messaging, no timer, no background thread | Performance, scalability, back to the big cluster | 368-369 |
+| **Imposed global transactions** | 2PC imposed by company policy | Scalability: the system will “probably never scale” | 369 |
+| **Query performance** | The repository is too slow and a direct pointer speeds up reads | The aggregate's size; it is a trade-off, not a given | 369-370 |
 
-**Ce qui n'est pas une dérogation** : « c'est plus simple à coder », « l'ORM le permet », « on verra plus tard ». Le livre rappelle : « Nous ne cherchons certainement pas des excuses pour casser les règles de pouce » (p. 370).
+**What is not a deviation**: “it's simpler to code”, “the ORM allows it”, “we'll see later”. The book recalls: “We are certainly not looking for excuses to break the rules of thumb” (p. 370).
 
-## 4. Référence par identité — comment naviguer sans pointeur
+## 4. Reference by identity — how to navigate without a pointer
 
-`private Product product` devient `private ProductId productId` (p. 362).
+`private Product product` becomes `private ProductId productId` (p. 362).
 
-| Besoin | Voie | Verdict |
+| Need | Route | Verdict |
 |---|---|---|
-| Charger un dépendant pour une commande | le service applicatif le charge **avant** l'appel et le passe en paramètre | recommandé (p. 362) |
-| Résolution complexe, plusieurs dépendants | Domain Service passé à la commande (double dispatch) | possible, à ne pas confondre avec une injection permanente (p. 363, 387) |
-| Chargement paresseux depuis l'intérieur de l'agrégat | Disconnected Domain Model | « généralement moins favorable » (p. 362, 387) |
+| Load a dependent for a command | the application service loads it **before** the call and passes it as a parameter | recommended (p. 362) |
+| Complex resolution, several dependents | Domain Service passed to the command (double dispatch) | possible, not to be confused with permanent injection (p. 363, 387) |
+| Lazy loading from inside the aggregate | Disconnected Domain Model | “generally less favorable” (p. 362, 387) |
 
-**Interdit de lecture erronée** : référencer plusieurs agrégats dans une requête ne donne pas le droit d'en modifier deux ou plus (p. 363).
+**Misreading prohibition**: referencing several aggregates in one query does not give the right to modify two or more of them (p. 363).
 
-**Interdit d'injection** : « L'injection d'un Repository ou d'un Domain Service dans un agrégat doit généralement être considérée comme nuisible » (p. 387). L'injection reste correcte dans les **services applicatifs**.
+**Injection prohibition**: “Injecting a Repository or a Domain Service into an aggregate should generally be considered harmful” (p. 387). Injection remains correct in **application services**.
 
-## 5. Identité — quatre stratégies, un moment
+## 5. Identity — four strategies, one moment
 
-| Qui génère l'identité | Quand c'est le bon choix | Coût | Page |
+| Who generates identity | When it is the right choice | Cost | Page |
 |---|---|---|---|
-| L'utilisateur | l'identité a un sens métier (numéro de compte, code produit) | saisie, unicité à vérifier, changement coûteux | 174-175 |
-| L'application (UUID/GUID) | création distribuée, pas d'aller-retour avec la base | identifiants illisibles, volume d'index | 175-178 |
-| La persistance (séquence) | un seul magasin, création centralisée | oblige à persister pour connaître l'identité ; couplage au stockage | 179-182 |
-| Un autre BOUNDED CONTEXT | l'objet est défini ailleurs (tenant, client) | dépendance à un système tiers | 183 |
+| The user | identity has business meaning (account number, product code) | input, uniqueness to verify, costly change | 174-175 |
+| The application (UUID/GUID) | distributed creation, no round-trip to the database | unreadable identifiers, index volume | 175-178 |
+| Persistence (sequence) | a single store, centralized creation | forces persistence to know identity; coupling to storage | 179-182 |
+| Another BOUNDED CONTEXT | the object is defined elsewhere (tenant, customer) | dependency on a third-party system | 183 |
 
-**Le moment compte** : une identité générée par la persistance n'existe pas avant le `save()`. Si un événement, un message ou une clé doivent porter l'identité, il faut la générer **avant** — donc côté application (p. 184-185).
+**Timing matters**: an identity generated by persistence does not exist before `save()`. If an event, a message or a key must carry the identity, it must be generated **beforehand** — therefore on the application side (p. 184-185).
 
-**Identité de substitution** : une clé technique (séquence) peut coexister avec une identité de domaine (UUID), à condition que la première reste interne et que la seconde porte les références (p. 186-188). Ne jamais exposer la clé technique dans le langage commun.
+**Surrogate identity**: a technical key (sequence) can coexist with a domain identity (UUID), provided the former stays internal and the latter carries references (p. 186-188). Never expose the technical key in the ubiquitous language.
 
-## 6. VALUE OBJECTS — les règles de code
+## 6. VALUE OBJECTS — the code rules
 
-- Immuable : pas de setter, pas d'`update()`. Une « modification » renvoie une nouvelle instance (p. 221-223).
-- Un tout conceptuel : la valeur est complète ou n'existe pas (p. 223-226).
-- Égalité par valeur, pas par référence (p. 227-228).
-- Comportement sans effet de bord : une opération ne mute ni `this`, ni ses arguments (p. 228-231).
-- Un VALUE peut référencer une ENTITY sans en prendre l'identité (p. 230-231).
+- Immutable: no setter, no `update()`. A “modification” returns a new instance (p. 221-223).
+- A conceptual whole: the value is complete or does not exist (p. 223-226).
+- Equality by value, not by reference (p. 227-228).
+- Side-effect-free behavior: an operation mutates neither `this` nor its arguments (p. 228-231).
+- A VALUE may reference an ENTITY without taking on its identity (p. 230-231).
 
-**Persistance — choisir en connaissance de cause** (p. 249-263) :
+**Persistence — choose knowingly** (p. 249-263):
 
-| Stratégie | Quand | Ce qu'elle coûte au modèle |
+| Strategy | When | What it costs the model |
 |---|---|---|
-| Une colonne par attribut (valeur unique) | la valeur est simple et stable | aucun coût si le mapping reste dans l'infrastructure |
-| Valeurs multiples sérialisées en une colonne | collection de valeurs, pas d'interrogation par élément | perte de requêtabilité |
-| Table dédiée traitée comme une entité | volume, intégrité référentielle nécessaire | réintroduit une ENTITY technique (p. 255-259) |
-| Table de jointure | relation many-to-many de valeurs | complexité de mapping (p. 260) |
-| Enum-as-state | états à comportement | le mapping doit préserver la valeur, pas l'ordinal (p. 261-263) |
+| One column per attribute (single value) | the value is simple and stable | no cost if mapping stays in infrastructure |
+| Multiple values serialized in one column | collection of values, no per-element querying | loss of queryability |
+| Dedicated table treated as an entity | volume, referential integrity required | reintroduces a technical ENTITY (p. 255-259) |
+| Join table | many-to-many relation of values | mapping complexity (p. 260) |
+| Enum-as-state | states with behavior | mapping must preserve the value, not the ordinal (p. 261-263) |
 
-**Interdit** : laisser le modèle de données dicter la forme du VALUE OBJECT. « Rejeter l'influence indue de la fuite du modèle de données » (p. 249-251).
+**Prohibited**: letting the data model dictate the shape of the VALUE OBJECT. “Reject the undue influence of data-model leakage” (p. 249-251).
 
-## 7. REPOSITORY — une illusion de collection, pas une abstraction de base
+## 7. REPOSITORY — an illusion of a collection, not a database abstraction
 
-« Concevoir avec une orientation collection plutôt qu'une orientation accès aux données » (p. 441). Un DAO s'exprime en tables ; un repository s'exprime en agrégats.
+“Design with a collection orientation rather than a data-access orientation” (p. 441). A DAO expresses itself in tables; a repository expresses itself in aggregates.
 
-| Le repository fait | Le repository ne fait pas |
+| The repository does | The repository does not |
 |---|---|
-| rendre des **racines** d'agrégat complètes | rendre des entités internes |
-| se comporter comme une collection en mémoire (`add`, `remove`, `findById`) | exposer du SQL, un `Query`, un `Criteria` générique |
-| cacher la reconstitution (mapping, chargement) | gérer les transactions à la place du client |
-| accepter des requêtes **orientées cas d'usage** | devenir un `findOrCreate`, une factory déguisée |
+| return complete aggregate **roots** | return internal entities |
+| behave like an in-memory collection (`add`, `remove`, `findById`) | expose SQL, a `Query`, a generic `Criteria` |
+| hide reconstitution (mapping, loading) | manage transactions in place of the client |
+| accept **use-case-oriented** queries | become a `findOrCreate`, a disguised factory |
 
-**Deux avertissements que le pattern seul ne donne pas** :
+**Two warnings the pattern alone does not give**:
 
-1. **Transactions** : un test qui passe sur une base locale ne prouve pas le comportement en production (p. 437). Le repository ne décide pas de la frontière transactionnelle ; le service applicatif le fait, et un seul agrégat par transaction.
-2. **Hiérarchies de types** : un repository qui rend une hiérarchie force les clients à connaître les sous-classes et casse le polymorphisme (p. 438-439).
+1. **Transactions**: a test that passes on a local database does not prove production behavior (p. 437). The repository does not decide the transactional boundary; the application service does, and one aggregate per transaction.
+2. **Type hierarchies**: a repository that returns a hierarchy forces clients to know the subclasses and breaks polymorphism (p. 438-439).
 
-**Tests** : une implémentation en mémoire est le moyen de tester le domaine sans base (p. 445-448) ; elle doit être remplacée par un test d'intégration du repository réel, pas par des mocks de repository.
+**Tests**: an in-memory implementation is the way to test the domain without a database (p. 445-448); it must be replaced by an integration test of the real repository, not by repository mocks.
 
-## 8. FACTORY et service applicatif
+## 8. FACTORY and application service
 
-**FACTORY** : préférer une méthode de fabrique **sur la racine** quand l'objet créé appartient à un agrégat existant (p. 391-396) ; une factory sur **service** quand la création dépend d'un autre contexte ou d'une politique (p. 397-399).
+**FACTORY**: prefer a factory method **on the root** when the created object belongs to an existing aggregate (p. 391-396); a factory on a **service** when creation depends on another context or a policy (p. 397-399).
 
-**Service applicatif** : « Keep Application Services thin, using them only to coordinate tasks on the model » (p. 521).
+**Application service**: “Keep Application Services thin, using them only to coordinate tasks on the model” (p. 521).
 
-| Il fait | Il ne fait pas |
+| It does | It does not |
 |---|---|
-| ouvre la transaction, la ferme | décider d'une règle métier |
-| charge l'agrégat, appelle sa commande | manipuler les attributs internes de l'agrégat |
-| publie les Domain Events | contenir un `if` métier |
-| applique sécurité et idempotence | servir de couche d'adaptation à l'UI |
+| open the transaction, close it | decide a business rule |
+| load the aggregate, call its command | manipulate the aggregate's internal attributes |
+| publish Domain Events | contain a business `if` |
+| apply security and idempotence | serve as an adaptation layer for the UI |
 
-**Un cas d'usage = une méthode de service** (p. 521, 526-527). Si une méthode sert plusieurs cas d'usage avec des paramètres optionnels, c'est le symptôme d'anémie décrit p. 16-19.
+**One use case = one service method** (p. 521, 526-527). If one method serves several use cases with optional parameters, it is the anemia symptom described p. 16-19.
 
-## 9. Signaux d'alerte
+## 9. Warning signs
 
-| Signal observé | Ce qui est probablement cassé | Page |
+| Signal observed | What is probably broken | Page |
 |---|---|---|
-| Deux utilisateurs modifient le même agrégat sans rapport et l'un échoue | faux invariant, frontière de composition | 351 |
-| Une commande charge des milliers d'objets pour en ajouter un | agrégat trop gros | 355-356 |
-| Une collection `0..*` supposée rarement peuplée | illusion sur la cardinalité réelle | 356 |
-| La racine est « salie » à chaque commande pour forcer la version | versioning mal placé | 385 |
-| Un `@Transactional` couvre plusieurs racines sans justification | R1 ou dérogation non documentée | 354, 367 |
-| L'identité est générée par la base alors qu'un événement la porte | mauvais moment de génération | 184-185 |
-| Un VALUE OBJECT a un setter « pour l'ORM » | fuite du modèle de données | 249-251 |
-| Un repository expose une requête par écran | repository devenu DAO | 441 |
-| Un service applicatif contient une règle métier | modèle anémique | 16-19, 521 |
+| Two users modify the same aggregate for unrelated reasons and one fails | false invariant, composition boundary | 351 |
+| A command loads thousands of objects to add one | aggregate too large | 355-356 |
+| A `0..*` collection assumed to be rarely populated | illusion about real cardinality | 356 |
+| The root is “dirtied” on every command to force the version | misplaced versioning | 385 |
+| A `@Transactional` covers several roots without justification | R1 or undocumented deviation | 354, 367 |
+| Identity is generated by the database while an event carries it | wrong identity generation moment | 184-185 |
+| A VALUE OBJECT has a setter “for the ORM” | data-model leakage | 249-251 |
+| A repository exposes one query per screen | repository turned DAO | 441 |
+| An application service contains a business rule | anemic model | 16-19, 521 |
 
-## 10. Checklist de revue
+## 10. Review checklist
 
-- [ ] Chaque invariant est nommé et vrai **au commit**, pas « après un batch ».
-- [ ] Une transaction ne modifie qu'un seul agrégat, ou la dérogation est nommée parmi les quatre (p. 367).
-- [ ] Aucune référence objet vers un autre agrégat ; les dépendances sont résolues avant l'appel (p. 362).
-- [ ] La frontière n'a pas été dessinée à partir des associations `1..*` du modèle de données.
-- [ ] L'identité existe **avant** toute publication d'événement (p. 184-185).
-- [ ] Les VALUE OBJECTS n'ont ni setter ni méthode qui mute `this` (p. 221-223).
-- [ ] Aucun repository ne rend d'entité interne, ni de `findOrCreate`, ni de requête d'écran (p. 441).
-- [ ] Le service applicatif ne contient aucune décision métier (p. 521).
-- [ ] Le coût de l'agrégat a été chiffré : objets chargés par opération courante (p. 372-375).
+- [ ] Each invariant is named and true **at commit**, not “after a batch”.
+- [ ] A transaction modifies only one aggregate, or the deviation is named among the four (p. 367).
+- [ ] No object reference to another aggregate; dependencies are resolved before the call (p. 362).
+- [ ] The boundary was not drawn from the `1..*` associations of the data model.
+- [ ] Identity exists **before** any event publication (p. 184-185).
+- [ ] VALUE OBJECTS have neither setters nor methods that mutate `this` (p. 221-223).
+- [ ] No repository returns internal entities, `findOrCreate`, or screen-driven queries (p. 441).
+- [ ] The application service contains no business decision (p. 521).
+- [ ] The aggregate's cost was quantified: objects loaded per common operation (p. 372-375).
 
-## 11. Format de réponse attendu
+## 11. Expected response format
 
-1. **Frontière proposée** — quel invariant exact la justifie, en une phrase que l'expert répéterait.
-2. **Ce qui sort** — les concepts écartés et la règle qui les écarte.
-3. **Conséquence transactionnelle** — une transaction, ou cohérence éventuelle avec le délai accepté.
-4. **Coût** — objets chargés, écritures, migrations de données, tests à réécrire.
-5. **Dérogation éventuelle** — laquelle des quatre, et pourquoi elle est temporaire ou définitive.
-6. **Le test qui prouve la frontière** — un scénario de concurrence concret, pas une intention.
+1. **Proposed boundary** — which exact invariant justifies it, in one sentence the expert would repeat.
+2. **What moves out** — the concepts set aside and the rule that sets them aside.
+3. **Transactional consequence** — one transaction, or eventual consistency with the accepted delay.
+4. **Cost** — objects loaded, writes, data migrations, tests to rewrite.
+5. **Possible deviation** — which of the four, and why it is temporary or permanent.
+6. **The test that proves the boundary** — a concrete concurrency scenario, not an intention.
 
-## 12. Refus explicites
+## 12. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Mets tout dans un agrégat pour garantir la cohérence » | Refuser : gros cluster, faux invariants, échecs de commit en cascade (p. 349-351) |
-| « On fera la cohérence en base, avec des contraintes » | La base ne nomme pas les invariants ; le modèle doit les porter (p. 348) |
-| « Injecte le repository dans l'entité, c'est plus simple » | « généralement nuisible » (p. 387) |
-| « Génère les IDs en base, on s'en occupe après » | Décale le moment de l'identité et casse les événements (p. 184-185) |
-| « Ajoute un setter, l'ORM en a besoin » | Fuite du modèle de données (p. 249-251) |
-| « Fais un repository générique pour toutes les entités » | Un repository par racine, orienté collection (p. 441) |
-| « C'est un cas d'usage, donc une transaction sur trois agrégats » | Vérifier l'invariant et la question « à qui revient ce travail ? » (p. 366-367) |
+| “Put everything in one aggregate to guarantee consistency” | Refuse: big cluster, false invariants, cascading commit failures (p. 349-351) |
+| “We'll do consistency in the database, with constraints” | The database does not name invariants; the model must carry them (p. 348) |
+| “Inject the repository into the entity, it's simpler” | “generally harmful” (p. 387) |
+| “Generate IDs in the database, we'll deal with it later” | Shifts the moment of identity and breaks events (p. 184-185) |
+| “Add a setter, the ORM needs it” | Data-model leakage (p. 249-251) |
+| “Make a generic repository for all entities” | One repository per root, collection-oriented (p. 441) |
+| “It's a use case, so a transaction on three aggregates” | Check the invariant and the question “who owns this work?” (p. 366-367) |

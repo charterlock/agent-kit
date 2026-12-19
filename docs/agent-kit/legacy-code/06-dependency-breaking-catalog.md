@@ -1,85 +1,85 @@
-# Chapitre 25 — Le catalogue des techniques de cassage de dépendance (p. 325-414)
+# Chapter 25 — The catalog of dependency-breaking techniques (p. 325-414)
 
-Le chapitre le plus dense du livre : **24 refactorings** pour rendre du code testable. C'est un catalogue, pas un cours. Chaque technique a une mécanique, un *enabling point* et un coût. Un agent doit y entrer par le problème, pas par le nom.
+The densest chapter of the book: **24 refactorings** to make code testable. It is a catalog, not a course. Each technique has a mechanism, an *enabling point* and a cost. An agent must enter it through the problem, not the name.
 
-## 1. L'avertissement d'entrée
+## 1. The opening warning
 
-Trois phrases du chapitre 25 cadrent tout le reste.
+Three sentences from chapter 25 frame everything else.
 
-> « These techniques do not immediately make your design better. In fact, if you have good design sense, some of these techniques will make you flinch. » (p. 325)
+> "These techniques do not immediately make your design better. In fact, if you have good design sense, some of these techniques will make you flinch." (p. 325)
 
-> « Technically, these techniques are refactorings — each of them preserves behavior. But unlike most refactorings written up in the industry so far, these refactorings are intended to be done without tests, to get tests in place. » (p. 325)
+> "Technically, these techniques are refactorings — each of them preserves behavior. But unlike most refactorings written up in the industry so far, these refactorings are intended to be done without tests, to get tests in place." (p. 325)
 
-> « This doesn't mean that they are completely safe. » (p. 325)
+> "This doesn't mean that they are completely safe." (p. 325)
 
-Le mode d'emploi est donc : **faire le pas le plus petit possible**, avec `Preserve Signatures` (p. 312) et `Lean on the Compiler` (p. 315), puis nettoyer sous les tests. Le catalogue produit du **testable**, pas du **beau**. Le beau vient après, avec des tests (p. 325).
+The method is therefore: **make the smallest possible step**, with `Preserve Signatures` (p. 312) and `Lean on the Compiler` (p. 315), then clean up under the tests. The catalog produces **testable** code, not **beautiful** code. Beauty comes later, with tests (p. 325).
 
-Deux avertissements spécifiques à retenir avant de lire le catalogue :
+Two specific warnings to keep in mind before reading the catalog:
 
-| Avertissement | Où |
+| Warning | Where |
 |---|---|
-| `Adapt Parameter` **ne préserve pas les signatures** : « Use extra care » | p. 328 |
-| `Supersede Instance Variable` peut casser la gestion des ressources | p. 117, 404 |
-| `Lean on the Compiler` rate les usages masqués par l'héritage | p. 316 |
-| `Extract and Override Factory Method` ne marche pas dans un constructeur C++ | p. 350 |
-| `Definition Completion` et `Link Substitution` imposent un **build séparé** | p. 338, 377 |
+| `Adapt Parameter` **does not preserve signatures**: "Use extra care" | p. 328 |
+| `Supersede Instance Variable` can break resource management | p. 117, 404 |
+| `Lean on the Compiler` misses uses masked by inheritance | p. 316 |
+| `Extract and Override Factory Method` does not work in a C++ constructor | p. 350 |
+| `Definition Completion` and `Link Substitution` require a **separate build** | p. 338, 377 |
 
-## 2. Choisir par le problème
+## 2. Choosing by problem
 
 ```
-Qu'est-ce qui m'empêche d'écrire le test ?
-├─ Un paramètre que je ne peux pas construire
-│  ├─ je contrôle sa classe            → Extract Interface (362)
-│  ├─ je ne la contrôle pas / scellée  → Adapt Parameter (326)
-│  └─ seules quelques valeurs servent  → Primitivize Parameter (385)
-├─ Le constructeur crée l'objet gênant
-│  ├─ je peux ajouter un paramètre     → Parameterize Constructor (379)
-│  ├─ la création est dans une méthode → Parameterize Method (383)
-│  ├─ c'est dans le constructeur, Java → Extract and Override Factory Method (350)
-│  ├─ c'est dans le constructeur, C++  → Extract and Override Getter (352)
-│  └─ le constructeur fait trop de choses → Supersede Instance Variable (404)
-├─ Un appel précis a un effet de bord
-│  ├─ c'est un appel de méthode        → Extract and Override Call (348)
-│  ├─ c'est un appel statique/global   → Extract and Override Call (348)
-│  └─ beaucoup d'appels au même global → Replace Global Reference with Getter (399)
-├─ La méthode est privée ou dépend de l'instance
-│  ├─ elle n'utilise pas l'instance    → Expose Static Method (345)
-│  ├─ elle est longue et utilise l'instance → Break Out Method Object (330)
-│  ├─ le cluster est indépendant des dépendances → Pull Up Feature (388)
-│  └─ les dépendances sont dispersées  → Push Down Dependency (392)
-├─ Un global / singleton bloque l'isolation
-│  ├─ un seul singleton                → Introduce Static Setter (372)
-│  ├─ des tableaux/globals groupés     → Encapsulate Global References (339)
-│  └─ des méthodes statiques utilitaires → Introduce Instance Delegator (369)
-├─ La classe de bibliothèque est scellée → Adapt Parameter (326)
-└─ Aucun seam objet disponible (C, C++)
-   ├─ je peux redéfinir la définition  → Definition Completion (337)
-   ├─ je peux remplacer la bibliothèque → Link Substitution (377)
-   ├─ j'ai des pointeurs de fonction   → Replace Function with Function Pointer (396)
-   ├─ le langage a des génériques      → Template Redefinition (408)
-   └─ le langage est interprété        → Text Redefinition (412)
+What is preventing me from writing the test?
+├─ A parameter I cannot construct
+│  ├─ I control its class               → Extract Interface (362)
+│  ├─ I don't control it / sealed       → Adapt Parameter (326)
+│  └─ only a few values are useful      → Primitivize Parameter (385)
+├─ The constructor creates the irritating object
+│  ├─ I can add a parameter             → Parameterize Constructor (379)
+│  ├─ creation is in a method           → Parameterize Method (383)
+│  ├─ it's in the constructor, Java     → Extract and Override Factory Method (350)
+│  ├─ it's in the constructor, C++      → Extract and Override Getter (352)
+│  └─ the constructor does too much     → Supersede Instance Variable (404)
+├─ A specific call has a side effect
+│  ├─ it's a method call                → Extract and Override Call (348)
+│  ├─ it's a static/global call         → Extract and Override Call (348)
+│  └─ many calls to the same global     → Replace Global Reference with Getter (399)
+├─ The method is private or depends on the instance
+│  ├─ it doesn't use the instance       → Expose Static Method (345)
+│  ├─ it's long and uses the instance   → Break Out Method Object (330)
+│  ├─ the cluster is independent of the dependencies → Pull Up Feature (388)
+│  └─ the dependencies are scattered    → Push Down Dependency (392)
+├─ A global / singleton blocks isolation
+│  ├─ a single singleton                → Introduce Static Setter (372)
+│  ├─ grouped arrays/globals            → Encapsulate Global References (339)
+│  └─ utility static methods            → Introduce Instance Delegator (369)
+├─ The library class is sealed           → Adapt Parameter (326)
+└─ No object seam available (C, C++)
+   ├─ I can redefine the definition     → Definition Completion (337)
+   ├─ I can replace the library         → Link Substitution (377)
+   ├─ I have function pointers          → Replace Function with Function Pointer (396)
+   ├─ the language has generics         → Template Redefinition (408)
+   └─ the language is interpreted       → Text Redefinition (412)
 ```
 
-## 3. Groupe A — Les paramètres
+## 3. Group A — Parameters
 
 ### `Adapt Parameter` (p. 326)
 
-**Problème** : le paramètre est d'un type bas niveau ou d'une API tierce, et `Extract Interface` est impossible (on ne peut pas extraire une interface d'une interface standard comme `HttpServletRequest`) ou contre-productif.
+**Problem**: the parameter is of a low-level type or a third-party API, and `Extract Interface` is impossible (you cannot extract an interface from a standard interface like `HttpServletRequest`) or counterproductive.
 
-**Mécanique** : créer une interface étroite qui exprime **le besoin du code**, pas l'API. `populate(HttpServletRequest)` devient `populate(ParameterSource)` avec `getParameterForName` qui retourne **un** `String` au lieu d'un tableau (p. 327). Un adaptateur de production enveloppe l'API (`ServletParameterSource`), un fake de test l'implémente.
+**Mechanism**: create a narrow interface that expresses **the code's need**, not the API. `populate(HttpServletRequest)` becomes `populate(ParameterSource)` with `getParameterForName` returning **one** `String` instead of an array (p. 327). A production adapter wraps the API (`ServletParameterSource`), a test fake implements it.
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le type du paramètre (on passe l'interface) |
-| **Avantage** | coupe la dépendance à l'API **et** améliore la communication : « interfaces that communicate responsibilities rather than implementation details » (p. 327) |
-| **Risque** | **ne préserve pas les signatures** ; si l'interface simplifiée s'éloigne trop de l'originale, bugs subtils (p. 328) |
-| **Quand** | paramètre scellé, API à 23 méthodes, dépendance à une technologie |
+| **Enabling point** | the parameter's type (you pass the interface) |
+| **Advantage** | cuts the dependency on the API **and** improves communication: "interfaces that communicate responsibilities rather than implementation details" (p. 327) |
+| **Risk** | **does not preserve signatures**; if the simplified interface drifts too far from the original, subtle bugs (p. 328) |
+| **When** | sealed parameter, API with 23 methods, dependency on a technology |
 
 ### `Primitivize Parameter` (p. 385)
 
-**Problème** : les classes du domaine ont des dépendances transitives monstrueuses ; instancier un `Sequence` « suck the world into our test harness ».
+**Problem**: domain classes have monstrous transitive dependencies; instantiating a `Sequence` would "suck the world into our test harness".
 
-**Mécanique** : extraire une fonction libre qui travaille sur une **représentation primitive** — ici `vector<unsigned int>` de durées — et faire déléguer la méthode d'origine :
+**Mechanism**: extract a free function that works on a **primitive representation** — here a `vector<unsigned int>` of durations — and make the original method delegate:
 
 ```cpp
 bool Sequence::hasGapFor(Sequence& pattern) const {
@@ -89,20 +89,20 @@ bool Sequence::hasGapFor(Sequence& pattern) const {
 }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | une fonction libre sur des primitives |
-| **Avantage** | on teste l'algorithme sans le domaine |
-| **Coût** | il faut écrire la conversion domaine → primitives, et la maintenir |
-| **Quand** | le calcul ne dépend que de quelques valeurs simples |
+| **Enabling point** | a free function on primitives |
+| **Advantage** | you test the algorithm without the domain |
+| **Cost** | you must write the domain → primitives conversion, and maintain it |
+| **When** | the computation depends only on a few simple values |
 
-## 4. Groupe B — La création d'objets
+## 4. Group B — Object creation
 
 ### `Parameterize Constructor` (p. 379)
 
-**Problème** : le constructeur fait `new MailReceiver()`.
+**Problem**: the constructor does `new MailReceiver()`.
 
-**Mécanique** : ajouter un constructeur qui accepte l'objet, et garder l'ancien qui délègue :
+**Mechanism**: add a constructor that accepts the object, and keep the old one delegating:
 
 ```java
 public MailChecker(int checkPeriodSeconds) {
@@ -111,48 +111,48 @@ public MailChecker(int checkPeriodSeconds) {
 public MailChecker(MailReceiver receiver, int checkPeriodSeconds) { ... }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la liste d'arguments du constructeur |
-| **Avantage** | **les clients existants ne changent pas** (p. 379) ; c'est ce qui rend la technique sûre sans tests |
-| **Coût** | les clients peuvent devenir dépendants d'un type qui n'était pas dans l'interface (p. 384) |
-| **Quand** | la dépendance est créée dans le constructeur et on contrôle la classe |
+| **Enabling point** | the constructor's argument list |
+| **Advantage** | **existing clients do not change** (p. 379); that is what makes the technique safe without tests |
+| **Cost** | clients may become dependent on a type that was not in the interface (p. 384) |
+| **When** | the dependency is created in the constructor and you control the class |
 
 ### `Parameterize Method` (p. 383)
 
-**Problème** : la création est dans une méthode ordinaire, pas dans un constructeur.
+**Problem**: creation is in an ordinary method, not in a constructor.
 
-**Mécanique** : même principe, avec une méthode de transfert qui garde l'ancienne signature :
+**Mechanism**: same principle, with a forwarding method that keeps the old signature:
 
 ```cpp
 void TestCase::run() { run(new TestResult); }
 void TestCase::run(TestResult *result) { ... }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la liste d'arguments de la méthode |
-| **Coût** | méthodes supplémentaires qui distraient (p. 126) ; nouveaux types exposés à l'interface |
-| **Alternative** | `Extract and Override Factory Method` si le nouveau type ne doit pas fuiter |
+| **Enabling point** | the method's argument list |
+| **Cost** | extra methods that distract (p. 126); new types exposed to the interface |
+| **Alternative** | `Extract and Override Factory Method` if the new type must not leak |
 
 ### `Extract and Override Factory Method` (p. 350)
 
-**Problème** : la création est dans le constructeur, et on ne veut pas changer la signature publique.
+**Problem**: creation is in the constructor, and you do not want to change the public signature.
 
-**Mécanique** : extraire la création dans une méthode `protected` (`makeTransactionManager()`), puis sous-classer pour la redéfinir (p. 351).
+**Mechanism**: extract the creation into a `protected` method (`makeTransactionManager()`), then subclass to override it (p. 351).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe de test |
-| **Avantage** | ne change pas l'interface publique |
-| **Limite** | **impossible en C++** : un constructeur de base ne peut pas appeler une fonction virtuelle de la classe dérivée (p. 350) |
-| **Alternative C++** | `Extract and Override Getter` ou `Supersede Instance Variable` |
+| **Enabling point** | the test subclass |
+| **Advantage** | does not change the public interface |
+| **Limit** | **impossible in C++**: a base constructor cannot call a virtual function of the derived class (p. 350) |
+| **C++ alternative** | `Extract and Override Getter` or `Supersede Instance Variable` |
 
 ### `Extract and Override Getter` (p. 352)
 
-**Problème** : même chose, en C++, ou l'objet n'est créé qu'à la demande.
+**Problem**: same thing, in C++, or the object is created only on demand.
 
-**Mécanique** : introduire un **getter paresseux** qui crée l'objet au premier appel, remplacer tous les usages du champ par le getter, puis sous-classer pour retourner un fake (p. 353) :
+**Mechanism**: introduce a **lazy getter** that creates the object on first call, replace all uses of the field with the getter, then subclass to return a fake (p. 353):
 
 ```cpp
 TransactionManager *getTransactionManager() const {
@@ -161,73 +161,73 @@ TransactionManager *getTransactionManager() const {
 }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe qui redéfinit le getter |
-| **Risque** | un usage du champ **avant** initialisation ; d'où la règle : tout le code doit passer par le getter (p. 354) |
-| **Quand** | C++, création dans le constructeur, pas de travail après la création |
+| **Enabling point** | the subclass that overrides the getter |
+| **Risk** | a use of the field **before** initialization; hence the rule: all code must go through the getter (p. 354) |
+| **When** | C++, creation in the constructor, no work after creation |
 
 ### `Supersede Instance Variable` (p. 404)
 
-**Problème** : le constructeur construit plusieurs objets et fait un travail qu'on veut observer.
+**Problem**: the constructor builds several objects and does work that we want to observe.
 
-**Mécanique** : ajouter un setter qui remplace l'instance après construction (p. 117).
+**Mechanism**: add a setter that replaces the instance after construction (p. 117).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'appel au setter après construction |
-| **Risque** | **élevé** : en C++ il faut `delete` l'ancien, et le destructeur peut détruire des objets passés au constructeur ; en Java/C#, les objets remplacés peuvent gérer des ressources (p. 117) |
-| **Règle** | ne **jamais** utiliser le setter en production |
-| **Quand** | dernier recours, surtout en C++ quand les autres techniques ne s'appliquent pas |
+| **Enabling point** | the call to the setter after construction |
+| **Risk** | **high**: in C++ you must `delete` the old one, and the destructor may destroy objects passed to the constructor; in Java/C#, the replaced objects may hold resources (p. 117) |
+| **Rule** | **never** use the setter in production |
+| **When** | last resort, especially in C++ when the other techniques do not apply |
 
-## 5. Groupe C — Les méthodes et les classes
+## 5. Group C — Methods and classes
 
 ### `Extract Interface` (p. 362)
 
-**Problème** : une dépendance sur une classe concrète qu'on contrôle.
+**Problem**: a dependency on a concrete class you control.
 
-**Mécanique** : créer une interface avec les méthodes utilisées dans ce contexte, la faire implémenter par la classe, passer l'interface. Trois façons : outil automatique, extraction incrémentale, copier-coller des déclarations (p. 362).
+**Mechanism**: create an interface with the methods used in that context, have the class implement it, pass the interface. Three ways: automatic tool, incremental extraction, copy-pasting declarations (p. 362).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le type déclaré (interface au lieu de classe) |
-| **Avantage** | **l'une des plus sûres** : « If you get a step wrong, the compiler tells you immediately » (p. 362) |
-| **Coût** | une interface de plus ; le rapport un-pour-un encombre le design (p. 134) |
-| **Quand** | par défaut, quand la classe est sous contrôle |
+| **Enabling point** | the declared type (interface instead of class) |
+| **Advantage** | **one of the safest**: "If you get a step wrong, the compiler tells you immediately" (p. 362) |
+| **Cost** | one more interface; the one-to-one ratio clutters the design (p. 134) |
+| **When** | by default, when the class is under control |
 
 ### `Extract Implementer` (p. 356)
 
-**Problème** : on veut une interface, mais **le nom parfait est déjà celui de la classe**.
+**Problem**: you want an interface, but **the perfect name is already the class's name**.
 
-**Mécanique** : copier la classe en `ProductionModelNode`, vider la classe d'origine de ses données et méthodes concrètes, rendre ses méthodes publiques **pures virtuelles** (p. 356-357). La classe d'origine devient l'interface ; l'implémenteur porte le nom de production.
+**Mechanism**: copy the class as `ProductionModelNode`, empty the original class of its data and concrete methods, make its methods **pure virtual** (p. 356-357). The original class becomes the interface; the implementer carries the production name.
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le type déclaré |
-| **Avantage** | garde le bon nom pour l'interface, sans préfixe `I` artificiel (p. 356) |
-| **Coût** | deux déclarations à maintenir ; en C++, destructeur virtuel pur à définir |
-| **Quand** | pas d'outil de refactoring, et le nom de classe est le bon nom d'interface |
+| **Enabling point** | the declared type |
+| **Advantage** | keeps the right name for the interface, without an artificial `I` prefix (p. 356) |
+| **Cost** | two declarations to maintain; in C++, a pure virtual destructor to define |
+| **When** | no refactoring tool, and the class name is the right interface name |
 
 ### `Subclass and Override Method` (p. 401)
 
-**Problème** : un appel précis a un effet de bord, ou la méthode est privée.
+**Problem**: a specific call has a side effect, or the method is private.
 
-**Mécanique** : rendre la méthode `protected` (ou publique), puis la redéfinir dans une sous-classe de test (p. 401).
+**Mechanism**: make the method `protected` (or public), then override it in a test subclass (p. 401).
 
-> « Subclass and Override Method is a core technique for breaking dependencies in object-oriented programs. In fact, many of the other dependency-breaking techniques in this chapter are variations on it. » (p. 401)
+> "Subclass and Override Method is a core technique for breaking dependencies in object-oriented programs. In fact, many of the other dependency-breaking techniques in this chapter are variations on it." (p. 401)
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe instanciée dans le test |
-| **Avantage** | modification minimale : changer une visibilité (p. 402) |
-| **Limite** | dépend du **découpage** de la classe : si l'effet de bord est mêlé à la logique, il faut d'abord extraire (p. 136) |
-| **Quand** | la dépendance est isolée dans une méthode identifiable |
+| **Enabling point** | the subclass instantiated in the test |
+| **Advantage** | minimal modification: change a visibility (p. 402) |
+| **Limit** | depends on the class's **slicing**: if the side effect is mixed with the logic, you must extract first (p. 136) |
+| **When** | the dependency is isolated in an identifiable method |
 
 ### `Extract and Override Call` (p. 348)
 
-**Problème** : **un seul** appel de méthode ou de fonction statique gêne.
+**Problem**: **a single** method or static function call gets in the way.
 
-**Mécanique** : extraire l'appel dans une méthode `protected` locale, puis la redéfinir (p. 348) :
+**Mechanism**: extract the call into a local `protected` method, then override it (p. 348):
 
 ```java
 protected List formStyles(StyleTemplate template, int id) {
@@ -235,126 +235,126 @@ protected List formStyles(StyleTemplate template, int id) {
 }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe qui redéfinit la méthode extraite |
-| **Avantage** | « very useful » ; idéal pour un appel statique isolé (p. 349) |
-| **Quand ne pas** | s'il y a **beaucoup** d'appels au même global → `Replace Global Reference with Getter` (p. 349) |
+| **Enabling point** | the subclass that overrides the extracted method |
+| **Advantage** | "very useful"; ideal for an isolated static call (p. 349) |
+| **When not to** | if there are **many** calls to the same global → `Replace Global Reference with Getter` (p. 349) |
 
 ### `Expose Static Method` (p. 345)
 
-**Problème** : la classe est impossible à instancier, mais la méthode **n'utilise ni données ni méthodes d'instance**.
+**Problem**: the class is impossible to instantiate, but the method **uses neither instance data nor instance methods**.
 
-**Mécanique** : rendre la méthode `public static` (p. 345).
+**Mechanism**: make the method `public static` (p. 345).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'appel statique depuis le test |
-| **Avantage** | aucun objet à construire |
-| **Argument de légitimité** | « the static area of a class isn't really part of the class » (p. 346) ; une méthode statique prouve qu'elle ne touche pas aux données privées |
-| **Quand** | méthode courte, sans état |
+| **Enabling point** | the static call from the test |
+| **Advantage** | no object to construct |
+| **Legitimacy argument** | "the static area of a class isn't really part of the class" (p. 346); a static method proves that it does not touch private data |
+| **When** | short, stateless method |
 
 ### `Break Out Method Object` (p. 330)
 
-**Problème** : méthode longue, qui **utilise** l'instance, dans une classe impossible à instancier.
+**Problem**: long method that **uses** the instance, in a class impossible to instantiate.
 
-**Mécanique** : déplacer la méthode dans une nouvelle classe « method object ». Le constructeur prend une référence à l'original **et** les arguments de la méthode, en `Preserve Signatures` (p. 331). Les variables locales deviennent des champs. Puis on compile et on corrige les erreurs une à une.
+**Mechanism**: move the method into a new "method object" class. The constructor takes a reference to the original **and** the method's arguments, in `Preserve Signatures` (p. 331). Local variables become fields. Then you compile and fix errors one by one.
 
-Sept étapes (p. 335-336) : créer la classe, le constructeur, les champs, une méthode d'exécution vide, copier le corps, `Lean on the Compiler`, puis remplacer le corps de la méthode d'origine par la création de l'objet.
+Seven steps (p. 335-336): create the class, the constructor, the fields, an empty execution method, copy the body, `Lean on the Compiler`, then replace the body of the original method with the creation of the object.
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la nouvelle classe, instanciable |
-| **Coût** | des détails privés deviennent publics ; structure « odd » au départ (p. 334) |
-| **Quand** | méthode longue, dépendante de l'instance, classe non instanciable |
+| **Enabling point** | the new class, instantiable |
+| **Cost** | private details become public; "odd" structure at first (p. 334) |
+| **When** | long method, dependent on the instance, non-instantiable class |
 
 ### `Pull Up Feature` (p. 388)
 
-**Problème** : un **cluster** de méthodes est indépendant des mauvaises dépendances de la classe.
+**Problem**: a **cluster** of methods is independent of the class's bad dependencies.
 
-**Mécanique** : remonter le cluster dans une superclasse abstraite ; les dépendances gênantes restent dans la classe fille (p. 389).
+**Mechanism**: pull the cluster up into an abstract superclass; the irritating dependencies stay in the subclass (p. 389).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe de test de la superclasse |
-| **Avantage** | pas besoin de casser chaque dépendance |
-| **Coût** | une classe abstraite de plus ; les champs protégés remontent |
-| **Quand** | les méthodes à tester n'utilisent **aucune** dépendance gênante |
+| **Enabling point** | the test subclass of the superclass |
+| **Advantage** | no need to break each dependency |
+| **Cost** | one more abstract class; protected fields are pulled up |
+| **When** | the methods to test use **no** irritating dependency |
 
 ### `Push Down Dependency` (p. 392)
 
-**Problème** : les dépendances gênantes sont **dispersées** dans la classe, pas isolées dans un appel.
+**Problem**: the irritating dependencies are **scattered** throughout the class, not isolated in a call.
 
-**Mécanique** : rendre la classe **abstraite**, pousser les dépendances dans une sous-classe de production, et sous-classer l'abstraite pour les tests (p. 392).
+**Mechanism**: make the class **abstract**, push the dependencies into a production subclass, and subclass the abstract class for tests (p. 392).
 
 ```cpp
 class OffMarketTradeValidator : public TradeValidator {
 protected:
-    virtual void showMessage() = 0;   // poussé en bas
+    virtual void showMessage() = 0;   // pushed down
     ...
 };
 class WindowsOffMarketTradeValidator : public OffMarketTradeValidator { ... };
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe de test de la classe abstraite |
-| **Avantage** | sépare l'UI/le matériel du domaine |
-| **Coût** | une classe abstraite et une classe de production ; le nom de la classe change de rôle |
-| **Quand** | dépendances omniprésentes, `Subclass and Override Method` insuffisant |
+| **Enabling point** | the test subclass of the abstract class |
+| **Advantage** | separates UI/hardware from the domain |
+| **Cost** | an abstract class and a production class; the class name changes role |
+| **When** | pervasive dependencies, `Subclass and Override Method` insufficient |
 
-## 6. Groupe D — Statiques, globals, singletons
+## 6. Group D — Statics, globals, singletons
 
 ### `Encapsulate Global References` (p. 339)
 
-**Problème** : des globals (ici deux tableaux de frames) sont utilisés par plusieurs classes et ne peuvent pas devenir des champs d'une seule.
+**Problem**: globals (here two frame arrays) are used by several classes and cannot become fields of a single one.
 
-**Mécanique** : créer une classe « intelligente » qui contient les globals, puis y déplacer les méthodes qui les manipulent (p. 339-340).
+**Mechanism**: create a "smart" class that contains the globals, then move the methods that manipulate them into it (p. 339-340).
 
-> « If several globals are always used or are modified near each other, they belong in the same class. » (p. 339)
+> "If several globals are always used or are modified near each other, they belong in the same class." (p. 339)
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'instance de la nouvelle classe |
-| **Avantage** | nomme un concept et prépare le déplacement des méthodes |
-| **Coût** | refactoring plus large que les autres ; il faut trouver le bon nom |
-| **Quand** | plusieurs globals vont ensemble |
+| **Enabling point** | the instance of the new class |
+| **Advantage** | names a concept and prepares for moving methods |
+| **Cost** | larger refactoring than the others; you must find the right name |
+| **When** | several globals go together |
 
 ### `Replace Global Reference with Getter` (p. 399)
 
-**Problème** : **beaucoup** d'appels au même global ou à la même méthode statique.
+**Problem**: **many** calls to the same global or the same static method.
 
-**Mécanique** : introduire un getter `protected` qui retourne le global, remplacer **tous** les accès par le getter, puis sous-classer pour retourner un fake (p. 399-400) :
+**Mechanism**: introduce a `protected` getter that returns the global, replace **all** accesses with the getter, then subclass to return a fake (p. 399-400):
 
 ```java
 protected Inventory getInventory() { return Inventory.getInventory(); }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la sous-classe qui redéfinit le getter |
-| **Avantage** | un seul point à override pour de nombreux appels |
-| **Coût** | il faut remplacer **chaque** accès ; oubli = dépendance résiduelle |
-| **Quand** | plusieurs appels au même global (sinon `Extract and Override Call`) |
+| **Enabling point** | the subclass that overrides the getter |
+| **Advantage** | a single point to override for many calls |
+| **Cost** | you must replace **every** access; an omission = residual dependency |
+| **When** | several calls to the same global (otherwise `Extract and Override Call`) |
 
 ### `Introduce Static Setter` (p. 372)
 
-**Problème** : un singleton bloque l'isolation des tests.
+**Problem**: a singleton prevents test isolation.
 
-**Mécanique** : ajouter un setter statique qui remplace l'instance (`setTestingInstance`), ou un `resetForTesting()` (p. 121-122). Si besoin, rendre le constructeur `protected` et sous-classer (p. 124), ou extraire une interface du singleton (p. 125).
+**Mechanism**: add a static setter that replaces the instance (`setTestingInstance`), or a `resetForTesting()` (p. 121-122). If needed, make the constructor `protected` and subclass (p. 124), or extract an interface from the singleton (p. 125).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'appel au setter dans `setUp` |
-| **Avantage** | débloque les dépendances globales étendues |
-| **Limite** | « it doesn't do much to get past the global dependencies » (p. 126) : on rend testable, on ne corrige pas le design |
-| **Quand** | singleton, plusieurs classes dépendantes |
+| **Enabling point** | the call to the setter in `setUp` |
+| **Advantage** | unblocks extended global dependencies |
+| **Limit** | "it doesn't do much to get past the global dependencies" (p. 126): you make it testable, you do not fix the design |
+| **When** | singleton, several dependent classes |
 
 ### `Introduce Instance Delegator` (p. 369)
 
-**Problème** : une classe **utilitaire** ne contient que des méthodes statiques (« static cling »), et on ne peut pas substituer un comportement.
+**Problem**: a **utility** class contains only static methods ("static cling"), and you cannot substitute a behavior.
 
-**Mécanique** : ajouter une méthode d'instance qui délègue à la méthode statique, puis remplacer les appels statiques par des appels sur une instance passée (p. 369-370) :
+**Mechanism**: add an instance method that delegates to the static method, then replace static calls with calls on a passed instance (p. 369-370):
 
 ```java
 public void updateBalance(int userID, Money amount) {
@@ -362,80 +362,80 @@ public void updateBalance(int userID, Money amount) {
 }
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'instance de la classe utilitaire |
-| **Avantage** | ouvre un seam objet là où il n'y en avait pas |
-| **Coût** | il faut pouvoir créer et passer l'instance (p. 370) |
-| **Quand** | classe de méthodes statiques, comportement à substituer |
+| **Enabling point** | the instance of the utility class |
+| **Advantage** | opens an object seam where there was none |
+| **Cost** | you must be able to create and pass the instance (p. 370) |
+| **When** | class of static methods, behavior to substitute |
 
-## 7. Groupe E — Langages et build
+## 7. Group E — Languages and build
 
 ### `Definition Completion` (p. 337)
 
-**Problème** : en C/C++, la déclaration est séparée de la définition ; une méthode déclarée dans l'en-tête tire ses dépendances.
+**Problem**: in C/C++, declaration is separate from definition; a method declared in the header pulls its dependencies.
 
-**Mécanique** : inclure l'en-tête dans le fichier de test et fournir **une définition de remplacement** pour les méthodes gênantes (p. 337) :
+**Mechanism**: include the header in the test file and provide **a replacement definition** for the irritating methods (p. 337):
 
 ```cpp
 void CLateBindingDispatchDriver::BindName(int id, OLECHAR FAR *name) {}
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le fichier de test qui complète la définition |
-| **Coût** | **build séparé obligatoire** (conflit à l'édition de liens), deux jeux de définitions à maintenir, débogueur à configurer (p. 338) |
-| **Quand** | C/C++, classe énorme, dépendances sévères ; « I don't recommend using Definition Completion » en général (p. 338) |
+| **Enabling point** | the test file that completes the definition |
+| **Cost** | **mandatory separate build** (link conflict), two sets of definitions to maintain, debugger to configure (p. 338) |
+| **When** | C/C++, huge class, severe dependencies; "I don't recommend using Definition Completion" in general (p. 338) |
 
 ### `Link Substitution` (p. 377)
 
-**Problème** : en procédural (C), on ne peut pas substituer une fonction par une autre.
+**Problem**: in procedural code (C), you cannot substitute one function for another.
 
-**Mécanique** : créer une bibliothèque de doublures avec les mêmes signatures, et lier celle-ci en test (p. 377). Les doublures peuvent enregistrer leurs arguments pour le sensing.
+**Mechanism**: create a library of doubles with the same signatures, and link it in test (p. 377). The doubles can record their arguments for sensing.
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le script de build / l'édition de liens |
-| **Avantage** | remplace une bibliothèque entière, y compris tierce |
-| **Coût** | seam peu visible ; build de test à maintenir ; stubs à faire plausibles (p. 40) |
-| **Quand** | C, dépendance de bibliothèque omniprésente |
+| **Enabling point** | the build script / link step |
+| **Advantage** | replaces an entire library, including a third-party one |
+| **Cost** | barely visible seam; test build to maintain; stubs must be plausible (p. 40) |
+| **When** | C, pervasive library dependency |
 
 ### `Replace Function with Function Pointer` (p. 396)
 
-**Problème** : en C, on veut substituer une fonction sans changer le build.
+**Problem**: in C, you want to substitute a function without changing the build.
 
-**Mécanique** : remplacer l'appel direct par un appel à travers un pointeur de fonction, et initialiser le pointeur différemment en test (p. 396).
+**Mechanism**: replace the direct call with a call through a function pointer, and initialize the pointer differently in test (p. 396).
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | l'initialisation du pointeur de fonction |
-| **Avantage** | pas de changement de build ; permet aussi de varier l'implémentation en production |
-| **Coût** | les pointeurs de fonction sont considérés comme risqués par certaines équipes (p. 396) |
-| **Quand** | C, quelques fonctions à substituer |
+| **Enabling point** | the function pointer initialization |
+| **Advantage** | no build change; also makes it possible to vary the implementation in production |
+| **Cost** | function pointers are considered risky by some teams (p. 396) |
+| **When** | C, a few functions to substitute |
 
 ### `Template Redefinition` (p. 408)
 
-**Problème** : en C++, une classe utilise un type concret (`CSocket`) qu'on ne peut pas instancier en test.
+**Problem**: in C++, a class uses a concrete type (`CSocket`) that cannot be instantiated in test.
 
-**Mécanique** : transformer la classe en template sur ce type, puis instancier avec un fake dans le test ; un `typedef` garde l'ancien nom (p. 408-409) :
+**Mechanism**: turn the class into a template over that type, then instantiate with a fake in the test; a `typedef` keeps the old name (p. 408-409):
 
 ```cpp
 template<typename SOCKET> class AsyncReceptionPortImpl { ... };
 typedef AsyncReceptionPortImpl<CSocket> AsyncReceptionPort;
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | le paramètre de type du template |
-| **Avantage** | le `typedef` évite de changer toutes les références |
-| **Coût** | la classe devient un template ; compilation plus lourde |
-| **Quand** | C++ avec génériques, dépendance sur un type concret |
+| **Enabling point** | the template's type parameter |
+| **Advantage** | the `typedef` avoids changing all references |
+| **Cost** | the class becomes a template; heavier compilation |
+| **When** | C++ with generics, dependency on a concrete type |
 
 ### `Text Redefinition` (p. 412)
 
-**Problème** : dans un langage interprété, une méthode a un effet de bord.
+**Problem**: in an interpreted language, a method has a side effect.
 
-**Mécanique** : rouvrir la classe dans le fichier de test et redéfinir la méthode (p. 412) :
+**Mechanism**: reopen the class in the test file and redefine the method (p. 412):
 
 ```ruby
 class Account
@@ -444,63 +444,63 @@ class Account
 end
 ```
 
-| Élément | Valeur |
+| Element | Value |
 |---|---|
-| **Enabling point** | la redéfinition dans le fichier de test |
-| **Risque** | la redéfinition **persiste jusqu'à la fin du programme** ; un test peut hériter de la redéfinition d'un autre (p. 413) |
-| **Quand** | Ruby ou langage interprété ; en C/C++, c'est le seam de prétraitement (p. 413) |
+| **Enabling point** | the redefinition in the test file |
+| **Risk** | the redefinition **persists until the end of the program**; one test can inherit another's redefinition (p. 413) |
+| **When** | Ruby or interpreted language; in C/C++, this is the preprocessing seam (p. 413) |
 
-## 8. Tableau récapitulatif des 24 techniques
+## 8. Summary table of the 24 techniques
 
-| # | Technique | Page | Enabling point | Risque principal |
+| # | Technique | Page | Enabling point | Main risk |
 |---|---|---|---|---|
-| 1 | `Adapt Parameter` | 326 | type du paramètre | ne préserve pas les signatures |
-| 2 | `Break Out Method Object` | 330 | nouvelle classe | expose des détails privés |
-| 3 | `Definition Completion` | 337 | fichier de test | build séparé, définitions dupliquées |
-| 4 | `Encapsulate Global References` | 339 | instance de la classe | refactoring large, nom à trouver |
-| 5 | `Expose Static Method` | 345 | appel statique | change la visibilité publique |
-| 6 | `Extract and Override Call` | 348 | sous-classe | un seul appel à la fois |
-| 7 | `Extract and Override Factory Method` | 350 | sous-classe | impossible en C++ |
-| 8 | `Extract and Override Getter` | 352 | sous-classe | usage avant initialisation |
-| 9 | `Extract Implementer` | 356 | type déclaré | deux déclarations à maintenir |
-| 10 | `Extract Interface` | 362 | type déclaré | une interface de plus |
-| 11 | `Introduce Instance Delegator` | 369 | instance utilitaire | il faut pouvoir la créer |
-| 12 | `Introduce Static Setter` | 372 | setter dans `setUp` | ne corrige pas le design |
-| 13 | `Link Substitution` | 377 | build / link | seam invisible |
-| 14 | `Parameterize Constructor` | 379 | arguments du constructeur | expose de nouveaux types |
-| 15 | `Parameterize Method` | 383 | arguments de la méthode | méthodes en trop |
-| 16 | `Primitivize Parameter` | 385 | fonction libre | conversion à maintenir |
-| 17 | `Pull Up Feature` | 388 | sous-classe de l'abstraite | classe abstraite de plus |
-| 18 | `Push Down Dependency` | 392 | sous-classe de l'abstraite | deux classes, rôle renommé |
-| 19 | `Replace Function with Function Pointer` | 396 | init du pointeur | pointeurs jugés risqués |
-| 20 | `Replace Global Reference with Getter` | 399 | sous-classe | chaque accès à remplacer |
-| 21 | `Subclass and Override Method` | 401 | sous-classe | dépend du découpage |
-| 22 | `Supersede Instance Variable` | 404 | setter après construction | gestion des ressources |
-| 23 | `Template Redefinition` | 408 | paramètre de type | compilation plus lourde |
-| 24 | `Text Redefinition` | 412 | redéfinition dans le test | persiste jusqu'à la fin |
+| 1 | `Adapt Parameter` | 326 | parameter type | does not preserve signatures |
+| 2 | `Break Out Method Object` | 330 | new class | exposes private details |
+| 3 | `Definition Completion` | 337 | test file | separate build, duplicated definitions |
+| 4 | `Encapsulate Global References` | 339 | class instance | large refactoring, name to find |
+| 5 | `Expose Static Method` | 345 | static call | changes public visibility |
+| 6 | `Extract and Override Call` | 348 | subclass | one call at a time |
+| 7 | `Extract and Override Factory Method` | 350 | subclass | impossible in C++ |
+| 8 | `Extract and Override Getter` | 352 | subclass | use before initialization |
+| 9 | `Extract Implementer` | 356 | declared type | two declarations to maintain |
+| 10 | `Extract Interface` | 362 | declared type | one more interface |
+| 11 | `Introduce Instance Delegator` | 369 | utility instance | must be able to create it |
+| 12 | `Introduce Static Setter` | 372 | setter in `setUp` | does not fix the design |
+| 13 | `Link Substitution` | 377 | build / link | invisible seam |
+| 14 | `Parameterize Constructor` | 379 | constructor arguments | exposes new types |
+| 15 | `Parameterize Method` | 383 | method arguments | extra methods |
+| 16 | `Primitivize Parameter` | 385 | free function | conversion to maintain |
+| 17 | `Pull Up Feature` | 388 | subclass of the abstract class | one more abstract class |
+| 18 | `Push Down Dependency` | 392 | subclass of the abstract class | two classes, renamed role |
+| 19 | `Replace Function with Function Pointer` | 396 | pointer init | pointers considered risky |
+| 20 | `Replace Global Reference with Getter` | 399 | subclass | every access to replace |
+| 21 | `Subclass and Override Method` | 401 | subclass | depends on slicing |
+| 22 | `Supersede Instance Variable` | 404 | setter after construction | resource management |
+| 23 | `Template Redefinition` | 408 | type parameter | heavier compilation |
+| 24 | `Text Redefinition` | 412 | redefinition in the test | persists until the end |
 
-## 9. Ce que le catalogue interdit
+## 9. What the catalog forbids
 
-| Erreur | Pourquoi elle est refusée | Page |
+| Mistake | Why it is rejected | Page |
 |---|---|---|
-| « Je choisis la technique qui donne le plus beau design » | Le catalogue sert à tester, pas à embellir ; le design vient après | 325 |
-| « Ces refactorings sont sûrs puisqu'ils préservent le comportement » | Faits **sans tests** : « not completely safe » | 325 |
-| « J'utilise `Adapt Parameter` comme les autres » | Il ne préserve pas les signatures ; risque de bug subtil | 328 |
-| « `Supersede Instance Variable` est pratique, je l'utilise partout » | Fuites de ressources, destructeurs ; l'auteur l'évite | 117 |
-| « `Lean on the Compiler` a trouvé tous les usages » | Faux avec l'héritage : une méthode homonyme masque l'oubli | 316 |
-| « `Definition Completion` est plus simple qu'une interface » | Build séparé + définitions dupliquées à maintenir | 338 |
-| « Je redéfinis la méthode en Ruby et j'oublie » | La redéfinition persiste pour tout le programme | 413 |
-| « J'applique `Extract Interface` à chaque classe de la hiérarchie » | Rapport un-pour-un, design encombré | 134 |
+| "I choose the technique that gives the most beautiful design" | The catalog serves testing, not beautifying; design comes later | 325 |
+| "These refactorings are safe since they preserve behavior" | Done **without tests**: "not completely safe" | 325 |
+| "I use `Adapt Parameter` like the others" | It does not preserve signatures; risk of subtle bug | 328 |
+| "`Supersede Instance Variable` is convenient, I use it everywhere" | Resource leaks, destructors; the author avoids it | 117 |
+| "`Lean on the Compiler` found all uses" | False with inheritance: a same-named method masks the omission | 316 |
+| "`Definition Completion` is simpler than an interface" | Separate build + duplicated definitions to maintain | 338 |
+| "I redefine the method in Ruby and forget about it" | The redefinition persists for the whole program | 413 |
+| "I apply `Extract Interface` to every class in the hierarchy" | One-to-one ratio, cluttered design | 134 |
 
-## 10. Signaux d'alerte
+## 10. Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| On cherche la « bonne » technique avant d'avoir écrit le test | Essayer d'abord ; le compilateur révèle l'obstacle | 107 |
-| La technique choisie change une signature | Vérifier qu'elle n'est pas `Adapt Parameter`, ou accompagner d'un binôme | 328 |
-| Un setter de test est appelé en production | `Supersede`/`Static Setter` sont des techniques de test | 117, 123 |
-| Le build de test exige un exécutable séparé | `Definition Completion`/`Link Substitution` : coût de maintenance assumé | 338, 377 |
-| Un test dépend d'une redéfinition globale | `Text Redefinition` fuit entre les tests | 413 |
-| On empile les interfaces une-pour-une | Signe qu'on aurait dû utiliser `Adapt Parameter` ou `Subclass and Override` | 134 |
-| La classe devient abstraite juste pour tester | `Push Down Dependency` : vérifier que la séparation UI/domaine a du sens | 392 |
-| Un `protected` apparaît uniquement pour le test | Acceptable, mais c'est une dette à rembourser après les tests | 140, 402 |
+| You look for the "right" technique before writing the test | Try first; the compiler reveals the obstacle | 107 |
+| The chosen technique changes a signature | Check that it is not `Adapt Parameter`, or pair up | 328 |
+| A test setter is called in production | `Supersede`/`Static Setter` are test techniques | 117, 123 |
+| The test build requires a separate executable | `Definition Completion`/`Link Substitution`: accepted maintenance cost | 338, 377 |
+| A test depends on a global redefinition | `Text Redefinition` leaks between tests | 413 |
+| Interfaces pile up one by one | A sign that `Adapt Parameter` or `Subclass and Override` should have been used | 134 |
+| The class becomes abstract just for testing | `Push Down Dependency`: check that the UI/domain separation makes sense | 392 |
+| A `protected` appears only for the test | Acceptable, but it is a debt to repay after the tests | 140, 402 |

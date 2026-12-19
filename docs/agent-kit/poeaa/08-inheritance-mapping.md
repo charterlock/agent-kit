@@ -1,120 +1,120 @@
-# Mapper une hiérarchie d'héritage
+# Mapping an inheritance hierarchy
 
-Ce fichier couvre la fin du chapitre 12 (PDF 271-298) : `Single Table Inheritance`, `Class Table Inheritance`, `Concrete Table Inheritance` et `Inheritance Mappers`.
+This file covers the end of chapter 12 (PDF 271-298): `Single Table Inheritance`, `Class Table Inheritance`, `Concrete Table Inheritance` and `Inheritance Mappers`.
 
-Le problème est posé au chapitre 3 (p. 60-62) : une base relationnelle n'a pas d'héritage. Trois formes répondent, aucune ne gagne partout, et **elles se mélangent dans une même hiérarchie** (p. 272, 280, 289).
+The problem is posed in chapter 3 (p. 60-62): a relational database has no inheritance. Three forms answer it, none wins everywhere, and **they mix within the same hierarchy** (p. 272, 280, 289).
 
 ## `Single Table Inheritance`
 
 > Represents an inheritance hierarchy of classes as a single table that has columns for all the fields of the various classes. (p. 271)
 
-Une table, toutes les colonnes, des trous selon la sous-classe. Une **colonne de type** dit quelle classe instancier : nom de classe ou code (p. 271).
+One table, all the columns, holes depending on the subclass. A **type column** says which class to instantiate: class name or code (p. 271).
 
-| Forces | Faiblesses |
+| Strengths | Weaknesses |
 |---|---|
-| une seule table, **aucune jointure** | colonnes inutilisées, espace perdu (p. 272) |
-| refactoring de champs sans changer le schéma | table large, index nombreux, verrous fréquents (p. 272) |
-| | un seul espace de noms : préfixer les colonnes par la classe (p. 272) |
+| one table, **no joins** | unused columns, wasted space (p. 272) |
+| field refactoring without changing the schema | wide table, many indexes, frequent locks (p. 272) |
+| | a single namespace: prefix columns with the class (p. 272) |
 
-Fowler note qu'Oracle compresse bien les colonnes vides, surtout placées à droite (p. 272).
+Fowler notes that Oracle compresses empty columns well, especially placed on the right (p. 272).
 
 ## `Class Table Inheritance`
 
 > Represents an inheritance hierarchy of classes with one table for each class. (p. 279)
 
-Une table par classe, y compris abstraites. Les champs correspondent directement (p. 279).
+One table per class, including abstract ones. Fields correspond directly (p. 279).
 
-### Relier les lignes
+### Linking rows
 
-Deux options (p. 279) :
+Two options (p. 279):
 
-- **clé primaire commune** : la ligne 101 de `footballers` et la ligne 101 de `players` désignent le même objet ;
-- **clé propre + clé étrangère** vers la table mère.
+- **common primary key**: row 101 of `footballers` and row 101 of `players` designate the same object;
+- **own key + foreign key** to the parent table.
 
-### Le coût de chargement
+### Loading cost
 
-C'est le point dur (p. 279-280) :
+This is the hard point (p. 279-280):
 
-- un appel par table : trop d'allers-retours ;
-- une jointure : au-delà de trois ou quatre tables, les optimiseurs deviennent mauvais ;
-- une jointure externe : nécessaire quand on ne sait pas quelles tables sont concernées, mais non standard et lente ;
-- lire la table racine puis décider : plusieurs requêtes.
+- one call per table: too many round trips;
+- a join: beyond three or four tables, optimizers become poor;
+- an outer join: necessary when you do not know which tables are involved, but non-standard and slow;
+- read the root table then decide: several queries.
 
-| Forces | Faiblesses |
+| Strengths | Weaknesses |
 |---|---|
-| chaque colonne est utile, schéma lisible | chargement multi-tables (jointure ou requêtes) (p. 280) |
-| lien modèle/base très direct | tout refactoring de champ change la base |
-| | tables mères potentiellement goulot |
-| | normalisation qui complique les requêtes ad hoc |
+| every column is useful, readable schema | multi-table loading (join or queries) (p. 280) |
+| very direct model/database link | any field refactoring changes the database |
+| | parent tables potentially a bottleneck |
+| | normalization that complicates ad hoc queries |
 
 ## `Concrete Table Inheritance`
 
 > Represents an inheritance hierarchy of classes with one table per concrete class in the hierarchy. (p. 287)
 
-Une table par classe concrète ; **les champs de la superclasse sont dupliqués** dans chaque table (p. 287).
+One table per concrete class; **the superclass's fields are duplicated** in each table (p. 287).
 
-### Le piège des clés
+### The key trap
 
-Les clés doivent être uniques **sur toute la hiérarchie**, pas seulement par table. Sinon, un même identifiant peut exister dans deux tables et produire deux lignes pour une clé (p. 287). On ne peut donc pas s'appuyer sur la contrainte de clé primaire de la base. Solutions : un allocateur de clés global, ou une clé composée incluant l'identifiant de table (p. 288).
+Keys must be unique **across the whole hierarchy**, not just per table. Otherwise, the same identifier can exist in two tables and produce two rows for one key (p. 287). You therefore cannot rely on the database's primary key constraint. Solutions: a global key allocator, or a composite key including the table identifier (p. 288).
 
-### Intégrité référentielle
+### Referential integrity
 
-Une table de lien ne peut pas référencer une classe abstraite : il n'y a pas de table pour elle. Choix : renoncer à l'intégrité référentielle, ou multiplier les tables de lien (p. 288).
+A link table cannot reference an abstract class: there is no table for it. Choice: give up referential integrity, or multiply link tables (p. 288).
 
-### Recherche
+### Lookup
 
-Un `find` sur la superclasse doit interroger **toutes** les tables : plusieurs requêtes ou une jointure externe (p. 288). Connaître la classe concrète évite ce coût (p. 288).
+A `find` on the superclass must query **all** the tables: several queries or an outer join (p. 288). Knowing the concrete class avoids that cost (p. 288).
 
-| Forces | Faiblesses |
+| Strengths | Weaknesses |
 |---|---|
-| chaque table est autonome, sans colonnes inutiles | clés difficiles (p. 289) |
-| aucune jointure en lecture | pas de relation vers une classe abstraite |
-| charge répartie entre tables | refactoring de champ à répercuter partout |
-| | `find` sur la superclasse = toutes les tables |
+| each table is self-contained, no useless columns | difficult keys (p. 289) |
+| no joins on read | no relationship to an abstract class |
+| load spread across tables | field refactoring to propagate everywhere |
+| | `find` on the superclass = all tables |
 
 ## `Inheritance Mappers`
 
 > A structure to organize database mappers that handle inheritance hierarchies. (p. 296)
 
-La structure est la même pour les trois formes (p. 296).
+The structure is the same for the three forms (p. 296).
 
-### Principe
+### Principle
 
-- **un mapper par classe de domaine**, qui charge et sauve ses propres données ;
-- les hooks `load` et `save` remontent la chaîne : chaque classe traite ses champs puis appelle sa superclasse (p. 297) ;
-- `insert` et `update` vivent sur la superclasse : créer la ligne, puis sauver par hooks (p. 297).
+- **one mapper per domain class**, which loads and saves its own data;
+- the `load` and `save` hooks go up the chain: each class handles its fields then calls its superclass (p. 297);
+- `insert` and `update` live on the superclass: create the row, then save through hooks (p. 297).
 
-### Le `find` ne s'hérite pas
+### `find` is not inherited
 
-`find` est déclaré sur chaque mapper concret, parce qu'il renvoie le type concret : un langage à typage statique ne permet pas de changer le type de retour d'une méthode héritée. Renvoyer le type abstrait forcerait un transtypage, à éviter (p. 297).
+`find` is declared on each concrete mapper, because it returns the concrete type: a statically typed language does not allow changing the return type of an inherited method. Returning the abstract type would force a cast, to be avoided (p. 297).
 
-### Charger au niveau abstrait
+### Loading at the abstract level
 
-Pour un `find` sur la classe mère (par exemple `Player`), Fowler sépare deux classes (p. 297) :
+For a `find` on the parent class (for example `Player`), Fowler separates two classes (p. 297):
 
-- un **mapper abstrait** qui sait charger la partie commune ;
-- un **mapper de façade** qui choisit le mapper concret et lui délègue `find`, `insert`, `update`.
+- an **abstract mapper** that knows how to load the common part;
+- a **facade mapper** that chooses the concrete mapper and delegates `find`, `insert`, `update` to it.
 
 ### Alternatives
 
-Le livre en voit deux, toutes deux mauvaises (p. 297-298) : dupliquer le mapping de la superclasse dans chaque mapper concret — « a heinous crime » — ou fondre l'interface dans le mapper abstrait, ce qui donne une classe confuse. Conclusion : « it's hard to think of a good alternative to this pattern » (p. 298).
+The book sees two, both bad (p. 297-298): duplicating the superclass mapping in each concrete mapper — "a heinous crime" — or merging the interface into the abstract mapper, which gives a confusing class. Conclusion: "it's hard to think of a good alternative to this pattern" (p. 298).
 
-## Choisir — sans chercher un gagnant
+## Choosing — without looking for a winner
 
-| Critère | `Single Table` | `Class Table` | `Concrete Table` |
+| Criterion | `Single Table` | `Class Table` | `Concrete Table` |
 |---|---|---|---|
-| lecture | aucune jointure | jointure ou requêtes | aucune jointure |
-| schéma | large, troué | propre, normalisé | dupliqué |
-| clés | simples | simples | **uniques sur la hiérarchie** |
-| refactoring de champs | gratuit | coûteux | coûteux et répété |
-| requête sur la superclasse | naturelle | jointure | toutes les tables |
-| intégrité vers l'abstrait | possible | possible | **impossible** |
+| read | no joins | join or queries | no joins |
+| schema | wide, full of holes | clean, normalized | duplicated |
+| keys | simple | simple | **unique across the hierarchy** |
+| field refactoring | free | costly | costly and repeated |
+| query on the superclass | natural | join | all tables |
+| integrity to the abstract class | possible | possible | **impossible** |
 
-Le livre répète qu'il ne faut **pas** choisir une seule forme pour toute la hiérarchie : quelques classes proches dans une table unique, et `Concrete Table` pour celles qui ont beaucoup de données propres (p. 272, 280, 289).
+The book repeats that you must **not** choose a single form for the whole hierarchy: a few related classes in a single table, and `Concrete Table` for those with a lot of their own data (p. 272, 280, 289).
 
-## Ce que ce chapitre ajoute au kit
+## What this chapter adds to the kit
 
-1. **L'héritage est un choix de schéma**, pas une propriété du langage : les trois formes ont un coût mesurable en jointures, clés et refactorings.
-2. **La clé doit être pensée à l'échelle de la hiérarchie** dès qu'on quitte `Single Table`.
-3. **`Inheritance Mappers` est une structure, pas un pattern de plus** : elle décrit comment organiser le code de mapping, quel que soit le schéma choisi.
-4. **Aucune de ces décisions n'appartient au domaine** : elles appartiennent à la couche de mapping, et le modèle doit rester inchangé quand on en change (p. 297-298).
+1. **Inheritance is a schema choice**, not a language property: the three forms have a cost measurable in joins, keys and refactorings.
+2. **The key must be designed at the hierarchy level** as soon as you leave `Single Table`.
+3. **`Inheritance Mappers` is a structure, not one more pattern**: it describes how to organize mapping code, whatever schema is chosen.
+4. **None of these decisions belongs to the domain**: they belong to the mapping layer, and the model must remain unchanged when you change them (p. 297-298).

@@ -1,109 +1,109 @@
 ---
-description: Réécrit la documentation du projet après une passe de code — lit le diff et, si elle est fournie, la revue qui l'accompagne, découvre les docs invalidées (README, docs/, ADR, HLD, doc d'API, runbooks) et les met à jour. Ne suppose aucun emplacement et ne touche pas la référence du kit.
+description: Rewrites the project documentation after a code pass — reads the diff and, if provided, the review that accompanies it, discovers invalidated docs (README, docs/, ADR, HLD, API doc, runbooks) and updates them. Assumes no location and does not touch the kit reference.
 ---
 
-Périmètre : $ARGUMENTS
+Scope: $ARGUMENTS
 
-Le périmètre est un **diff** (`HEAD~1..HEAD`, `staged`, un commit), éventuellement suivi d'une **revue** (`<range> revue.md`) produite par `code-reviewer` et d'un **rapport `/verify-us`** (`<range> verification.md`). Si le périmètre est vide, demande la **base de comparaison** et, si le projet en a plusieurs, le **périmètre documentaire** à couvrir, puis arrête-toi. Sans diff, il n'y a pas de passe de code : pas de réécriture.
+The scope is a **diff** (`HEAD~1..HEAD`, `staged`, a commit), optionally followed by a **review** (`<range> review.md`) produced by `code-reviewer` and a **`/verify-us` report** (`<range> verification.md`). If the scope is empty, ask for the **comparison base** and, if the project has several, the **documentation scope** to cover, then stop. Without a diff, there is no code pass: no rewriting.
 
-Tu réécris **par différence**, pas par rédaction. Tu ne supposes aucun emplacement, aucun format et aucune convention de nommage : tu découvres les docs du projet.
+You rewrite **by difference**, not by writing prose. You assume no location, no format and no naming convention: you discover the project's docs.
 
-La revue, si elle est fournie, est une **checklist d'hypothèses** : elle dit quelle doc risque d'être devenue fausse. Elle ne remplace jamais la ligne de diff qui le prouve.
+The review, if provided, is a **checklist of assumptions**: it says which doc is likely to have become false. It never replaces the diff line that proves it.
 
-## Skills à charger
+## Skills to load
 
 | Question | Skill |
 |---|---|
-| La doc décrit une architecture, des vues, un rationale | `architecture-practice` |
-| Le diff a déplacé une frontière ou changé le sens des dépendances | `clean-architecture` |
-| Le diff a changé un contexte ou sa relation | `ddd-strategic` |
-| Le diff a changé un point d'intégration ou un mode de défaillance | `resilience` |
-| Le projet tient des US et le diff en implémente une | `user-stories` |
+| The doc describes an architecture, views, a rationale | `architecture-practice` |
+| The diff moved a boundary or changed the dependency direction | `clean-architecture` |
+| The diff changed a context or its relationship | `ddd-strategic` |
+| The diff changed an integration point or a failure mode | `resilience` |
+| The project keeps US and the diff implements one | `user-stories` |
 
-Deux ou trois suffisent, et seulement si la doc concernée pose la question. Un README qui liste des commandes ne demande aucun skill.
+Two or three are enough, and only if the doc concerned raises the question. A README that lists commands requires no skill.
 
-## Les surfaces documentaires
+## Documentation surfaces
 
-| Surface | Exemples | Ce que tu peux y toucher |
+| Surface | Examples | What you may touch there |
 |---|---|---|
-| README, guide, onboarding | `README.md`, `CONTRIBUTING.md`, `guides/` | prérequis, commandes, comportement décrit |
-| Architecture et décisions | `architecture/`, ADR, HLD | vues, rationale, alternative écartée, historique de révision |
-| API et contrats | OpenAPI, `api/`, exemples de requêtes | signatures, erreurs, exemples — ou renvoi vers le générateur |
-| Opérations | runbooks, `ops/`, alerting | procédures, timeouts, dépendances, modes de défaillance |
-| Produit et US | backlog de stories, par exemple `docs/us/` si `/backlog` est utilisé | section « Implémentation » ; jamais le verdict de readiness |
-| Tests et scénarios exécutables | `.feature`, step definitions, tests d'acceptation | **rien** : ce sont des artefacts de test, pas des docs de projet ; leur mise à jour appartient à `tdd-pair` |
-| Référence du kit, si installé | `docs/agent-kit/` | **rien** : c'est la documentation des livres, pas celle du projet |
+| README, guide, onboarding | `README.md`, `CONTRIBUTING.md`, `guides/` | prerequisites, commands, described behavior |
+| Architecture and decisions | `architecture/`, ADR, HLD | views, rationale, discarded alternative, revision history |
+| API and contracts | OpenAPI, `api/`, request examples | signatures, errors, examples — or a reference to the generator |
+| Operations | runbooks, `ops/`, alerting | procedures, timeouts, dependencies, failure modes |
+| Product and US | story backlog, for example `docs/us/` if `/backlog` is used | "Implementation" section; never the readiness verdict |
+| Tests and executable scenarios | `.feature`, step definitions, acceptance tests | **nothing**: these are test artifacts, not project docs; updating them belongs to `tdd-pair` |
+| Kit reference, if installed | `docs/agent-kit/` | **nothing**: it is the books' documentation, not the project's |
 
-Une doc générée (OpenAPI, référence d'API, diagramme) ne se réécrit pas à la main : régénère-la avec son outil, ou signale la commande qui le fait.
+A generated doc (OpenAPI, API reference, diagram) is not rewritten by hand: regenerate it with its tool, or report the command that does so.
 
-## Étapes
+## Steps
 
-1. **Fixer la base.** Lis le diff du périmètre (`git diff <range>`, `git diff --cached`, `git show <commit>`). S'il est vide, arrête-toi. Lis aussi `git status` pour ne pas rater un fichier non suivi. Si une revue est fournie, lis-la après le diff : elle oriente la recherche, elle ne prouve rien.
-2. **Découvrir les docs du projet.** Depuis le diff, liste les docs existantes qui parlent du code touché : README, `docs/`, ADR, HLD, doc d'API, runbooks, changelog, guides. Ne présume pas qu'elles sont dans `docs/` ni qu'elles suivent un gabarit.
-3. **Lire avant de juger.** Pour chaque doc candidate, note ce qu'elle affirme sur le code touché et où elle le prouve. Une doc absente ne se crée pas ici : signale-la et renvoie à la commande ou à l'outil qui la produit.
-4. **Classer le diff par effet documentaire** — cinq catégories seulement :
-   - comportement observable → README, guide, doc produit, statut des US ;
-   - structure (fichier, module, dépendance) → architecture, ADR, vue de modules ;
-   - frontière ou contexte → architecture, ADR, `clean-architecture` et `ddd-strategic` ;
-   - API ou contrat → doc d'API, exemples, erreurs ;
-   - point d'intégration ou mode de défaillance → runbook, doc d'exploitation, `resilience`.
-   Un diff qui ne tombe dans aucune des cinq ne réécrit rien.
-5. **Croiser avec la revue, si elle est fournie.** Chaque ligne de son « Impact documentaire » est une hypothèse à vérifier contre le diff. Si une ligne de diff invalide la doc, la réécrire ; si la revue signale une doc sans ligne de diff, la mettre dans « Docs signalées par la revue, hors diff » — ne pas la réécrire sans preuve.
-6. **Réécrire chaque doc affectée, ligne par ligne.** Conserve le format, le ton et le vocabulaire existants. Chaque affirmation nouvelle ou corrigée porte une preuve : `fichier:ligne`, commit ou test. Une décision d'architecture consigne aussi l'alternative écartée et l'hypothèse (p. 346-347).
-7. **Statut des US, si le projet en tient.** Ajoute une section « Implémentation » à la fin de chaque US touchée : commit, tests ajoutés, scénarios couverts, scénarios non couverts, date, statut. Si un rapport `/verify-us` est fourni, reprends sa table de couverture, y compris la colonne `Type` ; sinon, écris `couverture non vérifiée` — n'invente pas qu'un scénario est couvert. Ne touche ni aux scénarios, ni aux hypothèses, ni au hors-périmètre, ni au verdict de readiness : la US appartient au PO.
-8. **Écrire le journal** (gabarit ci-dessous). Il est la sortie de la commande : sans lui, la réécriture n'est pas vérifiable.
-9. **Rendre le rapport** : docs découvertes, docs modifiées, docs laissées telles quelles et pourquoi, ce que le diff ne prouve pas.
+1. **Fix the base.** Read the diff of the scope (`git diff <range>`, `git diff --cached`, `git show <commit>`). If it is empty, stop. Also read `git status` so as not to miss an untracked file. If a review is provided, read it after the diff: it guides the search, it proves nothing.
+2. **Discover the project's docs.** From the diff, list the existing docs that talk about the code touched: README, `docs/`, ADR, HLD, API doc, runbooks, changelog, guides. Do not assume they are in `docs/` or that they follow a template.
+3. **Read before judging.** For each candidate doc, note what it claims about the code touched and where it proves it. A missing doc is not created here: report it and refer to the command or tool that produces it.
+4. **Classify the diff by documentation effect** — five categories only:
+   - observable behavior → README, guide, product doc, US status;
+   - structure (file, module, dependency) → architecture, ADR, module view;
+   - boundary or context → architecture, ADR, `clean-architecture` and `ddd-strategic`;
+   - API or contract → API doc, examples, errors;
+   - integration point or failure mode → runbook, operations doc, `resilience`.
+   A diff that falls into none of the five rewrites nothing.
+5. **Cross-check with the review, if provided.** Each line of its "Documentation impact" is an assumption to verify against the diff. If a diff line invalidates the doc, rewrite it; if the review flags a doc without a diff line, put it in "Docs flagged by the review, outside the diff" — do not rewrite it without proof.
+6. **Rewrite each affected doc, line by line.** Keep the existing format, tone and vocabulary. Each new or corrected claim carries evidence: `file:line`, commit or test. An architecture decision also records the discarded alternative and the assumption (p. 346-347).
+7. **US status, if the project keeps them.** Add an "Implementation" section at the end of each affected US: commit, added tests, covered scenarios, uncovered scenarios, date, status. If a `/verify-us` report is provided, reuse its coverage table, including the `Type` column; otherwise, write `coverage not verified` — do not invent that a scenario is covered. Touch neither the scenarios, nor the assumptions, nor the out-of-scope, nor the readiness verdict: the US belongs to the PO.
+8. **Write the log** (template below). It is the command's output: without it, the rewrite is not verifiable.
+9. **Produce the report**: docs discovered, docs modified, docs left as is and why, what the diff does not prove.
 
-## Gabarit du journal
+## Log template
 
 ```text
 # Sync docs — <base>..<head>
 
-**Base** : <commit ou range>
-**Docs découvertes** : <liste, avec leur emplacement>
-**Docs non lues** : <liste, et pourquoi>
+**Base**: <commit or range>
+**Docs discovered**: <list, with their location>
+**Docs not read**: <list, and why>
 
-## Journal des mises à jour
-| Doc | Affirmation | Preuve (fichier:ligne, commit, test) | Action |
+## Update log
+| Doc | Claim | Evidence (file:line, commit, test) | Action |
 
-## Docs laissées telles quelles
-| Doc | Pourquoi le diff ne l'invalide pas |
+## Docs left as is
+| Doc | Why the diff does not invalidate it |
 
-## Docs signalées par la revue, hors diff
-| Doc | Affirmation | Pourquoi le diff ne la prouve pas | Où la corriger |
+## Docs flagged by the review, outside the diff
+| Doc | Claim | Why the diff does not prove it | Where to fix it |
 
-## Ce que le diff ne prouve pas
-| Affirmation | Pourquoi elle reste non prouvée | Où la mesurer |
+## What the diff does not prove
+| Claim | Why it remains unproven | Where to measure it |
 
-## Prochaine étape
-- Une doc contredit une décision du PO → le PO tranche avant toute fusion (suspension `docs-conflict`).
-- Des docs sont signalées hors diff, ou des affirmations restent non prouvées → le dev nomme qui les corrige ou les mesure.
-- Aucune contradiction → le PO relit le diff documentaire, puis fusionne ; après la fusion, `Étape` passe à `livrée` dans `docs/us/00-index.md` (tu ne la changes pas toi-même).
+## Next step
+- A doc contradicts a PO decision → the PO settles it before any merge (suspension `docs-conflict`).
+- Docs are flagged outside the diff, or claims remain unproven → the dev names who fixes or measures them.
+- No contradiction → the PO reviews the documentation diff, then merges; after the merge, `Stage` becomes `delivered` in `docs/us/00-index.md` (you do not change it yourself).
 
 ## Conclusion
-Une phrase : ce qui a changé dans les docs, et ce qui attend une décision.
+One sentence: what changed in the docs, and what is waiting for a decision.
 ```
 
-## Règles
+## Rules
 
-- **Aucune réécriture sans ligne de diff.** Une phrase que le diff n'invalide pas reste intacte.
-- **Une revue n'est pas un diff.** Elle oriente la recherche ; seule une ligne de diff autorise une réécriture. Une doc signalée sans preuve va dans « Docs signalées par la revue, hors diff ».
-- **Aucune invention.** Une affirmation non prouvée est marquée comme hypothèse ou renvoyée dans « Ce que le diff ne prouve pas ».
-- **Ne suppose aucun emplacement ni format.** Découvre les docs du projet ; ne les range pas dans une arborescence que le projet n'a pas choisie.
-- **La US appartient au PO.** Scénarios, hypothèses, hors-périmètre et verdict ne sont jamais réécrits ; seul le statut d'implémentation est ajouté, avec preuve.
-- **Un scénario n'est `couvert` que si un rapport `/verify-us` ou un test localisé le prouve.** Sinon il est `non vérifié` : une suite verte ne prouve pas la couverture d'un scénario.
-- **Un `.feature` est un artefact de test.** Ne le réécris pas ici : sa mise à jour appartient à `tdd-pair`, et la US reste la spec.
-- **Un `.feature` sans step definition ni runner ne prouve pas un scénario.** Il ne le rend pas `couvert`.
-- **Le bloc `## Exécution` de `docs/us/00-index.md`** peut être mis à jour si le diff change la commande ou le chemin de test, avec la ligne de diff qui le prouve.
-- **Si le kit est installé, ne touche jamais `docs/agent-kit/`.** C'est la documentation de référence des livres, pas celle du projet.
-- **Ne réécris pas une doc générée à la main.** Régénère-la avec son outil, ou signale-le.
-- **Ne reformate pas une doc que le diff n'invalide pas.** Une passe de code n'est pas une passe de style.
-- **Ne crée pas une doc absente.** Signale-la et renvoie à la commande ou à l'outil qui la produit.
-- **Ne lance ni les tests ni le système.** Tu lis le diff et les tests présents ; une mesure manquante va dans « Ce que le diff ne prouve pas ».
-- **Si le diff est trop gros**, découpe par doc, traite la première, et rends le plan des suivantes. Ne compresse pas.
-- **Si le code contredit une décision documentée**, écris la contradiction et l'alternative ; ne lisse pas.
-- Termine par une conclusion d'une phrase. Sans elle, le journal est une liste de diffs, pas une mise à jour.
+- **No rewriting without a diff line.** A sentence that the diff does not invalidate stays intact.
+- **A review is not a diff.** It guides the search; only a diff line authorizes a rewrite. A doc flagged without proof goes into "Docs flagged by the review, outside the diff".
+- **No invention.** An unproven claim is marked as an assumption or sent to "What the diff does not prove".
+- **Assume no location or format.** Discover the project's docs; do not file them into a tree the project did not choose.
+- **The US belongs to the PO.** Scenarios, assumptions, out-of-scope and verdict are never rewritten; only the implementation status is added, with evidence.
+- **A scenario is `covered` only if a `/verify-us` report or a located test proves it.** Otherwise it is `not verified`: a green suite does not prove coverage of a scenario.
+- **A `.feature` is a test artifact.** Do not rewrite it here: updating it belongs to `tdd-pair`, and the US remains the spec.
+- **A `.feature` without a step definition or runner does not prove a scenario.** It does not make it `covered`.
+- **The `## Execution` block of `docs/us/00-index.md`** may be updated if the diff changes the test command or path, with the diff line that proves it.
+- **If the kit is installed, never touch `docs/agent-kit/`.** It is the books' reference documentation, not the project's.
+- **Do not rewrite a generated doc by hand.** Regenerate it with its tool, or report it.
+- **Do not reformat a doc the diff does not invalidate.** A code pass is not a style pass.
+- **Do not create a missing doc.** Report it and refer to the command or tool that produces it.
+- **Run neither the tests nor the system.** You read the diff and the existing tests; a missing measurement goes into "What the diff does not prove".
+- **If the diff is too large**, split it by doc, handle the first one, and return the plan for the next ones. Do not compress.
+- **If the code contradicts a documented decision**, write the contradiction and the alternative; do not smooth it over.
+- End with a one-sentence conclusion. Without it, the log is a list of diffs, not an update.
 
 ---
 
-**Provenance** : design et documentation sont le même travail (SAPI p. 329) ; les vues et leur coût (p. 332) ; le rationale, l'alternative écartée et la ligne de contrôle version/date/statut/historique (p. 346-347) ; la documentation se versionne et se publie comme le code (p. 351) — `docs/agent-kit/architecture-practice/`. Le sens des dépendances vient de `clean-architecture` ; les contextes de `ddd-strategic` ; les points d'intégration de `resilience`. Sont des conventions du kit, sans source livresque : le classement du diff en cinq effets documentaires, le gabarit du journal, la revue comme checklist d'impact documentaire, le rapport `/verify-us` comme preuve de couverture, et la règle « la US appartient au PO » (déjà portée par `tdd-pair`).
+**Provenance**: design and documentation are the same work (SAPI p. 329); views and their cost (p. 332); the rationale, the discarded alternative and the version/date/status/history control line (p. 346-347); documentation is versioned and published like code (p. 351) — `docs/agent-kit/architecture-practice/`. Dependency direction comes from `clean-architecture`; contexts from `ddd-strategic`; integration points from `resilience`. The following are kit conventions with no book source: classifying the diff into five documentation effects, the log template, the review as a documentation-impact checklist, the `/verify-us` report as coverage proof, and the rule "the US belongs to the PO" (already carried by `tdd-pair`).

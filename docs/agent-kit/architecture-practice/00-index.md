@@ -1,45 +1,45 @@
-# Software Architecture in Practice — concevoir, documenter, évaluer
+# Software Architecture in Practice — designing, documenting, evaluating
 
-**Source** : Len Bass, Paul Clements, Rick Kazman, *Software Architecture in Practice*, 4<sup>e</sup> édition, Addison-Wesley, 2021. PDF de **460 pages** ; **page imprimée = page PDF − 19**. Les pages citées sont celles de l'édition imprimée.
+**Source**: Len Bass, Paul Clements, Rick Kazman, *Software Architecture in Practice*, 4<sup>th</sup> edition, Addison-Wesley, 2021. PDF of **460 pages**; **printed page = PDF page − 19**. The cited pages are those of the printed edition.
 
-**Ce digest est une tranche.** Il couvre ce qui sert à produire et défendre un **HLD** (high-level design) :
+**This digest is a slice.** It covers what is needed to produce and defend a **HLD** (high-level design):
 
-| Fichier | Chapitres | Pages |
+| File | Chapters | Pages |
 |---|---|---|
 | `01-what-is-architecture.md` | 1 | 1-22 |
-| `02-quality-attributes-and-requirements.md` | 3 et 19 | 39-50, 277-287 |
-| `03-designing-and-evaluating.md` | 20 et 21 | 289-327 |
+| `02-quality-attributes-and-requirements.md` | 3 and 19 | 39-50, 277-287 |
+| `03-designing-and-evaluating.md` | 20 and 21 | 289-327 |
 | `04-documenting.md` | 22 | 329-354 |
 
-Les chapitres 4-14 (un attribut de qualité par chapitre), 15-18 (interfaces, virtualisation, cloud, mobile) et 23-25 (dette d'architecture, rôle de l'architecte) sont hors tranche : ils détaillent des tactiques par attribut ou traitent de l'organisation, pas de la production d'un document d'architecture.
+Chapters 4-14 (one quality attribute per chapter), 15-18 (interfaces, virtualization, cloud, mobile) and 23-25 (architecture debt, the architect's role) are outside the slice: they detail tactics per attribute or deal with organization, not with producing an architecture document.
 
-## La thèse
+## The thesis
 
 > The software architecture of a system is the set of structures needed to reason about the system. These structures comprise software elements, relations among them, and properties of both. (p. 2)
 
-Trois conséquences qui structurent tout le reste :
+Three consequences that shape everything else:
 
-1. **Une architecture n'est pas un diagramme** : c'est un ensemble de **structures**, chacune répondant à une question différente (p. 2).
-2. **Ce qui est architectural dépend du contexte** : une structure est architecturale si elle permet de raisonner sur une propriété qui compte pour une partie prenante (p. 3).
-3. **L'architecture se conçoit, s'évalue et se documente** : ce sont trois activités distinctes, avec des méthodes nommées (ADD, ATAM, documentation par vues).
+1. **An architecture is not a diagram**: it is a set of **structures**, each answering a different question (p. 2).
+2. **What is architectural depends on context**: a structure is architectural if it makes it possible to reason about a property that matters to a stakeholder (p. 3).
+3. **Architecture is designed, evaluated and documented**: these are three distinct activities, with named methods (ADD, ATAM, view-based documentation).
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucune notation imposée.** UML, SysML et les ADL sont présentés ; le choix reste au projet (p. 331-332).
-- **Aucune méthode de gestion de projet.** Le livre parle d'architecture, pas de planning.
-- **Aucun catalogue complet de styles.** Les patterns sont cités par attribut ; le catalogue de styles (layers, microservices, event-driven…) appartient à d'autres livres.
-- **Aucun code.** Les exemples sont des architectures, pas des implémentations.
+- **No imposed notation.** UML, SysML and ADLs are presented; the choice remains with the project (p. 331-332).
+- **No project management method.** The book is about architecture, not scheduling.
+- **No complete catalog of styles.** Patterns are cited per attribute; the catalog of styles (layers, microservices, event-driven…) belongs to other books.
+- **No code.** The examples are architectures, not implementations.
 
-## Articulation avec les skills existants
+## Articulation with the existing skills
 
-| Sujet | Propriétaire | Ce que cette tranche ajoute |
+| Topic | Owner | What this slice adds |
 |---|---|---|
-| Sens des dépendances, frontières de composants, Dependency Rule | `clean-architecture` | rien : elle traite de la **structure du code** ; cette tranche traite des **structures d'architecture** et de leur documentation |
-| Modèle métier, contextes, agrégats | `ddd-tactical`, `ddd-strategic` | les vues et les scénarios de qualité qui rendent ces décisions discutables |
-| Choix de style de persistance | `enterprise-persistence` | rien |
-| Comportement sous panne | `resilience` | la tactique correspond à un scénario de qualité ; le mécanisme reste chez `resilience` |
-| **Concevoir une architecture à partir d'exigences** | cette tranche | ADD, pilotes architecturaux, arbre d'utilité |
-| **Documenter un HLD** | cette tranche | vues, au-delà des vues, rationale |
-| **Évaluer une architecture** | cette tranche | ATAM, évaluation légère, risques et compromis |
+| Dependency direction, component boundaries, Dependency Rule | `clean-architecture` | nothing: it deals with the **structure of the code**; this slice deals with **architecture structures** and their documentation |
+| Domain model, contexts, aggregates | `ddd-tactical`, `ddd-strategic` | the views and quality scenarios that make these decisions debatable |
+| Persistence style choice | `enterprise-persistence` | nothing |
+| Behavior under failure | `resilience` | the tactic maps to a quality scenario; the mechanism remains with `resilience` |
+| **Designing an architecture from requirements** | this slice | ADD, architectural drivers, utility tree |
+| **Documenting a HLD** | this slice | views, beyond views, rationale |
+| **Evaluating an architecture** | this slice | ATAM, lightweight evaluation, risks and trade-offs |
 
-Le skill opérationnel correspondant est `architecture-practice`.
+The corresponding operational skill is `architecture-practice`.

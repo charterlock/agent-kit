@@ -1,241 +1,241 @@
-# Partie II — Building blocks of a model-driven design (p. 49-114)
+# Part II — Building blocks of a model-driven design (p. 49-114)
 
-Objectif de la partie : « le point principal […] porte sur le type de décisions qui maintiennent le modèle et l'implémentation alignés » (p. 49). Les erreurs ici sont mécaniques et coûteuses : un agrégat mal découpé produit des incohérences silencieuses, un value object muté produit des bugs impossibles à reproduire.
+Goal of the part: "the main point […] is what kinds of decisions keep the model and the implementation aligned" (p. 49). Mistakes here are mechanical and costly: a poorly split aggregate produces silent inconsistencies, a mutated value object produces bugs impossible to reproduce.
 
 ---
 
 ## 1. LAYERED ARCHITECTURE (p. 52)
 
-**Problème** : « l'interface, la base de données et les autres codes de support sont souvent écrits directement dans les objets métier » (p. 52). Le code du domaine devient invisible, un changement d'écran change une règle, les tests deviennent impraticables.
+**Problem**: "the interface, the database, and other support code are often written directly into business objects" (p. 52). Domain code becomes invisible, a screen change alters a rule, tests become impractical.
 
-**Règle** : un élément d'une couche ne dépend que de sa couche ou des couches **en dessous** ; la communication vers le haut passe par un mécanisme indirect (callbacks, observateurs).
+**Rule**: an element of a layer depends only on its own layer or the layers **below** it; communication upward goes through an indirect mechanism (callbacks, observers).
 
-| Couche | Responsabilité |
+| Layer | Responsibility |
 |---|---|
-| Interface | Montrer l'information, interpréter les commandes |
-| Application | Diriger les tâches ; **mince** : pas de règles métier, pas d'état métier |
-| Domaine | Concepts, règles, invariants ; cœur du logiciel |
-| Infrastructure | Technique générique : persistance, messagerie, email (aucune connaissance du domaine) |
+| Interface | Show information, interpret commands |
+| Application | Direct tasks; **thin**: no business rules, no business state |
+| Domain | Concepts, rules, invariants; core of the software |
+| Infrastructure | Generic technical concerns: persistence, messaging, email (no domain knowledge) |
 
-**Therefore (p. 53-54)** : isoler le code du modèle dans une seule couche, ne dépendant que des couches inférieures, et concentrer là tout le code lié au domaine.
+**Therefore (p. 53-54)**: isolate the model code in a single layer depending only on lower layers, and concentrate all domain-related code there.
 
-**Signaux de violation** : une entité qui connaît HTTP, un repository qui construit du JSON, une règle `if` dans un composant, des tests qui ont besoin d'une base pour vérifier une règle.
+**Violation signals**: an entity that knows HTTP, a repository that builds JSON, an `if` rule in a component, tests that need a database to check a rule.
 
-**SMART UI ANTI-PATTERN (p. 57)** — assumé comme une branche **mutuellement exclusive** : logique métier dans l'interface, base relationnelle partagée, outils 4GL. Acceptable si le projet est simple, dominé par la saisie/affichage, avec peu de règles et une équipe non formée à l'objet. « Si cette route est prise, l'essentiel de ce livre n'est pas applicable » (p. 57). Trajectoire : « la complexité vous enterre vite » (p. 58).
+**SMART UI ANTI-PATTERN (p. 57)** — accepted as a **mutually exclusive** branch: business logic in the interface, shared relational database, 4GL tools. Acceptable if the project is simple, dominated by input/display, with few rules and a team untrained in objects. "If this route is taken, most of this book does not apply" (p. 57). Trajectory: "complexity buries you quickly" (p. 58).
 
 ---
 
 ## 2. Associations (p. 61)
 
-« Une association bidirectionnelle est difficile à implémenter et implique que les deux objets ne peuvent être compris qu'ensemble » (p. 61).
+"A bidirectional association is difficult to implement and implies that both objects can only be understood together" (p. 61).
 
-**Trois leviers, dans l'ordre** :
-1. imposer une **direction de traversée** ;
-2. ajouter un **qualifieur** (réduit la multiplicité, inscrit une règle dans le modèle) ;
-3. **éliminer** les associations non essentielles.
+**Three levers, in order**:
+1. impose a **traversal direction**;
+2. add a **qualifier** (reduces multiplicity, inscribes a rule in the model);
+3. **eliminate** non-essential associations.
 
-Une association contrainte devient plus communicative : elle dit quelque chose du domaine. Exemple pays → présidents : on ne remonte jamais du président vers le pays ; l'association unidirectionnelle garde `Person` indépendante du concept accessoire « President ».
+A constrained association becomes more communicative: it says something about the domain. Example country → presidents: you never go from a president back to the country; the unidirectional association keeps `Person` independent of the incidental "President" concept.
 
-**Règle sur les VALUE OBJECTS** : « les associations bidirectionnelles entre deux VALUE OBJECTS n'ont tout simplement aucun sens » (p. 74). Si l'on en ressent le besoin, c'est souvent que l'objet a une identité non reconnue.
+**Rule on VALUE OBJECTS**: "bidirectional associations between two VALUE OBJECTS simply make no sense" (p. 74). If you feel the need for one, it often means the object has an unrecognized identity.
 
 ---
 
 ## 3. ENTITY (p. 65)
 
-**Définition** : objet défini par un **fil d'identité** qui traverse le temps, et non par ses attributs. Deux objets aux attributs identiques restent distincts ; une identité erronée corrompt les données.
+**Definition**: an object defined by a **thread of identity** running through time, not by its attributes. Two objects with identical attributes remain distinct; a wrong identity corrupts data.
 
-**Therefore (p. 67)** :
-> Faire de l'identité la définition première de la classe. Garder la définition simple, centrée sur le cycle de vie et l'identité. Définir un moyen de distinguer chaque objet indépendamment de sa forme ou de son histoire. Définir une opération garantissant un résultat unique par objet — identifiant externe ou symbole arbitraire — qui corresponde aux distinctions du modèle. **Le modèle doit définir ce que signifie « être la même chose ».**
+**Therefore (p. 67)**:
+> Make identity the primary definition of the class. Keep the definition simple, centered on life cycle and identity. Define a way to distinguish each object independently of its form or history. Define an operation guaranteeing a unique result per object — external identifier or arbitrary symbol — matching the distinctions of the model. **The model must define what it means to "be the same thing."**
 
-**Distinctions à ne pas rater** :
-- L'identité **n'est pas intrinsèque** : c'est une signification superposée parce qu'elle est utile. Un siège de stade est une ENTITY en placement numéroté, pas en « general admission » (p. 67).
-- Deux dépôts du même montant le même jour sur le même compte sont deux ENTITIES ; les montants sont des VALUE OBJECTS (p. 66).
-- L'identité survit au changement de classe (rapprochement bancaire : apparier des transactions dont les dates diffèrent).
-- L'identité technique (référence mémoire) est « si fragile » qu'elle est perdue au rechargement et à la sérialisation (p. 68).
+**Distinctions not to miss**:
+- Identity is **not intrinsic**: it is a meaning overlaid because it is useful. A stadium seat is an ENTITY in numbered seating, not in "general admission" (p. 67).
+- Two deposits of the same amount on the same day into the same account are two ENTITIES; the amounts are VALUE OBJECTS (p. 66).
+- Identity survives a change of class (bank reconciliation: matching transactions whose dates differ).
+- Technical identity (memory reference) is "so fragile" that it is lost on reload and serialization (p. 68).
 
-**Règles de conception** :
-- Réduire l'ENTITY à ses caractéristiques intrinsèques ; sortir les autres dans des objets associés (p. 67).
-- Clé naturelle si elle est réellement garantie unique ; sinon **symbole attribué**, déclaré **immuable**, préservé à l'aplatissement en base (p. 68-69).
-- Un identifiant qui ne correspond à aucune distinction significative du domaine ne fait qu'embrouiller : c'est pourquoi l'attribution d'identité implique souvent une décision humaine (p. 69).
+**Design rules**:
+- Reduce the ENTITY to its intrinsic characteristics; move the others into associated objects (p. 67).
+- Natural key if it is truly guaranteed unique; otherwise an **assigned symbol**, declared **immutable**, preserved when flattened to the database (p. 68-69).
+- An identifier that matches no meaningful distinction in the domain only muddles things: that is why assigning identity often involves a human decision (p. 69).
 
-**ENTITIES imbriquées** : une entité interne n'a qu'une **identité locale**, unique dans son AGGREGATE (voir § 7).
+**Nested ENTITIES**: an internal entity has only a **local identity**, unique within its AGGREGATE (see § 7).
 
 ---
 
 ## 4. VALUE OBJECT (p. 70)
 
-**Définition** : objet qui décrit un aspect du domaine **sans identité conceptuelle**. On s'intéresse à ce qu'il est, pas à qui il est.
+**Definition**: an object that describes an aspect of the domain **without conceptual identity**. We care about what it is, not who it is.
 
-**Therefore (p. 71)** : modéliser en VALUE OBJECT ce dont seuls les attributs comptent ; lui donner la fonctionnalité associée à ces attributs ; le traiter comme **immuable** ; ne lui donner aucune identité.
+**Therefore (p. 71)**: model as a VALUE OBJECT what matters only by its attributes; give it the functionality associated with those attributes; treat it as **immutable**; give it no identity.
 
-**Points souvent manqués** :
-- Un VALUE OBJECT peut être **complexe** (mélange de couleurs, adresse, plage de dates) et **référencer des ENTITIES** : un itinéraire San Francisco → Los Angeles est une valeur, bien que villes et autoroute soient des entités (p. 71).
-- Ses attributs doivent former **un tout conceptuel** : rue, ville et code postal ensemble, pas trois champs de `Person` (p. 71).
-- La classification dépend **de l'usage**, pas du réel : « Address est-il un VALUE OBJECT ? Qui demande ? » — VALUE pour un site de vente par correspondance, ENTITY pour une poste ou un fournisseur d'électricité (p. 72).
-- **Immuabilité = sûreté** : partage sans copie possible, pas d'effets de bord, testabilité maximale. Si un VALUE doit être mutable, il **ne doit pas être partagé** (p. 73).
-- Le partage n'est utile que sous trois conditions cumulatives : gain d'espace critique, communication peu coûteuse, objet strictement immuable (p. 72).
-- Bénéfice de modélisation : quand tous les objets sont des ENTITIES, « on ajoute des identités artificielles trompeuses » et on paie un suivi inutile (p. 70).
+**Points often missed**:
+- A VALUE OBJECT can be **complex** (color mix, address, date range) and **reference ENTITIES**: a San Francisco → Los Angeles itinerary is a value, although cities and highway are entities (p. 71).
+- Its attributes must form **a conceptual whole**: street, city, and postal code together, not three fields of `Person` (p. 71).
+- Classification depends **on usage**, not on reality: "Is Address a VALUE OBJECT? Who's asking?" — VALUE for a mail-order site, ENTITY for a postal service or an electric utility (p. 72).
+- **Immutability = safety**: sharing without copying is possible, no side effects, maximum testability. If a VALUE must be mutable, it **must not be shared** (p. 73).
+- Sharing is useful only under three cumulative conditions: critical space savings, low-cost communication, strictly immutable object (p. 72).
+- Modeling benefit: when all objects are ENTITIES, "we add misleading artificial identities" and pay for unnecessary tracking (p. 70).
 
-**Erreur fréquente à corriger en revue** : un VALUE OBJECT avec un setter, ou une méthode `update()` qui modifie l'instance partagée.
+**Frequent mistake to fix in review**: a VALUE OBJECT with a setter, or an `update()` method that modifies the shared instance.
 
 ---
 
 ## 5. SERVICE (p. 75)
 
-**Définition** : « une opération offerte comme une interface qui se tient seule dans le modèle, sans encapsuler d'état » (p. 75). Un verbe, pas un nom.
+**Definition**: "an operation offered as an interface that stands alone in the model, without encapsulating state" (p. 75). A verb, not a noun.
 
-**Trois critères cumulatifs pour créer un SERVICE** (p. 76) :
-1. l'opération concerne un concept du domaine qui n'appartient naturellement ni à une ENTITY ni à un VALUE OBJECT ;
-2. l'interface est définie en termes d'éléments du modèle ;
-3. l'opération est **sans état** (aucun état privé n'affecte son comportement ; des effets de bord globaux restent possibles).
+**Three cumulative criteria for creating a SERVICE** (p. 76):
+1. the operation relates to a domain concept that naturally belongs to neither an ENTITY nor a VALUE OBJECT;
+2. the interface is defined in terms of model elements;
+3. the operation is **stateless** (no private state affects its behavior; global side effects remain possible).
 
-**Therefore (p. 76)** : ajouter l'opération comme interface autonome, la nommer dans le langage du domaine, la rendre sans état.
+**Therefore (p. 76)**: add the operation as a standalone interface, name it in the domain language, make it stateless.
 
-**Dérives nommées** :
-- Les « doers » : objets sans autre sens que de faire une opération, souvent nommés `-Manager` (p. 75). Tolérables comme foyer, jamais comme modèle.
-- Le glissement procédural : abandonner l'idée de mettre le comportement dans un objet.
-- Le service qui dépouille les ENTITIES de leur comportement (p. 76).
+**Named drifts**:
+- The "doers": objects with no meaning other than performing an operation, often named `-Manager` (p. 75). Tolerable as a home, never as a model.
+- Procedural drift: abandoning the idea of putting behavior in an object.
+- The service that strips ENTITIES of their behavior (p. 76).
 
-**Bénéfice de granularité** : des services de **grain moyen** évitent que la coordination fine remonte dans la couche application, « permettant à la connaissance du domaine de s'infiltrer dans le code applicatif » (p. 77).
+**Granularity benefit**: **medium-grained** services prevent fine-grained coordination from rising into the application layer, "allowing domain knowledge to seep into the application code" (p. 77).
 
-**Distinction des couches** : service d'infrastructure (email) / d'application (export tableur) / de domaine (virement : deux comptes, règles globales). « Un `transfer` sur `Account` est awkward, puisqu'elle implique deux comptes et des règles globales » (p. 77).
+**Layer distinction**: infrastructure service (email) / application service (spreadsheet export) / domain service (transfer: two accounts, global rules). "A `transfer` on `Account` is awkward, since it involves two accounts and global rules" (p. 77).
 
 ---
 
 ## 6. MODULES (p. 79)
 
-**Problème** : la modularité est partout, mais rarement traitée comme partie du modèle. « Ce n'est pas seulement du code qui est divisé en modules, mais des concepts » (p. 79).
+**Problem**: modularity is everywhere, but rarely treated as part of the model. "It is not just code that is divided into modules, but concepts" (p. 79).
 
-**Therefore (p. 80)** : choisir les MODULES sur la **cohésion conceptuelle** et sur l'histoire que raconte le système ; chercher un faible couplage au sens de « concepts raisonnables indépendamment » ; nommer les modules avec des termes qui entrent dans l'UBIQUITOUS LANGUAGE.
+**Therefore (p. 80)**: choose MODULES for **conceptual cohesion** and the story the system tells; seek low coupling in the sense of "concepts reasonably independent of each other"; name modules with terms that enter the UBIQUITOUS LANGUAGE.
 
-**Arbitrage explicite** : « quand il faut arbitrer, il vaut mieux choisir la clarté conceptuelle, même si cela signifie plus de références entre MODULES » (p. 80).
+**Explicit trade-off**: "when trade-offs must be made, it is better to choose conceptual clarity, even if that means more references between MODULES" (p. 80).
 
-**Coût** : refactoriser des modules est plus perturbant que refactoriser des classes — d'où l'importance de ne pas figer des modules « techniques » trop tôt.
+**Cost**: refactoring modules is more disruptive than refactoring classes — hence the importance of not freezing "technical" modules too early.
 
-Métaphore utile : « Si votre modèle raconte une histoire, les MODULES en sont les chapitres » (p. 79).
+Useful metaphor: "If your model tells a story, the MODULES are its chapters" (p. 79).
 
 ---
 
-## 7. AGGREGATE (p. 89) — la partie la plus opérationnelle du livre
+## 7. AGGREGATE (p. 89) — the most operational part of the book
 
-### Problème
+### Problem
 
-Supprimer une personne emporte son adresse : que faire si d'autres la partagent ? Et surtout, « le réseau de relations ne donne aucune limite claire à l'effet d'un changement » (p. 89). Avec des accès concurrents, verrouiller trop large rend le système inutilisable ; verrouiller trop fin casse les invariants sans que personne ne le sache.
+Deleting a person takes their address with them: what if others share it? And above all, "the network of associations does not give any clear limit to the effect of a change" (p. 89). With concurrent access, locking too broadly makes the system unusable; locking too narrowly breaks invariants without anyone knowing.
 
-### Définition (p. 90)
+### Definition (p. 90)
 
-> Un amas d'objets associés traités comme une **unité** pour les changements de données. Chaque AGGREGATE a une **racine** et une **frontière**. La racine est une ENTITY unique ; c'est le seul membre auquel l'extérieur peut se référer. Les objets internes peuvent se référencer entre eux.
+> A cluster of associated objects treated as a **unit** for data changes. Each AGGREGATE has a **root** and a **boundary**. The root is a single ENTITY; it is the only member the outside can reference. Internal objects can reference one another.
 
-Les entités internes ont une **identité locale** : unique seulement dans l'agrégat.
+Internal entities have a **local identity**: unique only within the aggregate.
 
-### Exemple de la voiture (p. 90)
+### Car example (p. 90)
 
-La voiture a une identité globale (VIN). Les pneus sont des entités (usure, position, kilométrage) mais personne ne les identifie hors de la voiture : ils sont internes. Les blocs moteur, en revanche, ont des numéros de série suivis indépendamment : ils peuvent être leur propre agrégat. **La frontière dépend de l'accès et du sens dans l'application, pas de la composition physique.**
+The car has a global identity (VIN). Tires are entities (wear, position, mileage) but no one identifies them outside the car: they are internal. Engine blocks, however, have independently tracked serial numbers: they can be their own aggregate. **The boundary depends on access and meaning in the application, not on physical composition.**
 
-### Les sept règles (p. 92)
+### The seven rules (p. 92)
 
-1. La racine porte l'identité globale et **répond des invariants**.
-2. Les entités internes ont une identité locale ; ne pas leur générer d'identifiant global.
-3. Rien d'extérieur ne peut détenir de référence vers l'intérieur, sauf la racine. Celle-ci peut prêter une référence interne **de façon transitoire**, ou remettre une **copie** d'une valeur.
-4. Corollaire : **seules les racines sont accessibles par requête** ; le reste s'atteint par traversée.
-5. Les objets internes **peuvent** référencer d'autres racines (la frontière bloque la sortie, pas l'entrée).
-6. Une suppression emporte tout le contenu de la frontière.
-7. **Tout changement interne validé doit laisser tous les invariants de l'agrégat satisfaits.**
+1. The root carries the global identity and **answers for invariants**.
+2. Internal entities have local identity; do not generate a global identifier for them.
+3. Nothing outside can hold a reference to the inside, except the root. The root may lend an internal reference **transiently**, or hand back a **copy** of a value.
+4. Corollary: **only roots are accessible by query**; the rest is reached by traversal.
+5. Internal objects **may** reference other roots (the boundary blocks exit, not entry).
+6. A deletion removes everything inside the boundary.
+7. **Every validated internal change must leave all aggregate invariants satisfied.**
 
 ### Therefore (p. 93)
 
-> Regrouper ENTITIES et VALUE OBJECTS en AGGREGATES, définir une frontière, choisir une ENTITY racine, contrôler tout accès à l'intérieur via la racine. Les objets extérieurs ne détiennent que des références à la racine ; des références transitoires aux membres internes sont permises pour la durée d'une opération.
+> Group ENTITIES and VALUE OBJECTS into AGGREGATES, define a boundary, choose a root ENTITY, control all access to the inside through the root. External objects hold only references to the root; transient references to internal members are permitted for the duration of an operation.
 
-### Consistance : la règle qui tranche
+### Consistency: the deciding rule
 
-> « Les invariants appliqués à l'intérieur d'un AGGREGATE seront appliqués à l'achèvement de chaque transaction » (p. 91). Les règles qui traversent des agrégats ne sont **pas** censées être toujours à jour : traitement d'événements, lots, délai spécifié.
+> "Invariants applied within an AGGREGATE will be applied at the completion of each transaction" (p. 91). Rules that cross aggregates are **not** meant to be always up to date: event processing, batches, specified delay.
 
-Autrement dit : **consistance éventuelle entre agrégats = légitime ; à l'intérieur = jamais.**
+In other words: **eventual consistency between aggregates = legitimate; within an aggregate = never.**
 
-### Critères de découpe
+### Splitting criteria
 
-- Serrer ce qui porte un invariant réel et peu contesté ; desserrer ce qui est fortement contesté ou change indépendamment (p. 90).
-- N'inclure que ce qui n'a pas besoin d'accès global et dont l'identité dérive de la racine.
-- Un objet qui a un sens propre hors de la racine, ou dont la création est un point de contention, est candidat à être sa propre racine.
+- Tighten what carries a real, uncontested invariant; loosen what is strongly contested or changes independently (p. 90).
+- Include only what does not need global access and whose identity derives from the root.
+- An object that has meaning of its own outside the root, or whose creation is a contention point, is a candidate to be its own root.
 
-### Étude de cas : le bon de commande (p. 93-97)
+### Case study: the purchase order (p. 93-97)
 
-Modèle initial : `Purchase Order` avec la limite d'approbation, des lignes, et des `Part` partagées.
+Initial model: `Purchase Order` with an approval limit, line items, and shared `Part`s.
 
-- **Verrou par ligne** : George édite la ligne 1 (500), Amanda la ligne 2 (600), chacun valide contre sa vision du total ; à l'enregistrement le P.O. vaut 1 100 pour une limite de 1 000. **L'invariant est cassé et personne ne le sait.**
-- **Verrouiller tout le P.O.** corrige le cas mais bloque le travail parallèle.
-- **Verrouiller aussi les `Part`** propage la contention en cascade.
-- **Solution** : la ligne **porte son propre prix**. Le changement de prix d'une `Part` ne modifie plus les lignes ; le système présente une file des lignes à prix périmé, à mettre à jour ou à exempter. On desserre ligne → part et on serre P.O. → lignes.
+- **Per-line locking**: George edits line 1 (500), Amanda line 2 (600), each validates against their view of the total; on save the P.O. is 1,100 against a limit of 1,000. **The invariant is broken and no one knows.**
+- **Locking the whole P.O.** fixes the case but blocks parallel work.
+- **Also locking `Part`s** propagates contention in a cascade.
+- **Solution**: the line **carries its own price**. A change to a `Part`'s price no longer modifies lines; the system presents a queue of lines with stale prices, to update or exempt. Loosen line → part and tighten P.O. → lines.
 
-Leçon : la frontière est une frontière **d'invariant et de contention**, pas de composition.
+Lesson: the boundary is a boundary of **invariant and contention**, not of composition.
 
-### Ce qui doit alerter un relecteur
+### What should alert a reviewer
 
-| Odeur | Ce qui est probablement cassé |
+| Smell | What is probably broken |
 |---|---|
-| Un repository renvoie une entité interne | Règle 4 violée |
-| Deux agrégats modifiés dans la même transaction avec un invariant commun | Frontière trop étroite, ou invariant mal identifié |
-| Un `save()` par ligne dans une boucle | Frontière trop large ou transaction mal placée |
-| Une entité interne avec un `id` public exposé dans l'API | Règle 2 violée |
-| Un invariant vérifié « plus tard, par un batch » à l'intérieur d'un agrégat | Règle 7 violée |
+| A repository returns an internal entity | Rule 4 violated |
+| Two aggregates modified in the same transaction with a shared invariant | Boundary too narrow, or invariant poorly identified |
+| A `save()` per line in a loop | Boundary too broad or transaction poorly placed |
+| An internal entity with a public `id` exposed in the API | Rule 2 violated |
+| An invariant checked "later, by a batch" inside an aggregate | Rule 7 violated |
 
 ---
 
 ## 8. FACTORY (p. 98)
 
-**Définition** : élément de programme dont la responsabilité est la création d'autres objets. « Les FACTORIES n'expriment aucune partie du modèle, mais elles font partie du design du domaine » (p. 105).
+**Definition**: a program element whose responsibility is creating other objects. "FACTORIES do not express any part of the model, but they are part of the domain design" (p. 105).
 
-**Therefore (p. 99)** : déplacer la création d'objets et d'agrégats complexes vers un objet séparé, fournir une interface qui encapsule l'assemblage et **ne demande pas au client de référencer les classes concrètes**, créer les agrégats entiers d'un seul tenant en faisant respecter leurs invariants.
+**Therefore (p. 99)**: move creation of complex objects and aggregates into a separate object, provide an interface that encapsulates assembly and **does not require the client to reference concrete classes**, create whole aggregates in one go while enforcing their invariants.
 
-**Deux exigences** (p. 100) : chaque méthode de création est **atomique** et applique tous les invariants ; la factory est abstraite vers le **type** désiré, pas vers les classes concrètes.
+**Two requirements** (p. 100): each creation method is **atomic** and enforces all invariants; the factory is abstracted toward the desired **type**, not toward concrete classes.
 
-**Où la placer** : sur la racine pour ajouter un élément à un agrégat existant ; sur un objet étroitement impliqué dans l'engendrement ; autonome quand il n'y a pas d'hôte naturel. « Une FACTORY ne doit être attachée qu'à un objet qui a une relation naturelle étroite avec le produit » (p. 101).
+**Where to put it**: on the root to add an element to an existing aggregate; on an object closely involved in the creation; standalone when there is no natural host. "A FACTORY should be attached only to an object that has a close natural relationship with the product" (p. 101).
 
-**Quand un constructeur suffit** (p. 102) : pas de hiérarchie, le client se soucie de l'implémentation, tous les attributs sont disponibles, construction simple. Un constructeur public suit les **mêmes règles** qu'une factory.
+**When a constructor is enough** (p. 102): no hierarchy, the client cares about the implementation, all attributes are available, simple construction. A public constructor follows the **same rules** as a factory.
 
-**Reconstitution ≠ création** (p. 103-104) : pas de nouvel identifiant, et une stratégie de réparation si les données stockées violent un invariant — la reconstitution peut être plus difficile que la création.
+**Reconstitution ≠ creation** (p. 103-104): no new identifier, and a repair strategy if stored data violates an invariant — reconstitution can be harder than creation.
 
 ---
 
 ## 9. REPOSITORY (p. 106)
 
-**Problème** : pour agir sur un objet il faut une référence — créer, traverser, ou **requêter**. Vouloir tout faire par traversée produit « la toile sans fin ». Le requêtage brut, lui, fait disparaître le modèle : « la logique du domaine migre dans les requêtes et le code client, et les ENTITIES et VALUE OBJECTS deviennent de simples conteneurs de données » (p. 107).
+**Problem**: to act on an object you need a reference — create, traverse, or **query**. Doing everything by traversal produces "the endless web." Raw querying, for its part, makes the model disappear: "domain logic migrates into queries and client code, and ENTITIES and VALUE OBJECTS become mere data containers" (p. 107).
 
-**Therefore (p. 108-109)** : pour chaque type nécessitant un accès global, créer un objet qui donne l'illusion d'une collection en mémoire, avec une interface globale connue ; fournir ajout/suppression encapsulant le stockage ; fournir des sélections par critères renvoyant des objets pleinement instanciés. **Ne fournir des repositories que pour les racines d'agrégat qui ont réellement besoin d'un accès direct.**
+**Therefore (p. 108-109)**: for each type needing global access, create an object that gives the illusion of an in-memory collection, with a known global interface; provide add/remove encapsulating storage; provide criterion-based selections returning fully instantiated objects. **Provide repositories only for aggregate roots that genuinely need direct access.**
 
-**Ce qu'un repository ne doit pas être** :
-- un accès libre au SQL ou une passerelle de requêtes arbitraires (p. 108) ;
-- un accès aux objets internes d'un agrégat (p. 121) ;
-- un gestionnaire de transactions : « le client a vraisemblablement le contexte pour initier et valider correctement les unités de travail » (p. 111) ;
-- une factory déguisée : pas de `find or create` (p. 113) ;
-- un repository **par entité** : seulement par racine ayant un besoin d'accès direct.
+**What a repository must not be**:
+- free SQL access or a gateway for arbitrary queries (p. 108);
+- access to the internal objects of an aggregate (p. 121);
+- a transaction manager: "the client is likely to have the context to properly initiate and validate units of work" (p. 111);
+- a disguised factory: no `find or create` (p. 113);
+- a repository **per entity**: only per root needing direct access.
 
-**Valeurs** : en général pas d'accès global aux VALUE OBJECTS ; on les atteint par traversée depuis la racine. Si l'on veut requêter une valeur existante, « il vaut la peine de considérer qu'il s'agit en réalité d'une ENTITY dont vous n'avez pas reconnu l'identité » (p. 108).
+**Values**: generally no global access to VALUE OBJECTS; they are reached by traversal from the root. If you want to query an existing value, "it is worth considering that it is really an ENTITY whose identity you have not recognized" (p. 108).
 
-**Performance** : le client ignore l'implémentation, le développeur non. Contre-exemple documenté : une requête « tous les objets » instanciait l'usine entière en mémoire ; crash en production, invisible en test (p. 110).
-
----
-
-## 10. Mapping relationnel (p. 113)
-
-Position, sans SQL :
-
-- Quand la base est **un magasin d'objets**, « ne laissez pas le modèle de données et le modèle objet diverger fortement » ; sacrifier un peu de richesse relationnelle pour un mapping simple et transparent (p. 114).
-- Quand la base a d'autres rôles, **assumer deux modèles** et une frontière explicite (c'est un problème de BOUNDED CONTEXT, p. 238). Ce qui est refusé, c'est la divergence **subie**.
-- Les éléments correspondants doivent porter **les mêmes noms** que dans le modèle.
-- La complexité va dans l'outil de mapping, le repository et la factory — jamais dans le modèle ni dans le client.
+**Performance**: the client is unaware of the implementation; the developer is not. Documented counterexample: an "all objects" query instantiated the entire factory in memory; crash in production, invisible in tests (p. 110).
 
 ---
 
-## Table de décision rapide
+## 10. Relational mapping (p. 113)
 
-| Question | Réponse |
+Position, without SQL:
+
+- When the database is **an object store**, "do not let the data model and the object model diverge strongly"; sacrifice a little relational richness for a simple, transparent mapping (p. 114).
+- When the database has other roles, **assume two models** and an explicit boundary (this is a BOUNDED CONTEXT problem, p. 238). What is rejected is divergence **undergone**.
+- Corresponding elements must carry **the same names** as in the model.
+- Complexity goes into the mapping tool, the repository, and the factory — never into the model or the client.
+
+---
+
+## Quick decision table
+
+| Question | Answer |
 |---|---|
-| Identité suivie dans le temps, même si les attributs changent ? | ENTITY |
-| Seuls les attributs comptent, interchangeable ? | VALUE OBJECT |
-| Opération sans état qui ne va ni à l'un ni à l'autre ? | SERVICE |
-| Objet dont la création est complexe ou cache une hiérarchie ? | FACTORY |
-| Besoin de retrouver un objet sans traverser tout le graphe ? | REPOSITORY (racine seulement) |
-| Un changement doit être atomique avec d'autres objets ? | Les mettre dans le même AGGREGATE |
-| Un changement peut être cohérent « plus tard » ? | Agrégats séparés + consistance éventuelle |
-| Un concept qui ne sert qu'à regrouper du code ? | MODULE, pas un objet du domaine |
+| Identity tracked through time, even if attributes change? | ENTITY |
+| Only attributes matter, interchangeable? | VALUE OBJECT |
+| Stateless operation belonging to neither? | SERVICE |
+| Object whose creation is complex or hides a hierarchy? | FACTORY |
+| Need to find an object without traversing the whole graph? | REPOSITORY (root only) |
+| A change must be atomic with other objects? | Put them in the same AGGREGATE |
+| A change can be consistent "later"? | Separate aggregates + eventual consistency |
+| A concept that only serves to group code? | MODULE, not a domain object |

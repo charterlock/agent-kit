@@ -1,380 +1,380 @@
-# Chapitre 1 — Clean Code (p. 1-16)
+# Chapter 1 — Clean Code (p. 1-16)
 
-Le chapitre d'ouverture ne donne aucune technique : il construit la conviction. Martin y affirme que le code ne disparaîtra pas, raconte ce que coûte le désordre, puis fait parler six programmeurs reconnus pour cerner ce que « propre » veut dire. La thèse est double : le désordre n'est pas un accident de jeunesse mais une faute professionnelle, et la propreté n'est pas un supplément esthétique mais le seul moyen d'aller vite. Le chapitre installe aussi une posture : ce livre est une école de pensée, pas une vérité absolue. Ce qui suit — nommage, fonctions, classes, tests — n'aura de sens qu'après cette double conviction.
+The opening chapter gives no technique: it builds conviction. Martin asserts that code will not disappear, recounts what mess costs, then lets six recognized programmers speak to pin down what "clean" means. The thesis is twofold: mess is not an accident of youth but professional misconduct, and cleanliness is not an aesthetic extra but the only way to go fast. The chapter also installs a posture: this book is a school of thought, not absolute truth. What follows — naming, functions, classes, tests — will make sense only after this double conviction.
 
 ---
 
 ## 1. There Will Be Code (p. 2)
 
-L'objection est contemporaine de 2008 et rejouée à chaque vague d'abstraction : le code ne serait plus le sujet, il faudrait s'occuper des modèles et des exigences ; bientôt tout serait généré, les programmeurs deviendraient inutiles, les gens du métier produiraient les programmes à partir de spécifications.
+The objection is contemporary with 2008 and replayed with every wave of abstraction: code would no longer be the subject, one should deal with models and requirements; soon everything would be generated, programmers would become useless, business people would produce programs from specifications.
 
-La réfutation est une thèse sur la nature des exigences, pas une préférence de métier :
+The refutation is a thesis about the nature of requirements, not a professional preference:
 
 > We will never be rid of code, because code represents the details of the requirements. (p. 2)
 
-Les détails ne peuvent être ni ignorés ni abstraits indéfiniment : il faut les spécifier. Et spécifier au degré de précision qu'une machine peut exécuter, c'est programmer ; une telle spécification **est** du code.
+Details can be neither ignored nor abstracted away indefinitely: they must be specified. And specifying to the degree of precision a machine can execute is programming; such a specification **is** code.
 
-Martin accorde volontiers la prémisse technologique : le niveau d'abstraction des langages montera, le nombre de langages métier (`DSL`) augmentera, et ce sera une bonne chose. Mais les spécifications écrites dans ces langages seront encore du code, soumises aux mêmes exigences de rigueur, d'exactitude et de formalisme.
+Martin readily grants the technological premise: the level of abstraction of languages will rise, the number of business languages (`DSL`) will increase, and that will be a good thing. But specifications written in those languages will still be code, subject to the same requirements of rigor, accuracy and formalism.
 
-L'analogie finale vise l'illusion, pas la technique : les partisans de la disparition du code ressemblent aux mathématiciens qui espéreraient une mathématique non formelle. Ils espèrent des machines qui fassent ce qu'on **veut** plutôt que ce qu'on **dit**. Or même les humains, avec toute leur intuition, n'ont pas réussi à construire des systèmes à partir des sentiments vagues de leurs clients. La discipline des exigences a enseigné l'inverse : une exigence bien spécifiée est aussi formelle que du code et peut servir de test exécutable de ce code.
+The final analogy targets the illusion, not the technique: supporters of the disappearance of code resemble mathematicians who would hope for non-formal mathematics. They hope for machines that do what one **wants** rather than what one **says**. Yet even humans, with all their intuition, have not succeeded in building systems from the vague feelings of their clients. The discipline of requirements has taught the opposite: a well-specified requirement is as formal as code and can serve as an executable test of that code.
 
-| Affirmation | Ce qu'elle règle | Page |
+| Claim | What it settles | Page |
 |---|---|---|
-| Le code exprime les détails des exigences | L'idée que modèles et exigences rendraient le code superflu | 2 |
-| Spécifier exécutablement, c'est programmer | La frontière entre « concevoir » et « coder » | 2 |
-| Les DSL et langages de haut niveau produiront du code | L'espoir d'une disparition par abstraction croissante | 2 |
-| Des exigences formelles valent tests exécutables | Le fantasme d'une machine qui devine le besoin | 2 |
+| Code expresses the details of requirements | The idea that models and requirements would make code superfluous | 2 |
+| Specifying executably is programming | The boundary between "designing" and "coding" | 2 |
+| DSLs and high-level languages will produce code | The hope of disappearance through increasing abstraction | 2 |
+| Formal requirements are worth executable tests | The fantasy of a machine that guesses the need | 2 |
 
 ---
 
 ## 2. Bad Code (p. 3-4)
 
-### La prémisse « fragile »
+### The "fragile" premise
 
-Le chapitre s'ouvre sur une citation de la préface de Kent Beck à *Implementation Patterns* : le livre repose sur la prémisse « plutôt fragile » que le bon code compte. Martin refuse le qualificatif et retourne l'argument : c'est l'une des prémisses les plus robustes du métier, et nous le savons parce que nous avons si longtemps dû composer avec son absence.
+The chapter opens with a quote from Kent Beck's preface to *Implementation Patterns*: the book rests on the "rather fragile" premise that good code matters. Martin rejects the qualifier and turns the argument around: it is one of the most robust premises in the trade, and we know it because we have so long had to make do with its absence.
 
-### L'entreprise qui meurt de son code (p. 3-4)
+### The company that dies of its code (p. 3-4)
 
-L'histoire est simple et volontairement dépouillée. À la fin des années 1980, une entreprise écrit une application très populaire, achetée par des professionnels. Puis les cycles de version s'allongent, les bugs ne sont plus corrigés d'une version à l'autre, les temps de chargement augmentent, les plantages se multiplient. Martin cesse d'utiliser le produit, et l'entreprise ferme peu après.
+The story is simple and deliberately stripped down. In the late 1980s, a company writes a very popular application, bought by professionals. Then release cycles lengthen, bugs are no longer fixed from one version to the next, load times increase, crashes multiply. Martin stops using the product, and the company closes shortly afterwards.
 
-Deux décennies plus tard, il rencontre un ancien salarié et demande ce qui s'est passé. La réponse confirme son hypothèse : produit poussé trop vite sur le marché, code laissé dans un désordre massif, fonctionnalités ajoutées les unes après les autres jusqu'à l'ingérabilité. Sa conclusion est une phrase de causalité directe : c'est le mauvais code qui a coulé l'entreprise.
+Two decades later, he meets a former employee and asks what happened. The answer confirms his hypothesis: product pushed too fast to market, code left in massive mess, features added one after another until it became unmanageable. His conclusion is a sentence of direct causality: bad code sank the company.
 
-**Ce que l'anecdote établit rhétoriquement** : le mauvais code n'est pas un problème de confort, il est un risque d'existence. **Ce qu'elle n'établit pas** : elle repose sur un souvenir et un témoignage unique, sans mesure ni contre-exemple (voir plus bas).
+**What the anecdote establishes rhetorically**: bad code is not a comfort problem, it is an existential risk. **What it does not establish**: it rests on a memory and a single testimony, without measurement or counterexample (see below).
 
-### « Wading »
+### "Wading"
 
-Le mot est celui du métier : on « patauge » dans le mauvais code, on se traîne dans un maquis de ronces enchevêtrées et de pièges cachés (p. 3). L'expérience décrite est celle de la recherche d'un indice : on avance dans du code sans signification apparente, en espérant un repère. Le passage passe ensuite du « vous » au « nous » et pose la question qui structure tout le livre : puisque vous avez été gêné par du mauvais code, pourquoi en avez-vous écrit ?
+The word is the trade's own: one "wades" through bad code, drags oneself through a thicket of tangled brambles and hidden traps (p. 3). The experience described is that of searching for a clue: advancing through code with no apparent meaning, hoping for a landmark. The passage then shifts from "you" to "we" and asks the question that structures the whole book: since you have been hindered by bad code, why did you write it?
 
-Les réponses proposées sont des pressions, pas des vices : aller vite, la peur de la réaction du chef, la fatigue du programme, le backlog qui exige de souder un module pour passer au suivant. Le constat est collectif : tout le monde a déjà laissé un chantier pour un autre jour, tout le monde a ressenti le soulagement de voir une chose sale fonctionner, tout le monde a promis de revenir nettoyer.
+The answers offered are pressures, not vices: going fast, fear of the boss's reaction, fatigue from programming, the backlog demanding to weld a module to move on to the next. The observation is collective: everyone has already left a job for another day, everyone has felt the relief of seeing a dirty thing work, everyone has promised to come back and clean up.
 
-La phrase qui ferme la section est une loi apocryphe, attribuée à LeBlanc :
+The sentence that closes the section is an apocryphal law, attributed to LeBlanc:
 
 > Later equals never. (p. 4)
 
-C'est la formule la plus citée du chapitre, et la moins démontrée : elle nomme une régularité d'expérience, pas un théorème.
+It is the most quoted formula of the chapter, and the least demonstrated: it names a regularity of experience, not a theorem.
 
-| Élément | Fonction dans l'argument | Page |
+| Element | Function in the argument | Page |
 |---|---|---|
-| Citation de Beck | Poser la thèse à réfuter : le bon code compterait, mais à peine | 3 |
-| Histoire de l'entreprise | Donner un coût existentiel au désordre | 3-4 |
-| « Wading » | Nommer l'expérience quotidienne du lecteur | 3 |
-| Liste des excuses | Transformer l'accusation en diagnostic partagé | 3 |
-| Loi de LeBlanc | Verrouiller le report comme illusion | 4 |
+| Beck quote | State the thesis to refute: good code would matter, but barely | 3 |
+| The company story | Give an existential cost to mess | 3-4 |
+| "Wading" | Name the reader's daily experience | 3 |
+| List of excuses | Turn accusation into shared diagnosis | 3 |
+| LeBlanc's law | Lock deferral as an illusion | 4 |
 
 ---
 
 ## 3. The Total Cost of Owning a Mess (p. 4)
 
-Le constat est gradué par l'ancienneté : après deux ou trois ans, on a probablement été ralenti par le code malpropre d'autres personnes ; plus longtemps, on a probablement été ralenti par du code malpropre. La description de la trajectoire est précise :
+The observation is graduated by seniority: after two or three years, one has probably been slowed down by other people's dirty code; longer, one has probably been slowed down by one's own dirty code. The description of the trajectory is precise:
 
-- une équipe très rapide au départ peut, en un an ou deux, avancer à vitesse d'escargot ;
-- chaque changement casse deux ou trois autres parties du code ;
-- aucun changement n'est trivial ;
-- chaque ajout exige de « comprendre » les nœuds et les torsions pour en ajouter d'autres.
+- a very fast team at the start can, in a year or two, move at a snail's pace;
+- each change breaks two or three other parts of the code;
+- no change is trivial;
+- each addition requires "understanding" the knots and twists in order to add more.
 
-Puis vient le point de non-retour : le désordre devient si grand, si profond et si haut qu'il n'est plus nettoyable. La productivité décroît alors asymptotiquement vers zéro. Le management fait la seule chose qu'il peut faire : ajouter des personnes. Or les nouveaux ne connaissent pas le design ; ils ne distinguent pas un changement qui respecte l'intention de conception d'un changement qui la contredit. Et toute l'équipe est sous pression pour livrer davantage. Chacun produit donc plus de désordre, ce qui rapproche encore la productivité de zéro.
+Then comes the point of no return: the mess becomes so great, so deep and so high that it can no longer be cleaned. Productivity then decreases asymptotically toward zero. Management does the only thing it can do: add people. But newcomers do not know the design; they do not distinguish a change that respects the design intent from one that contradicts it. And the whole team is under pressure to deliver more. Everyone therefore produces more mess, which brings productivity even closer to zero.
 
-**Figure 1-1 — « Productivity vs. time » (p. 4)** : l'image n'est pas restituée par l'extraction, seule la légende subsiste. La prose dit la courbe (décroissance asymptotique vers zéro) ; elle ne donne ni axes, ni unités, ni données.
+**Figure 1-1 — "Productivity vs. time" (p. 4)**: the image is not reproduced by the extraction, only the caption remains. The prose states the curve (asymptotic decay toward zero); it gives neither axes, nor units, nor data.
 
-Le raisonnement a une forme de boucle de rétroaction : le désordre réduit le débit, la réponse au faible débit augmente l'effectif et la pression, ce qui augmente le désordre. C'est cette boucle, et non la malveillance, qui explique l'échec collectif.
+The reasoning has the shape of a feedback loop: mess reduces throughput, the response to low throughput increases headcount and pressure, which increases mess. It is this loop, not malice, that explains collective failure.
 
-| Maillon | Mécanisme | Page |
+| Link | Mechanism | Page |
 |---|---|---|
-| Ralentissement | Chaque changement casse ailleurs ; rien n'est trivial | 4 |
-| Irréparabilité | Le désordre dépasse la capacité de nettoyage | 4 |
-| Réponse managériale | Ajout d'effectif non formé au design | 4 |
-| Effet retour | La pression produit plus de désordre | 4 |
+| Slowdown | Each change breaks elsewhere; nothing is trivial | 4 |
+| Irreparability | Mess exceeds cleaning capacity | 4 |
+| Managerial response | Adding staff untrained in the design | 4 |
+| Feedback effect | Pressure produces more mess | 4 |
 
 ---
 
 ## 4. The Grand Redesign in the Sky (p. 5)
 
-La sortie apparente est la révolte : l'équipe déclare qu'elle ne peut plus travailler dans cette base de code et exige une refonte. Le management cède et autorise « the grand redesign in the sky ». Le mécanisme décrit est un piège de gouvernance, en quatre temps :
+The apparent way out is revolt: the team declares it can no longer work in this codebase and demands a rewrite. Management yields and authorizes "the grand redesign in the sky". The mechanism described is a governance trap, in four steps:
 
-1. **Une équipe d'élite** (`tiger team`) est constituée ; tout le monde veut en être, car c'est un projet neuf où l'on peut créer quelque chose de beau.
-2. **Les autres** continuent de maintenir l'ancien système — et ce sont eux qui subissent le désordre.
-3. **La course** : la nouvelle équipe doit reproduire tout ce que fait l'ancien système, **et** suivre les changements continuels apportés à l'ancien. Le remplacement n'aura lieu qu'à parité fonctionnelle complète.
-4. **L'issue** : la course peut durer très longtemps — Martin dit avoir vu dix ans. À l'arrivée, les membres d'origine de l'équipe d'élite sont partis, et les nouveaux réclament une refonte du nouveau système, devenu à son tour un désordre.
+1. **An elite team** (`tiger team`) is formed; everyone wants to be part of it, because it is a new project where one can create something beautiful.
+2. **The others** continue maintaining the old system — and they are the ones suffering the mess.
+3. **The race**: the new team must reproduce everything the old system does, **and** follow the continual changes made to the old one. Replacement will occur only at complete functional parity.
+4. **The outcome**: the race can last a very long time — Martin says he has seen ten years. By the finish, the original members of the elite team have left, and the newcomers demand a rewrite of the new system, which has in turn become a mess.
 
-La conclusion est un argument de survie, pas de qualité : garder son code propre n'est pas seulement rentable, c'est une question de survie professionnelle (p. 5).
+The conclusion is an argument for survival, not quality: keeping one's code clean is not only profitable, it is a matter of professional survival (p. 5).
 
-L'intérêt du passage est qu'il ne se contente pas de condamner la réécriture : il décrit **pourquoi** elle échoue, par la contrainte de parité et par la fuite des porteurs de connaissance. La réécriture n'est pas un reset, c'est une course contre un système qui continue de bouger.
+The interest of the passage is that it does not merely condemn rewriting: it describes **why** it fails, through the parity constraint and the flight of knowledge holders. A rewrite is not a reset, it is a race against a system that keeps moving.
 
 ---
 
 ## 5. Attitude (p. 5-6)
 
-Les symptômes sont posés en questions : des semaines pour un travail de quelques heures ; un changement d'une ligne réparti sur des centaines de modules.
+The symptoms are posed as questions: weeks for a few hours' work; a one-line change spread across hundreds of modules.
 
-Vient alors la question causale : pourquoi du bon code pourrit-il si vite ? Les explications disponibles sont énumérées puis écartées : exigences changées, plannings trop serrés, managers stupides, clients intolérants, marketeurs inutiles, et autres « nettoyeurs de téléphones ». Le retournement est rhétorique et brutal :
+Then comes the causal question: why does good code rot so quickly? The available explanations are listed and set aside: changed requirements, tight schedules, stupid managers, intolerant clients, useless marketers, and other "phone cleaners". The turn is rhetorical and brutal:
 
 > the fault, dear Dilbert, is not in our stars, but in ourselves. We are unprofessional. (p. 5)
 
-L'argument n'est pas que les contraintes n'existent pas, mais que la responsabilité est partagée autrement : les managers et les marketeurs s'appuient sur les développeurs pour promettre et s'engager ; les utilisateurs comptent sur eux pour valider l'insertion des exigences dans le système ; les chefs de projet comptent sur eux pour établir le planning. Les développeurs sont donc « profondément complices » de la planification, et responsables des échecs, en particulier de ceux qui touchent au code.
+The argument is not that constraints do not exist, but that responsibility is shared differently: managers and marketers rely on developers to promise and commit; users count on them to validate the insertion of requirements into the system; project managers count on them to establish the schedule. Developers are therefore "deeply complicit" in planning, and responsible for failures, especially those concerning code.
 
-### L'objection du licenciement
+### The firing objection
 
-« Si je ne fais pas ce que dit mon manager, je serai viré. » Réponse : probablement pas. La plupart des managers veulent la vérité et du bon code, même lorsqu'ils sont obsédés par le planning. Défendre le planning avec passion fait partie de leur poste :
+"If I don't do what my manager says, I'll be fired." Answer: probably not. Most managers want the truth and good code, even when they are obsessed with the schedule. Passionately defending the schedule is part of their job:
 
 > It's your job to defend the code with equal passion. (p. 6)
 
-### L'analogie médicale
+### The medical analogy
 
-Un patient exigerait que le chirurgien cesse de se laver les mains, par gain de temps. Le patient est le client, et pourtant le médecin doit refuser : il en sait plus sur le risque d'infection. Céder serait non professionnel, voire criminel.
+A patient would demand that the surgeon stop washing their hands, to save time. The patient is the client, and yet the doctor must refuse: they know more about the risk of infection. Yielding would be unprofessional, even criminal.
 
-La note de bas de page (p. 6) donne le précédent historique : en 1847, Ignaz Semmelweis recommande le lavage des mains aux médecins ; la recommandation est rejetée parce que les médecins seraient trop occupés pour se laver entre deux patients. L'analogie est donc doublement chargée : elle oppose expertise et demande du client, et elle rappelle qu'un refus collectif peut durer malgré la preuve.
+The footnote (p. 6) gives the historical precedent: in 1847, Ignaz Semmelweis recommends handwashing to doctors; the recommendation is rejected because doctors would be too busy to wash between two patients. The analogy is therefore doubly loaded: it opposes expertise to client demand, and recalls that a collective refusal can last despite the evidence.
 
-| Obstacle allégué | Réponse du chapitre | Page |
+| Alleged obstacle | Chapter's answer | Page |
 |---|---|---|
-| Exigences instables | Ne dispense pas de défendre le code | 5 |
-| Planning trop serré | Le planning est défendu par le manager, le code par vous | 6 |
-| Managers incompétents | Ils dépendent de vos informations | 5-6 |
-| Risque de licenciement | Peu probable ; la plupart veulent la vérité | 6 |
-| Le client exige | L'expertise prime sur la demande (analogie médicale) | 6 |
+| Unstable requirements | Does not excuse failing to defend the code | 5 |
+| Schedule too tight | The manager defends the schedule, you defend the code | 6 |
+| Incompetent managers | They depend on your information | 5-6 |
+| Risk of being fired | Unlikely; most want the truth | 6 |
+| The client demands | Expertise prevails over demand (medical analogy) | 6 |
 
 ---
 
 ## 6. The Primal Conundrum (p. 6)
 
-Le conflit de valeurs est énoncé sans détour : tout développeur ayant quelques années d'expérience sait que les désordres passés ralentissent ; tout développeur ressent la pression d'en produire pour tenir les délais. Le résumé est une formule en chiasme :
+The conflict of values is stated bluntly: every developer with a few years of experience knows that past messes slow things down; every developer feels the pressure to produce some to meet deadlines. The summary is a chiasmus formula:
 
 > they don't take the time to go fast! (p. 6)
 
-La résolution consiste à déclarer fausse la seconde moitié du conundrum. On ne tiendra pas le délai en salissant : le désordre ralentit **immédiatement** et fait manquer l'échéance. La seule manière d'aller vite est de garder le code aussi propre que possible en permanence.
+The resolution consists in declaring the second half of the conundrum false. One will not meet the deadline by dirtying code: mess slows things down **immediately** and makes one miss the deadline. The only way to go fast is to keep the code as clean as possible at all times.
 
-C'est la proposition la plus forte du chapitre, et celle qui sera répétée dans tout le livre. Elle a la forme d'une thèse empirique (« le désordre est plus lent, y compris à court terme ») mais elle est ici assertée, pas mesurée.
+This is the strongest proposition of the chapter, and the one repeated throughout the book. It has the form of an empirical thesis ("mess is slower, including in the short term") but here it is asserted, not measured.
 
 ---
 
 ## 7. The Art of Clean Code? (p. 6-7)
 
-Reconnaître le bon code ne suffit pas. L'analogie est la peinture : la plupart des gens distinguent un tableau bien peint d'un tableau raté, sans savoir peindre. De même, savoir reconnaître du code propre ne donne pas la capacité d'en écrire.
+Recognizing good code is not enough. The analogy is painting: most people distinguish a well-painted picture from a failed one, without knowing how to paint. Likewise, knowing how to recognize clean code does not give the ability to write it.
 
-La compétence nécessaire est nommée `code-sense` : usage discipliné d'une multitude de petites techniques, guidé par un sens de la propreté acquis laborieusement. Certains l'ont d'emblée, d'autres doivent se battre pour l'acquérir. Sa fonction est double :
+The necessary competence is named `code-sense`: disciplined use of a multitude of small techniques, guided by a sense of cleanliness acquired laboriously. Some have it from the start, others must fight to acquire it. Its function is twofold:
 
-- **diagnostiquer** — voir si le code est bon ou mauvais ;
-- **prescrire** — choisir la stratégie de transformation du mauvais vers le propre.
+- **diagnose** — see whether the code is good or bad;
+- **prescribe** — choose the transformation strategy from bad to clean.
 
-La différence entre les deux programmeurs est décrite avec précision : celui qui n'a pas de `code-sense` voit le désordre et ne sait pas quoi en faire ; celui qui en a voit des options et des variantes, choisit la meilleure et trace une séquence de transformations qui préservent le comportement. La dernière image est celle de l'artiste qui part d'un écran blanc et le conduit, par étapes, jusqu'à un système élégamment codé.
+The difference between the two programmers is described precisely: the one without `code-sense` sees the mess and does not know what to do with it; the one with it sees options and variants, chooses the best and traces a sequence of behavior-preserving transformations. The last image is that of the artist who starts from a blank screen and leads it, step by step, to an elegantly coded system.
 
-Deux points à retenir pour la suite du livre :
+Two points to remember for the rest of the book:
 
-1. La propreté est une **discipline de transformation**, pas un état initial. On ne « fait propre » qu'en modifiant pas à pas.
-2. L'expression « behavior-preserving transformations » annonce exactement le refactoring : le reste du livre ne fera que nommer et outiller ce que celui-ci décrit comme un art.
+1. Cleanliness is a **discipline of transformation**, not an initial state. One only "makes clean" by modifying step by step.
+2. The phrase "behavior-preserving transformations" announces exactly refactoring: the rest of the book will only name and tool what this one describes as an art.
 
 ---
 
 ## 8. What Is Clean Code? (p. 7-12)
 
-Martin pose que les définitions sont aussi nombreuses que les programmeurs, puis interroge six praticiens. L'intérêt n'est pas de choisir la bonne : chaque définition ajoute un critère que les autres n'ont pas.
+Martin posits that definitions are as numerous as programmers, then questions six practitioners. The interest is not in choosing the right one: each definition adds a criterion the others lack.
 
-### Bjarne Stroustrup — l'élégance et le détail (p. 7-8)
+### Bjarne Stroustrup — elegance and detail (p. 7-8)
 
-La définition demande : élégance et efficacité ; logique directe pour que les bugs ne puissent se cacher ; dépendances minimales pour faciliter la maintenance ; gestion d'erreur complète selon une stratégie articulée ; performance proche de l'optimum, pour ne pas inciter à des optimisations sans principes qui enlaidiraient le code. Elle se termine par la formule la plus condensée du chapitre :
+The definition demands: elegance and efficiency; direct logic so that bugs cannot hide; minimal dependencies to ease maintenance; complete error handling according to an articulated strategy; performance close to the optimum, so as not to encourage unprincipled optimizations that would uglify the code. It ends with the most condensed formula of the chapter:
 
 > Clean code does one thing well. (p. 7)
 
-Le commentaire de Martin extrait trois idées :
+Martin's commentary extracts three ideas:
 
-- **« elegant »** renvoie au plaisir : le dictionnaire donne « pleasingly graceful and stylish », « pleasingly ingenious and simple ». Le mot clé est *pleasing* : lire du code propre doit procurer le plaisir d'une boîte à musique bien faite.
-- **L'efficacité** est mentionnée deux fois, et pas seulement par réflexe d'inventeur du C++ : des cycles gaspillés sont inefficaces et déplaisants. Le mot décisif est **« tempt »** — le mauvais code *tente* le désordre de croître ; ceux qui le modifient ont tendance à l'aggraver. C'est le point d'articulation avec la métaphore des fenêtres cassées, empruntée à Dave Thomas et Andy Hunt : une fenêtre brisée signale que personne ne se soucie du bâtiment, alors on en casse d'autres, puis on couvre la façade de graffitis.
-- **La gestion d'erreur complète** relève de l'attention au détail ; les erreurs abrégées, fuites mémoire, conditions de course et nommages incohérents sont autant de manières de glisser sur les détails.
+- **"elegant"** refers to pleasure: the dictionary gives "pleasingly graceful and stylish", "pleasingly ingenious and simple". The key word is *pleasing*: reading clean code should provide the pleasure of a well-made music box.
+- **Efficiency** is mentioned twice, and not only out of reflex as the inventor of C++: wasted cycles are inefficient and unpleasant. The decisive word is **"tempt"** — bad code *tempts* mess to grow; those who modify it tend to worsen it. This is the articulation point with the broken windows metaphor, borrowed from Dave Thomas and Andy Hunt: a broken window signals that nobody cares about the building, so more are broken, then the facade is covered with graffiti.
+- **Complete error handling** belongs to attention to detail; abbreviated errors, memory leaks, race conditions and inconsistent naming are so many ways of sliding over details.
 
-La clôture « one thing well » est reliée à une famille de principes de conception qui se ramènent tous à cet avertissement. Le mauvais code veut trop faire : intention brouillée, finalité ambiguë. Le code propre est concentré ; chaque fonction, chaque classe, chaque module manifeste une intention unique, sans distraction par les détails alentour.
+The closing "one thing well" is linked to a family of design principles that all come back to this warning. Bad code wants to do too much: blurred intention, ambiguous purpose. Clean code is concentrated; each function, each class, each module manifests a single intention, without distraction from surrounding details.
 
-### Grady Booch — la lisibilité et l'intention (p. 8-9)
+### Grady Booch — readability and intention (p. 8-9)
 
-La définition est courte et déplace l'accent du produire vers le lire :
+The definition is short and shifts the emphasis from producing to reading:
 
 > Clean code reads like well-written prose. (p. 8)
 
-Booch ajoute : simple et direct, il n'obscurcit jamais l'intention du concepteur, il est plein d'abstractions nettes (`crisp abstractions`) et de lignes de contrôle directes. Martin file la métaphore littéraire : dans un bon livre, les mots disparaissent au profit des images. Le code propre ne sera jamais *Le Seigneur des anneaux*, mais il doit, comme un roman, exposer les tensions du problème, les porter jusqu'à un climax, puis procurer le « Ah ! évidemment ! » de la résolution.
+Booch adds: simple and direct, it never obscures the designer's intention, it is full of crisp abstractions (`crisp abstractions`) and straightforward lines of control. Martin spins the literary metaphor: in a good book, words disappear in favor of images. Clean code will never be *The Lord of the Rings*, but it must, like a novel, expose the tensions of the problem, carry them to a climax, then provide the "Ah! of course!" of resolution.
 
-Le commentaire le plus fin porte sur l'oxymore « crisp abstraction » : *crisp* est presque synonyme de concret (« briskly decisive and matter-of-fact, without hesitation or unnecessary detail »). Le message est que le code doit être factuel plutôt que spéculatif, ne contenir que le nécessaire, et donner au lecteur l'impression d'une décision prise.
+The most subtle commentary concerns the oxymoron "crisp abstraction": *crisp* is almost synonymous with concrete ("briskly decisive and matter-of-fact, without hesitation or unnecessary detail"). The message is that code must be factual rather than speculative, contain only what is necessary, and give the reader the impression of a decision taken.
 
-### « Big » Dave Thomas — le changement et les tests (p. 9)
+### "Big" Dave Thomas — change and tests (p. 9)
 
-La définition est la plus opérationnelle des six : le code propre peut être lu **et enrichi** par un développeur autre que son auteur ; il a des tests unitaires et d'acceptation ; des noms significatifs ; une seule manière de faire une chose plutôt que plusieurs ; des dépendances minimales et explicitement définies ; une API claire et minimale ; il est « literate » — référence à la programmation lettrée de Knuth — car selon le langage, tout ne peut pas être dit clairement dans le code seul.
+The definition is the most operational of the six: clean code can be read **and enhanced** by a developer other than its author; it has unit and acceptance tests; meaningful names; a single way of doing a thing rather than several; minimal and explicitly defined dependencies; a clear and minimal API; it is "literate" — a reference to Knuth's literate programming — because depending on the language, not everything can be said clearly in the code alone.
 
-Martin isole trois apports :
+Martin isolates three contributions:
 
-1. **La lisibilité ne suffit pas** : il y a une différence entre le code facile à lire et le code facile à changer.
-2. **Les tests font partie de la définition.** Il y a dix ans, cela aurait surpris ; le TDD a changé la donne. La formule est sans nuance : du code sans tests n'est pas propre, quelle que soit son élégance.
-3. **« Minimal », deux fois** : le petit vaut mieux que le grand, refrain constant de la littérature logicielle.
+1. **Readability is not enough**: there is a difference between code easy to read and code easy to change.
+2. **Tests are part of the definition.** Ten years ago this would have been surprising; TDD changed the game. The formula is unqualified: code without tests is not clean, whatever its elegance.
+3. **"Minimal", twice**: small is better than big, a constant refrain in software literature.
 
-### Michael Feathers — le soin (p. 10)
+### Michael Feathers — care (p. 10)
 
-La définition refuse la liste de qualités pour remonter à leur cause :
+The definition refuses the list of qualities to go back to their cause:
 
 > Clean code always looks like it was written by someone who cares. (p. 10)
 
-Le test proposé est celui de l'amélioration impossible : rien d'évident à améliorer, tout a été pensé, et si l'on imagine une amélioration, on revient au point de départ, en appréciation du travail de quelqu'un qui aime son métier.
+The test proposed is that of impossible improvement: nothing obvious to improve, everything has been thought through, and if one imagines an improvement, one returns to the starting point, in appreciation of the work of someone who loves their trade.
 
-Martin en tire le mot du livre : *care*. Le sous-titre possible serait « How to Care for Code ». Le code propre est du code dont quelqu'un s'est occupé : temps pris pour le garder simple et ordonné, attention portée aux détails. C'est la seule définition qui ne décrit aucune propriété du code : elle décrit l'**intention** de son auteur, et fait de la qualité une conséquence de l'attention.
+Martin draws the book's key word from it: *care*. The possible subtitle would be "How to Care for Code". Clean code is code someone has taken care of: time taken to keep it simple and orderly, attention paid to details. It is the only definition that describes no property of the code: it describes the **intention** of its author, and makes quality a consequence of attention.
 
-### Ron Jeffries — la liste de Beck (p. 10-11)
+### Ron Jeffries — Beck's list (p. 10-11)
 
-Jeffries part des règles de Beck sur le code simple, en ordre de priorité :
+Jeffries starts from Beck's rules on simple code, in order of priority:
 
-1. passe tous les tests ;
-2. ne contient aucune duplication ;
-3. exprime toutes les idées de conception présentes dans le système ;
-4. minimise le nombre d'entités (classes, méthodes, fonctions, etc.).
+1. passes all the tests;
+2. contains no duplication;
+3. expresses all the design ideas present in the system;
+4. minimizes the number of entities (classes, methods, functions, etc.).
 
-Il se concentre sur la duplication : répéter la même chose signale qu'une idée n'est pas bien représentée dans le code ; il faut identifier l'idée et l'exprimer plus clairement. L'expressivité inclut les noms significatifs — il renomme volontiers plusieurs fois, le renommage étant devenu bon marché avec les outils modernes comme Eclipse. Elle va plus loin : un objet ou une méthode qui fait plus d'une chose doit être scindé ; pour une méthode, c'est `Extract Method`, avec une méthode qui dit **quoi** et des sous-méthodes qui disent **comment**.
+He focuses on duplication: repeating the same thing signals that an idea is not well represented in the code; one must identify the idea and express it more clearly. Expressiveness includes meaningful names — he readily renames several times, renaming having become cheap with modern tools such as Eclipse. It goes further: an object or a method that does more than one thing must be split; for a method, that is `Extract Method`, with a method that says **what** and sub-methods that say **how**.
 
-Il ajoute une observation d'expérience : tous les programmes sont faits d'éléments très semblables — par exemple « trouver quelque chose dans une collection ». Il enveloppe alors l'implémentation dans une méthode ou une classe plus abstraite, ce qui permet de commencer par une `HashMap` et de changer plus tard, tout en l'empêchant d'implémenter un comportement de collection arbitraire alors que quelques recherches simples suffisent.
+He adds an observation from experience: all programs are made of very similar elements — for example "find something in a collection". He then wraps the implementation in a more abstract method or class, which makes it possible to start with a `HashMap` and change later, while preventing it from implementing arbitrary collection behavior when a few simple searches suffice.
 
-Sa synthèse est retenue par Martin comme un résumé du livre : duplication réduite, forte expressivité, construction précoce d'abstractions simples (p. 11).
+His synthesis is retained by Martin as a summary of the book: reduced duplication, strong expressiveness, early construction of simple abstractions (p. 11).
 
-### Ward Cunningham — l'absence de surprise (p. 11-12)
+### Ward Cunningham — the absence of surprise (p. 11-12)
 
-La définition est la plus difficile à contester et la plus difficile à obtenir : on reconnaît du code propre quand chaque routine se révèle « pretty much what you expected » (p. 11). Le beau code, ajoute-t-il, est celui qui donne l'impression que le langage a été fait pour le problème.
+The definition is the hardest to contest and the hardest to obtain: one recognizes clean code when each routine turns out to be "pretty much what you expected" (p. 11). Beautiful code, he adds, is code that gives the impression the language was made for the problem.
 
-Martin note que la phrase semble si raisonnable qu'elle en devient banale — puis la retourne en question : quand avez-vous vu pour la dernière fois un module conforme à vos attentes ? N'est-ce pas plutôt l'égarement qui est la règle ? La réponse attendue par Cunningham est que le code propre ne surprend pas, n'exige presque aucun effort, est évident, simple et convaincant ; chaque module prépare le suivant et indique comment il sera écrit ; l'ensemble est si bien écrit qu'on ne le remarque pas.
+Martin notes that the phrase seems so reasonable that it becomes banal — then turns it into a question: when did you last see a module that matched your expectations? Is it not rather bewilderment that is the rule? The answer Cunningham expects is that clean code does not surprise, requires almost no effort, is obvious, simple and convincing; each module prepares the next and indicates how it will be written; the whole is so well written that one does not notice it.
 
-Le second point est une leçon de responsabilité : on accuse volontiers les langages de ne pas être adaptés au problème. Cunningham renvoie la charge au programmeur — c'est à lui de rendre le langage simple d'apparence. Ce n'est pas le langage qui rend le programme simple.
+The second point is a lesson in responsibility: one readily blames languages for not being adapted to the problem. Cunningham shifts the charge to the programmer — it is up to them to make the language simple in appearance. It is not the language that makes the program simple.
 
-### Ce que chaque définition ajoute
+### What each definition adds
 
-| Auteur | Critère apporté | Ce qu'il ajoute aux autres | Page |
+| Author | Criterion added | What it adds to the others | Page |
 |---|---|---|---|
-| Stroustrup | Élégance, efficacité, intention unique | Le plaisir de lecture, l'attention au détail, la tentation du désordre | 7-8 |
-| Booch | Lisibilité, intention, abstraction nette | La métaphore du texte et l'exigence de non-spéculation | 8-9 |
-| Thomas | Lisibilité **et** facilité de changement | Les tests comme condition, l'API minimale, la littératie | 9 |
-| Feathers | Soin porté par l'auteur | La cause motivationnelle, pas une propriété | 10 |
-| Jeffries | Duplication, expressivité, abstractions précoces | Une checklist hiérarchisée et des gestes concrets | 10-11 |
-| Cunningham | Absence de surprise, adéquation au langage | Le test du lecteur et la responsabilité du programmeur | 11-12 |
+| Stroustrup | Elegance, efficiency, single intention | The pleasure of reading, attention to detail, the temptation of mess | 7-8 |
+| Booch | Readability, intention, crisp abstraction | The text metaphor and the requirement of non-speculation | 8-9 |
+| Thomas | Readability **and** ease of change | Tests as a condition, minimal API, literacy | 9 |
+| Feathers | Care shown by the author | The motivational cause, not a property | 10 |
+| Jeffries | Duplication, expressiveness, early abstractions | A hierarchical checklist and concrete gestures | 10-11 |
+| Cunningham | Absence of surprise, fit to the language | The reader's test and the programmer's responsibility | 11-12 |
 
-Les six définitions ne se contredisent pas ; elles se répartissent sur trois axes : ce que le code **est** (structure, abstraction), ce qu'il **produit** chez le lecteur (plaisir, évidence, absence de surprise), et ce qu'il **permet** (changement, tests, enrichissement par autrui).
+The six definitions do not contradict each other; they are distributed along three axes: what the code **is** (structure, abstraction), what it **produces** in the reader (pleasure, obviousness, absence of surprise), and what it **makes possible** (change, tests, enhancement by others).
 
 ---
 
 ## 9. Schools of Thought (p. 12-13)
 
-Martin répond à sa propre question en différant : sa définition, c'est le livre entier, « in hideous detail ». Il annonce la tonalité : les opinions seront présentées comme des absolus, sans excuse pour leur intransigeance, parce qu'elles sont, à ce stade de leur carrière, des absolus pour lui et ses collègues. C'est leur école de pensée.
+Martin answers his own question by deferring: his definition is the whole book, "in hideous detail". He announces the tone: opinions will be presented as absolutes, without apology for their intransigence, because they are, at this stage of their career, absolutes for him and his colleagues. It is their school of thought.
 
-L'analogie est celle des arts martiaux : il n'y a pas d'accord sur le meilleur art ni sur la meilleure technique ; les maîtres fondent leur école — Gracie Jiu Jitsu au Brésil, Hakkoryu Jiu Jitsu d'Okuyama Ryuho à Tokyo, Jeet Kune Do de Bruce Lee aux États-Unis. L'élève s'immerge dans l'enseignement d'un maître, souvent à l'exclusion des autres ; plus tard, il peut changer de maître pour élargir sa pratique ; certains fondent leur propre école.
+The analogy is that of martial arts: there is no agreement on the best art or the best technique; masters found their school — Gracie Jiu Jitsu in Brazil, Okuyama Ryuho's Hakkoryu Jiu Jitsu in Tokyo, Bruce Lee's Jeet Kune Do in the United States. The student immerses themselves in the teaching of a master, often to the exclusion of others; later, they can change master to broaden their practice; some found their own school.
 
-La conclusion est un relativisme **pratique**, pas sceptique :
+The conclusion is a **practical** relativism, not skeptical:
 
-- aucune école n'est absolument juste ;
-- à l'intérieur d'une école, on agit comme si ses enseignements étaient justes — il y a une bonne manière de pratiquer ;
-- cette justesse interne n'invalide pas les autres écoles.
+- no school is absolutely right;
+- within a school, one acts as if its teachings were right — there is a good way to practice;
+- this internal rightness does not invalidate other schools.
 
-Le livre est donc présenté comme la description de l'« Object Mentor School of Clean Code ». La promesse est conditionnelle : suivre ces enseignements procurera les bénéfices que les auteurs ont connus. Mais il ne faut pas croire qu'ils sont « right in any absolute sense » ; d'autres écoles et d'autres maîtres ont autant de titres au professionnalisme.
+The book is therefore presented as the description of the "Object Mentor School of Clean Code". The promise is conditional: following these teachings will provide the benefits the authors have known. But one must not believe they are "right in any absolute sense"; other schools and other masters have as much claim to professionalism.
 
-Le dernier paragraphe assume la controverse : beaucoup de recommandations sont discutables, certaines seront violemment rejetées, et c'est acceptable — les auteurs ne revendiquent pas l'autorité finale. Ce qu'ils demandent n'est pas l'accord, mais l'examen d'un point de vue nourri de décennies d'essais et d'erreurs.
+The last paragraph acknowledges controversy: many recommendations are debatable, some will be violently rejected, and that is acceptable — the authors do not claim final authority. What they ask for is not agreement, but examination of a point of view nourished by decades of trial and error.
 
-Il y a là une tension à noter : le texte revendique des absolus **et** refuse l'autorité finale. Les deux ne sont pas contradictoires si « absolu » désigne la force avec laquelle on applique une règle dans une pratique, et non sa vérité universelle.
+There is a tension to note here: the text claims absolutes **and** refuses final authority. The two are not contradictory if "absolute" designates the strength with which one applies a rule in a practice, and not its universal truth.
 
 ---
 
 ## 10. We Are Authors (p. 13-14)
 
-Le point de départ est un détail de `Javadoc` : le champ `@author` dit qui nous sommes. Nous sommes des auteurs ; un auteur a des lecteurs, et il est responsable de bien communiquer avec eux. La consigne est donc : à chaque ligne écrite, se souvenir qu'on écrit pour des lecteurs qui jugeront l'effort.
+The starting point is a detail of `Javadoc`: the `@author` field says who we are. We are authors; an author has readers, and is responsible for communicating well with them. The instruction is therefore: with every line written, remember that one writes for readers who will judge the effort.
 
-### Le ratio lecture/écriture
+### The read/write ratio
 
-L'objection est naturelle : combien de fois le code est-il vraiment lu ? L'essentiel de l'effort ne va-t-il pas à l'écrire ?
+The objection is natural: how often is code really read? Does not most of the effort go into writing it?
 
-La réponse est une observation, pas une étude. Dans les années 1980 et 1990, des éditeurs comme Emacs enregistraient chaque frappe ; on pouvait rejouer une heure de travail comme un film accéléré. Le résultat est décrit comme fascinant : la grande majorité du rejeu est du défilement et de la navigation vers d'autres modules.
+The answer is an observation, not a study. In the 1980s and 1990s, editors such as Emacs recorded every keystroke; one could replay an hour of work like a fast-forwarded film. The result is described as fascinating: the vast majority of the replay is scrolling and navigating to other modules.
 
-Le récit détaillé de la session — entrer dans le module, descendre vers la fonction, hésiter, remonter vérifier l'initialisation d'une variable, redescendre, taper, effacer, retaper, effacer, taper à moitié autre chose, effacer encore, aller voir l'appelant, revenir, retaper le même code, hésiter, effacer, ouvrir une fenêtre pour vérifier une redéfinition dans une sous-classe — sert à rendre visible ce que le regard rétrospectif efface : écrire du code est surtout lire du code.
+The detailed account of the session — enter the module, descend to the function, hesitate, go back up to check the initialization of a variable, go back down, type, erase, retype, erase, type half of something else, erase again, go see the caller, come back, retype the same code, hesitate, erase, open a window to check an override in a subclass — serves to make visible what hindsight erases: writing code is mostly reading code.
 
 > the ratio of time spent reading vs. writing is well over 10:1. (p. 14)
 
-La conséquence est un renversement d'optimisation : puisque le ratio est si élevé, on veut que la lecture soit facile, **même si cela rend l'écriture plus difficile**. Et l'objection tombe d'elle-même : on ne peut pas écrire sans lire, donc faciliter la lecture facilite en fait l'écriture. Le code écrit aujourd'hui sera facile ou difficile à écrire selon la lisibilité du code alentour. La formule finale est celle qui revient dans tout le livre : si vous voulez aller vite, si vous voulez finir tôt, rendez le code facile à lire.
+The consequence is a reversal of optimization: since the ratio is so high, one wants reading to be easy, **even if that makes writing harder**. And the objection collapses by itself: one cannot write without reading, so making reading easier actually makes writing easier. The code written today will be easy or hard to write according to the readability of the surrounding code. The final formula is the one that returns throughout the book: if you want to go fast, if you want to finish early, make the code easy to read.
 
-| Affirmation | Ce qu'elle règle | Page |
+| Claim | What it settles | Page |
 |---|---|---|
-| `@author` : nous sommes des auteurs | L'idée que le code est un brouillon personnel | 13 |
-| Le rejeu montre surtout de la navigation | L'illusion que l'effort est dans la frappe | 13-14 |
-| Ratio supérieur à 10:1 | La priorité donnée à l'écriture | 14 |
-| Lecture facile rend l'écriture plus facile | Le faux arbitrage lisibilité/vitesse | 14 |
+| `@author`: we are authors | The idea that code is a personal draft | 13 |
+| The replay shows mostly navigation | The illusion that effort is in typing | 13-14 |
+| Ratio above 10:1 | The priority given to writing | 14 |
+| Easy reading makes writing easier | The false readability/speed trade-off | 14 |
 
 ---
 
 ## 11. The Boy Scout Rule (p. 14)
 
-Écrire proprement ne suffit pas : il faut **maintenir** la propreté dans le temps. Le code pourrit ; il faut donc agir activement contre la dégradation.
+Writing cleanly is not enough: cleanliness must be **maintained** over time. Code rots; one must therefore act actively against degradation.
 
-La règle empruntée aux Boy Scouts of America :
+The rule borrowed from the Boy Scouts of America:
 
 > Leave the campground cleaner than you found it. (p. 14)
 
-La note (p. 14) en donne l'origine : le message d'adieu de Baden-Powell aux scouts — essayer de laisser le monde un peu meilleur qu'on ne l'a trouvé.
+The note (p. 14) gives its origin: Baden-Powell's farewell message to scouts — try to leave the world a little better than you found it.
 
-L'application est modeste et cumulative : si chacun enregistre son code un peu plus propre qu'il ne l'a trouvé, le code ne peut pas pourrir. Le nettoyage n'a pas besoin d'être important — renommer une variable, découper une fonction un peu trop grande, éliminer une petite duplication, nettoyer un `if` composite. La vraie question est posée au lecteur : peut-on imaginer un projet où le code s'améliore avec le temps ? Et toute autre option est-elle professionnelle ? L'amélioration continue est présentée comme une composante intrinsèque du professionnalisme.
+The application is modest and cumulative: if everyone checks in their code a little cleaner than they found it, the code cannot rot. The cleanup does not need to be important — rename a variable, split a slightly too large function, eliminate a small duplication, clean up a compound `if`. The real question is put to the reader: can one imagine a project where code improves over time? And is any other option professional? Continuous improvement is presented as an intrinsic component of professionalism.
 
-Deux limites que le texte ne fixe pas : l'échelle du nettoyage (« one variable », « one small bit ») et le lien avec la tâche en cours. La règle est un principe de direction, pas une politique de commit.
+Two limits the text does not set: the scale of cleanup ("one variable", "one small bit") and the link with the current task. The rule is a direction principle, not a commit policy.
 
 ---
 
 ## 12. Prequel and Principles (p. 15)
 
-Le livre est présenté comme une « préquelle » à *Agile Software Development: Principles, Patterns, and Practices* (PPP, 2002). PPP traite des principes de conception orientée objet et des pratiques des développeurs professionnels. Qui ne l'a pas lu y trouvera la suite de l'histoire ; qui l'a lu retrouvera, au niveau du code, des sentiments déjà exprimés.
+The book is presented as a "prequel" to *Agile Software Development: Principles, Patterns, and Practices* (PPP, 2002). PPP deals with object-oriented design principles and the practices of professional developers. Those who have not read it will find the rest of the story there; those who have will find, at the code level, feelings already expressed.
 
-Le chapitre annonce enfin les principes de conception cités sporadiquement dans le livre : `SRP` (Single Responsibility Principle), `OCP` (Open Closed Principle), `DIP` (Dependency Inversion Principle), entre autres. Ils ne sont pas démontrés ici : ils sont décrits en profondeur dans PPP. C'est un avertissement de lecture : le vocabulaire SOLID arrive par emprunt, pas par construction.
+The chapter finally announces the design principles cited sporadically in the book: `SRP` (Single Responsibility Principle), `OCP` (Open Closed Principle), `DIP` (Dependency Inversion Principle), among others. They are not demonstrated here: they are described in depth in PPP. It is a reading warning: the SOLID vocabulary arrives by borrowing, not by construction.
 
 ---
 
 ## 13. Conclusion (p. 15)
 
-La conclusion désarme l'attente méthodologique. Les livres sur l'art ne promettent pas de faire de vous un artiste ; ils donnent des outils, des techniques et des processus de pensée que d'autres artistes ont utilisés. De même, ce livre ne peut pas promettre de faire de vous un bon programmeur, ni de vous donner le `code-sense`. Il peut seulement montrer les processus de pensée de bons programmeurs, leurs astuces, leurs techniques et leurs outils.
+The conclusion disarms methodological expectation. Books on art do not promise to make you an artist; they give tools, techniques and thought processes that other artists have used. Likewise, this book cannot promise to make you a good programmer, nor to give you `code-sense`. It can only show the thought processes of good programmers, their tricks, techniques and tools.
 
-Le contenu annoncé est concret et abondant : beaucoup de code, du bon et du mauvais, du mauvais transformé en bon, des listes d'heuristiques, de disciplines et de techniques, des exemples en série. Puis vient la phrase qui rend le lecteur responsable : après cela, c'est à vous. La chute est une vieille plaisanterie : un violoniste perdu demande son chemin vers Carnegie Hall à un vieil homme ; celui-ci regarde le violon sous son bras et répond de pratiquer, encore et encore.
+The announced content is concrete and abundant: a lot of code, good and bad, bad transformed into good, lists of heuristics, disciplines and techniques, examples in series. Then comes the sentence that makes the reader responsible: after that, it is up to you. The ending is an old joke: a lost violinist asks an old man the way to Carnegie Hall; the old man looks at the violin under his arm and answers: practice, practice, practice.
 
-Le chapitre se ferme donc sur une thèse cohérente avec son ouverture : le code ne disparaîtra pas, la propreté ne s'achète pas, et la compétence est une pratique. Les chapitres suivants sont des instruments de cette pratique, pas des substituts.
+The chapter therefore closes on a thesis consistent with its opening: code will not disappear, cleanliness cannot be bought, and competence is a practice. The following chapters are instruments of that practice, not substitutes.
 
 ---
 
-## Tableau de synthèse — l'argument du chapitre
+## Summary table — the chapter's argument
 
-| Argument | Ce qu'il répond | Page |
+| Argument | What it answers | Page |
 |---|---|---|
-| Le code est la forme exécutable des exigences | À l'annonce de la fin du code | 2 |
-| Une entreprise est morte de son code | Au « le mauvais code est un défaut esthétique » | 3-4 |
-| Le désordre décroît asymptotiquement la productivité | Au « on ajoutera des gens » | 4 |
-| La refonte échoue par la course à la parité | À la fuite en avant du grand redesign | 5 |
-| La faute est dans le développeur | Au procès des managers et des plannings | 5-6 |
-| Salir ne fait pas gagner de temps, même à court terme | Au compromis « vite maintenant, propre après » | 6 |
-| Le `code-sense` se voit à la capacité de transformer | À « je reconnais le bon code, donc je sais en écrire » | 7 |
-| Six définitions se complètent | À la recherche d'une définition unique | 7-12 |
-| Le livre est une école, pas une vérité | À la tentation du dogme | 12-13 |
-| Lire coûte plus que écrire (plus de 10:1) | À l'optimisation de la frappe | 14 |
-| Laisser le code plus propre qu'on l'a trouvé | À l'idée que la propreté est un état acquis | 14 |
+| Code is the executable form of requirements | The announcement of the end of code | 2 |
+| A company died of its code | "Bad code is an aesthetic defect" | 3-4 |
+| Mess asymptotically decreases productivity | "We'll add people" | 4 |
+| The rewrite fails through the race for parity | The headlong flight of the grand redesign | 5 |
+| The fault is in the developer | The trial of managers and schedules | 5-6 |
+| Dirtying code does not save time, even in the short term | The trade-off "fast now, clean later" | 6 |
+| `code-sense` shows in the ability to transform | "I recognize good code, therefore I know how to write it" | 7 |
+| Six definitions complement each other | The search for a single definition | 7-12 |
+| The book is a school, not a truth | The temptation of dogma | 12-13 |
+| Reading costs more than writing (over 10:1) | The optimization of typing | 14 |
+| Leave the code cleaner than you found it | The idea that cleanliness is an acquired state | 14 |
 
 ---
 
-## Ce que le chapitre ne dit pas
+## What the chapter does not say
 
-**Les preuves.** Le chapitre argumente par récit et par autorité, pas par mesure :
+**The evidence.** The chapter argues by narrative and authority, not by measurement:
 
-- L'histoire de l'entreprise (p. 3-4) est un souvenir personnel, complété vingt ans plus tard par un témoignage unique. La causalité (« le mauvais code a coulé l'entreprise ») est une attribution, pas une démonstration : ni chiffres, ni comparaison, ni examen du marché, de la concurrence ou de la gestion.
-- La « loi de LeBlanc » (p. 4) est un aphorisme. Elle décrit une régularité d'expérience, sans mécanisme ni vérification.
-- La décroissance « asymptotique » de la productivité (p. 4) est affirmée ; la figure 1-1 n'est pas restituée par l'extraction, et aucune donnée n'est donnée dans le texte.
-- Le ratio « well over 10:1 » (p. 14) vient d'un rejeu de sessions d'édition personnelles, sans échantillon, sans protocole, sans distinction entre langages ou tailles de base de code.
-- L'affirmation que salir ralentit **immédiatement** (p. 6) est la thèse centrale du chapitre et n'est étayée par aucune expérience contrôlée.
+- The company story (p. 3-4) is a personal memory, completed twenty years later by a single testimony. Causality ("bad code sank the company") is an attribution, not a demonstration: no figures, no comparison, no examination of the market, competition or management.
+- The "LeBlanc law" (p. 4) is an aphorism. It describes a regularity of experience, without mechanism or verification.
+- The "asymptotic" decay of productivity (p. 4) is asserted; figure 1-1 is not reproduced by the extraction, and no data are given in the text.
+- The "well over 10:1" ratio (p. 14) comes from replaying personal editing sessions, without sample, without protocol, without distinction between languages or codebase sizes.
+- The claim that dirtying code slows one down **immediately** (p. 6) is the central thesis of the chapter and is supported by no controlled experiment.
 
-**Les définitions.** Les six définitions (p. 7-12) sont des opinions d'experts, non des critères opérationnels. Elles se recouvrent largement ; le chapitre ne fournit aucune procédure pour arbitrer un désaccord entre elles, ni pour mesurer « l'élégance », « le soin » ou « l'absence de surprise ». Le lecteur doit les traiter comme des axes de revue, pas comme une métrique.
+**The definitions.** The six definitions (p. 7-12) are expert opinions, not operational criteria. They overlap widely; the chapter provides no procedure to arbitrate a disagreement between them, nor to measure "elegance", "care" or "absence of surprise". The reader must treat them as review axes, not as a metric.
 
-**Le contexte.** Le livre date de 2008 : langages de niche et `DSL` en croissance, `Javadoc`, Eclipse cité comme outil rendant le renommage bon marché, rejeux de sessions sous Emacs. Les allusions culturelles (Dilbert, les nettoyeurs de téléphones, les arts martiaux, Carnegie Hall) situent le ton de l'époque. La thèse sur la disparition du code vise la génération automatique à partir de spécifications ; elle ne traite pas de l'apprentissage statistique, qui produit du code sans spécification formelle préalable — cas auquel l'argument « le code est la forme précise des exigences » ne répond pas directement.
+**The context.** The book dates from 2008: niche languages and growing `DSL`s, `Javadoc`, Eclipse cited as a tool making renaming cheap, session replays under Emacs. Cultural allusions (Dilbert, phone cleaners, martial arts, Carnegie Hall) situate the tone of the era. The thesis on the disappearance of code targets automatic generation from specifications; it does not address statistical learning, which produces code without prior formal specification — a case to which the argument "code is the precise form of requirements" does not directly answer.
 
-**Le périmètre.** Le chapitre ne contient aucun exemple de code : pas un listing, pas un avant/après. Il ne dit pas comment mesurer un désordre, à partir de quel seuil une base est « irrécupérable », ni comment arbitrer entre nettoyage et échéance au-delà du principe « garder propre ». Il ne traite pas du code hérité qu'on ne peut pas modifier, ni des contraintes organisationnelles qui rendent la refonte impossible. La règle du Boy Scout n'est pas bornée : aucune limite de temps, de taille ou de périmètre n'est fixée, ce qui laisse ouvert le risque de dérive.
+**The scope.** The chapter contains no code example: not a listing, not a before/after. It does not say how to measure a mess, from what threshold a codebase is "irrecoverable", nor how to arbitrate between cleanup and deadline beyond the principle "keep it clean". It does not deal with legacy code that cannot be modified, nor with organizational constraints that make a rewrite impossible. The Boy Scout rule is unbounded: no time, size or scope limit is set, which leaves open the risk of drift.
 
-**La posture.** Le chapitre revendique des « absolus » (p. 12) tout en refusant l'autorité finale (p. 13). Cette tension est assumée rhétoriquement, mais elle n'est pas résolue : le lecteur doit décider seul du degré d'application.
+**The posture.** The chapter claims "absolutes" (p. 12) while refusing final authority (p. 13). This tension is rhetorically acknowledged, but it is not resolved: the reader must decide alone on the degree of application.
 
 ---
 
-## Lecture d'agent
+## Agent reading
 
-*Interprétation, pas contenu du livre.*
+*Interpretation, not book content.*
 
-1. **Optimiser la lecture, pas la production.** Le ratio supérieur à 10:1 (p. 14) signifie qu'un agent passe l'essentiel de son temps à reconstruire du contexte : chercher la définition, l'appelant, l'initialisation, la sous-classe. Une modification qui réduit ce coût pour le prochain lecteur — un nom, une frontière, un test lisible — vaut mieux qu'une modification qui n'ajoute que des lignes. Le critère de réussite d'un diff n'est pas sa taille, mais la diminution du travail de compréhension qu'il laisse derrière lui.
+1. **Optimize reading, not production.** The ratio above 10:1 (p. 14) means an agent spends most of its time reconstructing context: finding the definition, the caller, the initialization, the subclass. A modification that reduces this cost for the next reader — a name, a boundary, a readable test — is worth more than a modification that only adds lines. The success criterion of a diff is not its size, but the reduction in comprehension work it leaves behind.
 
-2. **Traiter la règle du Boy Scout comme une politique de diff bornée.** Le livre demande de laisser le terrain plus propre, et donne l'échelle : une variable, une fonction, une duplication, un `if`. Un agent peut l'appliquer comme contrainte de sortie : toute modification laisse au moins une amélioration locale, petite et sans changement de comportement, séparée du changement fonctionnel. La version non bornée de la règle — « nettoyer tant qu'on y est » — produit des diffs illisibles et des régressions, ce que le chapitre ne prévoit pas.
+2. **Treat the Boy Scout rule as a bounded diff policy.** The book asks to leave the ground cleaner, and gives the scale: one variable, one function, one duplication, one `if`. An agent can apply it as an exit constraint: every modification leaves at least one local improvement, small and without behavior change, separated from the functional change. The unbounded version of the rule — "clean up while you're at it" — produces unreadable diffs and regressions, which the chapter does not anticipate.
 
-3. **Utiliser les six définitions comme grille de revue, pas comme score.** Chaque définition isole un échec différent : intention multiple (Stroustrup), intention obscure (Booch), impossible à changer ou sans tests (Thomas), travail non soigné (Feathers), duplication et manque d'expressivité (Jeffries), surprise du lecteur (Cunningham). Une revue peut demander laquelle de ces six propriétés est cassée, au lieu de disputer d'un « niveau de qualité » global.
+3. **Use the six definitions as a review grid, not as a score.** Each definition isolates a different failure: multiple intentions (Stroustrup), obscure intention (Booch), impossible to change or without tests (Thomas), unkempt work (Feathers), duplication and lack of expressiveness (Jeffries), reader surprise (Cunningham). A review can ask which of these six properties is broken, instead of arguing over a global "quality level".
 
-4. **Suivre l'école locale, pas les absolus du livre.** Le chapitre présente ses règles comme une école de pensée parmi d'autres (p. 12-13). Dans un dépôt réel, l'école locale — conventions de nommage, structure des modules, style de tests — est ce qui rend le code prévisible pour ses lecteurs. Un agent qui applique les absolus d'un livre contre les conventions du dépôt fabrique exactement la surprise que Cunningham définit comme l'échec de la propreté.
+4. **Follow the local school, not the book's absolutes.** The chapter presents its rules as a school of thought among others (p. 12-13). In a real repository, the local school — naming conventions, module structure, test style — is what makes code predictable for its readers. An agent that applies a book's absolutes against the repository's conventions manufactures exactly the surprise Cunningham defines as the failure of cleanliness.

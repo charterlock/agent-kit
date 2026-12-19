@@ -1,298 +1,298 @@
-# Planifier avec des stories — chapitres 9-11
+# Planning with stories — chapters 9-11
 
-Digest de *User Stories Applied for Agile Software Development* (Mike Cohn, 2004), chapitres 9 à 11, p. 97-129. Ces trois chapitres quittent l'écriture et la découpe pour traiter l'usage des stories dans le pilotage : planifier une release, planifier une itération, mesurer la vélocité. Ils sont périphériques pour un kit centré sur la formulation et le découpage, mais ils fournissent les conventions de comptage et de priorisation dont ce kit a besoin pour ne pas raconter n'importe quoi en aval.
+Digest of *User Stories Applied for Agile Software Development* (Mike Cohn, 2004), chapters 9 to 11, p. 97-129. These three chapters leave writing and slicing to deal with the use of stories in steering: planning a release, planning an iteration, measuring velocity. They are peripheral for a kit centered on formulation and slicing, but they provide the counting and prioritization conventions the kit needs not to say just anything downstream.
 
-Le fil directeur est une économie de la précision. Cohn veut des plans suffisamment grossiers pour être honnêtes : « not so much detail that we give the false feeling of precision and accuracy, but enough planning that we can base actions on it » (p. 109). Toute la mécanique — points, vélocité, burndown — sert à rendre explicite ce qui est su, estimé ou deviné, jamais à produire une date certaine.
+The guiding thread is an economy of precision. Cohn wants plans coarse enough to be honest: "not so much detail that we give the false feeling of precision and accuracy, but enough planning that we can base actions on it" (p. 109). All the mechanics — points, velocity, burndown — serve to make explicit what is known, estimated or guessed, never to produce a certain date.
 
-## Chapitre 9 — Planning a Release (p. 97-107)
+## Chapter 9 — Planning a Release (p. 97-107)
 
-### Point de départ : roadmap et deux questions
+### Starting point: roadmap and two questions
 
-Cohn ouvre par une prescription de rythme : « Most software projects will do best with a new release every two to six months » (p. 97). Les projets web peuvent livrer plus souvent, mais regrouper des fonctionnalités apparentées dans une release reste bénéfique. Le point de départ recommandé est une *product development roadmap* listant les grands axes des prochaines releases, ce que Kent Beck appelle des thèmes. Cohn assume que cette roadmap changera, et le souhaite : les changements sont l'effet de l'apprentissage sur le produit, le marché et la capacité de l'équipe.
+Cohn opens with a pace prescription: "Most software projects will do best with a new release every two to six months" (p. 97). Web projects can release more often, but grouping related features in a release remains beneficial. The recommended starting point is a *product development roadmap* listing the major directions of upcoming releases, what Kent Beck calls themes. Cohn accepts that this roadmap will change, and wants it to: changes are the effect of learning about the product, the market and the team's capacity.
 
-Deux questions suffisent à amorcer la planification (p. 97) :
+Two questions are enough to start planning (p. 97):
 
-- quand veut-on la release ?
-- quelle est la priorité de chaque story ?
+- when do we want the release?
+- what is each story's priority?
 
-La suite consiste à estimer la quantité de travail réalisable par itération, puis à prédire le nombre d'itérations nécessaires pour une release qui réponde aux attentes du client.
+What follows consists in estimating the amount of work achievable per iteration, then predicting the number of iterations needed for a release that meets the customer's expectations.
 
-### Quand ? Une plage de dates plutôt qu'une date
+### When? A date range rather than a date
 
-Cohn préfère une plage négociée à une date unique : « We'd like to release in May, but as long as we release sometime in July, that's fine » (p. 98). La raison est structurelle : un processus itératif par stories permet facilement de fixer une date, difficilement de fixer le contenu à cette date. Une plage autorise des énoncés du type « après six ou sept itérations nous aurons le minimum fonctionnel, peut-être dix à douze pour tout ce qui figure sur la liste de souhaits 1.0 » (p. 98).
+Cohn prefers a negotiated range to a single date: "We'd like to release in May, but as long as we release sometime in July, that's fine" (p. 98). The reason is structural: an iterative story-based process easily makes it possible to set a date, but hard to fix the content at that date. A range allows statements like "after six or seven iterations we will have the functional minimum, perhaps ten to twelve for everything on the 1.0 wish list" (p. 98).
 
-Quand la date est réellement fixe — salon professionnel, release contractuelle pour un client clé — la planification est paradoxalement plus simple, car il y a moins de variables ; mais les arbitrages sur le contenu sont plus durs.
+When the date is truly fixed — trade show, contractual release for a key customer — planning is paradoxically simpler, because there are fewer variables; but trade-offs on content are harder.
 
-### Quoi ? Prioriser
+### What? Prioritizing
 
-La priorisation est la responsabilité du client. Cohn constate que le classement en haut/moyen/bas génère des disputes fastidieuses sur ce qui distingue un « haut » d'un « moyen », et emprunte à DSDM les règles MoSCoW (p. 98) :
+Prioritization is the customer's responsibility. Cohn observes that high/medium/low ranking generates tedious disputes about what distinguishes a "high" from a "medium", and borrows MoSCoW rules from DSDM (p. 98):
 
-- **Must have** — fondamental pour le système ;
-- **Should have** — important, mais contournable à court terme ; sans contrainte de temps, ces éléments seraient normalement obligatoires ;
-- **Could have** — peut sortir de la release si le temps manque ;
-- **Won't have this time** — désiré, reconnu comme relevant d'une release ultérieure.
+- **Must have** — fundamental to the system;
+- **Should have** — important, but workable around in the short term; without time constraint, these items would normally be mandatory;
+- **Could have** — can leave the release if time runs short;
+- **Won't have this time** — desired, acknowledged as belonging to a later release.
 
-Il faut noter une tension interne au chapitre. MoSCoW produit des catégories, alors que le résumé et les responsabilités exigent un ordre précis : « Stories should be prioritized into a specific order (first, second, third and so on) rather than into groups » (p. 106), et le client doit fournir « the precise order you value them », un tri en piles haut/moyen/bas étant jugé insuffisant (p. 107). Cohn présente donc un outil de catégorisation puis le récuse comme livrable final. Pour un kit, la lecture la plus cohérente est : MoSCoW comme vocabulaire de discussion, ordre strict comme artefact.
+Note an internal tension in the chapter. MoSCoW produces categories, whereas the summary and responsibilities require a precise order: "Stories should be prioritized into a specific order (first, second, third and so on) rather than into groups" (p. 106), and the customer must provide "the precise order you value them", with a high/medium/low stack sort deemed insufficient (p. 107). Cohn therefore presents a categorization tool then rejects it as final deliverable. For a kit, the most coherent reading is: MoSCoW as discussion vocabulary, strict order as artifact.
 
-#### Les facteurs de tri
+#### Sorting factors
 
-Cohn distingue deux familles de critères (p. 99). Côté technique : le risque que la story ne soit pas réalisable comme souhaité (performance exigée, algorithme nouveau), et l'impact d'un report sur d'autres stories — ne pas découvrir à la dernière itération que l'application doit être trois-tiers et multi-thread. Côté client/utilisateur : l'attrait pour une base large d'utilisateurs, l'attrait pour quelques utilisateurs importants, et la cohésion avec d'autres stories — une story « zoom out » peut être sans intérêt seule mais complémentaire d'un « zoom in » prioritaire.
+Cohn distinguishes two families of criteria (p. 99). On the technical side: the risk that the story cannot be achieved as desired (required performance, new algorithm), and the impact of postponing it on other stories — not discovering at the last iteration that the application must be three-tier and multithreaded. On the customer/user side: appeal to a broad user base, appeal to a few important users, and cohesion with other stories — a "zoom out" story may have no interest alone but complement a priority "zoom in" story.
 
-Développeurs et client ont chacun une séquence préférée. En cas de désaccord sur l'ordre : « the customer wins. Every time. » (p. 99). Mais le client ne peut pas prioriser sans information : il lui faut au minimum la durée approximative de chaque story. Les stories sont donc estimées *avant* d'être priorisées, et l'estimation figure sur la carte (Story Card 9.1, « Provide links back to previously viewed items », estimée à 3 jours, p. 100).
+Developers and customer each have a preferred sequence. In case of disagreement on order: "the customer wins. Every time." (p. 99). But the customer cannot prioritize without information: they need at minimum the approximate duration of each story. Stories are therefore estimated *before* being prioritized, and the estimate appears on the card (Story Card 9.1, "Provide links back to previously viewed items", estimated at 3 days, p. 100).
 
-Point méthodologique important : à ce stade le client n'additionne pas les estimations pour décider ce qui tient dans la release. Il s'en sert, avec sa propre évaluation de la valeur, pour ordonner les stories de façon à maximiser la valeur livrée (p. 99-100).
+Important methodological point: at this stage the customer does not add estimates to decide what fits in the release. They use them, with their own assessment of value, to order stories so as to maximize delivered value (p. 99-100).
 
-#### Le coût change la priorité
+#### Cost changes priority
 
-Un exemple personnel : une équipe construisait une interface Windows pour un client migrant d'un système DOS où la touche Entrée faisait avancer de champ en champ. Le client voulait la même chose sous Windows et jugeait le coût équivalent à celui de Tab. L'équipe estima le surcoût à environ une personne-semaine. « After hearing that, our customer quickly lowered her priority on that story » (p. 100). Haute priorité quand elle croyait à quelques heures ; nombre d'autres choses préférées à une semaine.
+A personal example: a team was building a Windows interface for a customer migrating from a DOS system where the Enter key moved from field to field. The customer wanted the same thing under Windows and judged the cost equivalent to Tab. The team estimated the extra cost at about one person-week. "After hearing that, our customer quickly lowered her priority on that story" (p. 100). High priority when she believed it took a few hours; many other things preferred to one week.
 
-La leçon n'est pas que le client est versatile, mais que la priorité n'est pas une valeur absolue : c'est un rapport valeur/coût, et l'estimation fait partie de l'information nécessaire au jugement.
+The lesson is not that the customer is fickle, but that priority is not an absolute value: it is a value/cost ratio, and the estimate is part of the information needed for judgment.
 
-#### Priorités mixtes : découper
+#### Mixed priorities: slice
 
-Si le client n'arrive pas à prioriser une story, c'est souvent qu'elle mélange des composants de valeurs différentes ; il faut la découper pour les prioriser séparément (p. 100). Story Card 9.2 : « Users can search for magazine articles by author, publication name, title, date or any combination of these. » Le client bloquait parce que la recherche par auteur et par titre était essentielle, le reste agréable mais non indispensable. Découpage en trois : recherche par auteur ou titre ; recherche par nom de publication ou date ; combinaison des critères.
+If the customer cannot prioritize a story, it is often because it mixes components of different values; it must be sliced to prioritize them separately (p. 100). Story Card 9.2: "Users can search for magazine articles by author, publication name, title, date or any combination of these." The customer was stuck because search by author and title was essential, the rest nice but not indispensable. Slicing into three: search by author or title; search by publication name or date; combination of criteria.
 
-C'est l'un des rares points du chapitre qui touche directement la découpe : l'incapacité à prioriser est traitée comme un symptôme de story mal formée, pas comme un défaut du client.
+This is one of the rare points in the chapter that directly touches slicing: inability to prioritize is treated as a symptom of a badly formed story, not as a customer defect.
 
-### Stories risquées
+### Risky stories
 
-Cohn rappelle le débat historique entre développement piloté par le risque — Barry Boehm et le spiral model, élimination précoce du risque (1988) — et développement commençant par les « juicy bits » — Tom Gilb (1988). Les approches agiles se rangent fermement dans le second camp : elles évitent de résoudre des risques trop tôt et diffèrent la construction d'infrastructure qui pourrait ne pas servir, ce qui permet une release précoce avec la seule fonctionnalité de plus forte valeur (p. 101).
+Cohn recalls the historical debate between risk-driven development — Barry Boehm and the spiral model, early risk elimination (1988) — and development starting with the "juicy bits" — Tom Gilb (1988). Agile approaches firmly side with the second camp: they avoid resolving risks too early and defer building infrastructure that might not be needed, which allows an early release with only the highest-value functionality (p. 101).
 
-Cela ne supprime pas le risque de la priorisation. Beaucoup de développeurs veulent traiter les stories les plus risquées d'abord ; c'est parfois approprié, mais la décision reste au client, éclairé par l'équipe technique.
+This does not remove risk from prioritization. Many developers want to tackle riskiest stories first; that is sometimes appropriate, but the decision remains with the customer, informed by the technical team.
 
-Cas biotech : certaines stories demandaient des extensions nouvelles d'une méthode statistique standard (expectation maximization). L'équipe ne savait ni si cela aboutirait ni combien de temps cela prendrait. Le produit restait vendable sans ces stories, donc le client les plaça vers le milieu de la pile. « However, once the customer was made aware of the extremely high risk associated with these stories, enough of them were given higher priorities » pour déterminer ce que représentait le développement de ces algorithmes (p. 101). La mécanique est donc : le client arbitre, mais l'exposition du risque est un devoir de l'équipe, et une information de risque peut légitimement modifier l'ordre.
+Biotech case: some stories required new extensions of a standard statistical method (expectation maximization). The team knew neither whether it would succeed nor how long it would take. The product remained sellable without these stories, so the customer placed them toward the middle of the stack. "However, once the customer was made aware of the extremely high risk associated with these stories, enough of them were given higher priorities" to determine what developing these algorithms represented (p. 101). The mechanics is therefore: the customer arbitrates, but exposing risk is a duty of the team, and risk information can legitimately change the order.
 
-### Besoins d'infrastructure
+### Infrastructure needs
 
-Les stories risquées sont souvent liées à des besoins non fonctionnels. Exemple : un site affichant des graphiques de cours boursiers, avec une story « Be able to generate 50 stock chart images per second » (Story Card 9.3, p. 102). Pour le serveur web de référence, ce débit était un défi sérieux, avec un impact profond sur les décisions d'architecture : Java suffirait-il ? fallait-il passer à C/C++ natif pour la génération d'images ? un cache pouvait-il servir le même graphique à quelques secondes d'intervalle ?
+Risky stories are often linked to non-functional needs. Example: a site displaying stock price charts, with a story "Be able to generate 50 stock chart images per second" (Story Card 9.3, p. 102). For the reference web server, this throughput was a serious challenge, with a deep impact on architecture decisions: would Java suffice? was it necessary to move to native C/C++ for image generation? could a cache serve the same chart a few seconds apart?
 
-Le client avait écrit la story mais l'avait priorisée bas, parce que les premières itérations visaient des fonctionnalités démontrables aux prospects et génératrices de ventes ; il raisonnait que la scalabilité pouvait venir plus tard. Cohn nuance : parfois le refactoring vers la scalabilité est facile, parfois très difficile. Les développeurs doivent aider le client à identifier les stories reportables qui deviendront beaucoup plus coûteuses si elles arrivent tard. Mais « Developers must not, however, take this as a license to steer the customer toward early implementation of their favorite technical features » (p. 102).
+The customer had written the story but prioritized it low, because the first iterations targeted features demonstrable to prospects and generating sales; they reasoned that scalability could come later. Cohn nuances: sometimes refactoring toward scalability is easy, sometimes very difficult. Developers must help the customer identify postponable stories that will become much more costly if they arrive late. But "Developers must not, however, take this as a license to steer the customer toward early implementation of their favorite technical features" (p. 102).
 
-Second cas : un client voulait une application trois-tiers (serveur de base de données, client, middle-tier de routage), l'avait dit en réunion et l'avait écrit dans sa documentation marketing — mais aucune story n'exigeait le middle-tier. L'équipe acceptait de commencer en deux-tiers, mais voyait le coût d'ajout croître à chaque itération, et les stories, centrées sur la fonctionnalité vue par l'utilisateur, ne fournissaient aucun point d'ancrage pour cette exigence.
+Second case: a customer wanted a three-tier application (database server, client, routing middle-tier), had said so in meetings and written it in marketing documentation — but no story required the middle-tier. The team accepted starting two-tier, but saw the cost of adding it grow with each iteration, and the stories, centered on user-visible functionality, provided no anchor for this requirement.
 
-La solution ne fut pas un débat d'architecture mais une story : « During installation the user can decide to install everything locally on her PC or to install the client, middle-tier and server separately » (p. 103). Le besoin d'infrastructure est ainsi redevenu un objet priorisable par le client. C'est la contribution la plus transférable du chapitre : un besoin technique sans story est un besoin que le client ne peut ni voir ni arbitrer.
+The solution was not an architecture debate but a story: "During installation the user can decide to install everything locally on her PC or to install the client, middle-tier and server separately" (p. 103). The infrastructure need thus became an object the customer could prioritize. This is the chapter's most transferable contribution: a technical need without a story is a need the customer can neither see nor arbitrate.
 
-### Longueur d'itération
+### Iteration length
 
-La longueur est choisie conjointement par les développeurs et le client, typiquement de une à quatre semaines (p. 103). Les itérations courtes permettent des corrections de trajectoire plus fréquentes et plus de visibilité ; elles ont un léger surcoût. La recommandation est asymétrique : « Err on the side of iterations that seem a little too short rather than ones that seem a little too long » (p. 103).
+The length is chosen jointly by developers and customer, typically one to four weeks (p. 103). Short iterations allow more frequent course corrections and more visibility; they have a slight extra cost. The recommendation is asymmetrical: "Err on the side of iterations that seem a little too short rather than ones that seem a little too long" (p. 103).
 
-La constance est recherchée : une longueur stable installe un rythme bénéfique. Les exceptions sont admises et illustrées : une équipe en itérations de trois semaines doit préparer une version pour un salon dans huit semaines ; elle enchaîne deux itérations normales puis une itération abrégée de deux semaines. « What you want to avoid is random changes to the iteration length » (p. 103).
+Constancy is sought: a stable length installs a beneficial rhythm. Exceptions are allowed and illustrated: a team in three-week iterations must prepare a version for a trade show in eight weeks; it runs two normal iterations then a shortened two-week iteration. "What you want to avoid is random changes to the iteration length" (p. 103).
 
-### Des points de story à la durée
+### From story points to duration
 
-Une fois les cartes priorisées, l'équipe additionne les estimations : par exemple 100 story points. Il faut convertir en durée. La réponse est la vélocité, définie au chapitre 8 comme la quantité de travail accomplie dans une itération. Si le projet est estimé à 100 jours idéaux et la vélocité à 25, il faudra 100 / 25 = 4 itérations (p. 103).
+Once cards are prioritized, the team adds estimates: for example 100 story points. They must be converted into duration. The answer is velocity, defined in chapter 8 as the amount of work completed in an iteration. If the project is estimated at 100 ideal days and velocity at 25, it will take 100 / 25 = 4 iterations (p. 103).
 
-### Vélocité initiale
+### Initial velocity
 
-Trois voies (p. 104) : utiliser des valeurs historiques, exécuter une itération initiale et prendre sa vélocité, ou faire une estimation à vue. L'historique est la meilleure option, mais il suppose une équipe existante sortant d'un projet similaire, sans arrivée ni départ — ce qui est rare. L'itération initiale est excellente mais pas toujours praticable : le scénario type est un patron qui apporte une idée, des stories, une étude de marché à 500 000 $ de revenus attendus, et demande un coût de développement sans accorder deux semaines d'essai.
+Three paths (p. 104): use historical values, run an initial iteration and take its velocity, or make a rough guess. History is the best option, but it assumes an existing team coming from a similar project, without arrivals or departures — which is rare. The initial iteration is excellent but not always practicable: the typical scenario is a boss bringing an idea, stories, a market study with $500,000 in expected revenue, and asking for a development cost without granting two weeks of trial.
 
-#### Deviner la vélocité
+#### Guessing velocity
 
-Si l'on doit deviner, autant le faire de façon explicable — ce qui suppose d'avoir défini le story point comme approximativement un jour idéal de travail, conformément au chapitre 8 (p. 104). On estime alors combien de jours réels sont nécessaires pour accomplir une journée idéale. Les interruptions sont nombreuses : courriel, téléphone, réunions d'entreprise et de département, formation, démonstrations données ou suivies, entretiens de recrutement, maladie, vacances, et Cohn ajoute en plaisanterie « washing the boss' car » (p. 104).
+If you must guess, you might as well do it explicably — which assumes having defined the story point as roughly one ideal workday, per chapter 8 (p. 104). You then estimate how many real days are needed to accomplish one ideal day. Interruptions are numerous: email, phone, company and department meetings, training, demonstrations given or attended, recruitment interviews, illness, vacation, and Cohn adds jokingly "washing the boss' car" (p. 104).
 
-De ce fait, on démarre couramment entre un tiers et la moitié du nombre de jours-développeur de l'itération. Exemple : six personnes, itérations de deux semaines (dix jours ouvrés), soit soixante jours-développeur ; vélocité initiale estimée entre 20 et 30 story points selon l'écart anticipé entre jours réels et jours idéaux (p. 104-105).
+As a result, you commonly start between one third and one half of the number of developer-days in the iteration. Example: six people, two-week iterations (ten working days), hence sixty developer-days; initial velocity estimated between 20 and 30 story points depending on the anticipated gap between real days and ideal days (p. 104-105).
 
-Cohn ajoute que les premières itérations corrigeront vite cette estimation et permettront de communiquer avec plus de confiance.
+Cohn adds that the first iterations will quickly correct this estimate and make it possible to communicate with more confidence.
 
-### Construire le plan
+### Building the plan
 
-Avec 100 points et une vélocité de 20, on attend cinq itérations. La dernière étape alloue les stories aux itérations : client et développeurs sélectionnent ensemble vingt points des stories les plus prioritaires pour la première itération, puis vingt pour la deuxième, etc. (p. 105).
+With 100 points and a velocity of 20, five iterations are expected. The last step allocates stories to iterations: customer and developers jointly select twenty points of the highest-priority stories for the first iteration, then twenty for the second, etc. (p. 105).
 
-Quatre formats de communication sont cités, selon la colocalisation et le besoin de formalisme (p. 105) : cartes punaisées au mur en colonnes par itération ; tableur trié par itération avec un trait épais après la dernière story de chaque itération ; photocopies de fiches (trois ou six par page) avec page de couverture et repères d'itération ; « trivial Gantt charts » pour des parties prenantes distantes et cérémonieuses, avec une entrée « Iteration 1 » et, en dessous, les noms des stories. Le support est indifférent ; ce qui compte est que l'allocation reste lisible et révisable.
+Four communication formats are cited, depending on colocation and need for formalism (p. 105): cards pinned to the wall in columns per iteration; a spreadsheet sorted by iteration with a thick line after the last story of each iteration; photocopies of cards (three or six per page) with a cover page and iteration markers; "trivial Gantt charts" for remote and ceremonious stakeholders, with an "Iteration 1" entry and, below, story names. The medium is irrelevant; what matters is that allocation remains readable and revisable.
 
-### Avertissement
+### Warning
 
-« Be careful not to put too much faith in the release plan » (p. 106). Les techniques du chapitre permettent de dire « le produit sera prêt en approximativement 5 à 7 itérations », pas « nous aurons fini le 3 juin ». Le plan sert à fixer des attentes initiales, puis à être réinitialisé à mesure que l'information arrive : surveiller la vélocité de chaque itération et réestimer les stories dès qu'un élément nouveau affecte les estimations.
+"Be careful not to put too much faith in the release plan" (p. 106). The chapter's techniques let you say "the product will be ready in approximately 5 to 7 iterations", not "we will be done on June 3". The plan serves to set initial expectations, then to be reset as information arrives: monitor each iteration's velocity and re-estimate stories as soon as something new affects estimates.
 
-### Responsabilités
+### Responsibilities
 
-Développeurs (p. 106) : fournir au client l'information nécessaire à la priorisation, y compris les hypothèses sous-jacentes et les alternatives possibles ; résister à la tentation de sur-prioriser l'infrastructure ou l'architecture ; produire un plan fondé sur des estimations réalistes incluant un buffer de projet correctement dimensionné.
+Developers (p. 106): provide the customer with the information needed for prioritization, including underlying assumptions and possible alternatives; resist the temptation to over-prioritize infrastructure or architecture; produce a plan based on realistic estimates including a properly sized project buffer.
 
-Client (p. 107) : ordonner précisément les stories selon la valeur ; exprimer ses échéances honnêtes — « If you need it on July 15th, don't tell the developers you need it on June 15th just to be safe » ; comprendre la différence entre temps idéal et temps calendaire ; découper les stories dont les composants appellent des priorités différentes ; comprendre pourquoi un programmeur de vélocité personnelle 0,6 ne doit pas être réprimandé pour une vélocité inférieure à 1,0.
+Customer (p. 107): order stories precisely by value; state honest deadlines — "If you need it on July 15th, don't tell the developers you need it on June 15th just to be safe"; understand the difference between ideal time and calendar time; slice stories whose components call for different priorities; understand why a programmer with personal velocity 0.6 should not be reprimanded for a velocity below 1.0.
 
-## Chapitre 10 — Planning an Iteration (p. 109-116)
+## Chapter 10 — Planning an Iteration (p. 109-116)
 
-### Vue d'ensemble
+### Overview
 
-La planification de release a laissé une allocation grossière des stories aux itérations. Au début de chaque itération, il faut descendre d'un cran. Toute l'équipe tient une réunion de planification d'itération : le client et tous les développeurs — programmeurs, testeurs et autres — y participent, parce que l'examen détaillé des stories suscitera des questions auxquelles seul le client peut répondre (p. 109).
+Release planning left a coarse allocation of stories to iterations. At the start of each iteration, you must go one level down. The whole team holds an iteration planning meeting: the customer and all developers — programmers, testers and others — participate, because detailed examination of stories will raise questions only the customer can answer (p. 109).
 
-Séquence en quatre temps (p. 109) : discuter une story ; la décomposer en tâches ; faire accepter à un développeur la responsabilité de chaque tâche ; une fois toutes les stories discutées et toutes les tâches acceptées, faire estimer à chaque développeur les tâches qu'il a acceptées pour vérifier qu'il n'est pas sur-engagé.
+Four-step sequence (p. 109): discuss a story; break it into tasks; have a developer accept responsibility for each task; once all stories are discussed and all tasks accepted, have each developer estimate the tasks they accepted to check they are not overcommitted.
 
-### Discuter les stories
+### Discussing stories
 
-Le client commence par sa story la plus prioritaire et la lit aux développeurs (p. 110). Ceux-ci posent des questions jusqu'à pouvoir la décomposer en tâches. Il n'est pas nécessaire de comprendre chaque détail : « diving too deeply into the details of each story can make the meeting very lengthy and inefficient », et tout le monde n'a pas besoin d'entendre le détail de toutes les stories. Les développeurs régleront les finesses avec le client après la réunion.
+The customer starts with their highest-priority story and reads it to the developers (p. 110). They ask questions until they can break it into tasks. It is not necessary to understand every detail: "diving too deeply into the details of each story can make the meeting very lengthy and inefficient", and not everyone needs to hear the detail of every story. Developers will settle the fine points with the customer after the meeting.
 
-La réunion est aussi le bon moment pour que le client signale les changements de priorité survenus depuis la planification de release.
+The meeting is also the right time for the customer to flag priority changes that occurred since release planning.
 
-Encadré « Changing Priorities » (p. 110) : mieux vaut que le client résiste à l'envie de changer d'avis pendant l'itération, sous peine de faire tanguer l'équipe. Exemple : un accord sur le fonctionnement d'une recherche en base ; au cinquième jour d'une itération de dix, environ deux tiers du codage effectué, le client propose une solution entièrement différente. Dans son esprit, il compare deux conceptions non codées et préfère naturellement la sienne. L'équipe demande d'attendre la fin de l'itération. À ce moment, la comparaison porte entre une solution pleinement fonctionnelle qui fait l'essentiel et une autre, sans doute meilleure, à dix jours de développement. « Even though she (and the rest of the team) thought the new search feature would be better, it was not worth adding at that point » (p. 110) : les utilisateurs gagnaient plus à voir l'équipe travailler sur des fonctionnalités entièrement nouvelles.
+Sidebar "Changing Priorities" (p. 110): it is better for the customer to resist the urge to change their mind during the iteration, lest the team rock. Example: an agreement on how a database search works; on day five of a ten-day iteration, about two thirds of coding done, the customer proposes a completely different solution. In their mind, they compare two uncoded designs and naturally prefer theirs. The team asks to wait until the end of the iteration. At that point, the comparison is between a fully working solution that does the essentials and another, probably better, ten days of development away. "Even though she (and the rest of the team) thought the new search feature would be better, it was not worth adding at that point" (p. 110): users gained more from seeing the team work on entirely new features.
 
-### Découper en tâches
+### Breaking into tasks
 
-« There is really no art to disaggregating a story into tasks » (p. 111) : beaucoup de développeurs le font depuis longtemps, et les stories sont déjà petites — typiquement un à cinq jours idéaux pour le programmeur archétypal du projet.
+"There is really no art to disaggregating a story into tasks" (p. 111): many developers have been doing it for a long time, and stories are already small — typically one to five ideal days for the project's archetypal programmer.
 
-Pourquoi découper malgré tout ? Trois raisons (p. 111) :
+Why break down despite all? Three reasons (p. 111):
 
-- la story n'est souvent pas réalisée par un seul développeur ou une seule paire, soit à cause des spécialités techniques, soit parce que le partage est le chemin le plus rapide ;
-- « stories are descriptions of user- or customer-valued functionality; they are not to-do lists for developers » ; la conversion en tâches révèle des tâches oubliées, et le faire en groupe mobilise la mémoire collective — un développeur peut oublier de mettre à jour le programme d'installation, toute l'équipe beaucoup moins ;
-- le découpage constitue une micro-conception juste-à-temps : « frequent short bursts of design » qui remplacent la phase de conception amont d'un waterfall.
+- the story is often not carried out by a single developer or pair, either because of technical specialties or because splitting is the fastest path;
+- "stories are descriptions of user- or customer-valued functionality; they are not to-do lists for developers"; conversion into tasks reveals forgotten tasks, and doing it as a group mobilizes collective memory — one developer can forget to update the installer, the whole team much less so;
+- breakdown constitutes just-in-time micro-design: "frequent short bursts of design" that replace the upfront design phase of a waterfall.
 
-Les tâches sont notées sur un support partagé, de préférence un tableau blanc dans la salle d'équipe. Exemple pour la story « A user can search for a hotel on various fields » (p. 111-112) : coder l'écran de recherche simple, coder l'écran de recherche avancée, coder l'écran de résultats, écrire et régler le SQL des recherches simples, écrire et régler le SQL des recherches avancées, documenter la nouvelle fonctionnalité dans l'aide et le guide utilisateur.
+Tasks are written on a shared medium, preferably a whiteboard in the team room. Example for the story "A user can search for a hotel on various fields" (p. 111-112): code the simple search screen, code the advanced search screen, code the results screen, write and tune the SQL for simple searches, write and tune the SQL for advanced searches, document the new feature in help and the user guide.
 
-Cohn attire l'attention sur la dernière tâche : la story ne mentionnait pas la documentation, mais l'équipe savait par les itérations précédentes qu'il existe une aide et un guide devant rester exacts à la fin de chaque itération. En cas de doute, l'équipe aurait demandé au client.
+Cohn draws attention to the last task: the story did not mention documentation, but the team knew from previous iterations that there is help and a guide that must remain accurate at the end of each iteration. In case of doubt, the team would have asked the customer.
 
-#### Règles de découpage
+#### Breaking-down rules
 
-Il n'y a pas de plage de taille obligatoire — pas de règle « trois à cinq heures ». Trois critères suffisent (p. 112) :
+There is no mandatory size range — no "three to five hours" rule. Three criteria suffice (p. 112):
 
-- si une tâche est particulièrement difficile à estimer — l'exemple donné est une liste de formats de données à faire approuver par un vice-président distant et lent —, la séparer du reste de la story ;
-- si des tâches peuvent facilement être faites par des développeurs distincts, les séparer ; cela permet à plusieurs personnes de travailler sur la même story, ce qui est souvent nécessaire en fin d'itération ; le découpage peut aller jusqu'à séparer « concevoir la disposition de l'écran » et « coder l'écran » si l'équipe dispose d'un designer ;
-- s'il y a un intérêt à savoir qu'une partie de la story est terminée, l'isoler : disposer séparément les écrans simple et avancé permet de brancher le SQL au fur et à mesure et évite qu'un retard sur l'écran avancé ne bloque la partie simple.
+- if a task is particularly hard to estimate — the example given is a list of data formats to be approved by a distant and slow vice president — separate it from the rest of the story;
+- if tasks can easily be done by distinct developers, separate them; this lets several people work on the same story, which is often needed at the end of an iteration; breakdown can go as far as separating "design the screen layout" and "code the screen" if the team has a designer;
+- if there is value in knowing that part of the story is done, isolate it: laying out the simple and advanced screens separately lets SQL be wired as it comes and avoids a delay on the advanced screen blocking the simple part.
 
-Le découpage en tâches n'est donc pas une formalité de suivi : c'est un outil de parallélisation et de réduction du risque de fin d'itération.
+Breaking into tasks is therefore not a tracking formality: it is a tool for parallelization and for reducing end-of-iteration risk.
 
-### Accepter la responsabilité
+### Accepting responsibility
 
-Une fois les tâches identifiées, quelqu'un se porte volontaire pour chacune ; sur tableau blanc, il inscrit son nom à côté (p. 113). Même en programmation en binôme, il vaut mieux associer un nom unique : cette personne assume la responsabilité de l'achèvement, obtient les informations du client si besoin, sollicite un binôme si elle le souhaite, mais doit faire en sorte que la tâche soit finie dans l'itération.
+Once tasks are identified, someone volunteers for each; on the whiteboard, they write their name next to it (p. 113). Even with pair programming, it is better to associate a single name: this person takes responsibility for completion, obtains information from the customer if needed, calls in a pair if desired, but must ensure the task is finished within the iteration.
 
-Cette responsabilité individuelle est immédiatement recadrée par une responsabilité collective : « The team needs a “we’re all in this together” mentality » (p. 113). Si, en fin d’itération, un développeur ne peut pas terminer tout ce qu’il a accepté, les autres prennent le relais autant que possible. Les engagements doivent rester fluides : l’équipe apprend en marchant, certaines tâches sont plus faciles, d’autres plus dures. La phrase à proscrire en fin d’itération : « I finished my work, but Tom still had a few tasks left » (p. 113).
+This individual responsibility is immediately reframed by a collective responsibility: "The team needs a 'we're all in this together' mentality" (p. 113). If, at the end of an iteration, a developer cannot finish everything they accepted, others take over as much as possible. Commitments must remain fluid: the team learns by doing, some tasks are easier, others harder. The sentence to ban at the end of an iteration: "I finished my work, but Tom still had a few tasks left" (p. 113).
 
-### Estimer et confirmer
+### Estimating and confirming
 
-Si la vélocité est de quarante points, les étapes précédentes — discuter, décomposer, accepter — sont répétées jusqu'à couvrir les quarante points les plus prioritaires du client. Chaque développeur estime alors la charge qu'il a acceptée. « The best way to do this is still to estimate in ideal time » (p. 113).
+If velocity is forty points, the previous steps — discuss, break down, accept — are repeated until covering the customer's top forty points. Each developer then estimates the load they accepted. "The best way to do this is still to estimate in ideal time" (p. 113).
 
-Les tâches sont normalement assez petites pour être estimées avec une certaine fiabilité ; sinon, « take a best guess at the duration of the task and move on » (p. 113). Le tableau blanc porte alors tâche, responsable et estimation (Table 10.1, p. 114) :
+Tasks are normally small enough to be estimated with some reliability; if not, "take a best guess at the duration of the task and move on" (p. 113). The whiteboard then shows task, owner and estimate (Table 10.1, p. 114):
 
-| Tâche | Qui | Estimation |
+| Task | Who | Estimate |
 | --- | --- | --- |
-| Coder l'écran de recherche simple | Susan | 6 |
-| Coder l'écran de recherche avancée | Susan | 8 |
-| Coder l'écran de résultats | Jay | 6 |
-| Écrire et régler le SQL des recherches simples | Susan | 4 |
-| Écrire et régler le SQL des recherches avancées | Susan | 8 |
-| Documenter dans l'aide et le guide utilisateur | Shannon | 2 |
+| Code the simple search screen | Susan | 6 |
+| Code the advanced search screen | Susan | 8 |
+| Code the results screen | Jay | 6 |
+| Write and tune SQL for simple searches | Susan | 4 |
+| Write and tune SQL for advanced searches | Susan | 8 |
+| Document in help and user guide | Shannon | 2 |
 
-Chaque développeur additionne ses estimations et juge réalistement si tout tiendra dans l'itération. Exemple : deux semaines, 53 heures de travail effectif sur tâches acceptées. Cohn juge douteux de pouvoir y consacrer autant de temps direct, et liste trois options (p. 114) : tout garder et espérer ; demander à un coéquipier de reprendre des tâches ; parler au client pour abandonner une story, ou la découper et en abandonner une partie.
+Each developer adds their estimates and realistically judges whether everything will fit in the iteration. Example: two weeks, 53 hours of actual work on accepted tasks. Cohn considers it doubtful whether that much direct time can be devoted, and lists three options (p. 114): keep everything and hope; ask a teammate to take over tasks; talk to the customer to drop a story, or slice it and drop part of it.
 
-Si personne n'a de capacité disponible, c'est au client de retirer du travail de l'itération. Chaque développeur doit être à l'aise avec l'engagement qu'il prend ; et comme l'engagement est collectif, chacun doit aussi être à l'aise avec l'engagement global de l'équipe.
+If nobody has available capacity, it is up to the customer to remove work from the iteration. Each developer must be comfortable with the commitment they make; and since the commitment is collective, everyone must also be comfortable with the team's overall commitment.
 
-### Responsabilités
+### Responsibilities
 
-Développeurs (p. 115) : participer à la réunion ; aider à décomposer *toutes* les stories, pas seulement celles que l'on pense traiter ; accepter la responsabilité de ses tâches ; prendre une charge appropriée ; surveiller en cours d'itération son travail restant et celui des coéquipiers, et reprendre du travail si l'on risque de finir avant les autres.
+Developers (p. 115): participate in the meeting; help break down *all* stories, not only those they think they will handle; accept responsibility for their tasks; take an appropriate load; monitor their remaining work and teammates' work during the iteration, and take over work if others risk finishing early.
 
-Client (p. 116) : prioriser les stories de l'itération ; orienter les développeurs vers la plus grande valeur métier, ce qui implique d'ajuster les priorités si des stories de plus forte valeur sont apparues depuis la planification de release ; participer à la réunion.
+Customer (p. 116): prioritize the iteration's stories; steer developers toward the greatest business value, which implies adjusting priorities if higher-value stories have appeared since release planning; participate in the meeting.
 
-## Chapitre 11 — Measuring and Monitoring Velocity (p. 117-129)
+## Chapter 11 — Measuring and Monitoring Velocity (p. 117-129)
 
-### Mesurer la vélocité
+### Measuring velocity
 
-Rappel : la vélocité est le nombre de story points terminés dans une itération. C'est un outil de gestion, et il faut donc regarder la vélocité en fin d'itération comme pendant les itérations (p. 117).
+Reminder: velocity is the number of story points completed in an iteration. It is a management tool, and therefore velocity must be looked at both at the end of an iteration and during iterations (p. 117).
 
-La plupart des stories se comptent simplement : terminées, elles valent leur estimation pleine. Le tableau 11.1 (p. 118) donne sept stories de 4, 3, 5, 3, 2, 4 et 2 points, soit une vélocité de 23. Si le plan de release supposait une vélocité très différente, il peut falloir reconsidérer le plan — mais avec prudence : une vélocité initiale est sujette à erreur et très volatile dans les premières itérations. Cohn conseille d'attendre deux ou trois itérations pour une vue de plus long terme.
+Most stories count simply: completed, they are worth their full estimate. Table 11.1 (p. 118) gives seven stories of 4, 3, 5, 3, 2, 4 and 2 points, hence a velocity of 23. If the release plan assumed a very different velocity, the plan may need to be reconsidered — but cautiously: an initial velocity is prone to error and very volatile in the first iterations. Cohn advises waiting two or three iterations for a longer-term view.
 
-### Les stories partielles ne comptent pas
+### Partial stories do not count
 
-« No, you should not include partially completed stories when calculating velocity » (p. 118). Cinq raisons : il est difficile de déterminer le pourcentage d'achèvement d'une story ; on ne veut pas suggérer une fausse précision par des valeurs fractionnaires comme 43,8 ; une story incomplète ne représente généralement rien de valorisable pour l'utilisateur et sort souvent des builds formels ; si des stories sont assez grosses pour qu'une story partielle affecte régulièrement la vélocité, par exemple de 41 à 50, elles sont trop grosses ; et l'on veut éviter « many stories are 90% done, yet few are 100% done », car beaucoup de complexité se cache dans les 10 % restants.
+"No, you should not include partially completed stories when calculating velocity" (p. 118). Five reasons: it is hard to determine the completion percentage of a story; you do not want to suggest false precision with fractional values like 43.8; an incomplete story generally represents nothing valuable for the user and often falls out of formal builds; if stories are big enough that a partial story regularly affects velocity, for example from 41 to 50, they are too big; and you want to avoid "many stories are 90% done, yet few are 100% done", because much complexity hides in the remaining 10%.
 
-Si l'on est tenté d'inclure des stories partielles, il faut examiner leur taille et viser plus petit : il est plus facile d'abandonner la moitié d'une story à un point que d'ignorer une story à douze points. Par ailleurs, des itérations qui se terminent fréquemment avec beaucoup de stories partielles — même à un demi-point — peuvent signaler un manque de travail d'équipe. Avec une approche « tous pour un », l'équipe apprend qu'il vaut mieux se réunir pour finir quelques stories en laissant les autres non commencées que de toutes les entamer partiellement (p. 118).
+If you are tempted to include partial stories, examine their size and aim smaller: it is easier to drop half of a one-point story than to ignore a twelve-point story. Moreover, iterations that frequently end with many partial stories — even at half a point — may signal a lack of teamwork. With an "all for one" approach, the team learns that it is better to gather to finish a few stories, leaving the others unstarted, than to start them all partially (p. 118).
 
-### La vélocité n'utilise pas les heures réelles
+### Velocity does not use actual hours
 
-Les calculs se font avec les points attribués avant le début de l'itération ; une fois l'itération terminée, on ne modifie pas les points gagnés (p. 119). Une story estimée à quatre points mais qui aurait dû l'être à sept contribue pour quatre, pas pour sept. En revanche, l'information doit servir à ajuster les estimations des stories futures.
+Calculations are made with the points assigned before the start of the iteration; once the iteration is over, earned points are not modified (p. 119). A story estimated at four points but which should have been seven contributes four, not seven. However, the information should be used to adjust estimates of future stories.
 
-En général, on encourage à planifier la vélocité de l'itération suivante sans dépasser celle de l'itération précédente. Si l'équipe est vraiment convaincue qu'une story a été sous-estimée et qu'elle peut faire plus, elle peut planifier une vélocité légèrement supérieure.
+In general, teams are encouraged to plan the next iteration's velocity without exceeding the previous iteration's. If the team is truly convinced that a story was underestimated and that it can do more, it may plan a slightly higher velocity.
 
-### Vélocité planifiée et vélocité réelle
+### Planned velocity and actual velocity
 
-Le bon outil est un graphique des deux vélocités par itération (Figure 11.1, p. 119) : la vélocité planifiée démarre bas, augmente, puis se stabilise à la troisième itération. Dans l'exemple, la vélocité réelle dépasse la planifiée en itération 1, mais les progrès des itérations 2 et 3 sont moindres que prévu, si bien que le réel passe légèrement sous le planifié.
+The right tool is a chart of both velocities per iteration (Figure 11.1, p. 119): planned velocity starts low, rises, then stabilizes at the third iteration. In the example, actual velocity exceeds planned in iteration 1, but progress in iterations 2 and 3 is less than expected, so actual passes slightly below planned.
 
-L'erreur à ne pas commettre : conclure après la première itération que l'on dépasse le plan et annoncer une livraison avancée. Pour juger, il faut aussi le graphique cumulé des story points (Figure 11.2, p. 120) : à la fin de l'itération 2, l'équipe a dépassé le cumul planifié, malgré une itération 2 lente ; à la fin de l'itération 3, l'avance du bon départ est érodée. Il devient probable que l'équipe ne livrera pas tout le prévu ; si le client ne le voit pas au quotidien, il faut le lui dire clairement.
+The mistake not to make: concluding after the first iteration that you are ahead of plan and announcing an early delivery. To judge, you also need the cumulative story point chart (Figure 11.2, p. 120): at the end of iteration 2, the team has exceeded the planned cumulative despite a slow iteration 2; at the end of iteration 3, the head start from the good beginning is eroded. It becomes likely the team will not deliver everything planned; if the customer does not see it daily, it must be told clearly.
 
-### Burndown par itération (à l'échelle de la release)
+### Burndown per iteration (at release scale)
 
-Cohn appelle *iteration burndown chart* un graphique du travail restant, en story points, à la fin de chaque itération (Figure 11.3, p. 121) — terminologie trompeuse pour un lecteur d'aujourd'hui, puisque le graphique couvre la release et non l'intérieur d'une itération. Particularité : il reflète à la fois les points terminés et les changements de périmètre. Si l'équipe termine vingt points mais que le client ajoute quinze points de travail, le gain net n'est que de cinq.
+Cohn calls an *iteration burndown chart* a chart of work remaining, in story points, at the end of each iteration (Figure 11.3, p. 121) — misleading terminology for today's reader, since the chart covers the release and not the inside of an iteration. Particularity: it reflects both completed points and scope changes. If the team completes twenty points but the customer adds fifteen points of work, the net gain is only five.
 
-La figure 11.3 montre une progression nette négative en première itération : 115 points au départ, 120 à l'arrivée. Avertissement aux managers et clients : ne pas lire ce graphique comme une contre-performance de l'équipe. « What we can't tell from a burndown chart is how fast the team is moving » (p. 121). L'équipe a peut-être terminé 90 points et le client en a ajouté 95 ; pour connaître le débit, il faut le graphique de vélocité ou le cumul.
+Figure 11.3 shows a negative net progress in the first iteration: 115 points at the start, 120 at the end. Warning to managers and customers: do not read this chart as the team underperforming. "What we can't tell from a burndown chart is how fast the team is moving" (p. 121). The team may have completed 90 points and the customer added 95; to know throughput, you need the velocity chart or the cumulative chart.
 
-Le burndown reste utile parce qu'il donne une vue d'ensemble du projet, et parce que le changement de périmètre est une réalité assumée de l'agile : les stories apparaissent, disparaissent, changent de taille et d'importance.
+Burndown remains useful because it gives an overview of the project, and because scope change is an accepted reality of agile: stories appear, disappear, change size and importance.
 
-### Le cas des quatre itérations (Table 11.2)
+### The four-iteration case (Table 11.2)
 
-Le tableau 11.2 (p. 122) documente un projet où l'équipe pensait faire environ 45 points par itération, partait de 130 points et prévoyait trois itérations.
+Table 11.2 (p. 122) documents a project where the team thought it would do about 45 points per iteration, started from 130 points and planned three iterations.
 
-| | Itération 1 | Itération 2 | Itération 3 | Itération 4 |
+| | Iteration 1 | Iteration 2 | Iteration 3 | Iteration 4 |
 | --- | --- | --- | --- | --- |
-| Points au début | 130 | 113 | 78 | 31 |
-| Terminés dans l'itération | 45 | 47 | 48 | 31 |
-| Changement d'estimations | +10 | +4 | −3 | 0 |
-| Points issus de nouvelles stories | +18 | +8 | +4 | 0 |
-| Points à la fin | 113 | 78 | 31 | 0 |
+| Points at start | 130 | 113 | 78 | 31 |
+| Completed in iteration | 45 | 47 | 48 | 31 |
+| Estimate changes | +10 | +4 | −3 | 0 |
+| Points from new stories | +18 | +8 | +4 | 0 |
+| Points at end | 113 | 78 | 31 | 0 |
 
-Itération 1 : 45 points terminés, mais des stories restantes revues à la hausse (+10) et six nouvelles stories de trois points (+18), soit un progrès net de 17 et 113 points restants. L'équipe savait alors qu'elle ne finirait pas en trois itérations, même sans nouvelle story : il restait plus que les 90 points raisonnablement réalisables en deux itérations. Client et équipe envisagent de s'arrêter à trois itérations en laissant des fonctionnalités de côté, puis optent pour quatre.
+Iteration 1: 45 points completed, but remaining stories revised upward (+10) and six new three-point stories (+18), hence net progress of 17 and 113 points remaining. The team then knew it would not finish in three iterations, even without new stories: more remained than the 90 points reasonably achievable in two iterations. Customer and team consider stopping at three iterations leaving features aside, then choose four.
 
-Itération 2 : 47 terminés, +4 d'estimations, +8 de nouvelles stories, progrès net 35, 78 restants. Itération 3 : 48 terminés, −3 d'estimations, +4 de nouvelles stories, progrès net 47, 31 restants. Itération 4 : 31 terminés, aucun changement. La pente du burndown (Figure 11.4, p. 123) rendait l'échec du plan à trois itérations visible dès après la première itération.
+Iteration 2: 47 completed, +4 estimates, +8 new stories, net progress 35, 78 remaining. Iteration 3: 48 completed, −3 estimates, +4 new stories, net progress 47, 31 remaining. Iteration 4: 31 completed, no change. The slope of the burndown (Figure 11.4, p. 123) made the failure of the three-iteration plan visible right after the first iteration.
 
-Ce cas est le plus utile du chapitre pour un agent : il montre qu'il faut tenir trois comptes séparés — le travail terminé, la révision des estimations, l'arrivée de nouveau périmètre — et ne jamais les confondre dans un seul chiffre de « progrès ».
+This case is the chapter's most useful for an agent: it shows that three separate accounts must be kept — work completed, estimate revisions, arrival of new scope — and never confused in a single "progress" figure.
 
-### Burndown quotidien
+### Daily burndown
 
-Pendant l'itération, un burndown quotidien montre le nombre d'heures restantes jour par jour (Figure 11.5, p. 124). Cohn préfère collecter l'information en faisant ajuster à chaque membre ses heures restantes sur un tableau blanc commun. À la fin de la planification d'itération, le tableau porte les stories, leurs tâches et les noms des volontaires ; environ une fois par jour, Cohn additionne les nombres et reporte sur le graphique.
+During the iteration, a daily burndown shows remaining hours day by day (Figure 11.5, p. 124). Cohn prefers collecting information by having each member adjust their remaining hours on a shared whiteboard. At the end of iteration planning, the board shows stories, their tasks and volunteers' names; about once a day, Cohn adds the numbers and plots them on the chart.
 
-La figure 11.6 (p. 124-125) montre une tâche « Create HTML page » passée de 2 à 0 — terminée — et Mary faisant passer « Create better sample data » de 2 à 4. Peu importe qu'elle n'ait pas commencé et changé d'avis, ou qu'elle ait déjà passé deux, quatre ou six heures et pense qu'il en reste quatre : « All that matters is that the estimate on the board reflects her current thinking about how much work is left » (p. 125).
+Figure 11.6 (p. 124-125) shows a task "Create HTML page" going from 2 to 0 — completed — and Mary changing "Create better sample data" from 2 to 4. Whether she has not started and changed her mind, or has already spent two, four or six hours and thinks four remain: "All that matters is that the estimate on the board reflects her current thinking about how much work is left" (p. 125).
 
-Le tableau est mis à jour quand une tâche se termine ou en fin de journée, de sorte que les nombres restent à peu près courants. Les programmeurs doivent être aussi à l'aise pour augmenter une estimation que pour la diminuer.
+The board is updated when a task finishes or at day's end, so numbers stay roughly current. Programmers must be as comfortable raising an estimate as lowering it.
 
-### Heures restantes, pas heures consommées
+### Remaining hours, not consumed hours
 
-Le burndown quotidien reflète le travail *restant*, pas le travail *dépensé* (p. 125). Cohn concède quelques bonnes raisons de suivre les heures consommées — comparer effort réel et planifié pour améliorer l'estimation, surveiller le nombre d'heures productives par semaine — mais les juge dominées par les raisons de ne pas le faire : le sentiment de micromanagement chez la plupart des développeurs, et l'effort ou l'imprécision de la mesure. « Besides, what really matters is how much effort is left, not how much effort has been applied so far » (p. 125).
+The daily burndown reflects work *remaining*, not work *spent* (p. 125). Cohn concedes a few good reasons to track consumed hours — comparing actual and planned effort to improve estimation, monitoring productive hours per week — but judges them outweighed by reasons not to: the feeling of micromanagement for most developers, and the effort or imprecision of measurement. "Besides, what really matters is how much effort is left, not how much effort has been applied so far" (p. 125).
 
-De nouvelles tâches peuvent apparaître, mais uniquement lorsqu'on réalise qu'une tâche a été oubliée et qu'elle est nécessaire à l'achèvement d'une story déjà dans l'itération. Une nouveauté souhaitée par le client ne s'ajoute pas en cours d'itération : elle sera priorisée à la prochaine planification (p. 125).
+New tasks can appear, but only when you realize a task was forgotten and is necessary to complete a story already in the iteration. A customer-requested addition is not added during the iteration: it will be prioritized at the next planning (p. 125).
 
-### Grands graphiques visibles
+### Large visible charts
 
-Tous les graphiques du chapitre sont plus utiles grands et visibles (p. 126). Cohn suggère un traceur et un mur du couloir, ou de grands tableaux blancs : dans un site, trois tableaux de 1,2 m sur 1,8 m, avec des axes tracés au ruban noir pour ne pas s'effacer, un point ajouté chaque semaine à chacun des trois graphiques, et un effacement quand l'espace manque.
+All the chapter's charts are more useful large and visible (p. 126). Cohn suggests a plotter and a corridor wall, or large whiteboards: in one site, three charts 1.2 m by 1.8 m, with axes drawn in black tape so they do not rub off, a point added each week to each of the three charts, and erasing when space runs out.
 
-### Responsabilités
+### Responsibilities
 
-Développeurs (p. 127) : terminer une story avant de passer à la suivante autant que possible — mieux vaut peu de stories finies que davantage toutes inachevées ; comprendre l'impact de ses décisions sur la vélocité ; savoir lire et interpréter chaque graphique ; pour un manager ou le rôle Tracker d'un projet XP, savoir créer ces graphiques et quand.
+Developers (p. 127): finish a story before moving to the next as much as possible — better a few finished stories than more all unfinished; understand the impact of their decisions on velocity; know how to read and interpret each chart; for a manager or the Tracker role of an XP project, know how to create these charts and when.
 
-Client (p. 127) : savoir lire ces graphiques ; connaître la vélocité de l'équipe ; savoir comment elle se compare à la vélocité planifiée et si une correction de plan est nécessaire ; ajouter ou retirer des stories de la release pour atteindre au mieux les objectifs compte tenu des contraintes.
+Customer (p. 127): know how to read these charts; know the team's velocity; know how it compares to planned velocity and whether a plan correction is needed; add or remove stories from the release to best achieve objectives given constraints.
 
-## Ce que le livre affirme sans le prouver
+## What the book asserts without proving
 
-- **Le rythme de release de deux à six mois** (p. 97) est présenté comme un optimum (« will do best ») sans donnée, sans population, sans critère de mesure. C'est une convention d'auteur, pas un résultat.
-- **La supériorité des itérations courtes** (p. 103) repose sur un argument de bon sens — corrections plus fréquentes, plus de visibilité — et sur un « léger surcoût » jamais quantifié. Aucun point de bascule n'est donné.
-- **La règle du tiers à la moitié des jours-développeur** (p. 104-105) est une heuristique de terrain. Cohn ne cite ni étude ni échantillon, et le ratio dépend de facteurs qu'il énumère mais ne pondère pas (réunions, support, interruptions).
-- **« The customer wins. Every time. »** (p. 99) est un principe d'autorité, pas une procédure. Le livre ne traite ni le client qui se trompe, ni le désaccord durable, ni l'escalade.
-- **La priorisation en ordre strict contre MoSCoW** : le chapitre recommande les deux à quelques pages d'intervalle (p. 98 vs p. 106-107) sans expliquer la coexistence. On peut lire une progression pédagogique, mais le texte ne le dit pas.
-- **« There is really no art to disaggregating a story into tasks »** (p. 111) est une affirmation d'expérience. Les règles de découpage qui suivent (p. 112) montrent pourtant des arbitrages non triviaux.
-- **Le lien entre stories partielles et manque de travail d'équipe** (p. 118) est une inférence de l'auteur, appuyée sur aucun cas documenté.
-- **L'effet des grands graphiques visibles** (p. 126) est postulé ; le livre décrit un dispositif, pas une amélioration mesurée.
-- **Les défauts par story point** apparaissent une seule fois, dans le résumé (p. 126) : « Charting and watching a team's defects per story point helps indicate if increases in velocity are coming at the expense of defects. » Aucune définition, aucun mode de calcul, aucun exemple dans le chapitre. C'est une piste, pas une méthode.
-- **La vélocité personnelle de 0,6** (p. 107) est évoquée comme un fait à ne pas sanctionner, sans explication de sa construction ni de sa distribution.
-- **L'ajustement du plan après deux ou trois itérations** (p. 117, 120-121) est raisonnable mais présenté sans règle de décision : le livre dit quand regarder, pas quand conclure.
+- **The two-to-six-month release pace** (p. 97) is presented as an optimum ("will do best") without data, population or measurement criterion. It is an author's convention, not a result.
+- **The superiority of short iterations** (p. 103) rests on a common-sense argument — more frequent corrections, more visibility — and on a "slight extra cost" never quantified. No tipping point is given.
+- **The one-third-to-one-half-of-developer-days rule** (p. 104-105) is a field heuristic. Cohn cites neither study nor sample, and the ratio depends on factors he lists but does not weight (meetings, support, interruptions).
+- **"The customer wins. Every time."** (p. 99) is a principle of authority, not a procedure. The book addresses neither the customer who is wrong, nor lasting disagreement, nor escalation.
+- **Strict-order prioritization versus MoSCoW**: the chapter recommends both a few pages apart (p. 98 vs p. 106-107) without explaining their coexistence. One can read a pedagogical progression, but the text does not say so.
+- **"There is really no art to disaggregating a story into tasks"** (p. 111) is a claim from experience. The breakdown rules that follow (p. 112) nevertheless show nontrivial trade-offs.
+- **The link between partial stories and lack of teamwork** (p. 118) is an author inference, supported by no documented case.
+- **The effect of large visible charts** (p. 126) is postulated; the book describes a setup, not a measured improvement.
+- **Defects per story point** appear only once, in the summary (p. 126): "Charting and watching a team's defects per story point helps indicate if increases in velocity are coming at the expense of defects." No definition, no calculation method, no example in the chapter. It is a lead, not a method.
+- **Personal velocity of 0.6** (p. 107) is mentioned as a fact not to punish, without explanation of its construction or distribution.
+- **Plan adjustment after two or three iterations** (p. 117, 120-121) is reasonable but presented without a decision rule: the book says when to look, not when to conclude.
 
-## Ce qu'un agent peut conclure, et ce qu'il ne peut pas
+## What an agent can conclude, and what it cannot
 
-**Ce qu'il peut faire, avec le texte :**
+**What it can do, with the text:**
 
-- Construire un plan de release en trois objets séparés : un backlog ordonné, une longueur d'itération fixe, une vélocité explicite (historique, mesurée ou devinée) — puis répartir les points par tranches de vélocité (p. 103-105).
-- Refuser la fausse précision : produire « 5 à 7 itérations », jamais « fini le 3 juin » (p. 106), et distinguer jours idéaux et jours calendaires (p. 103-104, 107).
-- Vérifier qu'une story est estimée avant d'être priorisée, et que la priorisation produit un ordre, pas seulement des catégories (p. 99, 106-107).
-- Détecter qu'une story impossible à prioriser est probablement une story à découper (p. 100).
-- Transformer un besoin d'infrastructure en story priorisable par le client plutôt qu'en argument d'architecture (p. 102-103).
-- Planifier une itération en quatre temps : discussion, tâches, responsables nommés, estimation-confirmation avec renégociation possible auprès du client (p. 109-114).
-- Compter la vélocité uniquement sur les stories terminées, aux points d'origine, sans révision rétroactive (p. 118-119).
-- Tenir trois comptes distincts — terminé, réestimé, ajouté — et ne pas lire un burndown comme une mesure de vitesse (p. 121-123).
-- Suivre les heures *restantes* et non les heures consommées (p. 125).
+- Build a release plan in three separate objects: an ordered backlog, a fixed iteration length, an explicit velocity (historical, measured or guessed) — then distribute points in slices of velocity (p. 103-105).
+- Refuse false precision: produce "5 to 7 iterations", never "done on June 3" (p. 106), and distinguish ideal days from calendar days (p. 103-104, 107).
+- Check that a story is estimated before being prioritized, and that prioritization produces an order, not only categories (p. 99, 106-107).
+- Detect that a story impossible to prioritize is probably a story to slice (p. 100).
+- Turn an infrastructure need into a customer-prioritizable story rather than an architecture argument (p. 102-103).
+- Plan an iteration in four steps: discussion, tasks, named owners, estimate-confirmation with possible renegotiation with the customer (p. 109-114).
+- Count velocity only on completed stories, at original points, without retroactive revision (p. 118-119).
+- Keep three distinct accounts — completed, re-estimated, added — and not read a burndown as a speed measure (p. 121-123).
+- Track *remaining* hours and not consumed hours (p. 125).
 
-**Ce qu'il ne peut pas faire, même avec le texte :**
+**What it cannot do, even with the text:**
 
-- Déduire une vélocité d'un nombre de stories ou d'une taille d'équipe sans historique ni itération de calibration ; le seul recours est une fourchette assumée (p. 104-105).
-- Décider à la place du client de l'ordre de priorité. L'agent peut exposer coût, risque et alternatives ; l'arbitrage appartient au client (p. 99, 106-107).
-- Savoir si un report d'infrastructure sera bon marché ou coûteux : Cohn dit explicitement que cela varie et que seul le jugement des développeurs, communiqué au client, peut éclairer ce point (p. 102).
-- Prédire une date de fin, ou convertir une vélocité en engagement contractuel (p. 106).
-- Diagnostiquer un problème d'équipe à partir d'un burndown ou de stories partielles : le livre propose des hypothèses, pas des tests (p. 118, 121).
-- Utiliser le ratio défauts/point comme indicateur opérationnel : le chapitre ne fournit ni définition ni seuil (p. 126).
-- Trancher entre MoSCoW et ordre strict autrement qu'en adoptant l'ordre strict comme artefact final, ce qui est une lecture cohérente mais non explicitée par l'auteur (p. 98, 106-107).
+- Derive a velocity from a number of stories or a team size without history or a calibration iteration; the only recourse is an acknowledged range (p. 104-105).
+- Decide in the customer's place on priority order. The agent can expose cost, risk and alternatives; arbitration belongs to the customer (p. 99, 106-107).
+- Know whether postponing infrastructure will be cheap or costly: Cohn says explicitly that this varies and that only developers' judgment, communicated to the customer, can illuminate this point (p. 102).
+- Predict an end date, or convert a velocity into a contractual commitment (p. 106).
+- Diagnose a team problem from a burndown or partial stories: the book proposes hypotheses, not tests (p. 118, 121).
+- Use the defects/point ratio as an operational indicator: the chapter provides neither definition nor threshold (p. 126).
+- Settle between MoSCoW and strict order other than by adopting strict order as the final artifact, which is a coherent reading but not made explicit by the author (p. 98, 106-107).
 
-Pour un kit centré sur l'écriture et la découpe, la conséquence pratique est nette : ces chapitres ne disent presque rien de la *forme* d'une story, mais ils imposent une contrainte de taille et de composition. Une story doit rester estimable en jours idéaux, découpable en tâches parallélisables, et terminable dans une itération — sinon elle fausse la vélocité, le burndown et, en cascade, toutes les décisions de planification.
+For a kit centered on writing and slicing, the practical consequence is clear: these chapters say almost nothing about the *form* of a story, but they impose a size and composition constraint. A story must remain estimatable in ideal days, breakable into parallelizable tasks, and finishable within an iteration — otherwise it distorts velocity, burndown and, in cascade, all planning decisions.

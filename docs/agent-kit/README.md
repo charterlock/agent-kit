@@ -1,142 +1,142 @@
-# Agent kit — de l'idée au premier incrément prouvé
+# Agent kit — from idea to first proven increment
 
-Ce dossier est la documentation **livrée avec le kit**. Il s'installe dans `docs/agent-kit/` de votre projet. Il ne remplace pas le `README.md` de votre projet : à l'installation, le kit n'y touche pas. `/sync-docs` peut le mettre à jour, mais seulement sur un diff qui l'invalide.
+This folder is the documentation **shipped with the kit**. It is installed into `docs/agent-kit/` of your project. It does not replace your project's `README.md`: at install time, the kit does not touch it. `/sync-docs` may update it, but only for a diff that invalidates it.
 
-Le kit ne décide pas à votre place. Il fournit quatre choses :
+The kit does not decide for you. It provides four things:
 
-- des **skills** : une méthode par question, avec ses règles dures et ses refus ;
-- des **agents** : un rôle, un format de réponse et des limites ;
-- des **commandes** : des étapes nommées qui produisent des hypothèses à valider ;
-- des **digests de livres** : la référence, avec les citations et les pages.
+- **skills**: one method per question, with its hard rules and its refusals;
+- **agents**: a role, a response format and limits;
+- **commands**: named steps that produce hypotheses to validate;
+- **book digests**: the reference, with quotations and page numbers.
 
-Au total : **32 skills, 5 agents, 11 commandes et 21 digests**.
+In total: **32 skills, 5 agents, 11 commands and 21 digests**.
 
-## Démarrer
+## Getting started
 
-1. Ouvrez votre projet dans OpenCode.
-2. Si vous ne savez pas par où entrer : `/start <votre situation>` pour choisir un parcours, ou `/route <votre question>` pour aiguiller une question précise.
-3. Sinon, choisissez l'un des quatre parcours ci-dessous.
-4. Une fois par projet, avant le premier `tdd-pair` : `/setup`. Il détecte la commande de test, le dossier des tests et les couches candidates, et laisse `à fournir` ce qu'il ne trouve pas.
+1. Open your project in OpenCode.
+2. If you do not know where to start: `/start <your situation>` to choose a path, or `/route <your question>` to route a specific question.
+3. Otherwise, choose one of the four paths below.
+4. Once per project, before the first `tdd-pair`: `/setup`. It detects the test command, the tests folder and candidate layers, and leaves `to be provided` whatever it does not find.
 
-Le dossier `scripts/` du dépôt source n'est **pas** livré : il sert à construire et à vérifier le kit, pas à l'utiliser dans votre projet.
+The `scripts/` folder of the source repository is **not** shipped: it is used to build and verify the kit, not to use it in your project.
 
-## Quatre parcours
+## Four paths
 
-### 1. Une idée, un nouveau produit
+### 1. An idea, a new product
 
-`/discover` → validation PO → `/impact-map` si la chaîne objectif → acteurs → impacts → livrables manque → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+`/discover` → PO validation → `/impact-map` if the goal → actors → impacts → deliverables chain is missing → `/backlog` → PO validation → `/refine-us` → PO validation → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
-### 2. Une feature dans un produit existant
+### 2. A feature in an existing product
 
-`/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
+`/refine-us` → PO validation → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs`.
 
-### 3. Un code existant à reprendre
+### 3. Existing code to take over
 
-`/survey` → `domain-modeler` si une frontière de contexte est en jeu → parcours 2.
+`/survey` → `domain-modeler` if a context boundary is at stake → path 2.
 
-### 4. Un bug, une dette ou un ajustement sans décision métier
+### 4. A bug, debt or adjustment without a business decision
 
-`tdd-pair` (entrée B : un comportement nommé ; entrée D : des findings) → `design-gate` → `code-reviewer` → `/sync-docs`. Le test rouge est le cas qui reproduit le bug. Il n'y a pas de US, donc pas de `/verify-us` : `tdd-pair` écrit la raison de son absence. Si la correction change une règle, un droit ou un montant, ce n'est plus un bug : parcours 2, et le PO décide.
+`tdd-pair` (input B: a named behavior; input D: findings) → `design-gate` → `code-reviewer` → `/sync-docs`. The red test is the case that reproduces the bug. There is no US, so no `/verify-us`: `tdd-pair` writes the reason for its absence. If the fix changes a rule, an entitlement or an amount, it is no longer a bug: path 2, and the PO decides.
 
-Chaque étape produit une **proposition** ou un **constat**, pas une décision : la décision reste humaine. Chaque commande se termine par une « Prochaine étape » : la commande ou l'agent à lancer ensuite, et qui valide avant. Une US dont le verdict est `PAS PRÊTE` n'entre pas dans `tdd-pair`. `/verify-us` rend un constat de conformité scénario → liaison exécutable ; le PO décide de fusionner.
+Each step produces a **proposal** or a **finding**, not a decision: the decision remains human. Each command ends with a "Next step": the command or agent to run next, and who validates before it. A US whose verdict is `NOT READY` does not enter `tdd-pair`. `/verify-us` returns a scenario → executable link conformity finding; the PO decides whether to merge.
 
-Le flux complet — de la feature au diff documenté — est aussi un **graphe livré** : [les graphes réutilisables](graphs.md) décrivent `feature-to-docs`, avec la porte de frontière `design-gate` entre la boucle TDD et la revue, puis la porte `verify-us` entre la revue et la mise à jour documentaire, et le [registre](graphs/README.md) livre `tdd-microcycle@1` comme sous-graphe versionné. Un graphe parent l'appelle avec `uses` ; le nœud d'appel n'a pas de porte propre, et le contrat d'entrée/sortie est vérifié.
+The complete flow — from feature to documented diff — is also a **shipped graph**: [the reusable graphs](graphs.md) describe `feature-to-docs`, with the boundary gate `design-gate` between the TDD loop and the review, then the `verify-us` gate between the review and the documentation update, and the [registry](graphs/README.md) ships `tdd-microcycle@1` as a versioned subgraph. A parent graph calls it with `uses`; the call node has no gate of its own, and the input/output contract is checked.
 
-## Les commandes
+## The commands
 
-| Commande | Ce qu'elle produit |
+| Command | What it produces |
 |---|---|
-| `/setup [périmètre]` | Le bloc `## Exécution` de `docs/us/00-index.md` et, si une couche ou un outil de frontière est détecté, une déclaration `docs/architecture/boundaries.md` candidate, chaque valeur avec sa source |
-| `/start <idée\|feature\|code\|bug>` | Un point d'entrée : la situation, le parcours recommandé, une seule première étape et ce qui manque |
-| `/discover <outcome\|récits>` | Un dossier de découverte : outcome mesuré, récits, arbre d'opportunités, cible, solutions candidates, hypothèse la plus risquée et plus petit test |
-| `/impact-map <objectif>` | Une carte objectif → acteurs → impacts → livrables, avec les hypothèses et le budget d'apprentissage |
-| `/backlog <feature\|spec>` | Des capacités, des epic-placeholders, les US du prochain cycle et le bloc d'exécution de l'index |
-| `/refine-us <US>` | Des scénarios candidats, les hypothèses, les questions et un verdict `PRÊTE` ou `PAS PRÊTE` |
-| `/graph <cap>` | Un graphe d'orchestration à valider : nœuds, portes exécutables, arrêts observables, suspensions, boucles bornées |
-| `/survey <périmètre>` | Un inventaire d'un code existant : contextes candidats, dépendances, points chauds, chantiers |
-| `/verify-us <US> <diff>` | La couverture scénario → liaison exécutable (test nommé ou `.feature` + step definition), ce que le test asserte, son rouge sur la base, la preuve par scénario et un verdict `CONFORME` / `NON CONFORME` / `NON PROUVÉ` |
-| `/sync-docs <diff> [revue]` | La réécriture des seules docs du projet que le diff invalide |
-| `/route <question>` | Le skill, l'agent ou la commande qui possède la question |
+| `/setup [scope]` | The `## Execution` block of `docs/us/00-index.md` and, if a layer or a boundary tool is detected, a candidate `docs/architecture/boundaries.md` declaration, each value with its source |
+| `/start <idea\|feature\|code\|bug>` | An entry point: the situation, the recommended path, a single first step and what is missing |
+| `/discover <outcome\|stories>` | A discovery file: measured outcome, stories, opportunity tree, target, candidate solutions, riskiest assumption and smallest test |
+| `/impact-map <objective>` | A goal → actors → impacts → deliverables map, with assumptions and the learning budget |
+| `/backlog <feature\|spec>` | Capabilities, epic placeholders, the US of the next cycle and the index execution block |
+| `/refine-us <US>` | Candidate scenarios, assumptions, questions and a `READY` or `NOT READY` verdict |
+| `/graph <goal>` | An orchestration graph to validate: nodes, executable gates, observable stops, suspensions, bounded loops |
+| `/survey <scope>` | An inventory of existing code: candidate contexts, dependencies, hotspots, workstreams |
+| `/verify-us <US> <diff>` | Scenario → executable link coverage (named test or `.feature` + step definition), what the test asserts, its red on the base, evidence per scenario and a `COMPLIANT` / `NON-COMPLIANT` / `UNPROVEN` verdict |
+| `/sync-docs <diff> [review]` | Rewriting only the project docs that the diff invalidates |
+| `/route <question>` | The skill, agent or command that owns the question |
 
-## Les agents
+## The agents
 
-| Agent | Mode | Rôle |
+| Agent | Mode | Role |
 |---|---|---|
-| `domain-modeler` | primary | Modélise le domaine et tranche les frontières : agrégat, contexte, coût du choix, test qui le prouve |
-| `tdd-pair` | primary | Conduit la boucle rouge/vert/refactor du graphe `tdd-microcycle` (une porte par phase), un test à la fois, montre le rouge avant tout code de production, puis exécute `design-gate` sur le diff avant la revue |
-| `tdd-worker` | subagent | Exécute un seul scénario ou un seul finding, et rend la preuve (test, rouge, vert, fichiers) à l'agent appelant |
-| `loop-engineer` | primary | Transforme un cap en graphe d'orchestration vérifiable, compose des sous-graphes versionnés (`uses`) ; rend une proposition, jamais un arrêt décidé par le modèle |
-| `code-reviewer` | subagent | Relit sans modifier, un seul catalogue à la fois, et classe les findings par sévérité avec fichier et ligne |
+| `domain-modeler` | primary | Models the domain and settles boundaries: aggregate, context, cost of the choice, test that proves it |
+| `tdd-pair` | primary | Runs the red/green/refactor loop of the `tdd-microcycle` graph (one gate per phase), one test at a time, shows red before any production code, then runs `design-gate` on the diff before review |
+| `tdd-worker` | subagent | Executes a single scenario or a single finding, and returns the evidence (test, red, green, files) to the calling agent |
+| `loop-engineer` | primary | Turns a goal into a verifiable orchestration graph, composes versioned subgraphs (`uses`); returns a proposal, never a stop decided by the model |
+| `code-reviewer` | subagent | Reviews without modifying, one catalogue at a time, and ranks findings by severity with file and line |
 
-Un agent **primary** se sélectionne par son nom ; un **subagent** s'invoque par `@nom`. Un agent qui répond hors de son rôle doit le dire et passer la main.
+A **primary** agent is selected by its name; a **subagent** is invoked as `@name`. An agent that answers outside its role must say so and hand over.
 
-## Choisir un skill
+## Choosing a skill
 
-La règle est **un skill = une question**. Ne chargez pas tous les skills : deux ou trois suffisent — un pour la décision principale, un pour la méthode, un pour la revue.
+The rule is **one skill = one question**. Do not load all the skills: two or three are enough — one for the main decision, one for the method, one for the review.
 
-La table de routage tient en une page : [routing.md](routing.md). Pour arbitrer une collision — qui possède quoi, les frontières chaudes, l'ordre de chargement — ouvrez [la carte des skills](skills-map.md), section « Les frontières chaudes » ; elle est longue, ne la chargez pas en entier sans raison.
+The routing table fits on one page: [routing.md](routing.md). To settle a collision — who owns what, hot boundaries, loading order — open [the skills map](skills-map.md), section "Hot boundaries"; it is long, do not load it in full without a reason.
 
-Quelques entrées fréquentes :
+Some common entries:
 
 | Question | Skill |
 |---|---|
-| Par où commencer une fonctionnalité, et quand est-elle finie ? | `outside-in-tdd` |
-| Quel test écrire maintenant ? | `tdd-by-example` |
-| Cette story est-elle prête ? | `user-stories` |
-| Comment découper ce travail trop gros ? | `story-slicing` |
-| Quel résultat produit poursuivre, et comment le mesurer ? | `framing-outcomes` |
-| Quelle opportunité travailler maintenant ? | `prioritizing-opportunities` |
-| Où tracer une frontière, dans quel sens vont les dépendances, et comment la prouver dans un diff ? | `clean-architecture` |
-| Comment changer du code qui n'a pas de tests ? | `legacy-code` |
-| Que fait le système quand une dépendance tombe ? | `resilience` |
+| Where do we start a feature, and when is it finished? | `outside-in-tdd` |
+| Which test should we write now? | `tdd-by-example` |
+| Is this story ready? | `user-stories` |
+| How do we split this work that is too big? | `story-slicing` |
+| Which product result should we pursue, and how should we measure it? | `framing-outcomes` |
+| Which opportunity should we work on now? | `prioritizing-opportunities` |
+| Where do we draw a boundary, which way do dependencies point, and how do we prove it in a diff? | `clean-architecture` |
+| How do we change code that has no tests? | `legacy-code` |
+| What does the system do when a dependency goes down? | `resilience` |
 
-## Voir un artefact rempli
+## Seeing a filled-in artifact
 
-Six exemples suivent le même fil produit — la clôture mensuelle d'un cabinet comptable :
+Six examples follow the same product thread — the monthly closing of an accounting firm:
 
-- [une carte d'impact](examples/01-impact-map.md), produite par `/impact-map` ;
-- [une US prête](examples/02-user-story.md), produite par `/backlog` puis `/refine-us` ;
-- [un graphe d'orchestration](examples/03-graph.md), produit par `/graph` ;
-- [un sous-graphe](examples/04-subgraph.md), appelé par un graphe parent ;
-- [un scénario exécutable](examples/05-executable-scenario.md), lié à un test nommé puis projeté en Gherkin ;
-- [une porte de frontière](examples/06-boundary-gate.md), qui refuse un domaine qui importe l'ORM et renvoie au cycle.
+- [an impact map](examples/01-impact-map.md), produced by `/impact-map`;
+- [a ready US](examples/02-user-story.md), produced by `/backlog` then `/refine-us`;
+- [an orchestration graph](examples/03-graph.md), produced by `/graph`;
+- [a subgraph](examples/04-subgraph.md), called by a parent graph;
+- [an executable scenario](examples/05-executable-scenario.md), linked to a named test then projected into Gherkin;
+- [a boundary gate](examples/06-boundary-gate.md), which rejects a domain that imports the ORM and sends it back to the cycle.
 
-Ce sont des **instances, pas des gabarits** : le gabarit vit dans la commande qui produit l'artefact. Les noms, montants et validations sont fictifs, et aucun exemple n'ajoute une règle. Si un exemple contredit un skill, c'est le skill qui fait foi.
+These are **instances, not templates**: the template lives in the command that produces the artifact. Names, amounts and validations are fictitious, and no example adds a rule. If an example contradicts a skill, the skill prevails.
 
-Le contrat qui relie un scénario à son test est dans [Scénarios exécutables](scenarios-executables.md) : test nommé par défaut, `.feature` + step definition en option. Un `.feature` seul n'est pas une preuve. Le contrat qui relie une frontière à sa preuve est dans [Frontières de code](boundaries.md) : quatre preuves, une baseline, une porte `design-gate`. Le contrat du bloc `findings` JSON v1 en fin de rapport du `code-reviewer` est dans [Findings de revue](review-findings.md) : le runner range un bloc valide dans `evidence/<revue>.<essai>.findings.json`, et `foreach` itère sur ces findings avec `${finding.<champ>}` et `${finding.location}` ; la boucle revue → corrections bornée par `max` et `max-depth` est décrite dans [les graphes réutilisables](graphs.md), section 3.
+The contract that links a scenario to its test is in [Executable scenarios](scenarios-executables.md): named test by default, `.feature` + step definition as an option. A `.feature` alone is not evidence. The contract that links a boundary to its evidence is in [Code boundaries](boundaries.md): four proofs, one baseline, one `design-gate` gate. The contract for the JSON v1 `findings` block at the end of the `code-reviewer` report is in [Review findings](review-findings.md): the runner files a valid block in `evidence/<review>.<attempt>.findings.json`, and `foreach` iterates over those findings with `${finding.<field>}` and `${finding.location}`; the review → fixes loop bounded by `max` and `max-depth` is described in [the reusable graphs](graphs.md), section 3.
 
-## Les livres
+## The books
 
-Le kit contient **21 digests**, dont **9 tranches assumées** : les chapitres exclus et leur raison sont écrits dans l'index de chaque livre. Un digest sert à retrouver une règle, un pattern ou une citation ; il ne remplace pas la lecture du livre.
+The kit contains **21 digests**, including **9 deliberate slices**: excluded chapters and the reason for each are written in each book's index. A digest is used to find a rule, a pattern or a quotation; it does not replace reading the book.
 
-| Famille | Livres |
+| Family | Books |
 |---|---|
-| Produit et découverte | [Escaping the Build Trap](escaping-the-build-trap/00-index.md), [Continuous Discovery Habits](continuous-discovery/00-index.md), [Jobs to be Done](jtbd/00-index.md), [Impact Mapping](impact-mapping/00-index.md), [User Stories Applied](user-stories/00-index.md), [User Story Mapping](user-story-mapping/00-index.md), [Writing Effective Use Cases](use-cases/00-index.md), [The Scrum Guide](scrum/00-index.md) |
-| Craft et architecture | [TDD by Example](tdd/00-index.md), [Growing Object-Oriented Software](goos/00-index.md), [Refactoring](refactoring/00-index.md), [Working Effectively with Legacy Code](legacy-code/00-index.md), [Clean Code](clean-code/00-index.md), [Clean Architecture](clean-architecture/00-index.md), [Software Architecture in Practice](architecture-practice/00-index.md), [Domain-Driven Design](ddd/00-index.md), [Implementing Domain-Driven Design](iddd/00-index.md), [Patterns of Enterprise Application Architecture](poeaa/00-index.md) |
-| Tests et spécification | [Introduction to Software Testing](software-testing/00-index.md), [Specification by Example](specification-by-example/00-index.md) |
-| Résilience | [Release It!](resilience/00-index.md) |
+| Product and discovery | [Escaping the Build Trap](escaping-the-build-trap/00-index.md), [Continuous Discovery Habits](continuous-discovery/00-index.md), [Jobs to be Done](jtbd/00-index.md), [Impact Mapping](impact-mapping/00-index.md), [User Stories Applied](user-stories/00-index.md), [User Story Mapping](user-story-mapping/00-index.md), [Writing Effective Use Cases](use-cases/00-index.md), [The Scrum Guide](scrum/00-index.md) |
+| Craft and architecture | [TDD by Example](tdd/00-index.md), [Growing Object-Oriented Software](goos/00-index.md), [Refactoring](refactoring/00-index.md), [Working Effectively with Legacy Code](legacy-code/00-index.md), [Clean Code](clean-code/00-index.md), [Clean Architecture](clean-architecture/00-index.md), [Software Architecture in Practice](architecture-practice/00-index.md), [Domain-Driven Design](ddd/00-index.md), [Implementing Domain-Driven Design](iddd/00-index.md), [Patterns of Enterprise Application Architecture](poeaa/00-index.md) |
+| Testing and specification | [Introduction to Software Testing](software-testing/00-index.md), [Specification by Example](specification-by-example/00-index.md) |
+| Resilience | [Release It!](resilience/00-index.md) |
 
-## Ce que le kit ne fait pas
+## What the kit does not do
 
-- **Ce n'est pas un runtime.** Il fournit un format de graphe ; le vérificateur de forme vit dans le dépôt source, pas dans l'overlay. Aucun nœud n'est exécuté, aucun modèle n'est appelé, aucun état n'est stocké.
-- **Ce n'est pas une garantie de qualité.** Un skill appliqué sans jugement produit du code conforme au texte et mauvais pour le problème.
-- **Ce n'est pas un substitut aux livres.** Les digests sont des aides à la décision et à la revue.
-- **Ce n'est pas un framework d'équipe.** Scrum, la découpe et la découverte sont traités comme des décisions, pas comme des rituels à installer.
-- **Ce n'est pas un gestionnaire de permissions.** Sauf `code-reviewer`, qui est en lecture seule par rôle, la politique de shell, d'écriture et de réseau se règle chez l'hôte.
-- **Ce n'est pas le README de votre projet.** Le kit s'installe sous `docs/agent-kit/` et dans le dossier d'hôte ; il ne modifie pas la documentation propre à votre projet, sauf si `/sync-docs` est explicitement lancé sur un diff qui l'invalide.
+- **It is not a runtime.** It provides a graph format; the shape checker lives in the source repository, not in the overlay. No node is executed, no model is called, no state is stored.
+- **It is not a quality guarantee.** A skill applied without judgment produces code that conforms to the text and is wrong for the problem.
+- **It is not a substitute for the books.** Digests are aids for decision-making and review.
+- **It is not a team framework.** Scrum, slicing and discovery are treated as decisions, not as rituals to install.
+- **It is not a permission manager.** Except for `code-reviewer`, which is read-only by role, shell, write and network policy is configured in the host.
+- **It is not your project's README.** The kit installs itself under `docs/agent-kit/` and in the host folder; it does not modify your project's own documentation, unless `/sync-docs` is explicitly run on a diff that invalidates it.
 
-## Installer et retirer le kit
+## Installing and removing the kit
 
-Une livraison est un **overlay de racine de projet** : copiez son contenu à la racine de votre projet. Elle contient le dossier d'hôte (`.opencode/`) et `docs/agent-kit/`.
+A delivery is a **project-root overlay**: copy its contents to the root of your project. It contains the host folder (`.opencode/`) and `docs/agent-kit/`.
 
-Pour retirer le kit, supprimez les fichiers qu'il a ajoutés sous `docs/agent-kit/` et, dans le dossier d'hôte, ceux qui viennent du kit. Ne supprimez pas un dossier `.opencode/` que vous partagez avec d'autres réglages ou d'autres skills.
+To remove the kit, delete the files it added under `docs/agent-kit/` and, in the host folder, those that come from the kit. Do not delete a `.opencode/` folder that you share with other settings or other skills.
 
-La documentation de maintenance du kit — build, provenance des textes, état des livres, évals — reste dans le dépôt source et n'est pas livrée avec l'overlay.
+The kit's maintenance documentation — build, text provenance, book status, evals — remains in the source repository and is not shipped with the overlay.
 
-## Licence
+## License
 
-Les textes livrés ici — skills, agents, commandes, cette documentation et les exemples — sont sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : tu peux les citer, les adapter et les repartager, à condition de nommer la source et de conserver la même licence.
+The texts delivered here — skills, agents, commands, this documentation and the examples — are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr): you may quote them, adapt them and share them, provided you name the source and keep the same license.
 
-Les digests sont **exclus** de cette licence : ils résument et citent des livres protégés, dont les droits restent à leurs auteurs et éditeurs. Ne rediffuse pas un digest entier sans vérifier les droits auprès de l'éditeur.
+The digests are **excluded** from this license: they summarize and quote copyrighted books, whose rights remain with their authors and publishers. Do not redistribute a whole digest without checking the rights with the publisher.
 
-Les scripts du dépôt source sont sous MIT, mais ils ne sont pas livrés avec l'overlay.
+The source repository scripts are under MIT, but they are not shipped with the overlay.

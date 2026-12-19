@@ -1,163 +1,163 @@
-# Documenter une architecture
+# Documenting an architecture
 
-Chapitre 22 (p. 329-354).
+Chapter 22 (p. 329-354).
 
 > Documentation is a love letter that you write to your future self. (p. 329)
 
-Documenter n'est pas une étape qui suit la conception : « design and documentation are, ideally, the same piece of work » (p. 329). Le support peut être un wiki, pas forcément un document imprimé (p. 329).
+Documenting is not a step that follows design: "design and documentation are, ideally, the same piece of work" (p. 329). The medium can be a wiki, not necessarily a printed document (p. 329).
 
-## Les quatre usages
+## The four uses
 
-| Usage | Destinataire |
+| Use | Audience |
 |---|---|
-| **éduquer** | nouveaux arrivants, analystes, client qui découvre la solution (p. 330) |
-| **communiquer** | parties prenantes, et surtout le **futur architecte** — peut-être vous (p. 330) |
-| **analyser et construire** | implémenteurs, évaluateurs (p. 330) |
-| **enquêter après incident** | celui qui cherche la cause immédiate et la cause profonde (p. 330-331) |
+| **educate** | newcomers, analysts, the client discovering the solution (p. 330) |
+| **communicate** | stakeholders, and above all the **future architect** — possibly you (p. 330) |
+| **analyze and build** | implementers, evaluators (p. 330) |
+| **investigate after an incident** | whoever looks for the immediate cause and the root cause (p. 330-331) |
 
-La documentation est à la fois **prescriptive** (ce qui doit être vrai) et **descriptive** (ce qui est vrai) selon le lecteur (p. 330).
+Documentation is both **prescriptive** (what must be true) and **descriptive** (what is true) depending on the reader (p. 330).
 
-## Trois degrés de notation
+## Three degrees of notation
 
-| Notation | Propriété | Coût |
+| Notation | Property | Cost |
 |---|---|---|
-| informelle | boîtes et flèches, sémantique en langage naturel | rapide, non analysable (p. 331) |
-| semi-formelle | UML, SysML : éléments et règles, sans sémantique complète | analyse syntaxique possible (p. 331) |
-| formelle | ADL, sémantique mathématique | analyse complète, rare en pratique (p. 331) |
+| informal | boxes and arrows, semantics in natural language | fast, not analyzable (p. 331) |
+| semi-formal | UML, SysML: elements and rules, without complete semantics | syntactic analysis possible (p. 331) |
+| formal | ADL, mathematical semantics | complete analysis, rare in practice (p. 331) |
 
 > No UML class diagram will help you reason about schedulability, nor will a sequence diagram tell you very much about the system's likelihood of being delivered on time. (p. 331)
 
-**Choisir la notation selon la question**, pas selon l'outil (p. 331-332).
+**Choose the notation according to the question**, not according to the tool (p. 331-332).
 
-## Le principe des vues
+## The views principle
 
 > Documenting an architecture is a matter of documenting the relevant views and then adding documentation that applies to more than one view. (p. 332)
 
-Une **vue** représente un ensemble d'éléments et de relations d'un type donné ; elle n'est pas l'architecture entière (p. 332).
+A **view** represents a set of elements and relations of a given type; it is not the whole architecture (p. 332).
 
-Le choix des vues dépend des **usages** et des **qualités** à exposer (p. 332) : une vue de modules sert la maintenabilité, une vue de déploiement sert la performance et la fiabilité. Chaque vue a un coût ; il doit être inférieur à son bénéfice (p. 332).
+The choice of views depends on the **uses** and the **qualities** to be exposed (p. 332): a module view serves maintainability, a deployment view serves performance and reliability. Each view has a cost; it must be lower than its benefit (p. 332).
 
-### Vue de modules
+### Module view
 
-- éléments : modules (classes, paquets, couches) ;
-- relations : *is-part-of*, *depends-on*, *is-a* ;
-- usages : plan de construction, analyse d'impact, planification incrémentale, affectation du travail (p. 333).
+- elements: modules (classes, packages, layers);
+- relations: *is-part-of*, *depends-on*, *is-a*;
+- uses: build plan, impact analysis, incremental planning, work assignment (p. 333).
 
-Propriétés à documenter par module (p. 334) : nom, responsabilités, informations d'implémentation (fichiers, tests, planning, contraintes), historique de révision.
+Properties to document per module (p. 334): name, responsibilities, implementation information (files, tests, schedule, constraints), revision history.
 
-**Limite** : une vue de modules ne dit rien du comportement à l'exécution ; elle ne sert pas à analyser performance ou fiabilité (p. 334).
+**Limitation**: a module view says nothing about runtime behavior; it is not used to analyze performance or reliability (p. 334).
 
-### Vue component-and-connector
+### Component-and-connector view
 
-- éléments : composants (processus, services, clients, serveurs, magasins) et connecteurs (appels, files, publication-abonnement, pipes) ;
-- relation : attachement ;
-- usages : montrer comment le système fonctionne, raisonner sur performance et disponibilité (p. 335).
+- elements: components (processes, services, clients, servers, stores) and connectors (calls, queues, publish-subscribe, pipes);
+- relation: attachment;
+- uses: show how the system works, reason about performance and availability (p. 335).
 
-Un connecteur **porte un protocole** : ordre des interactions, locus de contrôle, gestion des erreurs et des timeouts. Ce protocole doit être documenté (p. 335).
+A connector **carries a protocol**: order of interactions, locus of control, error and timeout handling. That protocol must be documented (p. 335).
 
-Propriétés utiles : fiabilité, performance, ressources, fonctionnalité, sécurité, concurrence, extensibilité à l'exécution (p. 335-336).
+Useful properties: reliability, performance, resources, functionality, security, concurrency, runtime extensibility (p. 335-336).
 
-### Vue d'allocation
+### Allocation view
 
-- éléments : éléments logiciels et éléments d'environnement (processeur, disque, dossier, équipe) ;
-- relation : *allocated-to* ;
-- usages : performance, disponibilité, sécurité, sûreté, développement distribué, installation (p. 337).
+- elements: software elements and environment elements (processor, disk, folder, team);
+- relation: *allocated-to*;
+- uses: performance, availability, security, safety, distributed development, installation (p. 337).
 
-Une vue d'allocation compare les propriétés **requises** par le logiciel et **fournies** par l'environnement (p. 337). Elle peut être statique ou dynamique (migration de processus, mise à l'échelle) (p. 338).
+An allocation view compares the properties **required** by the software and **provided** by the environment (p. 337). It can be static or dynamic (process migration, scaling) (p. 338).
 
-### Vues de qualité
+### Quality views
 
-Quand une qualité est transversale, les vues structurelles la dispersent. Une **vue de qualité** extrait et regroupe les éléments pertinents (p. 338) :
+When a quality is cross-cutting, structural views scatter it. A **quality view** extracts and groups the relevant elements (p. 338):
 
-- vue de sécurité ;
-- vue de communication ;
-- vue d'erreurs et d'exceptions ;
-- vue de fiabilité ;
-- vue de performance.
+- security view;
+- communication view;
+- error and exception view;
+- reliability view;
+- performance view.
 
-C'est la philosophie d'ISO/IEC/IEEE 42010:2011 : des vues pilotées par les préoccupations des parties prenantes (p. 339).
+This is the philosophy of ISO/IEC/IEEE 42010:2011: views driven by stakeholder concerns (p. 339).
 
-## Combiner les vues
+## Combining views
 
-Une **vue combinée** superpose deux ou trois vues dont les éléments sont fortement associés (p. 339). Combinaisons naturelles (p. 339-340) :
+A **combined view** overlays two or three views whose elements are strongly associated (p. 339). Natural combinations (p. 339-340):
 
-- C&C entre elles ;
-- déploiement + une vue C&C de processus ;
-- décomposition + affectation du travail, implémentation, uses ou couches.
+- C&C views with one another;
+- deployment + a C&C process view;
+- decomposition + work assignment, implementation, uses or layers.
 
-Ne pas surcharger une vue combinée de trop de correspondances (p. 339).
+Do not overload a combined view with too many mappings (p. 339).
 
-## Documenter le comportement
+## Documenting behavior
 
-Deux familles (p. 341) :
+Two families (p. 341):
 
-- **traces** : séquences pour un stimulus donné (cas d'usage, diagramme de séquence, de communication, d'activité) ;
-- **modèles complets** : machines à états, par exemple (p. 344).
+- **traces**: sequences for a given stimulus (use cases, sequence, communication, activity diagrams);
+- **complete models**: state machines, for example (p. 344).
 
-| Notation | Usage | Limite |
+| Notation | Use | Limitation |
 |---|---|---|
-| cas d'usage | vue d'ensemble acteurs et comportements | le diagramme ne dit pas le texte (p. 341) |
-| diagramme de séquence | interactions ordonnées, définition d'interfaces | explicite mal la concurrence (p. 341) |
-| diagramme de communication | vérifier la couverture fonctionnelle | inutile pour la concurrence (p. 342) |
-| diagramme d'activité | branches et parallélisme | moins précis sur les instances (p. 342) |
-| machine à états | comportement complet d'un élément | un diagramme par élément (p. 344) |
+| use case | overview of actors and behaviors | the diagram does not convey the text (p. 341) |
+| sequence diagram | ordered interactions, interface definition | makes concurrency poorly explicit (p. 341) |
+| communication diagram | check functional coverage | useless for concurrency (p. 342) |
+| activity diagram | branches and parallelism | less precise about instances (p. 342) |
+| state machine | complete behavior of an element | one diagram per element (p. 344) |
 
-## Au-delà des vues
+## Beyond views
 
-Une documentation complète ajoute (p. 345-346) :
+A complete documentation adds (p. 345-346):
 
-| Élément | Contenu |
+| Element | Content |
 |---|---|
-| **correspondance entre vues** | tables « est implémenté par », « implémente », « inclus dans » (p. 345) |
-| **patterns documentés** | le pattern employé, **pourquoi** il a été choisi (p. 345) |
-| **diagrammes de contexte** | le système et son environnement, par vue (p. 345) |
-| **guide de variabilité** | comment exercer les points de variation (p. 346) |
-| **rationale** | pourquoi la conception a cette forme (p. 346) |
-| **glossaire** | les termes et acronymes (p. 346) |
-| **contrôle du document** | version, date, statut, historique, procédure de changement (p. 346) |
+| **view mapping** | tables "is implemented by", "implements", "is included in" (p. 345) |
+| **documented patterns** | the pattern used, **why** it was chosen (p. 345) |
+| **context diagrams** | the system and its environment, per view (p. 345) |
+| **variability guide** | how to exercise variation points (p. 346) |
+| **rationale** | why the design has this shape (p. 346) |
+| **glossary** | terms and acronyms (p. 346) |
+| **document control** | version, date, status, history, change procedure (p. 346) |
 
-## Documenter le rationale
+## Documenting the rationale
 
-Quatre décisions à consigner (p. 346) :
+Four decisions to record (p. 346):
 
-1. le concept retenu parmi des alternatives ;
-2. les structures instanciées à partir de ce concept ;
-3. les relations et interfaces définies ;
-4. les ressources allouées.
+1. the concept retained among alternatives;
+2. the structures instantiated from that concept;
+3. the relations and interfaces defined;
+4. the resources allocated.
 
 > If you leave it until later, you will not remember why you did things. (p. 347)
 
-Le minimum tient en un tableau (p. 347) :
+The minimum fits in a table (p. 347):
 
-| Décision et lieu | Rationale et hypothèses (alternatives écartées) |
+| Decision and location | Rationale and assumptions (alternatives rejected) |
 |---|---|
-| introduire la concurrence dans le connecteur | recevoir plusieurs événements simultanément |
-| ajouter une file de messages | coût de performance accepté pour satisfaire QA-3 |
+| introduce concurrency in the connector | receive several events simultaneously |
+| add a message queue | performance cost accepted to satisfy QA-3 |
 
-Questions à se poser si l'on documente davantage : quelle preuve a justifié la décision ? qui a fait quoi ? quels raccourcis ont été pris ? quels compromis ? quelles hypothèses ? (p. 347).
+Questions to ask if documenting further: what evidence justified the decision? who did what? what shortcuts were taken? what trade-offs? what assumptions? (p. 347).
 
-## Les parties prenantes et leurs vues
+## Stakeholders and their views
 
-| Partie prenante | Vues qui l'intéressent |
+| Stakeholder | Views of interest |
 |---|---|
-| chef de projet | décomposition, uses, couches ; déploiement, affectation du travail ; contexte (p. 347-348) |
-| développeur | décomposition, uses, généralisation ; C&C de ses composants ; déploiement, implémentation ; interfaces (p. 348-349) |
-| testeur, intégrateur | décomposition, uses, modèle de données ; toutes les C&C ; déploiement ; interfaces et comportement (p. 349) |
-| utilisateur final | C&C de flux ; déploiement ; contexte (p. 349-350) |
-| analyste | tout ce qui permet d'évaluer les qualités (p. 350) |
-| exploitation | décomposition, uses ; C&C ; déploiement et installation ; guide de variabilité (p. 350) |
-| futur architecte | tout, en particulier le rationale (p. 350) |
+| project manager | decomposition, uses, layers; deployment, work assignment; context (p. 347-348) |
+| developer | decomposition, uses, generalization; C&C of their components; deployment, implementation; interfaces (p. 348-349) |
+| tester, integrator | decomposition, uses, data model; all C&C views; deployment; interfaces and behavior (p. 349) |
+| end user | C&C flow; deployment; context (p. 349-350) |
+| analyst | everything that makes it possible to evaluate qualities (p. 350) |
+| operations | decomposition, uses; C&C; deployment and installation; variability guide (p. 350) |
+| future architect | everything, particularly the rationale (p. 350) |
 
-## Considérations pratiques
+## Practical considerations
 
-- **outils de modélisation** : versionnement, cohérence, traçabilité, génération ; leur prix se compare au coût de faire soi-même (p. 351) ;
-- **documentation en ligne** : pages courtes, liens, wiki ; droits de lecture et d'écriture distincts (p. 351) ;
-- **stratégie de publication** : versionner la documentation, la publier avant les jalons, laisser aux développeurs le temps de s'en servir (p. 351).
+- **modeling tools**: versioning, consistency, traceability, generation; their price is compared with the cost of doing it oneself (p. 351);
+- **online documentation**: short pages, links, wiki; distinct read and write permissions (p. 351);
+- **publication strategy**: version the documentation, publish it before milestones, leave developers time to use it (p. 351).
 
-## Ce que ce chapitre impose à un HLD
+## What this chapter requires of a HLD
 
-1. **Un HLD est un ensemble de vues choisies**, pas un document unique (p. 332).
-2. **Chaque vue répond à une question** et expose certaines qualités (p. 332).
-3. **Le rationale est obligatoire** : décision, alternative écartée, hypothèse (p. 346-347).
-4. **La correspondance entre vues** est ce qui fait tenir l'ensemble (p. 345).
-5. **La documentation se publie et se versionne** comme le code (p. 351).
+1. **A HLD is a set of chosen views**, not a single document (p. 332).
+2. **Each view answers a question** and exposes certain qualities (p. 332).
+3. **The rationale is mandatory**: decision, alternative rejected, assumption (p. 346-347).
+4. **The mapping between views** is what holds the whole together (p. 345).
+5. **Documentation is published and versioned** like code (p. 351).

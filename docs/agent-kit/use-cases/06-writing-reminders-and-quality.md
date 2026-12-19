@@ -1,140 +1,140 @@
-# Rappels et qualité
+# Reminders and quality
 
-## Recette en douze étapes
+## Twelve-step recipe
 
-Le livre condense la méthode (p. 115) :
+The book condenses the method (p. 115):
 
-1. trouver les frontières du système (diagramme de contexte, liste *in/out*) ;
-2. brainstormer et lister les acteurs primaires ;
-3. brainstormer et lister leurs buts contre le système ;
-4. écrire les cas stratégiques les plus externes couvrant tout cela ;
-5. réviser : ajouter, retirer, fusionner des buts ;
-6. choisir un but à développer ; au besoin écrire d'abord un récit d'usage ;
-7. remplir parties prenantes et intérêts, précondition, condition de succès, protection en cas d'échec ;
-8. écrire le scénario nominal et le vérifier contre les intérêts ;
-9. brainstormer et lister les conditions d'échec ;
-10. écrire la reprise pour chaque échec ;
-11. extraire les sous-cas d'usage qui ont besoin de leur propre espace ;
-12. relire de haut en bas, ajuster, vérifier complétude et lisibilité.
+1. find the system boundaries (context diagram, *in/out* list);
+2. brainstorm and list the primary actors;
+3. brainstorm and list their goals against the system;
+4. write the most external strategic use cases covering all of this;
+5. revise: add, remove, merge goals;
+6. choose one goal to develop; if needed, first write a system-in-use story;
+7. fill in stakeholders and interests, precondition, success condition, failure protection;
+8. write the main success scenario and check it against the interests;
+9. brainstorm and list the failure conditions;
+10. write the recovery for each failure;
+11. extract the sub-use cases that need their own space;
+12. re-read from top to bottom, adjust, check completeness and readability.
 
-## Tests de passage
+## Passing tests
 
-Le livre donne une liste de vingt-huit questions à réponse « oui » (p. 116-117). Les plus discriminantes :
+The book gives a list of twenty-eight "yes" questions (p. 116-117). The most discriminating:
 
-| Objet | Question |
+| Subject | Question |
 |---|---|
-| titre | est-ce un groupe verbal actif, but de l'acteur primaire ? |
-| titre | le système peut-il livrer ce but ? |
-| portée, niveau | les deux champs sont-ils remplis et cohérents avec l'écriture ? |
-| portée | le système est-il traité en boîte noire (sauf boîte blanche assumée) ? |
-| acteur | a-t-il un comportement ? |
-| acteur primaire | a-t-il un but qui est une promesse de service du système ? |
-| précondition | est-elle garantie par le SuD ? n'est-elle jamais revérifiée ? |
-| succès | tous les intérêts des parties prenantes sont-ils satisfaits ? |
-| échec | sont-ils protégés ? |
-| scénario nominal | va-t-il du déclencheur à la condition de succès ? |
-| scénario nominal | fait-il 2 à 11 étapes ? |
-| chaque étape | est-elle un but qui réussit, et fait-elle avancer le processus ? |
-| chaque étape | sait-on qui a le ballon, et quelle est l'intention ? |
-| chaque étape | le niveau du pas est-il inférieur à celui du cas d'usage ? |
-| chaque étape | est-on sûr qu'elle ne décrit pas l'interface ? |
-| chaque étape | valide-t-elle, plutôt que « vérifie si » ? |
-| extension | le système peut-il et doit-il la détecter et la traiter ? |
-| variation | est-ce bien un changement de moyen, pas de comportement ? |
+| title | is it an active verb group, the primary actor's goal? |
+| title | can the system deliver that goal? |
+| scope, level | are both fields filled in and consistent with the writing? |
+| scope | is the system treated as a black box (except for an acknowledged white box)? |
+| actor | does it have behavior? |
+| primary actor | does it have a goal that is a service promise from the system? |
+| precondition | is it guaranteed by the SuD? is it never re-checked? |
+| success | are all stakeholder interests satisfied? |
+| failure | are they protected? |
+| main success scenario | does it go from trigger to success condition? |
+| main success scenario | does it have 2 to 11 steps? |
+| each step | is it a goal that succeeds, and does it move the process forward? |
+| each step | do we know who has the ball, and what the intent is? |
+| each step | is the step's level lower than that of the use case? |
+| each step | are we sure it does not describe the interface? |
+| each step | does it validate, rather than "check whether"? |
+| extension | can and must the system detect and handle it? |
+| variation | is it truly a change of means, not of behavior? |
 
-### Qualité de l'ensemble
+### Quality of the set
 
-Trois questions (p. 118) :
+Three questions (p. 118):
 
-1. la liste des buts couvre-t-elle tous les services attendus des acteurs primaires ?
-2. les cas d'usage forment-ils une histoire du plus haut au plus bas ?
-3. existe-t-il un cas de contexte au niveau le plus externe, pour chaque acteur primaire ?
+1. does the list of goals cover all the services expected from primary actors?
+2. do the use cases form a story from highest to lowest?
+3. is there a context use case at the most external level, for each primary actor?
 
-## Habitudes de lisibilité
+## Readability habits
 
-Le livre se compare à un professeur d'anglais de huitième (p. 117) :
+The book compares itself to an eighth-grade English teacher (p. 117):
 
-1. faire court ;
-2. partir du haut et créer une ligne narrative ;
-3. nommer par un groupe verbal court ;
-4. partir du déclencheur, finir au but livré ou abandonné, plus la comptabilité ;
-5. écrire des phrases complètes, à la voix active, qui décrivent des sous-buts atteints ;
-6. rendre l'acteur visible à chaque étape ;
-7. faire ressortir conditions d'échec et reprises ;
-8. mettre les alternatives dans les extensions, jamais dans des `if` ;
-9. utiliser `includes` entre cas d'usage.
+1. keep it short;
+2. start from the top and create a narrative line;
+3. name it with a short verb group;
+4. start from the trigger, end at the delivered or abandoned goal, plus accounting;
+5. write complete sentences, in the active voice, that describe achieved subgoals;
+6. make the actor visible at each step;
+7. make failure conditions and recoveries stand out;
+8. put alternatives in extensions, never in `if`s;
+9. use `includes` between use cases.
 
-## Le coût de l'erreur décide du formalisme
+## The cost of error decides the formalism
 
-Plus la communication est directe, moins l'erreur coûte cher : les gens se parlent et corrigent (p. 118). Plus l'équipe est distribuée, sous-traitée, nombreuse, ou le système critique, plus le coût monte (p. 118).
+The more direct the communication, the less the error costs: people talk to each other and correct things (p. 118). The more distributed, outsourced, numerous the team, or the more critical the system, the higher the cost (p. 118).
 
-Conséquence : ne pas s'acharner sur un petit projet casual, être rigoureux quand un malentendu coûte cher (p. 118).
+Consequence: do not overdo a small casual project, be rigorous when a misunderstanding costs a lot (p. 118).
 
-## Un mauvais cas d'usage reste un bon cas d'usage
+## A bad use case is still a good use case
 
-Le simple fait d'écrire améliore la communication entre utilisateurs, dirigeants et développeurs (p. 118).
+The mere act of writing improves communication between users, executives and developers (p. 118).
 
-Deux erreurs possibles : écrire trop peu, ou trop. **Écrire trop peu** (p. 118).
+Two possible errors: writing too little, or too much. **Writing too little** (p. 118).
 
-Le livre cite deux cas où le minimum a suffi : un projet à 15 M$ réussi avec le scénario nominal et quelques échecs en paragraphes, et l'équipe Chrysler dont les « stories » sur cartes étaient des promesses de conversation (p. 118).
+The book cites two cases where the minimum was enough: a $15M project that succeeded with the main success scenario and a few failures in paragraphs, and the Chrysler team whose card "stories" were promises of conversation (p. 118).
 
-## Les deux sorties
+## The two outputs
 
-Chaque cas d'usage a **deux sorties**, succès et échec (p. 132).
+Each use case has **two outputs**, success and failure (p. 132).
 
-- sortie de succès d'un sous-cas : retour à l'étape qui l'a nommé ;
-- sortie d'échec : retour à la condition qui la nomme, pour que l'appelant la traite.
+- success output of a sub-use case: return to the step that named it;
+- failure output: return to the condition that names it, so the caller handles it.
 
-Il existe de rares cas de succès partiel (p. 132).
+There are rare cases of partial success (p. 132).
 
-## Précondition et postconditions : les erreurs d'écriture
+## Precondition and postconditions: writing mistakes
 
-Une précondition est fausse si (p. 132) :
+A precondition is wrong if (p. 132):
 
-- une extension en nomme l'échec ;
-- le cas d'usage peut démarrer sans elle, même dans un cas dégénéré.
+- an extension names its failure;
+- the use case can start without it, even in a degenerate case.
 
-Exemple de précondition surdimensionnée : « Evaluate order » ne peut démarrer que si la commande contient au moins un article. Ce n'est ni une exigence (une commande vide coûte zéro) ni une garantie possible (l'utilisateur peut évaluer n'importe quelle commande) (p. 132).
+Example of an oversized precondition: "Evaluate order" can only start if the order contains at least one item. This is neither a requirement (an empty order costs zero) nor a possible guarantee (the user can evaluate any order) (p. 132).
 
-Sur un projet souple, l'erreur se corrige à l'oral ; sur un projet dur, elle coûte du temps de développement (p. 132-133).
+On a loose project, the mistake is fixed orally; on a strict project, it costs development time (p. 132-133).
 
-## Valeurs essentielles
+## Essential values
 
-Le livre dégage un consensus sur ce qui fait la valeur d'un cas d'usage (p. 134-135) :
+The book draws a consensus on what makes the value of a use case (p. 134-135):
 
-| Valeur | Sens |
+| Value | Meaning |
 |---|---|
-| **lisible** | c'est la raison d'être ; on peut sacrifier un peu de précision, pas la lisibilité |
-| **pas trop d'énergie** | le premier jet apporte environ deux tiers de la valeur ; continuer à polir les phrases n'ajoute plus rien (p. 134) |
-| **fondé sur les buts** | chaque phrase est un sous-but atteint |
-| **point de vue de l'oiseau** | la scène, pas l'intérieur du système |
-| **utilisable à plusieurs fins** | spécification, processus, tests, documentation de conception |
-| **boîte noire** | pour une spécification fonctionnelle, ne pas deviner l'intérieur : le texte devient fragile (p. 135) |
-| **alternatives après le scénario nominal** | la forme que les lecteurs préfèrent (p. 135) |
+| **readable** | it is the reason for being; you can sacrifice a little precision, not readability |
+| **not too much energy** | the first draft brings about two thirds of the value; continuing to polish sentences adds nothing more (p. 134) |
+| **goal-based** | each sentence is an achieved subgoal |
+| **bird's-eye view** | the scene, not the inside of the system |
+| **usable for several purposes** | specification, process, tests, design documentation |
+| **black box** | for a functional specification, do not guess the inside: the text becomes fragile (p. 135) |
+| **alternatives after the main success scenario** | the form readers prefer (p. 135) |
 
-## Variantes acceptables et inacceptables
+## Acceptable and unacceptable variants
 
-| Variante | Verdict |
+| Variant | Verdict |
 |---|---|
-| étapes numérotées ou paragraphes | acceptable (p. 135) |
-| gabarit *casual* ou *fully dressed* | acceptable selon l'énergie disponible (p. 135) |
-| phrases complètes ou style théâtre | acceptable (p. 135) |
-| modélisation métier préalable, avec ou sans cas d'usage | acceptable (p. 135) |
-| diagramme ou liste acteur-but | acceptable (p. 136) |
-| `if` dans le scénario nominal | **inacceptable** (p. 136) |
-| diagramme de séquence à la place du texte | **inacceptable** (p. 136) |
-| interface graphique dans la spécification | **inacceptable** (p. 137) |
+| numbered steps or paragraphs | acceptable (p. 135) |
+| *casual* or *fully dressed* template | acceptable depending on available energy (p. 135) |
+| complete sentences or play-script style | acceptable (p. 135) |
+| prior business modeling, with or without use cases | acceptable (p. 135) |
+| diagram or actor-goal list | acceptable (p. 136) |
+| `if` in the main success scenario | **unacceptable** (p. 136) |
+| sequence diagram instead of text | **unacceptable** (p. 136) |
+| graphical interface in the specification | **unacceptable** (p. 137) |
 
-## Planifier par les buts
+## Planning by goals
 
-Un tableau acteur / but / valeur métier / difficulté technique / priorité / numéro sert à négocier la séquence de développement (p. 137).
+An actor / goal / business value / technical difficulty / priority / number table serves to negotiate the development sequence (p. 137).
 
-La livraison partielle d'un cas d'usage est normale : on surligne la partie livrée et on note la première et la dernière version (p. 138).
+Partial delivery of a use case is normal: highlight the delivered part and note the first and last version (p. 138).
 
-Conséquence sur les classes : elles ne sont jamais « complètes » dans l'absolu, seulement **complètes par rapport aux cas d'usage livrés** (p. 138). Le livre raconte le conflit avec un chef d'équipe venu du monde des bases de données, qui voulait atteindre « 100 % » d'une classe alors que l'application livrait tout ce que le client demandait (p. 138).
+Consequence for classes: they are never "complete" in the abstract, only **complete relative to the delivered use cases** (p. 138). The book tells the conflict with a team lead from the database world who wanted to reach "100%" of a class while the application delivered everything the customer asked for (p. 138).
 
-## Le canular du dessin
+## The drawing hoax
 
-Le livre dénonce la focalisation sur les ellipses et les bonhommes : « use cases are fundamentally a text form » (p. 138-139). Le diagramme ne remplace pas le texte ; il sert de table des matières, de diagramme de contexte, de vue d'ensemble (p. 139).
+The book denounces the focus on ellipses and stick figures: "use cases are fundamentally a text form" (p. 138-139). The diagram does not replace the text; it serves as a table of contents, a context diagram, an overview (p. 139).
 
-L'image du voilier : les buts utilisateur sont à la surface, les stratégiques au-dessus, les sous-fonctions en dessous (p. 141). Colorier les ellipses indique l'avancement du projet — l'auteur admet ne l'avoir jamais vu faire (p. 140-141).
+The sailboat image: user goals are at the surface, strategic goals above, subfunctions below (p. 141). Coloring the ellipses indicates project progress — the author admits he has never seen it done (p. 140-141).

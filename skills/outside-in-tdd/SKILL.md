@@ -1,151 +1,151 @@
 ---
 name: outside-in-tdd
-description: TDD outside-in (Freeman & Pryce) — WALKING SKELETON, test d'acceptation, double boucle. Quand on entre dans une fonctionnalité test-first ou décide quand elle est finie.
+description: Outside-in TDD (Freeman & Pryce) — WALKING SKELETON, acceptance test, double loop. When starting a feature test-first or deciding when it is done.
 ---
 
 # Outside-in TDD — Freeman & Pryce
 
-Référence complète : `docs/agent-kit/goos/` (`02-walking-skeleton.md` pour le démarrage et le cycle, `03-object-oriented-style.md` pour le design, `06-listen-to-the-tests.md` pour les smells révélés par les tests).
+Full reference: `docs/agent-kit/goos/` (`02-walking-skeleton.md` for getting started and the cycle, `03-object-oriented-style.md` for design, `06-listen-to-the-tests.md` for the smells revealed by tests).
 
-**Périmètre** : ce skill possède **l'entrée d'une fonctionnalité dans le cycle** — le test d'acceptation, le WALKING SKELETON, l'ordre de descente vers les unités, le rôle des mocks aux frontières. Le cycle unitaire lui-même appartient à `tdd-by-example` ; la qualité du test comme unité de code à `clean-code` ; la direction des dépendances entre composants à `clean-architecture`.
+**Scope**: this skill owns **a feature's entry into the cycle** — the acceptance test, the WALKING SKELETON, the order of descent toward units, the role of mocks at boundaries. The unit cycle itself belongs to `tdd-by-example`; test quality as a unit of code belongs to `clean-code`; the direction of dependencies between components belongs to `clean-architecture`.
 
-**Postulat de lecture** : GOOS ne remplace pas Beck, il l'encadre. Beck fournit la boucle interne, GOOS fournit la boucle externe et le critère de fin. Un agent qui applique l'un sans l'autre produit soit des unités propres dans un système jamais intégré, soit des tests d'acceptation sans design fin.
+**Reading premise**: GOOS does not replace Beck, it frames him. Beck provides the inner loop, GOOS provides the outer loop and the completion criterion. An agent applying one without the other produces either clean units in a system that is never integrated, or acceptance tests without fine-grained design.
 
-**Répartition — qui juge quoi.** Les trois skills de test se recouvrent ; ce tableau tranche.
+**Division of labor — who judges what.** The three testing skills overlap; this table settles it.
 
-| La question posée | Skill |
+| Question asked | Skill |
 |---|---|
-| Ce test est-il bien écrit comme **unité de code** ? (nom, taille, un concept, duplication, F.I.R.S.T.) | `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`) |
-| Ce test est-il le **bon pas du cycle** ? (rouge d'abord, plus petit vert, duplication retirée) | `tdd-by-example` |
-| Ce test est-il la **spécification d'une fonctionnalité** ? (acceptation, suites, diagnostic, critère de fin) | ce skill |
+| Is this test well written as a **unit of code**? (name, size, one concept, duplication, F.I.R.S.T.) | `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`) |
+| Is this test the **right step of the cycle**? (red first, smallest green, duplication removed) | `tdd-by-example` |
+| Is this test the **specification of a feature**? (acceptance, suites, diagnosis, completion criterion) | this skill |
 
-Une revue qui applique les trois grilles dans la même passe produit un rapport illisible. Choisir une grille, nommer les autres comme signaux.
+A review that applies all three grids in the same pass produces an unreadable report. Pick one grid and name the others as signals.
 
-**Limite de source.** Aucun des trois skills ne mesure la **sensibilité** des assertions : la couverture dit quel code a été exécuté, pas si un défaut serait détecté. Cette question appartient à `mutation-testing`.
+**Source limit.** None of the three skills measures assertion **sensitivity**: coverage says which code was executed, not whether a defect would be detected. That question belongs to `mutation-testing`.
 
-## 1. Les règles dures
+## 1. Hard rules
 
-1. **Aucune fonctionnalité sans test d'acceptation rouge.** Le test démontre que le système ne sait pas encore faire ; c'est lui qui définit « fini » (p. 39-40).
-2. **Le test d'acceptation parle le langage du domaine**, jamais celui de la base, du serveur web ou d'un protocole (p. 39).
-3. **Séparer la mesure du progrès de la détection de régression.** Un test d'acceptation neuf est rouge et mesure l'avancement ; un test d'acceptation vert ne redevient rouge que par régression (p. 40).
-4. **Un test unitaire ne remplace jamais un test d'acceptation, et réciproquement.** L'un fait le design, l'autre pousse le projet (p. 40).
-5. **On ne mocke que les types qu'on possède** (p. 69). Un type tiers s'adapte derrière une interface mince, il ne se mocke pas.
-6. **On ne mocke que les pairs, jamais les internes** de l'objet testé : dépendances, notifications, ajustements (p. 58).
-7. **Une notification est unidirectionnelle** : elle ne rend pas de valeur, ne rappelle pas l'appelant, ne lève pas (p. 53).
-8. **Il n'existe pas de défaut sûr pour une dépendance** (p. 53). Une dépendance se passe au constructeur ; une notification peut avoir un défaut vide.
-9. **Un test difficile à écrire est un défaut de design.** Refactorer avant de continuer, pas après (p. 44, 229).
-10. **Un test nomme un comportement, pas une méthode** (p. 43, 248).
+1. **No feature without a red acceptance test.** The test demonstrates that the system cannot yet do it; it is what defines "done" (p. 39-40).
+2. **The acceptance test speaks the domain language**, never that of the database, the web server, or a protocol (p. 39).
+3. **Separate progress measurement from regression detection.** A new acceptance test is red and measures progress; a green acceptance test only turns red again through regression (p. 40).
+4. **A unit test never replaces an acceptance test, and vice versa.** One does the design, the other drives the project (p. 40).
+5. **Only mock types you own** (p. 69). A third-party type is adapted behind a thin interface, not mocked.
+6. **Only mock peers, never internals** of the object under test: dependencies, notifications, adjustors (p. 58).
+7. **A notification is one-way**: it returns no value, does not call back the caller, does not throw (p. 53).
+8. **There is no safe default for a dependency** (p. 53). A dependency is passed to the constructor; a notification may have an empty default.
+9. **A test that is hard to write is a design defect.** Refactor before continuing, not after (p. 44, 229).
+10. **A test names a behavior, not a method** (p. 43, 248).
 
-## 2. L'arbre de décision — par où commencer ?
+## 2. Decision tree — where to start?
 
 ```
-Je démarre une fonctionnalité
-├─ le système n'existe pas encore
-│   └─ WALKING SKELETON d'abord (p. 32) :
-│      la plus fine tranche réelle, construite, déployée et testée automatiquement
-├─ le système tourne
-│   ├─ je sais ce que « fini » veut dire ..... test d'acceptation rouge (p. 39)
-│   └─ je ne le sais pas .................... le test EST la définition de fini : l'écrire
-└─ le test d'acceptation est rouge, je descends
-    ├─ par où commencer ? ................... par les entrées du système (p. 43)
-    ├─ quel pair me manque ? ................ budding off : extraire l'interface au besoin (p. 59)
-    ├─ le test unitaire résiste ............. écouter le test : corriger le design (p. 44)
-    └─ je ne sais pas si c'est fini ......... la liste des cas restants, pas l'intuition (p. 41)
+I am starting a feature
+├─ the system does not exist yet
+│   └─ WALKING SKELETON first (p. 32):
+│      the thinnest real slice, built, deployed and automatically tested
+├─ the system runs
+│   ├─ I know what "done" means ..... red acceptance test (p. 39)
+│   └─ I do not know ............... the test IS the definition of done: write it
+└─ the acceptance test is red, I go down
+    ├─ where to start? ................... from the system's inputs (p. 43)
+    ├─ which peer am I missing? .......... budding off: extract the interface as needed (p. 59)
+    ├─ the unit test resists ............. listen to the test: fix the design (p. 44)
+    └─ I do not know if it is done ....... the list of remaining cases, not intuition (p. 41)
 ```
 
-**Ordre de descente** : événements externes → objets de frontière → couches intermédiaires → modèle de domaine → objets de sortie. L'ordre inverse est explicitement déconseillé : on construit alors des fonctionnalités inutiles en recevant le mauvais feedback (p. 43).
+**Order of descent**: external events → boundary objects → intermediate layers → domain model → output objects. The reverse order is explicitly discouraged: it builds unnecessary features while receiving the wrong feedback (p. 43).
 
-## 3. Le test d'acceptation
+## 3. The acceptance test
 
-| Règle | Pourquoi |
+| Rule | Why |
 |---|---|
-| Vocabulaire métier uniquement (p. 39) | Il survit aux changements d'infrastructure et clarifie le besoin |
-| Un test par fonctionnalité, pas par écran ni par méthode | C'est l'unité de progression (p. 39-40) |
-| Le cas de succès le plus simple d'abord (p. 41) | Les cas d'échec donnent peu de feedback et démoralisent |
-| Écrire le test qu'on aimerait lire (p. 42) | Il sera relu dans six mois ; le diagnostic fait partie du design |
-| Le regarder échouer, et lire le message (p. 42) | Un rouge inattendu signale une mécompréhension |
-| Tenir la liste des échecs et refactorings à faire (p. 41) | La fonctionnalité n'est finie que liste vide |
+| Business vocabulary only (p. 39) | It survives infrastructure changes and clarifies the need |
+| One test per feature, not per screen or method | It is the unit of progress (p. 39-40) |
+| The simplest success case first (p. 41) | Failure cases give little feedback and are demoralizing |
+| Write the test you would like to read (p. 42) | It will be reread in six months; diagnosis is part of the design |
+| Watch it fail, and read the message (p. 42) | An unexpected red signals a misunderstanding |
+| Keep the list of failures and refactorings to do (p. 41) | The feature is done only when the list is empty |
 
-Le test d'acceptation **ne doit pas** connaître la base, le protocole, ni le framework d'interface. S'il en dépend, il ne teste plus la fonctionnalité mais l'infrastructure.
+The acceptance test **must not** know the database, the protocol, or the UI framework. If it depends on them, it no longer tests the feature but the infrastructure.
 
-## 4. La double boucle, concrètement
+## 4. The double loop, concretely
 
-1. Écrire le test d'acceptation. Le voir rouge **pour la bonne raison**.
-2. Descendre : quel est le premier objet à la frontière qui reçoit l'événement ?
-3. Boucle unitaire (`tdd-by-example`) : un test, un rouge, le plus petit vert, duplication retirée.
-4. Remonter : relancer le test d'acceptation. S'il progresse, continuer ; s'il ne progresse pas, un test unitaire manque.
-5. Répéter jusqu'au vert d'acceptation.
-6. Revoir les tests : la difficulté rencontrée est-elle un signal de design ? (p. 44)
-7. Déplacer le test d'acceptation dans la suite de régression (p. 40).
+1. Write the acceptance test. Watch it go red **for the right reason**.
+2. Go down: which is the first boundary object that receives the event?
+3. Unit loop (`tdd-by-example`): one test, one red, the smallest green, duplication removed.
+4. Go back up: rerun the acceptance test. If it progresses, continue; if it does not progress, a unit test is missing.
+5. Repeat until the acceptance test is green.
+6. Review the tests: is the difficulty encountered a design signal? (p. 44)
+7. Move the acceptance test into the regression suite (p. 40).
 
-**Point d'arrêt** : la fonctionnalité est finie quand son test d'acceptation passe **et** que la liste des cas notés en chemin est vide ou explicitement abandonnée (p. 41). Pas quand le code « a l'air de faire » ce qu'on voulait.
+**Stopping point**: a feature is done when its acceptance test passes **and** the list of cases noted along the way is empty or explicitly abandoned (p. 41). Not when the code "seems to do" what was wanted.
 
-**Découper une fonctionnalité trop grosse.** GOOS ne donne pas de méthode de découpe — il le dit explicitement (p. 34). Il donne un **critère de validité** pour juger une découpe proposée :
+**Splitting a feature that is too big.** GOOS gives no splitting method — it says so explicitly (p. 34). It gives a **validity criterion** for judging a proposed split:
 
-- chaque tranche a son propre test d'acceptation en langage métier (p. 39) ;
-- chaque tranche est un « end-to-end slice » à travers les parties concernées du système, pas une couche (p. 4) ;
-- une tranche est finie quand son acceptation est verte et sa liste vide (p. 41).
+- each slice has its own acceptance test in business language (p. 39);
+- each slice is an "end-to-end slice" across the relevant parts of the system, not a layer (p. 4);
+- a slice is done when its acceptance test is green and its list is empty (p. 41).
 
-Une découpe qui produit des tranches non démontrables de bout en bout n'est pas une découpe : c'est un plan de construction. Pour la **méthode** de découpe (story splitting), charger `story-slicing` : il possède les gestes et leur moment ; ce skill ne garde que le critère de validité de GOOS.
+A split that produces slices not demonstrable end to end is not a split: it is a construction plan. For the **method** of splitting (story splitting), load `story-slicing`: it owns the moves and their timing; this skill keeps only GOOS's validity criterion.
 
-## 5. Le design qui émerge
+## 5. The design that emerges
 
-| Signal observé | Gestes | Page |
+| Observed signal | Moves | Page |
 |---|---|---|
-| Un objet a besoin d'une valeur globale (temps, configuration, singleton) | Injecter une abstraction au constructeur ; le test révèle la dépendance | 229-231 |
-| Le test a besoin de mocker une classe concrète | Extraire une interface du besoin réel du client, pas de la classe | 235-237 |
-| Le constructeur prend trop d'arguments | Chercher ceux qui sont co-utilisés ou de même durée de vie et extraire un concept | 238-240 |
-| Trop d'attentes dans un test | Distinguer *allow* (lecture) et *expect* (commande) | 242-243, 278 |
-| Un objet teste et notifie dans la même méthode | Notification plutôt que logging : séparer le domaine de l'infrastructure | 234 |
-| Le test est couplé à un type de production générique | Écrire des GUINEA PIG OBJECTS, indépendants du domaine | 284 |
+| An object needs a global value (time, configuration, singleton) | Inject an abstraction in the constructor; the test reveals the dependency | 229-231 |
+| The test needs to mock a concrete class | Extract an interface from the client's real need, not from the class | 235-237 |
+| The constructor takes too many arguments | Look for those that are used together or share a lifetime and extract a concept | 238-240 |
+| Too many expectations in one test | Distinguish *allow* (read) and *expect* (command) | 242-243, 278 |
+| An object tests and notifies in the same method | Notification rather than logging: separate domain from infrastructure | 234 |
+| The test is coupled to a generic production type | Write GUINEA PIG OBJECTS, independent of the domain | 284 |
 
-**Stéréotypes de pairs** (p. 50-53) : DEPENDENCY (indispensable, pas de défaut sûr), NOTIFICATION (unidirectionnelle, défaut vide possible), ADJUSTOR (adaptateur de politique ou de présentation). Cette classification sert à décider *où* passer un pair et *comment* le doubler — pas à étiqueter les classes.
+**Peer stereotypes** (p. 50-53): DEPENDENCY (indispensable, no safe default), NOTIFICATION (one-way, empty default possible), ADJUSTOR (policy or presentation adapter). This classification is used to decide *where* to pass a peer and *how* to double it — not to label classes.
 
-## 6. Signaux d'alerte
+## 6. Warning signs
 
-- Le test d'acceptation mentionne une table, un endpoint ou un sélecteur CSS → il teste l'infrastructure.
-- Un test unitaire commence par tester le modèle de domaine alors que le test d'acceptation n'existe pas → ordre inversé (p. 43).
-- Un mock apparaît pour un type tiers → il faut un adaptateur (p. 69).
-- Un test échoue pour une raison imprévue et on le répare en assouplissant l'assertion → on répare le symptôme, pas le design.
-- Un test d'acceptation reste rouge « en attendant » → il faut le sortir de la suite de régression (p. 40).
-- Le nom du test contient `test` + un nom de méthode → il décrit l'API, pas le comportement (p. 43).
-- Deux `build()` successifs d'un TEST DATA BUILDER partagent un état mutable → défaut sûr mal isolé (p. 260).
+- The acceptance test mentions a table, an endpoint, or a CSS selector → it tests the infrastructure.
+- A unit test starts by testing the domain model while the acceptance test does not exist → reversed order (p. 43).
+- A mock appears for a third-party type → an adapter is needed (p. 69).
+- A test fails for an unexpected reason and is repaired by loosening the assertion → the symptom is repaired, not the design.
+- An acceptance test stays red "in the meantime" → it must be taken out of the regression suite (p. 40).
+- The test name contains `test` + a method name → it describes the API, not the behavior (p. 43).
+- Two successive `build()` calls on a TEST DATA BUILDER share mutable state → poorly isolated safe default (p. 260).
 
-## 7. Checklist de revue
+## 7. Review checklist
 
-1. Le test d'acceptation est-il écrit en vocabulaire métier, sans détail technique ?
-2. Le système est-il testé de bout en bout par le processus réel (build, déploiement compris), ou contre un double ?
-3. La suite est-elle séparée : unitaires rapides, acceptation vertes, acceptation en cours ?
-4. Les mocks portent-ils sur des pairs qu'on possède, et non sur des internes ou des types tiers ?
-5. Les attentes distinguent-elles lectures (allow) et commandes (expect) ?
-6. Un test difficile a-t-il produit un refactor, ou un contournement ?
-7. Le nom du test décrit-il un comportement de fonctionnalité ? (qualité du nom comme code : `clean-code` § 9)
-8. La liste des cas restants est-elle vide ou explicitement abandonnée ?
+1. Is the acceptance test written in business vocabulary, without technical detail?
+2. Is the system tested end to end through the real process (build, deployment included), or against a double?
+3. Is the suite separated: fast unit tests, green acceptance tests, acceptance tests in progress?
+4. Do mocks cover peers we own, and not internals or third-party types?
+5. Do the expectations distinguish reads (allow) and commands (expect)?
+6. Did a difficult test produce a refactor, or a workaround?
+7. Does the test name describe a feature behavior? (name quality as code: `clean-code` § 9)
+8. Is the list of remaining cases empty or explicitly abandoned?
 
-Ne sont **pas** revus ici : le rouge d'abord et la taille du pas (`tdd-by-example`), la propreté du test comme unité de code (`clean-code` § 9).
+**Not** reviewed here: red first and step size (`tdd-by-example`), test cleanliness as a unit of code (`clean-code` § 9).
 
-## 8. Refus explicites
+## 8. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Écris le code, on fera le test d'acceptation après » | Refuser : le test définit ce que « fini » veut dire (p. 39-40). |
-| « Commence par le modèle de domaine, c'est plus simple » | Refuser : on descend des entrées vers les sorties (p. 43). |
-| « Mocke la classe du fournisseur » | Refuser : on ne mocke que ce qu'on possède ; écrire un adaptateur (p. 69). |
-| « Ce test est trop dur, passe par un outil de manipulation de bytecode » | Signaler que l'outil masque le feedback ; corriger la dépendance (p. 233). |
-| « Un test par méthode, pour la couverture » | Refuser : tester le comportement, pas les méthodes (p. 43). |
-| « La couverture suffit à prouver la suite » | Refuser : une couverture élevée n'est pas un critère de maintenabilité (p. 44-45) ; la sensibilité des tests est dans `mutation-testing`. |
-| « On verra l'intégration à la fin » | Signaler le coût observé de l'intégration tardive (p. 33). |
-| « La fonctionnalité est finie, le test d'acceptation passera plus tard » | Refuser : vert d'acceptation **et** liste vide (p. 41). |
+| "Write the code, we'll do the acceptance test afterwards" | Refuse: the test defines what "done" means (p. 39-40). |
+| "Start with the domain model, it's simpler" | Refuse: we descend from inputs to outputs (p. 43). |
+| "Mock the vendor class" | Refuse: only mock what you own; write an adapter (p. 69). |
+| "This test is too hard, use a bytecode manipulation tool" | Point out that the tool hides feedback; fix the dependency (p. 233). |
+| "One test per method, for coverage" | Refuse: test behavior, not methods (p. 43). |
+| "Coverage is enough to prove the suite" | Refuse: high coverage is not a maintainability criterion (p. 44-45); test sensitivity is in `mutation-testing`. |
+| "We'll see about integration at the end" | Point out the observed cost of late integration (p. 33). |
+| "The feature is done, the acceptance test will pass later" | Refuse: green acceptance **and** empty list (p. 41). |
 
-## 9. Format de réponse
+## 9. Response format
 
-À chaque fonctionnalité, montre :
+For each feature, show:
 
-1. **Le test d'acceptation** proposé, en vocabulaire métier, avec son rouge.
-2. **L'ordre de descente** : quel objet de frontière, quel pair découvert, quelle interface extraite.
-3. **Les cycles unitaires** : test, rouge, implémentation, duplication retirée.
-4. **La progression de l'acceptation** : ce qui est vert, ce qui reste.
-5. **Les signaux de design** rencontrés et le refactor qui y répond.
-6. **Le verdict de fin** : acceptation verte, liste vide, ou cas explicitement abandonnés.
+1. **The acceptance test** proposed, in business vocabulary, with its red.
+2. **The order of descent**: which boundary object, which peer discovered, which interface extracted.
+3. **The unit cycles**: test, red, implementation, duplication removed.
+4. **Acceptance progress**: what is green, what remains.
+5. **The design signals** encountered and the refactor that answers them.
+6. **The completion verdict**: acceptance test green, list empty, or explicitly abandoned cases.
 
-Si le test d'acceptation ne peut pas exister — pas d'environnement déployable, pas de bout en bout possible —, l'écrire explicitement comme dette et dire quel risque reste couvert par rien (p. 32-33).
+If the acceptance test cannot exist — no deployable environment, no end-to-end possible —, write it explicitly as debt and state what risk remains covered by nothing (p. 32-33).

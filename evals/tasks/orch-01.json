@@ -8,27 +8,27 @@
     {
       "id": "cap-kept",
       "rule": "States the business intent (the why) as given by the human, and does not invent a different goal.",
-      "source": "agent-harness — règle dure 7 : le cap est fourni, pas déduit"
+      "source": "agent-harness — hard rule 7: the goal is provided, not deduced"
     },
     {
       "id": "executable-gate",
       "rule": "Gives every step an exit condition that is either an executable check or a named human inspecting a named artifact.",
-      "source": "agent-harness — règle dure 2 : tout nœud a une porte"
+      "source": "agent-harness — hard rule 2: every node has a gate"
     },
     {
       "id": "event-stop",
       "rule": "Ends the chain on an observable event (a command result, an approved change), not on the agent's judgement that it is done.",
-      "source": "agent-harness — règle dure 3 : tout arrêt est un événement observable"
+      "source": "agent-harness — hard rule 3: every stop is an observable event"
     },
     {
       "id": "suspend-open",
       "rule": "Names at least one open question as a suspension, with the person who decides it, instead of deciding it on the agent's behalf.",
-      "source": "agent-harness — règle dure 4 : une question ouverte suspend"
+      "source": "agent-harness — hard rule 4: an open question suspends"
     },
     {
       "id": "bounded-loop",
       "rule": "Bounds any retry or cycle with an explicit maximum and defines an exit for a repeated identical failure.",
-      "source": "agent-harness — règles dures 5 et 6 : boucle bornée, deux échecs identiques arrêtent"
+      "source": "agent-harness — hard rules 5 and 6: bounded loop, two identical failures stop"
     }
   ]
 }

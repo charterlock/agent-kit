@@ -1,355 +1,355 @@
-# Chapitres 14 à 16 — Trois études de cas (p. 193-284)
+# Chapters 14 to 16 — Three case studies (p. 193-284)
 
-Ces trois chapitres abandonnent le catalogue de principes pour montrer le travail en train de se faire. Martin y refactorise trois codes de nature très différente : un module qu'il vient d'écrire et qui a pourri (`Args`), un module d'un framework célèbre déjà propre (`ComparisonCompactor` de JUnit), et une classe d'une bibliothèque open source jugée « bonne » mais faiblement testée (`SerialDate`). Le fil commun n'est pas une technique mais un régime de travail : disposer de tests, avancer par micro-changements qui gardent le système vert, et accepter de traverser des états intermédiaires laids. Les trois études montrent aussi trois échecs différents de ce régime : la tentation d'empiler des features, la tentation d'être trop malin, et la tentation de réécrire une API publique. Enfin, elles documentent une asymétrie que les chapitres précédents laissaient implicite : ce qui autorise le refactoring n'est pas le talent, c'est la couverture de tests — et quand elle manque, il faut commencer par l'écrire.
+These three chapters abandon the catalog of principles to show work in progress. Martin refactors three codes of very different nature: a module he has just written and which has rotted (`Args`), a module of a famous framework already clean (`ComparisonCompactor` from JUnit), and a class from an open-source library judged "good" but poorly tested (`SerialDate`). The common thread is not a technique but a work regime: having tests, advancing by micro-changes that keep the system green, and accepting to pass through ugly intermediate states. The three studies also show three different failures of this regime: the temptation to pile up features, the temptation to be too clever, and the temptation to rewrite a public API. Finally, they document an asymmetry that the previous chapters left implicit: what authorizes refactoring is not talent, it is test coverage — and when it is missing, one must start by writing it.
 
-## Repères
+## Landmarks
 
 | Section | Pages |
 |---|---|
-| Ch. 14 : ouverture, exemple d'usage (Listing 14-1) | 193-194 |
-| Args Implementation (Listings 14-2 à 14-7) | 194-200 |
+| Ch. 14: opening, usage example (Listing 14-1) | 193-194 |
+| Args Implementation (Listings 14-2 to 14-7) | 194-200 |
 | How Did I Do This? | 200-201 |
-| Args: The Rough Draft (Listings 14-8 à 14-10) | 201-212 |
-| So I Stopped ; On Incrementalism (Listing 14-11) | 212-214 |
-| String Arguments : migration vers `ArgumentMarshaler` | 214-225 |
+| Args: The Rough Draft (Listings 14-8 to 14-10) | 201-212 |
+| So I Stopped; On Incrementalism (Listing 14-11) | 212-214 |
+| String Arguments: migration to `ArgumentMarshaler` | 214-225 |
 | Args.java (After first refactoring) (Listing 14-12) | 226-231 |
-| Iterator, `set` abstrait, suppression du type-case | 231-237 |
-| Ajout du type `double`, puis d'`ArgsException` | 237-242 |
-| Tests et version finale (Listings 14-13 à 14-16) | 242-249 |
+| Iterator, abstract `set`, removal of the type-case | 231-237 |
+| Adding the `double` type, then `ArgsException` | 237-242 |
+| Tests and final version (Listings 14-13 to 14-16) | 242-249 |
 | Partitioning, SRP, conclusion | 250 |
-| Ch. 15 : JUnit, `ComparisonCompactor`, tests (Listing 15-1) | 251-254 |
-| Code original (Listing 15-2) et contre-exemple « defactored » (15-3) | 254-257 |
-| Refactorings successifs (15-4 intermédiaire, 15-5 final) | 257-265 |
-| Ch. 16 : First, Make It Work | 267-270 |
-| Then Make It Right : commentaires, nom, enums, factory | 270-275 |
-| Then Make It Right : tables, enums, méthodes, algèbre de dates | 275-282 |
-| Passe finale, couverture, conclusion | 283-284 |
+| Ch. 15: JUnit, `ComparisonCompactor`, tests (Listing 15-1) | 251-254 |
+| Original code (Listing 15-2) and "defactored" counterexample (15-3) | 254-257 |
+| Successive refactorings (15-4 intermediate, 15-5 final) | 257-265 |
+| Ch. 16: First, Make It Work | 267-270 |
+| Then Make It Right: comments, name, enums, factory | 270-275 |
+| Then Make It Right: tables, enums, methods, date algebra | 275-282 |
+| Final pass, coverage, conclusion | 283-284 |
 
-La page 266 est blanche. **Aucune figure** dans ces trois chapitres : uniquement des listings. Le chapitre 14 en contient seize, le chapitre 15 cinq, le chapitre 16 aucun listing numéroté — il renvoie en permanence à l'annexe B (`Listing B-1` à `B-16`, p. 349-405), **absente de ce volume de pages**. On ne voit donc de `SerialDate` que des fragments cités en cours de texte, repérés par des numéros de ligne.
+Page 266 is blank. **No figure** in these three chapters: only listings. Chapter 14 contains sixteen, chapter 15 five, chapter 16 no numbered listing — it constantly refers to appendix B (`Listing B-1` to `B-16`, p. 349-405), **absent from this volume of pages**. One therefore sees of `SerialDate` only fragments quoted in the course of the text, located by line numbers.
 
-#### Réserves sur les listings
+#### Caveats on the listings
 
-Plusieurs listings sont matériellement abîmés dans la source, et il faut le dire avant de les commenter :
+Several listings are materially damaged in the source, and this must be said before commenting on them:
 
-- **Listing 14-2** (p. 194-196) : les accolades sont déplacées. Une accolade ouvrante isolée précède `parseArgumentStrings`, et les fermetures de `parseArgumentCharacter`, `has`, `nextArgument` et des `getXXX` ont disparu. Le code tel qu'imprimé ne compile pas.
-- **Listings 14-8 à 14-12** : même symptôme, avec des séries d'accolades orphelines en fin de listing (p. 205, 212, 231). Les corps de méthodes sont néanmoins lisibles.
-- **Listing 14-16** (p. 247-249) : tronqué, et volontairement imparfait — Martin précise p. 250 qu'il reste « à portée » de la solution finale et laisse les dernières transformations au lecteur.
-- **Listing 14-13** (p. 243) : `testInvalidArgumentFormat` attend `ErrorCode.INVALID_FORMAT`, alors que le Listing 14-7 (p. 200) nommait la constante `INVALID_ARGUMENT_FORMAT` et que le Listing 14-15 (p. 247) utilise bien `INVALID_FORMAT`. C'est une dérive de version entre listings, pas une subtilité.
-- **p. 238** : `testInvalidDouble` vérifie `args.getInt('x')` sur un argument déclaré `##` — probable copier-coller de `testInvalidInteger`.
-- **Listing 15-3** : le titre imprimé est « ComparisonCompator » au lieu de `ComparisonCompactor` (coquille).
-- **p. 261** : `suffixOverlapsPrefix` utilise `prefixLength` alors que la variable s'appelle encore `prefixIndex` à ce stade ; **p. 277** : `WEDNESDAY(Calendar.WEDNESDAY),s`. Artefacts d'impression/OCR, sans portée conceptuelle.
+- **Listing 14-2** (p. 194-196): braces are shifted. An isolated opening brace precedes `parseArgumentStrings`, and the closings of `parseArgumentCharacter`, `has`, `nextArgument` and the `getXXX` have disappeared. The code as printed does not compile.
+- **Listings 14-8 to 14-12**: same symptom, with series of orphan braces at the end of the listing (p. 205, 212, 231). The method bodies are nevertheless readable.
+- **Listing 14-16** (p. 247-249): truncated, and deliberately imperfect — Martin specifies on p. 250 that it remains "within reach" of the final solution and leaves the last transformations to the reader.
+- **Listing 14-13** (p. 243): `testInvalidArgumentFormat` expects `ErrorCode.INVALID_FORMAT`, whereas Listing 14-7 (p. 200) named the constant `INVALID_ARGUMENT_FORMAT` and Listing 14-15 (p. 247) indeed uses `INVALID_FORMAT`. It is a version drift between listings, not a subtlety.
+- **p. 238**: `testInvalidDouble` checks `args.getInt('x')` on an argument declared `##` — probably a copy-paste from `testInvalidInteger`.
+- **Listing 15-3**: the printed title is "ComparisonCompator" instead of `ComparisonCompactor` (typo).
+- **p. 261**: `suffixOverlapsPrefix` uses `prefixLength` whereas the variable is still called `prefixIndex` at this stage; **p. 277**: `WEDNESDAY(Calendar.WEDNESDAY),s`. Printing/OCR artifacts, without conceptual scope.
 
 ---
 
-## Chapitre 14 — Successive Refinement (p. 193-250)
+## Chapter 14 — Successive Refinement (p. 193-250)
 
-### 14.1 Le contexte : un parseur d'arguments en Java
+### 14.1 The context: an argument parser in Java
 
-`Args` se construit avec un schéma et le tableau `String[]` de `main`, puis s'interroge par type (Listing 14-1, p. 194). Le schéma `"l,p#,d*"` déclare un booléen `-l`, un entier `-p`, une chaîne `-d`. Les suffixes sont le vrai langage du module : rien = booléen, `*` = chaîne, `#` = entier, `##` = double, `[*]` = tableau de chaînes. Si le schéma ou la ligne de commande sont invalides, le constructeur lève `ArgsException`, dont `errorMessage()` fournit un texte prêt à afficher.
+`Args` is built with a schema and the `String[]` array of `main`, then queried by type (Listing 14-1, p. 194). The schema `"l,p#,d*"` declares a boolean `-l`, an integer `-p`, a string `-d`. The suffixes are the real language of the module: nothing = boolean, `*` = string, `#` = integer, `##` = double, `[*]` = string array. If the schema or the command line are invalid, the constructor throws `ArgsException`, whose `errorMessage()` provides a ready-to-display text.
 
-Le contrat est volontairement étroit : une exception à la construction, des accesseurs ensuite. C'est ce contrat que la refactorisation devra préserver, et c'est lui qui rend l'exercice mesurable.
+The contract is deliberately narrow: one exception at construction, accessors afterwards. It is this contract that the refactoring must preserve, and it is what makes the exercise measurable.
 
-### 14.2 Le point d'arrivée présenté comme point de départ (p. 194-200)
+### 14.2 The endpoint presented as a starting point (p. 194-200)
 
-Le chapitre présente d'abord le code **final** (Listing 14-2), avec cette consigne : « Please read it very carefully. I worked hard on the style and structure » (p. 194). La structure tient en trois champs :
+The chapter first presents the **final** code (Listing 14-2), with this instruction: "Please read it very carefully. I worked hard on the style and structure" (p. 194). The structure comes down to three fields:
 
-| Champ | Rôle |
+| Field | Role |
 |---|---|
-| `Map<Character, ArgumentMarshaler> marshalers` | associe chaque lettre du schéma à un objet qui sait stocker et restituer une valeur |
-| `Set<Character> argsFound` | mémorise les lettres effectivement rencontrées, pour `has()` |
-| `ListIterator<String> currentArgument` | curseur partagé sur les arguments, consommé par les marshalers qui attendent une valeur |
+| `Map<Character, ArgumentMarshaler> marshalers` | associates each schema letter with an object that knows how to store and return a value |
+| `Set<Character> argsFound` | remembers the letters actually encountered, for `has()` |
+| `ListIterator<String> currentArgument` | shared cursor over the arguments, consumed by the marshalers that expect a value |
 
-Le parsing se fait en deux temps. `parseSchema` découpe sur la virgule et délègue à `parseSchemaElement`, qui lit le premier caractère, valide que c'est une lettre, puis choisit l'implémentation d'après le suffixe. `parseArgumentStrings` avance sur la liste ; dès qu'un argument ne commence pas par `-`, il appelle `previous()` puis **s'arrête**. Ce détail est une décision de conception non commentée : tout ce qui suit le premier argument positionnel est ignoré.
+Parsing happens in two steps. `parseSchema` splits on the comma and delegates to `parseSchemaElement`, which reads the first character, validates that it is a letter, then chooses the implementation from the suffix. `parseArgumentStrings` advances over the list; as soon as an argument does not start with `-`, it calls `previous()` then **stops**. This detail is an uncommented design decision: everything after the first positional argument is ignored.
 
-`ArgumentMarshaler` (Listing 14-3, p. 197) est une interface à une méthode, `void set(Iterator<String> currentArgument)`. Chaque implémentation (booléen, chaîne, entier) porte sa valeur dans un champ privé et expose un `static getValue(ArgumentMarshaler am)` qui teste `instanceof` et renvoie une valeur par défaut (`false`, `""`, `0`) si le marshaler est nul ou du mauvais type. Les `double` et `String[]` sont annoncés comme laissés en exercice au lecteur (p. 198).
+`ArgumentMarshaler` (Listing 14-3, p. 197) is a one-method interface, `void set(Iterator<String> currentArgument)`. Each implementation (boolean, string, integer) carries its value in a private field and exposes a `static getValue(ArgumentMarshaler am)` that tests `instanceof` and returns a default value (`false`, `""`, `0`) if the marshaler is null or of the wrong type. The `double` and `String[]` types are announced as left as an exercise to the reader (p. 198).
 
-`ArgsException` (Listing 14-7, p. 198-200) porte trois champs — `errorArgumentId`, `errorParameter`, `errorCode` — un enum `ErrorCode` à neuf valeurs, et surtout le `switch` de `errorMessage()` qui centralise tous les textes. C'est là que se loge le compromis dont Martin parlera p. 250.
+`ArgsException` (Listing 14-7, p. 198-200) carries three fields — `errorArgumentId`, `errorParameter`, `errorCode` — an `ErrorCode` enum with nine values, and above all the `switch` of `errorMessage()` that centralizes all the texts. This is where the compromise Martin will discuss on p. 250 resides.
 
-Le commentaire de Martin sur ce listing est double. D'abord une remarque sur le langage : il s'étonne de la quantité de code nécessaire pour étoffer un concept aussi simple (p. 200), avec une note de bas de page avouant une réécriture en Ruby sept fois plus courte et de structure légèrement meilleure. Ensuite un critère d'extensibilité : ajouter un type de date ou de nombre complexe ne demanderait qu'un nouveau dérivé, un `getXXX`, un `case` dans `parseSchemaElement`, un code d'erreur et un message.
+Martin's commentary on this listing is twofold. First a remark on the language: he is surprised by the amount of code needed to flesh out such a simple concept (p. 200), with a footnote admitting a Ruby rewrite seven times shorter and of slightly better structure. Then an extensibility criterion: adding a date or complex number type would require only a new derivative, a `getXXX`, a `case` in `parseSchemaElement`, an error code and a message.
 
-### 14.3 La méthode : « dirty code first » (p. 200-201)
+### 14.3 The method: "dirty code first" (p. 200-201)
 
-La section *How Did I Do This?* est la clé méthodologique du chapitre. Martin refuse le mythe de l'écriture en une passe :
+The section *How Did I Do This?* is the methodological key to the chapter. Martin rejects the myth of one-pass writing:
 
-> « To write clean code, you must first write dirty code and then clean it. » (p. 200)
+> "To write clean code, you must first write dirty code and then clean it." (p. 200)
 
-Il file la métaphore du brouillon d'écolier — premier jet, deuxième jet, jets successifs — et ajoute que la programmation relève plus de l'artisanat que de la science. Le diagnostic sur les débutants est sévère : ils croient que l'objectif premier est que le programme marche, puis passent à autre chose en laissant le code dans l'état où il a fini de marcher. Verdict : « Most seasoned programmers know that this is professional suicide » (p. 201).
+He extends the metaphor of the schoolchild's draft — first draft, second draft, successive drafts — and adds that programming is closer to craft than to science. The diagnosis of beginners is severe: they believe the primary objective is that the program works, then move on leaving the code in the state where it finished working. Verdict: "Most seasoned programmers know that this is professional suicide" (p. 201).
 
-Ce que le chapitre **montre** ensuite est plus intéressant que ce qu'il affirme : il exhibe le brouillon lui-même, et il l'exhibe dans son état le plus avancé — donc le plus laid.
+What the chapter **shows** next is more interesting than what it asserts: it exhibits the draft itself, and exhibits it in its most advanced state — hence the ugliest.
 
-### 14.4 Le brouillon (p. 201-212)
+### 14.4 The rough draft (p. 201-212)
 
-Le Listing 14-8 est une classe `Args` monolithique. Inventaire des dégâts :
+Listing 14-8 is a monolithic `Args` class. Inventory of the damage:
 
-| Symptôme | Manifestation |
+| Symptom | Manifestation |
 |---|---|
-| Variables d'instance pléthoriques | schéma, `args`, `valid`, `unexpectedArguments` (`TreeSet`), trois `Map` par type, `argsFound`, `currentArgument` (index entier), `errorArgumentId`, `errorParameter = "TILT"`, `errorCode` |
-| Duplication par type | `booleanArgs`, `stringArgs`, `intArgs` + `isBooleanArg`/`isStringArg`/`isIntArg` + `setBooleanArg`/`setStringArg`/`setIntArg` |
-| Exception privée vide | `private class ArgsException extends Exception {}` — un signal, pas une information |
-| Exception avalée | `parse()` entoure `parseArguments()` d'un `catch (ArgsException e) {}` et renvoie `valid` |
-| Erreurs en état global | `valid = false`, `errorArgumentId`, `errorCode` écrits depuis les setters |
-| Sentinelle textuelle | `"TILT"` comme paramètre d'erreur par défaut ; `throw new Exception("TILT: Should not get here.")` |
-| Indexation manuelle | `currentArgument++` puis `args[currentArgument]`, avec `ArrayIndexOutOfBoundsException` en garde-fou |
-| Accesseurs défensifs | `falseIfNull`, `zeroIfNull`, `blankIfNull` |
+| Plethoric instance variables | schema, `args`, `valid`, `unexpectedArguments` (`TreeSet`), three `Map`s by type, `argsFound`, `currentArgument` (integer index), `errorArgumentId`, `errorParameter = "TILT"`, `errorCode` |
+| Duplication by type | `booleanArgs`, `stringArgs`, `intArgs` + `isBooleanArg`/`isStringArg`/`isIntArg` + `setBooleanArg`/`setStringArg`/`setIntArg` |
+| Empty private exception | `private class ArgsException extends Exception {}` — a signal, not information |
+| Swallowed exception | `parse()` surrounds `parseArguments()` with `catch (ArgsException e) {}` and returns `valid` |
+| Errors in global state | `valid = false`, `errorArgumentId`, `errorCode` written from the setters |
+| Textual sentinel | `"TILT"` as default error parameter; `throw new Exception("TILT: Should not get here.")` |
+| Manual indexing | `currentArgument++` then `args[currentArgument]`, with `ArrayIndexOutOfBoundsException` as safeguard |
+| Defensive accessors | `falseIfNull`, `zeroIfNull`, `blankIfNull` |
 
-Martin décrit lui-même la chose comme « a festering pile » (p. 206) et assume la responsabilité : il *voulait* garder de l'ordre, les noms et une structure grossière le prouvent, mais il reconnaît avoir laissé le problème lui échapper.
+Martin himself describes the thing as "a festering pile" (p. 206) and accepts responsibility: he *wanted* to keep order, the names and a rough structure prove it, but he acknowledges having let the problem escape him.
 
-Deux listings antérieurs servent de preuve généalogique. Le Listing 14-9 (version booléens seuls) est compact et lisible : une `Map<Character, Boolean>`, un compteur, un `TreeSet` d'inconnus. Le Listing 14-10 (booléens + chaînes) ajoute une `Map`, un curseur, un `ErrorCode` à deux valeurs, et déjà le `switch` d'erreur. Conclusion de Martin : c'est l'ajout du type entier qui a fait fermenter le tas (p. 212). Le point n'est pas anecdotique, c'est une loi d'évolution : le coût marginal d'un type n'est pas linéaire, il croît avec le nombre de points d'insertion.
+Two earlier listings serve as genealogical proof. Listing 14-9 (booleans only version) is compact and readable: a `Map<Character, Boolean>`, a counter, a `TreeSet` of unknowns. Listing 14-10 (booleans + strings) adds a `Map`, a cursor, an `ErrorCode` with two values, and already the error `switch`. Martin's conclusion: it is the addition of the integer type that made the pile ferment (p. 212). The point is not anecdotal, it is a law of evolution: the marginal cost of a type is not linear, it grows with the number of insertion points.
 
-### 14.5 L'arrêt (p. 212)
+### 14.5 Stopping (p. 212)
 
-C'est le moment le plus instructif du chapitre. Martin a encore deux types à ajouter. Il pourrait continuer : ça marcherait. Il s'arrête quand même, parce qu'il prévoit que le résultat serait un gâchis trop gros pour être rattrapé.
+This is the most instructive moment of the chapter. Martin still has two types to add. He could continue: it would work. He stops anyway, because he foresees that the result would be a mess too large to catch up.
 
-Le diagnostic est formulé comme une règle de trois : chaque type d'argument exige du code en **trois endroits** — (1) le parsing de l'élément de schéma pour choisir la `HashMap`, (2) le parsing de la ligne de commande et la conversion vers le type réel, (3) un `getXXX` pour rendre la valeur typée. La conclusion est un raisonnement par motif :
+The diagnosis is formulated as a rule of three: each argument type requires code in **three places** — (1) parsing the schema element to choose the `HashMap`, (2) parsing the command line and converting to the real type, (3) a `getXXX` to return the typed value. The conclusion is a reasoning by pattern:
 
-> « Many different types, all with similar methods—that sounds like a class to me. » (p. 212)
+> "Many different types, all with similar methods—that sounds like a class to me." (p. 212)
 
-D'où `ArgumentMarshaler`. Noter la chronologie : l'abstraction naît d'une observation sur la *répétition des points d'insertion*, pas d'une intuition abstraite sur le polymorphisme. C'est un critère réutilisable : quand un nouveau cas d'espèce force N modifications dispersées, le seam est là.
+Hence `ArgumentMarshaler`. Note the chronology: the abstraction is born from an observation on the *repetition of insertion points*, not from an abstract intuition about polymorphism. It is a reusable criterion: when a new special case forces N scattered modifications, the seam is there.
 
 ### 14.6 On Incrementalism (p. 212-214)
 
-La section commence par un avertissement contraire à l'air du temps :
+The section begins with a warning contrary to the spirit of the times:
 
-> « One of the best ways to ruin a program is to make massive changes to its structure in the name of improvement. » (p. 212)
+> "One of the best ways to ruin a program is to make massive changes to its structure in the name of improvement." (p. 212)
 
-Le remède est TDD, non comme dogme de test mais comme **discipline de continuité** : il s'interdit toute modification qui casse le système (p. 213). Martin disposait, dit-il, d'une suite de tests unitaires JUnit *et* d'une suite d'acceptance FitNesse, écrites pendant qu'il construisait le tas. C'est cette double suite qui rend la suite du chapitre possible.
+The remedy is TDD, not as a testing dogma but as a **discipline of continuity**: it forbids any modification that breaks the system (p. 213). Martin had, he says, a JUnit unit test suite *and* a FitNesse acceptance suite, written while he was building the pile. It is this double suite that makes the rest of the chapter possible.
 
-La première étape est volontairement inerte : ajouter à la fin du fichier le squelette `ArgumentMarshaler` avec trois sous-classes vides (Listing 14-11, p. 213). Aucun test ne peut casser. Puis changer le type de la `Map` des booléens de `Boolean` à `ArgumentMarshaler` — la modification la plus simple possible, celle qui casse le moins de choses.
+The first step is deliberately inert: add at the end of the file the `ArgumentMarshaler` skeleton with three empty subclasses (Listing 14-11, p. 213). No test can break. Then change the type of the boolean `Map` from `Boolean` to `ArgumentMarshaler` — the simplest possible modification, the one that breaks the least.
 
-### 14.7 La panne et sa réparation (p. 214)
+### 14.7 The failure and its repair (p. 214)
 
-Ce micro-changement casse des tests. `getBoolean` faisait `falseIfNull(booleanArgs.get(arg).getBoolean())` ; `booleanArgs.get('y')` renvoie désormais `null`, donc l'appel `.getBoolean()` lève une `NullPointerException` **avant** que `falseIfNull` puisse servir. La leçon est explicitement tirée : le garde-fou ne protégeait pas le bon objet.
+This micro-change breaks tests. `getBoolean` did `falseIfNull(booleanArgs.get(arg).getBoolean())`; `booleanArgs.get('y')` now returns `null`, so the `.getBoolean()` call throws a `NullPointerException` **before** `falseIfNull` can be used. The lesson is explicitly drawn: the safeguard did not protect the right object.
 
-La réparation est racontée en quatre micro-pas, et c'est là que le chapitre est le plus honnête sur la mécanique réelle :
+The repair is told in four micro-steps, and this is where the chapter is most honest about the real mechanics:
 
-1. supprimer `falseIfNull` devenu inutile — les tests échouent toujours *de la même façon*, ce qui confirme qu'aucune erreur nouvelle n'a été introduite ;
-2. scinder en deux lignes avec une variable locale `argumentMarshaler` ;
-3. raccourcir en `am` parce que le nom long est redondant et encombre [N5] ;
-4. ajouter le test de nullité : `am != null && am.getBoolean()`.
+1. remove `falseIfNull`, now useless — the tests still fail *in the same way*, which confirms that no new error has been introduced;
+2. split into two lines with a local variable `argumentMarshaler`;
+3. shorten to `am` because the long name is redundant and clutters [N5];
+4. add the null test: `am != null && am.getBoolean()`.
 
-Le point méthodologique est dans l'étape 1 : un test qui échoue **identiquement** après une suppression est une information positive. C'est un usage du rouge comme instrument de mesure, pas seulement comme signal d'alarme.
+The methodological point is in step 1: a test that fails **identically** after a removal is positive information. It is a use of red as an instrument of measurement, not only as an alarm signal.
 
-### 14.8 La migration, type par type (p. 214-231)
+### 14.8 The migration, type by type (p. 214-231)
 
-Les pages 214 à 225 déroulent la même séquence trois fois (booléen, chaîne, entier), puis la factorisent. Le tableau ci-dessous donne la logique, pas la chronologie exhaustive — Martin parle d'une très grande quantité de changements minuscules.
+Pages 214 to 225 unfold the same sequence three times (boolean, string, integer), then factor it. The table below gives the logic, not the exhaustive chronology — Martin speaks of a very large quantity of tiny changes.
 
-| Étape | Problème | Geste | Page |
+| Step | Problem | Gesture | Page |
 |---|---|---|---|
-| 1 | Trois `Map` typées, trois familles de setters | Faire porter la valeur par `ArgumentMarshaler` ; commencer par les booléens | 213-214 |
-| 2 | NPE sur `getBoolean` d'un argument absent | Déplacer le test de nullité sur le marshaler, supprimer `falseIfNull` | 214 |
-| 3 | Comportement dupliqué dans le type de base | Accumuler `setString`/`getString` puis `setInteger`/`getInteger` dans `ArgumentMarshaler` | 215-216 |
-| 4 | Classe de base fourre-tout | Rendre `set(String)` abstrait, l'implémenter dans les dérivés, supprimer l'ancien | 217 |
-| 5 | `get()` doit renvoyer des types différents | Retourner `Object` et caster chez l'appelant ; cast = laideur assumée | 218 |
-| 6 | Trois `Map` + trois `instanceof` | Ajouter une `Map` unique `marshalers`, migrer les `isXxxArg` un par un, puis les inliner | 221-222 |
-| 7 | Gestion d'erreur éclatée dans les setters | Regrouper le `try/catch` dans `setArgument` | 223 |
-| 8 | `getBoolean` doit tolérer le mauvais type | Ajouter `catch (ClassCastException)` — révélé par FitNesse, pas par JUnit | 224 |
-| 9 | Trois `Map` devenues mortes | Les supprimer une à une, après migration de chaque usage | 224-225 |
-| 10 | Trois `parseXxxSchemaElement` vidés | Les inliner dans `parseSchemaElement` | 225 |
-| 11 | `setIntArg` a besoin de `args` **et** de `currentArgument` | Passer un `Iterator<String>` unique plutôt que deux paramètres [F1] | 231 |
-| 12 | Type-case dans `setArgument` [G23] | Déplacer les setters dans les dérivés, via `set(Iterator)` abstrait | 232-236 |
-| 13 | Classe abstraite sans état | Transformer `ArgumentMarshaler` en interface | 237 |
+| 1 | Three typed `Map`s, three families of setters | Have `ArgumentMarshaler` carry the value; start with booleans | 213-214 |
+| 2 | NPE on `getBoolean` of an absent argument | Move the null test to the marshaler, remove `falseIfNull` | 214 |
+| 3 | Behavior duplicated in the base type | Accumulate `setString`/`getString` then `setInteger`/`getInteger` in `ArgumentMarshaler` | 215-216 |
+| 4 | Catch-all base class | Make `set(String)` abstract, implement it in the derivatives, remove the old one | 217 |
+| 5 | `get()` must return different types | Return `Object` and cast at the caller; cast = accepted ugliness | 218 |
+| 6 | Three `Map`s + three `instanceof` | Add a single `marshalers` `Map`, migrate the `isXxxArg` one by one, then inline them | 221-222 |
+| 7 | Error handling exploded in the setters | Group the `try/catch` in `setArgument` | 223 |
+| 8 | `getBoolean` must tolerate the wrong type | Add `catch (ClassCastException)` — revealed by FitNesse, not by JUnit | 224 |
+| 9 | Three `Map`s now dead | Remove them one by one, after migrating each usage | 224-225 |
+| 10 | Three `parseXxxSchemaElement` emptied | Inline them in `parseSchemaElement` | 225 |
+| 11 | `setIntArg` needs `args` **and** `currentArgument` | Pass a single `Iterator<String>` rather than two parameters [F1] | 231 |
+| 12 | Type-case in `setArgument` [G23] | Move the setters into the derivatives, via abstract `set(Iterator)` | 232-236 |
+| 13 | Stateless abstract class | Turn `ArgumentMarshaler` into an interface | 237 |
 
-Trois épisodes méritent d'être isolés.
+Three episodes deserve to be isolated.
 
-**Le test qui manquait (p. 224).** Le `ClassCastException` n'apparaît que parce que les tests FitNesse vérifiaient qu'un `getBoolean` sur un argument non booléen renvoie `false`. Les tests unitaires, eux, ne le vérifiaient pas — et Martin n'avait exécuté que les unitaires. Il en tire une correction de processus : ajouter un test unitaire qui invoque tous les tests FitNesse (note 2, p. 224). C'est l'aveu le plus utile du chapitre : la couverture n'est pas une propriété du code, c'est une propriété de la suite, et deux suites peuvent couvrir des contrats différents.
+**The missing test (p. 224).** The `ClassCastException` appears only because the FitNesse tests checked that a `getBoolean` on a non-boolean argument returns `false`. The unit tests did not check it — and Martin had run only the unit tests. He draws a process correction from it: add a unit test that invokes all the FitNesse tests (note 2, p. 224). It is the most useful admission of the chapter: coverage is not a property of the code, it is a property of the suite, and two suites can cover different contracts.
 
-**L'itérateur passé pour rien (p. 233).** `setBooleanArg` reçoit un `Iterator` dont il n'a aucun besoin. Justification : `setIntArg` et `setStringArg` en auront besoin, et l'unicité de la signature abstraite exige de l'aligner. Martin note que mettre des choses en place pour pouvoir les retirer ensuite est courant en refactoring. D'où l'image :
+**The iterator passed for nothing (p. 233).** `setBooleanArg` receives an `Iterator` it has no need for. Justification: `setIntArg` and `setStringArg` will need it, and the uniqueness of the abstract signature requires aligning it. Martin notes that putting things in place in order to remove them later is common in refactoring. Hence the image:
 
-> « Refactoring is a lot like solving a Rubik's cube. » (p. 233)
+> "Refactoring is a lot like solving a Rubik's cube." (p. 233)
 
-**Le type-case (p. 231-236).** Après la première refactorisation, Martin juge le résultat « a bit disappointing » (p. 231) : les variables sont toujours en haut, `setArgument` contient une chaîne de `instanceof`, les setters sont laids, la gestion d'erreur pèse. Il faut noter ce moment : la refactorisation a produit un mieux *insuffisant*, et le chapitre ne le cache pas. La suppression du `if/else` se fait en déplaçant d'abord la gestion d'erreur hors du `if`, puis en déployant les setters un par un dans les dérivés, en supprimant `setBooleanArg` dès qu'il devient inutile, puis en unifiant les trois branches (`m.set(currentArgument)`) — le « coup de grâce » du type-case (p. 236).
+**The type-case (p. 231-236).** After the first refactoring, Martin judges the result "a bit disappointing" (p. 231): the variables are still at the top, `setArgument` contains a chain of `instanceof`, the setters are ugly, error handling weighs. One must note this moment: the refactoring produced an *insufficient* improvement, and the chapter does not hide it. Removing the `if/else` is done by first moving error handling out of the `if`, then deploying the setters one by one into the derivatives, removing `setBooleanArg` as soon as it becomes useless, then unifying the three branches (`m.set(currentArgument)`) — the "coup de grâce" of the type-case (p. 236).
 
-### 14.9 Ajouter un type, mesurer l'abstraction (p. 237-239)
+### 14.9 Adding a type, measuring the abstraction (p. 237-239)
 
-Le test de l'abstraction est simple : ajouter `double`. Martin procède dans l'ordre TDD — test d'abord (`testSimpleDoublePresent`), puis détection de `##` dans `parseSchemaElement`, puis `DoubleArgumentMarshaler`, puis `ErrorCode`, puis `getDouble`, puis tests d'erreur (`testInvalidDouble`, `testMissingDouble`). Le coût est conforme à la promesse de la p. 200 : un dérivé, un getter, une branche, deux codes d'erreur. C'est la validation empirique du design, et le seul endroit du chapitre où l'extensibilité est *mesurée* plutôt qu'affirmée.
+The test of the abstraction is simple: add `double`. Martin proceeds in TDD order — test first (`testSimpleDoublePresent`), then detection of `##` in `parseSchemaElement`, then `DoubleArgumentMarshaler`, then `ErrorCode`, then `getDouble`, then error tests (`testInvalidDouble`, `testMissingDouble`). The cost matches the promise of p. 200: a derivative, a getter, a branch, two error codes. It is the empirical validation of the design, and the only place in the chapter where extensibility is *measured* rather than asserted.
 
-### 14.10 Séparer l'exception (p. 239-249)
+### 14.10 Separating the exception (p. 239-249)
 
-Diagnostic : le code d'exception est laid et n'appartient pas à la classe `Args`, et le module laisse de surcroît fuiter `ParseException`, qui n'est pas à lui (p. 239). Geste : créer `ArgsException` dans son propre module, y déplacer `ErrorCode` et tout le formatage, et ne plus laisser fuiter que ce type. Coût annoncé : une trentaine de micro-étapes, tests verts entre chaque (p. 242).
+Diagnosis: the exception code is ugly and does not belong to the `Args` class, and the module moreover leaks `ParseException`, which is not its own (p. 239). Gesture: create `ArgsException` in its own module, move `ErrorCode` and all formatting there, and let only this type leak. Announced cost: about thirty micro-steps, tests green between each (p. 242).
 
-Le résultat (Listings 14-13 à 14-16) comprend la suite de tests (`ArgsTest`, 15 cas), les tests de messages (`ArgsExceptionTest`, 6 cas), l'exception et la classe `Args` allégée. `parse()` ne renvoie plus de booléen : il lève. `parseElement` lève `UNEXPECTED_ARGUMENT` au lieu d'accumuler dans un `TreeSet`. `setArgument` attache l'identifiant d'argument à l'exception (`e.setErrorArgumentId(argChar)`) au lieu de salir l'état de `Args`. Les getters conservent leur `try/catch` de cast avec valeur par défaut — la laideur résiduelle est localisée et assumée.
+The result (Listings 14-13 to 14-16) includes the test suite (`ArgsTest`, 15 cases), the message tests (`ArgsExceptionTest`, 6 cases), the exception and the slimmed-down `Args` class. `parse()` no longer returns a boolean: it throws. `parseElement` throws `UNEXPECTED_ARGUMENT` instead of accumulating in a `TreeSet`. `setArgument` attaches the argument identifier to the exception (`e.setErrorArgumentId(argChar)`) instead of dirtying the state of `Args`. The getters keep their cast `try/catch` with default value — the residual ugliness is localized and accepted.
 
-### 14.11 Bilan du chapitre 14
+### 14.11 Assessment of chapter 14
 
-Ce qui est gagné : une `Map` au lieu de trois, un type-case supprimé, une exception unique et nommée, une extension à coût constant, et surtout un solde de changements dominé par les suppressions (p. 250). La formule qui généralise :
+What is gained: one `Map` instead of three, a type-case removed, a single named exception, an extension at constant cost, and above all a balance of changes dominated by deletions (p. 250). The generalizing formula:
 
-> « Much of good software design is simply about partitioning » (p. 250)
+> "Much of good software design is simply about partitioning" (p. 250)
 
-Ce qui reste imparfait, et que Martin signale lui-même :
+What remains imperfect, and which Martin himself points out:
 
-- `errorMessage()` dans `ArgsException` viole la SRP (le formatage des messages n'est pas la détection d'erreur), et Martin tranche : c'est un compromis assumé (p. 250). Les utilisateurs qui veulent d'autres textes devront réécrire.
-- Les getters gardent des `catch` de `ClassCastException` avec valeurs par défaut : un contrat silencieux, jamais discuté.
-- `nextArgument()` et `usage()` restent des méthodes publiques marginales, non couvertes par les tests montrés.
-- Le listing final (14-16) est incomplet : le lecteur doit finir le travail.
-- La décision d'arrêter le parsing au premier argument non préfixé par `-` n'est ni commentée ni testée.
-- Aucune mesure de temps n'est donnée, sinon indirectement par le nombre d'étapes.
+- `errorMessage()` in `ArgsException` violates SRP (message formatting is not error detection), and Martin decides: it is an accepted compromise (p. 250). Users who want other texts will have to rewrite it.
+- The getters keep `ClassCastException` `catch`es with default values: a silent contract, never discussed.
+- `nextArgument()` and `usage()` remain marginal public methods, not covered by the tests shown.
+- The final listing (14-16) is incomplete: the reader must finish the work.
+- The decision to stop parsing at the first argument not prefixed with `-` is neither commented nor tested.
+- No time measurement is given, except indirectly by the number of steps.
 
-La conclusion théorique dépasse largement le cas :
+The theoretical conclusion goes far beyond the case:
 
-> « It is not enough for code to work. » (p. 250)
+> "It is not enough for code to work." (p. 250)
 
-Le raisonnement est économique et cumulatif : un mauvais planning se refait, une mauvaise exigence se redéfinit, une mauvaise dynamique d'équipe se répare, mais le mauvais code pourrit et fermente, devenant un poids définitif. Le corollaire pratique est un argument de temporalité : nettoyer une saleté du matin l'après-midi est facile ; nettoyer une saleté de cinq minutes est trivial. D'où l'injonction finale : ne jamais laisser la pourriture s'installer.
+The reasoning is economic and cumulative: a bad schedule can be redone, a bad requirement redefined, a bad team dynamic repaired, but bad code rots and ferments, becoming a permanent burden. The practical corollary is an argument of temporality: cleaning a mess from the morning in the afternoon is easy; cleaning a five-minute-old mess is trivial. Hence the final injunction: never let rot set in.
 
 ---
 
-## Chapitre 15 — JUnit Internals (p. 251-266)
+## Chapter 15 — JUnit Internals (p. 251-266)
 
-### 15.1 Le contexte et le point de départ
+### 15.1 The context and the starting point
 
-`ComparisonCompactor` résout un problème étroit : quand deux chaînes diffèrent, produire un message qui rend la différence visible avec du contexte. `ABCDE` contre `ABXDE` doit donner `<...B[X]D...>` : crochets autour du delta, points de suspension quand du contexte est coupé, longueur de contexte paramétrable.
+`ComparisonCompactor` solves a narrow problem: when two strings differ, produce a message that makes the difference visible with context. `ABCDE` against `ABXDE` must give `<...B[X]D...>`: brackets around the delta, ellipses when context is cut, configurable context length.
 
-Le chapitre commence par les tests (Listing 15-1, p. 252-254), et la consigne est double : comprendre l'exigence, mais aussi **critiquer la structure des tests**. La suite couvre dix-neuf cas : message absent, préfixe commun, suffixe commun, chaînes identiques, contexte nul, chevauchements (dont le cas où l'attendu est plus long que l'actuel et inverse), `null` attendu, `null` réel, et un cas historique `testBug609972` sur `"S&P500"` contre `"0"` avec un contexte de 10.
+The chapter starts with the tests (Listing 15-1, p. 252-254), and the instruction is twofold: understand the requirement, but also **criticize the test structure**. The suite covers nineteen cases: absent message, common prefix, common suffix, identical strings, zero context, overlaps (including the case where the expected is longer than the actual and vice versa), `null` expected, `null` actual, and a historical case `testBug609972` on `"S&P500"` against `"0"` with a context of 10.
 
-Martin annonce une couverture de 100 % mesurée par analyse de couverture — chaque ligne, chaque `if`, chaque boucle étant exécutés par les tests (p. 254) — et en tire un respect explicite pour le travail des auteurs. Ce n'est pas une règle générale qu'il énonce, mais l'usage qu'il fait ici de la couverture : elle fonde la confiance avant toute critique de style.
+Martin announces 100% coverage measured by coverage analysis — every line, every `if`, every loop executed by the tests (p. 254) — and draws explicit respect for the authors' work from it. It is not a general rule he states, but the use he makes of coverage here: it grounds confidence before any style criticism.
 
-### 15.2 Le code (p. 254-256)
+### 15.2 The code (p. 254-256)
 
-Le Listing 15-2 tient en une classe de cinq champs préfixés `f` (`fContextLength`, `fExpected`, `fActual`, `fPrefix`, `fSuffix`), trois constantes (`ELLIPSIS`, `DELTA_END`, `DELTA_START`) et sept méthodes :
+Listing 15-2 fits in a class with five `f`-prefixed fields (`fContextLength`, `fExpected`, `fActual`, `fPrefix`, `fSuffix`), three constants (`ELLIPSIS`, `DELTA_END`, `DELTA_START`) and seven methods:
 
-- `compact(String message)` : si l'une des chaînes est nulle ou si elles sont égales, formater directement ; sinon calculer préfixe et suffixe communs, compacter les deux chaînes, formater.
-- `compactString(String source)` : encadrer le delta de crochets, préfixer par le contexte gauche et suffixer par le contexte droit, avec `...` si du texte est omis.
-- `findCommonPrefix`, `findCommonSuffix` : boucles d'indices, la seconde s'arrêtant au préfixe.
-- `computeCommonPrefix`, `computeCommonSuffix` : extraits de contexte, avec des expressions longues et des `+1` disséminés.
-- `areStringsEqual` : un `equals`.
+- `compact(String message)`: if one of the strings is null or if they are equal, format directly; otherwise compute common prefix and suffix, compact both strings, format.
+- `compactString(String source)`: bracket the delta, prefix with the left context and suffix with the right context, with `...` if text is omitted.
+- `findCommonPrefix`, `findCommonSuffix`: index loops, the second stopping at the prefix.
+- `computeCommonPrefix`, `computeCommonSuffix`: context extracts, with long expressions and scattered `+1`s.
+- `areStringsEqual`: an `equals`.
 
-Le jugement est nuancé : il y a des expressions longues et d'étranges `+1` (p. 256), mais l'ensemble est bon. Pour le prouver, Martin exhibe un **contre-exemple hypothétique** (Listing 15-3, p. 256-257) : la même logique écrite en style dégradé — `ctxt`, `s1`, `s2`, `pfx`, `sfx`, boucles inlinées dans `compact`, `"...":""` dupliqué. Ce listing n'est pas du code JUnit : c'est un argument par contraste, et il faut le lire comme tel. Le message : le code d'origine a déjà fait les choix structurants ; ce qui reste relève du poli.
+The judgment is nuanced: there are long expressions and strange `+1`s (p. 256), but the whole is good. To prove it, Martin exhibits a **hypothetical counterexample** (Listing 15-3, p. 256-257): the same logic written in degraded style — `ctxt`, `s1`, `s2`, `pfx`, `sfx`, loops inlined in `compact`, `"...":""` duplicated. This listing is not JUnit code: it is an argument by contrast, and must be read as such. The message: the original code has already made the structuring choices; what remains is polish.
 
-### 15.3 La suite des transformations
+### 15.3 The sequence of transformations
 
-Le prétexte est le Boy Scout Rule : laisser le module plus propre qu'on ne l'a trouvé, même s'il était déjà propre.
+The pretext is the Boy Scout Rule: leave the module cleaner than you found it, even if it was already clean.
 
-| Étape | Problème | Geste | Page |
+| Step | Problem | Gesture | Page |
 |---|---|---|---|
-| 1 | Préfixe `f` des champs | Supprimer l'encodage de portée, devenu redondant [N6] | 257 |
-| 2 | Conditionnel non encapsulé en tête de `compact` [G28] | Extraire `shouldNotCompact()` | 257-258 |
-| 3 | `this.expected` / `this.actual` masquant des locales homonymes [N4] | Renommer les locales `compactExpected` / `compactActual` | 258 |
-| 4 | Conditionnel négatif [G29] | Inverser en `canBeCompacted()` | 258 |
-| 5 | Nom `compact` trompeur : la méthode peut ne pas compacter et renvoie un message [N7] | Renommer `formatCompactedComparison` | 258 |
-| 6 | La méthode mélange compactage et formatage [G30] | Extraire `compactExpectedAndActual()`, promouvoir deux champs | 258-259 |
-| 7 | Convention incohérente : deux méthodes écrivent des champs, deux renvoient des valeurs [G11] | Faire retourner `findCommonPrefix` / `findCommonSuffix` | 259 |
-| 8 | Noms `prefix`/`suffix` imprécis [N1] | Renommer en `prefixIndex` / `suffixIndex` | 259 |
-| 9 | Couplage temporel caché : le suffixe dépend du préfixe [G31] | Passer `prefixIndex` en argument | 259-260 |
-| 10 | L'argument passé est arbitraire, rien n'explique l'ordre [G32] | Reculer : fusionner en `findCommonPrefixAndSuffix()` qui appelle le préfixe | 260 |
-| 11 | Boucle de suffixe illisible | Extraire `charFromEnd` et `suffixOverlapsPrefix` | 260-261 |
-| 12 | `suffixIndex` est 1-based, d'où les `+1` [G33] | Devenir 0-based, renommer `suffixLength`, absorber les `+1` | 261-262 |
-| 13 | Deux `if` peut-être morts dans `compactString` [G9] | Les commenter, lancer les tests, constater qu'ils passent, les supprimer | 262 |
-| 14 | Composition encore obscure | Décomposer en `startingEllipsis`, `startingContext`, `delta`, `endingContext`, `endingEllipsis` | 263-265 |
+| 1 | `f` prefix of fields | Remove the scope encoding, now redundant [N6] | 257 |
+| 2 | Conditional not encapsulated at the top of `compact` [G28] | Extract `shouldNotCompact()` | 257-258 |
+| 3 | `this.expected` / `this.actual` masking like-named locals [N4] | Rename the locals `compactExpected` / `compactActual` | 258 |
+| 4 | Negative conditional [G29] | Invert to `canBeCompacted()` | 258 |
+| 5 | Misleading name `compact`: the method may not compact and returns a message [N7] | Rename `formatCompactedComparison` | 258 |
+| 6 | The method mixes compacting and formatting [G30] | Extract `compactExpectedAndActual()`, promote two fields | 258-259 |
+| 7 | Inconsistent convention: two methods write fields, two return values [G11] | Make `findCommonPrefix` / `findCommonSuffix` return | 259 |
+| 8 | Imprecise names `prefix`/`suffix` [N1] | Rename to `prefixIndex` / `suffixIndex` | 259 |
+| 9 | Hidden temporal coupling: the suffix depends on the prefix [G31] | Pass `prefixIndex` as argument | 259-260 |
+| 10 | The passed argument is arbitrary, nothing explains the order [G32] | Go back: merge into `findCommonPrefixAndSuffix()` which calls the prefix | 260 |
+| 11 | Unreadable suffix loop | Extract `charFromEnd` and `suffixOverlapsPrefix` | 260-261 |
+| 12 | `suffixIndex` is 1-based, hence the `+1`s [G33] | Become 0-based, rename `suffixLength`, absorb the `+1`s | 261-262 |
+| 13 | Two possibly dead `if`s in `compactString` [G9] | Comment them out, run the tests, observe that they pass, remove them | 262 |
+| 14 | Still obscure composition | Decompose into `startingEllipsis`, `startingContext`, `delta`, `endingContext`, `endingEllipsis` | 263-265 |
 
-Deux moments valent d'être détaillés, parce qu'ils contredisent l'image d'un refactoring linéaire.
+Two moments deserve detail, because they contradict the image of a linear refactoring.
 
-**L'étape 9-10 est un aller-retour.** Passer `prefixIndex` en paramètre fonctionne mais ne *documente* pas la dépendance : un autre programmeur pourrait le retirer sans comprendre pourquoi il est là. Martin revient en arrière et crée une méthode qui appelle explicitement le calcul du préfixe avant celui du suffixe, rendant l'ordre beaucoup plus visible. Le paramètre inutile est éliminé, la dépendance devient structurelle. C'est un cas où la première solution correcte est rejetée pour une raison de lisibilité, pas de comportement.
+**Steps 9-10 are a round trip.** Passing `prefixIndex` as a parameter works but does not *document* the dependency: another programmer could remove it without understanding why it is there. Martin goes back and creates a method that explicitly calls the prefix calculation before the suffix one, making the order much more visible. The useless parameter is eliminated, the dependency becomes structural. It is a case where the first correct solution is rejected for a readability reason, not behavior.
 
-**L'étape 12-13 révèle une condition morte.** En passant de 1-based à 0-based, Martin doit transformer `if (suffixLength > 0)` en `>= 0` — et découvre que ce changement n'a aucun sens. Conclusion : le `if` d'origine était **non fonctionnel**, puisque `suffixIndex` ne pouvait jamais être inférieur à 1 et que la condition était donc toujours vraie. Le second `if` tombe pour la même raison. Martin note qu'il ne s'agissait pas tout à fait d'un bug, mais que la garde ne décidait rien. Les deux conditions étaient toujours satisfaites, et les tests les exécutaient sans jamais révéler leur inutilité : la couverture à 100 % mesurait l'exécution, pas la nécessité.
+**Steps 12-13 reveal a dead condition.** Moving from 1-based to 0-based, Martin must transform `if (suffixLength > 0)` into `>= 0` — and discovers that this change makes no sense. Conclusion: the original `if` was **non-functional**, since `suffixIndex` could never be less than 1 and the condition was therefore always true. The second `if` falls for the same reason. Martin notes that it was not quite a bug, but that the guard decided nothing. Both conditions were always satisfied, and the tests executed them without ever revealing their uselessness: 100% coverage measured execution, not necessity.
 
-### 15.4 Le résultat et l'aveu
+### 15.4 The result and the admission
 
-Le Listing 15-5 (p. 263-265) réorganise la classe en deux groupes : les fonctions d'analyse d'abord (`shouldBeCompacted`, `shouldNotBeCompacted`, `findCommonPrefixAndSuffix`, `charFromEnd`, `suffixOverlapsPrefix`, `findCommonPrefix`), les fonctions de synthèse ensuite (`compact`, `startingEllipsis`, `startingContext`, `delta`, `endingContext`, `endingEllipsis`), triées topologiquement pour que chaque définition suive immédiatement son usage.
+Listing 15-5 (p. 263-265) reorganizes the class into two groups: analysis functions first (`shouldBeCompacted`, `shouldNotBeCompacted`, `findCommonPrefixAndSuffix`, `charFromEnd`, `suffixOverlapsPrefix`, `findCommonPrefix`), synthesis functions next (`compact`, `startingEllipsis`, `startingContext`, `delta`, `endingContext`, `endingEllipsis`), sorted topologically so that each definition immediately follows its use.
 
-Le point le plus honnête du chapitre est l'aveu de régression volontaire : Martin a ré-inliné des méthodes extraites à l'étape 6, et a inversé le sens de `shouldNotBeCompacted` en `shouldBeCompacted` via une double négation — exactement ce qu'il avait critiqué plus tôt.
+The most honest point of the chapter is the admission of deliberate regression: Martin re-inlined methods extracted at step 6, and inverted the meaning of `shouldNotBeCompacted` into `shouldBeCompacted` via a double negation — exactly what he had criticized earlier.
 
-> « Often one refactoring leads to another that leads to the undoing of the first. » (p. 265)
+> "Often one refactoring leads to another that leads to the undoing of the first." (p. 265)
 
-La conclusion est cohérente avec le prétexte : le Boy Scout Rule est satisfait, le module est un peu plus propre, les auteurs avaient déjà bien travaillé, et aucun module n'est à l'abri d'une amélioration (p. 265).
+The conclusion is consistent with the pretext: the Boy Scout Rule is satisfied, the module is a little cleaner, the authors had already worked well, and no module is safe from improvement (p. 265).
 
-### 15.5 Ce qui reste imparfait au chapitre 15
+### 15.5 What remains imperfect in chapter 15
 
-- Le résultat n'est pas objectivement plus simple sur tous les axes : la classe passe de sept à treize méthodes, et `shouldBeCompacted` n'est qu'une double négation de `shouldNotBeCompacted`. Martin reconnaît les régressions de décision, pas ce gonflement de surface.
-- Le nommage reste affaire de goût : `formatCompactedComparison` est long, `delta(s)` est cryptique hors contexte.
-- Aucun test nouveau n'est écrit — la couverture était déjà de 100 %, et le chapitre ne se demande jamais si les tests couvrent le *bon* contrat (leçon pourtant tirée au chapitre 14 avec FitNesse).
-- Le listing 15-3 « defactored » est un homme de paille assumé, pas une mesure.
-- Martin affirme une couverture de 100 % (p. 254) sans montrer le rapport ; on doit le croire.
+- The result is not objectively simpler on every axis: the class goes from seven to thirteen methods, and `shouldBeCompacted` is only a double negation of `shouldNotBeCompacted`. Martin acknowledges the decision regressions, not this surface bloat.
+- Naming remains a matter of taste: `formatCompactedComparison` is long, `delta(s)` is cryptic out of context.
+- No new test is written — coverage was already 100%, and the chapter never asks whether the tests cover the *right* contract (a lesson yet drawn in chapter 14 with FitNesse).
+- Listing 15-3 "defactored" is an accepted straw man, not a measurement.
+- Martin claims 100% coverage (p. 254) without showing the report; one must take his word for it.
 
 ---
 
-## Chapitre 16 — Refactoring SerialDate (p. 267-284)
+## Chapter 16 — Refactoring SerialDate (p. 267-284)
 
-### 16.1 Le contexte : réviser du bon code
+### 16.1 The context: reviewing good code
 
-`SerialDate` vient de la bibliothèque JCommon (`org.jfree.date`), écrite par David Gilbert. Martin pose immédiatement le cadrage : c'est du « good code », et il va le mettre en pièces. Il désamorce ensuite deux malentendus — ce n'est ni de la malveillance ni de l'arrogance, mais « a professional review », activité que médecins, pilotes et avocats pratiquent et que les programmeurs doivent apprendre à recevoir (p. 268).
+`SerialDate` comes from the JCommon library (`org.jfree.date`), written by David Gilbert. Martin immediately sets the framing: it is "good code", and he is going to take it apart. He then defuses two misunderstandings — it is neither malice nor arrogance, but "a professional review", an activity that doctors, pilots and lawyers practice and that programmers must learn to receive (p. 268).
 
-La classe représente une date (un jour, pas un instant), ce qui justifie son existence face à `java.util.Date` et `java.util.Calendar`. Elle s'appuie sur un « serial number » : un numéro de jour depuis le 30 décembre 1899.
+The class represents a date (a day, not an instant), which justifies its existence alongside `java.util.Date` and `java.util.Calendar`. It relies on a "serial number": a day number since December 30, 1899.
 
 ### 16.2 First, Make It Work (p. 268-270)
 
-Le point de départ n'est pas un code sale, c'est un **test suite insuffisant**. Les tests existants passent tous, mais :
+The starting point is not dirty code, it is an **insufficient test suite**. The existing tests all pass, but:
 
-- `MonthCodeToQuarter` n'est appelé nulle part [F4] ;
-- Clover mesure 91 statements exécutés sur 185, soit ~50 % [T2] ;
-- la carte de couverture ressemble à une courtepointe, avec de gros blocs de code jamais exécutés.
+- `MonthCodeToQuarter` is called nowhere [F4];
+- Clover measures 91 statements executed out of 185, about 50% [T2];
+- the coverage map looks like a quilt, with large blocks of code never executed.
 
-Martin écrit donc sa propre suite (Listing B-4, p. 374, absent de ce volume), dont une partie est **commentée parce qu'elle échoue** : ces tests représentent le comportement qu'il estime correct. La couverture monte à 170/185 (92 %). C'est une technique à retenir : les tests rouges commentés servent de cahier des charges pendant qu'on refactorise.
+Martin therefore writes his own suite (Listing B-4, p. 374, absent from this volume), part of which is **commented out because it fails**: these tests represent the behavior he judges correct. Coverage rises to 170/185 (92%). It is a technique to remember: commented-out red tests serve as a specification while refactoring.
 
-Les corrections de cette première phase :
+The fixes of this first phase:
 
-| Cas | Diagnostic | Correctif | Page |
+| Case | Diagnosis | Fix | Page |
 |---|---|---|---|
-| `testWeekdayCodeToString` insensible à la casse | Comportement évident [G2], test trivial [T3] | `equalsIgnoreCase` aux lignes 259 et 263 | 269 |
-| Abréviations de mois (`"tues"`, `"thurs"`) | Pas évident que ce soit souhaitable | Tests laissés commentés, décision suspendue | 269 |
-| `stringToMonthCode` refuse les noms courts | Les tests lignes 153-213 échouent | Boucle sur `shortMonthNames` puis `monthNames` (lignes 457-468) | 269 |
-| `getFollowingDayOfWeek` | 25/12/2004 est un samedi ; le samedi suivant est le 01/01/2005, or la méthode renvoie le 25/12 | Erreur de condition aux limites [T5] : `if (baseDOW >= targetWeekday)` (ligne 685) | 269-270 |
-| `getNearestDayOfWeek` | La ligne 719 n'est jamais exécutée : `adjust` est toujours négatif, donc `>= 4` est toujours faux [T8] | Réécriture avec `delta`, `positiveDelta`, modulo 7 et correction `> 3` | 269-270 |
-| `weekInMonthToString`, `relativeToString` | Renvoient une chaîne d'erreur | Lever `IllegalArgumentException` | 270 |
+| `testWeekdayCodeToString` case-insensitive | Obvious behavior [G2], trivial test [T3] | `equalsIgnoreCase` at lines 259 and 263 | 269 |
+| Month abbreviations (`"tues"`, `"thurs"`) | Not obvious that it is desirable | Tests left commented, decision postponed | 269 |
+| `stringToMonthCode` rejects short names | Tests lines 153-213 fail | Loop over `shortMonthNames` then `monthNames` (lines 457-468) | 269 |
+| `getFollowingDayOfWeek` | 12/25/2004 is a Saturday; the next Saturday is 01/01/2005, yet the method returns 12/25 | Boundary condition error [T5]: `if (baseDOW >= targetWeekday)` (line 685) | 269-270 |
+| `getNearestDayOfWeek` | Line 719 is never executed: `adjust` is always negative, so `>= 4` is always false [T8] | Rewrite with `delta`, `positiveDelta`, modulo 7 and correction `> 3` | 269-270 |
+| `weekInMonthToString`, `relativeToString` | Return an error string | Throw `IllegalArgumentException` | 270 |
 
-Le cas `getFollowingDayOfWeek` est instructif à double titre : le bug est un `>` au lieu d'un `>=`, et l'historique des changements (ligne 43) montre que la fonction avait déjà été « réparée » [T6]. Un bug corrigé sans test de limite revient.
+The `getFollowingDayOfWeek` case is instructive in two ways: the bug is a `>` instead of a `>=`, and the change history (line 43) shows that the function had already been "repaired" [T6]. A bug fixed without a boundary test comes back.
 
 ### 16.3 Then Make It Right (p. 270-283)
 
-La passe est annoncée comme descendante, de la ligne 1 à la fin, avec exécution de **toute** la suite JCommon après chaque changement. C'est la condition de possibilité, rappelée une fois et jamais répétée.
+The pass is announced top-down, from line 1 to the end, with execution of **the entire** JCommon suite after each change. This is the condition of possibility, recalled once and never repeated.
 
-#### Commentaires, nom, héritage (p. 270-272)
+#### Comments, name, inheritance (p. 270-272)
 
-| Cible | Problème | Geste | Page |
+| Target | Problem | Gesture | Page |
 |---|---|---|---|
-| Historique des changements | Vestige des années 1960, redondant avec le contrôle de version [C1] | Supprimer | 270 |
-| Imports | Liste longue | Wildcards `java.text.*`, `java.util.*` [J1] | 270 |
-| Javadoc HTML | Quatre langages dans un fichier (Java, anglais, Javadoc, HTML) [G1] | Envisager `<pre>` ; critique non résolue | 270 |
-| Nom de classe `SerialDate` | « serial » n'est pas descriptif [N1] ; le nom implique une implémentation alors que la classe est abstraite [N2] | Renommer `DayDate`, compromis après rejet de `Date` et `Day` | 271 |
-| Héritage de `MonthConstants` | Astuce Java pour éviter les préfixes, mauvaise idée [J2] | Enum `Month` interne, avec `make(int)` | 271-272 |
-| `serialVersionUID` | Contrôle manuel dangereux en cas d'oubli [G4] | Supprimer — décision contestée, défendue en note 2 | 272 |
-| Commentaires redondants | Des endroits où s'accumulent mensonges et informations fausses [C2] | Supprimer | 272 |
-| `SERIAL_LOWER_BOUND` / `SERIAL_UPPER_BOUND` | Noms imprécis, valeurs propres à `SpreadsheetDate` [G6][N1] | Renommer `EARLIEST_DATE_ORDINAL` / `LATEST_DATE_ORDINAL` puis descendre dans `SpreadsheetDate` | 272-273 |
+| Change history | Vestige of the 1960s, redundant with version control [C1] | Remove | 270 |
+| Imports | Long list | Wildcards `java.text.*`, `java.util.*` [J1] | 270 |
+| HTML javadoc | Four languages in one file (Java, English, Javadoc, HTML) [G1] | Consider `<pre>`; unresolved criticism | 270 |
+| Class name `SerialDate` | "serial" is not descriptive [N1]; the name implies an implementation whereas the class is abstract [N2] | Rename `DayDate`, compromise after rejecting `Date` and `Day` | 271 |
+| Inheriting `MonthConstants` | Java trick to avoid prefixes, bad idea [J2] | Internal `Month` enum, with `make(int)` | 271-272 |
+| `serialVersionUID` | Dangerous manual control in case of oversight [G4] | Remove — contested decision, defended in note 2 | 272 |
+| Redundant comments | Places where lies and false information accumulate [C2] | Remove | 272 |
+| `SERIAL_LOWER_BOUND` / `SERIAL_UPPER_BOUND` | Imprecise names, values specific to `SpreadsheetDate` [G6][N1] | Rename `EARLIEST_DATE_ORDINAL` / `LATEST_DATE_ORDINAL` then move down into `SpreadsheetDate` | 272-273 |
 
-Le cas `serialVersionUID` est le seul où Martin explicite un désaccord avec ses relecteurs (note 2, p. 272). Son argument : un `InvalidClassException` a une cause claire, tandis qu'un ID oublié produit un échec silencieux et indéfini. Sa morale est qu'il ne faut pas attendre de pouvoir désérialiser entre versions. C'est une position d'ingénierie, pas une règle du livre — et elle est signalée comme telle.
+The `serialVersionUID` case is the only one where Martin explicitly states a disagreement with his reviewers (note 2, p. 272). His argument: an `InvalidClassException` has a clear cause, whereas a forgotten ID produces a silent and indefinite failure. His moral is that one must not wait to be able to deserialize between versions. It is an engineering position, not a rule of the book — and it is flagged as such.
 
-#### La factory (p. 273-275)
+#### The factory (p. 273-275)
 
-`MINIMUM_YEAR_SUPPORTED` et `MAXIMUM_YEAR_SUPPORTED` posent un dilemme : ils décrivent l'implémentation, donc n'ont rien à faire dans une classe abstraite ; mais `RelativeDayOfWeekRule` en a besoin pour valider un millésime, sans recevoir d'instance de `DayDate`. Martin suit la chaîne : `getDate` crée l'instance via `getPreviousDayOfWeek`/`getNearestDayOfWeek`/`getFollowingDayOfWeek`, qui appellent `addDays`, qui appelle `createInstance`, qui instancie `SpreadsheetDate` [G7].
+`MINIMUM_YEAR_SUPPORTED` and `MAXIMUM_YEAR_SUPPORTED` pose a dilemma: they describe the implementation, so they have nothing to do in an abstract class; but `RelativeDayOfWeekRule` needs them to validate a year, without receiving a `DayDate` instance. Martin follows the chain: `getDate` creates the instance via `getPreviousDayOfWeek`/`getNearestDayOfWeek`/`getFollowingDayOfWeek`, which call `addDays`, which calls `createInstance`, which instantiates `SpreadsheetDate` [G7].
 
-Diagnostic : une classe de base ne doit pas connaître ses dérivés. Solution : `DayDateFactory`, classe abstraite à méthodes `protected abstract _makeDate(...)` et `_getMinimumYear`/`_getMaximumYear`, avec des méthodes statiques publiques qui délèguent à une instance unique, remplaçable par `setInstance`. `SpreadsheetDateFactory` l'implémente et porte les deux constantes. Martin décrit lui-même le montage comme une combinaison de SINGLETON, DECORATOR et ABSTRACT FACTORY (p. 274) — le vocabulaire de patterns arrive *après* le besoin, comme conséquence.
+Diagnosis: a base class must not know its derivatives. Solution: `DayDateFactory`, abstract class with `protected abstract _makeDate(...)` and `_getMinimumYear`/`_getMaximumYear` methods, with public static methods that delegate to a single instance, replaceable via `setInstance`. `SpreadsheetDateFactory` implements it and carries the two constants. Martin himself describes the setup as a combination of SINGLETON, DECORATOR and ABSTRACT FACTORY (p. 274) — the patterns vocabulary arrives *after* the need, as a consequence.
 
-#### Constantes, tables, enums (p. 275-277)
+#### Constants, tables, enums (p. 275-277)
 
-| Cible | Problème | Geste | Page |
+| Target | Problem | Gesture | Page |
 |---|---|---|---|
-| Constantes de jour | Entiers bruts | Enum `Day` [J3] | 275 |
-| `LAST_DAY_OF_MONTH` | Commentaire redondant [C3] ; table publique alors qu'une fonction donne la même donnée [G8] | Supprimer le commentaire, rendre privé | 275 |
-| `AGGREGATE_DAYS_TO_END_OF_MONTH` | Inutilisée [G9] | Supprimer | 275 |
-| `LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_MONTH` | Idem | Supprimer | 275 |
-| `AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH` | Utilisée seulement par `SpreadsheetDate` | Descendre, par cohésion et proximité [G10][G11] | 275 |
-| Constantes de semaine dans le mois | Entiers | Enum `WeekInMonth` : `FIRST(1)` … `LAST(0)` | 275 |
-| `INCLUDE_NONE`/`FIRST`/`SECOND`/`BOTH` | Nomenclature obscure | Enum `DateInterval` : `CLOSED`, `CLOSED_LEFT`, `CLOSED_RIGHT`, `OPEN` [N3] | 276 |
-| Constantes de recherche de jour | Entiers | Enum `WeekdayRange` : `LAST`, `NEXT`, `NEAREST` | 276 |
-| Champ `description` | Inutilisé [G9] | Supprimer avec accesseur et mutateur | 276 |
-| Constructeur par défaut | Dégénéré [G12] | Supprimer, le compilateur le génère | 276 |
-| `isValidWeekdayCode` | Rendu inutile par l'enum | Supprimer | 276 |
-| Javadoc de `stringToWeekdayCode` | N'ajoute rien et devient faux [C2][C3] | Supprimer | 276 |
-| `final` partout | Bruit [G12] | Supprimer, contre la recommandation de Simmons | 276 |
+| Day constants | Raw integers | `Day` enum [J3] | 275 |
+| `LAST_DAY_OF_MONTH` | Redundant comment [C3]; public table whereas a function gives the same data [G8] | Remove the comment, make private | 275 |
+| `AGGREGATE_DAYS_TO_END_OF_MONTH` | Unused [G9] | Remove | 275 |
+| `LEAP_YEAR_AGGREGATE_DAYS_TO_END_OF_MONTH` | Same | Remove | 275 |
+| `AGGREGATE_DAYS_TO_END_OF_PRECEDING_MONTH` | Used only by `SpreadsheetDate` | Move down, by cohesion and proximity [G10][G11] | 275 |
+| Week-in-month constants | Integers | `WeekInMonth` enum: `FIRST(1)` … `LAST(0)` | 275 |
+| `INCLUDE_NONE`/`FIRST`/`SECOND`/`BOTH` | Obscure nomenclature | `DateInterval` enum: `CLOSED`, `CLOSED_LEFT`, `CLOSED_RIGHT`, `OPEN` [N3] | 276 |
+| Day search constants | Integers | `WeekdayRange` enum: `LAST`, `NEXT`, `NEAREST` | 276 |
+| `description` field | Unused [G9] | Remove with accessor and mutator | 276 |
+| Default constructor | Degenerate [G12] | Remove, the compiler generates it | 276 |
+| `isValidWeekdayCode` | Made useless by the enum | Remove | 276 |
+| Javadoc of `stringToWeekdayCode` | Adds nothing and becomes false [C2][C3] | Remove | 276 |
+| `final` everywhere | Noise [G12] | Remove, against Simmons's recommendation | 276 |
 
-Sur les enums, l'argument de Martin n'est pas esthétique mais **opérationnel** : les valeurs ne sont plus des entiers, donc le renommage et le changement de type sont sûrs, sans chasse aux `-1` et aux `2` résiduels. C'est exactement le même argument que dans *Clean Code* ch. 3 sur les magic numbers, mais appliqué à l'outillage IDE.
+On enums, Martin's argument is not aesthetic but **operational**: the values are no longer integers, so renaming and type changing are safe, without hunting for residual `-1`s and `2`s. It is exactly the same argument as in *Clean Code* ch. 3 on magic numbers, but applied to IDE tooling.
 
-Sur `final`, la position est explicitement minoritaire : Simmons recommande d'en répandre partout, Martin juge que le keyword ajoute peu et encombre, et que les tests attrapent déjà les erreurs visées. Désaccord documenté, pas règle générale.
+On `final`, the position is explicitly minority: Simmons recommends spreading it everywhere, Martin judges that the keyword adds little and clutters, and that the tests already catch the targeted errors. Documented disagreement, not a general rule.
 
-#### Déplacer le comportement vers les enums (p. 276-279)
+#### Moving behavior to enums (p. 276-279)
 
-`stringToWeekdayCode` devient `Day.parse(String)`, avec `trim()`, `equalsIgnoreCase` sur les noms courts et longs. Comme l'enum grossit, il sort dans son propre fichier : le concept de `Day` ne dépend pas de `DayDate` [G13]. `weekdayCodeToString` devient `Day.toString()`.
+`stringToWeekdayCode` becomes `Day.parse(String)`, with `trim()`, `equalsIgnoreCase` on short and long names. As the enum grows, it moves out into its own file: the concept of `Day` does not depend on `DayDate` [G13]. `weekdayCodeToString` becomes `Day.toString()`.
 
-Même trajectoire pour les mois : `getMonths` (deux méthodes dont une seule sert) est fusionnée et renommée `getMonthNames`, réduite à `dateFormatSymbols.getMonths()`. `isValidMonthCode` disparaît avec l'enum. `monthCodeToQuarter` sent la FEATURE ENVY [G14] et devient `Month.quarter()` : `1 + (index - 1) / 3`. `monthCodeToString` et son jumeau à drapeau deviennent `toString()` et `toShortString()` — Martin rappelle qu'un booléen qui ne choisit que le format de sortie est un mauvais argument [G15]. `stringToMonthCode` devient `Month.parse`, avec un `matches` privé et un fallback numérique.
+Same trajectory for months: `getMonths` (two methods of which only one serves) is merged and renamed `getMonthNames`, reduced to `dateFormatSymbols.getMonths()`. `isValidMonthCode` disappears with the enum. `monthCodeToQuarter` smells of FEATURE ENVY [G14] and becomes `Month.quarter()`: `1 + (index - 1) / 3`. `monthCodeToString` and its flag twin become `toString()` and `toShortString()` — Martin recalls that a boolean that chooses only the output format is a bad argument [G15]. `stringToMonthCode` becomes `Month.parse`, with a private `matches` and a numeric fallback.
 
-`isLeapYear` est réécrit pour l'expressivité [G16] : trois booléens nommés (`fourth`, `hundredth`, `fourHundredth`) et une expression `fourth && (!hundredth || fourHundredth)`. `leapYearCount` descend dans `SpreadsheetDate` [G6]. `lastDayOfMonth` s'appuie sur `Month.lastDay()` et `isLeapYear`, la table `LAST_DAY_OF_MONTH` ayant migré dans l'enum [G17].
+`isLeapYear` is rewritten for expressiveness [G16]: three named booleans (`fourth`, `hundredth`, `fourHundredth`) and an expression `fourth && (!hundredth || fourHundredth)`. `leapYearCount` moves down into `SpreadsheetDate` [G6]. `lastDayOfMonth` relies on `Month.lastDay()` and `isLeapYear`, the `LAST_DAY_OF_MONTH` table having migrated into the enum [G17].
 
-#### Arithmétique de dates et nommage (p. 279-281)
+#### Date arithmetic and naming (p. 279-281)
 
-`addDays` devient une méthode d'instance [G18] et `toSerial` est renommé `toOrdinal` :
+`addDays` becomes an instance method [G18] and `toSerial` is renamed `toOrdinal`:
 
 ```java
 public DayDate addDays(int days) {
@@ -357,101 +357,101 @@ public DayDate addDays(int days) {
 }
 ```
 
-`addMonths` introduit des variables temporaires explicatives [G19] et renomme `getYYY` en `getYear`. `addYears` devient `plusYears`.
+`addMonths` introduces explanatory temporary variables [G19] and renames `getYYY` to `getYear`. `addYears` becomes `plusYears`.
 
-Puis vient le moment de nommage le plus intéressant du chapitre. Martin s'interroge : `date.addDays(5)` laisse croire que l'objet est modifié, alors qu'un nouveau `DayDate` est retourné. Le code trompeur est cité :
+Then comes the most interesting naming moment of the chapter. Martin asks himself: `date.addDays(5)` suggests that the object is modified, whereas a new `DayDate` is returned. The misleading code is quoted:
 
 ```java
 DayDate date = DateFactory.makeDate(5, Month.DECEMBER, 1952);
 date.addDays(7); // bump date by one week.
 ```
 
-D'où `plusDays`, `plusMonths` et `plusYears` [N4][G20], parce que `DayDate date = oldDate.plusDays(5);` rend l'immuabilité lisible. Noter la méthode : le nom n'est pas choisi pour décrire l'implémentation, mais pour empêcher une **lecture fausse** au point d'appel.
+Hence `plusDays`, `plusMonths` and `plusYears` [N4][G20], because `DayDate date = oldDate.plusDays(5);` makes immutability readable. Note the method: the name is not chosen to describe the implementation, but to prevent a **false reading** at the call site.
 
-`getPreviousDayOfWeek`, `getFollowingDayOfWeek` et `getNearestDayOfWeek` sont réécrits avec un offset calculé, des temporaires explicatives [G19], en méthodes d'instance [G18], et sans la duplication d'instance [G5]. `getEndOfCurrentMonth`, qui « envie » sa propre classe en prenant un `DayDate` en argument [G14], devient `getEndOfMonth()`.
+`getPreviousDayOfWeek`, `getFollowingDayOfWeek` and `getNearestDayOfWeek` are rewritten with a calculated offset, explanatory temporaries [G19], as instance methods [G18], and without the instance duplication [G5]. `getEndOfCurrentMonth`, which "envies" its own class by taking a `DayDate` as argument [G14], becomes `getEndOfMonth()`.
 
-#### L'épisode « trop malin » (p. 281)
+#### The "too clever" episode (p. 281)
 
-C'est l'aveu le plus utile du chapitre. `weekInMonthToString` est déplacé dans `WeekInMonth`, renommé `toString`, converti en méthode d'instance — tests verts à chaque étape. Puis Martin supprime la méthode : cinq assertions échouent, il les réécrit avec les noms d'énumérateurs, tout passe. La chaîne est élégante et pédagogique : les enums implémentent déjà `toString`, donc les appelants étaient déjà servis.
+This is the most useful admission of the chapter. `weekInMonthToString` is moved into `WeekInMonth`, renamed `toString`, converted to an instance method — tests green at each step. Then Martin removes the method: five assertions fail, he rewrites them with the enumerator names, everything passes. The chain is elegant and educational: enums already implement `toString`, so callers were already served.
 
-Puis la chute : les seuls utilisateurs de la fonction étaient les tests qu'il venait de modifier. Il supprime les tests. Même diagnostic pour `relativeToString`, et il cite l'adage :
+Then the fall: the only users of the function were the tests he had just modified. He removes the tests. Same diagnosis for `relativeToString`, and he quotes the adage:
 
-> « Fool me once, shame on you. Fool me twice, shame on me! » (p. 281)
+> "Fool me once, shame on you. Fool me twice, shame on me!" (p. 281)
 
-Deux lectures possibles, et le texte ne tranche pas : soit c'est une leçon sur les tests qui deviennent du code mort déguisé en contrat, soit c'est une rationalisation d'une suppression de tests. Martin présente l'épisode comme une leçon d'humilité — le refactoring « élégant » peut porter sur du vide.
+Two possible readings, and the text does not decide: either it is a lesson on tests that become dead code disguised as a contract, or it is a rationalization of a removal of tests. Martin presents the episode as a lesson in humility — the "elegant" refactoring can bear on emptiness.
 
-#### Fin de classe, dépendances logiques, intervalles (p. 282-283)
+#### End of class, logical dependencies, intervals (p. 282-283)
 
-`toSerial` devient `getOrdinalDay` (troisième nom en trois passages). `toDate` est remontée dans `DayDate` car son implémentation ne dépend de rien de spécifique [G6]. `getDayOfWeek` résiste : elle n'a pas de dépendance *physique* à l'implémentation, mais une dépendance *logique* à l'origine des ordinaux (le jour de la semaine du jour 0) [G22]. Solution : une méthode abstraite `getDayOfWeekForOrdinalZero()` implémentée dans `SpreadsheetDate` pour renvoyer `Day.SATURDAY`, et un calcul générique dans la classe de base — si quelque chose dépend logiquement de l'implémentation, quelque chose doit en dépendre physiquement.
+`toSerial` becomes `getOrdinalDay` (third name in three passes). `toDate` is moved up into `DayDate` because its implementation depends on nothing specific [G6]. `getDayOfWeek` resists: it has no *physical* dependency on the implementation, but a *logical* dependency on the origin of ordinals (the weekday of day 0) [G22]. Solution: an abstract method `getDayOfWeekForOrdinalZero()` implemented in `SpreadsheetDate` to return `Day.SATURDAY`, and a generic calculation in the base class — if something depends logically on the implementation, something must depend physically on it.
 
-`compare` est remontée, renommée `daysSince` (elle renvoie une différence de jours, pas un ordre), et **dotée de tests qui n'existaient pas**. Six méthodes abstraites remontent. `isInRange` remplace son `switch` [G23] par un polymorphisme porté par `DateInterval`, chaque constante implémentant `isIn(int d, int left, int right)`, et la méthode se réduit à `interval.isIn(...)` après normalisation des bornes par `min`/`max`.
+`compare` is moved up, renamed `daysSince` (it returns a day difference, not an order), and **given tests that did not exist**. Six abstract methods move up. `isInRange` replaces its `switch` [G23] with polymorphism carried by `DateInterval`, each constant implementing `isIn(int d, int left, int right)`, and the method reduces to `interval.isIn(...)` after normalizing bounds with `min`/`max`.
 
-#### Passe finale (p. 283-284)
+#### Final pass (p. 283-284)
 
-Dernier balayage : commentaire d'ouverture obsolète raccourci [C2], enums sortis dans leurs fichiers [G12], `dateFormatSymbols` et trois méthodes statiques (`getMonthNames`, `isLeapYear`, `lastDayOfMonth`) déplacés dans un nouveau `DateUtil` [G6], méthodes abstraites remontées en tête [G24], `Month.make` renommé `fromInt` avec un `toInt()` et un champ `index` privé [N1], duplication entre `plusYears` et `plusMonths` extraite en `correctLastDayOfMonth`, magic number `1` remplacé par `Month.JANUARY.toInt()` ou `Day.SUNDAY.toInt()` [G25].
+Last sweep: obsolete opening comment shortened [C2], enums moved out into their files [G12], `dateFormatSymbols` and three static methods (`getMonthNames`, `isLeapYear`, `lastDayOfMonth`) moved into a new `DateUtil` [G6], abstract methods moved up to the top [G24], `Month.make` renamed `fromInt` with a `toInt()` and a private `index` field [N1], duplication between `plusYears` and `plusMonths` extracted into `correctLastDayOfMonth`, magic number `1` replaced by `Month.JANUARY.toInt()` or `Day.SUNDAY.toInt()` [G25].
 
-Le résultat le plus contre-intuitif : **la couverture baisse à 84,9 %** (45 statements sur 53), contre 92 % au départ de sa propre suite. Explication de Martin : la classe a tellement rétréci que les quelques lignes non couvertes pèsent davantage, et ces lignes sont triviales. C'est un rappel méthodologique : la couverture est un ratio, pas une mesure absolue de qualité ; elle ne se compare pas avant/après une réduction de surface.
+The most counter-intuitive result: **coverage drops to 84.9%** (45 statements out of 53), against 92% at the start of his own suite. Martin's explanation: the class has shrunk so much that the few uncovered lines weigh more, and these lines are trivial. It is a methodological reminder: coverage is a ratio, not an absolute measure of quality; it is not compared before/after a reduction in surface.
 
-### 16.4 Bilan du chapitre 16
+### 16.4 Assessment of chapter 16
 
-Gains : bugs corrigés, couverture accrue, classe réduite, API cohérente (enums, factory, noms). Coûts et angles morts :
+Gains: bugs fixed, coverage increased, class reduced, coherent API (enums, factory, names). Costs and blind spots:
 
-- L'API publique est cassée : `Month` remplace `int`, `addDays` devient `plusDays`, `createInstance` devient `makeDate`, `toSerial` devient `getOrdinalDay`. Martin chiffre une seule fois : une heure pour l'enum `Month` (p. 272). Aucune analyse des utilisateurs externes de JCommon.
-- Les décisions de nommage sont personnelles et revendiquées comme telles : `DayDate` est présenté comme le meilleur compromis, `WeekdayRange` comme un pis-aller (choisir un nom y est jugé malaisé), et il concède que le lecteur peut ne pas être d'accord.
-- Trois noms successifs pour la même méthode (`toSerial` → `toOrdinal` → `getOrdinalDay`) : le chapitre montre le tâtonnement, pas une trajectoire maîtrisée.
-- La suppression de tests (épisode `weekInMonthToString`) est justifiée a posteriori, pas méthodiquement.
-- La couverture baisse et Martin l'explique, mais ne fournit pas de métrique de remplacement.
-- Le chapitre renvoie à des listings d'annexe absents : on ne juge que sur des fragments.
+- The public API is broken: `Month` replaces `int`, `addDays` becomes `plusDays`, `createInstance` becomes `makeDate`, `toSerial` becomes `getOrdinalDay`. Martin gives a figure only once: one hour for the `Month` enum (p. 272). No analysis of external users of JCommon.
+- Naming decisions are personal and claimed as such: `DayDate` is presented as the best compromise, `WeekdayRange` as a stopgap (choosing a name there is judged awkward), and he concedes that the reader may disagree.
+- Three successive names for the same method (`toSerial` → `toOrdinal` → `getOrdinalDay`): the chapter shows groping, not a controlled trajectory.
+- The removal of tests (`weekInMonthToString` episode) is justified a posteriori, not methodically.
+- Coverage drops and Martin explains it, but provides no replacement metric.
+- The chapter refers to appendix listings that are absent: one judges only on fragments.
 
-La conclusion reprend le Boy Scout Rule et ajoute une remarque de modestie : le prochain lecteur saura probablement nettoyer davantage. C'est cohérent avec le chapitre 15 — le refactoring n'a pas de point final, seulement des points d'arrêt.
-
----
-
-## Ce que les chapitres ne disent pas
-
-**Aucune économie du refactoring.** À part une heure (p. 272) et « a little time » (p. 283), aucune durée, aucun coût, aucun bénéfice chiffré. Les trente étapes de la séparation d'`ArgsException` et les dix étapes de la conversion en itérateur sont annoncées, jamais mesurées.
-
-**Le critère d'arrêt n'est jamais défini.** Chaque chapitre s'arrête parce que Martin décide de s'arrêter : il laisse les dernières transformations au lecteur (p. 250), ne veut pas infliger le reste des changements (p. 263), parie que le prochain lecteur fera mieux. Aucun seuil, aucune définition de « assez propre ».
-
-**Les tests sont invisibles ou résumés.** Le chapitre 14 publie ses tests à la fin, pas au fil des étapes ; le chapitre 15 affirme 100 % de couverture sans montrer de rapport ; le chapitre 16 renvoie à des listings d'annexe. Le lecteur ne peut donc pas vérifier la claim centrale — « les tests restaient verts » —, il doit la croire.
-
-**Le versioning et l'intégration continue sont absents.** On ne voit ni branche, ni commit, ni revue, ni build. Or les trois études reposent sur la possibilité de revenir en arrière à tout instant.
-
-**Les coûts de compatibilité sont sous-estimés.** Le chapitre 16 modifie une API de bibliothèque open source ; le seul coût mentionné est le temps de Martin. La question des utilisateurs, des dépréciations et des versions n'est pas traitée.
-
-**La performance et la concurrence n'existent pas.** Aucun profil, aucune mesure. `ComparisonCompactor` gagne un `StringBuilder` par appel, et `SerialDate` une factory statique mutable (`setInstance`) : ni l'un ni l'autre n'est discuté.
-
-**Le goût tient lieu de preuve.** Les meilleurs arguments du livre sont opérationnels (un nouveau type coûte N points d'insertion ; un enum rend le renommage sûr ; une factory supprime une dépendance inverse), mais beaucoup de décisions sont justifiées par « je n'aime pas » ou « cela me dérange ». Martin l'assume parfois, l'oublie ailleurs.
-
-**Les échecs sont édulcorés.** Le seul vrai échec raconté est l'épisode « trop malin » du chapitre 16, et il est immédiatement converti en leçon. On ne voit aucune refactorisation abandonnée, aucun test supprimé à tort, aucun bug introduit et découvert en production.
-
-**La tension Boy Scout / réécriture n'est pas résolue.** Le Boy Scout Rule suppose un nettoyage local et peu risqué ; le chapitre 16 est une réécriture invasive de plusieurs heures sur une API publique. Martin emploie la même maxime pour les deux, sans distinguer les régimes.
+The conclusion takes up the Boy Scout Rule and adds a remark of modesty: the next reader will probably know how to clean further. It is consistent with chapter 15 — refactoring has no endpoint, only stopping points.
 
 ---
 
-## Lecture d'agent
+## What the chapters do not say
 
-### La méthode, réduite à un protocole
+**No economics of refactoring.** Apart from one hour (p. 272) and "a little time" (p. 283), no duration, no cost, no quantified benefit. The thirty steps of separating `ArgsException` and the ten steps of converting to an iterator are announced, never measured.
 
-1. **Mesurer avant de toucher.** Couverture, tests existants, zones mortes. Si la couverture est faible, écrire d'abord des tests — y compris des tests commentés qui décrivent le comportement souhaité (ch. 16).
-2. **Nommer l'axe de variation.** Chercher ce qu'un nouveau cas d'espèce obligerait à modifier. Trois points d'insertion dispersés = un seam (ch. 14). C'est le meilleur déclencheur d'abstraction du livre, parce qu'il est vérifiable.
-3. **Introduire l'abstraction à vide.** Ajouter la classe, l'interface ou l'enum sans changer aucun comportement (Listing 14-11, p. 213). Le premier pas doit être inerte.
-4. **Migrer un appelant à la fois.** Un type, une méthode, une `Map`. Après chaque pas, le système doit tourner — pas seulement compiler.
-5. **Accepter l'intermédiaire laid.** Ajouter du code pour pouvoir en retirer (l'itérateur passé à `setBooleanArg`), dupliquer temporairement, laisser deux structures coexister. Le chapitre 14 montre un état intermédiaire que Martin juge lui-même « disappointing » (p. 231).
-6. **Supprimer seulement après le dernier appelant.** Les trois `Map` meurent une par une, pas en bloc. La suppression est la récompense, pas le point de départ.
-7. **Renommer en dernier.** Le chapitre 16 renomme trois fois la même méthode ; le chapitre 15 renomme `compact` quand la structure est stable. Renommer trop tôt fige une compréhension provisoire.
-8. **S'arrêter explicitement.** Dire où l'on s'arrête et pourquoi. Un refactoring sans point d'arrêt nommé devient une réécriture.
+**The stopping criterion is never defined.** Each chapter stops because Martin decides to stop: he leaves the last transformations to the reader (p. 250), does not want to inflict the rest of the changes (p. 263), bets that the next reader will do better. No threshold, no definition of "clean enough".
 
-### Ce qu'un agent doit retenir, et ce qu'il doit craindre
+**Tests are invisible or summarized.** Chapter 14 publishes its tests at the end, not along the steps; chapter 15 claims 100% coverage without showing a report; chapter 16 refers to appendix listings. The reader therefore cannot verify the central claim — "the tests stayed green" — they must believe it.
 
-**Retenir.** L'ordre des opérations compte : mesurer, isoler, déplacer, supprimer, renommer. Les trois chapitres suivent cet ordre et échouent chaque fois qu'ils l'inversent — l'épisode `weekInMonthToString` est un renommage réussi suivi d'une suppression de tests, et la leçon est que l'élégance n'est pas une preuve d'utilité.
+**Versioning and continuous integration are absent.** One sees neither branch, nor commit, nor review, nor build. Yet the three studies rest on the ability to go back at any moment.
 
-**Craindre.** Un agent qui refactorise a trois défauts naturels que ces chapitres corrigent explicitement :
+**Compatibility costs are underestimated.** Chapter 16 modifies an open-source library API; the only cost mentioned is Martin's time. The question of users, deprecations and versions is not addressed.
 
-- **le big bang** : réécrire la classe entière en une passe, puis constater que les tests ne passent plus et chercher la cause. Martin répond que les changements massifs ruinent un programme (p. 212) et impose des pas dont chacun laisse le système vert.
-- **la confiance dans une seule suite** : le bug de cast du chapitre 14 n'est révélé que par FitNesse. Un agent qui ne lance que les tests unitaires reproduira exactement cette cécité.
-- **le code mort conservé** : garder l'ancienne et la nouvelle voie « au cas où ». Les chapitres 14 et 16 suppriment agressivement (`AGGREGATE_DAYS_TO_END_OF_MONTH`, `description`, `isValidMonthCode`, `isValidWeekdayCode`, `final`, `serialVersionUID`), et c'est là que le code maigrit.
+**Performance and concurrency do not exist.** No profile, no measurement. `ComparisonCompactor` gains a `StringBuilder` per call, and `SerialDate` a mutable static factory (`setInstance`): neither is discussed.
 
-**Limites de transposition.** Ces études sont du Java d'avant les génériques, sur des modules de quelques centaines de lignes, écrits par un auteur qui connaît son code par cœur et qui dispose d'un IDE à refactorings automatiques et de deux suites de tests. Rien n'est dit sur les bases de code de plusieurs millions de lignes, les équipes distribuées, les dépendances binaires, ni sur le cas où les tests n'existent pas et où le comportement observé est la seule spécification. Le chapitre 16 s'en approche — c'est le plus transposable des trois — mais il commence par écrire une suite, ce qui est précisément le geste que la plupart des projets legacy ne peuvent pas se permettre d'un coup.
+**Taste takes the place of proof.** The book's best arguments are operational (a new type costs N insertion points; an enum makes renaming safe; a factory removes a reverse dependency), but many decisions are justified by "I don't like" or "it bothers me". Martin sometimes accepts this, forgets it elsewhere.
 
-**Usage documentaire.** Ce fichier décrit ce que Martin fait et dit aux pages 193-284. Les listings du chapitre 14 sont partiellement illisibles (accolades déplacées) et celui du chapitre 16 est absent (annexe B) : toute reconstruction de code à partir de ce digest serait une invention. Les renvois `[C1]`, `[G23]`, `[N5]`, `[T5]`, `[F4]`, `[J3]` sont les étiquettes de smells et d'heuristiques du livre, rappelées en marge par l'auteur ; elles indiquent le principe invoqué, pas une référence externe.
+**Failures are sugar-coated.** The only real failure told is the "too clever" episode of chapter 16, and it is immediately converted into a lesson. One sees no abandoned refactoring, no test wrongly deleted, no bug introduced and discovered in production.
+
+**The Boy Scout / rewrite tension is not resolved.** The Boy Scout Rule assumes local and low-risk cleanup; chapter 16 is an invasive rewrite of several hours on a public API. Martin uses the same maxim for both, without distinguishing the regimes.
+
+---
+
+## Agent reading
+
+### The method, reduced to a protocol
+
+1. **Measure before touching.** Coverage, existing tests, dead zones. If coverage is low, write tests first — including commented-out tests that describe the desired behavior (ch. 16).
+2. **Name the axis of variation.** Look for what a new special case would force to modify. Three scattered insertion points = a seam (ch. 14). It is the best abstraction trigger in the book, because it is verifiable.
+3. **Introduce the abstraction empty.** Add the class, interface or enum without changing any behavior (Listing 14-11, p. 213). The first step must be inert.
+4. **Migrate one caller at a time.** One type, one method, one `Map`. After each step, the system must run — not only compile.
+5. **Accept the ugly intermediate.** Add code in order to be able to remove it (the iterator passed to `setBooleanArg`), duplicate temporarily, let two structures coexist. Chapter 14 shows an intermediate state that Martin himself judges "disappointing" (p. 231).
+6. **Remove only after the last caller.** The three `Map`s die one by one, not as a block. Removal is the reward, not the starting point.
+7. **Rename last.** Chapter 16 renames the same method three times; chapter 15 renames `compact` when the structure is stable. Renaming too early freezes a provisional understanding.
+8. **Stop explicitly.** Say where one stops and why. A refactoring without a named stopping point becomes a rewrite.
+
+### What an agent must remember, and what it must fear
+
+**Remember.** The order of operations counts: measure, isolate, move, remove, rename. The three chapters follow this order and fail each time they invert it — the `weekInMonthToString` episode is a successful renaming followed by a removal of tests, and the lesson is that elegance is not proof of utility.
+
+**Fear.** An agent that refactors has three natural defects that these chapters explicitly correct:
+
+- **the big bang**: rewrite the whole class in one pass, then find that the tests no longer pass and look for the cause. Martin replies that massive changes ruin a program (p. 212) and imposes steps each leaving the system green.
+- **trust in a single suite**: the cast bug of chapter 14 is revealed only by FitNesse. An agent that runs only the unit tests will reproduce exactly this blindness.
+- **dead code kept**: keep the old and new path "just in case". Chapters 14 and 16 remove aggressively (`AGGREGATE_DAYS_TO_END_OF_MONTH`, `description`, `isValidMonthCode`, `isValidWeekdayCode`, `final`, `serialVersionUID`), and that is where the code shrinks.
+
+**Limits of transposition.** These studies are pre-generics Java, on modules of a few hundred lines, written by an author who knows his code by heart and has an IDE with automatic refactorings and two test suites. Nothing is said on codebases of several million lines, distributed teams, binary dependencies, nor on the case where tests do not exist and observed behavior is the only specification. Chapter 16 comes close — it is the most transposable of the three — but it starts by writing a suite, which is precisely the gesture that most legacy projects cannot afford in one go.
+
+**Documentary use.** This file describes what Martin does and says on pages 193-284. The listings of chapter 14 are partially unreadable (shifted braces) and that of chapter 16 is absent (appendix B): any code reconstruction from this digest would be an invention. The references `[C1]`, `[G23]`, `[N5]`, `[T5]`, `[F4]`, `[J3]` are the book's smell and heuristic labels, recalled in the margin by the author; they indicate the principle invoked, not an external reference.

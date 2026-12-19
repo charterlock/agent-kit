@@ -1,319 +1,319 @@
-# Chapitres 7 à 11 — SOLID (p. 75-104)
+# Chapters 7 to 11 — SOLID (p. 75-104)
 
-Les cinq principes sont exposés dans l'ordre SRP, OCP, LSP, ISP, DIP. Chacun répond à la même question à un niveau différent : **quelles dépendances le code doit-il porter, et lesquelles doit-il refuser ?** Martin ne les présente pas comme cinq recettes indépendantes ; il les fait dialoguer, et c'est souvent ce dialogue qui manque aux versions mnémoniques.
+The five principles are presented in the order SRP, OCP, LSP, ISP, DIP. Each answers the same question at a different level: **which dependencies must the code carry, and which must it refuse?** Martin does not present them as five independent recipes; he makes them dialogue, and this dialogue is often what mnemonic versions lack.
 
-| Principe | Définition reçue | Ce que ces pages ajoutent | Page |
+| Principle | Received definition | What these pages add | Page |
 |---|---|---|---|
-| SRP | une classe n'a qu'une raison de changer | « raison » = **acteur** ; le symptôme est la duplication accidentelle et les merges | 75-81 |
-| OCP | ouvert à l'extension, fermé à la modification | le principe vise aussi les **composants** ; l'idéal est zéro ligne existante changée | 82-88 |
-| LSP | un sous-type remplace son type | la substituabilité s'applique aux interfaces et aux services ; une violation **pollue l'architecture** | 89-94 |
-| ISP | ne pas dépendre de ce qu'on n'utilise pas | le critère est le **besoin du client** ; le vrai problème est le bagage transporté | 95-98 |
-| DIP | dépendre d'abstractions | la cible est la concrétion **volatile** ; les violations se concentrent dans `main` | 99-103 |
+| SRP | a class has only one reason to change | "reason" = **actor**; the symptom is accidental duplication and merges | 75-81 |
+| OCP | open to extension, closed to modification | the principle also targets **components**; the ideal is zero existing lines changed | 82-88 |
+| LSP | a subtype replaces its type | substitutability applies to interfaces and services; a violation **pollutes the architecture** | 89-94 |
+| ISP | do not depend on what you do not use | the criterion is the **client's need**; the real problem is carried baggage | 95-98 |
+| DIP | depend on abstractions | the target is the **volatile** concretion; violations concentrate in `main` | 99-103 |
 
-Trois déplacements structurent le chapitre. Le SRP est reformulé pour devenir vérifiable (« acteur », pas « chose »). L'OCP est déplacé du niveau classe au niveau composant, où il devient une hiérarchie de protection. Le DIP est présenté comme la matrice de la future **Dependency Rule** (p. 103) : la ligne courbe de la figure 11.1 deviendra la frontière architecturale des chapitres suivants.
+Three shifts structure the chapter. SRP is reformulated to become verifiable ("actor", not "thing"). OCP is moved from the class level to the component level, where it becomes a protection hierarchy. DIP is presented as the matrix of the future **Dependency Rule** (p. 103): the curved line of figure 11.1 will become the architectural boundary of the following chapters.
 
-Les principes se composent explicitement : l'OCP s'obtient par **SRP + DIP** (p. 83), le SRP reparaît au niveau des composants comme CCP et au niveau architectural comme *Axis of Change* (p. 81), l'ISP est la version classe du CRP (p. 98). Lire un principe seul est donc déjà une erreur de lecture.
+The principles compose explicitly: OCP is obtained by **SRP + DIP** (p. 83), SRP reappears at the component level as CCP and at the architectural level as *Axis of Change* (p. 81), ISP is the class-level version of CRP (p. 98). Reading a single principle is therefore already a reading error.
 
-> Note d'extraction : les figures 7.1 à 11.1 sont des images absentes du fichier texte. Les descriptions ci-dessous s'appuient uniquement sur la prose, qui les commente. Deux coquilles sont corrigées silencieusement : p. 83 « undo modification » (lire *undue*) et p. 85 « FinancialGateway » (lire *FinancialDataGateway*).
+> Extraction note: figures 7.1 to 11.1 are images absent from the text file. The descriptions below rely solely on the prose that comments on them. Two typos are silently corrected: p. 83 "undo modification" (read *undue*) and p. 85 "FinancialGateway" (read *FinancialDataGateway*).
 
 ---
 
-## 1. SRP — une seule raison de changer, c'est-à-dire un seul acteur
+## 1. SRP — a single reason to change, that is, a single actor
 
-**Le nom est mauvais, et le chapitre commence par le dire.** « Single Responsibility Principle » laisse croire qu'un module doit « do just one thing » (p. 75). Martin reconnaît qu'un tel principe existe — pour les **fonctions**, au niveau le plus bas, quand on découpe une grande fonction en fonctions plus petites — mais affirme que ce n'est **pas** le SRP (p. 75).
+**The name is bad, and the chapter starts by saying so.** "Single Responsibility Principle" suggests that a module must "do just one thing" (p. 75). Martin acknowledges that such a principle exists — for **functions**, at the lowest level, when splitting a large function into smaller ones — but asserts that this is **not** SRP (p. 75).
 
-### Les trois formulations successives
+### The three successive formulations
 
-| Formulation | Énoncé | Ce qu'elle laisse passer | Page |
+| Formulation | Statement | What it lets through | Page |
 |---|---|---|---|
-| Historique | « A module should have one, and only one, reason to change. » | « raison » reste vague : personne ne sait qui la définit | 76 |
-| Utilisateur | « A module should be responsible to one, and only one, user or stakeholder. » | plusieurs utilisateurs peuvent vouloir le **même** changement | 76 |
-| Acteur | « A module should be responsible to one, and only one, actor. » | version retenue par le livre | 76 |
+| Historical | "A module should have one, and only one, reason to change." | "reason" remains vague: nobody knows who defines it | 76 |
+| User | "A module should be responsible to one, and only one, user or stakeholder." | several users may want the **same** change | 76 |
+| Actor | "A module should be responsible to one, and only one, actor." | the version retained by the book | 76 |
 
-**Acteur** : « one or more people who require that change » (p. 76). Ce n'est donc pas une personne physique, ni un service, ni un rôle technique : c'est le **groupe qui demande la même évolution**. Un module qui répond à deux groupes répond à deux acteurs, même si ces groupes travaillent dans le même service.
+**Actor**: "one or more people who require that change" (p. 76). It is therefore not a physical person, nor a service, nor a technical role: it is the **group that requests the same evolution**. A module that answers two groups answers two actors, even if those groups work in the same department.
 
-**Module** : le plus souvent un fichier source ; dans les langages qui n'en ont pas, « a cohesive set of functions and data structures » (p. 76). La cohésion n'est pas un supplément d'élégance : « Cohesion is the force that binds together the code responsible to a single actor » (p. 76). Autrement dit, la cohésion est la **conséquence** du SRP, pas son critère de départ.
+**Module**: most often a source file; in languages that do not have one, "a cohesive set of functions and data structures" (p. 76). Cohesion is not an extra touch of elegance: "Cohesion is the force that binds together the code responsible to a single actor" (p. 76). In other words, cohesion is the **consequence** of SRP, not its starting criterion.
 
-### Symptôme 1 — la duplication accidentelle
+### Symptom 1 — accidental duplication
 
-Le cas canonique est la classe `Employee` d'une application de paie, avec `calculatePay()`, `reportHours()` et `save()` (p. 76-77). Trois méthodes, trois acteurs :
+The canonical case is the `Employee` class of a payroll application, with `calculatePay()`, `reportHours()` and `save()` (p. 76-77). Three methods, three actors:
 
-- `calculatePay()` est spécifiée par la comptabilité, qui rend compte au **CFO** ;
-- `reportHours()` est spécifiée et utilisée par les RH, qui rendent compte au **COO** ;
-- `save()` est spécifiée par les administrateurs de base, qui rendent compte au **CTO**.
+- `calculatePay()` is specified by accounting, which reports to the **CFO**;
+- `reportHours()` is specified and used by HR, which reports to the **COO**;
+- `save()` is specified by the database administrators, which report to the **CTO**.
 
-En réunissant ces trois méthodes dans un même fichier, les développeurs **couplent les acteurs entre eux** : les décisions du CFO peuvent casser ce dont dépend le COO (p. 77). Le scénario est détaillé :
+By gathering these three methods in a single file, developers **couple the actors to one another**: the CFO's decisions can break what the COO depends on (p. 77). The scenario is detailed:
 
-1. `calculatePay()` et `reportHours()` partagent le calcul des heures non supplémentaires ; pour éviter la duplication, les développeurs l'extraient dans `regularHours()` (p. 77).
-2. Le CFO demande un ajustement de ce calcul ; les RH ne le veulent pas, car elles utilisent ces heures pour autre chose (p. 78).
-3. Le développeur modifie `regularHours()`, teste le calcul de paie, ne remarque pas l'autre appelant ; le CFO valide, on déploie (p. 78).
-4. Les rapports RH contiennent désormais des chiffres faux ; le COO découvre le problème et parle de millions de dollars perdus (p. 78).
+1. `calculatePay()` and `reportHours()` share the calculation of regular hours; to avoid duplication, developers extract it into `regularHours()` (p. 77).
+2. The CFO requests an adjustment to this calculation; HR does not want it, because it uses those hours for something else (p. 78).
+3. The developer modifies `regularHours()`, tests the payroll calculation, does not notice the other caller; the CFO validates, and it is deployed (p. 78).
+4. HR reports now contain false figures; the COO discovers the problem and speaks of millions of dollars lost (p. 78).
 
-La leçon n'est pas « ne pas factoriser » : c'est que la factorisation a été faite **au mauvais endroit**. « These problems occur because we put code that different actors depend on into close proximity » (p. 78). Le SRP dit : « separate the code that different actors depend on » (p. 78).
+The lesson is not "do not factor out": it is that the factoring was done **in the wrong place**. "These problems occur because we put code that different actors depend on into close proximity" (p. 78). SRP says: "separate the code that different actors depend on" (p. 78).
 
-### Symptôme 2 — les merges
+### Symptom 2 — merges
 
-Le second symptôme est plus banal et plus coûteux à l'échelle d'une équipe. Les DBA veulent changer le schéma de la table `Employee` ; les RH veulent changer le format du rapport d'heures. Deux développeurs, parfois de deux équipes, modifient la même classe ; les changements entrent en collision (p. 78-79).
+The second symptom is more mundane and more costly at the scale of a team. DBAs want to change the schema of the `Employee` table; HR wants to change the format of the hours report. Two developers, sometimes from two teams, modify the same class; the changes collide (p. 78-79).
 
-- Le merge est « a risky affair » ; les outils sont bons, mais « no tool can deal with every merge case » (p. 79).
-- Le merge met le CTO et le COO en danger, et le CFO peut être touché aussi (p. 79).
-- Tous les symptômes de ce type ont la même forme : **plusieurs personnes modifient le même fichier source pour des raisons différentes** (p. 79).
+- Merging is "a risky affair"; tools are good, but "no tool can deal with every merge case" (p. 79).
+- Merging puts the CTO and COO in danger, and the CFO may be affected too (p. 79).
+- All symptoms of this type have the same shape: **several people modify the same source file for different reasons** (p. 79).
 
-C'est le critère de diagnostic le plus simple du chapitre : si deux acteurs peuvent déclencher des modifications du même fichier, le SRP est violé, même si le code est « propre ».
+This is the simplest diagnostic criterion of the chapter: if two actors can trigger modifications to the same file, SRP is violated, even if the code is "clean".
 
-### Les solutions : séparer, puis introduire une façade
+### Solutions: separate, then introduce a facade
 
-| Solution | Mécanisme | Coût | Page |
+| Solution | Mechanism | Cost | Page |
 |---|---|---|---|
-| Séparer les données des fonctions | `EmployeeData` sans méthodes ; trois classes qui ne se connaissent pas | trois objets à instancier et à suivre | 79-80 |
-| Facade dédiée | `EmployeeFacade` instancie et délègue ; il contient très peu de code | un niveau d'indirection | 80 |
-| Garder la méthode principale dans `Employee` | `Employee` sert de façade pour les fonctions secondaires | la classe d'origine reste un point de passage | 80-81 |
+| Separate data from functions | `EmployeeData` without methods; three classes that do not know each other | three objects to instantiate and track | 79-80 |
+| Dedicated facade | `EmployeeFacade` instantiates and delegates; it contains very little code | one level of indirection | 80 |
+| Keep the main method in `Employee` | `Employee` acts as a facade for the secondary functions | the original class remains a checkpoint | 80-81 |
 
-La première solution supprime la duplication accidentelle : chaque classe ne détient que le code nécessaire à sa fonction, et « the three classes are not allowed to know about each other » (p. 79). La deuxième répond au seul vrai reproche — devoir instancier trois objets — sans refusionner les responsabilités. La troisième est un compromis assumé : garder les règles métier les plus importantes près des données, et déléguer le reste.
+The first solution removes accidental duplication: each class holds only the code needed for its function, and "the three classes are not allowed to know about each other" (p. 79). The second answers the only real objection — having to instantiate three objects — without merging responsibilities again. The third is an acknowledged compromise: keep the most important business rules close to the data, and delegate the rest.
 
-**Objection anticipée** : « chaque classe n'aurait plus qu'une fonction ». Martin répond que c'est faux en pratique : le nombre de fonctions nécessaires pour calculer une paie, produire un rapport ou sauvegarder des données est « likely to be large in each case », et chaque classe aura beaucoup de méthodes **privées** (p. 81). Une classe est un **scope** : « Outside of that scope, no one knows that the private members of the family exist » (p. 81). Le SRP ne compte pas les méthodes ; il compte les acteurs.
+**Anticipated objection**: "each class would then have only one function". Martin replies that this is false in practice: the number of functions needed to calculate payroll, produce a report or save data is "likely to be large in each case", and each class will have many **private** methods (p. 81). A class is a **scope**: "Outside of that scope, no one knows that the private members of the family exist" (p. 81). SRP does not count methods; it counts actors.
 
-### Le SRP aux autres niveaux
+### SRP at other levels
 
-- **Composants** : le SRP devient le **Common Closure Principle** — un composant ne doit pas avoir plusieurs raisons de changer (p. 81, 114).
-- **Architecture** : il devient l'*Axis of Change* qui justifie la création des frontières architecturales (p. 81).
-- **Fonctions** : le « une fonction fait une seule chose » reste un principe distinct, utile au niveau le plus bas, mais il ne faut pas l'appeler SRP (p. 75).
+- **Components**: SRP becomes the **Common Closure Principle** — a component must not have several reasons to change (p. 81, 114).
+- **Architecture**: it becomes the *Axis of Change* that justifies creating architectural boundaries (p. 81).
+- **Functions**: "a function does one thing" remains a distinct principle, useful at the lowest level, but it must not be called SRP (p. 75).
 
 ---
 
-## 2. OCP — ouvert à l'extension, fermé à la modification
+## 2. OCP — open to extension, closed to modification
 
-Le principe est formulé par Bertrand Meyer en 1988 : « A software artifact should be open for extension but closed for modification » (p. 82). La glose de Martin est la partie opératoire : « the behavior of a software artifact ought to be extendible, without having to modify that artifact » (p. 82).
+The principle is formulated by Bertrand Meyer in 1988: "A software artifact should be open for extension but closed for modification" (p. 82). Martin's gloss is the operational part: "the behavior of a software artifact ought to be extendible, without having to modify that artifact" (p. 82).
 
-**L'enjeu est architectural avant d'être local.** Si une extension simple des exigences force des changements massifs, « the architects of that software system have engaged in a spectacular failure » (p. 82). Les étudiants le lisent souvent comme un principe de conception de classes ; le chapitre insiste sur son sens au niveau des composants (p. 82-83).
+**The stake is architectural before being local.** If a simple extension of requirements forces massive changes, "the architects of that software system have engaged in a spectacular failure" (p. 82). Students often read it as a class design principle; the chapter insists on its meaning at the component level (p. 82-83).
 
-### L'expérience de pensée
+### The thought experiment
 
-Un système affiche un résumé financier sur une page web : données défilantes, nombres négatifs en rouge. Les parties prenantes demandent le **même** contenu sous forme de rapport imprimé :
+A system displays a financial summary on a web page: scrolling data, negative numbers in red. Stakeholders request the **same** content as a printed report:
 
-- impression noir et blanc ;
-- pagination correcte, en-têtes, pieds de page, libellés de colonnes ;
-- nombres négatifs entre parenthèses (p. 83).
+- black and white printing;
+- correct pagination, headers, footers, column labels;
+- negative numbers in parentheses (p. 83).
 
-Il faudra écrire du nouveau code. La seule question qui compte est : **combien de code ancien devra changer ?** « A good software architecture would reduce the amount of changed code to the barest minimum. Ideally, zero » (p. 83).
+New code will have to be written. The only question that matters is: **how much old code will have to change?** "A good software architecture would reduce the amount of changed code to the barest minimum. Ideally, zero" (p. 83).
 
-### Comment obtenir zéro
+### How to obtain zero
 
-La recette est explicite et tient en deux temps (p. 83) :
+The recipe is explicit and has two steps (p. 83):
 
-1. **Séparer ce qui change pour des raisons différentes** — c'est le SRP. Ici, deux responsabilités : le calcul des données à reporter et leur présentation.
-2. **Organiser les dépendances entre ces choses** — c'est le DIP. Les dépendances de code source doivent traverser la frontière dans le bon sens.
+1. **Separate what changes for different reasons** — that is SRP. Here, two responsibilities: calculating the data to report and presenting it.
+2. **Organize dependencies between these things** — that is DIP. Source code dependencies must cross the boundary in the right direction.
 
-Le découpage obtenu (figure 8.2) isole `Controller`, `Interactor`, `Database` et quatre composants pour les `Presenters` et les `Views` (p. 84-85). Deux conventions de lecture : les flèches ouvertes sont des relations *using*, les flèches fermées des relations *implements* ou d'héritage ; toutes les flèches sont des dépendances de **code source** : « A depends on B » signifie que le code de A mentionne le nom de B, et non l'inverse (p. 85).
+The resulting breakdown (figure 8.2) isolates `Controller`, `Interactor`, `Database` and four components for the `Presenters` and `Views` (p. 84-85). Two reading conventions: open arrows are *using* relations, closed arrows are *implements* or inheritance relations; all arrows are **source code** dependencies: "A depends on B" means that A's code mentions B's name, not the reverse (p. 85).
 
-### La règle de direction
+### The direction rule
 
-Chaque double ligne du diagramme n'est franchie que dans un seul sens ; le graphe de composants est unidirectionnel et les flèches pointent vers ce qu'on veut **protéger** (p. 85-86). D'où la formule à retenir :
+Each double line in the diagram is crossed in only one direction; the component graph is unidirectional and the arrows point toward what one wants to **protect** (p. 85-86). Hence the formula to remember:
 
-> « If component A should be protected from changes in component B, then component B should depend on component A. » (p. 86)
+> "If component A should be protected from changes in component B, then component B should depend on component A." (p. 86)
 
-Application au schéma : on protège le `Controller` des `Presenters`, les `Presenters` des `Views`, et l'`Interactor` de « anything » (p. 86). L'`Interactor` est le plus protégé parce qu'il contient les règles métier et les politiques de plus haut niveau ; les autres composants traitent des préoccupations périphériques (p. 86). Le `Controller`, périphérique pour l'`Interactor`, est central pour les `Presenters` et les `Views` : la protection est donc une **hiérarchie de niveaux**, pas un classement absolu (p. 86-87).
+Applied to the diagram: the `Controller` is protected from the `Presenters`, the `Presenters` from the `Views`, and the `Interactor` from "anything" (p. 86). The `Interactor` is the most protected because it contains the business rules and the highest-level policies; the other components deal with peripheral concerns (p. 86). The `Controller`, peripheral to the `Interactor`, is central for the `Presenters` and the `Views`: protection is therefore a **hierarchy of levels**, not an absolute ranking (p. 86-87).
 
-Martin résume : « Architects separate functionality based on how, why, and when it changes » (p. 87) ; il organise ensuite cette fonctionnalité en une hiérarchie où les composants de haut niveau sont protégés des changements des composants de bas niveau.
+Martin summarizes: "Architects separate functionality based on how, why, and when it changes" (p. 87); they then organize that functionality into a hierarchy where high-level components are protected from changes in low-level components.
 
-### Deux usages distincts d'une interface
+### Two distinct uses of an interface
 
-Le diagramme paraît complexe parce que les interfaces n'y servent pas toutes à la même chose. Martin distingue explicitement :
+The diagram looks complex because the interfaces do not all serve the same purpose. Martin distinguishes explicitly:
 
-| Interface | Rôle | Ce qu'elle empêche | Page |
+| Interface | Role | What it prevents | Page |
 |---|---|---|---|
-| `FinancialDataGateway` | inversion de dépendance | que l'`Interactor` dépende de la `Database` | 87 |
-| `FinancialReportPresenter`, interfaces de `View` | inversion de dépendance | que l'`Interactor` dépende des présentateurs et des vues | 87 |
-| `FinancialReportRequester` | **information hiding** | que le `Controller` connaisse les internes de l'`Interactor` | 87 |
+| `FinancialDataGateway` | dependency inversion | the `Interactor` depending on the `Database` | 87 |
+| `FinancialReportPresenter`, `View` interfaces | dependency inversion | the `Interactor` depending on presenters and views | 87 |
+| `FinancialReportRequester` | **information hiding** | the `Controller` knowing the internals of the `Interactor` | 87 |
 
-Sans la dernière, le `Controller` aurait des dépendances **transitives** sur les `FinancialEntities`. Or « software entities should not depend on things they don't directly use » (p. 87) — principe que le livre retrouve avec l'ISP et le CRP. Une interface peut donc protéger contre un changement (inversion) ou contre une connaissance inutile (masquage) ; confondre les deux produit des abstractions qui ne protègent rien.
+Without the last one, the `Controller` would have **transitive** dependencies on the `FinancialEntities`. Yet "software entities should not depend on things they don't directly use" (p. 87) — a principle the book finds again with ISP and CRP. An interface can therefore protect against a change (inversion) or against useless knowledge (hiding); confusing the two produces abstractions that protect nothing.
 
-### Le piège de l'anticipation
+### The trap of anticipation
 
-Le contresens classique consiste à lire l'OCP comme « prévoir toutes les extensions futures » et à multiplier les points d'extension « au cas où ». Ces pages ne le disent pas :
+The classic misunderstanding consists in reading OCP as "foresee all future extensions" and multiplying extension points "just in case". These pages do not say that:
 
-- L'OCP fixe un **critère de résultat** — réduire le code à changer, idéalement zéro (p. 83) — pas une obligation de deviner l'avenir.
-- La fermeture à 100 % est explicitement impossible : « closure must be strategic », limitée aux changements les plus fréquents, attendus ou déjà vécus (p. 114-115).
-- Une abstraction anticipée et jamais utilisée a un nom dans le livre : elle peuple la **Zone of Uselessness** (p. 136).
-- Une dépendance « au cas où » est exactement ce que le CRP interdit : ne pas dépendre de ce dont on n'a pas besoin (p. 115-116).
+- OCP sets a **result criterion** — reduce the code to change, ideally to zero (p. 83) — not an obligation to guess the future.
+- 100% closure is explicitly impossible: "closure must be strategic", limited to the most frequent, expected or already experienced changes (p. 114-115).
+- An anticipated abstraction that is never used has a name in the book: it populates the **Zone of Uselessness** (p. 136).
+- A "just in case" dependency is exactly what CRP forbids: not depending on what one does not need (p. 115-116).
 
-**Lecture d'agent** : l'OCP autorise à ne pas abstraire tant qu'aucun changement réel ne l'exige ; il n'autorise pas à laisser les règles métier dépendre d'un détail volatil. La différence est celle entre *spéculation* et *protection d'un axe de changement identifié*.
+**Agent reading**: OCP allows not abstracting as long as no real change requires it; it does not allow leaving business rules dependent on a volatile detail. The difference is that between *speculation* and *protecting an identified axis of change*.
 
 ---
 
-## 3. LSP — la substituabilité
+## 3. LSP — substitutability
 
-En 1988, Barbara Liskov définit la notion de sous-type par une propriété de substitution : pour tout objet `o1` de type `S`, s'il existe un objet `o2` de type `T` tel que, pour tout programme `P` défini sur `T`, « the behavior of P is unchanged when o1 is substituted for o2 », alors `S` est un sous-type de `T` (p. 89).
+In 1988, Barbara Liskov defines the notion of subtype by a substitution property: for every object `o1` of type `S`, if there exists an object `o2` of type `T` such that, for every program `P` defined on `T`, "the behavior of P is unchanged when o1 is substituted for o2", then `S` is a subtype of `T` (p. 89).
 
-Trois conséquences de lecture :
+Three reading consequences:
 
-- le critère est **comportemental**, pas structurel : hériter ou implémenter ne suffit pas ;
-- il est relatif à un **programme client** `P` : la substituabilité se juge du point de vue de l'utilisateur ;
-- il ne parle pas de hiérarchie de classes, mais de types et de contrats.
+- the criterion is **behavioral**, not structural: inheriting or implementing is not enough;
+- it is relative to a **client program** `P`: substitutability is judged from the user's point of view;
+- it speaks of types and contracts, not of class hierarchies.
 
-### Le cas conforme
+### The compliant case
 
-`License` expose `calcFee()`, appelé par l'application `Billing` ; `PersonalLicense` et `BusinessLicense` calculent des frais différents (p. 90). Le design respecte le LSP parce que le comportement de `Billing` « does not depend, in any way, on which of the two subtypes it uses » (p. 90). Deux implémentations différentes, un seul contrat : c'est le modèle à reproduire.
+`License` exposes `calcFee()`, called by the `Billing` application; `PersonalLicense` and `BusinessLicense` compute different fees (p. 90). The design respects LSP because the behavior of `Billing` "does not depend, in any way, on which of the two subtypes it uses" (p. 90). Two different implementations, one contract: this is the model to reproduce.
 
-### Le cas canonique de violation : carré et rectangle
+### The canonical violation case: square and rectangle
 
-`Square` n'est pas un sous-type correct de `Rectangle` : la hauteur et la largeur d'un rectangle sont **indépendamment** modifiables, celles d'un carré doivent changer **ensemble** (p. 91). L'appelant croit parler à un rectangle :
+`Square` is not a correct subtype of `Rectangle`: the height and width of a rectangle are **independently** modifiable, those of a square must change **together** (p. 91). The caller believes they are talking to a rectangle:
 
-- il fixe la largeur à 5 ;
-- il fixe la hauteur à 2 ;
-- il vérifie que l'aire vaut 10.
+- it sets the width to 5;
+- it sets the height to 2;
+- it checks that the area is 10.
 
-Si l'objet est un carré, l'assertion échoue (p. 91). Le problème n'est pas dans l'arithmétique de `Square` : il est dans la relation de sous-typage, qui promet un contrat que `Square` ne peut pas honorer.
+If the object is a square, the assertion fails (p. 91). The problem is not in `Square`'s arithmetic: it is in the subtyping relation, which promises a contract that `Square` cannot honor.
 
-**La seule défense est un aveu d'échec** : « The only way to defend against this kind of LSP violation is to add mechanisms to the User » (p. 91), par exemple un `if` qui détecte que le rectangle est en fait un carré. Dès que le client doit tester le type concret, la substituabilité est perdue : « those types are not substitutable » (p. 91). Un `if` sur le type n'est donc jamais la correction d'une violation LSP ; c'est son symptôme.
+**The only defense is an admission of failure**: "The only way to defend against this kind of LSP violation is to add mechanisms to the User" (p. 91), for example an `if` that detects that the rectangle is actually a square. As soon as the client has to test the concrete type, substitutability is lost: "those types are not substitutable" (p. 91). An `if` on the type is therefore never the fix for an LSP violation; it is its symptom.
 
-### Du langage à l'architecture
+### From language to architecture
 
-Le LSP a « morphed into a broader principle of software design that pertains to interfaces and implementations » (p. 92). Les interfaces concernées peuvent être :
+LSP has "morphed into a broader principle of software design that pertains to interfaces and implementations" (p. 92). The interfaces concerned may be:
 
-- une interface à la Java, implémentée par plusieurs classes ;
-- plusieurs classes Ruby qui partagent les mêmes signatures de méthodes ;
-- un ensemble de services qui répondent à la même interface REST (p. 92).
+- a Java-style interface, implemented by several classes;
+- several Ruby classes sharing the same method signatures;
+- a set of services answering the same REST interface (p. 92).
 
-Dans tous les cas, des utilisateurs dépendent d'interfaces bien définies **et de la substituabilité de leurs implémentations** (p. 92). La question n'est plus « faut-il hériter ? » mais « le client peut-il ignorer quelle implémentation il utilise ? ».
+In all cases, users depend on well-defined interfaces **and on the substitutability of their implementations** (p. 92). The question is no longer "should we inherit?" but "can the client ignore which implementation it uses?".
 
-### Ce que la violation casse dans l'architecture
+### What the violation breaks in the architecture
 
-Le contre-exemple est un agrégateur de services de taxi. Le client choisit un taxi sur le site ; le système dispatche via un service REST dont l'URI est stockée dans la base des chauffeurs (p. 92). L'URI de Bob ressemble à `purplecab.com/driver/Bob`, et le système y ajoute les champs `pickupAddress`, `pickupTime`, `destination` (p. 92-93).
+The counterexample is a taxi service aggregator. The client chooses a taxi on the website; the system dispatches through a REST service whose URI is stored in the drivers' database (p. 92). Bob's URI looks like `purplecab.com/driver/Bob`, and the system appends the fields `pickupAddress`, `pickupTime`, `destination` (p. 92-93).
 
-Acme, le plus gros fournisseur local, abrège `destination` en `dest` (p. 93). Conséquences en cascade :
+Acme, the largest local provider, abbreviates `destination` as `dest` (p. 93). Cascading consequences:
 
-1. Il faut un **cas spécial** pour tous les chauffeurs Acme.
-2. Le réflexe le plus simple — un `if` sur `acme.com` dans le module de construction de la commande — est refusé : mettre le nom d'un fournisseur dans le code crée « all kinds of horrible and mysterious errors », sans compter les failles de sécurité (p. 93).
-3. Le rachat de Purple Taxi pose immédiatement la question d'un second `if` (p. 93).
-4. L'architecte finit par créer un module de construction de commandes piloté par une **base de configuration indexée par l'URI** (p. 93-94).
+1. A **special case** is needed for all Acme drivers.
+2. The simplest reflex — an `if` on `acme.com` in the order builder module — is refused: putting a provider's name into the code creates "all kinds of horrible and mysterious errors", not to mention security flaws (p. 93).
+3. The acquisition of Purple Taxi immediately raises the question of a second `if` (p. 93).
+4. The architect ends up creating an order builder module driven by a **configuration database indexed by URI** (p. 93-94).
 
-| URI | Format de dispatch |
+| URI | Dispatch format |
 |---|---|
 | `Acme.com` | `/pickupAddress/%s/pickupTime/%s/dest/%s` |
 | `*.*` | `/pickupAddress/%s/pickupTime/%s/destination/%s` |
 
-Le résultat est un mécanisme « significant and complex » ajouté uniquement parce que les interfaces REST ne sont pas toutes substituables (p. 94). La violation n'a pas cassé un test : elle a ajouté une couche de configuration, un axe de variation par fournisseur, et une dépendance de l'architecture à l'identité des partenaires. C'est exactement ce que le LSP au niveau architectural permet d'éviter.
+The result is a "significant and complex" mechanism added only because the REST interfaces are not all substitutable (p. 94). The violation did not break a test: it added a configuration layer, a per-provider axis of variation, and a dependency of the architecture on the identity of partners. This is exactly what LSP at the architectural level makes it possible to avoid.
 
-> « A simple violation of substitutability, can cause a system's architecture to be polluted with a significant amount of extra mechanisms. » (p. 94)
-
----
-
-## 4. ISP — ne dépendre que de ce dont on a besoin
-
-Le nom vient du diagramme : une classe `OPS` expose `op1`, `op2`, `op3` ; `User1` n'utilise que `op1`, `User2` que `op2`, `User3` que `op3` (p. 95-96).
-
-Dans un langage statique comme Java, le code source de `User1` dépend **aussi** de `op2` et `op3`, même s'il ne les appelle pas (p. 96). La conséquence est concrète : une modification de `op2` force `User1` à être recompilé et redéployé, alors que rien de ce qui l'intéresse n'a changé (p. 96). La solution est de découper `OPS` en interfaces `U1Ops`, `U2Ops`, `U3Ops` : `User1` ne dépend plus que de `U1Ops` et de `op1` (p. 96-97).
-
-### Une question de langage, puis une question d'architecture
-
-Le mécanisme dépend du typage : les langages statiques imposent des déclarations importées ou incluses, qui créent les dépendances de code source ; les langages dynamiques (Ruby, Python) infèrent à l'exécution, donc n'ont pas ces dépendances et sont « more flexible and less tightly coupled » (p. 97). On pourrait en conclure que l'ISP est un problème de langage.
-
-Le chapitre refuse cette conclusion en regardant la motivation profonde : « it is harmful to depend on modules that contain more than you need » (p. 97). C'est vrai des dépendances de code source, et c'est vrai **plus haut**, au niveau architectural.
-
-### Le cas du framework et de la base
-
-Un architecte veut intégrer un framework `F` dans son système `S`. Les auteurs de `F` l'ont lié à une base `D` : `S` dépend de `F`, qui dépend de `D` (p. 97-98). Si `D` contient des fonctionnalités que `F` n'utilise pas :
-
-- une modification de ces fonctionnalités peut forcer le redéploiement de `F`, donc de `S` ;
-- une **panne** de l'une de ces fonctionnalités peut provoquer des pannes dans `F` et dans `S` (p. 98).
-
-Le critère de l'ISP n'est donc pas la taille de l'interface, ni le nombre de méthodes. C'est le **besoin du client** : un client ne doit dépendre de rien qu'il n'utilise. Une interface grasse est un symptôme ; la cause est une dépendance qui transporte du bagage.
-
-> « depending on something that carries baggage that you don't need can cause you troubles that you didn't expect » (p. 98)
-
-Le lien avec le chapitre 13 est explicite : l'ISP est la version « classe » du **Common Reuse Principle** (p. 98, 116).
+> "A simple violation of substitutability, can cause a system's architecture to be polluted with a significant amount of extra mechanisms." (p. 94)
 
 ---
 
-## 5. DIP — inverser la direction des dépendances
+## 4. ISP — depend only on what you need
 
-**La règle, dans les mots du chapitre** : « the most flexible systems are those in which source code dependencies refer only to abstractions, not to concretions » (p. 99). En Java, les instructions `use`, `import` et `include` ne doivent viser que des modules contenant des interfaces, des classes abstraites ou des déclarations abstraites ; aucune dépendance ne doit viser une concrétion (p. 99). La même règle vaut en Ruby ou Python, avec une définition plus difficile du « module concret » : c'est tout module dans lequel les fonctions appelées sont **implémentées** (p. 99-100).
+The name comes from the diagram: a class `OPS` exposes `op1`, `op2`, `op3`; `User1` uses only `op1`, `User2` only `op2`, `User3` only `op3` (p. 95-96).
 
-**Sa forme canonique** — les modules de haut niveau ne dépendent pas des modules de bas niveau ; les abstractions ne dépendent pas des détails ; les détails dépendent des abstractions — n'est pas citée mot pour mot dans ces pages. Le chapitre en donne la version opératoire : aucune dépendance de code source vers une concrétion **volatile** (p. 99-101).
+In a static language such as Java, the source code of `User1` depends **also** on `op2` and `op3`, even if it does not call them (p. 96). The consequence is concrete: a modification of `op2` forces `User1` to be recompiled and redeployed, although nothing it cares about has changed (p. 96). The solution is to split `OPS` into interfaces `U1Ops`, `U2Ops`, `U3Ops`: `User1` now depends only on `U1Ops` and `op1` (p. 96-97).
 
-### Pourquoi la règle n'est pas absolue
+### A language question, then an architecture question
 
-« Treating this idea as a rule is unrealistic » (p. 100). `String`, en Java, est concret ; forcer son abstraction serait absurde, et la dépendance à `java.lang.String` « cannot, and should not, be avoided » (p. 100). La raison n'est pas une exception culturelle : `String` est **stable**, ses changements sont rares et étroitement contrôlés (p. 100).
+The mechanism depends on typing: static languages impose imported or included declarations, which create the source code dependencies; dynamic languages (Ruby, Python) infer at runtime, so they do not have these dependencies and are "more flexible and less tightly coupled" (p. 97). One could conclude that ISP is a language problem.
 
-Le critère est donc la **volatilité**, pas la concrétude :
+The chapter refuses this conclusion by looking at the deep motivation: "it is harmful to depend on modules that contain more than you need" (p. 97). This is true of source code dependencies, and it is true **higher up**, at the architectural level.
 
-- on tolère les dépendances concrètes vers la plateforme et le système d'exploitation, parce qu'on peut compter sur leur stabilité ;
-- on refuse les dépendances vers « the volatile concrete elements of our system », ceux qu'on développe activement et qui changent souvent (p. 100).
+### The framework and database case
 
-### Les abstractions sont plus stables
+An architect wants to integrate a framework `F` into their system `S`. The authors of `F` tied it to a database `D`: `S` depends on `F`, which depends on `D` (p. 97-98). If `D` contains features that `F` does not use:
 
-Tout changement d'une interface abstraite correspond à un changement de ses implémentations ; l'inverse n'est pas vrai. Donc « interfaces are less volatile than implementations » (p. 100). Les bons concepteurs travaillent à **réduire la volatilité des interfaces** et à ajouter des fonctionnalités aux implémentations sans toucher aux interfaces — « Software Design 101 » (p. 100).
+- a modification of those features can force the redeployment of `F`, hence of `S`;
+- a **failure** of one of those features can cause failures in `F` and in `S` (p. 98).
 
-### Les quatre pratiques de codage
+The criterion of ISP is therefore not the size of the interface, nor the number of methods. It is the **client's need**: a client must not depend on anything it does not use. A fat interface is a symptom; the cause is a dependency carrying baggage.
 
-| Pratique | Énoncé | Raison | Page |
+> "depending on something that carries baggage that you don't need can cause you troubles that you didn't expect" (p. 98)
+
+The link with chapter 13 is explicit: ISP is the "class" version of the **Common Reuse Principle** (p. 98, 116).
+
+---
+
+## 5. DIP — inverting the direction of dependencies
+
+**The rule, in the chapter's words**: "the most flexible systems are those in which source code dependencies refer only to abstractions, not to concretions" (p. 99). In Java, `use`, `import` and `include` statements must target only modules containing interfaces, abstract classes or abstract declarations; no dependency must target a concretion (p. 99). The same rule holds in Ruby or Python, with a harder definition of "concrete module": any module in which the called functions are **implemented** (p. 99-100).
+
+**Its canonical form** — high-level modules do not depend on low-level modules; abstractions do not depend on details; details depend on abstractions — is not quoted word for word in these pages. The chapter gives the operational version: no source code dependency toward a **volatile** concretion (p. 99-101).
+
+### Why the rule is not absolute
+
+"Treating this idea as a rule is unrealistic" (p. 100). `String`, in Java, is concrete; forcing its abstraction would be absurd, and the dependency on `java.lang.String` "cannot, and should not, be avoided" (p. 100). The reason is not a cultural exception: `String` is **stable**, its changes are rare and tightly controlled (p. 100).
+
+The criterion is therefore **volatility**, not concreteness:
+
+- concrete dependencies toward the platform and the operating system are tolerated, because one can count on their stability;
+- dependencies toward "the volatile concrete elements of our system" are refused, those actively developed and changing often (p. 100).
+
+### Abstractions are more stable
+
+Any change to an abstract interface corresponds to a change in its implementations; the reverse is not true. Hence "interfaces are less volatile than implementations" (p. 100). Good designers work to **reduce the volatility of interfaces** and to add features to implementations without touching the interfaces — "Software Design 101" (p. 100).
+
+### The four coding practices
+
+| Practice | Statement | Reason | Page |
 |---|---|---|---|
-| 1 | « Don't refer to volatile concrete classes. » | toute référence crée une dépendance de compilation | 100 |
-| 2 | « Don't derive from volatile concrete classes. » | en langage statique, l'héritage est la relation « strongest, and most rigid » | 101 |
-| 3 | « Don't override concrete functions. » | redéfinir une fonction concrète **hérite** de ses dépendances | 101 |
-| 4 | « Never mention the name of anything concrete and volatile. » | reformulation du principe lui-même | 101 |
+| 1 | "Don't refer to volatile concrete classes." | any reference creates a compilation dependency | 100 |
+| 2 | "Don't derive from volatile concrete classes." | in a static language, inheritance is the "strongest, and most rigid" relationship | 101 |
+| 3 | "Don't override concrete functions." | overriding a concrete function **inherits** its dependencies | 101 |
+| 4 | "Never mention the name of anything concrete and volatile." | a restatement of the principle itself | 101 |
 
-La pratique 1 « puts severe constraints on the creation of objects and generally enforces the use of Abstract Factories » (p. 100). La pratique 3 a une conséquence architecturale : si une fonction concrète doit varier, il faut la rendre abstraite et créer plusieurs implémentations, pas la redéfinir.
+Practice 1 "puts severe constraints on the creation of objects and generally enforces the use of Abstract Factories" (p. 100). Practice 3 has an architectural consequence: if a concrete function must vary, it must be made abstract and several implementations created, not overridden.
 
-### Le problème de la création
+### The creation problem
 
-Créer un objet exige, dans presque tous les langages, une dépendance de code source vers sa définition concrète (p. 101). La fabrique abstraite résout ce point :
+Creating an object requires, in almost every language, a source code dependency on its concrete definition (p. 101). The abstract factory solves this point:
 
-1. l'`Application` utilise `ConcreteImpl` à travers l'interface `Service` ;
-2. elle appelle `makeSvc()` sur `ServiceFactory`, une interface ;
-3. `ServiceFactoryImpl` implémente cette interface et dérive de `ServiceFactory` ;
-4. `ServiceFactoryImpl` instancie `ConcreteImpl` et le retourne comme `Service` (p. 101).
+1. the `Application` uses `ConcreteImpl` through the `Service` interface;
+2. it calls `makeSvc()` on `ServiceFactory`, an interface;
+3. `ServiceFactoryImpl` implements that interface and derives from `ServiceFactory`;
+4. `ServiceFactoryImpl` instantiates `ConcreteImpl` and returns it as `Service` (p. 101).
 
-La ligne courbe de la figure 11.1 est une **frontière architecturale** : elle sépare l'abstrait du concret, et toutes les dépendances de code source la traversent dans le même sens, vers le côté abstrait (p. 102). Le composant abstrait contient les règles métier de haut niveau ; le composant concret, les détails que ces règles manipulent (p. 102).
+The curved line of figure 11.1 is an **architectural boundary**: it separates the abstract from the concrete, and all source code dependencies cross it in the same direction, toward the abstract side (p. 102). The abstract component contains the high-level business rules; the concrete component, the details those rules manipulate (p. 102).
 
-**Le flux de contrôle traverse la ligne courbe dans le sens opposé** aux dépendances de code source. C'est cette inversion qui donne son nom au principe : « The source code dependencies are inverted against the flow of control » (p. 102).
+**The flow of control crosses the curved line in the opposite direction** from the source code dependencies. It is this inversion that gives the principle its name: "The source code dependencies are inverted against the flow of control" (p. 102).
 
-### Le composant concret et `main`
+### The concrete component and `main`
 
-Le composant concret de la figure ne contient qu'une seule dépendance : il viole donc le DIP. C'est normal : « DIP violations cannot be entirely removed, but they can be gathered into a small number of concrete components » (p. 102). La plupart des systèmes ont au moins un tel composant, souvent appelé `main`, qui contient la fonction `main` : c'est lui qui instancie `ServiceFactoryImpl` et place l'instance dans une variable globale de type `ServiceFactory`, que l'`Application` consulte (p. 102-103).
+The concrete component in the figure contains only one dependency: it therefore violates DIP. This is normal: "DIP violations cannot be entirely removed, but they can be gathered into a small number of concrete components" (p. 102). Most systems have at least one such component, often called `main`, which contains the `main` function: it instantiates `ServiceFactoryImpl` and places the instance in a global variable of type `ServiceFactory`, which the `Application` consults (p. 102-103).
 
-Le DIP n'exige donc pas un système sans concrétions. Il exige que les concrétions volatiles soient **concentrées** là où elles ne contaminent pas le reste : à l'entrée du système.
+DIP therefore does not require a system without concretions. It requires that volatile concretions be **concentrated** where they do not contaminate the rest: at the entry point of the system.
 
-### Vers la Dependency Rule
+### Toward the Dependency Rule
 
-Le chapitre annonce la suite : la ligne courbe deviendra les frontières architecturales ; le sens unique des dépendances, vers les entités plus abstraites, deviendra la **Dependency Rule** (p. 103). C'est le principe le plus visible des diagrammes d'architecture du livre.
+The chapter announces what follows: the curved line will become the architectural boundaries; the single direction of dependencies, toward more abstract entities, will become the **Dependency Rule** (p. 103). It is the most visible principle of the book's architecture diagrams.
 
 ---
 
-## Tableau récapitulatif
+## Recap table
 
-| Principe | Question à poser au code | Violation typique | Page |
+| Principle | Question to ask the code | Typical violation | Page |
 |---|---|---|---|
-| **SRP** | « Qui demande ce changement ? Ce fichier répond-il à plusieurs acteurs ? » | `Employee` avec paie, rapport et sauvegarde ; `regularHours()` partagé entre CFO et COO | 76-79 |
-| **OCP** | « Ajouter ce cas oblige-t-il à modifier le cœur existant ? » | Un nouveau format de rapport force une modification de l'`Interactor` | 82-86 |
-| **LSP** | « Puis-je remplacer cette implémentation sans que l'appelant change ? » | `if` sur `acme.com` dans le constructeur de commandes de dispatch | 89-94 |
-| **ISP** | « Ce client dépend-il de méthodes qu'il n'appelle pas ? » | `User1` recompilé parce que `op2` a changé dans `OPS` | 95-97 |
-| **DIP** | « Ce module de politique mentionne-t-il une classe concrète volatile ? » | `new ConcreteImpl()` dispersé dans les règles métier | 99-103 |
+| **SRP** | "Who requests this change? Does this file answer to several actors?" | `Employee` with payroll, report and save; `regularHours()` shared between CFO and COO | 76-79 |
+| **OCP** | "Does adding this case force a modification of the existing core?" | A new report format forces a modification of the `Interactor` | 82-86 |
+| **LSP** | "Can I replace this implementation without the caller changing?" | `if` on `acme.com` in the dispatch order builder | 89-94 |
+| **ISP** | "Does this client depend on methods it does not call?" | `User1` recompiled because `op2` changed in `OPS` | 95-97 |
+| **DIP** | "Does this policy module mention a volatile concrete class?" | `new ConcreteImpl()` scattered through business rules | 99-103 |
 
-## Signaux d'alerte
+## Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Une classe porte des méthodes dont les spécifications viennent de directions différentes | Les acteurs sont couplés ; le CFO peut casser le COO | 77-78 |
-| Un calcul partagé est modifié pour un usage et casse silencieusement l'autre | Duplication accidentelle par mise en proximité de code | 78 |
-| Deux équipes modifient le même fichier pour des raisons différentes | Merge probable, risque pour les deux acteurs | 78-79 |
-| Ajouter une vue, un format ou un canal exige de modifier le cœur | L'OCP est violé ; l'architecture a échoué | 82-83 |
-| Un `if` sur le type, le nom ou l'URI d'un fournisseur apparaît dans le domaine | Violation du LSP ; mécanisme de configuration en vue | 91-93 |
-| Un client recompile parce qu'une méthode qu'il n'utilise pas a changé | Dépendance de code source inutile (ISP) | 96 |
-| Un module métier importe une classe d'infrastructure concrète | Dépendance vers une concrétion volatile (DIP) | 99-100 |
-| Une interface change à chaque évolution de l'implémentation | Les interfaces deviennent aussi volatiles que les détails | 100 |
-| Des `new` de classes concrètes sont dispersés dans les règles métier | Création non isolée ; fabrique abstraite absente | 101-102 |
-| Une interface existe « au cas où », sans client ni implémentation | Abstraction spéculative ; coût sans bénéfice | 136 |
+| A class carries methods whose specifications come from different directions | Actors are coupled; the CFO can break the COO | 77-78 |
+| A shared calculation is modified for one use and silently breaks the other | Accidental duplication through code proximity | 78 |
+| Two teams modify the same file for different reasons | Likely merge, risk for both actors | 78-79 |
+| Adding a view, a format or a channel requires modifying the core | OCP is violated; the architecture has failed | 82-83 |
+| An `if` on the type, name or URI of a provider appears in the domain | LSP violation; configuration mechanism in sight | 91-93 |
+| A client recompiles because a method it does not use has changed | Useless source code dependency (ISP) | 96 |
+| A business module imports a concrete infrastructure class | Dependency toward a volatile concretion (DIP) | 99-100 |
+| An interface changes with every evolution of the implementation | Interfaces become as volatile as the details | 100 |
+| `new` calls to concrete classes are scattered through business rules | Creation not isolated; abstract factory missing | 101-102 |
+| An interface exists "just in case", with no client or implementation | Speculative abstraction; cost without benefit | 136 |
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Lire le SRP comme « une classe fait une seule chose »** : c'est un autre principe, réservé aux fonctions (p. 75).
-- **Laisser deux acteurs dépendre du même fichier source** : le couplage des acteurs est le défaut, pas la taille de la classe (p. 78).
-- **Compter sur l'outil de merge** pour absorber des changements concurrents d'acteurs différents (p. 79).
-- **Considérer qu'une extension correcte doit modifier le code existant** : l'objectif annoncé est zéro ligne changée, pas seulement « peu » (p. 83).
-- **Mettre le nom d'un partenaire concret dans le code** : erreurs mystérieuses et failles de sécurité (p. 93).
-- **Faire dépendre un client d'une interface dont il n'utilise qu'une partie** (p. 96, 98).
-- **Mentionner le nom d'une classe concrète volatile, dériver d'elle ou redéfinir ses fonctions concrètes** (p. 100-101).
-- **Prétendre supprimer toute violation du DIP** : elles se concentrent dans un petit nombre de composants concrets, dont `main` (p. 102).
-- **Croire que l'ISP n'est qu'une affaire de langage** : le bagage d'un framework ou d'une base reste au niveau architectural (p. 97-98).
+- **Reading SRP as "a class does one thing"**: that is another principle, reserved for functions (p. 75).
+- **Letting two actors depend on the same source file**: coupling of actors is the defect, not the size of the class (p. 78).
+- **Counting on the merge tool** to absorb concurrent changes from different actors (p. 79).
+- **Considering that a correct extension must modify existing code**: the announced objective is zero lines changed, not merely "few" (p. 83).
+- **Putting the name of a concrete partner into the code**: mysterious errors and security flaws (p. 93).
+- **Making a client depend on an interface of which it uses only part** (p. 96, 98).
+- **Mentioning the name of a volatile concrete class, deriving from it or overriding its concrete functions** (p. 100-101).
+- **Claiming to eliminate every DIP violation**: they are concentrated in a small number of concrete components, including `main` (p. 102).
+- **Believing that ISP is only a language matter**: the baggage of a framework or a database remains at the architectural level (p. 97-98).

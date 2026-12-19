@@ -1,69 +1,69 @@
-# Partie IV — Le processus de product management
+# Part IV — The product management process
 
-## 16. Le Product Kata
+## 16. The Product Kata
 
-Le Product Kata est le processus systématique qui apprend aux PM à aborder la construction du point de vue de la **résolution de problème** — répété comme un kata d'arts martiaux jusqu'à devenir une seconde nature (p. 97). Il adapte l'*Improvement Kata* de Toyota au produit (p. 76-77).
+The Product Kata is the systematic process that teaches PMs to approach building from a **problem-solving** perspective — repeated like a martial-arts kata until it becomes second nature (p. 97). It adapts Toyota's *Improvement Kata* to product (p. 76-77).
 
-Il descend la chaîne stratégique : intention stratégique → évaluer l'état courant → problème à résoudre → **initiative produit** ; puis l'initiative se décompose en **options** mesurées par un **objectif d'équipe** à l'horizon de chaque release (p. 98).
+It walks down the strategy chain: strategic intent → assess the current state → problem to solve → **product initiative**; then the initiative breaks down into **options** measured by a **team goal** at the horizon of each release (p. 98).
 
-Les six questions du kata (p. 98) :
+The kata's six questions (p. 98):
 
-1. Quel est le but ?
-2. Où en sommes-nous par rapport à ce but ?
-3. Quel est le plus gros problème ou obstacle qui m'empêche de l'atteindre ?
-4. Comment essayer de résoudre ce problème ?
-5. Qu'est-ce que je m'attends à voir (hypothèse) ?
-6. Que s'est-il réellement passé, et qu'a-t-on appris ?
+1. What is the goal?
+2. Where are we now relative to that goal?
+3. What is the biggest problem or obstacle preventing me from reaching it?
+4. How do we try to solve that problem?
+5. What do I expect to see (hypothesis)?
+6. What actually happened, and what did we learn?
 
-On répond à 1-4 pour planifier, on réfléchit sur 5-6 pour décider de recommencer. Ces questions traversent les trois phases : **exploration de problème, exploration de solution, optimisation de solution** (p. 99).
+Questions 1-4 are answered to plan; 5-6 are reflected upon to decide whether to start again. These questions run through the three phases: **problem exploration, solution exploration, solution optimization** (p. 99).
 
-**Le contexte décide de l'outil** (p. 99). Ne pas sur-designer ce qui n'est pas cœur de la proposition de valeur (conseil de Brian Kalma, ex-Zappos) : si quelqu'un a déjà résolu le problème par une best practice, implémentez-la et itérez ; réservez l'expérimentation lourde à ce qui fait ou défait votre proposition (p. 99). Le but n'est pas de tout shipper — « le mieux que vous puissiez faire, c'est tuer les mauvaises idées. Moins de features, c'est mieux » (p. 99).
+**Context decides the tool** (p. 99). Do not over-design what is not core to the value proposition (advice from Brian Kalma, former Zappos): if someone has already solved the problem with a best practice, implement it and iterate; reserve heavy experimentation for what makes or breaks your proposition (p. 99). The goal is not to ship everything — "the best thing you can do is kill bad ideas. Fewer features is better" (p. 99).
 
-## 17. Comprendre la direction et poser les métriques
+## 17. Understanding the direction and setting metrics
 
-Avant d'expérimenter, il faut quantifier l'initiative et la relier au revenu : Marquetly a chiffré le problème (55 % de partants pour manque de contenu, churn de 180 k$/mois) avant d'écrire son initiative « augmenter le contenu → doubler l'acquisition et monter la rétention à 70 % → +8 M$/an » (p. 101-102).
+Before experimenting, you must quantify the initiative and tie it to revenue: Marquetly put a number on the problem (55% leaving for lack of content, churn of $180k/month) before writing its initiative "increase content → double acquisition and raise retention to 70% → +$8M/year" (p. 101-102).
 
-**Métriques produit** (p. 104-107) :
+**Product metrics** (p. 104-107):
 
-- **Vanity metrics** : brillantes mais inactionnables (nombre d'utilisateurs, de pages vues, de logins). On les rend actionnables en ajoutant une **composante temps** (p. 105).
-- **Métriques output** (features livrées, story points) : productivité, pas produit — elles ne relient pas le travail au business (p. 105).
-- **Pirate Metrics (AARRR)** : Acquisition, Activation, Retention, Referral, Revenue — le cycle de vie de l'utilisateur en entonnoir (p. 105). L'ordre se réordonne pour un B2B à force de vente.
-- **HEART** : Happiness, Engagement, Adoption, Retention, Task success — ajoute la satisfaction et l'usage (p. 106).
+- **Vanity metrics**: shiny but unactionable (number of users, page views, logins). They are made actionable by adding a **time component** (p. 105).
+- **Output metrics** (features shipped, story points): productivity, not product — they do not connect the work to the business (p. 105).
+- **Pirate Metrics (AARRR)**: Acquisition, Activation, Retention, Referral, Revenue — the user life cycle as a funnel (p. 105). The order is rearranged for B2B with a sales force.
+- **HEART**: Happiness, Engagement, Adoption, Retention, Task success — adds satisfaction and usage (p. 106).
 
-**Un système de métriques, pas une seule** : une métrique unique se joue. Marquetly doit surveiller la rétention pendant qu'il pousse l'acquisition — ce que Perri appelle des **paires mutuellement destructrices** (p. 107). Et il faut des **leading indicators** (activation, bonheur, engagement) actionnables maintenant, car la rétention est un **lagging indicator** qu'on ne peut pas corriger avant des mois (p. 107). Une plateforme de mesure (Amplitude, Mixpanel, Pendo, Intercom, Google Analytics) est un prérequis d'une entreprise product-led (p. 107).
+**A system of metrics, not a single one**: a single metric gets gamed. Marquetly must watch retention while pushing acquisition — what Perri calls **mutually destructive pairs** (p. 107). And you need **leading indicators** (activation, happiness, engagement) that are actionable now, because retention is a **lagging indicator** you cannot correct for months (p. 107). A measurement platform (Amplitude, Mixpanel, Pendo, Intercom, Google Analytics) is a prerequisite for a product-led company (p. 107).
 
-## 18. Exploration de problème
+## 18. Problem exploration
 
-La recherche générative sert à **trouver le problème** ; l'évaluative (usability testing) vérifie si on peut *utiliser* une solution, pas si elle résout un problème (p. 111). On va à la source du problème client, on observe, on interroge le contexte.
+Generative research **finds the problem**; evaluative research (usability testing) checks whether a solution can be *used*, not whether it solves a problem (p. 111). Go to the source of the customer problem, observe, question the context.
 
-- **Le piège** : prétendre que le problème est le manque d'une feature. « Quel problème résolvez-vous ? — Nos utilisateurs n'ont pas de dashboards personnalisés. — Donc votre solution ? — Des dashboards. » (p. 112). Derrière un même « dashboard », trois problèmes différents → trois builds différents.
-- **Tomber amoureux du problème, pas de la solution** : Josh Wexler, « personne ne veut s'entendre dire que son bébé est laid ». Tuez les mauvaises idées avant d'y être accroché (p. 113).
-- **Les utilisateurs ne veulent pas d'une app** : le cas du mentorat « à la Tinder » invalidé dès les premiers entretiens (« Eww, non ») — tester la désirabilité tôt aurait économisé des mois de dev (p. 113-114).
-- **Contourner la bureaucratie** : l'anecdote Chris Matts — remonter la chaîne jusqu'à trouver qu'aucune règle n'interdisait de parler aux clients, il fallait juste remplir un formulaire (p. 114). En B2B, utilisez les account managers comme « espions de recherche ».
-- **Ce n'est pas au client de résoudre son problème** : quand il dit « je veux un bouton », demandez pourquoi. C'est votre travail de poser les bonnes questions (p. 115).
+- **The trap**: claiming the problem is the lack of a feature. "What problem do you solve? — Our users don't have custom dashboards. — So your solution? — Dashboards." (p. 112). Behind the same "dashboard" are three different problems → three different builds.
+- **Fall in love with the problem, not the solution**: Josh Wexler, "no one wants to hear their baby is ugly." Kill bad ideas before getting attached (p. 113).
+- **Users do not want an app**: the "Tinder-style" mentoring case was invalidated in the first interviews ("Eww, no") — testing desirability early would have saved months of dev (p. 113-114).
+- **Bypass the bureaucracy**: Chris Matts's anecdote — go up the chain until you find that no rule forbade talking to customers, you just had to fill out a form (p. 114). In B2B, use account managers as "research spies."
+- **Solving the problem is not the customer's job**: when they say "I want a button," ask why. Asking the right questions is your job (p. 115).
 
-Le cas Marquetly est la démonstration du kata : l'équipe croyait que le problème était « faire entrer le contenu dans le système », jusqu'à ce qu'une expérience concierge révèle que le vrai problème était **créer les vidéos** (les enseignants passaient 80 h à monter, et ne publiaient pas) (p. 116-117).
+The Marquetly case demonstrates the kata: the team believed the problem was "getting content into the system," until a concierge experiment revealed the real problem was **creating the videos** (teachers spent 80 hours editing and did not publish) (p. 116-117).
 
-## 19. Exploration de solution
+## 19. Solution exploration
 
-Trois expériences « construire pour apprendre, pas pour gagner » (p. 120-126) :
+Three "build to learn, not to win" experiments (p. 120-126):
 
-- **Concierge** : délivrer le résultat **manuellement**, sans ressembler au produit final. Rapide, sans code, boucles d'apprentissage serrées ; idéal B2B. Ne scale pas, par nature coûteux en main-d'œuvre (p. 120-122).
-- **Wizard of Oz** : le produit **ressemble** au vrai, mais le backend est manuel. Zappos a validé la vente de chaussures en ligne avec Nick qui achetait et expédiait lui-même (p. 122-124). Ne pas le laisser vivre trop longtemps : il reste manuel.
-- **Concept testing** : montrer le concept le plus léger possible (landing page, wireframe, vidéo) pour jauger la réaction. Dropbox a levé ses fonds avec une vidéo de démo sans produit (p. 124-125). Pour le rendre évaluatif, il faut un **ask** — un engagement monétaire, en temps, ou un email.
+- **Concierge**: deliver the result **manually**, without looking like the final product. Fast, no code, tight learning loops; ideal for B2B. Does not scale, by nature labor-intensive (p. 120-122).
+- **Wizard of Oz**: the product **looks** real, but the backend is manual. Zappos validated selling shoes online with Nick buying and shipping them himself (p. 122-124). Do not let it live too long: it remains manual.
+- **Concept testing**: show the lightest possible concept (landing page, wireframe, video) to gauge reaction. Dropbox raised its funding with a demo video and no product (p. 124-125). To make it evaluative, it needs an **ask** — a commitment of money, time, or an email.
 
-**Quand ne pas expérimenter lourd** : si le problème et la solution sont connus (un bouton manquant), implémentez et mesurez ensuite ; n'ajoutez pas un A/B test inutile (p. 125). Les **prototypes** servent à tester un flow, pas à valider un problème (p. 126).
+**When not to experiment heavily**: if the problem and solution are known (a missing button), implement and measure afterward; do not add a pointless A/B test (p. 125). **Prototypes** are for testing a flow, not for validating a problem (p. 126).
 
-**Sur le MVP** : « le minimum d'effort pour **apprendre** » — pas « ce qu'on a bâti dans la première release ». Perri a cessé d'utiliser le terme, trop galvaudé, et parle de *solution experimentation* (p. 121).
+**On the MVP**: "the minimum effort to **learn**" — not "what we built in the first release." Perri stopped using the term, too overused, and speaks of *solution experimentation* (p. 121).
 
-**Industries complexes et produits internes** : il n'y a pas d'excuse pour ne pas apprendre. GiveVision a simulé ses lunettes pour malvoyants avec un téléphone Android imprimé en 3D au lieu d'attendre six mois de fabrication (p. 126-129). Les outils internes se traitent comme n'importe quel produit — l'auteure a appris à ses dépens qu'une file d'attente d'utilisateurs à son bureau, c'était « sur toi, pas sur eux » (p. 129-130).
+**Complex industries and internal products**: there is no excuse for not learning. GiveVision simulated its glasses for the visually impaired with a 3D-printed Android phone instead of waiting six months for manufacturing (p. 126-129). Internal tools are treated like any other product — the author learned the hard way that a queue of users at her desk was "on you, not on them" (p. 129-130).
 
-## 20. Construire et optimiser la solution
+## 20. Building and optimizing the solution
 
-Le choix **build / partner / buy** : Karen (VP) a tranché pour racheter l'éditeur de montage vidéo plutôt que construire un an ou licencier sans ROI (p. 130, 133-134).
+The **build / partner / buy** choice: Karen (VP) decided to acquire the video-editing vendor rather than build for a year or license with no ROI (p. 130, 133-134).
 
-- **North Star** : un document qui explique le produit de façon visualisable — le problème, la solution proposée, les facteurs de succès, les outcomes visés. Pas un plan d'action ; il évolue (p. 136).
-- **Story mapping** (Jeff Patton) : décomposer le travail et aligner l'équipe autour du but, puis réduire au périmètre de la version 1 (p. 136).
-- **Cost of Delay** (Reinertsen) : « la seule chose à quantifier ». Une valeur numérique qui combine urgence et valeur ; la priorisation devient un problème d'optimisation scope × valeur × délai (p. 137-139). Matrice qualitative urgence × valeur (p. 138).
+- **North Star**: a document that explains the product in a visualizable way — the problem, the proposed solution, success factors, targeted outcomes. Not an action plan; it evolves (p. 136).
+- **Story mapping** (Jeff Patton): break down the work and align the team around the goal, then reduce to the scope for version 1 (p. 136).
+- **Cost of Delay** (Reinertsen): "the one thing to quantify." A numerical value combining urgency and value; prioritization becomes an optimization problem of scope × value × delay (p. 137-139). Qualitative urgency × value matrix (p. 138).
 
-**La vraie Definition of Done** : on a fini de développer une feature **quand elle a atteint ses objectifs**, pas quand elle est livrée. « Version 2 est le plus gros mensonge du développement logiciel » (Gothelf, p. 139). La version 1 est une hypothèse : posez les critères de succès **avant** le lancement, mesurez et itérez ; soyez prêt à rollback si les objectifs ne sont pas atteints (p. 139).
+**The real Definition of Done**: you are done developing a feature **when it has reached its objectives**, not when it ships. "Version 2 is the biggest lie in software development" (Gothelf, p. 139). Version 1 is a hypothesis: set success criteria **before** launch, measure and iterate; be ready to roll back if the objectives are not met (p. 139).
