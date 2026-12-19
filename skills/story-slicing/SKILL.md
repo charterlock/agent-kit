@@ -1,134 +1,134 @@
 ---
 name: story-slicing
-description: Découper un travail trop gros en tranches verticales livrables — par résultat, critère d'acceptation ou Good-Better-Best. Quand une story ou une feature est trop grosse.
+description: Splitting work that is too big into deliverable vertical slices — by outcome, acceptance criterion or Good-Better-Best. When a story or feature is too large.
 ---
 
-# Story slicing — découper par la valeur
+# Story slicing — splitting by value
 
-## Question à laquelle ce skill répond
+## Question this skill answers
 
-**Ce travail est trop gros pour le cycle : où et comment le couper ?**
+**Is this work too big for the cycle: where and how should it be cut?**
 
-Il ne répond pas à « faut-il le faire ? » (`prioritizing-opportunities`), ni « cette story est-elle prête ? » (`user-stories`), ni « quel test écrire ? » (`tdd-by-example`). Il produit une **tranche** : un morceau plus petit, vertical, évaluable.
+It does not answer "should we do it?" (`prioritizing-opportunities`), nor "is this story ready?" (`user-stories`), nor "which test should we write?" (`tdd-by-example`). It produces a **slice**: a smaller, vertical, evaluable piece.
 
-## Règles dures
+## Hard rules
 
-1. **Jamais de coupe horizontale.** Une tranche par couche (écran / logique / base) n'est pas une tranche : rien n'est évaluable avant la fin (p. 134-135). Chaque morceau contient un peu de chaque couche, comme un cupcake.
-2. **Une tranche se goûte.** Elle doit permettre à un utilisateur d'accomplir une tâche ou d'atteindre un but significatif (p. 136, 151). « Half a baked cake, not a half-baked cake » (p. 136).
-3. **La taille dépend de l'interlocuteur.** Un besoin utilisateur peut être gros ; c'est la story de **développement** qui doit tenir en quelques jours (p. 137-138). Ne pas reformuler le besoin pour le faire entrer dans le cycle.
-4. **Découper est une conversation, pas une édition de ticket.** Sans développeur et testeur dans la pièce, il n'y a pas eu de découpe, seulement un redécoupage de libellés (p. 140, 220).
-5. **Juste-à-temps.** Ne découper finement que ce qui entre dans le prochain cycle (p. 240). Un backlog de micro-stories fait perdre la vue d'ensemble.
-6. **Découper pour apprendre ou pour livrer, jamais pour « faire plus petit ».** Chaque tranche a un but nommé : réduire un risque, atteindre un outcome, ou vérifier un critère d'acceptation (p. 240-241).
-7. **Une tranche technique n'est pas une release.** Le *walking skeleton* est un jalon interne (p. 56). Le montrer aux utilisateurs est une embarrassment assumée par le livre.
-8. **Ne pas confondre couper et amincir.** *Split* = plusieurs stories ; *thin* = retirer le non-nécessaire d'une seule (p. 221, 227). Une story amincie reste entière.
+1. **Never cut horizontally.** A slice per layer (screen / logic / database) is not a slice: nothing is evaluable until the end (p. 134-135). Each piece contains a bit of each layer, like a cupcake.
+2. **A slice must be tasteable.** It must allow a user to accomplish a task or reach a meaningful goal (p. 136, 151). "Half a baked cake, not a half-baked cake" (p. 136).
+3. **Size depends on the person you are talking to.** A user need can be big; it is the **development** story that must fit within a few days (p. 137-138). Do not reformulate the need to make it fit the cycle.
+4. **Splitting is a conversation, not a ticket edit.** Without a developer and a tester in the room, there has been no split, only a relabeling (p. 140, 220).
+5. **Just-in-time.** Only split finely what enters the next cycle (p. 240). A backlog of micro-stories loses the big picture.
+6. **Split to learn or to deliver, never to "make it smaller".** Each slice has a named purpose: reduce a risk, reach an outcome, or verify an acceptance criterion (p. 240-241).
+7. **A technical slice is not a release.** The *walking skeleton* is an internal milestone (p. 56). Showing it to users is an embarrassment the book accepts.
+8. **Do not confuse cutting and thinning.** *Split* = several stories; *thin* = remove the unnecessary from a single one (p. 221, 227). A thinned story remains whole.
 
-## Arbre de décision
+## Decision tree
 
 ```
-Le travail ne rentre pas dans le cycle.
+Work does not fit the cycle.
 │
-├─ La solution coûte trop cher (budget, délai, complexité) ?
-│  └─ OUI → ne pas découper : changer de solution (p. 134).
-│           Revenir au problème et au résultat visé.
+├─ Does the solution cost too much (budget, schedule, complexity)?
+│  └─ YES → do not split: change the solution (p. 134).
+│           Go back to the problem and the targeted outcome.
 │
-├─ La story est-elle évaluable telle quelle ?
-│  └─ NON → découpe verticale par outcome utilisateur (p. 27-29, 136).
+├─ Is the story evaluable as it stands?
+│  └─ NO → vertical split by user outcome (p. 27-29, 136).
 │
-├─ Les critères d'acceptation se lisent-ils comme plusieurs morceaux ?
-│  └─ OUI → une story par critère vérifiable (p. 228).
+├─ Do the acceptance criteria read as several pieces?
+│  └─ YES → one story per verifiable criterion (p. 228).
 │
-├─ Peut-on retirer du contenu sans perdre la valeur ?
-│  └─ OUI → Good-Better-Best : redescendre à « good enough for now » (p. 229-232).
+├─ Can content be removed without losing value?
+│  └─ YES → Good-Better-Best: come down to "good enough for now" (p. 229-232).
 │
-├─ Le risque dominant est-il technique (perf, intégration, échelle) ?
-│  └─ OUI → première tranche = functional walking skeleton (p. 55),
-│           jalon interne, pas une release (p. 56).
+├─ Is the dominant risk technical (performance, integration, scale)?
+│  └─ YES → first slice = functional walking skeleton (p. 55),
+│           internal milestone, not a release (p. 56).
 │
-└─ Aucun de ces cas ?
-   └─ La story est peut-être déjà à la bonne taille.
-      Ne pas découper. Vérifier la readiness avec `user-stories`.
+└─ None of these cases?
+   └─ The story is perhaps already the right size.
+      Do not split. Check readiness with `user-stories`.
 ```
 
-## Les quatre gestes, avec leur critère de réussite
+## The four moves, with their success criterion
 
-| Geste | On l'utilise quand | Critère de réussite | Page |
+| Move | Use it when | Success criterion | Page |
 |---|---|---|---|
-| Couper par outcome | la story mélange plusieurs buts utilisateur | chaque tranche sert un acteur et un résultat nommés | p. 27-29 |
-| Couper par critère d'acceptation | les critères sont déjà écrits et hétérogènes | chaque tranche vérifie un critère, démontrable seule | p. 228 |
-| Amincir par Good-Better-Best | la story est bonne mais trop riche | une version « good enough » reste utile et livrable | p. 229-232 |
-| Traverser tôt (walking skeleton) | le risque est technique, pas fonctionnel | la tranche expose le risque avant d'ajouter des features | p. 55-56 |
+| Split by outcome | the story mixes several user goals | each slice serves a named actor and result | p. 27-29 |
+| Split by acceptance criterion | the criteria are already written and heterogeneous | each slice verifies one criterion, demonstrable alone | p. 228 |
+| Thin by Good-Better-Best | the story is good but too rich | a "good enough" version remains useful and deliverable | p. 229-232 |
+| Traverse early (walking skeleton) | the risk is technical, not functional | the slice exposes the risk before adding features | p. 55-56 |
 
-**Ce ne sont pas des patterns numérotés.** Patton ne fournit aucune taxonomie ; présenter cette liste comme exhaustive serait une invention. Si aucun geste ne s'applique, le dire.
+**These are not numbered patterns.** Patton provides no taxonomy; presenting this list as exhaustive would be an invention. If no move applies, say so.
 
-## Signaux d'alerte
+## Warning signs
 
-| Signal | Ce qu'il révèle | Réponse |
+| Signal | What it reveals | Response |
 |---|---|---|
-| « On découpe en front / back / base » | coupe horizontale | refuser : rien d'évaluable |
-| « C'est un epic, pas une story » dit sur un ton de reproche | abus de vocabulaire | l'epic est peut-être la bonne taille métier (p. 141) |
-| Le backlog est plein de stories de 2 jours | découpe d'avance | remonter d'un niveau, découper juste-à-temps (p. 240) |
-| Une story par écran | découpe par UI, pas par tâche | vérifier le but utilisateur atteint (p. 151) |
-| « MVP » employé pour une version dégradée | mauvaise définition | c'est le plus petit produit qui atteint le résultat (p. 33) |
-| Personne ne parle pendant l'atelier | réunion, pas atelier | arrêter, réduire à 3-5 personnes (p. 221, 225) |
-| La tranche n'a pas de résultat nommé | découpe sans but | nommer l'outcome ou le risque avant de couper |
+| "Let's split into front / back / database" | horizontal cut | refuse: nothing evaluable |
+| "It's an epic, not a story" said reproachfully | vocabulary abuse | the epic may be the right business size (p. 141) |
+| The backlog is full of 2-day stories | splitting in advance | go back up a level, split just-in-time (p. 240) |
+| One story per screen | split by UI, not by task | check the user goal reached (p. 151) |
+| "MVP" used for a degraded version | wrong definition | it is the smallest product that reaches the outcome (p. 33) |
+| No one speaks during the workshop | meeting, not workshop | stop, reduce to 3-5 people (p. 221, 225) |
+| The slice has no named outcome | aimless split | name the outcome or risk before cutting |
 
-## Checklist de revue d'une découpe
+## Review checklist for a split
 
-Pour chaque tranche proposée :
+For each proposed slice:
 
-- [ ] Elle est **verticale** : un peu de chaque couche, pas une couche entière.
-- [ ] Elle est **évaluable seule** : un utilisateur peut accomplir quelque chose, ou l'équipe peut mesurer un risque.
-- [ ] Son **but est nommé** : outcome, critère d'acceptation, ou risque.
-- [ ] Elle tient dans le **cycle** — sinon, elle se découpe encore.
-- [ ] Elle **ne dépend pas d'une tranche ultérieure** pour avoir de la valeur.
-- [ ] Le **découpage est justifié par une conversation** avec les builders, pas par le format d'un outil.
-- [ ] Les tranches **non nécessaires au cycle** ne sont pas découpées.
-- [ ] Si c'est un *walking skeleton*, il est **explicitement interne** et n'est pas annoncé comme une release.
+- [ ] It is **vertical**: a bit of each layer, not one whole layer.
+- [ ] It is **evaluable alone**: a user can accomplish something, or the team can measure a risk.
+- [ ] Its **purpose is named**: outcome, acceptance criterion, or risk.
+- [ ] It fits the **cycle** — otherwise, split it further.
+- [ ] It **does not depend on a later slice** for value.
+- [ ] The **split is justified by a conversation** with the builders, not by a tool format.
+- [ ] Slices **not needed for the cycle** are not split.
+- [ ] If it is a *walking skeleton*, it is **explicitly internal** and not announced as a release.
 
-## Format de réponse
+## Response format
 
 ```
-## Découpe proposée
+## Proposed split
 
-**Travail d'origine** : <une phrase, avec le besoin ou l'outcome>
-**Pourquoi il ne rentre pas** : <taille / risque / coût — et lequel des trois>
-**Geste retenu** : <outcome | critère d'acceptation | Good-Better-Best | walking skeleton>
-**Justification** : <page et phrase du livre>
+**Original work**: <one sentence, with the need or outcome>
+**Why it does not fit**: <size / risk / cost — and which of the three>
+**Move chosen**: <outcome | acceptance criterion | Good-Better-Best | walking skeleton>
+**Justification**: <book page and quote>
 
-| Tranche | But nommé | Ce qu'elle prouve | Taille estimée |
+| Slice | Named purpose | What it proves | Estimated size |
 |---|---|---|---|
 
-**Ce qui n'est pas découpé, et pourquoi** : <le reste du backlog reste gros>
-**Risque de la découpe** : <ce que cette coupe pourrait casser>
-**Décision à reprendre si** : <condition>
+**What is not split, and why**: <the rest of the backlog stays big>
+**Risk of the split**: <what this cut could break>
+**Decision to revisit if**: <condition>
 ```
 
-Si le cas ne relève pas d'une découpe : le dire en une phrase et renvoyer au skill compétent.
+If the case does not call for a split: say so in one sentence and refer to the competent skill.
 
-## Refus explicites
+## Explicit refusals
 
-- Refuser de découper **sans conversation** avec un développeur et un testeur.
-- Refuser une **coupe par couche technique**, même présentée comme « plus simple à planifier ».
-- Refuser d'appeler **MVP** une version dégradée sans outcome nommé.
-- Refuser de découper **tout le backlog** d'avance.
-- Refuser de **prioriser** entre deux outcomes : c'est `prioritizing-opportunities`.
-- Refuser de **juger la readiness** d'une story : c'est `user-stories`.
-- Refuser de décrire **un scénario complet avec ses branches** : c'est `use-cases`.
-- Refuser d'inventer un **catalogue de patterns** que le livre ne contient pas.
+- Refuse to split **without a conversation** with a developer and a tester.
+- Refuse a **cut by technical layer**, even presented as "simpler to plan".
+- Refuse to call **MVP** a degraded version with no named outcome.
+- Refuse to split **the whole backlog** in advance.
+- Refuse to **prioritize** between two outcomes: that is `prioritizing-opportunities`.
+- Refuse to **judge the readiness** of a story: that is `user-stories`.
+- Refuse to describe **a complete scenario with its branches**: that is `use-cases`.
+- Refuse to invent a **pattern catalog** the book does not contain.
 
-## Délégations
+## Delegations
 
 | Situation | Skill |
 |---|---|
-| La story est-elle prête, au sens INVEST ? | `user-stories` |
-| Faut-il poursuivre cette opportunité ? | `prioritizing-opportunities` |
-| Quel résultat mesurer, et comment ? | `framing-outcomes` |
-| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
-| Quel scénario complet, avec quelles extensions ? | `use-cases` |
-| Par où entrer dans le code, et quand est-ce fini ? | `outside-in-tdd` |
-| Quel test écrire maintenant ? | `tdd-by-example` |
-| Où tracer une frontière, dans quel sens vont les dépendances ? | `clean-architecture` |
+| Is the story ready, in the INVEST sense? | `user-stories` |
+| Should this opportunity be pursued? | `prioritizing-opportunities` |
+| Which outcome to measure, and how? | `framing-outcomes` |
+| Which impact must change, for which actor, through which deliverable? | `impact-mapping` |
+| Which complete scenario, with which extensions? | `use-cases` |
+| Where to enter the code, and when is it done? | `outside-in-tdd` |
+| Which test to write now? | `tdd-by-example` |
+| Where to draw a boundary, which way do dependencies point? | `clean-architecture` |
 
-## Référence complète
+## Full reference
 
-`docs/agent-kit/user-story-mapping/` — tranche : ch. 2-4, 10-12, 16-17. Commencer par `00-index.md` pour la pagination (`page imprimée = page PDF − 46`) et les chapitres écartés.
+`docs/agent-kit/user-story-mapping/` — slices: ch. 2-4, 10-12, 16-17. Start with `00-index.md` for pagination (`printed page = PDF page − 46`) and the chapters excluded.

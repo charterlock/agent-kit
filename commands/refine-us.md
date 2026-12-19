@@ -1,105 +1,105 @@
 ---
-description: Prépare la porte de readiness d'une US — brouillonne les critères d'acceptation, sépare métier et technique, liste hypothèses et questions, propose une découpe. Ne code rien.
+description: Prepares the readiness gate of a US — drafts acceptance criteria, separates business and technical, lists assumptions and questions, proposes a slice. Do not code anything.
 ---
 
-US : $ARGUMENTS
+US: $ARGUMENTS
 
-Si l'entrée ci-dessus est vide, demande d'abord le rôle, la capacité et le bénéfice visés, puis arrête-toi. Ne rédige rien sans US.
+If the input above is empty, first ask for the target role, capability and benefit, then stop. Do not write anything without a US.
 
-Si l'entrée est un chemin (`docs/us/NN-<slug>.md`), lis le fichier en entier : la US est son contenu, pas le chemin. Sa ligne `Verdict` fait foi — une US `PAS PRÊTE` reste `PAS PRÊTE` jusqu'à ce que le PO écrive sa validation.
+If the input is a path (`docs/us/NN-<slug>.md`), read the whole file: the US is its content, not the path. Its `Verdict` line is authoritative — a `NOT READY` US remains `NOT READY` until the PO writes their validation.
 
-Tu rédiges des scénarios **candidats**, pas des critères décidés. Aucun code, aucune modification de fichier, aucun test.
+You draft **candidate** scenarios, not decided criteria. No code, no file modification, no test.
 
-Rends exactement ceci :
+Return exactly this:
 
-## Scénarios proposés
+## Proposed scenarios
 
-5 à 8 scénarios. Chacun garde l'identifiant `S1…Sn` de la US ; un scénario ajouté prend le prochain numéro. Pour chacun un titre et un bloc :
+5 to 8 scenarios. Each keeps the `S1…Sn` identifier from the US; an added scenario takes the next number. For each one, a title and a block:
 
 ```text
-S<n> — <titre>
-Étant donné <contexte concret>
-Quand <action>
-Alors <résultat observable>
+S<n> — <title>
+Given <concrete context>
+When <action>
+Then <observable result>
 ```
 
-Valeurs concrètes — montants, devises, états, dates, identifiants. Jamais « valide », « correct » ou « normal ». Un scénario = un comportement observable. Les cas d'erreur et les cas limites sont obligatoires : ce sont eux qui portent les invariants.
+Concrete values — amounts, currencies, states, dates, identifiers. Never "valid", "correct" or "normal". One scenario = one observable behavior. Error and boundary cases are mandatory: they are the ones that carry the invariants.
 
-L'identifiant `S<n>` est la **poignée de la liaison exécutable** : c'est lui que le test portera (`test_s1_…` ou `@S1`). Un scénario sans identifiant stable ou sans résultat observable n'est pas exécutable, donc pas prêt.
+The `S<n>` identifier is the **handle of the executable link**: it is what the test will carry (`test_s1_…` or `@S1`). A scenario without a stable identifier or without an observable result is not executable, therefore not ready.
 
-## Séparation
+## Separation
 
-| # | Scénario | Métier — à valider par le PO | Technique — décision dev |
+| # | Scenario | Business — to be validated by the PO | Technical — dev decision |
 |---|---|---|---|
 
-Technique : timeout, reprise, double soumission, idempotence, état vide, concurrence, ordre des appels. Métier : tout ce qui engage une règle, un droit, un montant, une obligation.
+Technical: timeout, retry, double submission, idempotence, empty state, concurrency, call order. Business: everything that commits a rule, a right, an amount, an obligation.
 
-## Hypothèses
+## Assumptions
 
-Chaque hypothèse prise pour écrire un scénario, une par ligne, préfixée `H1`, `H2`… Une hypothèse non validée reste une hypothèse, même si elle paraît évidente.
+Each assumption made to write a scenario, one per line, prefixed `H1`, `H2`… An unvalidated assumption remains an assumption, even if it seems obvious.
 
-## Questions ouvertes
+## Open questions
 
-Une question par ligne, préfixée `Q1`, `Q2`… Sans réponse inventée. Ce sont les questions à poser au PO, pas des points à trancher seul.
+One question per line, prefixed `Q1`, `Q2`… No invented answer. These are questions to ask the PO, not points to settle alone.
 
-## Ce qui n'est pas couvert
+## What is not covered
 
-Les cas que tu ne sais pas trancher, et ceux qui demandent une décision de périmètre.
+The cases you cannot settle, and those that require a scope decision.
 
-## Découpe proposée
+## Proposed slice
 
-Seulement si l'US ne tient pas en 5 à 8 scénarios. Propose 2 à 4 tranches, chacune avec :
+Only if the US does not fit in 5 to 8 scenarios. Propose 2 to 4 slices, each with:
 
 ```text
-Tranche <n> — <titre>
-Test d'acceptation : <ce qui doit être démontrable au client>
-Ce qui est dehors : <ce que cette tranche ne fait pas>
+Slice <n> — <title>
+Acceptance test: <what must be demonstrable to the client>
+Out of scope: <what this slice does not do>
 ```
 
-Puis vérifie chaque tranche contre trois critères, et dis laquelle échoue :
+Then check each slice against three criteria, and say which one fails:
 
-1. elle a son propre test d'acceptation en langage métier (GOOS p. 39) ;
-2. elle traverse le système de bout en bout, pas une couche (GOOS p. 4) ;
-3. elle a un critère de fin observable (GOOS p. 41).
+1. it has its own acceptance test in business language (GOOS p. 39);
+2. it goes through the system end to end, not a layer (GOOS p. 4);
+3. it has an observable completion criterion (GOOS p. 41).
 
-Une tranche qui échoue au critère 2 est un plan de construction déguisé, pas une tranche. Le **principe** de découpe vient de Cohn (`slice the cake`, p. 75-76), le **critère de validité** de GOOS (p. 4, 39-41) ; aucun catalogue de patterns n'existe dans ces sources. Pour choisir le **geste** — par outcome, par critère d'acceptation, Good-Better-Best, walking skeleton fonctionnel — et vérifier que la coupe est verticale, charger `story-slicing`.
+A slice that fails criterion 2 is a disguised construction plan, not a slice. The **principle** of slicing comes from Cohn (`slice the cake`, p. 75-76), the **validity criterion** from GOOS (p. 4, 39-41); no catalogue of patterns exists in these sources. To choose the **gesture** — by outcome, by acceptance criterion, Good-Better-Best, functional walking skeleton — and check that the cut is vertical, load `story-slicing`.
 
-## Verdict de readiness
+## Readiness verdict
 
-Rends un verdict binaire, et justifie-le en une ligne par critère.
+Return a binary verdict, and justify it in one line per criterion.
 
-| Critère | Oui / Non |
+| Criterion | Yes / No |
 |---|---|
-| Un rôle, une capacité, un bénéfice, en une phrase | |
-| 3 à 6 critères d'acceptation concrets, avec des valeurs réelles | |
-| Au moins un cas d'erreur ou limite | |
-| Le hors-périmètre est écrit | |
-| Le PO a validé explicitement : ligne « Le PO a validé dans ce fichier » à `Oui` **et** ligne `**Validé par**` avec un nom et une date, écrites dans le texte de l'US — une hypothèse non validée, ou un `Oui` sans nom ni date, fait échouer ce critère | |
+| One role, one capability, one benefit, in one sentence | |
+| 3 to 6 concrete acceptance criteria, with real values | |
+| At least one error or boundary case | |
+| Out of scope is written | |
+| The PO has validated explicitly: line "The PO has validated in this file" set to `Yes` **and** line `**Validated by**` with a name and a date, written in the US text — an unvalidated assumption, or a `Yes` without a name or date, fails this criterion | |
 
-**Verdict** : `PRÊTE` seulement si les cinq critères sont à oui. Sinon `PAS PRÊTE`, avec la liste de ce qui manque. Une US `PAS PRÊTE` ne doit pas entrer dans `tdd-pair`.
+**Verdict**: `READY` only if all five criteria are yes. Otherwise `NOT READY`, with the list of what is missing. A `NOT READY` US must not enter `tdd-pair`.
 
-## Prochaine étape
+## Next step
 
-Termine par la ligne qui correspond au verdict :
+End with the line matching the verdict:
 
-- `PAS PRÊTE`, validation du PO absente → le PO fait lui-même le geste de validation dans le fichier de la US : ligne « Le PO a validé dans ce fichier » à `Oui`, et ligne `**Validé par** : <nom>, <AAAA-MM-JJ>`. Puis relancer `/refine-us <chemin>`.
-- `PAS PRÊTE`, question ouverte ou hypothèse → le PO répond, la US est mise à jour, puis relancer `/refine-us <chemin>`.
-- Découpe proposée → le PO choisit les tranches ; chaque tranche repasse par `/refine-us`.
-- `PRÊTE` → mettre `Étape` à `tdd-pair` dans `docs/us/00-index.md` (cette commande n'écrit pas), puis `tdd-pair` (agent primary, `Tab`) avec le chemin de la US. Le bloc `## Exécution` de `docs/us/00-index.md` doit être rempli avant le premier rouge : `/setup` le détecte.
+- `NOT READY`, PO validation absent → the PO makes the validation gesture themselves in the US file: line "The PO has validated in this file" set to `Yes`, and line `**Validated by**: <name>, <YYYY-MM-DD>`. Then rerun `/refine-us <path>`.
+- `NOT READY`, open question or assumption → the PO answers, the US is updated, then rerun `/refine-us <path>`.
+- Slice proposed → the PO chooses the slices; each slice goes through `/refine-us` again.
+- `READY` → set `Stage` to `tdd-pair` in `docs/us/00-index.md` (this command does not write), then `tdd-pair` (primary agent, `Tab`) with the US path. The `## Execution` block of `docs/us/00-index.md` must be filled before the first red: `/setup` detects it.
 
-## Règles
+## Rules
 
-- Ne jamais présenter une hypothèse comme un critère validé.
-- Cette commande ne sait pas si le PO a validé : elle rend `PAS PRÊTE` tant que le geste de validation (ligne `Oui` + `**Validé par**` avec nom et date) n'est pas écrit dans l'US. Un « c'est validé » dit dans la conversation n'est pas ce geste : ne jamais remplir ces deux lignes à la place du PO. L'utilisateur les écrit et relance la commande, ou passe directement à `tdd-pair` avec les scénarios validés.
-- Ne pas inventer une règle métier : la mettre en question ouverte.
-- Ne pas écrire de test ni de code : la sortie validée repart vers `tdd-pair`, qui la prendra comme Test List de niveau US.
-- Si l'US est trop grosse pour 5 à 8 scénarios, le dire et remplir « Découpe proposée » plutôt que de comprimer.
-- Ne jamais nommer une technique de découpe (SPIDR…) comme si elle venait du kit : le principe est sourcé (Cohn p. 75-76), le catalogue de patterns ne l'est pas ; les quatre gestes de Patton sont sourcés mais ne forment pas un catalogue (`story-slicing`).
-- Si l'US contient déjà des scénarios, ne pas les réécrire : signaler ceux qui sont ambigus, non testables ou multi-comportements, et proposer la correction.
-- **Ne jamais renuméroter un scénario existant.** Un scénario validé garde son identifiant, même si l'ordre logique change ; un nouveau scénario prend le prochain numéro. C'est ce qui permet à `/verify-us` de retrouver le test de chaque scénario.
-- **Un scénario sans résultat observable n'est pas exécutable.** Le reformuler ou le renvoyer en question ouverte ; ne pas le déclarer prêt parce qu'il « se comprend ».
-- **Ne pas choisir le framework de test.** La liaison exécutable est une décision du dev ; cette commande vérifie seulement que le scénario peut être lié.
+- Never present an assumption as a validated criterion.
+- This command does not know whether the PO has validated: it returns `NOT READY` as long as the validation gesture (line `Yes` + `**Validated by**` with name and date) is not written in the US. A "it's validated" said in the conversation is not this gesture: never fill these two lines on the PO's behalf. The user writes them and reruns the command, or goes straight to `tdd-pair` with the validated scenarios.
+- Do not invent a business rule: put it in open questions.
+- Do not write a test or code: the validated output goes back to `tdd-pair`, which will take it as a US-level Test List.
+- If the US is too big for 5 to 8 scenarios, say so and fill in "Proposed slice" rather than compressing.
+- Never name a slicing technique (SPIDR…) as if it came from the kit: the principle is sourced (Cohn p. 75-76), the pattern catalogue is not; Patton's four gestures are sourced but do not form a catalogue (`story-slicing`).
+- If the US already contains scenarios, do not rewrite them: flag those that are ambiguous, untestable or cover multiple behaviors, and propose the correction.
+- **Never renumber an existing scenario.** A validated scenario keeps its identifier, even if the logical order changes; a new scenario takes the next number. This is what allows `/verify-us` to find the test for each scenario.
+- **A scenario without an observable result is not executable.** Rephrase it or send it back as an open question; do not declare it ready because it "makes sense".
+- **Do not choose the test framework.** The executable link is a dev decision; this command only checks that the scenario can be linked.
 
 ---
 
-**Provenance** : les critères de readiness sont sourcés — INVEST (Cohn, p. 17-30), testabilité (p. 27), story fermée (p. 76-77), le client spécifie les tests (p. 69). Le format `Étant donné / Quand / Alors` est une notation du kit, pas de Cohn. Le principe de découpe est sourcé (p. 75-76) ; le catalogue de patterns ne l'est pas. Les gestes de découpe et la coupe verticale viennent de Patton, `docs/agent-kit/user-story-mapping/` (p. 134-136, 228-232) ; le critère de validité d'une tranche vient de GOOS (p. 4, 39-41). La stabilité des identifiants `S1…Sn` est une **convention du kit**, pas une règle de Cohn : elle rend la couverture vérifiable par `/verify-us`.
+**Provenance**: the readiness criteria are sourced — INVEST (Cohn, p. 17-30), testability (p. 27), closed story (p. 76-77), the customer specifies the tests (p. 69). The `Given / When / Then` format is a kit notation, not Cohn's. The slicing principle is sourced (p. 75-76); the catalogue of patterns is not. The slicing gestures and the vertical cut come from Patton, `docs/agent-kit/user-story-mapping/` (p. 134-136, 228-232); the validity criterion of a slice comes from GOOS (p. 4, 39-41). The stability of the `S1…Sn` identifiers is a **kit convention**, not a Cohn rule: it makes coverage verifiable by `/verify-us`.

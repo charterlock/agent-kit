@@ -1,83 +1,83 @@
 ---
 name: enterprise-persistence
-description: Logique métier et persistance sans couplage à l'ORM — Transaction Script, Domain Model, Data Mapper, Unit of Work. Quand on choisit un style de domaine ou que la persistance fuit dans le domaine.
+description: Business logic and persistence without ORM coupling — Transaction Script, Domain Model, Data Mapper, Unit of Work. When choosing a domain style or persistence leaks into the domain.
 ---
 
-# Persistance d'entreprise — choisir le style, tenir les mécanismes
+# Enterprise persistence — choosing the style, holding the mechanisms
 
-Référence complète : `docs/agent-kit/poeaa/` (ch. 1-3, 5, 9-12, 16 ; pages du **PDF**, voir `00-index.md`). **Détail à la demande** : `docs/agent-kit/poeaa/09-quick-reference.md` (§ 3 coût des styles, § 4 mécanismes, § 5 concurrence, § 6 identité, associations, objets possédés, héritage, § 7 signaux, § 8 checklist, § 10 refus complets).
+Full reference: `docs/agent-kit/poeaa/` (ch. 1-3, 5, 9-12, 16; **PDF** pages, see `00-index.md`). **Detail on demand**: `docs/agent-kit/poeaa/09-quick-reference.md` (§ 3 cost of styles, § 4 mechanisms, § 5 concurrency, § 6 identity, associations, owned objects, inheritance, § 7 signals, § 8 checklist, § 10 full refusals).
 
-**Périmètre** : le choix du **style de logique métier** (Transaction Script, Domain Model, Table Module, Service Layer), les **mécanismes** (Data Mapper, Unit of Work, Identity Map, Lazy Load), le **mapping structurel** et la **concurrence hors ligne**. Hors périmètre : invariants et agrégat (`ddd-tactical`, `ddd-implementing`), REPOSITORY (`ddd-tactical`), direction des dépendances (`clean-architecture`), qualité du code (`clean-code`). Les patterns sont **conceptuels** : aucune règle ne nomme un langage ni un ORM. Un mécanisme sans son coût est une recette ; ce skill n'en donne pas.
+**Scope**: choosing the **business logic style** (Transaction Script, Domain Model, Table Module, Service Layer), the **mechanisms** (Data Mapper, Unit of Work, Identity Map, Lazy Load), **structural mapping** and **offline concurrency**. Out of scope: invariants and aggregate (`ddd-tactical`, `ddd-implementing`), REPOSITORY (`ddd-tactical`), dependency direction (`clean-architecture`), code quality (`clean-code`). Patterns are **conceptual**: no rule names a language or an ORM. A mechanism without its cost is a recipe; this skill does not give one.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Le style se choisit sur la complexité de la logique métier**, pas sur la mode ni la bibliothèque (p. 43).
-2. **Aucune règle ne nomme un framework** : « unité de travail », pas « session Hibernate ».
-3. **Un gateway n'est pas un Repository, un Data Mapper non plus.** Le Repository est une abstraction de collection orientée agrégat.
-4. **La frontière transactionnelle est un agrégat**, décidée par le service applicatif. L'unité de travail l'exécute, elle ne la définit pas.
-5. **Une seule instance par enregistrement dans une unité de travail** (p. 196).
-6. **Le chargement paresseux est une décision** ; sans stratégie de chargement, le N+1 est certain (p. 202).
-7. **La concurrence hors ligne se règle par détection ou prévention**, jamais par un verrou par entité : il contredit la frontière d'agrégat (p. 421).
-8. **Tout mécanisme vient avec son prix.** Pas de prix nommé, pas de recommandation.
-9. **Une clé est non signifiante et immuable** (p. 215) ; la clé métier devient un attribut. Génération : séquence ou réservation par blocs ; l'auto-incrément empêche d'insérer des objets liés dans la même transaction (p. 217).
-10. **L'héritage se mappe par un choix de schéma** (Single, Class, Concrete Table), mesuré en jointures, clés et refactorings (p. 272, 280, 289). Mixer est permis.
+1. **The style is chosen on business logic complexity**, not on fashion or on the library (p. 43).
+2. **No rule names a framework**: "unit of work", not "Hibernate session".
+3. **A gateway is not a Repository, nor is a Data Mapper.** Repository is an aggregate-oriented collection abstraction.
+4. **The transactional boundary is an aggregate**, decided by the application service. The unit of work executes it, it does not define it.
+5. **One instance per record in a unit of work** (p. 196).
+6. **Lazy loading is a decision**; without a loading strategy, N+1 is certain (p. 202).
+7. **Offline concurrency is handled by detection or prevention**, never by a per-entity lock: it contradicts the aggregate boundary (p. 421).
+8. **Every mechanism comes with its price.** No named price, no recommendation.
+9. **A key is non-significant and immutable** (p. 215); the business key becomes an attribute. Generation: sequence or block reservation; auto-increment prevents inserting related objects in the same transaction (p. 217).
+10. **Inheritance is mapped by a schema choice** (Single, Class, Concrete Table), measured in joins, keys and refactorings (p. 272, 280, 289). Mixing is allowed.
 
-## 2. Arbre de décision — quel style ?
-
-```
-Des règles qui varient, se ramifient ou se répètent ?
-├─ non (CRUD, procédures stables)
-│   ├─ Record Sets fournis par l'environnement → Table Module + Table Data Gateway
-│   └─ sinon → Transaction Script + gateway
-└─ oui (invariants, calculs qui changent)
-    ├─ schéma proche du modèle, domaine simple → Domain Model simple + Active Record
-    └─ domaine riche, schéma qui varie → Domain Model riche + Data Mapper (+ REPOSITORY)
-Plusieurs types de clients, ou plusieurs ressources par cas d'usage → Service Layer.
-Un client, une ressource → ne pas l'ajouter.
-```
-
-Le point de bascule n'est pas un chiffre : duplication entre transactions, cascade de `if` sur un type, règles volatiles (p. 43-44, 123). **Service Layer** : le calcul et les invariants vont dans le modèle ; notifier, publier, orchestrer, transactionner vont dans le service (p. 144). Prix des styles : `09-quick-reference.md` § 3.
-
-## 3. Les mécanismes et leur prix
-
-- **Unit of Work** : qui suit les changements et commit ? Sans elle, écritures partielles et `save()` oubliés. Prix : portée, enregistrement, ordre des écritures. Une par transaction métier, jamais partagée entre threads (p. 191).
-- **Identity Map** : deux lectures, une instance. Sans elle, modifications qui s'écrasent. Prix : cache à invalider, portée = transaction (p. 197).
-- **Lazy Load** : quand arrive la donnée ? Prix : proxies, identité, ripple loading (p. 200-210).
-- **Data Mapper** : isole le domaine du schéma. Prix : couche complexe, à acheter plutôt qu'à construire.
-
-## 4. Concurrence hors ligne
+## 2. Decision tree — which style?
 
 ```
-La transaction métier tient-elle dans une requête ? oui → transaction système.
-non → concurrence faible, non-scalabilité acceptable → transaction longue assumée
-    → sinon : conflit rare → Optimistic Offline Lock (version au commit, p. 82)
-              conflit fréquent ou coûteux → Pessimistic Offline Lock (verrou immédiat)
-              plusieurs objets forment un tout → Coarse-Grained Lock sur la racine (p. 420-421)
+Rules that vary, branch or repeat?
+├─ no (CRUD, stable procedures)
+│   ├─ Record Sets provided by the environment → Table Module + Table Data Gateway
+│   └─ otherwise → Transaction Script + gateway
+└─ yes (invariants, calculations that change)
+    ├─ schema close to the model, simple domain → simple Domain Model + Active Record
+    └─ rich domain, schema that varies → rich Domain Model + Data Mapper (+ REPOSITORY)
+Several client types, or several resources per use case → Service Layer.
+One client, one resource → do not add it.
 ```
 
-Le verrou doit être **implicite** (framework, layer supertype) : un oubli le rend inutile (p. 429-430).
+The tipping point is not a number: duplication across transactions, cascading `if` on a type, volatile rules (p. 43-44, 123). **Service Layer**: calculation and invariants go in the model; notify, publish, orchestrate, wrap in transactions go in the service (p. 144). Cost of styles: `09-quick-reference.md` § 3.
 
-## 5. Mapping structurel
+## 3. The mechanisms and their price
+
+- **Unit of Work**: who tracks changes and commits? Without it, partial writes and forgotten `save()`. Price: scope, registration, write ordering. One per business transaction, never shared across threads (p. 191).
+- **Identity Map**: two reads, one instance. Without it, modifications overwrite each other. Price: cache to invalidate, scope = transaction (p. 197).
+- **Lazy Load**: when does the data arrive? Price: proxies, identity, ripple loading (p. 200-210).
+- **Data Mapper**: isolates the domain from the schema. Price: complex layer, buy rather than build.
+
+## 4. Offline concurrency
 
 ```
-Retrouvé seul (identité) ? oui : association simple → Foreign Key Mapping (clé côté enfant) ;
-  plusieurs-à-plusieurs → Association Table Mapping ; hiérarchie → Single / Class / Concrete Table.
-non (vit dans un propriétaire) : valeur interrogeable en SQL → Embedded Value ;
-  possédé, référence externe nulle → Dependent Mapping (incompatible avec Unit of Work) ;
-  graphe isolé, jamais interrogé en SQL → Serialized LOB.
+Does the business transaction fit in one request? yes → system transaction.
+no → low concurrency, acceptable non-scalability → accepted long transaction
+    → otherwise: rare conflict → Optimistic Offline Lock (version at commit, p. 82)
+               frequent or costly conflict → Pessimistic Offline Lock (immediate lock)
+               several objects form a whole → Coarse-Grained Lock on the root (p. 420-421)
 ```
 
-## 6. Format de réponse
+The lock must be **implicit** (framework, layer supertype): forgetting it makes it useless (p. 429-430).
 
-1. **Style** et le signal qui le justifie. 2. **Persistance** : gateway, Active Record ou Data Mapper. 3. **Mécanismes** nécessaires, chacun avec son prix. 4. **Frontière transactionnelle** : quel agrégat, qui commit. 5. **Mapping** : identité, côté de la clé étrangère, objets possédés, héritage, avec leur coût. 6. **Concurrence** : lequel, sur quoi. 7. **Le test qui prouve le choix** : deux lectures, deux sessions, un commit.
+## 5. Structural mapping
 
-## 7. Refus
+```
+Found on its own (identity)? yes: simple association → Foreign Key Mapping (key on child side) ;
+  many-to-many → Association Table Mapping ; hierarchy → Single / Class / Concrete Table.
+no (lives inside an owner): value queryable in SQL → Embedded Value ;
+  owned, null external reference → Dependent Mapping (incompatible with Unit of Work) ;
+  isolated graph, never queried in SQL → Serialized LOB.
+```
 
-- « Verrouille toutes les entités » : contention et contradiction avec l'agrégat (p. 412, 421).
-- « Utilise le numéro client comme clé » : clé signifiante, donc mutable (p. 215).
-- « C'est un Repository » (d'un gateway) : un gateway traduit des données.
-- « Ajoute un `save()` après chaque modification » : c'est l'absence d'unité de travail.
-- « Quel ORM choisir ? » : hors périmètre, le choix d'outil appartient au projet.
-- « On verra la concurrence en production » : elle est difficile à tester (p. 78).
+## 6. Response format
 
-Liste complète : `09-quick-reference.md` § 10.
+1. **Style** and the signal that justifies it. 2. **Persistence**: gateway, Active Record or Data Mapper. 3. **Mechanisms** needed, each with its price. 4. **Transactional boundary**: which aggregate, who commits. 5. **Mapping**: identity, foreign key side, owned objects, inheritance, with their cost. 6. **Concurrency**: which one, on what. 7. **The test that proves the choice**: two reads, two sessions, one commit.
+
+## 7. Refusals
+
+- "Lock all entities": contention and contradiction with the aggregate (p. 412, 421).
+- "Use the customer number as key": significant key, hence mutable (p. 215).
+- "This is a Repository" (about a gateway): a gateway translates data.
+- "Add a `save()` after each modification": that is the absence of a unit of work.
+- "Which ORM should we choose?": out of scope, tool choice belongs to the project.
+- "We'll see about concurrency in production": it is hard to test (p. 78).
+
+Full list: `09-quick-reference.md` § 10.

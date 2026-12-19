@@ -1,65 +1,65 @@
 ---
 name: agent-harness
-description: Harnais d'agent — graphe d'orchestration, portes exécutables, arrêts observables, boucles bornées. Quand un agent s'arrête de lui-même ou qu'on ne sait pas si une étape a réussi.
+description: Agent harness — orchestration graph, executable gates, observable stops, bounded loops. When an agent stops on its own or you cannot tell whether a step succeeded.
 ---
 
-# Le harnais — un graphe, pas une boucle
+# The harness — a graph, not a loop
 
-Référence complète : `docs/agent-kit/resilience/` (`03-stability-patterns.md` : bornes), `docs/agent-kit/goos/` (`02-walking-skeleton.md` : critère de fin), `docs/agent-kit/specification-by-example/` (`05-refining-automating.md` : spec exécutable), `docs/agent-kit/software-testing/` (`01-ripr-model.md` : sensibilité d'une porte), `docs/agent-kit/clean-architecture/` (`06-clean-architecture.md` : Humble Object). Pages des digests du kit.
+Full reference: `docs/agent-kit/resilience/` (`03-stability-patterns.md`: bounds), `docs/agent-kit/goos/` (`02-walking-skeleton.md`: completion criterion), `docs/agent-kit/specification-by-example/` (`05-refining-automating.md`: executable spec), `docs/agent-kit/software-testing/` (`01-ripr-model.md`: gate sensitivity), `docs/agent-kit/clean-architecture/` (`06-clean-architecture.md`: Humble Object). Kit digest pages.
 
-**Périmètre** : ce skill possède **qui décide du tour suivant, et ce qui prouve qu'un tour est fini**. Il ne possède ni le test (`outside-in-tdd`, `tdd-by-example`), ni la spec exécutable (`specification-by-example`), ni les défaillances d'un système (`resilience`), ni la frontière testable (`clean-architecture`).
+**Scope**: this skill owns **who decides the next turn, and what proves a turn is finished**. It does not own the test (`outside-in-tdd`, `tdd-by-example`), nor the executable spec (`specification-by-example`), nor system failures (`resilience`), nor the testable boundary (`clean-architecture`).
 
-**Postulat** : un modèle n'est pas l'oracle de son travail. « Things will break » (Release It!, p. 45) : le harnais ne rend pas l'agent déterministe, il rend **la sortie vérifiable**.
+**Premise**: a model is not the oracle of its own work. “Things will break” (Release It!, p. 45): the harness does not make the agent deterministic, it makes **the output verifiable**.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Un modèle n'est pas l'oracle de son propre travail.** Chaque sortie est vérifiée par du code — test, lint, build, schéma — ou un humain nommé, jamais par le modèle qui l'a produite.
-2. **Tout nœud a une porte.** Un `check` exécutable, ou un champ `sees` qui dit ce que l'humain regarde. Un nœud sans porte est un prompt déguisé.
-3. **Tout arrêt est un événement observable.** `pytest` vert, PR fusionnée, fichier écrit, `human:PO` a signé. « Le modèle estime que c'est fini » n'est pas un arrêt.
-4. **Une question ouverte suspend, elle ne se tranche pas.** La suspension nomme la question et son décideur ; l'agent ne répond pas à sa propre question.
-5. **Toute boucle est bornée.** Un `max` déclaré et une porte qui peut échouer ; sans borne, c'est une fuite, pas une boucle.
-6. **Deux échecs identiques arrêtent la boucle.** Répéter la même tentative n'apprend rien : suspendre ou sortir, pas de réessai immédiat (Release It!, p. 113).
-7. **Le cap est fourni, pas déduit.** Le *pourquoi* appartient à l'humain ; l'agent déduit le *quoi*. Si le cap manque, suspendre — ne pas l'inventer.
-8. **Un nœud fait une chose vérifiable.** Si la porte ne peut pas nommer ce qu'elle vérifie, le nœud est trop gros.
-9. **La porte est elle-même éprouvée.** Une porte qui passe toujours ne vérifie rien (Ammann & Offutt, p. 50 : une défaillance doit être atteinte, infectée, propagée et **révélée**).
-10. **Le graphe est une proposition, pas une décision.** Il se valide avant d'être déroulé, comme une carte d'impact ou un backlog.
-11. **Un nœud de code passe par `tdd-microcycle@1`, un comportement par appel** : `red` (un test rouge pour la bonne raison, prod inchangée), `green` (plus petit code), `refactor` (suite verte, tests inchangés). Un nœud `red` qui écrit tous les tests puis un `implement` est du test-first par lot : le refuser.
-12. **Une porte déjà verte à l'entrée ne peut pas prouver le nœud.** Un correctif de comportement entre par un test rouge sur le code d'avant ; un correctif de structure entre par un refactoring sous filet. Sinon le `check` ne distingue pas « corrigé » de « rien fait ».
+1. **A model is not the oracle of its own work.** Every output is verified by code — test, lint, build, schema — or by a named human, never by the model that produced it.
+2. **Every node has a gate.** An executable `check`, or a `sees` field that says what the human looks at. A node without a gate is a disguised prompt.
+3. **Every stop is an observable event.** Green `pytest`, merged PR, file written, `human:PO` signed. “The model thinks it is done” is not a stop.
+4. **An open question suspends, it is not decided.** Suspension names the question and its decider; the agent does not answer its own question.
+5. **Every loop is bounded.** A declared `max` and a gate that can fail; without a bound, it is a leak, not a loop.
+6. **Two identical failures stop the loop.** Repeating the same attempt teaches nothing: suspend or exit, no immediate retry (Release It!, p. 113).
+7. **The cap is given, not inferred.** The *why* belongs to the human; the agent infers the *what*. If the cap is missing, suspend — do not invent it.
+8. **A node does one verifiable thing.** If the gate cannot name what it verifies, the node is too big.
+9. **The gate is itself tested.** A gate that always passes verifies nothing (Ammann & Offutt, p. 50: a failure must be reached, infected, propagated and **revealed**).
+10. **The graph is a proposal, not a decision.** It is validated before being run, like an impact map or a backlog.
+11. **A code node goes through `tdd-microcycle@1`, one behavior per call**: `red` (a red test for the right reason, prod unchanged), `green` (smallest code), `refactor` (green suite, tests unchanged). A `red` node that writes all tests then an `implement` is batch test-first: refuse it.
+12. **A gate already green at entry cannot prove the node.** A behavior fix enters through a red test on the previous code; a structure fix enters through refactoring under a safety net. Otherwise the `check` does not distinguish “fixed” from “did nothing”.
 
-## 2. Intention et méta-intention
+## 2. Intention and meta-intention
 
-| | Méta-intention | Intention |
+| | Meta-intention | Intention |
 |---|---|---|
-| Question | pourquoi, pour qui, à quel prix | quoi faire, dans quel ordre, avec quelle règle |
-| Propriétaire | l'humain, seul | déductible par l'agent |
-| Forme | cap, contrainte, compromis accepté | nœuds, arêtes, portes, bornes |
-| Erreur si l'agent s'en mêle | il invente un but et le poursuit | il oublie un cas et le découvre trop tard |
+| Question | why, for whom, at what cost | what to do, in what order, by which rule |
+| Owner | the human, alone | inferable by the agent |
+| Form | cap, constraint, accepted trade-off | nodes, edges, gates, bounds |
+| Error if the agent meddles | it invents a goal and pursues it | it forgets a case and discovers it too late |
 
-L'agent ne reçoit pas une liste de tâches : il reçoit un cap et rend un graphe — exécuter n'est pas orchestrer.
+The agent does not receive a task list: it receives a cap and returns a graph — executing is not orchestrating.
 
-## 3. Boucle ou graphe
+## 3. Loop or graph
 
-| | Prompt | `/loop` | Harnais |
+| | Prompt | `/loop` | Harness |
 |---|---|---|---|
-| qui choisit le tour suivant | l'humain | le modèle | le code |
-| qui vérifie | l'humain | le modèle | une porte |
-| ce qui arrête | l'humain | le modèle croit avoir fini | un événement |
-| ce qui borne | rien | rien | `max` + disjoncteur |
-| ce qui survit à la session | rien | l'intention | le graphe |
+| who chooses the next turn | the human | the model | the code |
+| who verifies | the human | the model | a gate |
+| what stops it | the human | the model thinks it is done | an event |
+| what bounds it | nothing | nothing | `max` + circuit breaker |
+| what survives the session | nothing | the intention | the graph |
 
-Un graphe n'est pas une boucle qui tourne : ses arêtes dépendent d'un **résultat**. Il peut ne jamais repasser par le même chemin.
+A graph is not a loop that spins: its edges depend on a **result**. It may never go through the same path twice.
 
-## 4. Le format
+## 4. The format
 
-Un graphe s'écrit dans un bloc ```` ```graph ````. Le kit le vérifie avec `scripts/graph_check.py` (dépôt du kit, non livré dans l'overlay) ; chez l'utilisateur, la checklist §8 s'applique à la main. Le vérificateur n'exécute rien : il refuse une forme incapable de s'arrêter pour une bonne raison.
+A graph is written in a ```` ```graph ```` block. The kit checks it with `scripts/graph_check.py` (kit repository, not shipped in the overlay); at the user's site, the §8 checklist applies by hand. The checker executes nothing: it rejects a shape incapable of stopping for a good reason.
 
 ```graph
 graph: fix-billing-bug
-cap: corriger un bug de facturation sans casser le reste
+cap: fix a billing bug without breaking the rest
 start: reproduce
 
 node reproduce
-  does: écrire le test qui échoue et reproduit le bug
+  does: write the failing test that reproduces the bug
   check: `pytest tests/billing -k regression`
   gate: auto
   max: 3
@@ -67,7 +67,7 @@ node reproduce
   fail: suspend:no-repro
 
 node fix
-  does: écrire le correctif le plus petit qui fait passer le test
+  does: write the smallest fix that makes the test pass
   agent: true
   max_cost: 0.50
   max_tokens: 40000
@@ -79,57 +79,57 @@ node fix
   fail: fix
 
 node review
-  does: relire le diff et les tests
+  does: re-read the diff and the tests
   review: code
   grid: clean-code
   check: none
   gate: human:dev
-  sees: le diff, le test de régression et sa raison
+  sees: the diff, the regression test and its rationale
   pass: stop:merged
   fail: fix
 
 stop merged
-  event: `pytest tests/billing` passe et human:dev a approuvé
+  event: `pytest tests/billing` passes and human:dev approved
 
 suspend no-repro
-  asks: le bug se reproduit-il dans un environnement de test ?
+  asks: does the bug reproduce in a test environment?
   owner: dev
   resume: reproduce
 ```
 
-| Champ | Rôle | Refusé si |
+| Field | Role | Rejected if |
 |---|---|---|
-| `cap` | le pourquoi, porté par l'humain | absent ou vide |
-| `node` | une étape qui produit un résultat vérifiable | — |
-| `check` | la commande qui prouve le résultat | `gate: auto` sans commande backtickée |
-| `sees` | ce que l'humain inspecte | `gate: human:rôle` sans `sees` |
-| `gate` | qui décide de continuer : `auto` ou `human:rôle` | valeur inconnue |
-| `agent` | `true` : un agent exécute le `does` avant la porte | autre valeur que `true` ; interdit sur un nœud d'appel |
-| `review` | revue outillée avant la gate : seule valeur MVP `code` (rapport, jamais approbation) | valeur inconnue ; avec `agent: true` ; nœud d'appel |
-| `grid` | grille de revue, slug minuscule (`clean-code`…) ; requise avec `review` | absent avec `review` ; sans `review` ; pas un slug minuscule ; nœud d'appel |
-| `max_cost` / `max_tokens` / `max_time` | plafonds d'agent : coût USD, tokens (entrée, sortie, raisonnement, cache), temps en secondes ; sur un nœud ou dans l'en-tête (budget du run) | valeur non strictement positive ; budget sur un nœud d'appel |
-| `foreach` | nœud d'appel itérant sur les findings validés d'un nœud `review: code` | sans `uses` ; cible sans `review` ; `max` non entier strictement positif ; placeholder inconnu |
-| `max` | la borne d'itérations | boucle sans `max` |
-| `pass` / `fail` | l'arête selon le résultat | cible inexistante |
-| `stop.event` | l'événement d'arrêt | jugement au lieu d'une commande ou d'un `human:` |
-| `suspend.asks` | la question ouverte | pas une question, ou pas de `owner` |
+| `cap` | the why, carried by the human | missing or empty |
+| `node` | a step that produces a verifiable result | — |
+| `check` | the command that proves the result | `gate: auto` without a backticked command |
+| `sees` | what the human inspects | `gate: human:role` without `sees` |
+| `gate` | who decides to continue: `auto` or `human:role` | unknown value |
+| `agent` | `true`: an agent runs the `does` before the gate | any value other than `true`; forbidden on a call node |
+| `review` | tooled review before the gate: only MVP value `code` (report, never approval) | unknown value; with `agent: true`; call node |
+| `grid` | review grid, lowercase slug (`clean-code`…); required with `review` | missing with `review`; without `review`; not a lowercase slug; call node |
+| `max_cost` / `max_tokens` / `max_time` | agent ceilings: USD cost, tokens (input, output, reasoning, cache), time in seconds; on a node or in the header (run budget) | non-strictly-positive value; budget on a call node |
+| `foreach` | call node iterating over the validated findings of a `review: code` node | without `uses`; target without `review`; `max` not a strictly positive integer; unknown placeholder |
+| `max` | the iteration bound | loop without `max` |
+| `pass` / `fail` | the edge according to the result | nonexistent target |
+| `stop.event` | the stop event | judgment instead of a command or a `human:` |
+| `suspend.asks` | the open question | not a question, or no `owner` |
 
-## 4 bis. Composer : embed ou call
+## 4 bis. Compose: embed or call
 
-Un graphe peut appeler un sous-graphe versionné : un **embedded subprocess** partage la portée du parent ; un **call activity** crée une instance séparée (état, version, portes).
+A graph can call a versioned subgraph: an **embedded subprocess** shares the parent's scope; a **call activity** creates a separate instance (state, version, gates).
 
-| Le sous-graphe… | Forme |
+| The subgraph… | Form |
 |---|---|
-| cycle de vie, suspension et version propres | **call** (`uses: nom@version`) |
-| simple abréviation de contrôle, sans état propre | embed, ou pas de nœud |
-| est réutilisé par plusieurs graphes | **call versionné** |
-| aucune porte exécutable propre | refuser |
+| has its own lifecycle, suspension and version | **call** (`uses: nom@version`) |
+| is a mere control abbreviation, with no state of its own | embed, or no node |
+| is reused by several graphs | **versioned call** |
+| has no executable gate of its own | reject |
 
-Le contrat d'appel :
+The call contract:
 
 ```text
 node s3
-  does: faire exécuter S3 par tdd-worker
+  does: have tdd-worker run S3
   uses: tdd-microcycle@1
   with: scenario=S3, test-command=`pytest -q -k S3`, test-path=tests/, src-path=src/
   out: s3-proof
@@ -139,105 +139,105 @@ node s3
   fail: suspend:dev-stuck
 ```
 
-1. `uses` a la forme `nom@version` ; le registre `docs/agent-kit/graphs/` résout la version.
-2. `with` fournit toutes les entrées déclarées par le sous-graphe, rien d'autre.
-3. `out` lie les sorties ; requis dès que le sous-graphe en déclare.
-4. Le nœud d'appel n'a **ni `check`, ni `gate`, ni `sees`** : la porte est celle du sous-graphe ; deux portes peuvent se contredire.
-5. Le sous-graphe a **exactement un `stop`**, **au moins une porte exécutable** et une `version`.
-6. `max-depth` borne la profondeur ; un cycle d'appels est refusé.
-7. L'hôte préfixe les suspensions de l'enfant (`s3.test-design`), mappe son échec sur `fail` et conserve son histoire comme preuve.
-8. `foreach: <revue>` réserve au nœud d'appel la boucle sur les findings d'un nœud `review: code` : un appel par finding, `max` entier strictement positif, `${finding.<champ>}` et `${finding.location}` (`fichier:ligne`, ou `fichier` si `line` est `null`) dans `with` ; placeholder inconnu refusé. Le `code-reviewer` rend le bloc `findings` obligatoire ; le runner tolère son absence (non structuré, rien à parcourir) et refuse un bloc invalide.
+1. `uses` has the form `nom@version`; the `docs/agent-kit/graphs/` registry resolves the version.
+2. `with` supplies every input declared by the subgraph, and nothing else.
+3. `out` binds the outputs; required as soon as the subgraph declares any.
+4. The call node has **no `check`, no `gate`, no `sees`**: the gate is the subgraph's; two gates can contradict each other.
+5. The subgraph has **exactly one `stop`**, **at least one executable gate** and a `version`.
+6. `max-depth` bounds the depth; a call cycle is rejected.
+7. The host prefixes the child's suspensions (`s3.test-design`), maps its failure to `fail` and keeps its history as evidence.
+8. `foreach: <revue>` reserves for the call node the loop over the findings of a `review: code` node: one call per finding, `max` a strictly positive integer, `${finding.<champ>}` and `${finding.location}` (`fichier:ligne`, or `fichier` if `line` is `null`) in `with`; unknown placeholder rejected. The `code-reviewer` returns the mandatory `findings` block; the runner tolerates its absence (unstructured, nothing to iterate over) and rejects an invalid block.
 
-Le call ne rend pas le sous-graphe plus honnête ; le rejeu du test d'avant le correctif reste la preuve externe.
+The call does not make the subgraph more honest; replaying the test before the fix remains the external evidence.
 
-## 5. Les six portes
+## 5. The six gates
 
-1. **La vérification exécutable** — `check`, oui ou non par son code de sortie.
-2. **L'événement d'arrêt** — `stop.event`, observable de l'extérieur du modèle.
-3. **La suspension** — `suspend` : une question ouverte arrête la chaîne au lieu de la laisser deviner.
-4. **La borne** — `max` : une boucle déclare combien de fois elle peut réessayer.
-5. **Le disjoncteur** — deux échecs identiques coupent la boucle et remontent (Release It!, p. 115-118).
-6. **Le cap** — sans lui, le graphe produit du travail, pas de la valeur.
+1. **Executable verification** — `check`, yes or no by its exit code.
+2. **The stop event** — `stop.event`, observable from outside the model.
+3. **The suspension** — `suspend`: an open question stops the chain instead of letting it guess.
+4. **The bound** — `max`: a loop declares how many times it may retry.
+5. **The circuit breaker** — two identical failures cut the loop and escalate (Release It!, p. 115-118).
+6. **The cap** — without it, the graph produces work, not value.
 
-Une septième propriété les tient : **aucune arête ne dépend du jugement du modèle**. Le modèle remplit un nœud ; il ne décide pas s'il est réussi.
+A seventh property holds them together: **no edge depends on the model's judgment**. The model fills in a node; it does not decide whether the node succeeded.
 
-## 6. Arbre de décision
+## 6. Decision tree
 
 ```
-Ce travail est-il fini ?
-├─ une commande peut le prouver .............. check: `…`, gate: auto
-├─ seul un humain peut le juger .............. gate: human:rôle + sees
-└─ personne ne peut le juger maintenant ...... suspend: la question ouverte
+Is this work finished?
+├─ a command can prove it ..................... check: `…`, gate: auto
+├─ only a human can judge it .................. gate: human:role + sees
+└─ nobody can judge it now .................... suspend: the open question
 
-Un nœud échoue :
-├─ première fois .............................. revenir en amont, borne déclarée
-├─ même échec, même raison .................... suspendre ou stop: échec
-└─ échec d'infrastructure ..................... disjoncteur : arrêter
+A node fails:
+├─ first time ................................. go back upstream, declared bound
+├─ same failure, same reason .................. suspend or stop: failure
+└─ infrastructure failure ..................... circuit breaker: stop
 
-La demande :
-├─ « laisse l'agent décider quand c'est fini » ... refuser : pas un arrêt
-├─ « boucle jusqu'à ce que ça marche » .......... refuser : boucle ouverte
-└─ « pas besoin de porte, c'est évident » ....... refuser : la porte est le test
+The request:
+├─ “let the agent decide when it is done” ..... refuse: not a stop
+├─ “loop until it works” ...................... refuse: open loop
+└─ “no need for a gate, it's obvious” ......... refuse: the gate is the test
 ```
 
-## 7. Signaux d'alerte
+## 7. Warning signs
 
-| Signal observé | Diagnostic | Action |
+| Signal observed | Diagnosis | Action |
 |---|---|---|
-| Un nœud sans `check` ni `sees` | un prompt dans un graphe | ajouter la porte ou supprimer le nœud |
-| `gate: auto` avec `check: none` | le modèle est sa propre porte | remplacer par une commande |
-| `stop` dont l'événement est « c'est fini » | arrêt par jugement | nommer la commande ou le `human:` |
-| Une boucle sans `max` | boucle ouverte | déclarer la borne, ou sortir |
-| Un réessai immédiat après échec | amplification (p. 113) | borne + disjoncteur |
-| Une suspension qui se répond à elle-même | décision prise par l'agent | nommer `owner` et attendre |
-| Un nœud « faire toute la feature » | porte incapable de nommer ce qu'elle vérifie | découper |
-| Un cap absent ou reformulé par l'agent | méta-intention usurpée | suspendre |
-| Une porte qui n'a jamais échoué | elle ne prouve rien | la dégrader, vérifier qu'elle rougit |
-| Une porte verte avant et après le nœud | elle ne prouve pas le nœud | exiger un rouge à l'entrée ou une porte qui échoue avant |
+| A node without `check` or `sees` | a prompt inside a graph | add the gate or remove the node |
+| `gate: auto` with `check: none` | the model is its own gate | replace with a command |
+| A `stop` whose event is “it's done” | stop by judgment | name the command or the `human:` |
+| A loop without `max` | open loop | declare the bound, or exit |
+| An immediate retry after failure | amplification (p. 113) | bound + circuit breaker |
+| A suspension that answers itself | decision made by the agent | name `owner` and wait |
+| A “build the whole feature” node | gate unable to name what it verifies | split |
+| A cap missing or reworded by the agent | meta-intention usurped | suspend |
+| A gate that has never failed | it proves nothing | degrade it, check that it turns red |
+| A gate green before and after the node | it does not prove the node | require a red at entry or a gate that fails before |
 
-## 8. Checklist de revue
+## 8. Review checklist
 
-- [ ] Le cap est écrit, et il vient de l'humain.
-- [ ] Chaque nœud a un `check` exécutable ou un `sees` humain.
-- [ ] Chaque `gate: auto` porte une commande backtickée.
-- [ ] Chaque `gate: human:` nomme un rôle et ce qu'il regarde.
-- [ ] Chaque arrêt est un événement observable, pas une appréciation.
-- [ ] Chaque question ouverte a une suspension, un `owner` et un `resume`.
-- [ ] Chaque boucle a un `max` et une porte qui peut échouer.
-- [ ] Un nœud qui produit du code appelle `tdd-microcycle@1` un comportement par appel, avec un rouge pour la bonne raison — pas un nœud `red` fourre-tout.
-- [ ] Une arête `fail` ne renvoie pas vers un nœud dont la porte est déjà verte à l'entrée.
-- [ ] Un sous-graphe appelé est versionné, avec un seul arrêt et au moins une porte exécutable.
-- [ ] Un nœud d'appel ne porte ni `check`, ni `gate`, ni `sees`, ni `review`/`grid` ; entrées et sorties liées.
-- [ ] Un nœud `foreach` vise un nœud `review: code`, avec un `max` entier strictement positif et des placeholders `finding` connus.
-- [ ] Un nœud de revue porte `review: code`, un `grid` en slug minuscule et une gate `human:rôle` ; son rapport n'est pas une approbation.
-- [ ] Deux échecs identiques ont une sortie prévue.
-- [ ] Aucune arête ne dépend d'une auto-évaluation.
-- [ ] Le graphe passe `python3 scripts/graph_check.py` (dépôt du kit), ou chaque item est vérifié à la main.
+- [ ] The cap is written, and it comes from the human.
+- [ ] Each node has an executable `check` or a human `sees`.
+- [ ] Each `gate: auto` carries a backticked command.
+- [ ] Each `gate: human:` names a role and what it looks at.
+- [ ] Each stop is an observable event, not an assessment.
+- [ ] Each open question has a suspension, an `owner` and a `resume`.
+- [ ] Each loop has a `max` and a gate that can fail.
+- [ ] A node that produces code calls `tdd-microcycle@1`, one behavior per call, with a red for the right reason — not a catch-all `red` node.
+- [ ] A `fail` edge does not return to a node whose gate is already green at entry.
+- [ ] A called subgraph is versioned, with a single stop and at least one executable gate.
+- [ ] A call node carries neither `check`, nor `gate`, nor `sees`, nor `review`/`grid`; inputs and outputs are bound.
+- [ ] A `foreach` node targets a `review: code` node, with a strictly positive integer `max` and known `finding` placeholders.
+- [ ] A review node carries `review: code`, a lowercase-slug `grid` and a `human:role` gate; its report is not an approval.
+- [ ] Two identical failures have a planned exit.
+- [ ] No edge depends on a self-assessment.
+- [ ] The graph passes `python3 scripts/graph_check.py` (kit repository), or each item is checked by hand.
 
-## 9. Refus explicites
+## 9. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « L'agent s'arrête quand il a fini » | Refuser : « fini » doit être un événement ; nommer la commande ou l'humain qui le constate. |
-| « Boucle jusqu'à ce que ça marche » | Refuser : sans `max` ni disjoncteur, boucle ouverte. |
-| « Pas de test, on verra en recette » | Refuser : la porte est le test ; sans porte, pas de harnais. |
-| « On écrira le test après, il suffit qu'il passe » | Refuser : un test écrit après le code ne prouve pas ce qu'il faut ; la porte précède. |
-| « Écris tous les tests d'abord, on implémentera après » | Refuser comme TDD : test-first par lot. Découper en appels `tdd-microcycle@1`, un comportement à la fois. |
-| « Corrige les findings, la suite est déjà verte » | Refuser : un test qui n'a jamais échoué ne prouve pas le correctif ; rouge d'abord pour un comportement, refactoring sous filet pour une structure. |
-| « Le modèle peut vérifier son propre travail » | Refuser : il produirait le jugement de sa production ; une porte est extérieure. |
-| « Fais-moi un graphe pour tout le projet » | Refuser : un graphe par cap, pas pour l'entreprise. |
-| « Ajoute un nœud qui décide si l'étape est bonne » | Refuser : auto-évaluation avec un nom de nœud. |
-| « Copie le sous-graphe dans le parent » | Refuser : un sous-graphe réutilisable est un call versionné, pas une copie. |
-| « Appelle un sous-graphe sans version » | Refuser : `uses` exige `nom@version` ; sinon le parent change sous ses pieds. |
-| « Ajoute une porte sur le nœud d'appel » | Refuser : la porte est celle du sous-graphe ; deux portes peuvent se contredire. |
-| « On suspendra plus tard » | Refuser : une question ouverte non suspendue sera tranchée par défaut. |
-| « Le cap, tu peux le déduire du code » | Refuser : le code dit le quoi, pas le pourquoi ; suspendre. |
+| “The agent stops when it is done” | Refuse: “done” must be an event; name the command or the human who observes it. |
+| “Loop until it works” | Refuse: without `max` or a circuit breaker, open loop. |
+| “No test, we'll see in UAT” | Refuse: the gate is the test; no gate, no harness. |
+| “We'll write the test afterwards, it just has to pass” | Refuse: a test written after the code does not prove what is needed; the gate comes first. |
+| “Write all the tests first, we'll implement afterwards” | Refuse as TDD: batch test-first. Split into `tdd-microcycle@1` calls, one behavior at a time. |
+| “Fix the findings, the suite is already green” | Refuse: a test that has never failed does not prove the fix; red first for a behavior, refactoring under a safety net for a structure. |
+| “The model can verify its own work” | Refuse: it would produce the judgment of its own output; a gate is external. |
+| “Make me a graph for the whole project” | Refuse: one graph per cap, not for the company. |
+| “Add a node that decides whether the step is good” | Refuse: self-assessment with a node name. |
+| “Copy the subgraph into the parent” | Refuse: a reusable subgraph is a versioned call, not a copy. |
+| “Call a subgraph without a version” | Refuse: `uses` requires `nom@version`; otherwise the parent changes under its feet. |
+| “Add a gate on the call node” | Refuse: the gate is the subgraph's; two gates can contradict each other. |
+| “We'll suspend later” | Refuse: an open question left unsuspended will be decided by default. |
+| “You can infer the cap from the code” | Refuse: the code says the what, not the why; suspend. |
 
-## 10. Format de réponse
+## 10. Response format
 
-1. **Le cap** — reformulé en une phrase, avec sa provenance.
-2. **Le graphe** — un bloc ```` ```graph ```` complet, conforme à la checklist §8.
-3. **Les portes** — une ligne par nœud : ce qui le vérifie, et qui décide ; pour un nœud d'appel, la porte est celle du sous-graphe.
-4. **La composition** — sous-graphes appelés (`nom@version`), entrées fournies, sorties liées ; « aucun » si plat.
-5. **Ce qui reste ouvert** — suspensions, question et décideur.
-6. **Ce que le graphe ne prouve pas** — les propriétés qu'aucune porte ne couvre.
+1. **The cap** — restated in one sentence, with its provenance.
+2. **The graph** — a complete ```` ```graph ```` block, compliant with the §8 checklist.
+3. **The gates** — one line per node: what verifies it, and who decides; for a call node, the gate is the subgraph's.
+4. **The composition** — called subgraphs (`nom@version`), inputs supplied, outputs bound; “none” if flat.
+5. **What remains open** — suspensions, question and decider.
+6. **What the graph does not prove** — the properties no gate covers.

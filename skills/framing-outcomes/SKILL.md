@@ -1,120 +1,120 @@
 ---
 name: framing-outcomes
-description: Résultat produit mesurable à partir d'un objectif business — outcome contre output, métriques avancées. Quand une métrique business doit devenir actionnable chaque semaine.
+description: Measurable product outcome from a business objective — outcome vs output, leading metrics. When a business metric must become actionable every week.
 ---
 
-# Cadrer un outcome — Teresa Torres
+# Framing an outcome — Teresa Torres
 
-Référence complète : `docs/agent-kit/continuous-discovery/00-index.md` pour la carte, `docs/agent-kit/continuous-discovery/02-outcomes.md` pour le chapitre 3.
+Full reference: `docs/agent-kit/continuous-discovery/00-index.md` for the map, `docs/agent-kit/continuous-discovery/02-outcomes.md` for chapter 3.
 
-**Périmètre** : ce skill possède **le choix et la formulation du résultat à poursuivre**. Il ne possède ni la carte des opportunités (`mapping-opportunities`), ni la conduite des entretiens (`conducting-weekly-customer-interviews`), ni la priorisation des branches à explorer (chapitre 7, non digéré), ni la découpe en stories (`user-stories`).
+**Scope**: this skill owns **choosing and formulating the outcome to pursue**. It does not own the opportunity map (`mapping-opportunities`), nor conducting interviews (`conducting-weekly-customer-interviews`), nor prioritizing branches to explore (chapter 7, not digested), nor slicing into stories (`user-stories`).
 
-**Postulat de lecture** : un outcome est un **changement de comportement humain**, pas une livraison (p. 54, citant Josh Seiden). Si la phrase décrit ce que l'équipe va produire, ce n'est pas un outcome.
+**Reading postulate**: an outcome is a **change in human behavior**, not a delivery (p. 54, citing Josh Seiden). If the sentence describes what the team will ship, it is not an outcome.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Un outcome décrit un changement de comportement**, chez un acteur nommé. « Lancer une application Android » n'en est pas un ; « augmenter l'engagement mobile » en est un (p. 69).
-2. **Un outcome s'exprime par un nombre**, même si l'on ne sait pas encore comment le mesurer. Sinon c'est une intention (p. 69).
-3. **Un seul outcome par trio à la fois.** Plusieurs outcomes dispersent l'effort et n'en déplacent aucun (p. 68).
-4. **Le même outcome se tient plusieurs trimestres.** Changer d'outcome annule la courbe d'apprentissage et le coût de remise à niveau (p. 62-63, 68).
-5. **Un product outcome, pas un business outcome.** Le trio ne contrôle pas le revenu ni la rétention globale ; il contrôle ce que le produit y apporte (p. 59-60).
-6. **Un product outcome est un indicateur avancé du business outcome.** Si l'on ne peut pas dire quel business outcome il précède, le lien est une croyance, pas un cadrage (p. 59).
-7. **Un usage metric n'est pas un outcome de découverte.** Il est légitime pour optimiser une solution déjà comprise, ou pour un trio junior (p. 61).
-8. **L'outcome se négocie.** Le leadership apporte le contexte business, le trio apporte la connaissance client et technique et une amplitude crédible — jamais une promesse de fonctionnalités (p. 61-63).
-9. **Objectif d'apprentissage d'abord, objectif de performance ensuite**, quand la métrique est nouvelle (p. 63-64).
-10. **Chaque outcome porte ses health metrics.** Un objectif unique sans garde-fou dérive (p. 69-70).
+1. **An outcome describes a behavior change**, in a named actor. "Ship an Android app" is not one; "increase mobile engagement" is (p. 69).
+2. **An outcome is expressed as a number**, even when we do not yet know how to measure it. Otherwise it is an intention (p. 69).
+3. **One outcome per trio at a time.** Several outcomes scatter effort and move none of them (p. 68).
+4. **The same outcome is held over several quarters.** Changing outcome resets the learning curve and the catch-up cost (p. 62-63, 68).
+5. **A product outcome, not a business outcome.** The trio does not control revenue or overall retention; it controls what the product contributes to them (p. 59-60).
+6. **A product outcome is a leading indicator of the business outcome.** If you cannot say which business outcome it precedes, the link is a belief, not framing (p. 59).
+7. **A usage metric is not a discovery outcome.** It is legitimate for optimizing an already understood solution, or for a junior trio (p. 61).
+8. **The outcome is negotiated.** Leadership brings the business context, the trio brings customer and technical knowledge and a credible range — never a promise of features (p. 61-63).
+9. **Learning goal first, performance goal second**, when the metric is new (p. 63-64).
+10. **Every outcome carries its health metrics.** A single goal without guardrails drifts (p. 69-70).
 
-## 2. Les trois objets — ne pas les confondre
+## 2. The three objects — do not confuse them
 
-| Objet | Ce qu'il mesure | Test | Exemple |
+| Object | What it measures | Test | Example |
 |---|---|---|---|
-| **Business outcome** | La progression de l'entreprise | Est-ce partagé entre plusieurs fonctions ? | Rétention à 90 jours, revenu |
-| **Product outcome** | Ce que le produit apporte à cette progression | Le trio peut-il le déplacer seul ? | Nombre de chiens qui aiment l'aliment |
-| **Usage metric** | L'usage d'une fonctionnalité précise | Suppose-t-on déjà quelle solution construire ? | Participation au calendrier de changement d'aliment |
+| **Business outcome** | The company's progress | Is it shared across several functions? | 90-day retention, revenue |
+| **Product outcome** | What the product contributes to that progress | Can the trio move it alone? | Number of dogs that like the food |
+| **Usage metric** | Usage of a specific feature | Do we already assume which solution to build? | Participation in the food-switch calendar |
 
-Une hiérarchie, pas trois égaux : le business outcome est la cible lointaine, le product outcome est
-l'objectif de travail, l'usage metric est un instrument d'optimisation (p. 57-61).
+A hierarchy, not three equals: the business outcome is the distant target, the product outcome is the
+work objective, the usage metric is an optimization instrument (p. 57-61).
 
-## 3. Arbre de décision — est-ce un outcome ?
+## 3. Decision tree — is this an outcome?
 
 ```
-La phrase décrit-elle une livraison (« lancer », « livrer », « migrer ») ?
-├─ oui ..................................... OUTPUT : demander quel effet il produira (p. 69)
-└─ non
-   Est-ce un chiffre, ou peut-il le devenir ?
-   ├─ non .................................. INTENTION : reformuler en comportement observable (p. 69)
-   └─ oui
-      Est-ce partagé avec d'autres fonctions (revenu, coût, part de marché) ?
-      ├─ oui ............................... BUSINESS OUTCOME : chercher le product outcome qui le précède (p. 59-60)
-      └─ non
-         Suppose-t-on déjà la solution à construire ?
-         ├─ oui ............................ USAGE METRIC : n'est un outcome que si la découverte est faite (p. 60-61)
-         └─ non ............................ PRODUCT OUTCOME : vérifier leading, contrôle, health metrics
+Does the sentence describe a delivery ("ship", "release", "migrate")?
+├─ yes ..................................... OUTPUT: ask what effect it will produce (p. 69)
+└─ no
+   Is it a number, or can it become one?
+   ├─ no .................................. INTENTION: rephrase as observable behavior (p. 69)
+   └─ yes
+      Is it shared with other functions (revenue, cost, market share)?
+      ├─ yes ............................... BUSINESS OUTCOME: look for the product outcome that precedes it (p. 59-60)
+      └─ no
+         Do we already assume the solution to build?
+         ├─ yes ............................ USAGE METRIC: is an outcome only if discovery is done (p. 60-61)
+         └─ no ............................ PRODUCT OUTCOME: check leading, control, health metrics
 ```
 
-Si le résultat est un business outcome, le travail continue : il faut le relier à un product outcome
-avant de pouvoir découvrir. C'est exactement le chemin parcouru par l'équipe de tails.com
+If the result is a business outcome, the work continues: it must be linked to a product outcome
+before discovery can start. This is exactly the path the tails.com team went through
 (p. 54-55).
 
-## 4. Négocier — qui apporte quoi
+## 4. Negotiating — who brings what
 
-| Question | Réponse attendue |
+| Question | Expected answer |
 |---|---|
-| « Quel business outcome cette initiative doit-elle pousser ? » | Le leadership nomme l'outcome, pas la solution |
-| « Quel product outcome croyons-nous être un indicateur avancé ? » | Le trio propose, avec le raisonnement |
-| « Jusqu'où pouvons-nous bouger la métrique ce trimestre ? » | Une amplitude crédible, pas un chiffre de façade |
-| « Que faut-il retirer ou ajouter pour tenir cette ambition ? » | La contrepartie se négocie : ressources ou tâches concurrentes |
-| « Quelles solutions allez-vous construire ? » | Refus : elles viendront de la découverte |
+| "Which business outcome should this initiative move?" | Leadership names the outcome, not the solution |
+| "Which product outcome do we believe is a leading indicator?" | The trio proposes, with the reasoning |
+| "How far can we move the metric this quarter?" | A credible range, not a facade number |
+| "What should be removed or added to hold this ambition?" | The trade-off is negotiated: resources or competing tasks |
+| "Which solutions will you build?" | Refusal: they will come from discovery |
 
-**Le piège de l'ambition.** Demander un impact plus fort, c'est demander des paris plus gros, donc
-un risque d'échec plus élevé. Le dire fait partie de la négociation (p. 62).
+**The ambition trap.** Asking for stronger impact is asking for bigger bets, hence
+a higher risk of failure. Saying so is part of the negotiation (p. 62).
 
-## 5. Apprentissage ou performance ?
+## 5. Learning or performance?
 
-| Situation | Objectif à poser |
+| Situation | Goal to set |
 |---|---|
-| Métrique nouvelle pour l'équipe | **Apprentissage** : découvrir quelles stratégies peuvent la déplacer (p. 64) |
-| Métrique connue, stratégie identifiée | **Performance** : un chiffre spécifique et ambitieux (p. 63-64) |
-| Tâche simple et directe | S.M.A.R.T. fonctionne (p. 63) |
-| Tâche complexe sans stratégie | Un objectif ambitieux peut dégrader la performance ; « fais de ton mieux » fait mieux (p. 63-64) |
+| Metric new to the team | **Learning**: discover which strategies can move it (p. 64) |
+| Known metric, identified strategy | **Performance**: a specific, ambitious number (p. 63-64) |
+| Simple, direct task | S.M.A.R.T. works (p. 63) |
+| Complex task without a strategy | An ambitious goal can degrade performance; "do your best" does better (p. 63-64) |
 
-Un objectif d'apprentissage n'est pas un aveu de faiblesse : c'est ce qui évite de s'enfermer dans
-une métrique mal choisie. L'équipe de tails.com a changé deux fois de métrique — 90, 30, puis
-5 jours — avant de trouver les bons outcomes produit (p. 54-55).
+A learning goal is not an admission of weakness: it is what keeps you from locking yourself into
+a poorly chosen metric. The tails.com team changed metric twice — 90, 30, then
+5 days — before finding the right product outcomes (p. 54-55).
 
-## 6. Refus explicites
+## 6. Explicit refusals
 
-| Demande | Réponse |
+| Request | Answer |
 |---|---|
-| « Notre outcome, c'est de lancer l'application Android » | Refus : c'est un output. Quel comportement doit changer, chez qui ? (p. 69) |
-| « Notre outcome, c'est +10 % de revenu » | Refus comme objectif de trio : c'est un business outcome partagé. Quel product outcome le précède ? (p. 59-60) |
-| « On poursuit cinq outcomes ce trimestre » | Refus : un seul à la fois, sinon aucun n'est déplacé (p. 68) |
-| « On change d'outcome chaque trimestre selon les plaintes » | Refus : la courbe d'apprentissage repart de zéro à chaque fois (p. 62-63, 68) |
-| « Chaque membre du trio a son propre objectif » | Refus : l'outcome appartient au trio, pas à ses membres (p. 69) |
-| « On s'engage sur ces trois fonctionnalités pour tenir l'objectif » | Refus : les solutions viennent de la découverte, pas de la négociation d'outcome (p. 62) |
-| « Donne-nous un chiffre dès le premier trimestre sur cette métrique » | Refus si la métrique est nouvelle : objectif d'apprentissage d'abord (p. 63-64) |
-| « On optimise la participation au calendrier, c'est notre outcome » | Refus si la découverte n'est pas faite : c'est un usage metric qui suppose la solution (p. 60-61) |
+| "Our outcome is to ship the Android app" | Refusal: that is an output. What behavior must change, and in whom? (p. 69) |
+| "Our outcome is +10% revenue" | Refusal as a trio goal: that is a shared business outcome. Which product outcome precedes it? (p. 59-60) |
+| "We are pursuing five outcomes this quarter" | Refusal: one at a time, otherwise none is moved (p. 68) |
+| "We change outcome every quarter based on complaints" | Refusal: the learning curve starts over every time (p. 62-63, 68) |
+| "Each member of the trio has their own goal" | Refusal: the outcome belongs to the trio, not to its members (p. 69) |
+| "We commit to these three features to hit the goal" | Refusal: solutions come from discovery, not from outcome negotiation (p. 62) |
+| "Give us a number from the first quarter on this metric" | Refusal if the metric is new: learning goal first (p. 63-64) |
+| "We optimize calendar participation, that's our outcome" | Refusal if discovery is not done: that is a usage metric that assumes the solution (p. 60-61) |
 
-## 7. Format de réponse
+## 7. Response format
 
 ```text
-Outcome        : <changement de comportement, chez quel acteur>
-Type           : business | product | usage
-Métrique       : <nom, base actuelle, direction>
-Indicateur de  : <quel business outcome il précède, et pourquoi>
-Périmètre      : <segment, région, produit inclus>
-Objectif       : apprentissage | performance — <formulation>
-Health metrics : <ce qui ne doit pas se dégrader>
-Hors périmètre : <ce que cet outcome ne cherche pas>
-Incertitude    : <ce qu'on ne sait pas encore mesurer ou relier>
+Outcome         : <behavior change, in which actor>
+Type            : business | product | usage
+Metric          : <name, current baseline, direction>
+Leading for     : <which business outcome it precedes, and why>
+Scope           : <segment, region, product included>
+Goal            : learning | performance — <formulation>
+Health metrics  : <what must not degrade>
+Out of scope    : <what this outcome does not aim at>
+Uncertainty     : <what we cannot yet measure or link>
 ```
 
-## 8. Signaux d'alerte
+## 8. Warning signs
 
-- L'outcome contient un nom de produit, d'écran ou de technologie : c'est un output (p. 69).
-- La métrique est un revenu ou un coût : c'est un business outcome, pas un objectif de trio (p. 59-60).
-- L'équipe ne sait pas quel comportement observer : l'outcome n'est pas mesurable (p. 69).
-- Trois outcomes « prioritaires » : la dispersion est déjà là (p. 68).
-- Le chiffre est exigé avant toute découverte : le cycle sera court-circuité (p. 63-64).
-- Aucune health metric : l'optimisation peut détruire le reste (p. 69-70).
-- L'outcome change à chaque trimestre : la courbe d'apprentissage est perdue (p. 68).
+- The outcome contains a product, screen or technology name: it is an output (p. 69).
+- The metric is revenue or cost: it is a business outcome, not a trio goal (p. 59-60).
+- The team does not know which behavior to observe: the outcome is not measurable (p. 69).
+- Three "priority" outcomes: scattering is already there (p. 68).
+- The number is demanded before any discovery: the cycle will be short-circuited (p. 63-64).
+- No health metric: optimization can destroy the rest (p. 69-70).
+- The outcome changes every quarter: the learning curve is lost (p. 68).

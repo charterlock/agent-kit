@@ -1,85 +1,85 @@
 ---
-description: Transforme un objectif business ou une liste de fonctionnalités en carte d'impact — objectif mesurable, acteurs, impacts aidants et bloquants, livrables en options, budget d'apprentissage et critère d'arrêt. Ne décide rien, ne code rien.
+description: Turns a business objective or a list of features into an impact map — measurable objective, actors, helping and blocking impacts, deliverables as options, learning budget and stop criterion. Do not decide anything, do not code anything.
 ---
 
-Objectif ou périmètre : $ARGUMENTS
+Objective or scope: $ARGUMENTS
 
-Si l'entrée ci-dessus est vide, demande l'objectif business — ou la liste de fonctionnalités à l'origine de la demande — puis arrête-toi. Sans objectif, il n'y a pas de carte.
+If the input above is empty, ask for the business objective — or the list of features behind the request — then stop. Without an objective, there is no map.
 
-Charge le skill `impact-mapping` avant de répondre. Si l'entrée est une liste de fonctionnalités, remonte au comportement qu'elles changeraient, puis à l'argent (p. 80-81). Si l'entrée est un objectif-solution (« livrer le nouveau portail »), reformule-le en problème à résoudre (p. 19).
+Load the `impact-mapping` skill before answering. If the input is a list of features, trace back to the behavior they would change, then to money (p. 80-81). If the input is a solution-goal ("deliver the new portal"), rephrase it as a problem to solve (p. 19).
 
-Tu produis une **carte d'hypothèses**, pas une décision : chaque trait entre deux niveaux est à ratifier par le PO.
+You produce a **map of assumptions**, not a decision: every link between two levels remains to be ratified by the PO.
 
-Rends exactement ceci :
+Return exactly this:
 
-## Objectif du jalon
+## Milestone objective
 
-Une phrase : le problème à résoudre, pour qui, avec le lien à l'argent (économiser, gagner, protéger). Si l'objectif reste vague, dis-le et liste ce qui manque — n'invente pas de chiffre.
+One sentence: the problem to solve, for whom, with the link to money (save, earn, protect). If the objective remains vague, say so and list what is missing — do not invent a number.
 
-## Mesures
+## Measures
 
-| Point | Valeur |
+| Point | Value |
 |---|---|
-| Échelle — ce qu'on mesure | |
-| Mètre — comment on le mesure | |
-| Référence — la situation aujourd'hui | |
-| Contrainte — le minimum acceptable | |
-| Cible — la valeur visée | |
+| Scale — what we measure | |
+| Meter — how we measure it | |
+| Baseline — the situation today | |
+| Constraint — the acceptable minimum | |
+| Target — the value aimed at | |
 
-Une valeur inconnue s'écrit `à fournir`, jamais un chiffre inventé.
+An unknown value is written `to be provided`, never an invented number.
 
-## Acteurs
+## Actors
 
-| Acteur | Type (primaire / secondaire / hors scène) | Pourquoi il pèse sur l'objectif |
+| Actor | Type (primary / secondary / offstage) | Why they weigh on the objective |
 |---|---|---|
 
-Rôles précis uniquement : jamais « les utilisateurs » ni « les gens » (p. 22-23).
+Precise roles only: never "users" or "people" (p. 22-23).
 
 ## Impacts
 
-| Acteur | Impact — changement observable | Sens (aidant / bloquant) | Priorité proposée |
+| Actor | Impact — observable change | Direction (helping / blocking) | Proposed priority |
 |---|---|---|---|
 
-Chaque impact se lit comme un écart avec aujourd'hui (« vendre cinq fois plus vite », pas « vendre »). Au moins une branche bloquante : qui peut empêcher la livraison ? (p. 25, 92)
+Each impact reads as a gap from today ("sell five times faster", not "sell"). At least one blocking branch: who can prevent delivery? (p. 25, 92)
 
-## Livrables (options)
+## Deliverables (options)
 
-| Livrable | Impact soutenu | Justification : hypothèse validée, ou budget d'apprentissage |
+| Deliverable | Supported impact | Justification: validated assumption, or learning budget |
 |---|---|---|
 
-Livrables de haut niveau, jamais une story. Au moins une option non logicielle est examinée (processus manuel, script, contrat, publicité) ; si aucune ne tient, dis pourquoi (p. 28, 97-98).
+High-level deliverables, never a story. At least one non-software option is examined (manual process, script, contract, advertising); if none holds, say why (p. 28, 97-98).
 
-## Budget d'apprentissage et critère d'arrêt
+## Learning budget and stop criterion
 
-- **Budget d'apprentissage** : durée ou coût maximal accepté pour apprendre (p. 97).
-- **Critère d'arrêt** : quel résultat, à quelle date, et que fait-on si la cible minimale est ratée (p. 107).
+- **Learning budget**: maximum duration or cost accepted to learn (p. 97).
+- **Stop criterion**: which result, by which date, and what is done if the minimum target is missed (p. 107).
 
-## À ratifier par le PO
+## To be ratified by the PO
 
-Les décisions que cette carte ne prend pas : l'objectif, les cibles, les contraintes, le choix des impacts à soutenir d'abord. Une ligne par point.
+The decisions this map does not make: the objective, the targets, the constraints, the choice of impacts to support first. One line per point.
 
-## Hors carte
+## Out of the map
 
-Ce que la carte ne couvre pas : impacts écartés, acteurs non retenus, effets de long terme ou sur des tiers à surveiller (p. 105-106).
+What the map does not cover: discarded impacts, actors not retained, long-term or third-party effects to watch (p. 105-106).
 
-## Prochaine étape
+## Next step
 
-- Hypothèse n° 1 non validée → `testing-assumptions` pour concevoir le plus petit test.
-- Hypothèse validée → `/refine-us` sur le premier livrable.
-- Plusieurs objectifs → séparer en jalons avant d'aller plus loin (p. 86).
+- Assumption no. 1 not validated → `testing-assumptions` to design the smallest test.
+- Assumption validated → `/refine-us` on the first deliverable.
+- Several objectives → split into milestones before going further (p. 86).
 
-## Règles
+## Rules
 
-- **Un objectif par jalon.** Plusieurs objectifs : proposer la séparation en jalons, avec un critère de mesure pour chacun (p. 86-87).
-- **Un impact est un comportement, pas une fonctionnalité.** Un écran, un clic ou un nom de produit à ce niveau est une erreur de niveau (p. 25).
-- **Les livrables sont des options**, jamais un périmètre promis ; ne pas viser la carte entière, seulement le chemin le plus court vers l'objectif (p. 29).
-- **Ne pas compléter le niveau 3 d'avance.** Une dizaine de livrables suffit à décider ; le reste vient à la livraison (p. 28).
-- **Aucune estimation de coût, de durée ou de vélocité** : la question se déplace vers la valeur et l'investissement (p. 74-76).
-- **Ne pas prioriser des livrables** : on priorise des impacts ou des acteurs (p. 95).
-- **Un projet en maintenance est hors périmètre** : refuser et le dire (p. 38).
-- **Ne rien inventer.** Un chiffre, un acteur ou un impact non fourni reste une hypothèse ou un `à fournir`.
-- Ne rien coder, ne modifier aucun fichier : la sortie repart vers le PO, puis vers `/refine-us` ou `testing-assumptions`.
+- **One objective per milestone.** Several objectives: propose splitting into milestones, with a measurement criterion for each (p. 86-87).
+- **An impact is a behavior, not a feature.** A screen, a click or a product name at this level is a level error (p. 25).
+- **Deliverables are options**, never a promised scope; do not aim at the whole map, only at the shortest path to the objective (p. 29).
+- **Do not fill level 3 in advance.** About ten deliverables are enough to decide; the rest comes at delivery (p. 28).
+- **No estimate of cost, duration or velocity**: the question shifts to value and investment (p. 74-76).
+- **Do not prioritize deliverables**: impacts or actors are prioritized (p. 95).
+- **A maintenance project is out of scope**: refuse and say so (p. 38).
+- **Invent nothing.** A number, actor or impact not provided remains an assumption or a `to be provided`.
+- Do not code anything, do not modify any file: the output goes back to the PO, then to `/refine-us` or `testing-assumptions`.
 
 ---
 
-**Provenance** : structure Why/Who/How/What (p. 16-29), cinq points de mesure de Gilb (p. 83-84), budget d'apprentissage (p. 97), critère d'arrêt et révision (p. 105-107), refus de l'objectif-solution (p. 19), de la maintenance (p. 38), de la priorisation des livrables (p. 95) et de l'estimation (p. 74-76) — `docs/agent-kit/impact-mapping/`. Le format de sortie est une convention du kit, pas du livre.
+**Provenance**: Why/Who/How/What structure (p. 16-29), Gilb's five measurement points (p. 83-84), learning budget (p. 97), stop criterion and revision (p. 105-107), refusal of solution-goals (p. 19), of maintenance (p. 38), of prioritizing deliverables (p. 95) and of estimation (p. 74-76) — `docs/agent-kit/impact-mapping/`. The output format is a kit convention, not from the book.

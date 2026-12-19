@@ -1,93 +1,93 @@
 ---
 name: defining-core-functional-jobs
-description: Job fonctionnel central du client — exécutants, types de besoins, format verbe + objet + contexte. Quand une feature est décrite comme un besoin ou que l'exécutant est un vague « utilisateur ».
+description: Central functional job of the customer — performers, need types, verb + object + context format. When a feature is described as a need or the performer is a vague "user".
 ---
 
-# Le job fonctionnel central — Tony Ulwick
+# The core functional job — Tony Ulwick
 
-Référence complète : `docs/agent-kit/jtbd/00-index.md` pour la carte, `docs/agent-kit/jtbd/01-needs-framework.md` pour les chapitres 1-2, `docs/agent-kit/jtbd/02-job-statement.md` pour le chapitre 4 et le vocabulaire.
+Full reference: `docs/agent-kit/jtbd/00-index.md` for the map, `docs/agent-kit/jtbd/01-needs-framework.md` for chapters 1-2, `docs/agent-kit/jtbd/02-job-statement.md` for chapter 4 and vocabulary.
 
-**Périmètre** : ce skill possède **l'identification du job et sa formulation en un énoncé**. Il ne possède ni la job map et les énoncés d'outcome (`mapping-jobs`), ni le cadrage du résultat produit (`framing-outcomes`), ni les entretiens (`conducting-weekly-customer-interviews`), ni la segmentation ou l'algorithme d'opportunité (non digérés).
+**Scope**: this skill owns **identifying the job and formulating it as a statement**. It does not own the job map and outcome statements (`mapping-jobs`), nor framing the product outcome (`framing-outcomes`), nor interviews (`conducting-weekly-customer-interviews`), nor segmentation or the opportunity algorithm (not digested).
 
-**Postulat de lecture** : les gens achètent des produits pour faire un job (p. 47). Le job est ce que le client cherche à accomplir — pas ce que le produit fait, pas la situation dans laquelle il se trouve.
+**Reading postulate**: people buy products to get a job done (p. 47). The job is what the customer is trying to accomplish — not what the product does, not the situation the customer is in.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Trois exécutants à distinguer** : l'utilisateur (job fonctionnel), le support du cycle de vie (installation, maintenance, élimination), l'acheteur (métriques financières) (p. 84-86).
-2. **Le job est ce que le client fait**, pas ce que le produit permet. « Faire bouillir de l'eau » est une étape ; « préparer une boisson chaude » est le job (p. 87).
-3. **Pas trop étroit.** Un job défini au niveau du produit laisse un concurrent prendre le marché avec une solution qui fait tout le job (p. 87).
-4. **Pas trop large.** Le test : l'entreprise peut-elle et veut-elle adresser ce job de bout en bout ? Sinon, il est trop large en pratique (p. 88).
-5. **Point de vue du client.** « Tuer les mauvaises herbes » est le job vu par le fournisseur ; « empêcher les mauvaises herbes d'impacter le rendement » est celui de l'agriculteur (p. 88).
-6. **Unidimensionnel et mutuellement exclusif.** Un énoncé, un job. Pas de « job story » qui entasse tout : elle rend l'insatisfaction inquantifiable (p. 88-89).
-7. **Aucune émotion, aucun social** dans le job fonctionnel : ils se définissent séparément (p. 89).
-8. **Aucun outcome** dans l'énoncé : « avec précision, sécurité et rapidité » sont des métriques, pas le job (p. 89).
-9. **Un job n'est pas une situation.** « Avoir un trajet ennuyeux » est une situation ; « prendre le petit-déjeuner en allant au travail » est le job (p. 89-90).
-10. **Format imposé** : verbe + objet du verbe + clarificateur de contexte (p. 90-91).
+1. **Three performers to distinguish**: the user (functional job), the lifecycle support (installation, maintenance, disposal), the buyer (financial metrics) (p. 84-86).
+2. **The job is what the customer does**, not what the product enables. "Boil water" is a step; "prepare a hot beverage" is the job (p. 87).
+3. **Not too narrow.** A job defined at the product level lets a competitor take the market with a solution that does the whole job (p. 87).
+4. **Not too broad.** The test: can the company address this job end to end, and does it want to? Otherwise it is too broad in practice (p. 88).
+5. **Customer's point of view.** "Kill weeds" is the job as seen by the supplier; "prevent weeds from impacting yield" is the farmer's (p. 88).
+6. **One-dimensional and mutually exclusive.** One statement, one job. No "job story" that piles everything together: it makes dissatisfaction unquantifiable (p. 88-89).
+7. **No emotion, no social** in the functional job: they are defined separately (p. 89).
+8. **No outcome** in the statement: "with precision, safety and speed" are metrics, not the job (p. 89).
+9. **A job is not a situation.** "Having a boring commute" is a situation; "eat breakfast on the way to work" is the job (p. 89-90).
+10. **Imposed format**: verb + object of the verb + context clarifier (p. 90-91).
 
-## 2. Les six types de besoins
+## 2. The six need types
 
-| Type | Ce qu'il décrit | Skill |
+| Type | What it describes | Skill |
 |---|---|---|
-| **Core functional job** | Le travail central, un seul énoncé | ce skill |
-| **Desired outcomes** | Les métriques de succès, étape par étape | `mapping-jobs` |
-| **Related jobs** | Les autres jobs fonctionnels faits en même temps | ce skill (identification) |
-| **Emotional / social jobs** | Se sentir, être perçu | ce skill (identification) |
-| **Consumption chain jobs** | Achat, installation, maintenance, élimination | ce skill (identification) |
-| **Financial outcomes** | Les métriques de l'acheteur | ce skill (identification) |
+| **Core functional job** | The central job, a single statement | this skill |
+| **Desired outcomes** | Success metrics, step by step | `mapping-jobs` |
+| **Related jobs** | Other functional jobs done at the same time | this skill (identification) |
+| **Emotional / social jobs** | Feel, be perceived | this skill (identification) |
+| **Consumption chain jobs** | Buying, installation, maintenance, disposal | this skill (identification) |
+| **Financial outcomes** | The buyer's metrics | this skill (identification) |
 
-Le job fonctionnel est l'ancre : tous les autres se définissent par rapport à lui (p. 53-54).
+The functional job is the anchor: all the others are defined relative to it (p. 53-54).
 
-## 3. Arbre de décision
+## 3. Decision tree
 
 ```
-La phrase décrit-elle un produit, un écran ou une technologie ?
-├─ oui ..................................... ce n'est pas un job : demander ce que le client accomplit
-└─ non
-   Décrit-elle une situation (« avoir un trajet long ») ?
-   ├─ oui .................................. demander ce que le client choisit de faire (p. 89-90)
-   └─ non
-      Est-ce une étape du job (« faire bouillir de l'eau ») ?
-      ├─ oui ............................... remonter au job entier (p. 87)
-      └─ non
-         L'entreprise peut-elle le traiter de bout en bout ?
-         ├─ non ............................ trop large : resserrer (p. 88)
-         └─ oui
-            Contient-il une émotion, un adjectif de qualité ou un chiffre ?
-            ├─ oui ......................... les sortir dans des énoncés séparés (p. 89)
-            └─ non ......................... job valide : verbe + objet + contexte
+Does the sentence describe a product, a screen or a technology?
+├─ yes ..................................... not a job: ask what the customer accomplishes
+└─ no
+   Does it describe a situation ("having a long commute")?
+   ├─ yes .................................. ask what the customer chooses to do (p. 89-90)
+   └─ no
+      Is it a step of the job ("boil water")?
+      ├─ yes ............................... go back up to the whole job (p. 87)
+      └─ no
+         Can the company address it end to end?
+         ├─ no ............................ too broad: narrow it (p. 88)
+         └─ yes
+            Does it contain an emotion, a quality adjective or a number?
+            ├─ yes ......................... move them into separate statements (p. 89)
+            └─ no .......................... valid job: verb + object + context
 ```
 
-## 4. Refus explicites
+## 4. Explicit refusals
 
-| Demande | Réponse |
+| Request | Answer |
 |---|---|
-| « Quel job avez-vous confié à ce produit ? » | Refus : question centrée produit, qui donne une étape. Demander plutôt « qu'essayez-vous d'accomplir, et comment ce produit s'y insère ? » (p. 87). |
-| « Notre job, c'est faire bouillir de l'eau » | Refus : c'est une étape. Le job est « préparer une boisson chaude » (p. 87). |
-| « Notre job, c'est tuer les mauvaises herbes » | Refus : point de vue du fournisseur. Le client veut « empêcher les mauvaises herbes d'impacter le rendement » (p. 88). |
-| « Le job, c'est vaincre l'ennui » | Refus : c'est une situation. Quel job le client choisit-il de faire ? (p. 90) |
-| « Reste éveillé et occupé pendant ton trajet » | Refus : le job est « rester éveillé pendant mon trajet » ; « occupé » est une solution (p. 89). |
-| « Couper une planche en ligne droite, précisément et rapidement » | Refus : « précisément » et « rapidement » sont des outcomes, à formuler séparément (p. 89). |
-| « Le job inclut aussi le sentiment d'être un bon parent » | Refus : c'est un job social, énoncé séparément (p. 89). |
-| « L'exécutant, c'est l'utilisateur » | Refus : trois exécutants possibles. Nommer lequel, et en quoi il diffère de l'acheteur (p. 84-86). |
-| « On couvre tout : de la recherche d'idée à l'élimination » | Refus : trop large. Vérifier que l'entreprise peut réellement le traiter de bout en bout (p. 88). |
+| "What job did you assign to this product?" | Refusal: product-centered question, which yields a step. Ask instead "what are you trying to accomplish, and how does this product fit in?" (p. 87). |
+| "Our job is to boil water" | Refusal: that is a step. The job is "prepare a hot beverage" (p. 87). |
+| "Our job is to kill weeds" | Refusal: supplier's point of view. The customer wants "prevent weeds from impacting yield" (p. 88). |
+| "The job is to beat boredom" | Refusal: that is a situation. What job does the customer choose to do? (p. 90) |
+| "Stay awake and occupied during your commute" | Refusal: the job is "stay awake during my commute"; "occupied" is a solution (p. 89). |
+| "Cut a board in a straight line, precisely and quickly" | Refusal: "precisely" and "quickly" are outcomes, to be stated separately (p. 89). |
+| "The job also includes the feeling of being a good parent" | Refusal: that is a social job, stated separately (p. 89). |
+| "The performer is the user" | Refusal: three possible performers. Name which one, and how it differs from the buyer (p. 84-86). |
+| "We cover everything: from idea search to disposal" | Refusal: too broad. Check that the company can truly address it end to end (p. 88). |
 
-## 5. Format de réponse
+## 5. Response format
 
 ```text
-Job statement : <verbe + objet + clarificateur de contexte>
-Exécutant     : <utilisateur | support cycle de vie | acheteur>
-Type          : fonctionnel | lié | émotionnel | social | consommation | financier
-Jobs liés     : <ce qui est fait en même temps, séparément>
-Hors job      : <émotions, outcomes, situations exclus, et où ils vont>
-Preuves       : <ce qui, chez les clients, soutient cette formulation>
-Statut        : hypothèse | validé par <n> clients
+Job statement : <verb + object + context clarifier>
+Performer     : <user | lifecycle support | buyer>
+Type          : functional | related | emotional | social | consumption | financial
+Related jobs  : <what is done at the same time, separately>
+Out of job    : <emotions, outcomes, excluded situations, and where they go>
+Evidence      : <what, among customers, supports this formulation>
+Status        : hypothesis | validated by <n> customers
 ```
 
-## 6. Signaux d'alerte
+## 6. Warning signs
 
-- L'énoncé commence par un nom : ce n'est probablement pas un job (p. 90).
-- L'énoncé contient un adjectif de qualité : c'est un outcome (p. 89).
-- L'énoncé décrit ce que fait le produit : c'est une étape ou une solution (p. 87).
-- L'énoncé décrit une situation : demander ce que le client choisit de faire (p. 90).
-- Plusieurs exécutants sont mélangés : deux jobs, deux énoncés (p. 84-86).
-- Le job est si large que l'entreprise ne peut pas le traiter : il ne sert à rien (p. 88).
+- The statement starts with a noun: it is probably not a job (p. 90).
+- The statement contains a quality adjective: it is an outcome (p. 89).
+- The statement describes what the product does: it is a step or a solution (p. 87).
+- The statement describes a situation: ask what the customer chooses to do (p. 90).
+- Several performers are mixed together: two jobs, two statements (p. 84-86).
+- The job is so broad that the company cannot address it: it is useless (p. 88).

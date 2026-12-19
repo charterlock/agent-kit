@@ -1,118 +1,118 @@
 ---
 name: conducting-weekly-customer-interviews
-description: Entretien client hebdomadaire fondé sur le récit d'une expérience vécue. Quand la découverte s'arrête après une campagne unique ou que les entretiens donnent des opinions, pas des histoires.
+description: Weekly customer interviews grounded in a lived-experience story. When discovery stops after a one-off campaign or interviews yield opinions, not stories.
 ---
 
-# Entretiens client hebdomadaires — Teresa Torres
+# Weekly customer interviews — Teresa Torres
 
-Référence complète : `docs/agent-kit/continuous-discovery/00-index.md` pour la carte, `docs/agent-kit/continuous-discovery/04-interviews.md` pour le chapitre 5.
+Full reference: `docs/agent-kit/continuous-discovery/00-index.md` for the map, `docs/agent-kit/continuous-discovery/04-interviews.md` for chapter 5.
 
-**Périmètre** : ce skill possède **la cadence, la conduite de l'entretien et le snapshot**. Il ne possède ni le cadrage du résultat poursuivi (`framing-outcomes`), ni l'organisation des opportunités en arbre (`mapping-opportunities`), ni les tests d'hypothèses (chapitres 9-10, non digérés).
+**Scope**: this skill owns **cadence, interview conduct and the snapshot**. It does not own framing the pursued outcome (`framing-outcomes`), organizing opportunities into a tree (`mapping-opportunities`), or assumption tests (chapters 9-10, not digested).
 
-**Postulat de lecture** : un entretien ne sert pas à demander aux clients quoi construire, mais à **découvrir des opportunités** — des besoins, des douleurs, des désirs (p. 84). La question porte sur un épisode vécu, jamais sur une intention.
+**Reading premise**: an interview is not for asking customers what to build, but for **discovering opportunities** — needs, pains, desires (p. 84). The question is about a lived episode, never about an intention.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Un récit daté, pas une opinion.** « Racontez-moi la dernière fois que… », jamais « utiliseriez-vous… » (p. 86-91).
-2. **La question posée n'est pas la question de recherche.** Celle de recherche dit ce qu'on veut savoir ; celle d'entretien dit ce qu'on demande (p. 90-91).
-3. **Le participant décide de la direction.** Explorer large d'abord — ce qui compte le plus pour lui — puis creuser l'opportunité qui intéresse l'équipe (p. 91).
-4. **On creuse jusqu'aux contournements.** Le workaround est souvent le vrai signal : il montre ce que la personne a dû inventer pour contourner le produit (p. 93).
-5. **Les généralités se ramènent au cas précis.** « En général… » n'est pas une donnée ; demander ce qui s'est passé dans l'exemple raconté (p. 93-94).
-6. **Un snapshot par entretien, pendant ou juste après.** Pas de synthèse différée : en continu, il n'y a pas de « moment de synthèse » (p. 95).
-7. **Une opportunité se note en besoin, pas en solution.** Si le client demande une fonctionnalité, demander « qu'est-ce que cela vous apporterait ? » (p. 99).
-8. **Les mots du client, pas ceux de l'équipe.** Citation exacte en tête du snapshot (p. 98-99).
-9. **Au moins un entretien par semaine, en continu.** On ne s'arrête pas après avoir choisi une opportunité : l'espace des opportunités n'est jamais complet (p. 101-102).
-10. **Le recrutement tourne sans intervention.** Lundi matin, la semaine doit être remplie sans relance manuelle (p. 102-103).
-11. **L'entretien se fait à trois.** Pas de « voix du client » unique : des oreilles différentes entendent des choses différentes (p. 106-107).
+1. **A dated story, not an opinion.** “Tell me about the last time you…”, never “Would you use…” (p. 86-91).
+2. **The question asked is not the research question.** The research question says what we want to know; the interview question says what we ask (p. 90-91).
+3. **The participant chooses the direction.** Explore broadly first — what matters most to them — then dig into the opportunity the team is interested in (p. 91).
+4. **Dig down to workarounds.** The workaround is often the real signal: it shows what the person had to invent to work around the product (p. 93).
+5. **Generalities are brought back to the specific case.** “In general…” is not data; ask what happened in the story told (p. 93-94).
+6. **One snapshot per interview, during or right after.** No deferred synthesis: in continuous discovery, there is no “synthesis moment” (p. 95).
+7. **An opportunity is recorded as a need, not a solution.** If the customer asks for a feature, ask “what would that get you?” (p. 99).
+8. **The customer's words, not the team's.** Exact quote at the top of the snapshot (p. 98-99).
+9. **At least one interview per week, continuously.** Do not stop after choosing an opportunity: the opportunity space is never complete (p. 101-102).
+10. **Recruiting runs without intervention.** On Monday morning, the week must be full without manual follow-up (p. 102-103).
+11. **The interview is conducted by three people.** No single “voice of the customer”: different ears hear different things (p. 106-107).
 
-## 2. Question de recherche contre question d'entretien
+## 2. Research question versus interview question
 
-| | Question de recherche | Question d'entretien |
+| | Research question | Interview question |
 |---|---|---|
-| Exemple | « Quels critères comptent pour choisir un jean ? » | « Racontez-moi la dernière fois que vous avez acheté un jean. » |
-| Ce qu'elle produit | Une réponse cohérente, pas forcément vraie | Un récit ancré dans un événement réel |
-| Le piège | Elle interroge l'image de soi | Elle demande un effort de mémoire, mais sur du vécu |
+| Example | “What criteria matter when choosing jeans?” | “Tell me about the last time you bought jeans.” |
+| What it produces | A coherent answer, not necessarily true | A story anchored in a real event |
+| The trap | It interrogates self-image | It demands memory effort, but about lived experience |
 
-Le test : si la réponse peut être donnée sans se souvenir d'un épisode précis, la question est mauvaise (p. 86-90).
+The test: if the answer can be given without recalling a specific episode, the question is bad (p. 86-90).
 
-## 3. Choisir la portée
+## 3. Choosing the scope
 
-| Portée | Formulation | Ce qu'elle sert |
+| Scope | Wording | What it serves |
 |---|---|---|
-| Produit | « … la dernière fois que vous avez utilisé notre service ? » | Optimiser l'existant |
-| Catégorie | « … la dernière fois que vous avez regardé un contenu en streaming ? » | Comprendre les concurrents réels |
-| Vie | « … la dernière fois que vous vous êtes diverti ? » | Chercher un nouveau marché (p. 91-92) |
+| Product | “… the last time you used our service?” | Optimizing what exists |
+| Category | “… the last time you watched streaming content?” | Understanding real competitors |
+| Life | “… the last time you entertained yourself?” | Searching for a new market (p. 91-92) |
 
-La portée se choisit avant l'entretien, pas pendant. Une portée large découvre, une portée étroite optimise.
+The scope is chosen before the interview, not during. A broad scope discovers, a narrow scope optimizes.
 
-## 4. Creuser le récit
+## 4. Digging into the story
 
-Annoncer d'abord : « je veux l'histoire complète, avec tous les détails, on reviendra sur ce qui manque après » (p. 93). Puis relancer :
+Announce first: “I want the whole story, with all the details, we'll come back to what's missing afterwards” (p. 93). Then follow up:
 
-| Relance | Ce qu'elle cherche |
+| Follow-up | What it seeks |
 |---|---|
-| « Commencez par le début. Qu'est-ce qui s'est passé en premier ? » | Le déclencheur |
-| « Où étiez-vous ? Décrivez-moi l'endroit. » | Le contexte |
-| « Et ensuite ? » | La suite, sans suggérer |
-| « Qu'est-ce qui s'est passé juste avant ? » | L'étape sautée |
-| « Qui était avec vous ? » | Les autres acteurs |
-| « Quelles difficultés avez-vous rencontrées ? » | Les frictions |
-| « Comment l'avez-vous contournée ? » | Le workaround |
-| « Quelqu'un vous a-t-il aidé ? » | Les rôles secondaires |
+| “Start from the beginning. What happened first?” | The trigger |
+| “Where were you? Describe the place to me.” | The context |
+| “And then what?” | What followed, without suggesting |
+| “What happened just before?” | The skipped step |
+| “Who was with you?” | The other actors |
+| “What difficulties did you run into?” | Frictions |
+| “How did you work around it?” | The workaround |
+| “Did anyone help you?” | Secondary roles |
 
-**Le piège de la généralité.** Dès que le participant dit « en général », « toujours », « jamais », ramener : « dans l'exemple précis que vous venez de raconter, est-ce que c'est arrivé ? » (p. 93-94). Ne pas accepter la généralité comme un besoin.
+**The generality trap.** As soon as the participant says “in general”, “always”, “never”, bring them back: “in the specific example you just told, did that happen?” (p. 93-94). Do not accept a generality as a need.
 
-## 5. Le snapshot — une page
+## 5. The snapshot — one page
 
 ```text
-Participant     : <rôle, segment, contexte>
-Citation        : « <les mots exacts> »
-Récit           : <déclencheur → étapes → obstacle → contournement → issue>
-Opportunités    : <en besoins, dans les mots du client>
-Insights        : <ce qu'on ne sait pas encore classer>
-Décision influencée : <ce que l'équipe fera différemment>
+Participant      : <role, segment, context>
+Quote            : "<the exact words>"
+Story            : <trigger → steps → obstacle → workaround → outcome>
+Opportunities    : <as needs, in the customer's words>
+Insights         : <what cannot be classified yet>
+Decision influenced : <what the team will do differently>
 ```
 
-Règles du snapshot (p. 98-100) :
+Snapshot rules (p. 98-100):
 
-- **Une photo ou un visuel évocateur** pour rappeler le contexte, si le consentement le permet ;
-- **une citation exacte**, jamais une reformulation ;
-- **les informations de base** qui permettront de comparer les récits entre participants ;
-- **le récit dessiné** (nœuds, liens), pas un paragraphe ;
-- **tout noter, même ce qui semble unique** : un comportement isolé devient souvent un motif.
+- **A photo or evocative visual** to recall the context, if consent allows;
+- **an exact quote**, never a paraphrase;
+- **the basic information** that will make stories comparable across participants;
+- **the story drawn** (nodes, links), not a paragraph;
+- **record everything, even what seems unique**: an isolated behavior often becomes a pattern.
 
-## 6. Recruter sans y penser
+## 6. Recruiting without thinking about it
 
-| Canal | Méthode | Condition |
+| Channel | Method | Condition |
 |---|---|---|
-| Dans le produit | Question en fin de parcours, avec récompense | Trafic suffisant (p. 103) |
-| Landing page | Publicité vers une page de recrutement | Produit pas encore lancé (p. 103) |
-| Collègues face au client | Cinq minutes à la fin d'un appel existant ; puis des déclencheurs | Le plus universel (p. 104-105) |
-| Conseil client | Entretien individuel mensuel | Clients très difficiles d'accès (p. 105-106) |
+| In the product | Question at the end of a flow, with an incentive | Sufficient traffic (p. 103) |
+| Landing page | Advertising to a recruiting page | Product not launched yet (p. 103) |
+| Colleagues facing the customer | Five minutes at the end of an existing call; then triggers | The most universal (p. 104-105) |
+| Customer advisory board | Monthly individual interview | Very hard-to-reach customers (p. 105-106) |
 
-**Déclencheurs** à donner aux collègues : « si le client appelle pour résilier… », « s'il pose une question sur la fonction X… », « s'il demande du sur-mesure… » (p. 104-105). Ils changent quand on veut ; l'important est que le collègue sache qui vous cherchez.
+**Triggers** to give colleagues: “if the customer calls to cancel…”, “if they ask a question about feature X…”, “if they ask for custom work…” (p. 104-105). They change when you want; what matters is that the colleague knows who you are looking for.
 
-**Dimensionner un conseil client** : trois trios à un entretien par semaine demandent environ douze clients (p. 105-106). Panacher avec un autre canal pour ne pas concevoir seulement pour ces quelques clients.
+**Sizing a customer advisory board**: three trios at one interview per week require about twelve customers (p. 105-106). Mix with another channel so you do not design only for those few customers.
 
-## 7. Refus explicites
+## 7. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Demande-leur ce qu'ils voudraient dans la prochaine version » | Refus : une intention déclarée n'est pas un comportement. Demander le dernier épisode vécu (p. 86-90). |
-| « Fais une campagne de 10 entretiens puis on arrête » | Refus : une campagne datée produit une photo qui vieillit. La cadence est le mécanisme (p. 101-102). |
-| « Remplace l'entretien par l'analyse des tickets » | Refus : le ticket dit ce qui a cassé, pas comment la personne travaillait (p. 84-86). |
-| « Un seul participant suffit, on fera le résumé » | Refus : le résumé de seconde main perd le ton, les hésitations et les mots exacts (p. 98-99). |
-| « On annule cette semaine, on double la semaine prochaine » | Refus : une habitude sautée est une habitude qui s'arrête (p. 102). |
-| « Envoie les notes brutes et l'enregistrement, on lira » | Refus : on demande aux collègues le même effort qu'à l'équipe. Envoyer le snapshot (p. 108-109). |
-| « Le PM est la voix du client, il rapportera » | Refus : une seule personne devient l'autorité, et le débat d'équipe se tait (p. 106). |
-| « Il n'y a pas de créneau, on fera quand on aura le temps » | Refus : un créneau vide deux semaines de suite est une panne de recrutement, pas un détail (p. 102-103). |
+| “Ask them what they would like in the next release” | Refuse: a stated intention is not a behavior. Ask about the last lived episode (p. 86-90). |
+| “Run a campaign of 10 interviews and then stop” | Refuse: a dated campaign produces a snapshot that grows old. Cadence is the mechanism (p. 101-102). |
+| “Replace the interview with ticket analysis” | Refuse: the ticket says what broke, not how the person was working (p. 84-86). |
+| “One participant is enough, we'll write the summary” | Refuse: a second-hand summary loses the tone, hesitations and exact words (p. 98-99). |
+| “Let's cancel this week, we'll double next week” | Refuse: a skipped habit is a habit that stops (p. 102). |
+| “Send the raw notes and the recording, we'll read them” | Refuse: ask colleagues for the same effort as the team. Send the snapshot (p. 108-109). |
+| “The PM is the voice of the customer, they will report” | Refuse: a single person becomes the authority, and team debate falls silent (p. 106). |
+| “There is no slot, we'll do it when we have time” | Refuse: an empty slot two weeks in a row is a recruiting failure, not a detail (p. 102-103). |
 
-## 8. Signaux d'alerte
+## 8. Warning signs
 
-- Les réponses sont des opinions ou des intentions : la question n'était pas narrative (p. 86-90).
-- Le participant parle de « en général » : on a quitté le récit (p. 93-94).
-- Le snapshot contient des solutions, pas des besoins : le test « qu'est-ce que ça vous apporterait ? » n'a pas été posé (p. 99).
-- Le snapshot est écrit plusieurs jours après : le contexte et le ton sont perdus (p. 95).
-- Un seul membre de l'équipe assiste : une seule lecture des mêmes faits (p. 106-107).
-- Le créneau est vide deux semaines de suite : le recrutement n'est pas automatisé (p. 102-103).
-- Des entretiens ont lieu mais rien ne change dans l'arbre : le snapshot n'est pas discuté (p. 108-109).
+- Answers are opinions or intentions: the question was not narrative (p. 86-90).
+- The participant talks about “in general”: we have left the story (p. 93-94).
+- The snapshot contains solutions, not needs: the test “what would that get you?” was not asked (p. 99).
+- The snapshot is written several days later: context and tone are lost (p. 95).
+- Only one team member attends: a single reading of the same facts (p. 106-107).
+- The slot is empty two weeks in a row: recruiting is not automated (p. 102-103).
+- Interviews take place but nothing changes in the tree: the snapshot is not discussed (p. 108-109).

@@ -1,125 +1,125 @@
 ---
 name: resilience
-description: Comportement d'un système quand une dépendance tombe — timeouts, circuit breaker, bulkheads, échec rapide. Quand un appel externe peut bloquer ou qu'une panne se propage.
+description: System behavior when a dependency fails — timeouts, circuit breaker, bulkheads, fail fast. When an external call can block or a failure can cascade.
 ---
 
-# Stabilité en production — Michael T. Nygard
+# Production stability — Michael T. Nygard
 
-Référence complète : `docs/agent-kit/resilience/` (`01-integration-and-cascades.md` pour les modes de défaillance, `03-stability-patterns.md` pour les huit patterns). Les pages citées sont celles de l'édition 2007.
+Full reference: `docs/agent-kit/resilience/` (`01-integration-and-cascades.md` for failure modes, `03-stability-patterns.md` for the eight patterns). Cited pages are from the 2007 edition.
 
-**Périmètre** : ce skill possède **le comportement à l'exécution sous contrainte** — ce qui se passe quand un appel sortant ne répond pas, quand un pool s'épuise, quand la charge déborde. Il ne possède ni la structure du code (`clean-architecture`), ni le contrat entre contextes (`ddd-integrating`), ni le dimensionnement d'une plateforme (hors du kit).
+**Scope**: this skill owns **runtime behavior under constraint** — what happens when an outgoing call does not respond, when a pool runs out, when load overflows. It owns neither the code structure (`clean-architecture`), nor the contract between contexts (`ddd-integrating`), nor platform sizing (outside the kit).
 
-**Postulat de lecture** : « failures are inevitable » (p. 144). La question n'est pas « comment éviter la panne » mais « comment l'empêcher de devenir totale ». Un système qui applique ces patterns tombe partiellement ; un système qui les ignore tombe entièrement, souvent pour une cause mineure.
+**Reading premise**: "failures are inevitable" (p. 144). The question is not "how to avoid the failure" but "how to keep it from becoming total". A system that applies these patterns fails partially; a system that ignores them fails entirely, often for a minor cause.
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Les points d'intégration sont la première cause d'instabilité** (p. 46). Tout appel sortant est un risque, y compris la base.
-2. **Une réponse lente est pire qu'une absence de réponse** (p. 50) : elle consomme la capacité de l'appelant.
-3. **Tout appel sortant a un timeout**, et tout pool qui bloque un thread en a un aussi (p. 111-112).
-4. **Pas de réessai immédiat.** Mettre en file et réessayer plus tard (p. 113).
-5. **Un disjoncteur s'ouvre après un seuil d'échecs, essaie à demi-ouvert, se referme au succès** (p. 115-116).
-6. **Ce qui s'accumule doit se recycler** : logs, données, caches (p. 124).
-7. **Échouer vite plutôt que lentement**, en vérifiant les ressources au début de la transaction (p. 131).
-8. **Distinguer échec système et échec applicatif** (p. 132) : sinon une saisie invalide déclenche un disjoncteur.
-9. **Un compartiment a un prix** : il faut accepter de la capacité en réserve (p. 121).
-10. **La disponibilité ne dépasse jamais celle de ses dépendances** (p. 105). Une promesse qui l'ignore est une inversion de SLA.
-11. **Une requête non bornée est un défaut** : zéro, un, ou « beaucoup » (p. 109).
-12. **Le nombre de patterns appliqués n'est pas une mesure de qualité** (p. 110). Choisir, pas empiler.
+1. **Integration points are the first cause of instability** (p. 46). Every outgoing call is a risk, including the database.
+2. **A slow response is worse than no response** (p. 50): it consumes the caller's capacity.
+3. **Every outgoing call has a timeout**, and every pool that blocks a thread has one too (p. 111-112).
+4. **No immediate retry.** Queue and retry later (p. 113).
+5. **A circuit breaker opens after a failure threshold, tries half-open, closes on success** (p. 115-116).
+6. **What accumulates must be recycled**: logs, data, caches (p. 124).
+7. **Fail fast rather than slowly**, by checking resources at the start of the transaction (p. 131).
+8. **Distinguish system failure from application failure** (p. 132): otherwise invalid input trips a circuit breaker.
+9. **A bulkhead has a price**: you must accept spare capacity (p. 121).
+10. **Availability never exceeds that of its dependencies** (p. 105). A promise that ignores this is an SLA inversion.
+11. **An unbounded request is a defect**: zero, one, or "many" (p. 109).
+12. **The number of patterns applied is not a measure of quality** (p. 110). Choose, do not stack.
 
-## 2. Arbre de décision
+## 2. Decision tree
 
 ```
-Le système appelle-t-il quelque chose qui peut ne pas répondre ?
-├─ oui
-│   ├─ l'appel peut bloquer un thread ......... Timeout, puis Circuit Breaker
-│   ├─ l'appel est indispensable au résultat ... Fail Fast si la ressource manque
-│   ├─ l'appel peut être différé ............... file de messages, réessai différé
-│   └─ le service appelé peut être saturé ...... Handshaking, ou sonde de santé
-├─ plusieurs clients partagent-il une ressource ?
-│   └─ oui ................................... Bulkheads (par client, par fonction, par pool)
-└─ quelque chose s'accumule-t-il (logs, données, cache) ?
-    └─ oui ................................... Steady State : purge, rotation, éviction
+Does the system call something that may not respond?
+├─ yes
+│   ├─ the call can block a thread ......... Timeout, then Circuit Breaker
+│   ├─ the call is essential to the result ... Fail Fast if the resource is missing
+│   ├─ the call can be deferred ............... message queue, deferred retry
+│   └─ the called service can be saturated ...... Handshaking, or health probe
+├─ do several clients share a resource?
+│   └─ yes ................................... Bulkheads (per client, per function, per pool)
+└─ does something accumulate (logs, data, cache)?
+    └─ yes ................................... Steady State: purge, rotation, eviction
 ```
 
-Quand le système **reçoit** la charge : vérifier d'abord s'il peut la refuser (poignée de main), puis s'il peut la borner (résultats, sessions), puis s'il peut la répartir (compartiments).
+When the system **receives** load: first check whether it can refuse it (handshake), then whether it can bound it (results, sessions), then whether it can spread it (bulkheads).
 
-## 3. Antipatterns à reconnaître
+## 3. Antipatterns to recognize
 
-| Antipattern | Symptôme observable | Page |
+| Antipattern | Observable symptom | Page |
 |---|---|---|
-| `Integration Points` | un appel distant bloque des minutes, ou rend une erreur de protocole | 46-59 |
-| `Chain Reactions` | un serveur tombe, les autres tombent plus vite | 61-62 |
-| `Cascading Failures` | le pool s'épuise, tous les threads attendent | 66 |
-| `Users` | sessions qui s'accumulent, aspirateurs, pics imprévus | 68-80 |
-| `Blocked Threads` | processus vivant, aucune transaction traitée | 81-87 |
-| `Attacks of Self-Denial` | une promotion, un verrou partagé, un lien profond font tomber le site | 88-90 |
-| `Scaling Effects` | ce qui marche en 1:1 casse en production | 91-95 |
-| `Unbalanced Capacities` | le front écrase le back à chaque pic | 96-99 |
-| `Slow Responses` | la lenteur gagne l'amont, les utilisateurs rechargent | 100-101 |
-| `SLA Inversion` | on promet plus que la dépendance ne tient | 102-105 |
-| `Unbounded Result Sets` | la requête ramène « beaucoup » et sature la mémoire | 106-109 |
+| `Integration Points` | a remote call blocks for minutes, or returns a protocol error | 46-59 |
+| `Chain Reactions` | one server falls, the others fall faster | 61-62 |
+| `Cascading Failures` | the pool runs out, all threads wait | 66 |
+| `Users` | sessions pile up, hoovers, unexpected spikes | 68-80 |
+| `Blocked Threads` | process alive, no transaction processed | 81-87 |
+| `Attacks of Self-Denial` | a promotion, a shared lock, a deep link brings the site down | 88-90 |
+| `Scaling Effects` | what works 1:1 breaks in production | 91-95 |
+| `Unbalanced Capacities` | the front crushes the back at every peak | 96-99 |
+| `Slow Responses` | slowness spreads upstream, users reload | 100-101 |
+| `SLA Inversion` | you promise more than the dependency can sustain | 102-105 |
+| `Unbounded Result Sets` | the query brings back "many" and saturates memory | 106-109 |
 
-## 4. Patterns et prix
+## 4. Patterns and price
 
-| Pattern | Réponse | Prix |
+| Pattern | Response | Price |
 |---|---|---|
-| `Timeouts` | cesser d'attendre | erreurs à traiter, réglage par appel (p. 111-114) |
-| `Circuit Breaker` | cesser d'appeler | état à exposer, dégradation à décider avec le métier (p. 115-118) |
-| `Bulkheads` | compartimenter | capacité en réserve, granularité à choisir (p. 119-123) |
-| `Steady State` | recycler | purge à écrire, rotation à configurer (p. 124-130) |
-| `Fail Fast` | refuser tôt | vérifications en début de transaction (p. 131-133) |
-| `Handshaking` | throttler | protocole ou sonde, appel supplémentaire (p. 134-135) |
-| `Test Harness` | provoquer la panne | un faux pair à construire et à maintenir (p. 136-140) |
-| `Decoupling Middleware` | découpler dans le temps | décision d'architecture lourde, presque irréversible (p. 141-143) |
+| `Timeouts` | stop waiting | errors to handle, tuning per call (p. 111-114) |
+| `Circuit Breaker` | stop calling | state to expose, degradation to decide with the business (p. 115-118) |
+| `Bulkheads` | compartmentalize | spare capacity, granularity to choose (p. 119-123) |
+| `Steady State` | recycle | purge to write, rotation to configure (p. 124-130) |
+| `Fail Fast` | refuse early | checks at the start of the transaction (p. 131-133) |
+| `Handshaking` | throttle | protocol or probe, extra call (p. 134-135) |
+| `Test Harness` | provoke the failure | a fake peer to build and maintain (p. 136-140) |
+| `Decoupling Middleware` | decouple in time | heavy architectural decision, almost irreversible (p. 141-143) |
 
-## 5. Signaux d'alerte
+## 5. Warning signs
 
-| Signal observé | Diagnostic | Action |
+| Signal observed | Diagnosis | Action |
 |---|---|---|
-| Un appel HTTP sans timeout explicite | défaut par défaut de la bibliothèque | poser un timeout, sinon changer de client (p. 111) |
-| Un pool de connexions sans délai d'attente | thread bloquable indéfiniment | timeout d'emprunt (p. 112) |
-| Un `retry` immédiat dans une boucle | amplification de la panne | backoff, file, ou disjoncteur (p. 113) |
-| Des sessions qui stockent des résultats | mémoire non bornée | ne garder que l'essentiel (p. 69) |
-| Des logs sans rotation | saturation du disque | rotation par taille, archivage (p. 127) |
-| Une requête sans `LIMIT` | résultat non borné | borner, ou paginer (p. 109) |
-| Un service partagé par tous les clients | point de défaillance unique | compartiments par client (p. 123) |
-| Un SLA plus exigeant que celui des dépendances | inversion de SLA | découpler, ou renégocier (p. 105) |
-| Une seule instance pour un composant critique | pas de compartiment, pas de réserve | redonder, ou assumer la perte (p. 119) |
+| An HTTP call with no explicit timeout | library default | set a timeout, otherwise change client (p. 111) |
+| A connection pool with no wait timeout | thread can block indefinitely | borrow timeout (p. 112) |
+| An immediate `retry` in a loop | failure amplification | backoff, queue, or circuit breaker (p. 113) |
+| Sessions storing results | unbounded memory | keep only the essentials (p. 69) |
+| Logs without rotation | disk saturation | size-based rotation, archiving (p. 127) |
+| A query without `LIMIT` | unbounded result | bound it, or paginate (p. 109) |
+| A service shared by all clients | single point of failure | per-client bulkheads (p. 123) |
+| An SLA more demanding than dependencies' | SLA inversion | decouple, or renegotiate (p. 105) |
+| A single instance for a critical component | no bulkhead, no spare | add redundancy, or accept the loss (p. 119) |
 
-## 6. Checklist de revue
+## 6. Review checklist
 
-- [ ] Chaque appel sortant a un timeout borné, et ce timeout est inférieur à celui de l'appelant.
-- [ ] Aucun pool ne bloque un thread sans limite.
-- [ ] Les échecs d'un point d'intégration sont isolés : ils ne remontent pas en cascade.
-- [ ] Un disjoncteur existe pour les dépendances non critiques, et son état est observable.
-- [ ] Les erreurs système et applicatives sont distinguées.
-- [ ] Les ressources partagées entre clients sont compartimentées, ou le risque est nommé.
-- [ ] Tout ce qui s'accumule a un mécanisme de recyclage (logs, données, cache).
-- [ ] Les requêtes et les collections ont une borne.
-- [ ] La disponibilité promise est compatible avec celle des dépendances.
-- [ ] Un banc d'essai provoque au moins une panne réelle (timeout, refus, réponse partielle).
-- [ ] La dégradation acceptée a été décidée avec le métier, pas par défaut technique.
+- [ ] Every outgoing call has a bounded timeout, and that timeout is shorter than the caller's.
+- [ ] No pool blocks a thread without limit.
+- [ ] Failures at an integration point are isolated: they do not cascade upward.
+- [ ] A circuit breaker exists for non-critical dependencies, and its state is observable.
+- [ ] System and application errors are distinguished.
+- [ ] Resources shared between clients are compartmentalized, or the risk is named.
+- [ ] Everything that accumulates has a recycling mechanism (logs, data, cache).
+- [ ] Requests and collections have a bound.
+- [ ] The promised availability is compatible with that of dependencies.
+- [ ] A test harness provokes at least one real failure (timeout, refusal, partial response).
+- [ ] The accepted degradation was decided with the business, not by technical default.
 
-## 7. Refus explicites
+## 7. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Ajoute un retry, ça va passer » | Refuser le retry immédiat : il amplifie la panne (p. 113). File et réessai différé. |
-| « Le timeout par défaut suffit » | Vérifier : beaucoup valent plusieurs minutes, ou l'infini (p. 49, 111). |
-| « Mets un disjoncteur partout » | Refuser l'empilement : le nombre de patterns n'est pas une qualité (p. 110). |
-| « Le circuit breaker cache l'erreur à l'utilisateur » | Refuser : la dégradation se décide avec les parties prenantes (p. 117). |
-| « Un mock suffit pour tester la panne » | Nuancer : un mock ne produit que ce que l'interface autorise ; un banc d'essai produit les violations de protocole (p. 138). |
-| « On verra la purge après la mise en production » | Refuser : c'est la dette qui explose en premier (p. 125). |
-| « Le site tiendra, on a un SLA du fournisseur » | Vérifier l'inversion de SLA : sa disponibilité est un plafond (p. 105). |
-| « Share-nothing, c'est trop cher » | Alors nommer le point de défaillance unique et le mode de repli (p. 89). |
+| "Add a retry, it'll get through" | Refuse immediate retry: it amplifies the failure (p. 113). Queue and deferred retry. |
+| "The default timeout is enough" | Check: many default to several minutes, or infinity (p. 49, 111). |
+| "Put a circuit breaker everywhere" | Refuse stacking: the number of patterns is not quality (p. 110). |
+| "The circuit breaker hides the error from the user" | Refuse: degradation is decided with stakeholders (p. 117). |
+| "A mock is enough to test the failure" | Nuance: a mock only produces what the interface allows; a test harness produces protocol violations (p. 138). |
+| "We'll see about the purge after go-live" | Refuse: that is the debt that explodes first (p. 125). |
+| "The site will hold, we have a vendor SLA" | Check the SLA inversion: their availability is a ceiling (p. 105). |
+| "Share-nothing is too expensive" | Then name the single point of failure and the fallback mode (p. 89). |
 
-## 8. Format de réponse
+## 8. Response format
 
-1. **Le mode de défaillance** — quel antipattern, avec le symptôme observé et le fichier ou la configuration.
-2. **Ce qui se passe aujourd'hui** — l'appel bloquant, le pool, la requête non bornée.
-3. **Le mécanisme proposé** — timeout, disjoncteur, compartiment, purge, échec rapide ; un seul à la fois.
-4. **Le prix** — capacité en réserve, erreurs à traiter, dégradation à décider, complexité.
-5. **La dégradation acceptée** — ce que le système fait quand la dépendance manque, décidé avec le métier.
-6. **Le test qui le prouve** — une panne provoquée (timeout, refus, réponse partielle), pas une intention.
+1. **The failure mode** — which antipattern, with the observed symptom and the file or configuration.
+2. **What happens today** — the blocking call, the pool, the unbounded query.
+3. **The proposed mechanism** — timeout, circuit breaker, bulkhead, purge, fail fast; one at a time.
+4. **The price** — spare capacity, errors to handle, degradation to decide, complexity.
+5. **The accepted degradation** — what the system does when the dependency is missing, decided with the business.
+6. **The test that proves it** — a provoked failure (timeout, refusal, partial response), not an intention.
 
-Un mécanisme sans test de panne est une intention. Un mécanisme sans dégradation décidée est une panne différée.
+A mechanism without a failure test is an intention. A mechanism without a decided degradation is a delayed failure.

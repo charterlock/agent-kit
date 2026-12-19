@@ -1,110 +1,110 @@
 ---
 name: mapping-opportunities
-description: Arbre des opportunités formulées en besoins — parent, enfant, frère. Quand un backlog d'opportunités à plat ne se priorise pas ou qu'un besoin est trop large.
+description: Opportunity tree formulated as needs — parent, child, sibling. When a flat opportunity backlog cannot be prioritized or a need is too broad.
 ---
 
-# L'espace des opportunités — Teresa Torres
+# The opportunity space — Teresa Torres
 
-Référence complète : `docs/agent-kit/continuous-discovery/00-index.md` pour la carte, `docs/agent-kit/continuous-discovery/05-opportunity-space.md` pour le chapitre 6.
+Full reference: `docs/agent-kit/continuous-discovery/00-index.md` for the map, `docs/agent-kit/continuous-discovery/05-opportunity-space.md` for chapter 6.
 
-**Périmètre** : ce skill possède **la structure de l'espace des opportunités** — formuler, découper, rattacher et vérifier les opportunités. Il ne possède ni le cadrage du résultat (`framing-outcomes`), ni la collecte des récits (`conducting-weekly-customer-interviews`), ni le choix de la branche à travailler (chapitre 7, non digéré), ni la génération de solutions (chapitre 8, non digéré), ni les tests d'hypothèses (chapitres 9-10, non digérés).
+**Scope**: this skill owns **the structure of the opportunity space** — formulating, splitting, attaching and checking opportunities. It does not own framing the outcome (`framing-outcomes`), nor collecting stories (`conducting-weekly-customer-interviews`), nor choosing the branch to work on (chapter 7, not digested), nor generating solutions (chapter 8, not digested), nor assumption tests (chapters 9-10, not digested).
 
-**Postulat de lecture** : une opportunité est un **besoin, une douleur ou un désir**, formulé dans les mots du client. L'arbre ne sert pas à tout résoudre : il sert à choisir les opportunités qui déplacent le résultat poursuivi (p. 112-113).
+**Reading postulate**: an opportunity is a **need, pain or desire**, formulated in the customer's words. The tree is not meant to solve everything: it is meant to choose the opportunities that move the pursued outcome (p. 112-113).
 
-## 1. Règles dures
+## 1. Hard rules
 
-1. **Une opportunité est un besoin, pas une solution.** Le test : existe-t-il plus d'une façon de la résoudre ? Sinon, c'est une solution déguisée (p. 136-137).
-2. **On la formule avec les mots du client**, pas avec le vocabulaire de l'entreprise. « Je veux plus de contenu intéressant », jamais « je veux m'abonner à plus de streaming » (p. 133-134).
-3. **Elle est spécifique.** Un thème, un principe de design ou une émotion ne sont pas des opportunités (p. 136).
-4. **Une seule branche par opportunité.** Si elle appartient à deux parents, elle est trop large : la découper par moment (p. 136).
-5. **Les frères sont indépendants.** On doit pouvoir résoudre l'un sans l'autre ; si ce n'est pas le cas, la structure est incomplète (p. 123-124).
-6. **Un enfant est un sous-ensemble de son parent.** « J'ai fini ma série » est une cause de « je ne trouve rien à regarder », pas un frère (p. 116-120).
-7. **Un parent implicite peut être ajouté.** Il n'a pas besoin d'avoir été dit mot pour mot s'il est impliqué par ses enfants (p. 132).
-8. **Trois « oui » pour entrer dans l'arbre** : c'est un besoin, il est vu chez plus d'un client, le résoudre peut déplacer le résultat (p. 127).
-9. **La structure est provisoire.** Elle se construit, se défait et se reconstruit à chaque entretien (p. 110, 133).
-10. **Juste assez de structure.** Assez claire pour voir l'ensemble, pas assez fine pour s'y noyer (p. 132-133).
+1. **An opportunity is a need, not a solution.** The test: is there more than one way to solve it? Otherwise, it is a disguised solution (p. 136-137).
+2. **It is formulated in the customer's words**, not in company vocabulary. "I want more interesting content", never "I want to subscribe to more streaming" (p. 133-134).
+3. **It is specific.** A theme, a design principle or an emotion is not an opportunity (p. 136).
+4. **One branch per opportunity.** If it belongs to two parents, it is too broad: split it by moment (p. 136).
+5. **Siblings are independent.** We must be able to solve one without the other; if not, the structure is incomplete (p. 123-124).
+6. **A child is a subset of its parent.** "I finished my series" is a cause of "I find nothing to watch", not a sibling (p. 116-120).
+7. **An implicit parent may be added.** It does not need to have been said word for word if it is implied by its children (p. 132).
+8. **Three "yeses" to enter the tree**: it is a need, it is seen in more than one customer, solving it can move the outcome (p. 127).
+9. **The structure is provisional.** It is built, undone and rebuilt at every interview (p. 110, 133).
+10. **Just enough structure.** Clear enough to see the whole, not fine enough to drown in it (p. 132-133).
 
-## 2. Les trois relations
+## 2. The three relations
 
-| Relation | Signification | Test |
+| Relation | Meaning | Test |
 |---|---|---|
-| **Parent → enfant** | L'enfant est un sous-ensemble du parent | « Est-ce une des causes de… ? » |
-| **Frères** | Similaires mais indépendants | « Peut-on résoudre l'un sans l'autre ? » |
-| **Racine → branches** | Les branches sont des moments distincts de l'expérience | « Ces moments se recouvrent-ils ? » |
+| **Parent → child** | The child is a subset of the parent | "Is it one of the causes of…?" |
+| **Siblings** | Similar but independent | "Can we solve one without the other?" |
+| **Root → branches** | Branches are distinct moments of the experience | "Do these moments overlap?" |
 
-Une branche se lit de haut en bas : *ce résultat exige que ce besoin soit mieux servi ; ce besoin se décompose en ces sous-besoins indépendants.*
+A branch is read top down: *this outcome requires this need to be better served; this need breaks down into these independent sub-needs.*
 
-## 3. Arbre de décision — où placer cette opportunité ?
+## 3. Decision tree — where does this opportunity go?
 
 ```
-Est-elle formulée comme une solution (« je veux un bouton », « je veux passer les pubs ») ?
-├─ oui ..................................... chercher le besoin derrière (p. 136-137)
-└─ non
-   Existe-t-il plus d'une façon de la résoudre ?
-   ├─ non .................................. SOLUTION DÉGUISÉE : reformuler (p. 136-137)
-   └─ oui
-      Est-elle spécifique (un moment, un geste, un obstacle précis) ?
-      ├─ non ............................... la découper par moment (p. 128, 136)
-      └─ oui
-         Appartient-elle à plusieurs branches ?
-         ├─ oui ............................ trop large : découper par moment (p. 136)
-         └─ non ............................ placer, puis vérifier parent et frères
+Is it formulated as a solution ("I want a button", "I want to skip ads")?
+├─ yes ..................................... look for the need behind it (p. 136-137)
+└─ no
+   Is there more than one way to solve it?
+   ├─ no .................................. DISGUISED SOLUTION: rephrase (p. 136-137)
+   └─ yes
+      Is it specific (a moment, a gesture, a precise obstacle)?
+      ├─ no ............................... split it by moment (p. 128, 136)
+      └─ yes
+         Does it belong to several branches?
+         ├─ yes ............................ too broad: split by moment (p. 136)
+         └─ no ............................. place it, then check parent and siblings
 ```
 
-## 4. Inventaire — les trois questions
+## 4. Inventory — the three questions
 
-Pour chaque opportunité issue d'un snapshot (p. 127-128) :
+For each opportunity from a snapshot (p. 127-128):
 
-| # | Question | Si non |
+| # | Question | If no |
 |---|---|---|
-| 1 | Est-ce un besoin, une douleur ou un désir — pas une solution ? | Reformuler |
-| 2 | Est-ce vu chez plus d'un client ? | Garder de côté, ne pas structurer |
-| 3 | Le résoudre peut-il déplacer le résultat ? | Écarter ou requalifier |
+| 1 | Is it a need, pain or desire — not a solution? | Rephrase |
+| 2 | Is it seen in more than one customer? | Set aside, do not structure |
+| 3 | Can solving it move the outcome? | Discard or reclassify |
 
-Puis : **une seule branche**, la plus précise. Si plusieurs branches sont plausibles, découper.
+Then: **one branch only**, the most precise. If several branches are plausible, split.
 
-## 5. Structurer une branche
+## 5. Structuring a branch
 
-1. **Regrouper les similaires** (p. 130).
-2. **Frères ?** Chercher leur parent ; l'ajouter s'il est implicite (p. 132).
-3. **Doublons ?** Fusionner en une formulation plus large (p. 132).
-4. **Répéter vers le haut** jusqu'à une opportunité de premier niveau, qui correspond à un moment de l'expérience (p. 132).
-5. **Passer à la branche suivante.**
+1. **Group similar ones** (p. 130).
+2. **Siblings?** Look for their parent; add it if implicit (p. 132).
+3. **Duplicates?** Merge into a broader formulation (p. 132).
+4. **Repeat upwards** to a top-level opportunity, which corresponds to a moment of the experience (p. 132).
+5. **Move to the next branch.**
 
-Les moments se trouvent dans l'experience map (chapitre 4) ou dans les récits dessinés (chapitre 5) : ce sont les nœuds qui reviennent d'un entretien à l'autre (p. 124-126).
+The moments are found in the experience map (chapter 4) or in the drawn stories (chapter 5): they are the nodes that recur from one interview to the next (p. 124-126).
 
-## 6. Refus explicites
+## 6. Explicit refusals
 
-| Demande | Réponse |
+| Request | Answer |
 |---|---|
-| « Mets “je veux un tableau de bord” dans l'arbre » | Refus : c'est une solution. Quel besoin le tableau de bord servirait-il ? (p. 136-137) |
-| « “L'interface est difficile à utiliser” : c'est une opportunité » | Refus : trop large. La découper par moment : chercher, saisir un titre, reprendre où on en était (p. 128). |
-| « On garde une liste plate, c'est plus simple à prioriser » | Refus : une liste mélange des tailles et des formes, et ne dit pas ce qui est indépendant (p. 114-116). |
-| « Cette opportunité appartient à deux branches, mets-la dans les deux » | Refus : elle est trop large. La découper par moment (p. 136). |
-| « Ajoute ce parent, même si aucun client ne l'a dit » | Accepté **si** les enfants l'impliquent ; refusé si c'est une hypothèse de l'équipe (p. 132-134). |
-| « “Je suis frustré” est une opportunité » | Refus : c'est un sentiment. Chercher la cause (p. 137). |
-| « On fige l'arbre pour la revue trimestrielle » | Refus : la structure se reconstruit à chaque entretien (p. 110, 133). |
-| « On met toutes les opportunités entendues dans l'arbre » | Refus : trois questions, et seulement les opportunités qui peuvent déplacer le résultat (p. 127). |
+| "Put 'I want a dashboard' in the tree" | Refusal: that is a solution. Which need would the dashboard serve? (p. 136-137) |
+| "'The interface is hard to use' is an opportunity" | Refusal: too broad. Split by moment: search, enter a title, resume where you left off (p. 128). |
+| "We keep a flat list, it's easier to prioritize" | Refusal: a list mixes sizes and shapes, and does not say what is independent (p. 114-116). |
+| "This opportunity belongs to two branches, put it in both" | Refusal: it is too broad. Split by moment (p. 136). |
+| "Add this parent, even though no customer said it" | Accepted **if** the children imply it; refused if it is a team assumption (p. 132-134). |
+| "'I am frustrated' is an opportunity" | Refusal: that is a feeling. Look for the cause (p. 137). |
+| "We freeze the tree for the quarterly review" | Refusal: the structure is rebuilt at every interview (p. 110, 133). |
+| "We put every opportunity heard into the tree" | Refusal: three questions, and only the opportunities that can move the outcome (p. 127). |
 
-## 7. Format de réponse
+## 7. Response format
 
 ```text
-Résultat      : <l'outcome auquel l'arbre se rattache>
-Branche       : <moment de l'expérience>
-Opportunité   : <besoin, mots du client>
-Parent        : <sous-ensemble de quoi, ou racine>
-Frères        : <les opportunités indépendantes du même parent>
-Preuves       : <combien d'entretiens, quels snapshots>
-Décision      : entrer dans l'arbre | reformuler | découper | écarter
-Raison        : <la question des trois qui a tranché>
+Outcome       : <the outcome the tree attaches to>
+Branch        : <moment of the experience>
+Opportunity   : <need, in the customer's words>
+Parent        : <subset of what, or root>
+Siblings      : <the independent opportunities of the same parent>
+Evidence      : <how many interviews, which snapshots>
+Decision      : enter the tree | rephrase | split | discard
+Reason        : <which of the three questions decided>
 ```
 
-## 8. Signaux d'alerte
+## 8. Warning signs
 
-- L'opportunité contient un nom de fonctionnalité ou d'écran : solution déguisée (p. 136-137).
-- Une branche n'a qu'un enfant, qui n'a qu'un enfant : empilement vertical, doublon ou frère manquant (p. 136).
-- Une opportunité a deux parents : elle est trop large (p. 136).
-- Les opportunités sont formulées en jargon interne : perspective d'entreprise (p. 133-134).
-- Une émotion est notée telle quelle : la cause n'a pas été cherchée (p. 137).
-- L'arbre n'a pas bougé depuis deux semaines : il n'est plus alimenté par les entretiens.
-- L'arbre est parfait mais personne ne l'utilise pour choisir : trop de structure (p. 132-133).
+- The opportunity contains a feature or screen name: disguised solution (p. 136-137).
+- A branch has only one child, which has only one child: vertical stacking, duplicate or missing sibling (p. 136).
+- An opportunity has two parents: it is too broad (p. 136).
+- Opportunities are formulated in internal jargon: company perspective (p. 133-134).
+- An emotion is noted as is: the cause was not looked for (p. 137).
+- The tree has not moved in two weeks: it is no longer fed by interviews.
+- The tree is perfect but nobody uses it to choose: too much structure (p. 132-133).

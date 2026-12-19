@@ -1,156 +1,156 @@
 ---
 name: ddd-tactical
-description: Patterns tactiques (Evans) — ENTITY, VALUE OBJECT, SERVICE, AGGREGATE, FACTORY, REPOSITORY. Quand on décide ce qu'est un objet ou quels invariants porte un agrégat.
+description: Tactical patterns (Evans) — ENTITY, VALUE OBJECT, SERVICE, AGGREGATE, FACTORY, REPOSITORY. When deciding what an object is or which invariants an aggregate carries.
 ---
 
-# DDD tactic — les building blocks
+# Tactical DDD — the building blocks
 
-Référence complète : `docs/agent-kit/ddd/02-building-blocks.md` et `docs/agent-kit/ddd/03-deep-modeling.md` (§ SPECIFICATION).
+Full reference: `docs/agent-kit/ddd/02-building-blocks.md` and `docs/agent-kit/ddd/03-deep-modeling.md` (§ SPECIFICATION).
 
-**Périmètre** : ce skill possède les **définitions et invariants** des patterns d'Evans. La découpe dans le code réel et l'identité sont dans `ddd-implementing` ; les mécanismes de persistance (Data Mapper, Unit of Work, Identity Map, Lazy Load) et la concurrence hors ligne sont dans `enterprise-persistence`. La SPECIFICATION détaillée est dans `ddd-deep-modeling` (ici, seulement le renvoi). Les relations entre contextes sont dans `ddd-strategic`. Les couches sont décrites au niveau DDD ; la direction des dépendances est dans `clean-architecture`.
+**Scope**: this skill owns the **definitions and invariants** of Evans's patterns. Cutting in real code and identity are in `ddd-implementing`; persistence mechanisms (Data Mapper, Unit of Work, Identity Map, Lazy Load) and offline concurrency are in `enterprise-persistence`. Detailed SPECIFICATION is in `ddd-deep-modeling` (here, only the pointer). Relations between contexts are in `ddd-strategic`. Layers are described at the DDD level; dependency direction is in `clean-architecture`.
 
-**Règle de lecture** : ces patterns règlent des problèmes **mécaniques et coûteux**. Un agrégat mal découpé produit des incohérences silencieuses ; un VALUE OBJECT muté produit des bugs irreproductibles. Ce sont les deux erreurs les plus chères du livre.
+**Reading rule**: these patterns solve **mechanical and costly** problems. A badly cut aggregate produces silent inconsistencies; a mutated VALUE OBJECT produces unreproducible bugs. These are the two most expensive mistakes in the book.
 
-## 1. Choisir la nature d'un objet
+## 1. Choosing the nature of an object
 
-| Question | Réponse | Piège |
+| Question | Answer | Trap |
 |---|---|---|
-| Faut-il suivre cet objet dans le temps, même si tous ses attributs changent ? | **ENTITY** | L'identité n'est pas intrinsèque : c'est une signification superposée parce qu'utile (p. 67) |
-| Deux instances interchangeables sont-elles équivalentes ? | **VALUE OBJECT** | Peut être complexe et référencer des ENTITIES (un itinéraire référence des villes) (p. 71) |
-| L'opération ne va naturellement ni à l'un ni à l'autre, et elle est sans état ? | **SERVICE** | Trois critères cumulatifs exigés (p. 76) |
-| Ce concept ne sert qu'à regrouper du code ? | **MODULE**, pas un objet du domaine | Un module nommé par une technologie est une erreur de modèle (p. 80) |
-| La création est complexe, conditionnelle, ou cache une hiérarchie ? | **FACTORY** | Un constructeur public suit **les mêmes règles** qu'une factory (p. 102) |
-| Il faut retrouver un objet sans traverser tout le graphe ? | **REPOSITORY**, sur racine uniquement | Un repository par entité est une erreur (p. 108) |
+| Must this object be tracked through time, even if all its attributes change? | **ENTITY** | Identity is not intrinsic: it is a meaning layered on because it is useful (p. 67) |
+| Are two interchangeable instances equivalent? | **VALUE OBJECT** | Can be complex and reference ENTITIES (a route references cities) (p. 71) |
+| The operation naturally belongs to neither, and is stateless? | **SERVICE** | Three cumulative criteria required (p. 76) |
+| This concept only serves to group code? | **MODULE**, not a domain object | A module named after a technology is a modeling error (p. 80) |
+| Creation is complex, conditional, or hides a hierarchy? | **FACTORY** | A public constructor follows **the same rules** as a factory (p. 102) |
+| You must find an object without traversing the whole graph? | **REPOSITORY**, on roots only | One repository per entity is an error (p. 108) |
 
-**Le test décisif pour ENTITY vs VALUE OBJECT** : « Address est-il un VALUE OBJECT ? **Qui demande ?** » (p. 72). Une adresse est une valeur pour un site de vente par correspondance, une ENTITY pour un opérateur postal.
+**The decisive test for ENTITY vs VALUE OBJECT**: “Is Address a VALUE OBJECT? **Who is asking?**” (p. 72). An address is a value for a mail-order site, an ENTITY for a postal operator.
 
-### VALUE OBJECT — contraintes non négociables
+### VALUE OBJECT — non-negotiable constraints
 
-- **Immuable** après création. Pas de setter, pas de `update()`, pas de méthode qui modifie `this`.
-- Ses attributs forment **un tout conceptuel** : rue + ville + code postal ensemble, pas trois champs de `Person`.
-- Une opération qui « modifie » renvoie **une nouvelle instance** : `withAmount(x)`, `mixedWith(other)`, `plus(pie)`.
-- Le partage n'est sûr que si l'objet est strictement immuable (p. 72-73).
+- **Immutable** after creation. No setter, no `update()`, no method that mutates `this`.
+- Its attributes form **a conceptual whole**: street + city + postal code together, not three fields of `Person`.
+- An operation that “modifies” returns **a new instance**: `withAmount(x)`, `mixedWith(other)`, `plus(pie)`.
+- Sharing is safe only if the object is strictly immutable (p. 72-73).
 
-**Signal de revue** : un VALUE OBJECT partagé avec une méthode qui mute son état. Bug non reproductible, invisible en test unitaire.
+**Review signal**: a shared VALUE OBJECT with a method that mutates its state. Unreproducible bug, invisible in unit tests.
 
-### SERVICE — trois critères cumulatifs (p. 76)
+### SERVICE — three cumulative criteria (p. 76)
 
-1. L'opération concerne un concept du domaine qui n'appartient naturellement ni à une ENTITY ni à un VALUE OBJECT.
-2. L'interface est définie en termes d'éléments du modèle.
-3. L'opération est **sans état** : aucun état privé n'affecte son comportement.
+1. The operation concerns a domain concept that naturally belongs to neither an ENTITY nor a VALUE OBJECT.
+2. The interface is defined in terms of model elements.
+3. The operation is **stateless**: no private state affects its behavior.
 
-**Dérives à refuser** :
-- les objets « doers » (`-Manager`, `-Helper`, `-Processor`) ;
-- le service qui dépouille les ENTITIES de leur comportement ;
-- le glissement procédural : on abandonne l'idée de mettre le comportement dans un objet.
+**Drifts to refuse**:
+- “doer” objects (`-Manager`, `-Helper`, `-Processor`);
+- the service that strips ENTITIES of their behavior;
+- procedural slippage: abandoning the idea of putting behavior in an object.
 
-**Bénéfice de granularité** : des services de **grain moyen** évitent que la coordination remonte dans la couche application, « permettant à la connaissance du domaine de s'infiltrer dans le code applicatif » (p. 77).
+**Granularity benefit**: **medium-grained** services prevent coordination from rising into the application layer, “allowing domain knowledge to leak into application code” (p. 77).
 
-## 2. AGGREGATE — la partie la plus opérationnelle du livre
+## 2. AGGREGATE — the most operational part of the book
 
-### Définition
+### Definition
 
-> « Un amas d'objets associés traités comme une unité pour les changements de données. Chaque AGGREGATE a une racine et une frontière. La racine est une ENTITY unique ; c'est le seul membre auquel l'extérieur peut se référer. » (p. 90)
+> “A cluster of associated objects treated as a unit for data changes. Each AGGREGATE has a root and a boundary. The root is a single ENTITY; it is the only member that outside objects may refer to.” (p. 90)
 
-### Les sept règles (p. 92)
+### The seven rules (p. 92)
 
-1. La racine porte l'identité globale et **répond des invariants**.
-2. Les entités internes ont une identité **locale** ; ne pas leur générer d'identifiant global.
-3. Rien d'extérieur ne peut détenir de référence vers l'intérieur, sauf la racine. La racine peut prêter une référence interne **de façon transitoire**, ou remettre une **copie** d'une valeur.
-4. Corollaire : **seules les racines sont accessibles par requête**.
-5. Les objets internes **peuvent** référencer d'autres racines : la frontière bloque la sortie, pas l'entrée.
-6. Une suppression emporte tout le contenu de la frontière.
-7. **Tout changement interne validé doit laisser tous les invariants de l'agrégat satisfaits.**
+1. The root carries global identity and **answers for invariants**.
+2. Internal entities have **local** identity; do not generate global identifiers for them.
+3. Nothing outside may hold a reference to the inside, except the root. The root may lend an internal reference **transiently**, or hand back a **copy** of a value.
+4. Corollary: **only roots are accessible by query**.
+5. Internal objects **may** reference other roots: the boundary blocks exit, not entry.
+6. A deletion removes everything within the boundary.
+7. **Any validated internal change must leave all the aggregate's invariants satisfied.**
 
-### La règle qui tranche tout débat
+### The rule that settles every debate
 
-> « Les invariants appliqués à l'intérieur d'un AGGREGATE seront appliqués à l'achèvement de chaque transaction. » (p. 91)
+> “Invariants applied within an AGGREGATE will be applied at the completion of each transaction.” (p. 91)
 
-**Conséquence** : une règle qui traverse deux agrégats **n'est pas** censée être toujours à jour. Traitement par événements, par lots, ou avec un délai spécifié. Consistance éventuelle entre agrégats = légitime ; à l'intérieur = jamais.
+**Consequence**: a rule that crosses two aggregates is **not** supposed to always be up to date. Handled by events, batches, or with a specified delay. Eventual consistency between aggregates = legitimate; within = never.
 
-### Procédure de découpe — renvoi
+### Cutting procedure — pointer
 
-La procédure pas à pas — lister les invariants immédiats, grouper, mesurer la contention, desserrer, sortir, écrire les assertions — est dans `ddd-implementing` § 2, avec le chiffrage des objets chargés. Ici, retenir le critère : la frontière est celle de **l'invariant et de la contention**, pas de la composition physique.
+The step-by-step procedure — list immediate invariants, group, measure contention, loosen, exit, write assertions — is in `ddd-implementing` § 2, with the quantification of loaded objects. Here, retain the criterion: the boundary is that of **invariant and contention**, not physical composition.
 
-### L'étude de cas du bon de commande (p. 93-97) — à connaître par cœur
+### The purchase order case study (p. 93-97) — know it by heart
 
-Situation : `Purchase Order` avec une limite d'approbation, des lignes, et des `Part` partagées.
+Situation: `Purchase Order` with an approval limit, line items, and shared `Part`s.
 
-| Tentative | Résultat |
+| Attempt | Result |
 |---|---|
-| Verrou par ligne | George édite la ligne 1 (500), Amanda la ligne 2 (600) ; chacun valide contre sa vision du total ; le P.O. vaut 1 100 pour une limite de 1 000. **Invariant cassé, personne ne le sait.** |
-| Verrouiller tout le P.O. | Correct, mais bloque le travail parallèle |
-| Verrouiller aussi les `Part` | Propage la contention en cascade |
-| **La ligne porte son propre prix** | Le changement de prix d'une `Part` ne modifie plus les lignes ; une file des lignes à prix périmé est présentée, à mettre à jour ou à exempter |
+| Lock per line | George edits line 1 (500), Amanda line 2 (600); each validates against their view of the total; the P.O. is worth 1,100 against a limit of 1,000. **Invariant broken, nobody knows.** |
+| Lock the whole P.O. | Correct, but blocks parallel work |
+| Lock the `Part`s too | Propagates contention in cascade |
+| **The line carries its own price** | Changing a `Part` price no longer modifies the lines; a queue of lines with stale prices is presented, to be updated or exempted |
 
-**Leçon** : la frontière est une frontière **d'invariant et de contention**, pas de composition. On a desserré ligne → part et serré P.O. → lignes.
+**Lesson**: the boundary is a boundary of **invariant and contention**, not of composition. Line → part was loosened and P.O. → lines was tightened.
 
-### Signaux de revue
+### Review signals
 
-| Odeur | Ce qui est probablement cassé |
+| Smell | What is probably broken |
 |---|---|
-| Un repository renvoie une entité interne | Règle 4 violée |
-| Deux agrégats modifiés dans la même transaction avec un invariant commun | Frontière trop étroite, ou invariant mal identifié |
-| Un `save()` par ligne dans une boucle | Frontière trop large, ou transaction mal placée |
-| Un identifiant public sur une entité interne | Règle 2 violée |
-| Un invariant vérifié « plus tard, par un batch » à l'intérieur d'un agrégat | Règle 7 violée |
-| Une entité interne exposée dans une API | Règle 3 violée |
-| Un `@Transactional` sur un service applicatif qui touche trois racines | À documenter : soit cohérence éventuelle, soit frontière à revoir |
+| A repository returns an internal entity | Rule 4 violated |
+| Two aggregates modified in the same transaction with a shared invariant | Boundary too narrow, or misidentified invariant |
+| One `save()` per line in a loop | Boundary too wide, or misplaced transaction |
+| A public identifier on an internal entity | Rule 2 violated |
+| An invariant verified “later, by a batch” inside an aggregate | Rule 7 violated |
+| An internal entity exposed in an API | Rule 3 violated |
+| A `@Transactional` on an application service touching three roots | To be documented: either eventual consistency, or boundary to reconsider |
 
-## 3. FACTORY et REPOSITORY
+## 3. FACTORY and REPOSITORY
 
 ### FACTORY (p. 98-105)
 
-Deux exigences : chaque méthode de création est **atomique** et applique **tous** les invariants ; la factory est abstraite vers le **type** désiré, pas vers les classes concrètes.
+Two requirements: each creation method is **atomic** and applies **all** invariants; the factory is abstract toward the **desired type**, not concrete classes.
 
-- Sur la **racine** pour ajouter un élément à un agrégat existant.
-- Sur un objet étroitement impliqué dans l'engendrement.
-- Autonome quand il n'y a pas d'hôte naturel.
-- « Une FACTORY ne doit être attachée qu'à un objet qui a une relation naturelle étroite avec le produit » (p. 101).
+- On the **root** to add an element to an existing aggregate.
+- On an object closely involved in the generation.
+- Standalone when there is no natural host.
+- “A FACTORY should only be attached to an object that has a natural close relationship with the product” (p. 101).
 
-**Reconstitution ≠ création** (p. 103-104) : pas de nouvel identifiant, et prévoir une stratégie de réparation si les données stockées violent un invariant. La reconstitution peut être plus difficile que la création.
+**Reconstitution ≠ creation** (p. 103-104): no new identifier, and plan a repair strategy if stored data violates an invariant. Reconstitution can be harder than creation.
 
 ### REPOSITORY (p. 106-113)
 
-> « Ne fournir des repositories que pour les racines d'agrégat qui ont réellement besoin d'un accès direct. » (p. 109)
+> “Provide repositories only for aggregate roots that actually need direct access.” (p. 109)
 
-**Un repository n'est pas** :
-- un accès libre au SQL ou une passerelle de requêtes arbitraires ;
-- un accès aux objets internes ;
-- un gestionnaire de transactions — « le client a vraisemblablement le contexte pour initier et valider correctement les unités de travail » (p. 111) ;
-- une factory déguisée : pas de `findOrCreate` ;
-- un repository par entité.
+**A repository is not**:
+- free SQL access or a gateway for arbitrary queries;
+- access to internal objects;
+- a transaction manager — “the client likely has the context to properly initiate and commit units of work” (p. 111);
+- a disguised factory: no `findOrCreate`;
+- one repository per entity.
 
-**VALUE OBJECTS** : en général pas d'accès global. Si l'on veut requêter une valeur existante, « il vaut la peine de considérer qu'il s'agit en réalité d'une ENTITY dont vous n'avez pas reconnu l'identité » (p. 108).
+**VALUE OBJECTS**: generally no global access. If you want to query an existing value, “it is worth considering that this is actually an ENTITY whose identity you have not recognized” (p. 108).
 
-**Performance** : le client ignore l'implémentation, le développeur non. Contre-exemple documenté : une requête « tous les objets » instanciait l'usine entière en mémoire, crash en production, invisible en test (p. 110).
+**Performance**: the client ignores the implementation, the developer does not. Documented counterexample: a “all objects” query instantiated the entire factory in memory, crashed in production, invisible in tests (p. 110).
 
-## 4. SPECIFICATION — renvoi
+## 4. SPECIFICATION — pointer
 
-Une SPECIFICATION énonce une contrainte sur l'état d'un **autre** objet ; elle **constate**, elle ne garantit pas. Le détail — trois usages (validation, sélection, construction), distinction avec l'invariant, coût d'une implémentation trop fine — est dans `ddd-deep-modeling` § 5.
+A SPECIFICATION states a constraint on the state of **another** object; it **observes**, it does not guarantee. The detail — three uses (validation, selection, construction), distinction from the invariant, cost of an overly fine implementation — is in `ddd-deep-modeling` § 5.
 
-Ici, retenir seulement la frontière avec l'AGGREGATE : un invariant est garanti **au commit** par la racine ; une SPECIFICATION est évaluée à la demande, sur un objet qu'elle ne possède pas. Ne jamais présenter l'une comme l'autre.
+Here, retain only the boundary with AGGREGATE: an invariant is guaranteed **at commit** by the root; a SPECIFICATION is evaluated on demand, on an object it does not own. Never present one as the other.
 
-## 5. Couches
+## 5. Layers
 
-| Couche | Responsabilité | Interdit |
+| Layer | Responsibility | Prohibited |
 |---|---|---|
-| Interface | Montrer, interpréter les commandes | Règle métier |
-| Application | Diriger les tâches, transaction, orchestration | **État métier**, règles métier |
-| Domaine | Concepts, règles, invariants | HTTP, SQL, framework, JSON |
-| Infrastructure | Technique générique | Connaissance du domaine |
+| Interface | Show, interpret commands | Business rule |
+| Application | Direct tasks, transaction, orchestration | **Business state**, business rules |
+| Domain | Concepts, rules, invariants | HTTP, SQL, framework, JSON |
+| Infrastructure | Generic technique | Knowledge of the domain |
 
-Un élément ne dépend que de sa couche ou des couches **en dessous**. La communication vers le haut passe par un mécanisme indirect. Cette table décrit les **responsabilités** DDD ; la règle de dépendance qui les relie — et le sens dans lequel les flèches pointent — est dans `clean-architecture` § 1.
+An element depends only on its own layer or on layers **below**. Communication upward goes through an indirect mechanism. This table describes DDD **responsibilities**; the dependency rule that links them — and the direction the arrows point — is in `clean-architecture` § 1.
 
-**Tests de violation** : une entité qui connaît HTTP ; un repository qui construit du JSON ; un `if` métier dans un composant ; un test de règle qui exige une base de données.
+**Violation tests**: an entity that knows about HTTP; a repository that builds JSON; a business `if` in a component; a rule test that requires a database.
 
-## Checklist de revue tactique
+## Tactical review checklist
 
-- [ ] Chaque invariant est-il identifiable, nommé, et vrai au commit ?
-- [ ] La frontière d'agrégat correspond-elle à la contention réelle, ou à la composition physique ?
-- [ ] Aucune référence sortante ne pointe vers l'intérieur d'un autre agrégat ?
-- [ ] Les VALUE OBJECTS sont-ils immuables et sans setter ?
-- [ ] Aucun repository ne rend d'entité interne, ni de `findOrCreate` ?
-- [ ] Les services sont-ils sans état, nommés dans le langage du domaine, et non des `-Manager` ?
-- [ ] Les règles de sélection et de validation identiques sont-elles exprimées **une seule fois** ?
-- [ ] La couche application est-elle mince — orchestration, pas décision ?
+- [ ] Is each invariant identifiable, named, and true at commit?
+- [ ] Does the aggregate boundary match real contention, or physical composition?
+- [ ] Does no outgoing reference point into another aggregate?
+- [ ] Are VALUE OBJECTS immutable and without setters?
+- [ ] Does no repository return internal entities or `findOrCreate`?
+- [ ] Are services stateless, named in the domain language, and not `-Manager`s?
+- [ ] Are identical selection and validation rules expressed **only once**?
+- [ ] Is the application layer thin — orchestration, not decision?

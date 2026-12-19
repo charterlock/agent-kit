@@ -177,7 +177,7 @@ SKILL_TOKEN = re.compile(
     r"outside-in-tdd|refactoring|legacy-code|resilience|user-stories|use-cases|enterprise-persistence|"
     r"framing-outcomes|impact-mapping|mutation-testing|build-trap|specification-by-example|code-reviewer|domain-modeler|loop-engineer|tdd-pair)`"
 )
-README_AGENTS = "## Les agents"
+README_AGENTS = ("## The agents", "## Les agents")
 README_PROVENANCE = "## Provenance des textes"
 README_TARGETS = "## Cibles et build"
 # Section optionnelle du README, présente seulement si le kit contient un skill importé.
@@ -561,7 +561,7 @@ def check_delegations(r: Report, root: Path) -> None:
 
     for skill in sorted(EXPECTED_SKILLS - ROUTER_SKILLS - IMPORTED_SKILLS):
         path = root / SKILLS_ROOT / skill / "SKILL.md"
-        if path.is_file() and "Référence complète" not in read(path):
+        if path.is_file() and "Référence complète" not in read(path) and "Full reference" not in read(path):
             problems.append(
                 f"[délégation] {path.relative_to(root)} : pas de ligne « Référence complète » vers les docs"
             )
@@ -696,10 +696,12 @@ def check_targets(r: Report, root: Path) -> None:
 def readme_agent_skills(text: str) -> dict[str, set[str]]:
     """Pour chaque agent, les skills que le tableau « Les agents » du README déclare."""
     lines = text.splitlines()
-    if README_AGENTS not in lines:
+    headings = [heading for heading in README_AGENTS if heading in lines]
+    if not headings:
         return {}
+    start = lines.index(headings[0]) + 1
     section = []
-    for line in lines[lines.index(README_AGENTS) + 1 :]:
+    for line in lines[start:]:
         if line.startswith("## "):
             break
         section.append(line)
@@ -724,13 +726,14 @@ def readme_agent_skills(text: str) -> dict[str, set[str]]:
     return declared
 
 
-def without_section(text: str, title: str) -> str:
-    """Le texte sans la section `##` nommée ; les délégations ne comptent pas comme chargements."""
+def without_section(text: str, *titles: str) -> str:
+    """Le texte sans les sections `##` nommées ; les délégations ne comptent pas comme chargements."""
+    skipped = {title.strip() for title in titles}
     kept: list[str] = []
     skipping = False
     for line in text.splitlines():
         if line.startswith("## "):
-            skipping = line.strip() == title
+            skipping = line.strip() in skipped
         if not skipping:
             kept.append(line)
     return "\n".join(kept)
@@ -776,7 +779,7 @@ def check_agent_skills(r: Report, root: Path) -> None:
         path = root / AGENTS_ROOT / f"{agent}.md"
         if not path.is_file():
             continue
-        body = without_section(read(path), "## Passage de relais")
+        body = without_section(read(path), "## Passage de relais", "## Handoff")
         loaded = {token for token in ANY_BACKTICKED.findall(body) if token in EXPECTED_SKILLS}
         loaded_total += len(loaded)
         for skill in sorted(loaded - declared.get(agent, set())):

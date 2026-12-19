@@ -1,168 +1,168 @@
 ---
 name: tdd-by-example
-description: TDD de Kent Beck — rouge/vert/refactor, Test List, Fake It, Triangulate. Quand on cherche le prochain test ou le premier pas test-first, corrige une barre rouge ou qu'un test est instable.
+description: Kent Beck's TDD — red/green/refactor, Test List, Fake It, Triangulate. When looking for the next test or first test-first step, fixing a red bar or a flaky test.
 ---
 
-# TDD — la méthode de Kent Beck
+# TDD — Kent Beck's method
 
-Référence complète : `docs/agent-kit/tdd/` (`01-rules-and-rhythm.md` pour le noyau, `04-patterns.md` pour le catalogue, `05-mastering-and-limits.md` pour les limites).
+Full reference: `docs/agent-kit/tdd/` (`01-rules-and-rhythm.md` for the core, `04-patterns.md` for the catalog, `05-mastering-and-limits.md` for the limits).
 
-**Périmètre** : ce skill possède le **cycle test-first** — quand écrire le test, lequel choisir, comment progresser, comment isoler. C'est la **boucle interne** : l'entrée d'une fonctionnalité — test d'acceptation en langage métier, WALKING SKELETON, critère de fin — appartient à `outside-in-tdd` ; le raffinement du scénario en **Given-When-Then** appartient à `specification-by-example`. La qualité d'un test existant (nom, F.I.R.S.T., un concept) est dans `clean-code` ; la mécanique d'un refactoring est dans `refactoring` ; la testabilité architecturale est dans `clean-architecture`.
+**Scope**: this skill owns the **test-first cycle** — when to write the test, which one to choose, how to make progress, how to isolate. It is the **inner loop**: a feature's entry — acceptance test in business language, WALKING SKELETON, completion criterion — belongs to `outside-in-tdd`; refining the scenario into **Given-When-Then** belongs to `specification-by-example`. The quality of an existing test (name, F.I.R.S.T., one concept) is in `clean-code`; the mechanics of a refactoring are in `refactoring`; architectural testability is in `clean-architecture`.
 
-**Postulat de lecture** : TDD gère la **peur** en réduisant l'écart entre décision et feedback (p. 10). Ce n'est ni une garantie de correction, ni une procédure de design. Un agent qui applique ces règles sans savoir dire « ce test n'est pas écrivable » contredit le livre.
+**Reading premise**: TDD manages **fear** by reducing the gap between decision and feedback (p. 10). It is neither a correctness guarantee nor a design procedure. An agent that applies these rules without being able to say "this test is not writable" contradicts the book.
 
-## 1. Les règles dures
+## 1. Hard rules
 
-1. **Aucun code de production sans test rouge préalable.**
-2. **Retirer la duplication quand elle est retirable.** Après le vert, éliminer la duplication que le refactoring peut retirer sans changer le comportement. Quand la duplication est une constante fausse pour toute autre entrée (Fake It), le refactoring ne peut pas la retirer : le pas suivant est un **second test** (Triangulate), puis la généralisation (p. 25).
-3. **Ne jamais changer du code de modèle sur une barre rouge.** Revenir au vert, écrire le test manquant, refaire.
-4. **Ne pas généraliser sans un test qui l'exige.**
-5. **Ne pas commenter, désactiver ou affaiblir un test pour faire passer la suite.**
-6. **Un test doit être concret, déterministe et automatisé.** Sinon TDD ne s'applique pas : le dire.
-7. **Un test qui passe parfois est pire qu'aucun test** : il donne de l'information négative.
+1. **No production code without a prior red test.**
+2. **Remove duplication when it can be removed.** After green, eliminate the duplication that refactoring can remove without changing behavior. When the duplication is a constant that is false for any other input (Fake It), refactoring cannot remove it: the next step is a **second test** (Triangulate), then generalization (p. 25).
+3. **Never change model code on a red bar.** Return to green, write the missing test, start over.
+4. **Do not generalize without a test that demands it.**
+5. **Do not comment out, disable, or weaken a test to make the suite pass.**
+6. **A test must be concrete, deterministic, and automated.** Otherwise TDD does not apply: say so.
+7. **A test that sometimes passes is worse than no test**: it gives negative information.
 
-Exceptions documentées par Beck, à ne pas ériger en pratique : `toString()` de débogage (p. 46), `tearDown()` écrit avant son test (p. 84), méthodes privées d'une classe créée pendant un refactoring (p. 62). Chacune est locale, motivée et signalée.
+Exceptions documented by Beck, not to be turned into practice: debugging `toString()` (p. 46), `tearDown()` written before its test (p. 84), private methods of a class created during a refactoring (p. 62). Each is local, motivated, and called out.
 
-## 2. L'arbre de décision — que faire maintenant ?
+## 2. Decision tree — what to do now?
 
 ```
-Un test échoue ?
-├─ oui, et je ne comprends pas pourquoi
-│   ├─ le test est trop gros ......... Child Test : extraire la partie cassée
-│   ├─ j'ai changé du code de modèle . revenir au vert, écrire le test manquant
-│   └─ le test dépend du hasard/temps . le rendre déterministe ou le retirer
-├─ oui, et c'est le test attendu
-│   ├─ l'implémentation est évidente .. Obvious Implementation
-│   ├─ elle ne l'est pas .............. Fake It, puis remplacer les constantes par des variables
-│   └─ l'abstraction est incertaine ... Triangulate : deuxième exemple
-└─ non, tout est vert
-    ├─ il reste de la duplication ...... refactorer jusqu'à l'élimination
-    ├─ un test de la liste est prêt .... écrire le suivant (One Step Test)
-    └─ rien n'est prêt ................. ajouter un test plus petit (Starter Test)
+Is a test failing?
+├─ yes, and I do not understand why
+│   ├─ the test is too big ......... Child Test: extract the broken part
+│   ├─ I changed model code ....... return to green, write the missing test
+│   └─ the test depends on chance/time . make it deterministic or remove it
+├─ yes, and it is the expected test
+│   ├─ the implementation is obvious .. Obvious Implementation
+│   ├─ it is not ...................... Fake It, then replace constants with variables
+│   └─ the abstraction is uncertain ... Triangulate: second example
+└─ no, everything is green
+    ├─ duplication remains ............ refactor until eliminated
+    ├─ a test from the list is ready .... write the next one (One Step Test)
+    └─ nothing is ready ............... add a smaller test (Starter Test)
 ```
 
-**Choix du prochain test** : « find a test that will teach you something but which you have confidence you can make work » (p. 87). Si le suivant bloque, reculer de deux pas.
+**Choosing the next test**: "find a test that will teach you something but which you have confidence you can make work" (p. 87). If the next one blocks, step back two steps.
 
-## 3. Écrire le test
+## 3. Writing the test
 
-Ordre recommandé :
+Recommended order:
 
-1. **Assertion d'abord** (Assert First, p. 99) : écrire l'attendu avant de construire l'entrée. Cela sépare « quelle est la bonne réponse ? » de « comment la vérifier ? ».
-2. **Données évidentes** (Evident Data, p. 101) : l'assertion doit montrer le calcul, pas une constante magique. `100 / 2 * (1 - 0.0015)` plutôt que `49.25`.
-3. **Données minimales** (Test Data, p. 100) : si 1 et 2 n'ont pas de différence conceptuelle, utiliser 1. Ne pas disperser des valeurs sans signification.
-4. **API désirée** : écrire le test comme on voudrait lire l'API, pas comme l'implémentation existante la contraint (p. 17).
-5. **Un seul comportement par test**, nommé par le comportement, et formulé en **Given-When-Then** : Given le contexte et les valeurs concrètes, When l'action, Then le résultat observable.
+1. **Assertion first** (Assert First, p. 99): write the expected result before constructing the input. This separates "what is the right answer?" from "how do I verify it?".
+2. **Evident Data** (p. 101): the assertion must show the calculation, not a magic constant. `100 / 2 * (1 - 0.0015)` rather than `49.25`.
+3. **Minimal data** (Test Data, p. 100): if 1 and 2 have no conceptual difference, use 1. Do not scatter meaningless values.
+4. **Desired API**: write the test as you would like to read the API, not as the existing implementation constrains it (p. 17).
+5. **One behavior per test**, named by the behavior, and phrased in **Given-When-Then**: Given the context and concrete values, When the action, Then the observable result.
 
-Test List avant de commencer (p. 98) : toutes les opérations connues, leur version nulle, et les refactorings prévus. Usage unique : ne pas perdre le fil, ne pas tout traiter d'un coup.
+Test List before starting (p. 98): all known operations, their null version, and planned refactorings. Single use: do not lose the thread, do not tackle everything at once.
 
-## 4. Choisir la stratégie d'implémentation
+## 4. Choosing the implementation strategy
 
-| Signal | Stratégie | Gestes |
+| Signal | Strategy | Moves |
 |---|---|---|
-| L'implémentation est courte et sûre | **Obvious Implementation** | Taper directement ; si un rouge surprend, descendre d'un cran |
-| Le design n'est pas visible | **Fake It** | Constante → constante nommée → variable → paramètre → expression |
-| Deux exemples sont nécessaires pour voir l'abstraction | **Triangulate** | Écrire un second exemple avec des **valeurs différentes**, puis généraliser |
-| L'opération doit marcher sur une collection | **One to Many** | Implémenter sans collection, puis migrer les données |
+| The implementation is short and safe | **Obvious Implementation** | Type it directly; if a red surprises you, downshift one gear |
+| The design is not visible | **Fake It** | Constant → named constant → variable → parameter → expression |
+| Two examples are needed to see the abstraction | **Triangulate** | Write a second example with **different values**, then generalize |
+| The operation must work on a collection | **One to Many** | Implement without a collection, then migrate the data |
 
-**Garde-fou** : « Obvious Implementation is second gear. Be prepared to downshift if your brain starts writing checks your fingers can't cash » (p. 104).
+**Guardrail**: "Obvious Implementation is second gear. Be prepared to downshift if your brain starts writing checks your fingers can't cash" (p. 104).
 
-**Fake It n'autorise pas à généraliser sans preuve.** Tant que la constante n'est vraie que pour le test courant, elle ne peut pas être retirée par un refactoring : changer sa valeur changerait le comportement. Le pas suivant est un **second test** avec des valeurs différentes (Triangulate), puis la généralisation que les deux exemples imposent (p. 25). Si la solution générale est visible, on peut l'écrire directement — Beck le fait (p. 25).
+**Fake It does not authorize generalizing without proof.** As long as the constant is true only for the current test, it cannot be removed by refactoring: changing its value would change behavior. The next step is a **second test** with different values (Triangulate), then the generalization the two examples impose (p. 25). If the general solution is visible, it can be written directly — Beck does so (p. 25).
 
-**Piège de Triangulate** : ses règles créent une boucle infinie (deux assertions → abstraction → suppression d'une assertion → simplification en constante → nouvelle assertion). L'utiliser seulement quand l'abstraction est réellement incertaine (p. 104).
+**Triangulate trap**: its rules create an infinite loop (two assertions → abstraction → remove one assertion → simplify to a constant → new assertion). Use it only when the abstraction is genuinely uncertain (p. 104).
 
-## 5. Éliminer la duplication
+## 5. Eliminating duplication
 
-La duplication n'est pas seulement du code répété. C'est aussi :
+Duplication is not only repeated code. It is also:
 
-- **de la donnée** entre le test et le code : le `10` qui vient d'un `5 * 2` (p. 20, p. 55) ;
-- **de la logique** : une même condition répétée (p. 20) ;
-- **une dépendance** entre le test et le code, qui empêche d'écrire le test suivant sans modifier le code (p. 19).
+- **data** between test and code: the `10` that comes from `5 * 2` (p. 20, p. 55);
+- **logic**: the same condition repeated (p. 20);
+- **a dependency** between test and code, which prevents writing the next test without modifying the code (p. 19).
 
-Quand la duplication est une **donnée fausse** — la constante du Fake It qui ne vaut que pour le test —, le refactoring ne peut pas l'éliminer sans changer le comportement. Le second test est la preuve qui manque (p. 25).
+When the duplication is **false data** — the Fake It constant that holds only for the test —, refactoring cannot eliminate it without changing behavior. The second test is the missing proof (p. 25).
 
-Séquence de refactoring sûre :
+Safe refactoring sequence:
 
-1. **Reconcile Differences** : rapprocher deux morceaux jusqu'à ce qu'ils soient identiques, puis unifier.
-2. **Isolate Change** : extraire la partie à changer dans une méthode ou un objet avant de la changer.
-3. **Migrate Data** : dupliquer temporairement la donnée, écrire dans les deux formats, basculer les lectures, supprimer l'ancien.
-4. **Method Object** : quand une méthode a trop de paramètres et de variables locales pour être extraite proprement.
+1. **Reconcile Differences**: bring two pieces closer until they are identical, then unify.
+2. **Isolate Change**: extract the part to change into a method or object before changing it.
+3. **Migrate Data**: temporarily duplicate the data, write in both formats, switch reads, delete the old one.
+4. **Method Object**: when a method has too many parameters and local variables to be extracted cleanly.
 
-**Règle du dernier pas trivial** : « if you want to make a big change, think about how the last step of the change could be trivial, then work backwards » (p. 123).
+**Last-step-trivial rule**: "if you want to make a big change, think about how the last step of the change could be trivial, then work backwards" (p. 123).
 
-## 6. Signaux d'alerte
+## 6. Warning signs
 
-| Signal | Diagnostic | Action |
+| Signal | Diagnosis | Action |
 |---|---|---|
-| Le test casse plusieurs choses à la fois | Pas trop gros, couplage | Child Test, isoler |
-| Il faut modifier le test pour faire passer un autre test | Dépendance test/code | Refactorer pour découpler |
-| Le test échoue selon l'ordre d'exécution | Test coupling | Fixture recréée par test, aucune globale mutable |
-| Le test passe parfois | Non déterministe | Retirer ou rendre déterministe ; ne pas tolérer |
-| Le test vérifie un champ privé | White box | Améliorer le design ou passer par le protocole public |
-| Le test ne peut échouer | Assertion trop faible | Assertion spécifique, valeur attendue exacte |
-| Le test protège une classe supprimée | Test structurel obsolète | Supprimer après avoir constaté qu'on ne perd pas de confiance |
-| Le mock ne ressemble pas au vrai objet | Double infidèle | Tester le double, puis le réappliquer au vrai objet |
-| Une ressource coûteuse est globale | Couplage caché | Passer la ressource en paramètre |
+| The test breaks several things at once | Too big, not coupling | Child Test, isolate |
+| Another test must be modified to make one test pass | Test/code dependency | Refactor to decouple |
+| The test fails depending on execution order | Test coupling | Fixture recreated per test, no mutable global |
+| The test sometimes passes | Non-deterministic | Remove or make deterministic; do not tolerate |
+| The test checks a private field | White box | Improve the design or use the public protocol |
+| The test cannot fail | Assertion too weak | Specific assertion, exact expected value |
+| The test protects a deleted class | Obsolete structural test | Delete after confirming no confidence is lost |
+| The mock does not resemble the real object | Unfaithful double | Test the double, then reapply it to the real object |
+| An expensive resource is global | Hidden coupling | Pass the resource as a parameter |
 
-## 7. Tests isolés et doubles
+## 7. Isolated tests and doubles
 
-**Isolation** (p. 97) : « tests should be able to ignore each other completely ». Un test cassé doit produire **un** problème. Conséquences : ordre indifférent, fixture recréée, aucune variable globale mutable.
+**Isolation** (p. 97): "tests should be able to ignore each other completely". One broken test must produce **one** problem. Consequences: order-independent, fixture recreated, no mutable global variable.
 
-**Choisir le double** :
+**Choosing the double**:
 
-| Besoin | Outil |
+| Need | Tool |
 |---|---|
-| Remplacer une ressource interne lente/coûteuse (horloge, système de fichiers) | **Mock Object** |
-| Vérifier qu'un objet communique avec un collaborateur | **Self Shunt** |
-| Vérifier l'**ordre** des appels | **Log String** |
-| Provoquer un chemin d'erreur rare | **Crash Test Dummy** |
+| Replace a slow/expensive internal resource (clock, file system) | **Mock Object** |
+| Verify that an object communicates with a collaborator | **Self Shunt** |
+| Verify the **order** of calls | **Log String** |
+| Trigger a rare error path | **Crash Test Dummy** |
 
-**Coût du mock** : il interdit les ressources globales et force à passer les dépendances en paramètre. C'est présenté comme un bénéfice de couplage (p. 112). Le risque est qu'il ne se comporte pas comme le vrai objet : le tester aussi.
+**Cost of the mock**: it forbids global resources and forces dependencies to be passed as parameters. This is presented as a coupling benefit (p. 112). The risk is that it does not behave like the real object: test it too.
 
-**Arbitrage avec GOOS — ce qu'on ne mocke pas.** On ne mocke que ce qu'on **possède** (GOOS, p. 69). Une ressource tierce (bibliothèque, client HTTP, SDK, protocole d'un partenaire) ne se double pas : elle s'adapte derrière une interface mince, et c'est l'interface qu'on remplace. La règle de Beck vise une ressource interne dont on contrôle le comportement ; elle n'autorise pas à simuler un type dont on ne maîtrise ni les règles ni les évolutions.
+**Arbitration with GOOS — what not to mock.** Only mock what you **own** (GOOS, p. 69). A third-party resource (library, HTTP client, SDK, partner protocol) is not doubled: it is adapted behind a thin interface, and it is the interface that is replaced. Beck's rule targets an internal resource whose behavior you control; it does not authorize simulating a type whose rules and evolutions you do not control.
 
-## 8. Fin de session
+## 8. End of session
 
-| Contexte | Règle | Raison |
+| Context | Rule | Reason |
 |---|---|---|
-| Solo | **Broken Test** : laisser le dernier test cassé | Reprendre le fil sans chercher quoi faire |
-| Équipe | **Clean Check-in** : tous les tests verts | Repartir d'un état de confiance |
-| Bloqué | **Break**, puis **Do Over** si le code est un désastre | La fatigue dégrade le jugement, qui augmente la fatigue |
-| Défaut signalé | **Regression Test** : le plus petit test qui échoue | Prouver le défaut avant de corriger |
+| Solo | **Broken Test**: leave the last test broken | Resume the thread without searching for what to do |
+| Team | **Clean Check-in**: all tests green | Restart from a state of confidence |
+| Stuck | **Break**, then **Do Over** if the code is a disaster | Fatigue degrades judgment, which increases fatigue |
+| Reported defect | **Regression Test**: the smallest failing test | Prove the defect before fixing it |
 
-## 9. Checklist de revue d'une suite de tests
+## 9. Review checklist for a test suite
 
-- [ ] Chaque test a-t-il un nom qui décrit un comportement observable, et est-il formulé en Given-When-Then (Given contexte, When action, Then résultat observable) ?
-- [ ] Chaque test peut-il échouer pour une raison précise, et échoue-t-il pour cette raison ?
-- [ ] Les tests sont-ils indépendants de l'ordre et de l'état global ?
-- [ ] Les assertions sont-elles spécifiques (`assertEquals` sur la valeur exacte, pas `assertNotNull`) ?
-- [ ] Les données sont-elles minimales et leur relation à l'attendu est-elle visible ?
-- [ ] Aucun test ne dépend d'une ressource non maîtrisée sans double ?
-- [ ] Aucun test ne vérifie un détail d'implémentation sans raison explicite ?
-- [ ] La duplication entre tests est-elle factorisée dans une fixture, sans rendre les tests illisibles ?
-- [ ] Les tests obsolètes (structure disparue) sont-ils supprimés, avec la confiance perdue nommée ?
-- [ ] La suite tourne-t-elle assez vite pour être lancée à chaque pas ?
+- [ ] Does each test have a name describing an observable behavior, and is it phrased in Given-When-Then (Given context, When action, Then observable result)?
+- [ ] Can each test fail for a precise reason, and does it fail for that reason?
+- [ ] Are tests independent of order and global state?
+- [ ] Are assertions specific (`assertEquals` on the exact value, not `assertNotNull`)?
+- [ ] Is the data minimal and is its relation to the expected result visible?
+- [ ] Does no test depend on an uncontrolled resource without a double?
+- [ ] Does no test verify an implementation detail without an explicit reason?
+- [ ] Is duplication between tests factored into a fixture, without making tests unreadable?
+- [ ] Are obsolete tests (structure gone) deleted, with the lost confidence named?
+- [ ] Does the suite run fast enough to be launched at every step?
 
-## 10. Ce que l'agent doit refuser
+## 10. What the agent must refuse
 
-- **« J'écris tous les tests d'abord, puis tout le code. »** — C'est du test-first par lot, pas du TDD : un seul test, un rouge, le plus petit vert, refactor, puis le test suivant.
-- **« Je testerai après. »** — « You won't test after » (p. 98).
-- **« Le test est trop difficile à écrire, je code d'abord. »** — C'est le signal que le design ou le découpage est mauvais, ou que TDD ne s'applique pas. Le dire, ne pas contourner en silence.
-- **« J'ai commenté le test pour faire passer la suite. »** — Interdit (p. 116).
-- **« J'ai supprimé le test, il était redondant. »** — Nommer la confiance perdue et la structure disparue (p. 38, p. 49).
-- **« TDD garantit que c'est correct. »** — Non : c'est un attracteur, pas une garantie (p. 134).
-- **« TDD couvre la concurrence. »** — Non (p. 11).
-- **« La couverture prouve que la suite est bonne. »** — Non : elle mesure l'exécution, pas la sensibilité des assertions ; la sensibilité est dans `mutation-testing`, pas dans Beck.
-- **« J'ai écrit du code de modèle sans test, mais c'était évident. »** — Non (p. 46).
+- **"I'll write all the tests first, then all the code."** — That is batch test-first, not TDD: one test, one red, the smallest green, refactor, then the next test.
+- **"I'll test afterwards."** — "You won't test after" (p. 98).
+- **"The test is too hard to write, I'll code first."** — That is the signal that the design or split is bad, or that TDD does not apply. Say so, do not work around it silently.
+- **"I commented out the test to make the suite pass."** — Forbidden (p. 116).
+- **"I deleted the test, it was redundant."** — Name the lost confidence and the structure gone (p. 38, p. 49).
+- **"TDD guarantees it's correct."** — No: it is an attractor, not a guarantee (p. 134).
+- **"TDD covers concurrency."** — No (p. 11).
+- **"Coverage proves the suite is good."** — No: it measures execution, not assertion sensitivity; sensitivity is in `mutation-testing`, not in Beck.
+- **"I wrote model code without a test, but it was obvious."** — No (p. 46).
 
-## 11. Format de réponse attendu
+## 11. Expected response format
 
-Quand tu appliques ce skill, montre :
+When you apply this skill, show:
 
-1. **Le test choisi** et pourquoi il est le prochain pas (One Step Test).
-2. **Le test**, précédé du scénario en Given-When-Then, avec l'assertion d'abord.
-3. **Le rouge** : la raison exacte de l'échec.
-4. **L'implémentation** et la stratégie employée (Fake It / Triangulate / Obvious).
-5. **La duplication restante** et le refactoring qui l'élimine.
-6. **L'état du vert** : quels tests passent, lesquels restent dans la liste.
+1. **The test chosen** and why it is the next step (One Step Test).
+2. **The test**, preceded by the scenario in Given-When-Then, with the assertion first.
+3. **The red**: the exact reason for the failure.
+4. **The implementation** and the strategy used (Fake It / Triangulate / Obvious).
+5. **Remaining duplication** and the refactoring that eliminates it.
+6. **Green status**: which tests pass, which remain on the list.
 
-Si une étape ne peut pas être faite (test non déterministe, dépendance non mockable, comportement non observable), l'écrire explicitement plutôt que de la sauter.
+If a step cannot be taken (non-deterministic test, unmockable dependency, unobservable behavior), write it explicitly rather than skipping it.

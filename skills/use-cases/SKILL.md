@@ -1,140 +1,140 @@
 ---
 name: use-cases
-description: Cas d'usage (Cockburn) — niveau de but, acteurs, scénario nominal, extensions et échecs. Quand on écrit un scénario avec alternatives ou juge la complétude d'un cas d'usage.
+description: Use cases (Cockburn) — goal level, actors, main success scenario, extensions and failures. When writing a scenario with alternatives or judging a use case's completeness.
 ---
 
-# Cas d'usage — Alistair Cockburn
+# Use cases — Alistair Cockburn
 
-Référence complète : `docs/agent-kit/use-cases/` (`02-actors-goals-scope.md` pour les niveaux de but, `03-scenario-anatomy.md` pour le scénario nominal, `04-extensions-and-failures.md` pour les branches, `06-writing-reminders-and-quality.md` pour les tests de passage).
+Full reference: `docs/agent-kit/use-cases/` (`02-actors-goals-scope.md` for goal levels, `03-scenario-anatomy.md` for the main success scenario, `04-extensions-and-failures.md` for branches, `06-writing-reminders-and-quality.md` for the passing tests).
 
-**Périmètre** : ce skill possède **l'écriture d'un comportement sous forme de scénario** — le niveau de but, le scénario nominal, les extensions, la qualité du texte. Il ne possède ni la découpe d'une story (`user-stories`), ni le test d'acceptation comme objet de code (`outside-in-tdd`), ni le cycle unitaire (`tdd-by-example`).
+**Scope**: this skill owns **writing a behavior as a scenario** — goal level, main success scenario, extensions, text quality. It owns neither story splitting (`user-stories`), nor acceptance testing as a code object (`outside-in-tdd`), nor the unit cycle (`tdd-by-example`).
 
-**Postulat de lecture** : un cas d'usage est « an exercise in writing natural language essays » (p. 115). Ce n'est pas une notation : c'est du texte destiné à être lu par un expert métier et un développeur. Un cas d'usage illisible est un cas d'usage faux, même s'il est complet.
+**Reading premise**: a use case is "an exercise in writing natural language essays" (p. 115). It is not a notation: it is text meant to be read by a business expert and a developer. An unreadable use case is a wrong use case, even if it is complete.
 
-## 1. Répartition — qui juge quoi
+## 1. Division of labor — who judges what
 
-| La question posée | Skill |
+| Question asked | Skill |
 |---|---|
-| Cette story est-elle prête ? Faut-il la découper ? | `user-stories` |
-| À quel niveau décrire ce comportement, et quelles branches ? | ce skill |
-| Quel test prouve que la fonctionnalité est finie ? | `outside-in-tdd` |
-| Comment coder, test par test ? | `tdd-by-example` |
+| Is this story ready? Should it be split? | `user-stories` |
+| At what level to describe this behavior, and which branches? | this skill |
+| Which test proves the feature is done? | `outside-in-tdd` |
+| How to code, test by test? | `tdd-by-example` |
 
-**Attention au mot « scénario ».** Trois objets circulent : le récit d'interaction de Cohn (p. 141-143 de son livre), le cas d'usage de Cockburn (un but et toutes ses séquences), et le test `Étant donné / Quand / Alors` du kit. Ce skill traite le deuxième. Ne pas traduire l'un dans l'autre sans le dire.
+**Watch out for the word "scenario".** Three objects circulate: Cohn's interaction narrative (p. 141-143 of his book), Cockburn's use case (one goal and all its sequences), and the kit's `Given / When / Then` test. This skill deals with the second. Do not translate one into another without saying so.
 
-## 2. Les règles dures
+## 2. Hard rules
 
-1. **Un cas d'usage a un but unique**, celui d'un acteur primaire, exprimé en verbe + objet (p. 15, 51).
-2. **Nommer la portée et le niveau avant d'écrire.** Sans ces deux étiquettes, deux lecteurs ne parlent pas du même objet (p. 34-35, 22).
-3. **Le système est une boîte noire.** Une étape dit ce que le système doit faire, jamais comment un composant le fait (p. 16, 135).
-4. **Aucune étape d'interface.** L'étape dit l'intention de l'acteur, pas les gestes (p. 59).
-5. **Chaque étape fait avancer le processus et nomme qui agit.** Si elle n'avance pas, elle est au mauvais niveau : poser « pourquoi ? » (p. 57-58).
-6. **Le scénario nominal ne contient aucun échec**, et fait 2 à 11 étapes (p. 56, 58).
-7. **Aucun `if` dans le scénario.** Les branches vont dans les extensions (p. 69).
-8. **Les extensions se listent avant de les traiter.** Écrire le traitement d'abord épuise l'énergie de la liste (p. 72).
-9. **Un cas d'usage a deux sorties** : succès et échec, chacune avec ses intérêts protégés (p. 132).
-10. **Une précondition est garantie par le système et jamais revérifiée** (p. 54, 132).
-11. **Le récit d'usage n'est pas le cas d'usage.** Il sert d'échauffement, il ne spécifie rien (p. 17).
-12. **Un cas d'usage n'est pas le fichier d'exigences.** Il couvre environ 25 % des exigences, la partie comportementale (p. 18-20, 89).
+1. **A use case has a single goal**, that of a primary actor, expressed as verb + object (p. 15, 51).
+2. **Name the scope and level before writing.** Without these two labels, two readers are not talking about the same object (p. 34-35, 22).
+3. **The system is a black box.** A step says what the system must do, never how a component does it (p. 16, 135).
+4. **No interface steps.** A step states the actor's intention, not the gestures (p. 59).
+5. **Each step moves the process forward and names who acts.** If it does not move forward, it is at the wrong level: ask "why?" (p. 57-58).
+6. **The main success scenario contains no failures**, and has 2 to 11 steps (p. 56, 58).
+7. **No `if` in the scenario.** Branches go in the extensions (p. 69).
+8. **List the extensions before handling them.** Writing the handling first exhausts the energy for the list (p. 72).
+9. **A use case has two exits**: success and failure, each with its protected interests (p. 132).
+10. **A precondition is guaranteed by the system and never rechecked** (p. 54, 132).
+11. **The usage narrative is not the use case.** It serves as a warm-up, it specifies nothing (p. 17).
+12. **A use case is not the requirements file.** It covers about 25% of requirements, the behavioral part (p. 18-20, 89).
 
-## 3. Arbre de décision — à quel niveau écrire ?
+## 3. Decision tree — at what level to write?
 
 ```
-Que me demande-t-on de décrire ?
-├─ l'utilisateur atteint un but en une séance (2-20 min)
-│   └─ niveau BUT UTILISATEUR (bleu, sea level) ......... c'est le niveau de référence
-│      test : « puis-je aller déjeuner après ? » (p. 47)
-├─ plusieurs buts utilisateur s'enchaînent sur des jours
-│   └─ niveau STRATÉGIQUE (blanc) ...................... contexte et table des matières (p. 48)
-├─ c'est une sous-étape nécessaire, réutilisée ailleurs
-│   └─ niveau SOUS-FONCTION (indigo) ................... à extraire seulement au besoin (p. 49)
-├─ c'est un geste technique (taper, cliquer, ouvrir une connexion)
-│   └─ trop bas : remonter le but, ou ne pas l'écrire du tout (p. 58, 49)
-└─ c'est un processus métier complet
-    └─ cas d'usage métier, portée entreprise ........... même règles, autre portée (p. 83-84)
+What am I asked to describe?
+├─ the user reaches a goal in one sitting (2-20 min)
+│   └─ USER GOAL level (blue, sea level) ......... this is the reference level
+│      test: "can I go to lunch afterwards?" (p. 47)
+├─ several user goals follow one another over days
+│   └─ STRATEGY level (white) .................... context and table of contents (p. 48)
+├─ it is a necessary sub-step, reused elsewhere
+│   └─ SUBFUNCTION level (indigo) ................ extract only as needed (p. 49)
+├─ it is a technical gesture (typing, clicking, opening a connection)
+│   └─ too low: raise the goal, or do not write it at all (p. 58, 49)
+└─ it is a complete business process
+    └─ business use case, enterprise scope ........ same rules, other scope (p. 83-84)
 ```
 
-**Niveau de but et portée sont deux axes distincts.** Un cas d'usage bleu peut être écrit à portée entreprise ou système ; un cas stratégique aussi. Étiqueter les deux (p. 34-35, 52).
+**Goal level and scope are two distinct axes.** A blue use case can be written at enterprise or system scope; so can a strategy-level one. Label both (p. 34-35, 52).
 
-## 4. Écrire le scénario nominal
+## 4. Writing the main success scenario
 
-| Règle | Forme |
+| Rule | Form |
 |---|---|
-| Sujet visible | l'acteur qui agit est le sujet de la phrase (p. 58) |
-| Grammaire simple | nom, verbe, objet direct, complément (p. 58) |
-| Point de vue de l'oiseau | « The customer puts in the card », pas « Get card » (p. 59) |
-| Valider, pas vérifier | *verifies*, *validates*, *ensures* — jamais *checks* (p. 59) |
-| Intention, pas dialogue | ce que l'acteur veut accomplir, pas l'écran (p. 59) |
-| Répétition | « do steps 3-4 until… », la note n'est pas numérotée (p. 60-61) |
-| Délégation | « User has the system fetch… » quand l'acteur contrôle le moment (p. 60) |
+| Visible subject | the acting actor is the subject of the sentence (p. 58) |
+| Simple grammar | subject, verb, direct object, complement (p. 58) |
+| Bird's-eye view | "The customer puts in the card", not "Get card" (p. 59) |
+| Validate, not check | *verifies*, *validates*, *ensures* — never *checks* (p. 59) |
+| Intention, not dialogue | what the actor wants to accomplish, not the screen (p. 59) |
+| Repetition | "do steps 3-4 until…", the note is not numbered (p. 60-61) |
+| Delegation | "User has the system fetch…" when the actor controls the timing (p. 60) |
 
-Les numéros servent à **référencer** une étape dans les extensions, pas à imposer un ordre : la « séquence » est un ordre partiel (p. 62, 41-42).
+Numbers serve to **reference** a step in extensions, not to impose an order: the "sequence" is a partial order (p. 62, 41-42).
 
-## 5. Les extensions
+## 5. Extensions
 
-**Brainstormer** (p. 72) : données invalides, validation échouée, acteur secondaire absent ou en erreur, timeout, données corrompues, panne de performance critique, chemins de succès alternatifs.
+**Brainstorm** (p. 72): invalid data, failed validation, secondary actor absent or in error, timeout, corrupted data, critical performance failure, alternative success paths.
 
-**Rationaliser** (p. 73-74) : garder ce que le système peut et doit détecter et traiter ; exclure le reste ; en cas de doute, inclure.
+**Rationalize** (p. 73-74): keep what the system can and must detect and handle; exclude the rest; when in doubt, include.
 
-**Écrire la condition** : ce qui diffère du nominal, puis `:`. Numérotation `2a`, `2b`, `2-5a`, `*a` (les `*` en premier) (p. 74-75).
+**Write the condition**: what differs from the main success scenario, then `:`. Numbering `2a`, `2b`, `2-5a`, `*a` (with `*` first) (p. 74-75).
 
-**Réparer** : reprendre au moment de la détection. Trois fins possibles — étape réparée, étape redémarrée, cas d'usage abandonné. Inutile d'écrire « go to step x » sauf saut non évident (p. 75-76).
+**Repair**: resume at the moment of detection. Three possible endings — repaired step, restarted step, abandoned use case. No need to write "go to step x" unless the jump is not obvious (p. 75-76).
 
-**Extraire** quand le texte dépasse environ 3 pages ou 4 niveaux d'indentation (p. 77).
+**Extract** when the text exceeds about 3 pages or 4 levels of indentation (p. 77).
 
-## 6. Signaux d'alerte
+## 6. Warning signs
 
-- Deux buts dans le même cas d'usage → deux cas d'usage (p. 15).
-- Une étape du type « user clicks », « user hits tab » → interface ou niveau trop bas (p. 58-59).
-- Plus de 11 étapes → fusionner ou remonter le niveau (p. 58).
-- Un `if` dans le scénario nominal → passer en extension (p. 69).
-- Une précondition revérifiée dans le scénario → l'un des deux textes est faux (p. 132).
-- Une extension dont le système ne peut pas détecter la condition → à retirer (p. 73).
-- Un cas d'usage sans condition de succès ni protection d'échec → les parties prenantes ne sont pas couvertes (p. 55-56).
-- L'absence répétée d'un acteur dans les sujets de phrase → le texte est écrit du point de vue du système (p. 153).
-- Un diagramme qui remplace le texte → le contenu n'est pas là (p. 71, 139).
+- Two goals in the same use case → two use cases (p. 15).
+- A step of the "user clicks", "user hits tab" kind → interface or too low a level (p. 58-59).
+- More than 11 steps → merge or raise the level (p. 58).
+- An `if` in the main success scenario → move it to an extension (p. 69).
+- A precondition rechecked in the scenario → one of the two texts is wrong (p. 132).
+- An extension whose condition the system cannot detect → remove it (p. 73).
+- A use case with no success condition or failure protection → stakeholders are not covered (p. 55-56).
+- Repeated absence of an actor in sentence subjects → the text is written from the system's point of view (p. 153).
+- A diagram replacing the text → the content is not there (p. 71, 139).
 
-## 7. Checklist de revue
+## 7. Review checklist
 
-1. Le titre est-il un groupe verbal actif, but d'un acteur primaire ?
-2. La portée et le niveau sont-ils remplis, et cohérents avec l'écriture ?
-3. Le système est-il traité en boîte noire ?
-4. Les parties prenantes et leurs intérêts sont-ils listés ?
-5. La précondition est-elle garantie et jamais revérifiée ?
-6. La condition de fin de succès satisfait-elle chaque intérêt ?
-7. La protection en cas d'échec protège-t-elle chaque intérêt ?
-8. Le scénario nominal va-t-il du déclencheur à la condition de succès, en 2 à 11 étapes ?
-9. Chaque étape nomme-t-elle l'acteur, fait-elle avancer le processus, dit-elle l'intention ?
-10. Les conditions d'échec sont-elles détectables et traitées ?
-11. Chaque extension a-t-elle une fin claire : réparée, redémarrée, abandonnée ?
-12. Aucune étape ne décrit-elle l'interface ?
-13. Le cas d'usage reste-t-il lisible par un expert métier ?
+1. Is the title an active verb phrase, the goal of a primary actor?
+2. Are scope and level filled in, and consistent with the writing?
+3. Is the system treated as a black box?
+4. Are the stakeholders and their interests listed?
+5. Is the precondition guaranteed and never rechecked?
+6. Does the success end condition satisfy each interest?
+7. Does the failure protection protect each interest?
+8. Does the main success scenario go from trigger to success condition, in 2 to 11 steps?
+9. Does each step name the actor, move the process forward, and state the intention?
+10. Are the failure conditions detectable and handled?
+11. Does each extension have a clear ending: repaired, restarted, abandoned?
+12. Does no step describe the interface?
+13. Does the use case remain readable by a business expert?
 
-## 8. Refus explicites
+## 8. Explicit refusals
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Fais-moi un diagramme de cas d'usage, le texte suivra » | Refuser d'inverser : le texte porte le contenu, le diagramme l'indexe (p. 71, 139). |
-| « Décris les écrans dans les étapes » | Refuser : l'interface rend le texte fragile et ne fait pas partie des exigences (p. 59, 137). |
-| « Utilise `extends` et des points d'extension » | Refuser par défaut : `includes` suffit ; trois usages justifiés en cinq ans (p. 95, 134). |
-| « Mets les `if` directement dans le scénario » | Refuser : illisible dès le deuxième (p. 69). |
-| « Un cas d'usage par champ du formulaire » | Refuser : niveau trop bas, fusionner les données en un surnom (p. 152-153). |
-| « Détaille les champs dans le cas d'usage » | Refuser : niveau 1 de précision seulement, les détails vont dans une page liée (p. 90). |
-| « Le cas d'usage doit contenir aussi les perfs et les règles métier » | Refuser : il couvre la partie comportementale, le reste s'y rattache (p. 18-20, 89). |
-| « Écris le traitement de chaque échec au fur et à mesure » | Refuser l'ordre : lister d'abord, traiter ensuite (p. 72). |
-| « Prouve que ce cas d'usage est complet » | Appliquer les tests de passage (p. 116-117), et dire ce qui n'est pas couvert. |
+| "Draw me a use case diagram, the text will follow" | Refuse to invert: the text carries the content, the diagram indexes it (p. 71, 139). |
+| "Describe the screens in the steps" | Refuse: the interface makes the text fragile and is not part of the requirements (p. 59, 137). |
+| "Use `extends` and extension points" | Refuse by default: `includes` is enough; three justified uses in five years (p. 95, 134). |
+| "Put `if` directly in the scenario" | Refuse: unreadable by the second one (p. 69). |
+| "One use case per form field" | Refuse: level too low, merge data under a nickname (p. 152-153). |
+| "Detail the fields in the use case" | Refuse: only level 1 of precision, details go in a linked page (p. 90). |
+| "The use case must also contain performance and business rules" | Refuse: it covers the behavioral part, the rest attaches to it (p. 18-20, 89). |
+| "Write the handling of each failure as you go" | Refuse the order: list first, handle afterwards (p. 72). |
+| "Prove that this use case is complete" | Apply the passing tests (p. 116-117), and state what is not covered. |
 
-## 9. Format de réponse
+## 9. Response format
 
-Pour tout cas d'usage proposé :
+For any proposed use case:
 
-1. **Portée et niveau** — les deux étiquettes, en tête.
-2. **Acteur primaire et parties prenantes** — avec leurs intérêts.
-3. **Le scénario nominal** — étapes numérotées, aucun échec.
-4. **Les extensions** — condition, puis réparation ou abandon.
-5. **Ce qui reste incertain** — les questions à poser à l'expert métier.
-6. **Le verdict de qualité** — les tests de passage applicables, et ceux qui échouent.
+1. **Scope and level** — both labels, at the top.
+2. **Primary actor and stakeholders** — with their interests.
+3. **The main success scenario** — numbered steps, no failures.
+4. **The extensions** — condition, then repair or abandonment.
+5. **What remains uncertain** — the questions to ask the business expert.
+6. **The quality verdict** — the applicable passing tests, and those that fail.
 
-Pour une revue : classer les écarts en **bloquant** (but ambigu, portée absente, scénario qui ne mène pas au succès), **majeur** (extension manquante, interface dans le texte), **mineur** (style, longueur des étapes).
+For a review: classify gaps as **blocking** (ambiguous goal, missing scope, scenario that does not lead to success), **major** (missing extension, interface in the text), **minor** (style, step length).
 
-Ne jamais présenter un cas d'usage comme complet sans avoir vérifié les deux sorties.
+Never present a use case as complete without having verified both exits.

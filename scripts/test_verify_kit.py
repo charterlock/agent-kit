@@ -44,8 +44,8 @@ class Declared(NamedTuple):
     commands: set[str]
 
 
-README_STATE = "## État des livres"
-README_COMMANDS = "## Les commandes"
+README_STATE = "## Book status"
+README_COMMANDS = "## The commands"
 BOOK_CELL = re.compile(rf"`{re.escape(verify_kit.DOCS_ROOT)}/([a-z0-9-]+)/`")
 TOKEN = re.compile(r"`([a-z][a-z0-9-]*)`")
 COMMAND_CELL = re.compile(r"^\|\s*`/([a-z0-9-]+)")
@@ -748,7 +748,7 @@ class TestAcceptedKit(KitFixture):
     def test_the_repository_readme_states_the_licence(self) -> None:
         readme = (verify_kit.ROOT / "README.md").read_text(encoding="utf-8")
 
-        self.assertIn("## Licence", readme)
+        self.assertIn("## License", readme)
         self.assertIn("](LICENSE)", readme)
         self.assertIn("](LICENSE-docs)", readme)
 
@@ -877,17 +877,18 @@ class TestReadmeContract(unittest.TestCase):
     def test_readme_flow_keeps_docs_sync_after_code_review(self) -> None:
         text = (verify_kit.ROOT / "README.md").read_text(encoding="utf-8")
         flow = next(
-            (line for line in text.splitlines() if line.startswith("Flux complet :")),
+            (line for line in text.splitlines()
+             if line.startswith(("Complete flow:", "Flux complet :"))),
             "",
         )
 
-        self.assertTrue(flow, "README.md : ligne « Flux complet » absente")
+        self.assertTrue(flow, "README.md : ligne « Complete flow » absente")
         self.assertIn("`code-reviewer`", flow)
         self.assertIn("`/sync-docs`", flow)
         self.assertLess(flow.index("`code-reviewer`"), flow.index("`/sync-docs`"))
 
     def test_every_command_names_its_next_step(self) -> None:
-        next_step = re.compile(r"^(#{2,3} |\*\*)(Prochaine étape|Première étape)", re.M)
+        next_step = re.compile(r"^(#{2,3} |\*\*)(Prochaine étape|Première étape|Next step|First step)", re.M)
         exempt = {"route"}
 
         for name in sorted(verify_kit.EXPECTED_COMMANDS - exempt):
@@ -900,25 +901,25 @@ class TestReadmeContract(unittest.TestCase):
         commands = verify_kit.ROOT / verify_kit.COMMANDS_ROOT
         backlog = (commands / "backlog.md").read_text(encoding="utf-8")
 
-        self.assertIn("ID / capacité / niveau / horizon / étape / verdict", backlog)
-        for value in ("`/refine-us`", "`tdd-pair`", "`/verify-us`", "`/sync-docs`", "`livrée`"):
+        self.assertIn("ID / capability / level / horizon / stage / verdict", backlog)
+        for value in ("`/refine-us`", "`tdd-pair`", "`/verify-us`", "`/sync-docs`", "`delivered`"):
             self.assertIn(value, backlog)
         for name in ("refine-us", "verify-us", "sync-docs"):
             text = (commands / f"{name}.md").read_text(encoding="utf-8")
-            self.assertIn("`Étape`", text, f"/{name} : ne dit pas quelle valeur d'Étape écrire")
+            self.assertIn("`Stage`", text, f"/{name} : ne dit pas quelle valeur d'Étape écrire")
 
     def test_verify_us_writes_its_report_by_default_and_points_to_it(self) -> None:
         text = (verify_kit.ROOT / verify_kit.COMMANDS_ROOT / "verify-us.md").read_text(encoding="utf-8")
 
-        self.assertIn("**Par défaut**, écris le rapport complet dans `docs/us/verification/NN-<slug>.md`", text)
-        self.assertIn("Rapport écrit :", text)
-        self.assertNotIn("Si l'utilisateur demande un fichier", text)
+        self.assertIn("**By default**, write the full report to `docs/us/verification/NN-<slug>.md`", text)
+        self.assertIn("Report written:", text)
+        self.assertNotIn("If the user asks for a file", text)
 
     def test_po_validation_is_a_named_and_dated_gesture(self) -> None:
         commands = verify_kit.ROOT / verify_kit.COMMANDS_ROOT
         for name in ("backlog", "refine-us"):
             text = (commands / f"{name}.md").read_text(encoding="utf-8")
-            self.assertIn("**Validé par**", text, f"/{name} : geste de validation absent")
+            self.assertIn("**Validated by**", text, f"/{name} : geste de validation absent")
 
         example = (verify_kit.ROOT / verify_kit.DOCS_ROOT / "examples" / "02-user-story.md").read_text(encoding="utf-8")
         self.assertRegex(example, r"\*\*Validé par\*\* : .+, \d{4}-\d{2}-\d{2}")
@@ -977,15 +978,15 @@ class TestGraphWrapperCommand(unittest.TestCase):
         self.assertIn("agent-harness", body)
         self.assertRegex(
             body,
-            r"(?i)(méthode|règles).{0,100}loop-engineer|loop-engineer.{0,100}(méthode|règles)",
+            r"(?i)(method|rules).{0,100}loop-engineer|loop-engineer.{0,100}(method|rules)",
             "commands/graph.md : ne renvoie pas à la méthode de l'agent loop-engineer",
         )
-        self.assertNotIn("## Étapes", body, "commands/graph.md : la méthode est recopiée")
-        self.assertNotIn("Reformuler le cap", body, "commands/graph.md : la méthode est recopiée")
-        self.assertRegex(body, r"(?i)proposition.{0,200}valide|valide.{0,200}proposition")
+        self.assertNotIn("## Steps", body, "commands/graph.md : la méthode est recopiée")
+        self.assertNotIn("Reformulate the goal", body, "commands/graph.md : la méthode est recopiée")
+        self.assertRegex(body, r"(?i)proposal.{0,200}validat|validat.{0,200}proposal")
         self.assertRegex(
             body,
-            r"(?i)(ne l'exécute pas|sans l'exécuter|ne s'exécute pas|ne l'exécute jamais)",
+            r"(?i)(does not execute it|without executing it|never executes it)",
         )
 
 

@@ -1,174 +1,174 @@
 ---
 name: ddd-strategic
-description: Design stratégique (Evans) — BOUNDED CONTEXT, CONTEXT MAP, relations entre contextes, CORE DOMAIN. Quand on décide de scinder un modèle ou de se positionner face à un legacy.
+description: Strategic design (Evans) — BOUNDED CONTEXT, CONTEXT MAP, context relations, CORE DOMAIN. When deciding to split a model or positioning yourself against a legacy system.
 ---
 
-# DDD stratégique — frontières, cœur, structure
+# Strategic DDD — boundaries, core, structure
 
-Référence complète : `docs/agent-kit/ddd/05-strategic-design.md`.
+Full reference: `docs/agent-kit/ddd/05-strategic-design.md`.
 
-**Périmètre** : ce skill possède le **choix des modèles et des relations** (combien de contextes, quelle relation, quel cœur). Le câblage concret — transport, ACL d'implémentation, événements, sagas — est dans `ddd-integrating`. Les frontières de composants techniques et la Dependency Rule sont dans `clean-architecture`. Une relation choisie ici doit être rendue explicite là-bas, pas déduite du code.
+**Scope**: this skill owns the **choice of models and relations** (how many contexts, which relation, which core). Concrete wiring — transport, implementation ACL, events, sagas — is in `ddd-integrating`. Technical component boundaries and the Dependency Rule are in `clean-architecture`. A relation chosen here must be made explicit there, not inferred from the code.
 
-**Quand ce skill s'applique** : le problème n'est plus « comment écrire cet objet » mais « **combien de modèles**, et lequel gouverne quoi ». Les décisions sont conceptuelles **et politiques** : « ce sont les décisions où conception et politique se recoupent » (p. 233).
+**When this skill applies**: the problem is no longer “how to write this object” but “**how many models**, and which one governs what”. The decisions are conceptual **and political**: “these are the decisions where design and politics intersect” (p. 233).
 
-## 1. Avant tout : cartographier
+## 1. First of all: map
 
-Une carte des contextes se fait sur l'existant, sans le corriger :
+A context map is drawn from what exists, without correcting it:
 
-1. **Nommer** chaque modèle en jeu — y compris les modèles **implicites** des sous-systèmes non orientés objet (un batch SQL a un modèle).
-2. **Délimiter** : où le modèle s'applique, en termes d'équipes, de parties de l'application, de bases de code et de schémas.
-3. **Décrire** les points de contact et la traduction, en soulignant tout partage.
-4. **Nommer les dragons** : un modèle emmêlé et incohérent se dessine tel quel. On ne réorganise pas avant d'avoir une carte sans ambiguïté.
+1. **Name** each model in play — including the **implicit** models of non-object-oriented subsystems (a SQL batch has a model).
+2. **Delineate**: where the model applies, in terms of teams, parts of the application, codebases and schemas.
+3. **Describe** the points of contact and the translation, underlining any sharing.
+4. **Name the dragons**: a tangled and inconsistent model is drawn as it is. Do not reorganize before you have an unambiguous map.
 
-> « Ne changez pas la carte avant que le changement dans la réalité ne soit fait. » (p. 245)
+> “Do not change the map before the change in reality is made.” (p. 245)
 
-**Erreur à ne pas commettre** : présenter la carte cible comme si elle décrivait l'existant. « Les contextes d'unification doivent refléter la vraie pratique des équipes, pas l'organisation idéale » (p. 272).
+**Mistake not to make**: presenting the target map as if it described what exists. “Unification contexts must reflect the real practice of teams, not the ideal organization” (p. 272).
 
 ### BOUNDED CONTEXT ≠ MODULE
 
 | | BOUNDED CONTEXT | MODULE |
 |---|---|---|
-| Nature | Décision conceptuelle et organisationnelle | Mécanisme d'implémentation (package, namespace) |
-| Ce qu'il communique | « Ce modèle ne vaut pas au-delà » | « Ces éléments vont ensemble » |
-| Risque | Aucun s'il est explicite | **Masquer** une divergence de modèles (p. 239) |
+| Nature | Conceptual and organizational decision | Implementation mechanism (package, namespace) |
+| What it communicates | “This model does not hold beyond this point” | “These elements go together” |
+| Risk | None if explicit | **Masking** a model divergence (p. 239) |
 
-« Les outils techniques peuvent nous aider à communiquer et à implémenter des questions conceptuelles, ils ne résolvent pas nos problèmes conceptuels. »
+“Technical tools can help us communicate and implement conceptual questions, they do not solve our conceptual problems.”
 
-### Les deux dégâts d'un modèle non borné
+### The two kinds of damage from an unbounded model
 
-- **Concepts dupliqués** : deux implémentations du même concept, qui divergent par les règles et les données.
-- **Faux cognats** : le même mot pour deux choses. « Un peu moins fréquents, mais plus insidieusement nuisibles » (p. 241).
+- **Duplicated concepts**: two implementations of the same concept, diverging in rules and data.
+- **False cognates**: the same word for two things. “Somewhat less frequent, but more insidiously harmful” (p. 241).
 
-Le signal précoce est **toujours** une confusion de langage.
+The early signal is **always** a language confusion.
 
-## 2. Choisir une relation entre contextes
+## 2. Choosing a relation between contexts
 
-Trois variables : **contrôle sur l'autre modèle**, **coopération entre équipes**, **degré d'intégration fonctionnelle et de données** (p. 250).
+Three variables: **control over the other model**, **cooperation between teams**, **degree of functional and data integration** (p. 250).
 
-| Situation | Pattern | Critère décisif | Coût à énoncer |
+| Situation | Pattern | Decisive criterion | Cost to state |
 |---|---|---|---|
-| Une équipe < 10, fonctionnalités très interdépendantes | **Un contexte unique** + CONTINUOUS INTEGRATION | Contrôle de tout | Coordination totale |
-| Deux équipes partagent une partie, coordination étroite | **SHARED KERNEL** | Technologies compatibles, sous-ensemble identifié | Noyau à statut spécial, consultation, tests croisés |
-| Dépendance à sens unique + management commun | **CUSTOMER/SUPPLIER** | Objectifs partagés ; budget possible | Négociation, tests d'acceptation côté amont |
-| Amont sans motivation, design raisonnable, grande interface | **CONFORMIST** | Pas de direction commune | Modèle non idéal, dépendance approfondie |
-| Amont sans motivation, design difficile, interface petite | **ANTICORRUPTION LAYER** | Grand écart conceptuel | Couche complexe à part entière |
-| Aucun appel, aucune interaction, aucun partage de données | **SEPARATE WAYS** | Les trois « aucun » (p. 261) | Options fermées, fusion future très difficile |
-| Sous-système très demandé, décrit en SERVICES | **OPEN HOST SERVICE** | Nombre significatif d'intégrations | Protocole à concevoir, couplage des autres à l'hôte |
-| Échanges multipartites, besoin de stabilité | **PUBLISHED LANGUAGE** | Standard existant à évaluer d'abord | Langage stable, donc distinct du modèle de l'hôte |
+| One team < 10, highly interdependent features | **Single context** + CONTINUOUS INTEGRATION | Control of everything | Full coordination |
+| Two teams share a part, close coordination | **SHARED KERNEL** | Compatible technologies, identified subset | Kernel with special status, consultation, cross-tests |
+| One-way dependency + shared management | **CUSTOMER/SUPPLIER** | Shared goals; budget possible | Negotiation, acceptance tests on the upstream side |
+| Upstream with no motivation, reasonable design, large interface | **CONFORMIST** | No shared direction | Non-ideal model, deep dependency |
+| Upstream with no motivation, difficult design, small interface | **ANTICORRUPTION LAYER** | Large conceptual gap | A complex layer in its own right |
+| No call, no interaction, no data sharing | **SEPARATE WAYS** | The three “none” (p. 261) | Options closed, future merge very difficult |
+| Highly demanded subsystem, described in SERVICES | **OPEN HOST SERVICE** | Significant number of integrations | Protocol to design, others coupled to the host |
+| Multi-party exchanges, need for stability | **PUBLISHED LANGUAGE** | Existing standard to evaluate first | Stable language, hence distinct from the host's model |
 
-**Procédure** : commencer par SEPARATE WAYS (« oui, vous ne les auriez pas inclus si vous n'aviez pas besoin d'intégration — mais soyez vraiment sûrs »), puis, si l'intégration est indispensable, CONFORMIST ou ACL.
+**Procedure**: start with SEPARATE WAYS (“yes, you would not have included them if you did not need integration — but be really sure”), then, if integration is indispensable, CONFORMIST or ACL.
 
-**Règle de coût** : « Il y a une surcharge à toute intégration […] L'intégration peut être très précieuse, mais elle est toujours chère. Nous devrions être sûrs qu'elle est vraiment nécessaire » (p. 260).
+**Cost rule**: “There is a overhead to any integration […] Integration can be very valuable, but it is always expensive. We should be sure it is really necessary” (p. 260).
 
-### ANTICORRUPTION LAYER — les trois erreurs à éviter
+### ANTICORRUPTION LAYER — the three mistakes to avoid
 
-1. **Faire circuler des primitives.** « C'est généralement faux » : des différences subtiles de sens naissent de la façon dont les données sont associées dans chaque système (p. 257). Une interface bas niveau retire à l'autre système le pouvoir de son modèle et charge le nôtre d'interpréter des primitives étrangères.
-2. **Confondre ACL et transport de messages.** L'ACL traduit des **objets et des actions conceptuels**.
-3. **Mélanger les responsabilités.** FAÇADE écrite strictement selon le modèle de l'autre système ; ADAPTER par SERVICE ; traducteur séparé, léger, sans état. Sinon « on finit par créer encore un autre modèle qui n'appartient ni à l'autre système ni à votre propre BOUNDED CONTEXT ».
+1. **Passing primitives around.** “This is generally false”: subtle differences in meaning arise from the way data is associated in each system (p. 257). A low-level interface removes from the other system the power of its model and burdens ours with interpreting foreign primitives.
+2. **Confusing ACL and message transport.** The ACL translates **conceptual objects and actions**.
+3. **Mixing responsibilities.** A FACADE written strictly according to the other system's model; an ADAPTER per SERVICE; a separate, lightweight, stateless translator. Otherwise “you end up creating yet another model that belongs neither to the other system nor to your own BOUNDED CONTEXT”.
 
-**Garde-fou de coût** : la parabole de la Grande Muraille (p. 260) — isolation efficace, construction ruineuse. « Le bénéfice des stratégies d'isolation doit être mis en balance avec leur coût. »
+**Cost safeguard**: the Great Wall parable (p. 260) — effective isolation, ruinous construction. “The benefit of isolation strategies must be weighed against their cost.”
 
-### Unifier deux modèles (p. 266-268)
+### Unifying two models (p. 266-268)
 
-- « **Unifier plusieurs modèles signifie presque toujours créer un nouveau modèle** » : aucun participant n'abandonnera le sien.
-- **Minimalisme** : « Une trompe d'éléphant est à la fois plus et moins qu'un serpent, mais le "moins" est probablement plus important que le "plus". Mieux vaut manquer la capacité de cracher de l'eau que d'avoir une fonctionnalité incorrecte de crocs venimeux. »
-- « Une intégration profonde entre BOUNDED CONTEXTS différents est impraticable. »
+- “**Unifying several models almost always means creating a new model**”: no participant will abandon their own.
+- **Minimalism**: “An elephant's trunk is both more and less than a snake's, but the ‘less’ is probably more important than the ‘more’. Better to miss the ability to spray water than to have an incorrect feature of venomous fangs.”
+- “Deep integration between different BOUNDED CONTEXTS is impractical.”
 
 ## 3. Transformations
 
-Séparer est facile ; fusionner est difficile. Ne jamais présenter une fusion comme un refactoring ordinaire.
+Separating is easy; merging is hard. Never present a merge as ordinary refactoring.
 
-| De → vers | Première étape | Piège |
+| From → to | First step | Trap |
 |---|---|---|
-| SEPARATE WAYS → SHARED KERNEL | Installer le **processus** (intégration hebdo, tests, conventions) avant d'écrire du code partagé ; commencer par un petit sous-domaine **hors du cœur** | Vouloir commencer par le cœur |
-| SHARED KERNEL → CONTINUOUS INTEGRATION | Intégration continue solide dans chaque équipe, puis circulation des personnes, puis fusion du cœur | « Ne mordez pas plus que vous ne pouvez mâcher » |
-| Legacy → nouveau | Une fonctionnalité retirable **par itération**, via l'ACL, suivie du retrait des traductions inutiles | Croire qu'un legacy mal conçu se démonte facilement |
-| Protocole ad hoc → PUBLISHED LANGUAGE | Évaluer un standard existant, sinon distiller le cœur de l'hôte | **Assimiler le langage d'échange et le modèle de l'hôte** |
+| SEPARATE WAYS → SHARED KERNEL | Install the **process** (weekly integration, tests, conventions) before writing shared code; start with a small subdomain **outside the core** | Wanting to start with the core |
+| SHARED KERNEL → CONTINUOUS INTEGRATION | Solid continuous integration in each team, then people rotation, then core merge | “Do not bite off more than you can chew” |
+| Legacy → new | One feature removable **per iteration**, through the ACL, followed by removal of useless translations | Believing a poorly designed legacy can be dismantled easily |
+| Ad hoc protocol → PUBLISHED LANGUAGE | Evaluate an existing standard, otherwise distill the host's core | **Assimilating the exchange language and the host model** |
 
-Dans la fusion, l'alternative souvent préférable au SHARED KERNEL est le **transfert de responsabilité** : refactorer les applications pour appeler le modèle favorisé, sans intégration permanente.
+In a merge, the alternative often preferable to the SHARED KERNEL is **responsibility transfer**: refactor applications to call the favored model, without permanent integration.
 
-## 4. Distillation — trouver le cœur
+## 4. Distillation — finding the core
 
-Une **échelle de coût croissant**. Ne pas sauter d'étape.
+A **scale of increasing cost**. Do not skip steps.
 
-| Étape | Pattern | Ce que ça coûte |
+| Step | Pattern | What it costs |
 |---|---|---|
-| 1 | **DOMAIN VISION STATEMENT** | Une page |
-| 2 | **HIGHLIGHTED CORE** | Marquage + gouvernance |
-| 3 | **GENERIC SUBDOMAINS** | Extraction de packages |
-| 4 | **SEGREGATED CORE** | Refactoring étendu, décision collective |
+| 1 | **DOMAIN VISION STATEMENT** | One page |
+| 2 | **HIGHLIGHTED CORE** | Marking + governance |
+| 3 | **GENERIC SUBDOMAINS** | Package extraction |
+| 4 | **SEGREGATED CORE** | Extensive refactoring, collective decision |
 | 5 | **COHESIVE MECHANISMS** | Deep modeling |
-| 6 | **ABSTRACT CORE** | Réorganisation |
+| 6 | **ABSTRACT CORE** | Reorganization |
 
 ### CORE DOMAIN
 
-> « Faites réduire le modèle. Trouvez le CORE DOMAIN […] **Rendez le CORE petit.** Affectez les meilleurs talents au CORE DOMAIN […] Justifiez tout investissement dans une autre partie par la façon dont elle soutient le CORE distillé. » (p. 282)
+> “Make the model smaller. Find the CORE DOMAIN […] **Keep the CORE small.** Assign the best talent to the CORE DOMAIN […] Justify any investment in another part by how it supports the distilled CORE.” (p. 282)
 
-**Le cœur se définit par les histoires que le modèle doit raconter**, pas par la centralité apparente d'un concept (p. 302), ni par les préoccupations du « bottom line » (p. 300). Il dépend du **point de vue** : un modèle de monnaie générique ailleurs peut être le cœur d'une application de trading.
+**The core is defined by the stories the model must tell**, not by the apparent centrality of a concept (p. 302), nor by “bottom line” concerns (p. 300). It depends on the **point of view**: a generic currency model elsewhere can be the core of a trading application.
 
-**Le risque le plus insidieux du livre (p. 281)** : les développeurs très qualifiés gravitent vers l'infrastructure ou les problèmes « proprement définissables » — plus intéressants, plus valorisants en CV. Le cœur, « cette partie du modèle qui différencie réellement l'application », est confié aux moins expérimentés. Conséquence : l'application « ne fait jamais rien de convaincant pour les utilisateurs ».
+**The most insidious risk in the book (p. 281)**: highly skilled developers gravitate toward infrastructure or “cleanly definable” problems — more interesting, more CV-enhancing. The core, “that part of the model that really differentiates the application”, is entrusted to the least experienced. Consequence: the application “never does anything compelling for users”.
 
-**Arbitrages immédiats** :
-- en cas de conflit de temps, choisir le refactoring qui affecte **le plus** le cœur ;
-- ce qui doit rester secret, c'est le cœur ;
-- garder tout le reste aussi générique que possible.
+**Immediate trade-offs**:
+- in case of a time conflict, choose the refactoring that affects the core **the most**;
+- what must remain secret is the core;
+- keep everything else as generic as possible.
 
 ### GENERIC SUBDOMAINS
 
-Quatre critères : cohésif ; non motivateur du projet ; reconnaissable comme concept d'intérêt général ; **exprimable sans trace de votre métier**.
+Four criteria: cohesive; not a motivator of the project; recognizable as a concept of general interest; **expressible without any trace of your business**.
 
-Quatre options, à trancher explicitement : sur étagère, modèle publié, externalisation (avec **tests d'acceptation écrits**), implémentation interne.
+Four options, to be decided explicitly: off-the-shelf, published model, outsourcing (with **written acceptance tests**), internal implementation.
 
-> « **Generic doesn't mean reusable** » (p. 289) : chercher la réutilisabilité va contre la motivation de la distillation. La réutilisation qui compte est celle du **modèle**.
+> “**Generic doesn't mean reusable**” (p. 289): seeking reusability works against the motivation of distillation. The reusability that matters is that of the **model**.
 
-### HIGHLIGHTED CORE — la partie la plus utile en pratique
+### HIGHLIGHTED CORE — the most useful part in practice
 
-- Document de distillation : **3 à 7 pages aérées**, compréhensible par les non-techniciens, focalisé sur les abstractions centrales. Trois risques : non maintenu, non lu, multiplie les sources d'information.
-- Marquage dans le dépôt : « Faites en sorte qu'il soit sans effet pour un développeur de savoir ce qui est dans le cœur » — support libre (stéréotype, annotation, IDE).
-- **Gouvernance** : si la modification n'exige pas de mettre à jour le document → autonomie complète. Si elle l'exige → **consultation**, puis notification de tous et nouvelle version du document.
+- Distillation document: **3 to 7 airy pages**, understandable by non-technical people, focused on central abstractions. Three risks: not maintained, not read, multiplies sources of information.
+- Marking in the repository: “Make it so that it makes no difference to a developer to know what is in the core” — free support (stereotype, annotation, IDE).
+- **Governance**: if the change does not require updating the document → full autonomy. If it does → **consultation**, then notification to all and a new version of the document.
 
-### SEGREGATED CORE et ABSTRACT CORE
+### SEGREGATED CORE and ABSTRACT CORE
 
-SEGREGATED CORE : partir du cœur, pousser le support dehors, **même si cela sépare des éléments fortement couplés**. Quatre étapes ; le résidu n'a pas d'importance à court terme. Coût accepté : casser un package cohésif, obscurcir certains liens. Décision **collective** : « un individu ne peut agir unilatéralement ».
+SEGREGATED CORE: start from the core, push support outward, **even if that separates tightly coupled elements**. Four steps; the residue does not matter in the short term. Accepted cost: breaking a cohesive package, obscuring some links. **Collective** decision: “an individual cannot act unilaterally”.
 
-ABSTRACT CORE : trancher **horizontalement** — factoriser les interfaces que la plupart des interactions traversent. Ne vaut que si ces interfaces correspondent à des **concepts fondamentaux**. « Le processus de factorisation du cœur abstrait n'est pas mécanique » ; déplacer les classes les plus référencées produit « un désordre dénué de sens ».
+ABSTRACT CORE: cut **horizontally** — factor out the interfaces most interactions cross. Valuable only if those interfaces correspond to **fundamental concepts**. “The abstract core factoring process is not mechanical”; moving the most-referenced classes produces “meaningless disorder”.
 
-### Où porter l'effort (p. 306)
+### Where to put effort (p. 306)
 
-Refuser les deux réponses XP : « commencez n'importe où » et « refactorisez juste ce qu'il faut pour finir la tâche » (qui « picore les bords »). Deux règles :
-1. Si la racine de la douleur implique le cœur, « serrez les dents et corrigez cela d'abord ».
-2. Sinon, améliorer le factoring du cœur, sa ségrégation, et purifier les génériques.
+Reject the two XP answers: “start anywhere” and “refactor just enough to finish the task” (which “nibbles at the edges”). Two rules:
+1. If the root of the pain involves the core, “grit your teeth and fix that first”.
+2. Otherwise, improve the factoring of the core, its segregation, and purify the generics.
 
-## 5. LARGE-SCALE STRUCTURE — avec prudence
+## 5. LARGE-SCALE STRUCTURE — with caution
 
-**Optionnelle.** « Puisqu'une structure mal ajustée est pire que pas de structure, mieux vaut ne pas viser l'exhaustivité, mais un ensemble minimal qui résout les problèmes apparus. **Less is more.** » (p. 311)
+**Optional.** “Since a poorly fitting structure is worse than no structure at all, it is better not to aim for exhaustiveness, but for a minimal set that solves the problems that have appeared. **Less is more.**” (p. 311)
 
-**EVOLVING ORDER** : « Le problème n'est pas l'existence de règles directrices, mais la **rigidité** et la **source** de ces règles » (p. 310). Laisser la structure évoluer ; ne pas sur-contraindre le détail.
+**EVOLVING ORDER**: “The problem is not the existence of guiding rules, but the **rigidity** and the **source** of those rules” (p. 310). Let the structure evolve; do not over-constrain details.
 
-| Structure | Force | Quand |
+| Structure | Strength | When |
 |---|---|---|
-| **SYSTEM METAPHOR** | Très lâche | Une analogie concrète oriente réellement les décisions — et reste révisable |
-| **RESPONSIBILITY LAYERS** | Moyenne | Strates naturelles, définies par les **préoccupations des utilisateurs** ; **au plus 4-5 couches** |
-| **KNOWLEDGE LEVEL** | Forte, à dose homéopathique | Variabilité réellement méta ; « peut enivrer » |
-| **PLUGGABLE COMPONENT FRAMEWORK** | Maximale | Modèle très mûr seulement ; « ni la première structure du projet, ni la seconde » |
+| **SYSTEM METAPHOR** | Very loose | A concrete analogy really guides decisions — and remains revisable |
+| **RESPONSIBILITY LAYERS** | Medium | Natural strata, defined by **users' concerns**; **at most 4-5 layers** |
+| **KNOWLEDGE LEVEL** | Strong, in homeopathic doses | Genuinely meta variability; “can go to one's head” |
+| **PLUGGABLE COMPONENT FRAMEWORK** | Maximum | Very mature model only; “neither the first structure of the project, nor the second” |
 
-**Trois qualités d'une bonne couche (p. 323)** : storytelling (elle raconte le domaine), dépendance conceptuelle (le haut a un sens sur le fond du bas), CONCEPTUAL CONTOURS (elle absorbe un cisaillement de rythme ou de cause).
+**Three qualities of a good layer (p. 323)**: storytelling (it tells the domain), conceptual dependency (the top has meaning on the foundation of the bottom), CONCEPTUAL CONTOURS (it absorbs a shear in rhythm or cause).
 
-**Familles récurrentes** : Potential (« que peut-on faire ? »), Operation (« que fait-on ? » — les objets opérationnels référencent les Potential, jamais l'inverse), Decision Support, Policy, Commitment.
+**Recurring families**: Potential (“what can be done?”), Operation (“what is done?” — operational objects reference Potentials, never the reverse), Decision Support, Policy, Commitment.
 
-**Test d'ajustement** : une bonne structure **change le modèle**. Exemple canonique : un attribut `is preferred` sur un `Transport Leg` s'avère être une politique → extraction d'un `Route Bias Policy` côté Decision Support (p. 318). Et l'association `Cargo → Customer` n'étant traversable que dans un sens, le repository doit exposer `byCustomerId` : « avec l'imposition de la large-scale structure, c'est désormais une exigence ».
+**Fit test**: a good structure **changes the model**. Canonical example: an `is preferred` attribute on a `Transport Leg` turns out to be a policy → extraction of a `Route Bias Policy` on the Decision Support side (p. 318). And the `Cargo → Customer` association being traversable in only one direction, the repository must expose `byCustomerId`: “with the imposition of the large-scale structure, it is now a requirement”.
 
-**Test d'échec** : si la structure force « beaucoup de choix malcommodes », « elle devrait être évaluée et peut-être modifiée, voire abandonnée » (p. 322).
+**Failure test**: if the structure forces “many awkward choices”, “it should be evaluated and perhaps modified, or even abandoned” (p. 322).
 
-**Règle d'outillage** : une structure que rien dans le dépôt ne rend visible n'est pas opérante. « Le diagramme n'est pas le modèle. Ce n'est pas non plus la LARGE-SCALE STRUCTURE. » (p. 319)
+**Tooling rule**: a structure that nothing in the repository makes visible is not operative. “The diagram is not the model. It is not the LARGE-SCALE STRUCTURE either.” (p. 319)
 
-## Checklist stratégique
+## Strategic checklist
 
-- [ ] Chaque modèle a-t-il un nom, une frontière et une raison d'être distincte ?
-- [ ] La carte décrit-elle l'existant, avec ses dragons, plutôt qu'un idéal ?
-- [ ] Chaque relation inter-contextes est-elle nommée, avec son coût écrit ?
-- [ ] Une intégration passe-t-elle par de la donnée brute non traduite ? (erreur ACL classique)
-- [ ] Le cœur est-il petit, nommé, visible, confié aux meilleurs ?
-- [ ] Les sous-domaines génériques portent-ils encore des traces du métier ?
-- [ ] La structure à grande échelle est-elle optionnelle, minimale, avec exceptions signalées ?
-- [ ] Chaque règle structurelle rend-elle le développement **plus facile** ? Sinon, la retirer.
+- [ ] Does each model have a name, a boundary and a distinct reason to exist?
+- [ ] Does the map describe what exists, with its dragons, rather than an ideal?
+- [ ] Is each inter-context relation named, with its cost written down?
+- [ ] Does any integration pass raw untranslated data? (classic ACL mistake)
+- [ ] Is the core small, named, visible, entrusted to the best people?
+- [ ] Do generic subdomains still carry traces of the business?
+- [ ] Is the large-scale structure optional, minimal, with exceptions flagged?
+- [ ] Does each structural rule make development **easier**? If not, remove it.
