@@ -1,57 +1,57 @@
-# Release It! — stabilité en production (Michael T. Nygard)
+# Release It! — production stability (Michael T. Nygard)
 
-**Source** : Michael T. Nygard, *Release It! Design and Deploy Production-Ready Software*, The Pragmatic Bookshelf, 2007 (1<sup>re</sup> édition). PDF de **350 pages**, pagination du corps identique à celle du fichier (chapitre 4 = page 44 dans les deux).
+**Source**: Michael T. Nygard, *Release It! Design and Deploy Production-Ready Software*, The Pragmatic Bookshelf, 2007 (1st edition). **350-page** PDF, body pagination identical to that of the file (chapter 4 = page 44 in both).
 
-**Ce digest est une tranche.** Il couvre les chapitres 4 et 5 — les onze antipatterns de stabilité et les huit patterns qui y répondent — soit les pages 44-144. Le reste du livre (capacité, conception générale, exploitation) est listé plus bas avec la raison de son exclusion.
+**This digest is a slice.** It covers chapters 4 and 5 — the eleven stability antipatterns and the eight patterns that answer them — that is, pages 44-144. The rest of the book (capacity, overall design, operations) is listed below with the reason for its exclusion.
 
-## La thèse
+## The thesis
 
 > Failures are inevitable. (p. 144)
 
-Un système qui suppose que ses dépendances répondent est un système qui tombe avec elles. Le livre ne promet pas d'éliminer les pannes : il apprend à les contenir. Deux forces les amplifient (p. 44) :
+A system that assumes its dependencies will respond is a system that goes down with them. The book does not promise to eliminate failures: it teaches how to contain them. Two forces amplify them (p. 44):
 
-- **la complexité fortement interactive** : trop de pièces mobiles et de dépendances cachées pour que l'opérateur puisse s'en faire un modèle mental juste ;
-- **le couplage fort** : une fissure dans une partie se propage ou se multiplie à travers les frontières.
+- **highly interactive complexity**: too many moving parts and hidden dependencies for the operator to form an accurate mental model of them;
+- **tight coupling**: a crack in one part spreads or multiplies across boundaries.
 
-Et deux avertissements qui structurent tout le reste :
+And two warnings that structure everything else:
 
-- « Count of patterns applied is never a good quality metric » (p. 110) — appliquer tous les patterns n'est pas un objectif ;
-- « things will break » (p. 45) — le but est de réduire les dégâts, pas de nier le risque.
+- "Count of patterns applied is never a good quality metric" (p. 110) — applying all the patterns is not a goal;
+- "things will break" (p. 45) — the goal is to reduce the damage, not to deny the risk.
 
-## Carte des fichiers
+## File map
 
-| Fichier | Pages | Contenu |
+| File | Pages | Content |
 |---|---|---|
-| `01-integration-and-cascades.md` | 44-80 | points d'intégration, réactions en chaîne, défaillances en cascade, utilisateurs |
-| `02-blocked-threads-and-capacity.md` | 81-109 | threads bloqués, auto-déni de service, effets d'échelle, capacités déséquilibrées, réponses lentes, inversion de SLA, résultats non bornés |
-| `03-stability-patterns.md` | 110-144 | timeouts, disjoncteur, compartiments, régime permanent, échec rapide, poignée de main, banc d'essai, middleware découplant |
+| `01-integration-and-cascades.md` | 44-80 | integration points, chain reactions, cascading failures, users |
+| `02-blocked-threads-and-capacity.md` | 81-109 | blocked threads, attack of self-denial, scaling effects, unbalanced capacities, slow responses, SLA inversion, unbounded result sets |
+| `03-stability-patterns.md` | 110-144 | timeouts, circuit breaker, bulkheads, steady state, fail fast, handshaking, test harness, decoupling middleware |
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucune règle de disponibilité chiffrée.** Il explique comment tenir un SLA, pas comment le négocier (p. 229-231).
-- **Aucune recette d'observabilité complète.** Le chapitre 17 (transparence, journalisation, métriques) est hors tranche ; les patterns y renvoient seulement.
-- **Aucune méthode de test de charge.** Le chapitre 7 et le chapitre 8 (capacité) sont hors tranche.
-- **Aucun code transposable tel quel.** Les exemples sont en Java/J2EE de 2007 ; les mécanismes, non.
+- **No numerical availability rule.** It explains how to meet an SLA, not how to negotiate it (p. 229-231).
+- **No complete observability recipe.** Chapter 17 (transparency, logging, metrics) is outside the slice; the patterns only refer to it.
+- **No load-testing method.** Chapter 7 and chapter 8 (capacity) are outside the slice.
+- **No code transposable as is.** The examples are in 2007 Java/J2EE; the mechanisms are not.
 
-## Ce que cette tranche ne couvre pas, et pourquoi
+## What this slice does not cover, and why
 
-| Chapitres | Sujet | Raison de l'exclusion |
+| Chapters | Topic | Reason for exclusion |
 |---|---|---|
-| 1-3 | Vivre en production, étude de cas d'une compagnie aérienne | Contexte et récit ; les règles sont dans les chapitres 4-5 |
-| 7-10 | Capacité : tests de charge, contraintes, pools, cache | Sujet distinct : « combien ça tient », pas « comment ça survit » |
-| 11-14 | Réseau, sécurité, disponibilité, administration | Décisions d'infrastructure, hors du code que le kit outille |
-| 16-18 | Exploitation, transparence, adaptation | Observabilité et évolution ; à ouvrir si un projet en a besoin |
+| 1-3 | Living in production, airline case study | Context and narrative; the rules are in chapters 4-5 |
+| 7-10 | Capacity: load tests, constraints, pools, caching | Distinct topic: "how much it holds", not "how it survives" |
+| 11-14 | Network, security, availability, administration | Infrastructure decisions, outside the code the kit instruments |
+| 16-18 | Operations, transparency, adaptation | Observability and evolution; to be opened if a project needs it |
 
-Un projet qui doit dimensionner une plateforme ou instrumenter ses métriques le dit, et la tranche s'étend.
+A project that needs to size a platform or instrument its metrics says so, and the slice expands.
 
-## Articulation avec les skills existants
+## Relationship to existing skills
 
-| Sujet | Propriétaire | Ce que cette tranche ajoute |
+| Topic | Owner | What this slice adds |
 |---|---|---|
-| Direction des dépendances, base comme détail | `clean-architecture` | rien : elle traite le **comportement à l'exécution**, pas la structure du code |
-| Sagas, événements, messaging entre contextes | `ddd-integrating` | les modes de défaillance de ces appels, et comment les contenir |
-| Qualité du code, gestion des erreurs | `clean-code` | rien : une erreur bien levée ne protège pas d'un thread bloqué |
-| **Comportement quand une dépendance tombe** | cette tranche | timeouts, disjoncteur, compartiments, échec rapide, régime permanent |
-| **Découplage temporel** | cette tranche | pourquoi un appel synchrone est un amplificateur de panne (p. 141) |
+| Dependency direction, database as a detail | `clean-architecture` | nothing: it deals with **runtime behavior**, not code structure |
+| Sagas, events, messaging between contexts | `ddd-integrating` | the failure modes of those calls, and how to contain them |
+| Code quality, error handling | `clean-code` | nothing: a well-raised error does not protect against a blocked thread |
+| **Behavior when a dependency goes down** | this slice | timeouts, circuit breaker, bulkheads, fail fast, steady state |
+| **Temporal decoupling** | this slice | why a synchronous call is a failure amplifier (p. 141) |
 
-Le skill opérationnel correspondant est `resilience`.
+The corresponding operational skill is `resilience`.

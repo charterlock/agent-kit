@@ -1,42 +1,42 @@
-# Introduction to Software Testing — carte de lecture
+# Introduction to Software Testing — reading map
 
-Référence de travail pour les agents qui **mesurent la sensibilité des tests** : mutant, kill fort/faible, mutant équivalent, score de mutation, opérateurs par langage.
+Working reference for agents that **measure test sensitivity**: mutant, strong/weak kill, equivalent mutant, mutation score, operators per language.
 
-**Source** : Paul Ammann & Jeff Offutt, *Introduction to Software Testing*, 2ᵉ édition, Cambridge University Press, 2016 (ISBN 978-1-107-17201-2). PDF de **473 pages**, EPUB converti par calibre, **sans folio imprimé** : toutes les références (`p. 318`) renvoient à la **page du PDF**, pas à celle de l'édition reliée (~345 pages).
+**Source**: Paul Ammann & Jeff Offutt, *Introduction to Software Testing*, 2nd edition, Cambridge University Press, 2016 (ISBN 978-1-107-17201-2). **473-page** PDF, EPUB converted by calibre, **without printed page numbers**: all references (`p. 318`) refer to the **PDF page**, not to the bound edition (~345 pages).
 
-**Tranche** : chapitres **2** (le modèle faute/défaillance et RIPR), **5** (critères de couverture et subsumption) et **9** (test syntaxique et mutation). Le reste du livre — partitions d'entrée (ch. 6), graphes (ch. 7), logique (ch. 8), gestion du processus (ch. 10-14) — n'est pas digéré ici ; les chapitres exclus sont nommés plus bas.
+**Slice**: chapters **2** (the fault/failure model and RIPR), **5** (coverage criteria and subsumption), and **9** (syntactic testing and mutation). The rest of the book — input space partitioning (ch. 6), graphs (ch. 7), logic (ch. 8), process management (ch. 10-14) — is not digested here; the excluded chapters are named below.
 
-## Carte des fichiers
+## File map
 
-| Fichier | Contenu | Pages du PDF |
+| File | Content | PDF pages |
 |---|---|---|
-| `01-ripr-model.md` | Faute/défaillance, testing vs debugging, le modèle RIPR | 49-50 |
-| `02-coverage-criteria.md` | Test requirement, critère de couverture, subsumption, infaisabilité | 107-118 |
-| `03-mutation-testing.md` | Mutant, kill fort/faible, mutant équivalent, processus, opérateurs, mutation sélective | 318-339 |
-| `04-mutation-applications.md` | Subsumption, mutation d'intégration/OO, mutation de spécification, mutation de grammaires d'entrée | 340-373 |
+| `01-ripr-model.md` | Fault/failure, testing vs debugging, the RIPR model | 49-50 |
+| `02-coverage-criteria.md` | Test requirement, coverage criterion, subsumption, infeasibility | 107-118 |
+| `03-mutation-testing.md` | Mutant, strong/weak kill, equivalent mutant, process, operators, selective mutation | 318-339 |
+| `04-mutation-applications.md` | Subsumption, integration/OO mutation, specification mutation, input grammar mutation | 340-373 |
 
-## Ce que le livre donne
+## What the book provides
 
-- Le **modèle RIPR** (Reachability, Infection, Propagation, Revealability) : les quatre conditions pour qu'une faute devienne une défaillance observée. C'est le socle qui distingue « exécuter le code » de « détecter un défaut ».
-- Une définition **formelle** de ce qu'est un critère de couverture et de la subsumption — le vocabulaire qui permet de comparer les critères.
-- Le traitement le plus complet du kit sur la **mutation** : opérateurs par langage, kill fort/faible, mutant équivalent, score de mutation, mutation sélective, et la démonstration que la mutation subsume d'autres critères.
+- The **RIPR model** (Reachability, Infection, Propagation, Revealability): the four conditions for a fault to become an observed failure. It is the foundation that distinguishes "executing the code" from "detecting a defect".
+- A **formal** definition of what a coverage criterion and subsumption are — the vocabulary for comparing criteria.
+- The kit's most complete treatment of **mutation**: operators per language, strong/weak kill, equivalent mutant, mutation score, selective mutation, and the demonstration that mutation subsumes other criteria.
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucun outillage concret.** Les outils cités (Mothra, muJava, Jester, SMV) sont des exemples historiques ou pédagogiques ; le livre ne donne ni configuration, ni seuil opérationnel, ni temps d'exécution. Un agent qui veut lancer une mutation doit nommer l'outil de son langage (PIT, Stryker, mutmut, cargo-mutants…).
-- **Aucun seuil de score.** La mutation 1.00 est déclarée « usually impractical » (p. 334), mais aucun seuil acceptable n'est donné : c'est une décision d'équipe.
-- **La couverture n'est pas la sensibilité.** Le livre formalise cette distinction (RIPR, ch. 2) sans en tirer de règle de seuil pour les autres critères.
-- **Pas de règle « quand lancer la mutation ».** Le livre dit que c'est un critère « high-end », coûteux (p. 325), et un « gold standard » de comparaison ; il ne prescrit pas de cadence.
-- **Les opérateurs datent.** Les listes (Fortran 77 via Mothra, Java via muJava) illustrent le principe de conception d'opérateurs, elles ne se copient pas telles quelles sur un langage récent.
+- **No concrete tooling.** The cited tools (Mothra, muJava, Jester, SMV) are historical or pedagogical examples; the book gives neither configuration, nor operational threshold, nor run time. An agent that wants to run mutation must name the tool for its language (PIT, Stryker, mutmut, cargo-mutants…).
+- **No score threshold.** Mutation 1.00 is declared "usually impractical" (p. 334), but no acceptable threshold is given: it is a team decision.
+- **Coverage is not sensitivity.** The book formalizes this distinction (RIPR, ch. 2) without deriving a threshold rule for the other criteria.
+- **No "when to run mutation" rule.** The book says it is a "high-end" criterion, costly (p. 325), and a "gold standard" for comparison; it does not prescribe a cadence.
+- **The operators are dated.** The lists (Fortran 77 via Mothra, Java via muJava) illustrate the operator design principle; they cannot be copied as is onto a recent language.
 
-## Chapitres exclus de la tranche
+## Chapters excluded from the slice
 
-| Chapitre | Pourquoi exclu |
+| Chapter | Why excluded |
 |---|---|
-| 1 | Contexte historique (Mars lander, etc.) ; les définitions utiles sont reprises au ch. 2. |
-| 3 | Test automation (JUnit) : hors du périmètre mutation. |
-| 4 | TDD/CI : déjà couvert par `tdd-by-example` et `outside-in-tdd`. |
-| 6 | Input space partitioning : critère d'entrée, pas de mutation. |
-| 7 | Graph coverage : déjà en partie couvert par la subsumption (ch. 9). |
-| 8 | Logic coverage : idem. |
-| 10-14 | Gestion du processus, plans de test, oracles : hors périmètre mutation. |
+| 1 | Historical context (Mars lander, etc.); the useful definitions are taken up again in ch. 2. |
+| 3 | Test automation (JUnit): outside the mutation scope. |
+| 4 | TDD/CI: already covered by `tdd-by-example` and `outside-in-tdd`. |
+| 6 | Input space partitioning: input criterion, not mutation. |
+| 7 | Graph coverage: already partly covered by subsumption (ch. 9). |
+| 8 | Logic coverage: likewise. |
+| 10-14 | Process management, test plans, oracles: outside the mutation scope. |

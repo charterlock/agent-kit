@@ -1,6 +1,6 @@
 {
   "name": "opencode-v2",
-  "description": "OpenCode 2 : .opencode/{skills,agents,commands}, permissions en liste ordonnée.",
+  "description": "OpenCode 2: .opencode/{skills,agents,commands}, ordered-list permissions.",
   "paths": {
     "skills": ".opencode/skills/{name}/SKILL.md",
     "agents": ".opencode/agents/{name}.md",

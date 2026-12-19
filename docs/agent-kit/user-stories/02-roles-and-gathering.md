@@ -1,39 +1,39 @@
-# Rôles utilisateurs et collecte — chapitres 3-4
+# User roles and gathering — chapters 3-4
 
-Ces deux chapitres traitent de ce qui précède la rédaction d'une story : **de qui parle-t-on** (ch. 3) et **comment les trouve-t-on** (ch. 4). Cohn y défend deux thèses simples. Premièrement, écrire toutes les stories du point de vue d'« un utilisateur » est une simplification qui fait perdre des stories. Deuxièmement, les exigences ne sont pas « quelque part » en attente d'être ramassées : elles se pêchent, et la qualité de la pêche dépend de la technique et de la compétence de celui qui pêche.
+These two chapters deal with what precedes writing a story: **who are we talking about** (ch. 3) and **how do we find them** (ch. 4). Cohn defends two simple theses here. First, writing all stories from the perspective of "a user" is a simplification that loses stories. Second, requirements are not "somewhere" waiting to be picked up: they are trawled, and the quality of the catch depends on the technique and skill of the fisher.
 
-Le chapitre 3 est méthodique et outillé : quatre étapes, deux techniques optionnelles, un cas particulier. Le chapitre 4 est plus argumentatif : il commence par corriger le vocabulaire, puis passe en revue quatre techniques avec, pour chacune, ce qu'elle rate.
+Chapter 3 is methodical and tooled: four steps, two optional techniques, one special case. Chapter 4 is more argumentative: it starts by correcting vocabulary, then reviews four techniques with, for each, what it misses.
 
-## Chapitre 3 — Modéliser les rôles, pas les personnes
+## Chapter 3 — Modeling roles, not people
 
-### Le point de départ : la fiction de l'utilisateur unique
+### The starting point: the single-user fiction
 
-Cohn ouvre sur un projet fictif, **BigMoneyJobs**, site d'offres et de recherche d'emploi. La démonstration est concrète : qui est « l'utilisateur » ?
+Cohn opens with a fictional project, **BigMoneyJobs**, a job listing and search site. The demonstration is concrete: who is "the user"?
 
-- **Ashish**, comptable en poste, jette un œil une fois par mois « just to keep his options open » (p. 32) ;
-- **Laura**, jeune diplômée, cherche son premier emploi ;
-- **Allan**, serveur, veut être notifié de toute offre à Maui pour aller faire du windsurf ;
-- **Scott**, qui n'aime pas son travail mais a décidé qu'il était temps de changer ;
-- **Kindra**, licenciée depuis six mois, prête à prendre n'importe quoi dans le nord-est ;
-- côté employeurs : **Mario** (RH, publie les offres), **Delaney** (RH, lit les CV), **Savannah** (chasseuse indépendante, cherche à la fois des offres et des candidats).
+- **Ashish**, an employed accountant, glances at it once a month "just to keep his options open" (p. 32);
+- **Laura**, a recent graduate, is looking for her first job;
+- **Allan**, a waiter, wants to be notified of any listing in Maui to go windsurfing;
+- **Scott**, who dislikes his job but has decided it is time to change;
+- **Kindra**, laid off six months ago, ready to take anything in the Northeast;
+- on the employer side: **Mario** (HR, posts listings), **Delaney** (HR, reads resumes), **Savannah** (independent recruiter, looking for both listings and candidates).
 
-La conséquence est posée sans détour : « Clearly we cannot write stories from a single perspective and have those stories reflect the experiences, backgrounds and goals of each of these users » (p. 32). Ashish consulte une fois par mois ; Kindra y passe des heures chaque jour ; Mario et Delaney, dans une grande entreprise, peuvent y rester quatre heures par jour.
+The consequence is stated bluntly: "Clearly we cannot write stories from a single perspective and have those stories reflect the experiences, backgrounds and goals of each of these users" (p. 32). Ashish checks once a month; Kindra spends hours on it every day; Mario and Delaney, in a large company, may stay on it four hours a day.
 
-Noter que l'argument n'est pas seulement démographique. Les fréquences, les objectifs et les seuils d'effort diffèrent, et ce sont précisément ces différences qui produisent des stories (le filtre de notification d'Allan, par exemple, n'existe que si on a pensé à lui).
+Note that the argument is not only demographic. Frequencies, goals and effort thresholds differ, and it is precisely those differences that produce stories (Allan's notification filter, for example, exists only if someone thought of him).
 
-### La définition opérationnelle
+### The operational definition
 
-> « A user role is a collection of defining attributes that characterize a population of users and their intended interactions with the system. » (p. 32)
+> "A user role is a collection of defining attributes that characterize a population of users and their intended interactions with the system." (p. 32)
 
-Trois choses à retenir de cette définition :
+Three things to retain from this definition:
 
-1. un rôle est un **agrégat** — on ne modélise pas des individus, on regroupe des populations ;
-2. il est défini par des **attributs**, pas par un nom ;
-3. il inclut les **interactions envisagées** avec le système, pas seulement le profil sociologique.
+1. a role is an **aggregate** — you do not model individuals, you group populations;
+2. it is defined by **attributes**, not by a name;
+3. it includes the **intended interactions** with the system, not just the sociological profile.
 
-Le tableau 3.1 du livre (p. 32) donne une liste possible :
+Table 3.1 in the book (p. 32) gives a possible list:
 
-| Rôle | Qui |
+| Role | Who |
 |---|---|
 | Job Seeker | Scott |
 | First Timer | Laura |
@@ -43,318 +43,318 @@ Le tableau 3.1 du livre (p. 32) donne une liste possible :
 | Job Poster | Mario, Savannah |
 | Resume Reader | Delaney, Savannah |
 
-Cohn précise immédiatement que c'est **une** liste parmi d'autres : on aurait pu retenir Part-Timer, Full-Timer, Contractor. Et que les rôles se recouvrent : les cinq rôles de chercheurs d'emploi utilisent tous la recherche, à des fréquences et selon des modalités différentes ; Job Poster et Resume Reader poursuivent le même but, trouver de bons candidats.
+Cohn immediately specifies that this is **one** list among others: one could have kept Part-Timer, Full-Timer, Contractor. And that roles overlap: the five job-seeker roles all use search, at different frequencies and in different ways; Job Poster and Resume Reader pursue the same goal, finding good candidates.
 
-### Les quatre étapes
+### The four steps
 
-Cohn énumère (p. 33) puis détaille :
+Cohn lists (p. 33) then details:
 
-1. brainstormer un ensemble initial de rôles ;
-2. organiser cet ensemble ;
-3. consolider les rôles ;
-4. raffiner les rôles.
+1. brainstorm an initial set of roles;
+2. organize that set;
+3. consolidate the roles;
+4. refine the roles.
 
-#### 1. Brainstorming initial
+#### 1. Initial brainstorming
 
-La mécanique matérielle compte dans le résultat. Le client (*customer*) et autant de développeurs que possible se réunissent dans une salle avec une grande table ou un mur ; des piles de fiches cartonnées sont au centre. Chacun prend une pile et écrit des **noms de rôles**, puis pose ou épingle la fiche.
+The physical mechanics count in the result. The *customer* and as many developers as possible meet in a room with a large table or a wall; stacks of index cards are in the center. Each person takes a stack and writes **role names**, then places or pins the card.
 
-Trois règles de conduite :
+Three rules of conduct:
 
-- quand une fiche est posée, l'auteur **dit le nom du rôle et rien de plus** ;
-- pas de tour de table : chacun écrit quand l'idée lui vient ;
-- **aucune discussion, aucune évaluation** — c'est un brainstorming.
+- when a card is placed, the author **says the role name and nothing more**;
+- no round-robin: everyone writes when the idea comes to them;
+- **no discussion, no evaluation** — it is brainstorming.
 
-La session s'arrête quand le progrès stagne. Cohn ajoute : « Rarely does this need to last longer than fifteen minutes » (p. 33). Même si le stockage final est électronique, on commence sur fiches.
+The session stops when progress stalls. Cohn adds: "Rarely does this need to last longer than fifteen minutes" (p. 33). Even if final storage is electronic, you start on cards.
 
-Deux encadrés fixent des limites de modélisation :
+Two sidebars set modeling limits:
 
-- **« A User Role Is One User »** (p. 34). Il faut résister à « A company can post a job opening » : une entreprise n'utilise pas le logiciel. Mieux vaut un rôle qui représente un individu.
-- **« System Roles »** (p. 35). Rester autant que possible sur des rôles humains. Un rôle non humain occasionnel est toléré s'il aide à penser, mais l'objectif est de réfléchir aux utilisateurs « that we absolutely, positively must satisfy », c'est-à-dire ceux qui peuvent faire ou défaire le succès du projet. Les autres systèmes sont rarement acquéreurs, donc rarement décisifs.
+- **"A User Role Is One User"** (p. 34). You must resist "A company can post a job opening": a company does not use the software. Better a role representing an individual.
+- **"System Roles"** (p. 35). Stay on human roles as much as possible. An occasional non-human role is tolerated if it helps thinking, but the goal is to think about the users "that we absolutely, positively must satisfy", that is, those who can make or break the project's success. Other systems are rarely purchasers, hence rarely decisive.
 
-#### 2. Organisation spatiale
+#### 2. Spatial organization
 
-On déplace les fiches pour que **leur position exprime la relation** : recouvrement partiel = chevauchement partiel ; recouvrement total = fiches superposées. La figure 3.1 (décrite p. 34, [contenu graphique non inclus dans le texte fourni]) montre College Grad et First Timer fortement superposés, le Monitor à peine chevauchant, et à droite Job Poster / Recruiter / Resume Reader, le Recruiter chevauchant les deux, plus un Administrator interne à BigMoneyJobs.
+Cards are moved so that **their position expresses the relationship**: partial overlap = partial overlapping; total overlap = stacked cards. Figure 3.1 (described p. 34, [graphical content not included in the supplied text]) shows College Grad and First Timer strongly stacked, Monitor barely overlapping, and on the right Job Poster / Recruiter / Resume Reader, with Recruiter overlapping both, plus an Administrator internal to BigMoneyJobs.
 
 #### 3. Consolidation
 
-On commence par les chevauchements totaux : les auteurs expliquent ce qu'ils voulaient dire, le groupe décide si les rôles sont équivalents, puis soit on fusionne (en reprenant parfois un des deux noms), soit on déchire une fiche.
+You start with total overlaps: the authors explain what they meant, the group decides whether the roles are equivalent, then either you merge (sometimes keeping one of the two names) or you tear up a card.
 
-Dans l'exemple : College Grad est déchiré au profit de First Timer, car les stories seraient vraisemblablement identiques. En revanche First Timer, Layoff Victim, Geographic Searcher et Job Seeker sont **conservés malgré un fort recouvrement**, parce que chacun représente une constituency importante avec des objectifs subtilement différents. Job Poster et Resume Reader sont fusionnés en Recruiter, puis dédoublés en **Internal Recruiter** et **External Recruiter**, versions spécialisées du rôle générique.
+In the example: College Grad is torn up in favor of First Timer, because the stories would likely be identical. On the other hand First Timer, Layoff Victim, Geographic Searcher and Job Seeker are **kept despite strong overlap**, because each represents an important constituency with subtly different goals. Job Poster and Resume Reader are merged into Recruiter, then split into **Internal Recruiter** and **External Recruiter**, specialized versions of the generic role.
 
-Point souvent oublié : on déchire aussi les rôles **non importants** pour le succès. Le Monitor, qui pourrait ne pas changer d'emploi avant trois ans, est écarté : « BigMoneyJobs can probably do quite well without paying attention to that user role » (p. 36). La modélisation des rôles est un filtre, pas un inventaire.
+Often forgotten point: you also tear up roles **not important** to success. Monitor, who might not change jobs for three years, is set aside: "BigMoneyJobs can probably do quite well without paying attention to that user role" (p. 36). Role modeling is a filter, not an inventory.
 
-La figure 3.2 (p. 36) réorganise ensuite les fiches : rôle générique au-dessus, versions spécialisées en dessous — Job Seeker et Recruiter en haut, Internal/External Recruiter en bas.
+Figure 3.2 (p. 36) then reorganizes the cards: generic role on top, specialized versions below — Job Seeker and Recruiter at the top, Internal/External Recruiter at the bottom.
 
-#### 4. Raffinement par attributs
+#### 4. Refinement by attributes
 
-> « A role attribute is a fact or bit of useful information about the users who fulfill the role. » (p. 36)
+> "A role attribute is a fact or bit of useful information about the users who fulfill the role." (p. 36)
 
-Attributs standard proposés (p. 37) :
+Standard attributes proposed (p. 37):
 
-- fréquence d'utilisation du logiciel ;
-- niveau d'expertise dans le domaine ;
-- aisance générale avec l'informatique ;
-- maîtrise du logiciel en cours de développement ;
-- objectif général d'usage (commodité, expérience riche, etc.).
+- frequency of software use;
+- level of domain expertise;
+- general computer comfort;
+- mastery of the software being developed;
+- general goal of use (convenience, rich experience, etc.).
 
-Cohn invite à en ajouter propres au produit : pour BigMoneyJobs, la recherche d'un temps partiel ou d'un temps plein. Les attributs s'écrivent **sur la fiche**, et les fiches finissent affichées dans un espace commun comme rappel. La figure 3.3 (p. 37) donne l'exemple d'Internal Recruiter : peu à l'aise avec l'informatique mais à l'aise avec le Web, usage peu fréquent mais intense, lit les annonces concurrentes pour rédiger les siennes, et surtout : ce qu'elle apprend doit être **facilement retrouvé des mois plus tard**.
+Cohn invites adding product-specific ones: for BigMoneyJobs, looking for part-time or full-time work. Attributes are written **on the card**, and cards end up displayed in a shared space as a reminder. Figure 3.3 (p. 37) gives the example of Internal Recruiter: not very comfortable with computers but comfortable with the Web, infrequent but intense use, reads competitors' listings to write their own, and above all: what she learns must be **easily found again months later**.
 
-Cet exemple est le plus utile du chapitre parce qu'il transforme un attribut en contrainte de conception vérifiable. « Peu fréquent mais intense » et « doit se rappeler dans six mois » ne sont pas des adjectifs, ce sont des exigences sur les stories à écrire.
+This example is the most useful in the chapter because it turns an attribute into a verifiable design constraint. "Infrequent but intense" and "must remember six months later" are not adjectives, they are requirements on the stories to write.
 
-### Deux techniques complémentaires, explicitement optionnelles
+### Two complementary techniques, explicitly optional
 
-Cohn est net sur le coût : à ce stade l'équipe a passé « an hour — almost certainly no more than that » et a probablement plus réfléchi à ses utilisateurs que « 99% of all software teams » (p. 37). La recommandation par défaut est donc : **arrêtez-vous là**. Les deux techniques suivantes ne valent que si l'on anticipe un bénéfice « direct, tangible » (p. 37).
+Cohn is clear on the cost: at this stage the team has spent "an hour — almost certainly no more than that" and has probably thought more about its users than "99% of all software teams" (p. 37). The default recommendation is therefore: **stop there**. The two following techniques are worth it only if a "direct, tangible" benefit is anticipated (p. 37).
 
 #### Personas
 
-> « A persona is an imaginary representation of a user role. » (p. 38)
+> "A persona is an imaginary representation of a user role." (p. 38)
 
-Ce n'est pas juste un prénom ajouté : la description doit être suffisante pour que « everyone on the team feels like they know the persona ». L'exemple de Mario (p. 38) occupe un paragraphe entier : employeur, ancienneté, horaires flexibles, aisance informatique, situation familiale, croissance de l'entreprise et donc recherche permanente d'ingénieurs.
+It is not just an added first name: the description must be enough that "everyone on the team feels like they know the persona". Mario's example (p. 38) occupies a whole paragraph: employer, seniority, flexible hours, computer comfort, family situation, company growth and hence constant search for engineers.
 
-Deux prérequis :
+Two prerequisites:
 
-- **une photo**, parce que « nothing speaks as loudly as a picture » (p. 38) ;
-- **une recherche marché/démographique suffisante** pour que les personas représentent réellement l'audience cible — mise en garde explicite (p. 38).
+- **a photo**, because "nothing speaks as loudly as a picture" (p. 38);
+- **sufficient market/demographic research** for personas to really represent the target audience — an explicit warning (p. 38).
 
-On n'écrit pas de persona pour chaque rôle : une ou deux, sur les rôles primaires, ceux dont la satisfaction est vitale.
+You do not write a persona for every role: one or two, on the primary roles, those whose satisfaction is vital.
 
-L'apport est grammatical et perceptif. On passe de « A user can restrict job searches to specific geographic regions » à « A Geographic Searcher can restrict his job searches to a specific geographic region » (p. 38-39). Cohn précise la portée : écrire avec un rôle ne signifie pas que les autres rôles ne peuvent pas faire l'action ; cela signifie qu'il y a un bénéfice à penser à ce rôle pendant la discussion et le codage.
+The contribution is grammatical and perceptual. You move from "A user can restrict job searches to specific geographic regions" to "A Geographic Searcher can restrict his job searches to a specific geographic region" (p. 38-39). Cohn specifies the scope: writing with a role does not mean the other roles cannot do the action; it means there is a benefit to thinking about that role during discussion and coding.
 
 #### Extreme characters
 
-Technique empruntée à Djajadiningrat et al. (2000), sur un exemple de PDA : au lieu de concevoir pour le consultant typique en costume qui roule en BMW, concevoir pour des personnalités exagérées — « a drug dealer, the Pope, and a twenty-year-old woman who is juggling multiple boyfriends » (p. 39).
+Technique borrowed from Djajadiningrat et al. (2000), on a PDA example: instead of designing for the typical suited consultant driving a BMW, design for exaggerated personalities — "a drug dealer, the Pope, and a twenty-year-old woman who is juggling multiple boyfriends" (p. 39).
 
-Le raisonnement : ces cas produisent des stories qu'on aurait manquées (le dealer et la jeune femme veulent plusieurs agendas séparés, au cas où le PDA serait vu ; le Pape veut une police plus grande). Mais Cohn concède aussitôt : « it is hard to know whether those stories will be ones that should be included in the product » (p. 39). Verdict : investissement faible, expérimentation tolérée, bénéfice non démontré — « a few minutes of fun » qui peuvent donner « an insight or two ».
+The reasoning: these cases produce stories that would have been missed (the dealer and the young woman want several separate calendars, in case the PDA is seen; the Pope wants a larger font). But Cohn immediately concedes: "it is hard to know whether those stories will be ones that should be included in the product" (p. 39). Verdict: low investment, tolerated experimentation, unproven benefit — "a few minutes of fun" that can yield "an insight or two".
 
-### Et si les utilisateurs sont dans le bâtiment ?
+### What if the users are in the building?
 
-Réponse courte : la modélisation reste utile. Travailler avec de vrais utilisateurs améliore fortement les chances de livrer le logiciel attendu, mais **ne garantit pas** qu'on a les bons utilisateurs ni la bonne combinaison d'utilisateurs (p. 39). D'où la recommandation de faire « some simple role modeling » même avec des utilisateurs internes disponibles (p. 40).
+Short answer: modeling remains useful. Working with real users greatly improves the chances of delivering the expected software, but **does not guarantee** that you have the right users or the right combination of users (p. 39). Hence the recommendation to do "some simple role modeling" even with available internal users (p. 40).
 
-C'est un argument important contre un raccourci fréquent : la proximité physique ne remplace pas l'explicitation des rôles, elle réduit seulement le coût d'accès à l'information.
+It is an important argument against a frequent shortcut: physical proximity does not replace making roles explicit, it only reduces the cost of accessing information.
 
-### Responsabilités assignées
+### Assigned responsibilities
 
-Le livre termine chaque chapitre par une répartition (p. 40-41). Pour les rôles :
+The book ends each chapter with a division of responsibilities (p. 40-41). For roles:
 
-- **développeurs** : participer à l'identification des rôles et personas, comprendre comment ils diffèrent, penser pendant le développement à la façon dont chaque rôle préférerait que le logiciel se comporte, et veiller à ce que l'exercice **ne dépasse pas son statut d'outil** ;
-- **client** : balayer largement l'espace des utilisateurs possibles, participer, empêcher le logiciel de se concentrer indûment sur un sous-ensemble, garantir que **chaque story est associée à au moins un rôle ou persona**, et tenir la même limite d'outil.
+- **developers**: take part in identifying roles and personas, understand how they differ, think during development about how each role would prefer the software to behave, and ensure the exercise **does not exceed its status as a tool**;
+- **customer**: sweep broadly across the space of possible users, participate, prevent the software from unduly focusing on a subset, guarantee that **each story is associated with at least one role or persona**, and hold the same tool-status limit.
 
-La dernière responsabilité est la plus opérationnelle : elle fait du rôle un champ obligatoire de la story, pas un document annexe.
+The last responsibility is the most operational: it makes the role a mandatory field of the story, not a separate document.
 
-## Chapitre 4 — Collecter les stories
+## Chapter 4 — Gathering stories
 
-### Le vocabulaire d'abord : ni élicitation, ni capture
+### Vocabulary first: neither elicitation nor capture
 
-Le titre de section est un jeu de mots : « Elicitation and Capture Should Be Illicit » (p. 43). Cohn vise les manuels qui parlent d'*elicitation* (Kovitz 1999 ; Lauesen 2002 ; Wiegers 1999) et de *capture* (Jacobson, Booch et Rumbaugh 1999).
+The section title is a pun: "Elicitation and Capture Should Be Illicit" (p. 43). Cohn targets manuals that speak of *elicitation* (Kovitz 1999; Lauesen 2002; Wiegers 1999) and *capture* (Jacobson, Booch and Rumbaugh 1999).
 
-Le reproche est double :
+The reproach is twofold:
 
-- ces termes supposent que les exigences **existent déjà** quelque part et qu'il suffirait qu'on nous les explique ;
-- ils supposent que les utilisateurs **connaissent déjà** toutes les exigences.
+- these terms assume requirements **already exist** somewhere and that it is enough for us to have them explained;
+- they assume users **already know** all requirements.
 
-> « Requirements are not out there in the project space waiting to be captured. » (p. 43)
+> "Requirements are not out there in the project space waiting to be captured." (p. 43)
 
-Cohn reprend alors le terme de **trawling** proposé par Robertson et Robertson (1999) — le chalutage. La métaphore travaille sur quatre niveaux (p. 43-44) :
+Cohn then takes up the term **trawling** proposed by Robertson and Robertson (1999). The metaphor works on four levels (p. 43-44):
 
-1. **maillage variable** : un premier passage à gros maillage attrape les grosses exigences, puis un filet plus fin pour les moyennes, en laissant les petites pour plus tard. « Size » peut s'entendre en valeur métier, en essentialité, etc. ;
-2. **maturation et mort** : une exigence, comme un poisson, grandit puis meurt. Ce qui n'importait pas aujourd'hui peut devenir critique au fil des itérations, et inversement ;
-3. **prise accessoire** : on n'attrape jamais tout, et on ramène aussi le « flotsam and jetsam » qui gonfle les exigences ;
-4. **compétence** : le chalutier expérimenté sait où chercher ; l'inexpérimenté perd son temps aux mauvais endroits avec de mauvaises techniques.
+1. **variable mesh**: a first pass with a coarse mesh catches the big requirements, then a finer net for medium ones, leaving small ones for later. "Size" can be understood in business value, essentiality, etc.;
+2. **maturation and death**: a requirement, like a fish, grows then dies. What did not matter today can become critical over iterations, and vice versa;
+3. **bycatch**: you never catch everything, and you also bring back "flotsam and jetsam" that bloats requirements;
+4. **skill**: the experienced trawler knows where to look; the inexperienced one wastes time in the wrong places with the wrong techniques.
 
-Le chapitre est donc explicitement un chapitre de **techniques**, pas de garanties.
+The chapter is therefore explicitly a chapter of **techniques**, not guarantees.
 
-### « A Little Is Enough, or Is It? »
+### "A Little Is Enough, or Is It?"
 
-La section (p. 44) oppose processus prescriptifs et agiles. Les premiers se caractérisent par « their heavy emphasis on getting all the requirements right and written early ». Les seconds reconnaissent qu'aucun filet n'est assez fin pour tout prendre en un passage, et qu'il existe une **dimension temporelle** : la pertinence d'une story dépend du temps écoulé et des stories déjà livrées.
+The section (p. 44) opposes prescriptive and agile processes. The former are characterized by "their heavy emphasis on getting all the requirements right and written early". The latter recognize that no net is fine enough to catch everything in one pass, and that there is a **time dimension**: the relevance of a story depends on elapsed time and stories already delivered.
 
-Mais Cohn refuse d'en tirer un abandon de l'effort initial. Il faut écrire ce qu'on peut voir, même à haut niveau, parce que les stories supportent bien les **niveaux de détail variables**. « A user can search for jobs » peut être un simple placeholder.
+But Cohn refuses to draw from this an abandonment of initial effort. You must write what you can see, even at a high level, because stories support **variable levels of detail** well. "A user can search for jobs" can be a simple placeholder.
 
-La règle de portée est précise :
+The scope rule is precise:
 
-> « look into the future for approximately one release (perhaps three to six months) and then write user stories that decrease in detail as the time horizon increases » (p. 44)
+> "look into the future for approximately one release (perhaps three to six months) and then write user stories that decrease in detail as the time horizon increases" (p. 44)
 
-Et l'exemple de retenue qui va avec : si le client dit vouloir « probablement des rapports dans cette release », on écrit « A user can run reports » et **on s'arrête là** — sans décider si les rapports sont configurables, en HTML, ou sauvegardables (p. 45).
+And the example of restraint that goes with it: if the customer says they "probably want reports in this release", you write "A user can run reports" and **stop there** — without deciding whether reports are configurable, in HTML, or savable (p. 45).
 
-Deux justifications à cet effort initial, qui ne sont pas des justifications de qualité mais de **pilotage** :
+Two justifications for this initial effort, which are not quality justifications but **steering** justifications:
 
-- donner une idée de la taille de l'application ;
-- permettre d'estimer coût et bénéfices avant d'obtenir financement et autorisation de démarrer.
+- give an idea of the application's size;
+- make it possible to estimate cost and benefits before obtaining funding and authorization to start.
 
-Ce n'est donc pas une recommandation de passer trois mois à écrire des stories, mais de rendre le projet finançable et orientable.
+This is therefore not a recommendation to spend three months writing stories, but to make the project fundable and steerable.
 
-### Quatre techniques, et ce que chacune rate
+### Four techniques, and what each misses
 
-Cohn pose le critère de sélection : les techniques doivent être utilisables **de façon itérative**, donc légères et peu intrusives, puisqu'elles serviront continuellement (p. 45). Il en liste quatre — entretiens, questionnaires, observation, ateliers d'écriture — et note qu'elles appartiennent à la boîte à outils de l'analyste métier traditionnel, dont un projet devrait profiter s'il en a un.
+Cohn sets the selection criterion: techniques must be usable **iteratively**, hence lightweight and unobtrusive, since they will be used continuously (p. 45). He lists four — interviews, questionnaires, observation, story-writing workshops — and notes that they belong to the traditional business analyst's toolbox, which a project should benefit from if it has one.
 
-#### Entretiens utilisateurs
+#### User interviews
 
-C'est « the default approach many teams take » (p. 45). Deux conditions de réussite :
+This is "the default approach many teams take" (p. 45). Two conditions for success:
 
-- **bien choisir les interviewés** : de vrais utilisateurs quand c'est possible (Cohn renvoie au ch. 5 sur les proxies), et des utilisateurs couvrant **des rôles différents** ;
-- **ne pas demander « So, what do you need? »**.
+- **choose interviewees well**: real users when possible (Cohn refers to ch. 5 on proxies), and users covering **different roles**;
+- **do not ask "So, what do you need?"**.
 
-La raison est une limite de lucidité : « Most users are not very adept at understanding, and especially at expressing, their true needs » (p. 46). L'anecdote qui suit est la phrase la plus citée du chapitre : « You built exactly what I asked for but it's not what I want. » (p. 46)
+The reason is a limit of lucidity: "Most users are not very adept at understanding, and especially at expressing, their true needs" (p. 46). The anecdote that follows is the chapter's most quoted sentence: "You built exactly what I asked for but it's not what I want." (p. 46)
 
-Le cas du logiciel de sondages téléphoniques (p. 46) va plus loin : les utilisateurs arrivent avec un mini-langage textuel compliqué pour formuler les questions. Un développeur leur montre qu'on peut concevoir les sondages visuellement, par glisser-déposer d'icônes. Ils déchirent leur mini-langage. La leçon : « Just because these users had the problem does not mean they were uniquely qualified to propose its solution. » (p. 46)
+The telephone survey software case (p. 46) goes further: users arrive with a complicated textual mini-language to formulate questions. A developer shows them that surveys can be designed visually, by drag-and-drop icons. They tear up their mini-language. The lesson: "Just because these users had the problem does not mean they were uniquely qualified to propose its solution." (p. 46)
 
-C'est une correction importante à une lecture naïve de « impliquer les utilisateurs » : l'utilisateur est la source du problème et du jugement, pas nécessairement de la solution.
+It is an important correction to a naive reading of "involve users": the user is the source of the problem and of judgment, not necessarily of the solution.
 
-##### Questions ouvertes et questions sans contexte
+##### Open questions and questions without context
 
-Le cœur technique du chapitre. Cohn raconte un débat browser vs client natif, et le sondage marketing qui demanda : « Would you like our new application in a browser? » (p. 46). Il compare la question à un serveur demandant si vous voulez votre repas gratuit : la réponse est évidente et sans information.
+The technical heart of the chapter. Cohn recounts a browser vs. native client debate, and the marketing survey that asked: "Would you like our new application in a browser?" (p. 46). He compares the question to a waiter asking whether you want your meal free: the answer is obvious and carries no information.
 
-Deux défauts :
+Two flaws:
 
-- **fermée** — oui/non, sans place pour autre chose ;
-- **non contextualisée** — elle suppose connus les compromis (performance, expérience, interactivité).
+- **closed** — yes/no, no room for anything else;
+- **context-free** — it assumes known trade-offs (performance, experience, interactivity).
 
-La version améliorée reste fermée : « Would you like our new application in a browser rather than as a native Windows application even if it means reduced performance, a poorer overall user experience, and less interactivity? » (p. 47). Meilleure, mais toujours binaire.
+The improved version remains closed: "Would you like our new application in a browser rather than as a native Windows application even if it means reduced performance, a poorer overall user experience, and less interactivity?" (p. 47). Better, but still binary.
 
-La bonne forme est ouverte : « What would you be willing to give up in order to have our next generation product run within a browser? » — la direction que prend la réponse, et celle qu'elle ne prend pas, informe davantage.
+The right form is open: "What would you be willing to give up in order to have our next generation product run within a browser?" — the direction the answer takes, and the one it does not take, is more informative.
 
-Sur le contexte, la règle est qu'une question **sans contexte** n'implique ni réponse ni préférence. Les contre-exemples donnés :
+On context, the rule is that a **question without context** implies neither answer nor preference. Counter-examples given:
 
-- « You wouldn't be willing to trade performance and a rich user experience just for having the software in a browser, would you? » — la réponse est dictée ;
-- « How fast do searches need to be? » — présuppose qu'il existe une exigence de performance sur la recherche. Mieux : « What kind of performance is required? » ou « Is performance more important in some parts of the application? » (p. 47).
+- "You wouldn't be willing to trade performance and a rich user experience just for having the software in a browser, would you?" — the answer is dictated;
+- "How fast do searches need to be?" — presupposes that there is a performance requirement on search. Better: "What kind of performance is required?" or "Is performance more important in some parts of the application?" (p. 47).
 
-Cohn assume la séquence : on finit par poser des questions très précises, mais **commencer** par des questions sans contexte ouvre un éventail de réponses plus large et fait apparaître des stories autrement invisibles.
+Cohn accepts the sequence: you eventually ask very precise questions, but **starting** with questions without context opens a wider range of answers and brings out stories otherwise invisible.
 
 #### Questionnaires
 
-Positionnement net, en deux temps.
+Clear position, in two parts.
 
-Ce pour quoi ils marchent (p. 47) :
+What they work for (p. 47):
 
-- recueillir de l'information **sur des stories existantes** ;
-- prioriser, quand la population d'utilisateurs est grande ;
-- obtenir des réponses à des questions précises auprès de nombreux utilisateurs.
+- gathering information **about existing stories**;
+- prioritizing, when the user population is large;
+- getting answers to precise questions from many users.
 
-Ce pour quoi ils ne marchent pas : comme technique principale de chalutage. « Questionnaires are usually inappropriate as a primary technique of trawling for new stories » (p. 47). Deux causes structurelles :
+What they do not work for: as the primary trawling technique. "Questionnaires are usually inappropriate as a primary technique of trawling for new stories" (p. 47). Two structural causes:
 
-- **pas de relance** : on ne peut pas poser la question suivante ;
-- **pas de bifurcation** : impossible de suivre un utilisateur sur une piste intéressante apparue en cours de route.
+- **no follow-up**: you cannot ask the next question;
+- **no branching**: impossible to follow a user down an interesting lead that appears along the way.
 
-L'exemple du mauvais questionnaire est instructif : « What new features would you like to see? » (p. 48). Avec une liste fermée, on manque les cinq fonctionnalités critiques auxquelles personne n'a pensé ; en texte libre, on ne sait pas tabuler. Cohn ajoute la contrainte de latence : communication à sens unique et délai inhérent, donc utilisables seulement si l'on peut attendre une ou plusieurs itérations.
+The bad questionnaire example is instructive: "What new features would you like to see?" (p. 48). With a closed list, you miss the five critical features nobody thought of; in free text, you cannot tabulate. Cohn adds the latency constraint: one-way communication and inherent delay, hence usable only if you can wait one or more iterations.
 
 #### Observation
 
-C'est la technique que Cohn valorise le plus affectivement : « Every time I have had the chance to observe someone using my software, I have left flush with ideas » (p. 48). Mais il en signale aussitôt la rareté : les occasions sont rares hors développement pour des clients internes, et trop de produits commerciaux partent du principe qu'on peut deviner ce que veulent les utilisateurs. Le lien avec les releases fréquentes est explicite : sortir tôt et souvent, c'est se donner des occasions d'observation.
+This is the technique Cohn values most personally: "Every time I have had the chance to observe someone using my software, I have left flush with ideas" (p. 48). But he immediately notes its rarity: opportunities are rare outside development for internal customers, and too many commercial products assume you can guess what users want. The link with frequent releases is explicit: releasing early and often gives you opportunities to observe.
 
-Le cas des infirmières d'un centre d'appels (p. 48-49) est la meilleure démonstration du chapitre. Les infirmières réclament un grand champ texte pour documenter l'appel à la fin. Le champ est livré. Puis chaque développeur passe une journée en observation, et découvre que le champ sert à saisir des informations que le système pourrait tracer. Le vrai besoin : que le système enregistre les décisions prises au fil de l'appel. Le champ est remplacé par une fonction qui journalise recherches et recommandations sélectionnées.
+The call-center nurses case (p. 48-49) is the chapter's best demonstration. The nurses ask for a large text field to document the call at the end. The field is delivered. Then each developer spends a day observing, and discovers that the field is used to enter information the system could trace. The real need: the system recording the decisions made during the call. The field is replaced by a feature that logs searches and selected recommendations.
 
-> « The real need—tracking all instructions given to a caller—had been obscured by the nurses' description of the need and only came out during observation. » (p. 49)
+> "The real need—tracking all instructions given to a caller—had been obscured by the nurses' description of the need and only came out during observation." (p. 49)
 
-La formulation mérite d'être retenue : ce n'est pas l'utilisateur qui ment, c'est **sa description** qui fait écran. L'observation ne remplace pas la parole, elle la corrige.
+The wording is worth retaining: it is not the user who lies, it is **their description** that acts as a screen. Observation does not replace speech, it corrects it.
 
-#### Ateliers d'écriture de stories
+#### Story-writing workshops
 
-Définition (p. 49) : une réunion qui rassemble développeurs, utilisateurs, le *product customer* et toute autre partie capable de contribuer en écrivant des stories. On en écrit le plus possible, **sans priorités** — le client priorisera plus tard.
+Definition (p. 49): a meeting bringing together developers, users, the *product customer* and anyone else able to contribute by writing stories. As many as possible are written, **without priorities** — the customer will prioritize later.
 
-Cohn est affirmatif : « a story-writing workshop is the most effective way to quickly trawl for stories » (p. 49). Recommandation minimale : un atelier avant chaque release planifiée ; des ateliers supplémentaires en cours de route sont possibles mais généralement inutiles.
+Cohn is affirmative: "a story-writing workshop is the most effective way to quickly trawl for stories" (p. 49). Minimum recommendation: one workshop before each planned release; additional workshops along the way are possible but generally unnecessary.
 
-La mécanique est celle d'un **prototype basse fidélité**, sur papier, fiches ou tableau blanc, qui cartographie les interactions de haut niveau. Le prototype se construit itérativement pendant que les participants brainstorment ce qu'un utilisateur voudrait faire aux différents points du parcours.
+The mechanics are those of a **low-fidelity prototype**, on paper, cards or whiteboard, mapping high-level interactions. The prototype is built iteratively while participants brainstorm what a user would want to do at the different points of the journey.
 
-La distinction avec le prototypage classique est explicite : « The idea is not to identify actual screens and fields, as in traditional prototyping or Joint Application Design (JAD) sessions. Rather, the conceptual workflows are identified. » (p. 49)
+The distinction from classic prototyping is explicit: "The idea is not to identify actual screens and fields, as in traditional prototyping or Joint Application Design (JAD) sessions. Rather, the conceptual workflows are identified." (p. 49)
 
-Concrètement (p. 49-50) :
+Concretely (p. 49-50):
 
-- chaque boîte = un composant, titre souligné, courte liste de ce qu'il fait ou contient ;
-- les flèches = liens entre composants ;
-- pour un site web, un composant est une nouvelle page **ou** une zone de la page courante — la distinction n'a pas à être tranchée maintenant ;
-- on part d'une boîte vide annoncée comme écran principal, et on demande ce que le rôle ou la persona peut faire à partir de là ;
-- pour chaque action : une flèche, une nouvelle boîte, un titre, et **une story écrite**.
+- each box = a component, underlined title, short list of what it does or contains;
+- arrows = links between components;
+- for a website, a component is a new page **or** a zone of the current page — the distinction does not have to be settled now;
+- you start from an empty box announced as the main screen, and ask what the role or persona can do from there;
+- for each action: an arrow, a new box, a title, and **a written story**.
 
-Les stories produites par la figure 4.1 (p. 50) sont données en exemple : poster son CV, publier des offres, consulter les CV reçus, chercher un emploi, voir les résultats correspondants, voir le détail d'une offre. Aucune n'exige de savoir comment les écrans seront dessinés.
+The stories produced by figure 4.1 (p. 50) are given as examples: post a resume, publish listings, view received resumes, search for a job, see matching results, see a listing's details. None requires knowing how the screens will be drawn.
 
-Deux conseils de conduite :
+Two facilitation tips:
 
-- **parcours en profondeur d'abord** : détailler le premier composant, passer à un composant connecté, continuer, plutôt que de décrire toutes les branches du premier nœud. Le parcours en largeur « can be somewhat disorienting » (p. 51) ;
-- **jeter le prototype** : encadré « Throw It Away » (p. 51). Le garder quelques jours si l'atelier semble inachevé, puis s'en débarrasser — ce n'est pas un artefact durable, et le conserver crée de la confusion.
+- **depth-first traversal**: detail the first component, move to a connected component, continue, rather than describing all branches of the first node. Breadth-first traversal "can be somewhat disorienting" (p. 51);
+- **throw the prototype away**: sidebar "Throw It Away" (p. 51). Keep it a few days if the workshop seems unfinished, then get rid of it — it is not a durable artifact, and keeping it creates confusion.
 
-Questions à poser en parcourant le prototype (p. 51) :
+Questions to ask while traversing the prototype (p. 51):
 
-- que voudra faire l'utilisateur ensuite ?
-- quelles erreurs peut-il commettre ici ?
-- qu'est-ce qui pourrait le confondre à ce point ?
-- de quelle information supplémentaire pourrait-il avoir besoin ?
+- what will the user want to do next?
+- what errors can they make here?
+- what could confuse them to that point?
+- what additional information might they need?
 
-Et l'instruction de les poser **par rôle ou persona**, parce que les réponses changent selon le rôle considéré.
+And the instruction to ask them **per role or persona**, because answers change depending on the role considered.
 
-Trois pratiques d'animation complètent le dispositif :
+Three facilitation practices complete the setup:
 
-- **un parking lot** : les questions hors sujet (le système gère-t-il aussi les contractuels ?) sont notées visiblement et reprises plus tard, pas traitées sur place ;
-- **quantité avant qualité** : on écrit sur fiches même si le stockage final est électronique ; une mauvaise story peut inspirer une bonne story, et une story redondante se déchire ;
-- **surveiller les silencieux** : certains participants n'osent pas parler devant pairs ou supérieurs ; on leur parle à la pause, et le fait que les idées ne soient pas jugées les libère (p. 52).
+- **a parking lot**: off-topic questions (does the system also handle contractors?) are visibly noted and taken up later, not handled on the spot;
+- **quantity before quality**: you write on cards even if final storage is electronic; a bad story can inspire a good story, and a redundant story is torn up;
+- **watch the silent ones**: some participants do not dare speak in front of peers or superiors; talk to them at the break, and the fact that ideas are not judged frees them (p. 52).
 
-La limite finale est répétée : « This is not the time to design screens or solve problems. » (p. 52)
+The final limit is repeated: "This is not the time to design screens or solve problems." (p. 52)
 
-### Synthèse du chapitre 4
+### Chapter 4 synthesis
 
-Les points que Cohn retient lui-même (p. 52-53) :
+The points Cohn himself retains (p. 52-53):
 
-- l'idée d'éliciter et de capturer est fausse, et porte deux erreurs jumelles : les utilisateurs connaîtraient déjà les exigences, et celles-ci pourraient être enfermées dans une cage sans changer ;
-- le chalutage est une meilleure métaphore : tailles différentes, évolution dans le temps, compétence requise ;
-- il faut regarder jusqu'à la fin de la release visée et écrire ce qu'on voit facilement ;
-- quatre techniques, et un **panachage** plutôt qu'une dépendance à une seule ;
-- les meilleures réponses viennent de questions ouvertes et sans contexte : « Tell me about how you'd like to search for a job » plutôt que « Will you search for a job by title? ».
+- the idea of eliciting and capturing is false, and carries two twin errors: users would already know the requirements, and those could be put in a cage without changing;
+- trawling is a better metaphor: different sizes, evolution over time, required skill;
+- you must look up to the end of the target release and write what you can easily see;
+- four techniques, and a **mix** rather than dependence on a single one;
+- the best answers come from open questions without context: "Tell me about how you'd like to search for a job" rather than "Will you search for a job by title?".
 
-### Ce que chaque technique laisse échapper
+### What each technique lets slip
 
-| Technique | Apporte | Rate |
+| Technique | Brings | Misses |
 |---|---|---|
-| Entretien | le récit, la relance, les rôles différenciés | ce que l'utilisateur ne sait pas formuler ; ce qu'il n'a jamais pensé à dire ; sa proposition de solution peut être mauvaise |
-| Questionnaire | volume, priorisation, questions fermées sur l'existant | la relance, la bifurcation, la découverte ; latence d'une ou plusieurs itérations |
-| Observation | le besoin réel derrière la description ; les contournements | rare hors client interne ; ne dit pas ce qui manque au-delà de l'usage observé |
-| Atelier | volume rapide, workflow complet, effet de groupe | la profondeur ; la priorisation (volontairement absente) ; les silencieux si l'animation est mauvaise |
+| Interview | narrative, follow-up, differentiated roles | what the user does not know how to express; what they never thought to say; their proposed solution may be bad |
+| Questionnaire | volume, prioritization, closed questions on existing features | follow-up, branching, discovery; latency of one or more iterations |
+| Observation | the real need behind the description; workarounds | rare outside internal customers; does not say what is missing beyond observed use |
+| Workshop | fast volume, complete workflow, group effect | depth; prioritization (deliberately absent); the silent ones if facilitation is poor |
 
-Ce tableau n'est pas dans le livre sous cette forme : il agrège les réserves que Cohn exprime section par section.
+This table is not in the book in this form: it aggregates the reservations Cohn expresses section by section.
 
-### Responsabilités du chapitre 4
+### Chapter 4 responsibilities
 
-Pour les développeurs (p. 53) : comprendre et pratiquer **plusieurs** techniques, et savoir poser des questions ouvertes et sans contexte.
+For developers (p. 53): understand and practice **several** techniques, and know how to ask open questions without context.
 
-Pour le client (p. 53) : les mêmes deux points, plus
+For the customer (p. 53): the same two points, plus
 
-- écrire autant de stories que possible, le plus tôt possible ;
-- connaître ses options de communication avec les utilisateurs, en tant que représentant principal ;
-- organiser un ou plusieurs ateliers s'il veut de l'aide ;
-- veiller à ce que **tous les rôles soient représentés** pendant le chalutage.
+- write as many stories as possible, as early as possible;
+- know their communication options with users, as main representative;
+- organize one or more workshops if they want help;
+- ensure that **all roles are represented** during trawling.
 
-La boucle avec le chapitre 3 est ici refermée : les rôles identifiés deviennent le critère de complétude de la collecte.
+The loop with chapter 3 closes here: the identified roles become the completeness criterion for gathering.
 
-## Ce que le livre affirme sans le prouver
+## What the book asserts without proving
 
-- **« 99% of all software teams »** (p. 37) : chiffre rhétorique, aucune source, aucune mesure. De même « Most teams should, in fact, stop at this point » — un conseil, pas un résultat.
-- **La durée du brainstorming** : « Rarely does this need to last longer than fifteen minutes » (p. 33). Cohn parle d'expérience personnelle, sans protocole ni échantillon.
-- **L'efficacité supérieure de l'atelier** : « the most effective way to quickly trawl for stories » (p. 49) est une opinion d'auteur (« In my opinion »), pas une comparaison contrôlée avec les entretiens ou l'observation.
-- **Le panachage des techniques** : « The best results are achieved by using a combination of methods » (p. 53) est cohérent avec le reste du livre mais n'est étayé par aucune donnée.
-- **Les personas** : l'exigence d'une recherche marché suffisante est posée (p. 38), mais aucun critère de suffisance n'est donné, et aucun cas où un persona aurait changé l'issue d'un projet n'est présenté.
-- **Les extreme characters** : Cohn reconnaît lui-même l'incertitude — on ne sait pas si les stories produites doivent être retenues (p. 39). La technique est proposée sans validation.
-- **L'observation** : l'argument repose sur une conviction personnelle (« Every time… I have left flush with ideas ») et sur une anecdote unique, les infirmières d'un centre d'appels. Aucune mesure du gain.
-- **Les questionnaires** : l'affirmation qu'ils sont « usually inappropriate » comme technique principale (p. 47) découle d'un raisonnement sur l'absence de relance, pas d'une expérimentation.
-- **« A Little Is Enough »** : la question du titre n'est jamais tranchée par un critère. La réponse pratique — une release, trois à six mois, détail décroissant — est une convention de planification, pas une règle validée.
-- **Les utilisateurs sur site** : l'affirmation qu'il n'y a « no guarantee » d'avoir les bons utilisateurs (p. 39) est juste logiquement, mais aucune méthode n'est proposée pour mesurer cette couverture.
-- **La responsabilité du client** de garantir qu'« each story can be associated with at least one user role or persona » (p. 41) est posée comme règle ; le livre ne dit pas ce qu'on fait d'une story transverse (administrateur, batch, intégration) qui ne se rattache proprement à aucun rôle.
+- **"99% of all software teams"** (p. 37): rhetorical figure, no source, no measurement. Likewise "Most teams should, in fact, stop at this point" — advice, not a result.
+- **Brainstorming duration**: "Rarely does this need to last longer than fifteen minutes" (p. 33). Cohn speaks from personal experience, without protocol or sample.
+- **The workshop's superior effectiveness**: "the most effective way to quickly trawl for stories" (p. 49) is an author's opinion ("In my opinion"), not a controlled comparison with interviews or observation.
+- **Mixing techniques**: "The best results are achieved by using a combination of methods" (p. 53) is consistent with the rest of the book but supported by no data.
+- **Personas**: the requirement for sufficient market research is stated (p. 38), but no sufficiency criterion is given, and no case where a persona changed a project's outcome is presented.
+- **Extreme characters**: Cohn himself acknowledges the uncertainty — it is unknown whether the stories produced should be retained (p. 39). The technique is proposed without validation.
+- **Observation**: the argument rests on a personal conviction ("Every time… I have left flush with ideas") and a single anecdote, call-center nurses. No measurement of gain.
+- **Questionnaires**: the claim that they are "usually inappropriate" as a primary technique (p. 47) follows from reasoning about the absence of follow-up, not experimentation.
+- **"A Little Is Enough"**: the question in the title is never settled by a criterion. The practical answer — one release, three to six months, decreasing detail — is a planning convention, not a validated rule.
+- **Users on site**: the claim that there is "no guarantee" of having the right users (p. 39) is logically true, but no method is proposed to measure that coverage.
+- **The customer's responsibility** to guarantee that "each story can be associated with at least one user role or persona" (p. 41) is stated as a rule; the book does not say what to do with a cross-cutting story (administrator, batch, integration) that does not attach cleanly to any role.
 
-## Ce qu'un agent peut conclure, et ce qu'il ne peut pas
+## What an agent can conclude, and what it cannot
 
-**Ce qu'il peut faire, adossé au texte :**
+**What it can do, backed by the text:**
 
-1. **Détecter le biais de l'utilisateur unique** dans un backlog : si toutes les stories commencent par « l'utilisateur peut… », signaler la simplification et proposer une séance de rôles (p. 31-32).
-2. **Conduire les quatre étapes** : brainstorming sur fiches, organisation spatiale par recouvrement, consolidation avec suppression des rôles non décisifs, raffinement par attributs (p. 33-37). Les attributs standard sont utilisables comme grille.
-3. **Appliquer la règle « un rôle = une personne »** et refuser les rôles « entreprise » ou « service » (p. 34).
-4. **Formuler des questions ouvertes et sans contexte** : c'est la partie la plus directement opérationnelle, avec des critères vérifiables — pas de oui/non, pas de présupposé, place pour l'implicite (p. 46-47).
-5. **Choisir une technique selon ce qu'elle rate** : questionnaire pour prioriser l'existant, entretien pour découvrir, observation pour corriger une description, atelier pour produire en volume (p. 45-52).
-6. **Animer un atelier** avec prototype basse fidélité, parcours en profondeur, parking lot, quantité avant qualité, et prototype jeté (p. 49-52).
-7. **Distinguer le problème de sa solution proposée** : une demande d'utilisateur n'est pas un design, et le rôle de l'équipe est de remonter au besoin (p. 46, 48-49).
+1. **Detect single-user bias** in a backlog: if all stories start with "the user can…", flag the simplification and propose a role session (p. 31-32).
+2. **Facilitate the four steps**: card brainstorming, spatial organization by overlap, consolidation with removal of non-decisive roles, refinement by attributes (p. 33-37). Standard attributes can be used as a grid.
+3. **Apply the "one role = one person" rule** and refuse "company" or "department" roles (p. 34).
+4. **Formulate open questions without context**: this is the most directly operational part, with verifiable criteria — no yes/no, no presupposition, room for the implicit (p. 46-47).
+5. **Choose a technique according to what it misses**: questionnaire to prioritize the existing, interview to discover, observation to correct a description, workshop to produce in volume (p. 45-52).
+6. **Facilitate a workshop** with low-fidelity prototype, depth-first traversal, parking lot, quantity before quality, and discarded prototype (p. 49-52).
+7. **Distinguish the problem from its proposed solution**: a user request is not a design, and the team's role is to go back up to the need (p. 46, 48-49).
 
-**Ce qu'il ne peut pas faire, et doit dire :**
+**What it cannot do, and must say:**
 
-1. **Décider du bon nombre de rôles.** Le livre donne des critères de consolidation (recouvrement, importance pour le succès) mais aucun seuil. Un agent peut proposer une liste et expliciter ses fusions, pas affirmer qu'elle est complète.
-2. **Garantir l'exhaustivité.** C'est la thèse même du chapitre 4 : on ne capture pas tout. Toute affirmation « backlog complet » contredit la source.
-3. **Savoir si un persona est justifié.** Le critère est « un ou deux rôles primaires » et un bénéfice tangible attendu (p. 37-38) ; l'agent ne peut pas évaluer ce bénéfice à la place de l'équipe.
-4. **Remplacer l'accès aux vrais utilisateurs.** Entretiens, observation et ateliers supposent des participants réels. Un agent peut préparer les questions, structurer la séance, exploiter des comptes rendus — pas simuler la source. Inventer un verbatim d'utilisateur serait exactement la faute que le livre décrit.
-5. **Trancher « a little is enough ».** La profondeur « une release, trois à six mois » est une convention de planification ; l'agent peut l'appliquer comme valeur par défaut, pas la présenter comme un résultat.
-6. **Valider les extreme characters.** Technique explicitement incertaine (p. 39) : utilisable comme générateur d'hypothèses à faire trancher, jamais comme source de stories retenues.
-7. **Attribuer au livre une théorie des rôles UML ou des acteurs.** Le chapitre traite de rôles au sens de Constantine et Lockwood (p. 31, note 1) : agrégats d'attributs et d'interactions visées. Confondre ce « user role » avec un acteur UML ou avec un persona est une erreur de lecture — les trois notions ne sont pas équivalentes ici.
-8. **Se prévaloir d'une preuve empirique.** Aucune des affirmations méthodologiques du chapitre n'est étayée par une mesure. Un agent peut les présenter comme des pratiques recommandées par un auteur de 2004, pas comme des faits établis.
+1. **Decide the right number of roles.** The book gives consolidation criteria (overlap, importance to success) but no threshold. An agent can propose a list and make its merges explicit, not claim it is complete.
+2. **Guarantee exhaustiveness.** That is the very thesis of chapter 4: you do not capture everything. Any claim of "complete backlog" contradicts the source.
+3. **Know whether a persona is justified.** The criterion is "one or two primary roles" and an expected tangible benefit (p. 37-38); the agent cannot assess that benefit on the team's behalf.
+4. **Replace access to real users.** Interviews, observation and workshops require real participants. An agent can prepare questions, structure the session, exploit minutes — not simulate the source. Inventing a user verbatim would be exactly the fault the book describes.
+5. **Settle "a little is enough".** The depth "one release, three to six months" is a planning convention; the agent can apply it as a default, not present it as a result.
+6. **Validate extreme characters.** A technique explicitly uncertain (p. 39): usable as a generator of hypotheses to be settled, never as a source of retained stories.
+7. **Attribute a UML role or actor theory to the book.** The chapter deals with roles in Constantine and Lockwood's sense (p. 31, note 1): aggregates of attributes and intended interactions. Confusing this "user role" with a UML actor or with a persona is a misreading — the three notions are not equivalent here.
+8. **Claim empirical proof.** None of the chapter's methodological claims is supported by a measurement. An agent can present them as practices recommended by a 2004 author, not as established facts.

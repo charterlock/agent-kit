@@ -71,7 +71,7 @@ A subgraph is not always a call. The distinction is BPMN's: an **embedded subpro
 
 | The subgraph… | Form | Why |
 |---|---|---|
-| has its own life cycle, its own suspension, its own version | **call** (`uses: nom@version`) | it must be able to be resumed, cancelled and versioned separately |
+| has its own life cycle, its own suspension, its own version | **call** (`uses: name@version`) | it must be able to be resumed, cancelled and versioned separately |
 | is a simple control abbreviation, with no state of its own | embed, or no node | the call would add an interface without evidence |
 | is reused by several graphs | **versioned call** | one definition, an explicit contract |
 | has no executable gate of its own | refuse | a call that proves nothing is a disguised prompt |
@@ -92,14 +92,14 @@ node s3
 
 What the graph verifies:
 
-1. `uses` has the form `nom@version`; the registry `docs/agent-kit/graphs/` resolves the version.
+1. `uses` has the form `name@version`; the registry `docs/agent-kit/graphs/` resolves the version.
 2. `with` provides **all** the inputs declared by the subgraph, and nothing else.
 3. `out` binds the outputs; without a declared output, `out` is refused.
 4. The call node has **neither `check`, nor `gate`, nor `sees`**: the gate is the subgraph's. A gate on the call node is a second gate that can contradict the first.
 5. The subgraph has **exactly one `stop`**, at least one executable gate, and a `version`.
 6. `max-depth` bounds the depth; a call cycle is refused (v1).
 7. The host prefixes the child's suspensions (`s3.test-design`), maps the child's failure onto `fail`, and keeps the child's history as evidence.
-8. `foreach: <revue>` reserves for the call node the loop over the findings of a `review: code` node: one call per finding, `max` a strictly positive integer, `${finding.<champ>}` and `${finding.location}` known in `with`; an unknown placeholder is refused.
+8. `foreach: <review>` reserves for the call node the loop over the findings of a `review: code` node: one call per finding, `max` a strictly positive integer, `${finding.<field>}` and `${finding.location}` known in `with`; an unknown placeholder is refused.
 
 ### What the graph does not prove
 
@@ -118,7 +118,7 @@ The call does not make the subgraph more honest. If the subgraph's `red` gate is
 | "Add a 'remediate the findings' node" | Refuse: a behavior remediation enters through red (`tdd-worker` in an autonomous graph, `tdd-pair` in pairing); a structure remediation through `refactoring` under a test net. |
 | "Write all the tests first, then implement" | Refuse: that is batch test-first, not TDD. Call `tdd-microcycle@1` one scenario or finding per call. |
 | "Copy the micro-cycle into every node" | Refuse: it is a versioned subgraph, called by `uses: tdd-microcycle@1`. |
-| "Call a subgraph without a version" | Refuse: `uses` requires `nom@version`; otherwise the parent changes under its feet. |
+| "Call a subgraph without a version" | Refuse: `uses` requires `name@version`; otherwise the parent changes under its feet. |
 | "Put a gate on the call node" | Refuse: the gate is the subgraph's; two gates can contradict each other. |
 | "Make a recursive subgraph" | Refuse in v1: call cycles are refused; recursion would require a bound and a termination proof. |
 
@@ -137,6 +137,6 @@ The call does not make the subgraph more honest. If the subgraph's `red` gate is
 1. **The goal** — one sentence, and who gave it.
 2. **The graph** — complete ```` ```graph ```` block, conforming to the hard rules above.
 3. **The gates** — one line per node: verification, decision-maker. For a call node, the verification is the subgraph's.
-4. **Composition** — the subgraphs called (`nom@version`), the inputs provided, the outputs bound; "none" if the graph is flat.
+4. **Composition** — the subgraphs called (`name@version`), the inputs provided, the outputs bound; "none" if the graph is flat.
 5. **Open** — the suspensions, with question and `owner`; "none" if everything is settled.
 6. **Not covered** — what the graph does not prove, in a short list.

@@ -69,7 +69,7 @@ files: <list of files touched>
 question: <if blocked — one question, one decision-maker>
 ```
 
-A `fait` without `rouge` is not a `fait`: it is an applied remediation. The caller must be able to replay the command.
+A `done` without `red` is not a `done`: it is an applied remediation. The caller must be able to replay the command.
 
 ## Explicit refusals
 

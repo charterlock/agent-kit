@@ -1,133 +1,133 @@
-# Impact Mapping — carte de lecture
+# Impact Mapping — reading map
 
-Référence de travail pour les agents qui doivent **relier un objectif business à des livrables** : pourquoi on construit, qui doit changer de comportement, comment on le saura, et quand arrêter. Le livre est court (133 pages imprimées) et volontairement opérationnel : c'est un manuel de facilitation, pas une théorie de la décision.
+Working reference for agents that must **connect a business goal to deliverables**: why we are building, who must change their behavior, how we will know, and when to stop. The book is short (133 printed pages) and deliberately operational: it is a facilitation manual, not a theory of decision-making.
 
-**Source** : Gojko Adzic, *Impact Mapping: Making a big impact with software products and projects*, Provoking Thoughts, publié le 1<sup>er</sup> octobre 2012 (ISBN 978-0-9556836-4-0). Version Leanpub du 4 décembre 2014. PDF de **140 pages**, texte extractible sans figures.
+**Source**: Gojko Adzic, *Impact Mapping: Making a big impact with software products and projects*, Provoking Thoughts, published on 1<sup>st</sup> October 2012 (ISBN 978-0-9556836-4-0). Leanpub version of 4 December 2014. **140-page** PDF, text extractable without figures.
 
-**Pagination** : la page imprimée 1 est la page PDF 8. Correspondance **page imprimée = page PDF − 7**. Toutes les références (`p. 29`) renvoient à la page imprimée, jamais à la page PDF. Le livre compte 133 pages imprimées ; les pages 34 et 91 ne portent pas de texte courant (planche de figure ou page blanche).
+**Pagination**: printed page 1 is PDF page 8. Mapping **printed page = PDF page − 7**. All references (`p. 29`) point to the printed page, never to the PDF page. The book has 133 printed pages; pages 34 and 91 carry no running text (figure plate or blank page).
 
-**Nature du texte** : les cartes d'impact sont des **mind-maps dessinées**. L'extraction du PDF perd les figures : les branches ne sont connues que par les exemples décrits dans le texte. Ce digest ne reconstitue donc aucune carte image par image ; il rapporte la structure que le texte énonce et signale les exemples dont seuls les nœuds sont cités.
+**Nature of the text**: impact maps are **hand-drawn mind maps**. PDF extraction loses the figures: branches are known only through the examples described in the text. This digest therefore does not reconstruct any map image by image; it reports the structure stated by the text and flags the examples for which only the nodes are cited.
 
-**Public visé** (p. 6-7) : les responsables seniors qui construisent des produits ou livrent des projets, côté métier comme côté livraison — sponsors, product ownership, pilotage de projet ou de portefeuille, architecture, analyse métier, qualité. Adzic écrit depuis l'expérience de la livraison itérative et prévient que les idées profitent surtout à un contexte similaire.
+**Intended audience** (p. 6-7): senior leaders who build products or deliver projects, on both the business and delivery sides — sponsors, product ownership, project or portfolio management, architecture, business analysis, quality. Adzic writes from the experience of iterative delivery and warns that the ideas benefit mostly a similar context.
 
-**Ce que le livre est, et n'est pas** : Adzic relie quatre héritages — l'*effect mapping* d'InUse (Balic et Domingues/Ottersten), les cartes d'impact de Brinkerhoff, la *feature injection* de Chris Matts et la mesurabilité de Tom Gilb — et le dit explicitement (p. 8-10). Il a renommé sa méthode « impact maps » pour ne plus la confondre avec l'*effect mapping* d'InUse (p. 9-10). Le livre ne prétend pas inventer la méthode ; il prétend l'assembler pour la livraison logicielle.
+**What the book is, and is not**: Adzic connects four heritages — InUse's *effect mapping* (Balic and Domingues/Ottersten), Brinkerhoff's impact maps, Chris Matts's *feature injection* and Tom Gilb's measurability — and says so explicitly (p. 8-10). He renamed his method "impact maps" so it would no longer be confused with InUse's *effect mapping* (p. 9-10). The book does not claim to invent the method; it claims to assemble it for software delivery.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Sections | Contenu | Pages |
+| File | Sections | Content | Pages |
 |---|---|---|---|
-| `01-la-carte-et-ses-quatre-questions.md` | Why should you care?, What is an impact map?, Why?, Who?, How?, What?, exemples | La structure à quatre niveaux, les critères de chaque niveau, deux cartes complètes | 13-34 |
-| `02-objectifs-et-mesures.md` | Delivering business goals, Setting measurable objectives, Adaptive planning | Objectif SMART, métriques actionnables, deux niveaux de mesure, plan adaptatif | 47-58 |
-| `03-roles-et-problemes.md` | The role of impact maps, Three key roles, Impact maps solve common problems | Planification stratégique, définition de la qualité, gestion de roadmap ; cinq maux qu'une carte dissout | 35-46 |
-| `04-livraison-iterative.md` | Iterative delivery, User stories, Design thinking, Effective meetings, Switch from cost to investment | Ce que la carte change dans un flux itératif, dans le backlog, dans l'atelier et dans la négociation budgétaire | 59-76 |
-| `05-construire-la-carte.md` | Creating an impact map, préparation 1-3, mapping 1-4, measurements, Rinse and repeat | Le déroulé complet en deux séances et sept étapes, la place des mesures, la boucle de révision | 77-108 |
-| `06-erreurs-typiques.md` | Typical organisational, facilitation, mapping mistakes | Huit figures d'erreur nommées, avec le symptôme et le correctif | 109-123 |
-| `07-limites-et-place.md` | Where next?, bibliographie, hors texte | Ce que le livre ne donne pas, les collisions avec les autres skills, la provenance | 124-133 |
+| `01-the-map-and-its-four-questions.md` | Why should you care?, What is an impact map?, Why?, Who?, How?, What?, examples | The four-level structure, the criteria for each level, two complete maps | 13-34 |
+| `02-goals-and-measures.md` | Delivering business goals, Setting measurable objectives, Adaptive planning | SMART goal, actionable metrics, two levels of measurement, adaptive plan | 47-58 |
+| `03-roles-and-problems.md` | The role of impact maps, Three key roles, Impact maps solve common problems | Strategic planning, quality definition, roadmap management; five ailments that a map dissolves | 35-46 |
+| `04-iterative-delivery.md` | Iterative delivery, User stories, Design thinking, Effective meetings, Switch from cost to investment | What the map changes in an iterative flow, in the backlog, in workshops and in budget negotiation | 59-76 |
+| `05-building-the-map.md` | Creating an impact map, preparation 1-3, mapping 1-4, measurements, Rinse and repeat | The full sequence in two sessions and seven steps, where measurements fit, the revision loop | 77-108 |
+| `06-typical-mistakes.md` | Typical organisational, facilitation, mapping mistakes | Eight named mistake figures, with symptom and fix | 109-123 |
+| `07-limits-and-place.md` | Where next?, bibliography, outside the text | What the book does not give, collisions with the other skills, provenance | 124-133 |
 
-## Les niveaux de la carte
+## The levels of the map
 
-| Niveau | Question | Ce qu'on y écrit | Critère de réussite | Page |
+| Level | Question | What is written there | Success criterion | Page |
 |---|---|---|---|---|
-| Centre | **Why?** | l'objectif business du jalon | SMART, orienté problème, relié à l'argent | 18-20 |
-| 1 | **Who?** | les acteurs qui peuvent produire, bloquer ou subir l'effet | un rôle précis, jamais « les utilisateurs » | 21-23 |
-| 2 | **How?** | les changements de comportement attendus | un changement par rapport à aujourd'hui, pas une fonctionnalité | 24-26 |
-| 3 | **What?** | les livrables, fonctionnalités et activités organisationnelles | des options de haut niveau, jamais une liste complète | 27-29 |
+| Center | **Why?** | the business goal of the milestone | SMART, problem-oriented, tied to money | 18-20 |
+| 1 | **Who?** | the actors who can produce, block or suffer the effect | a precise role, never "users" | 21-23 |
+| 2 | **How?** | the expected behavior changes | a change relative to today, not a feature | 24-26 |
+| 3 | **What?** | deliverables, features and organizational activities | high-level options, never a complete list | 27-29 |
 
-Les niveaux 4 et suivants existent : un livrable de haut niveau se décompose plus tard en user stories, *spine stories*, cas d'usage de base ou d'extension (p. 28). Le livre ne les décrit pas ; il les renvoie aux méthodes citées.
+Levels 4 and beyond exist: a high-level deliverable is later broken down into user stories, *spine stories*, base or extension use cases (p. 28). The book does not describe them; it refers to the cited methods.
 
-## Les sept étapes
+## The seven steps
 
-| Étape | Nom | Ce qu'elle produit | Page |
+| Step | Name | What it produces | Page |
 |---|---|---|---|
-| Préparation 1 | Discover real goals | un ou plusieurs objectifs candidats, formulés comme des problèmes | 80-82 |
-| Préparation 2 | Define good measurements | les cinq points de mesure de chaque objectif | 83-85 |
-| Préparation 3 | Plan your first milestone | un objectif unique pour le jalon, avec ses seuils | 86-88 |
-| Mapping 1 | Draw the map skeleton | quelques livrables connus, reliés à des acteurs et des impacts | 89-91 |
-| Mapping 2 | Find alternatives | un maximum d'acteurs, d'impacts et de chemins, sans critique | 92-94 |
-| Mapping 3 | Identify key priorities | les premiers impacts à soutenir, choisis au niveau 2 | 95-96 |
-| Mapping 4 | Earn or learn | les livrables du niveau 3, justifiés ou budgétés pour apprendre | 97-99 |
+| Preparation 1 | Discover real goals | one or more candidate goals, phrased as problems | 80-82 |
+| Preparation 2 | Define good measurements | the five measurement points for each goal | 83-85 |
+| Preparation 3 | Plan your first milestone | a single goal for the milestone, with its thresholds | 86-88 |
+| Mapping 1 | Draw the map skeleton | a few known deliverables, connected to actors and impacts | 89-91 |
+| Mapping 2 | Find alternatives | as many actors, impacts and paths as possible, without criticism | 92-94 |
+| Mapping 3 | Identify key priorities | the first impacts to support, chosen at level 2 | 95-96 |
+| Mapping 4 | Earn or learn | level-3 deliverables, justified or budgeted for learning | 97-99 |
 
-Puis deux activités de suivi : **placer les mesures dans la carte** (quatre techniques, p. 100-104) et **répéter** — mesurer, réviser les hypothèses, arrêter quand l'objectif est atteint (p. 105-108).
+Then two follow-up activities: **placing measurements in the map** (four techniques, p. 100-104) and **repeating** — measure, revise assumptions, stop when the goal is reached (p. 105-108).
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier | Page |
+| Concrete question | File | Page |
 |---|---|---|
-| « Pourquoi une carte plutôt qu'un backlog ? » | `01-la-carte-et-ses-quatre-questions.md` | 13-15 |
-| « Quelles sont les quatre questions ? » | `01-la-carte-et-ses-quatre-questions.md` | 16-17 |
-| « Comment écrire l'objectif au centre ? » | `01-la-carte-et-ses-quatre-questions.md` | 18-20 |
-| « Qui met-on au niveau 1 ? » | `01-la-carte-et-ses-quatre-questions.md` | 21-23 |
-| « Comment reconnaître un impact ? » | `01-la-carte-et-ses-quatre-questions.md` | 24-26 |
-| « Quelle différence entre impact et livrable ? » | `01-la-carte-et-ses-quatre-questions.md` | 27-29 |
-| « À quoi ressemble une carte complète ? » | `01-la-carte-et-ses-quatre-questions.md` | 30-33 |
-| « Un objectif, c'est quoi au juste ? » | `02-objectifs-et-mesures.md` | 47-50 |
-| « Comment rendre un objectif mesurable ? » | `02-objectifs-et-mesures.md` | 51-53 |
-| « Quelles métriques éviter ? » | `02-objectifs-et-mesures.md` | 52-54 |
-| « Comment réagir quand le marché change ? » | `02-objectifs-et-mesures.md` | 55-58 |
-| « À quoi sert la carte dans une organisation ? » | `03-roles-et-problemes.md` | 35-41 |
-| « La carte peut-elle définir la qualité ? » | `03-roles-et-problemes.md` | 39-40 |
-| « Comment tuer le scope creep ? » | `03-roles-et-problemes.md` | 42-46 |
-| « La carte remplace-t-elle les user stories ? » | `04-livraison-iterative.md` | 63-66 |
-| « Que dire à un sponsor qui demande un devis ? » | `04-livraison-iterative.md` | 74-76 |
-| « Comment préparer la séance ? » | `05-construire-la-carte.md` | 77-88 |
-| « Comment dessiner l'ossature ? » | `05-construire-la-carte.md` | 89-91 |
-| « Comment éviter de critiquer trop tôt ? » | `05-construire-la-carte.md` | 92-94 |
-| « Comment choisir par où commencer ? » | `05-construire-la-carte.md` | 95-96 |
-| « Quand un livrable est-il justifié ? » | `05-construire-la-carte.md` | 97-99 |
-| « Où mettre les chiffres sur la carte ? » | `05-construire-la-carte.md` | 100-104 |
-| « Quand arrête-t-on un jalon ? » | `05-construire-la-carte.md` | 105-108 |
-| « Combien de personnes dans la salle ? » | `06-erreurs-typiques.md` | 109-112 |
-| « Qui sont The Jumper, The Astronaut, The Octopus ? » | `06-erreurs-typiques.md` | 118-123 |
-| « Que ne donne pas ce livre ? » | `07-limites-et-place.md` | 124-133 |
+| "Why a map rather than a backlog?" | `01-the-map-and-its-four-questions.md` | 13-15 |
+| "What are the four questions?" | `01-the-map-and-its-four-questions.md` | 16-17 |
+| "How do I write the goal at the center?" | `01-the-map-and-its-four-questions.md` | 18-20 |
+| "Who do we put at level 1?" | `01-the-map-and-its-four-questions.md` | 21-23 |
+| "How do I recognize an impact?" | `01-the-map-and-its-four-questions.md` | 24-26 |
+| "What is the difference between impact and deliverable?" | `01-the-map-and-its-four-questions.md` | 27-29 |
+| "What does a complete map look like?" | `01-the-map-and-its-four-questions.md` | 30-33 |
+| "What exactly is a goal?" | `02-goals-and-measures.md` | 47-50 |
+| "How do I make a goal measurable?" | `02-goals-and-measures.md` | 51-53 |
+| "Which metrics should I avoid?" | `02-goals-and-measures.md` | 52-54 |
+| "How do I react when the market changes?" | `02-goals-and-measures.md` | 55-58 |
+| "What is the map used for in an organization?" | `03-roles-and-problems.md` | 35-41 |
+| "Can the map define quality?" | `03-roles-and-problems.md` | 39-40 |
+| "How do I kill scope creep?" | `03-roles-and-problems.md` | 42-46 |
+| "Does the map replace user stories?" | `04-iterative-delivery.md` | 63-66 |
+| "What do I say to a sponsor asking for a quote?" | `04-iterative-delivery.md` | 74-76 |
+| "How do I prepare the session?" | `05-building-the-map.md` | 77-88 |
+| "How do I draw the skeleton?" | `05-building-the-map.md` | 89-91 |
+| "How do I avoid criticizing too early?" | `05-building-the-map.md` | 92-94 |
+| "How do I choose where to start?" | `05-building-the-map.md` | 95-96 |
+| "When is a deliverable justified?" | `05-building-the-map.md` | 97-99 |
+| "Where do I put the numbers on the map?" | `05-building-the-map.md` | 100-104 |
+| "When do we stop a milestone?" | `05-building-the-map.md` | 105-108 |
+| "How many people in the room?" | `06-typical-mistakes.md` | 109-112 |
+| "Who are The Jumper, The Astronaut, The Octopus?" | `06-typical-mistakes.md` | 118-123 |
+| "What does this book not give?" | `07-limits-and-place.md` | 124-133 |
 
-## Quatre parcours de lecture
+## Four reading paths
 
-**Agent qui doit transformer une liste de fonctionnalités en plan** — `01-la-carte-et-ses-quatre-questions.md` pour la structure, puis `05-construire-la-carte.md` pour les sept étapes. C'est le parcours du livre : la carte d'abord, la facilitation ensuite.
+**Agent that must turn a list of features into a plan** — `01-the-map-and-its-four-questions.md` for the structure, then `05-building-the-map.md` for the seven steps. This is the book's path: the map first, facilitation next.
 
-**Agent qui doit écrire ou réparer un objectif** — `02-objectifs-et-mesures.md` : SMART, les cinq points de mesure, les métriques de vanité, les deux niveaux de mesure.
+**Agent that must write or repair a goal** — `02-goals-and-measures.md`: SMART, the five measurement points, vanity metrics, the two levels of measurement.
 
-**Agent qui doit animer une séance** — `05-construire-la-carte.md` (déroulé) puis `06-erreurs-typiques.md` (diagnostic). Le livre est explicite : sans décideurs et sans experts techniques dans la salle, l'exercice est inutile (p. 110-111).
+**Agent that must facilitate a session** — `05-building-the-map.md` (sequence) then `06-typical-mistakes.md` (diagnosis). The book is explicit: without decision-makers and technical experts in the room, the exercise is useless (p. 110-111).
 
-**Agent qui doit situer la carte parmi les autres pratiques** — `03-roles-et-problemes.md` et `04-livraison-iterative.md`. La carte ne remplace ni les user stories, ni les tests, ni le backlog : elle les met en contexte.
+**Agent that must place the map among the other practices** — `03-roles-and-problems.md` and `04-iterative-delivery.md`. The map replaces neither user stories, nor tests, nor the backlog: it puts them in context.
 
-## Ce que le livre répète
+## What the book repeats
 
-1. **Une carte est une chaîne d'hypothèses, pas un plan de livraison.** Chaque trait relie une cause à un effet supposé : livrable → impact, impact → objectif (p. 40, 105-106). Un livrable qui ne soutient aucun impact est un échec, même s'il fonctionne (p. 39).
-2. **Le niveau 3 est le moins important.** Adzic le dit deux fois : ne pas le compléter d'avance, le traiter comme des options (p. 28-29). La valeur de l'exercice est dans les niveaux 1 et 2.
-3. **Un objectif par jalon.** Cinq jalons consécutifs à un objectif chacun valent mieux qu'un jalon qui en satisfait cinq partiellement (p. 86). Plusieurs objectifs à la fois tuent la focalisation (p. 123).
-4. **Les acteurs sont précis ou n'existent pas.** « Les utilisateurs » est un refus explicite ; on descend jusqu'à l'individu, la persona, le rôle ou le groupe (p. 22-23).
-5. **Le comportement se lit comme un changement.** « Vendre des billets » décrit le présent ; « vendre des billets cinq fois plus vite » est un impact (p. 25).
-6. **Les impacts négatifs sont obligatoires.** « Who can obstruct us? » est une des quatre questions de divergence (p. 92) ; une carte sans branche bloquante est une erreur nommée, *The Optimist* (p. 121).
-7. **La carte se mesure et se révise.** Les connexions sont des hypothèses ; on livre quelques éléments, on mesure, on continue ou on change de branche (p. 105-107).
-8. **À objectif atteint, on s'arrête.** Même si le budget n'est pas dépensé — c'est même mieux (p. 107).
+1. **A map is a chain of assumptions, not a delivery plan.** Each line connects a cause to a supposed effect: deliverable → impact, impact → goal (p. 40, 105-106). A deliverable that supports no impact is a failure, even if it works (p. 39).
+2. **Level 3 is the least important.** Adzic says it twice: do not complete it in advance, treat it as options (p. 28-29). The value of the exercise is in levels 1 and 2.
+3. **One goal per milestone.** Five consecutive milestones with one goal each are better than one milestone that partially satisfies five (p. 86). Several goals at once kill focus (p. 123).
+4. **Actors are precise or they do not exist.** "Users" is an explicit refusal; you go down to the individual, the persona, the role or the group (p. 22-23).
+5. **Behavior reads as a change.** "Sell tickets" describes the present; "sell tickets five times faster" is an impact (p. 25).
+6. **Negative impacts are mandatory.** "Who can obstruct us?" is one of the four divergence questions (p. 92); a map without a blocking branch is a named mistake, *The Optimist* (p. 121).
+7. **The map is measured and revised.** Connections are assumptions; you deliver a few items, measure, continue or change branch (p. 105-107).
+8. **Once the goal is reached, stop.** Even if the budget has not been spent — in fact, that is even better (p. 107).
 
-## Ce que le livre ne donne pas
+## What the book does not give
 
-- **Aucune technique d'estimation.** Ni coût, ni durée, ni vélocité. Adzic propose au contraire de remplacer la question du coût par celle de la valeur et de l'investissement (p. 74-76).
-- **Aucun format de story ni de découpe.** Le livre renvoie à Cohn et à Patton (p. 65, 98). Pour la découpe : `story-slicing` ; pour le format et la readiness : `user-stories`.
-- **Aucune méthode de test.** Le livre dit que le rôle des tests est de prouver qu'un livrable soutient un comportement (p. 39), sans décrire comment écrire ce test. Pour le test d'acceptation : `outside-in-tdd` ; pour l'expérience produit : `testing-assumptions`.
-- **Aucun modèle de mesure statistique.** Les seuils sont fixés par négociation (constraint et target, p. 84) ; le livre ne dit pas comment échantillonner ni quelle confiance accorder à un écart.
-- **Aucune formule de priorisation.** Kano et le *purpose alignment* sont cités comme options pour « plus de structure », sans être développés (p. 96).
-- **Aucun déroulé minute par minute.** Les seuls repères temporels sont les regroupements de groupes toutes les 20 minutes (p. 90, 92) et le budget d'apprentissage d'un jour à une semaine (p. 97).
-- **Rien pour les projets en maintenance.** Adzic exclut explicitement ce cas : l'impact mapping n'est pas applicable à un projet en mode maintenance (p. 38).
-- **Aucun modèle de changement organisationnel.** Les erreurs d'organisation sont listées (p. 109-112), pas traitées.
-- **Aucun cadre de mise à l'échelle au-delà de deux niveaux de cartes.** Pour une organisation plus large, le livre propose une carte de vision dont les livrables sont des jalons, chacun avec sa propre carte (p. 107-108).
+- **No estimation technique.** No cost, duration or velocity. On the contrary, Adzic proposes replacing the cost question with that of value and investment (p. 74-76).
+- **No story format or slicing.** The book refers to Cohn and Patton (p. 65, 98). For slicing: `story-slicing`; for format and readiness: `user-stories`.
+- **No testing method.** The book says the role of tests is to prove that a deliverable supports a behavior (p. 39), without describing how to write that test. For acceptance testing: `outside-in-tdd`; for product experimentation: `testing-assumptions`.
+- **No statistical measurement model.** Thresholds are set by negotiation (constraint and target, p. 84); the book does not say how to sample or how much confidence to place in a difference.
+- **No prioritization formula.** Kano and *purpose alignment* are cited as options for "more structure", without being developed (p. 96).
+- **No minute-by-minute agenda.** The only time markers are regrouping groups every 20 minutes (p. 90, 92) and a learning budget of one day to one week (p. 97).
+- **Nothing for maintenance projects.** Adzic explicitly excludes this case: impact mapping is not applicable to a project in maintenance mode (p. 38).
+- **No organizational change model.** Organizational mistakes are listed (p. 109-112), not addressed.
+- **No scaling framework beyond two levels of maps.** For a larger organization, the book proposes a vision map whose deliverables are milestones, each with its own map (p. 107-108).
 
-## Place dans le kit
+## Place in the kit
 
 | Question | Skill |
 |---|---|
-| Quel résultat poursuivre, et comment le mesurer ? | `framing-outcomes` |
-| Quel impact doit changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
-| Quelle hypothèse risque le plus, et quel est le plus petit test ? | `testing-assumptions` |
-| Cette story est-elle prête, et comment la découper ? | `user-stories` puis `story-slicing` |
-| Quel scénario complet, avec quelles branches ? | `use-cases` |
-| À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
-| Quel test d'acceptation prouve que le livrable soutient l'impact ? | `outside-in-tdd` |
-| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` puis `mapping-jobs` |
+| Which outcome to pursue, and how to measure it? | `framing-outcomes` |
+| Which impact must change, for which actor, through which deliverable? | `impact-mapping` |
+| Which assumption is riskiest, and what is the smallest test? | `testing-assumptions` |
+| Is this story ready, and how should it be sliced? | `user-stories` then `story-slicing` |
+| Which complete scenario, with which branches? | `use-cases` |
+| Who owns this decision, and which artifact makes it inspectable? | `scrum` |
+| Which acceptance test proves that the deliverable supports the impact? | `outside-in-tdd` |
+| What job is the customer trying to accomplish? | `defining-core-functional-jobs` then `mapping-jobs` |
 
-Le livre fournit le **chaînon manquant entre l'objectif et le backlog** : il ne décide ni quel objectif choisir (`framing-outcomes`), ni comment tester une hypothèse (`testing-assumptions`), ni comment découper un livrable en tranches (`story-slicing`). Il fournit la structure qui rend ces trois décisions possibles et comparables.
+The book provides the **missing link between the goal and the backlog**: it decides neither which goal to choose (`framing-outcomes`), nor how to test an assumption (`testing-assumptions`), nor how to slice a deliverable into increments (`story-slicing`). It provides the structure that makes those three decisions possible and comparable.
 
 ## Provenance
 
-PDF Leanpub du 4 décembre 2014, 140 pages, texte extractible, figures absentes de l'extraction. Le livre a été publié en 2012 chez Provoking Thoughts (ISBN 978-0-9556836-4-0, mention p. 132) et cette version électronique date de 2014. Aucun texte intégral n'est reproduit : les citations sont courtes, attribuées et paginées, dans un but de documentation interne. La source reste hors du dépôt.
+Leanpub PDF of 4 December 2014, 140 pages, extractable text, figures absent from the extraction. The book was published in 2012 by Provoking Thoughts (ISBN 978-0-9556836-4-0, mentioned p. 132) and this electronic version dates from 2014. No full text is reproduced: quotations are short, attributed and paginated, for internal documentation purposes. The source remains outside the repository.

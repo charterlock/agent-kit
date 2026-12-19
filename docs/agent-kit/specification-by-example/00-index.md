@@ -1,46 +1,46 @@
-# Specification by Example — carte de lecture
+# Specification by Example — reading map
 
-Référence de travail pour les agents qui **spécifient le comportement attendu avec des exemples exécutables, en collaboration** : dériver le scope des objectifs, trois amigos, Given-When-Then, spécification exécutable, living documentation.
+Working reference for agents that **specify expected behavior with executable examples, collaboratively**: deriving scope from goals, three amigos, Given-When-Then, executable specification, living documentation.
 
-**Source** : Gojko Adzic, *Specification by Example: How Successful Teams Deliver the Right Software*, Manning, 2011 (ISBN 978-1-617-29008-4). PDF de **295 pages** : **page imprimée = page du PDF − 23** (p. 1 = PDF 24) ; la matière liminaire est en chiffres romains (romain = PDF + 1).
+**Source**: Gojko Adzic, *Specification by Example: How Successful Teams Deliver the Right Software*, Manning, 2011 (ISBN 978-1-617-29008-4). PDF of **295 pages**: **printed page = PDF page − 23** (p. 1 = PDF 24); front matter uses Roman numerals (Roman = PDF + 1).
 
-**Tranche** : les chapitres **1 à 11** — le processus central (bénéfices, les sept patterns, living documentation, amorcer le changement, puis les sept patterns un à un). Les **études de cas** (ch. 12-17) et les *concluding thoughts* (ch. 18) sont exclus : ce sont des témoignages, pas des règles. Les chapitres exclus sont nommés plus bas.
+**Scope covered**: chapters **1 to 11** — the core process (benefits, the seven patterns, living documentation, starting the change, then the seven patterns one by one). The **case studies** (ch. 12-17) and the *concluding thoughts* (ch. 18) are excluded: they are testimonials, not rules. The excluded chapters are listed below.
 
-## Carte des fichiers
+## File map
 
-| Fichier | Contenu | Pages imprimées |
+| File | Content | Printed pages |
 |---|---|---|
-| `01-getting-started.md` | Bénéfices, les sept patterns en survol, living documentation, amorcer le changement | 3-62 |
-| `02-deriving-scope.md` | Dériver le scope des objectifs : pourquoi/who, valeur, outputs attendus, challenger la demande | 65-76 |
-| `03-specifying-collaboratively.md` | Spécifier en collaboration : workshops, trois amigos, modèles, préparation | 77-94 |
-| `04-illustrating-examples.md` | Illustrer par des exemples : précis, complets, réalistes, lisibles | 95-113 |
-| `05-refining-automating.md` | Raffiner la spécification (Given-When-Then, langage métier) et automatiser sans changer la spec | 114-161 |
-| `06-validating-evolving.md` | Valider fréquemment et faire évoluer la living documentation | 162-197 |
+| `01-getting-started.md` | Benefits, overview of the seven patterns, living documentation, starting the change | 3-62 |
+| `02-deriving-scope.md` | Deriving scope from goals: why/who, value, expected outputs, challenging the request | 65-76 |
+| `03-specifying-collaboratively.md` | Specifying collaboratively: workshops, three amigos, models, preparation | 77-94 |
+| `04-illustrating-examples.md` | Illustrating with examples: precise, complete, realistic, easy to understand | 95-113 |
+| `05-refining-automating.md` | Refining the specification (Given-When-Then, business language) and automating without changing the spec | 114-161 |
+| `06-validating-evolving.md` | Validating frequently and evolving living documentation | 162-197 |
 
-## Ce que le livre donne
+## What the book provides
 
-- La distinction fondatrice : **« construire le produit correctement » ≠ « construire le bon produit »** (p. 3). Specification by Example comble le second, en complément des pratiques techniques (TDD, CI) qui assurent le premier.
-- Les **sept patterns** du processus : dériver le scope des objectifs, spécifier en collaboration, illustrer par des exemples, raffiner, automatiser sans changer la spécification, valider fréquemment, faire évoluer la documentation (p. 19-24).
-- L'identité **« tests = spécifications ; spécifications = tests »** (p. 23) : une spécification écrite en exemples concrets devient un test d'acceptation exécutable, et inversement.
-- La **living documentation** comme artefact de premier ordre, aussi vital que le code (p. 30-35) — la réponse au « system archeology » (reverse-engineer la fonctionnalité depuis le code, p. 30).
-- La **taxonomie des expériences de spécification** et des « quand » : grands workshops, trois amigos, pair-writing, exemples précis/complets/réalistes, Given-When-Then, automatisation « sous la peau », langage évolutif.
+- The foundational distinction: **"building the product right" ≠ "building the right product"** (p. 3). Specification by Example fills the second gap, complementing the technical practices (TDD, CI) that ensure the first.
+- The **seven patterns** of the process: derive scope from goals, specify collaboratively, illustrate with examples, refine, automate without changing the specification, validate frequently, evolve documentation (p. 19-24).
+- The identity **"tests = specifications; specifications = tests"** (p. 23): a specification written as concrete examples becomes an executable acceptance test, and vice versa.
+- **Living documentation** as a first-class artifact, as vital as code (p. 30-35) — the answer to "system archeology" (reverse-engineering functionality from the code, p. 30).
+- The **taxonomy of specification experiences** and of "whens": large workshops, three amigos, pair-writing, precise/complete/realistic examples, Given-When-Then, automation "under the skin", evolving language.
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucun outillage figé.** Concordion, FitNesse et Cucumber sont cités comme exemples (p. 21-22) ; le livre renvoie à `specificationbyexample.com` et à l'annexe pour les outils. Un agent qui automatise doit nommer l'outil de son langage (Cucumber, SpecFlow, behave, Gherkin…).
-- **Pas de catalogue de patterns formalisé** : l'auteur assume de ne pas documenter « forces et changes » au sens d'Alexander, et renvoie les travaux futurs au groupe Agile Alliance (p. 17).
-- **Les techniques émergentes de dérivation de scope** — feature injection, effect mapping, user story mapping — ne sont que citées comme pistes (p. 76), pas décrites.
-- **Les études de cas ne sont pas des règles** : elles montrent que des équipes réelles en tirent profit, sans mécanique reproductible.
+- **No fixed tooling.** Concordion, FitNesse and Cucumber are cited as examples (p. 21-22); the book refers to `specificationbyexample.com` and to the appendix for tools. An agent that automates must name the tool for its language (Cucumber, SpecFlow, behave, Gherkin…).
+- **No formalized pattern catalogue**: the author acknowledges not documenting "forces and changes" in Alexander's sense, and refers future work to the Agile Alliance group (p. 17).
+- **Emerging scope-derivation techniques** — feature injection, effect mapping, user story mapping — are only mentioned as leads (p. 76), not described.
+- **Case studies are not rules**: they show that real teams benefit from it, without a reproducible mechanism.
 
-## Ce que le livre contredit ou nuance
+## What the book contradicts or nuances
 
-- **« Le client a toujours raison »** : faux. Les business users présentent des **solutions**, pas des problèmes ; accepter leur scope tel quel, c'est leur demander d'être architectes logiciels (p. 19, 66).
-- **La documentation n'a pas disparu en agile** : elle a changé de nature. Ce n'est pas « pas de documentation », c'est « de la documentation liée au code réel, exécutable » (Brissette, p. 33).
-- **Le test de régression n'est pas le principal bénéfice** : l'efficacité de détection de défauts de la régression n'est que de 23 % (Capers Jones, cité p. 29) ; le bénéfice durable est la documentation.
+- **"The customer is always right"**: false. Business users present **solutions**, not problems; accepting their scope as is amounts to asking them to be software architects (p. 19, 66).
+- **Documentation has not disappeared in agile**: it has changed in nature. It is not "no documentation", it is "documentation tied to the real, executable code" (Brissette, p. 33).
+- **Regression testing is not the main benefit**: the defect-detection effectiveness of regression testing is only 23% (Capers Jones, cited p. 29); the lasting benefit is documentation.
 
-## Chapitres exclus de la tranche
+## Chapters excluded from this scope
 
-| Chapitre | Pourquoi exclu |
+| Chapter | Why excluded |
 |---|---|
-| 12-17 | Études de cas (uSwitch, RainStor, Iowa Student Loan, Sabre, ePlan, Songkick) : témoignages, pas de règles reproductibles. |
-| 18 | *Concluding thoughts* : récapitulatif des leçons, déjà couvert par les chapitres 1-11. |
+| 12-17 | Case studies (uSwitch, RainStor, Iowa Student Loan, Sabre, ePlan, Songkick): testimonials, no reproducible rules. |
+| 18 | *Concluding thoughts*: recap of lessons, already covered by chapters 1-11. |

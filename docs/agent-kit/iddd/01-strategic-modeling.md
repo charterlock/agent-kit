@@ -1,498 +1,499 @@
-# Chapitres 1 à 3 — Modélisation stratégique (p. 1-112)
+# Chapters 1 to 3 — Strategic modeling (p. 1-112)
 
-Ces trois chapitres installent la partie **stratégique** du DDD : décider si le projet mérite l'investissement, nommer ce qui distingue le métier, découper le modèle en contextes linguistiquement étanches, puis cartographier les relations entre ces contextes. Le tactique n'arrive qu'après.
+These three chapters establish the **strategic** part of DDD: deciding whether the project deserves the investment, naming what distinguishes the business, splitting the model into linguistically watertight contexts, then mapping relationships between those contexts. The tactical part only comes afterward.
 
-Vernon ne remplace pas Evans : il outille. Il ajoute une grille de notation (tableau 1.1), un autodiagnostic de l'anémie (tableau 1.2), la distinction **problem space / solution space**, une convention de nommage (`Name-of-Model Context`), la carte de contexte comme objet de travail dessiné à la main, et le vocabulaire du **DDD-Lite**. Les patterns de relations, eux, sont « largement cités de [Evans] » (p. 92).
+Vernon does not replace Evans: he tools him. He adds a scoring grid (table 1.1), an anemia self-diagnostic (table 1.2), the **problem space / solution space** distinction, a naming convention (`Name-of-Model Context`), the context map as a hand-drawn working object, and the vocabulary of **DDD-Lite**. The relationship patterns are "largely quoted from [Evans]" (p. 92).
 
-Une thèse traverse les trois chapitres : **le langage est la frontière**. Un contexte se mesure à l'ambiguïté qu'il élimine, pas au nombre de composants qu'il contient.
-
----
-
-## 1. Le DDD est un investissement
-
-Un logiciel sans bug n'est pas pour autant un logiciel bien modélisé (p. 1). DDD vise le point où « notre design est exactement la façon dont le logiciel fonctionne » (p. 1).
-
-DDD fournit deux familles d'outils (p. 7) :
-
-| Famille | Question | Objet |
-|---|---|---|
-| **Stratégique** | Quels investissements ? Quels actifs réutiliser ? Qui impliquer ? | contextes, sous-domaines, carte |
-| **Tactique** | Comment construire un modèle élégant ? | ENTITIES, VALUE OBJECTS, AGGREGATES, EVENTS |
-
-Le stratégique n'est pas la phase noble et le tactique l'exécution : **le tactique coûte plus cher** que le stratégique (p. 34). D'où la nécessité d'un critère d'entrée.
-
-### Ce que DDD n'est pas
-
-Ni une affaire de technologie — « DDD n'est pas d'abord une affaire de technologie » (p. 2), ses principes centraux étant « la discussion, l'écoute, la compréhension, la découverte et la valeur métier » (p. 2-3) —, ni un processus cérémonieux (il penche vers le test-first, p. 37-38), ni un modèle du monde réel : quand l'utile et le réaliste divergent, « DDD choisit l'utile » (p. 9).
-
-### Le coût d'entrée, énoncé sans détour
-
-- La courbe d'apprentissage « peut être raide » (p. 2).
-- Il faut du temps pour découvrir le langage au lieu de coder en techno-babillage (p. 29).
-- Il faut l'engagement d'**au moins un vrai expert** : sans lui, « vous n'allez pas découvrir la connaissance profonde du domaine » (p. 29).
-- Il faut changer la façon de penser des développeurs : moins technique, plus métier (p. 30).
-- Un expert n'est pas un titre de poste : ce sont les gens qui connaissent le métier mieux que quiconque (p. 3).
-
-La décision est structurante, donc elle se prend tôt : « une fois une décision d'architecture majeure prise et plusieurs cas d'usage développés, nous y sommes généralement coincés » (p. 13).
-
-### La DDD Scorecard (tableau 1.1, p. 11-12)
-
-Une ligne s'applique au projet → on inscrit les points dans la colonne de droite. Total **7 ou plus** : « envisagez sérieusement DDD » (p. 10). Les six lignes s'additionnent et plafonnent à 15.
-
-| Si votre projet… | Points | Précision du livre |
-|---|---|---|
-| est purement centré données, qualifié pour du CRUD (chaque opération = une requête Créer/Lire/Modifier/Supprimer) | **0** | « ne gaspillez pas le temps et l'argent de votre entreprise avec DDD » (p. 11) |
-| exige 30 opérations métier ou moins | **1** | 25 à 30 **méthodes métier**, pas 25 à 30 interfaces de service (p. 11) |
-| compte 30 à 40 user stories ou flux de cas d'usage | **2** | « votre système entre peut-être en territoire DDD » (p. 11) |
-| ne sera pas complexe maintenant, mais **le deviendra** | **3** | au moindre indice de complexité modérée, « penchez vers DDD » (p. 11-12) |
-| verra ses fonctionnalités changer souvent sur plusieurs années | **4** | on ne peut pas prévoir que les changements seront simples (p. 12) |
-| porte sur un domaine que vous ne comprenez pas parce qu'il est nouveau | **5** | personne ne l'a fait avant : complexe, ou mérite un examen analytique (p. 12) |
-
-Trois avertissements sur l'usage du score :
-
-1. La frontière simple/complexe n'est pas évidente — « ce n'est pas parce qu'une application n'est pas du CRUD pur qu'elle mérite DDD » (p. 11).
-2. Les développeurs sous-estiment systématiquement la complexité et l'effort (p. 11).
-3. Le score oriente un jugement, il ne le remplace pas : les managers et l'équipe décident ensemble si le système « mérite le coût d'un investissement DDD » (p. 10).
-
-### Pourquoi cela vaut l'investissement
-
-Huit bénéfices sont listés (p. 26-29) : modèle utile du domaine, définition plus précise du métier, experts contribuant au design, meilleure expérience utilisateur, frontières propres, architecture d'entreprise mieux organisée, modélisation agile et continue, nouveaux outils stratégiques et tactiques.
-
-Deux sont opératoires :
-
-- **Zéro traduction** entre experts, développeurs et logiciel : « pas quelques traductions. Zéro » (p. 7).
-- **Le design est le code, le code est le design** (p. 7). Un dessin de tableau blanc « n'est pas le design, juste une façon de discuter des défis du modèle » (p. 20).
+A thesis runs through all three chapters: **language is the boundary**. A context is measured by the ambiguity it removes, not by the number of components it contains.
 
 ---
 
-## 2. L'ANEMIC DOMAIN MODEL
+## 1. DDD is an investment
 
-### Le diagnostic en deux questions (tableau 1.2, p. 13-14)
+Bug-free software is not thereby well-modeled software (p. 1). DDD targets the point where "our design is exactly the way the software works" (p. 1).
 
-| Question | Oui / Non |
+DDD provides two families of tools (p. 7):
+
+| Family | Question | Object |
+|---|---|---|
+| **Strategic** | Which investments? Which assets to reuse? Who to involve? | contexts, subdomains, map |
+| **Tactical** | How to build an elegant model? | ENTITIES, VALUE OBJECTS, AGGREGATES, EVENTS |
+
+The strategic is not the noble phase and the tactical the execution: **the tactical costs more** than the strategic (p. 34). Hence the need for an entry criterion.
+
+### What DDD is not
+
+Neither a technology matter — "DDD is not first a technology matter" (p. 2), its central principles being "discussion, listening, understanding, discovery, and business value" (p. 2-3) — nor a ceremonious process (it leans toward test-first, p. 37-38), nor a model of the real world: when the useful and the realistic diverge, "DDD chooses the useful" (p. 9).
+
+### The entry cost, stated plainly
+
+- The learning curve "can be steep" (p. 2).
+- It takes time to discover the language instead of coding in techno-babble (p. 29).
+- It takes the commitment of **at least one real expert**: without them, "you will not discover deep domain knowledge" (p. 29).
+- Developers' way of thinking must change: less technical, more business-oriented (p. 30).
+- An expert is not a job title: they are the people who know the business better than anyone (p. 3).
+
+The decision is structuring, so it is made early: "once a major architecture decision has been made and several use cases developed, we are usually stuck with it" (p. 13).
+
+### The DDD Scorecard (table 1.1, p. 11-12)
+
+A row applies to the project → write the points in the right-hand column. Total **7 or more**: "seriously consider DDD" (p. 10). The six rows add up and cap at 15.
+
+| If your project… | Points | Book's clarification |
+|---|---|---|
+| is purely data-centric, eligible for CRUD (each operation = one Create/Read/Update/Delete request) | **0** | "do not waste your company's time and money with DDD" (p. 11) |
+| requires 30 business operations or fewer | **1** | 25 to 30 **business methods**, not 25 to 30 service interfaces (p. 11) |
+| has 30 to 40 user stories or use-case flows | **2** | "your system may be entering DDD territory" (p. 11) |
+| will not be complex now, but **will become so** | **3** | at the slightest hint of moderate complexity, "lean toward DDD" (p. 11-12) |
+| will see its features change often over several years | **4** | one cannot predict that changes will be simple (p. 12) |
+| concerns a domain you do not understand because it is new | **5** | nobody has done it before: complex, or deserving analytical examination (p. 12) |
+
+Three warnings about using the score:
+
+1. The simple/complex boundary is not obvious — "it is not because an application is not pure CRUD that it deserves DDD" (p. 11).
+2. Developers systematically underestimate complexity and effort (p. 11).
+3. The score guides a judgment, it does not replace it: managers and the team decide together whether the system "deserves the cost of a DDD investment" (p. 10).
+
+### Why it is worth the investment
+
+Eight benefits are listed (p. 26-29): useful domain model, more precise definition of the business, experts contributing to the design, better user experience, clean boundaries, better-organized enterprise architecture, agile and continuous modeling, new strategic and tactical tools.
+
+Two are operational:
+
+- **Zero translation** between experts, developers, and software: "not a few translations. Zero" (p. 7).
+- **Design is code, code is design** (p. 7). A whiteboard drawing "is not the design, just a way to discuss model challenges" (p. 20).
+
+---
+
+## 2. The ANEMIC DOMAIN MODEL
+
+### The two-question diagnosis (table 1.2, p. 13-14)
+
+| Question | Yes / No |
 |---|---|
-| Le « domain model » n'a-t-il que des getters et setters publics, et peu ou pas de logique métier — des objets qui ne sont que des porteurs de valeurs d'attributs ? | |
-| Les composants qui l'utilisent concentrent-ils l'essentiel de la logique métier, et invoquent-ils massivement ces getters et setters ? (couche Service ou Application — jamais l'interface utilisateur) | |
+| Does the "domain model" have only public getters and setters, and little or no business logic — objects that are merely holders of attribute values? | |
+| Do the components that use it concentrate most of the business logic, and call these getters and setters heavily? (Service or Application layer — never the user interface) | |
 
-Lecture du résultat (p. 14) :
+Reading the result (p. 14):
 
-- **Non / Non** : le domaine se porte bien.
-- **Oui / Oui** : le « domain model » est « très, très malade. Il est anémique ».
-- **Oui / Non** ou **Non / Oui** : déni, ou « autre trouble neurologique causé par l'anémie ». On refait l'examen.
+- **No / No**: the domain is in good health.
+- **Yes / Yes**: the "domain model" is "very, very sick. It is anemic".
+- **Yes / No** or **No / Yes**: denial, or "another neurological disorder caused by anemia". Re-examine.
 
-La consigne est explicite : la réponse aux deux questions doit être un « oui » emphatique, ou un « non » emphatique. Pas de mixte.
+The instruction is explicit: the answer to both questions must be an emphatic "yes" or an emphatic "no". No mixed answers.
 
-### Pourquoi c'est grave
+### Why it is serious
 
-L'anémie fait payer « la majeure partie du coût élevé de développement d'un modèle de domaine » pour « peu ou aucun bénéfice » (p. 14). Le coût concret est le mapping objet-relationnel : beaucoup de temps à convertir des objets vers le stockage et retour.
+Anemia makes you pay "most of the high cost of developing a domain model" for "little or no benefit" (p. 14). The concrete cost is object-relational mapping: a lot of time converting objects to storage and back.
 
-Le verdict est plus dur que celui de Fowler : « ce que vous avez n'est pas un modèle de domaine du tout, mais juste un modèle de données projeté depuis un modèle relationnel » (p. 14). C'est un imposteur, « peut-être plus proche de la définition d'Active Record » ; l'équipe peut simplifier son architecture en admettant qu'elle utilise en fait une forme de Transaction Script (p. 14).
+The verdict is harsher than Fowler's: "what you have is not a domain model at all, but just a data model projected from a relational model" (p. 14). It is an impostor, "perhaps closer to the definition of Active Record"; the team can simplify its architecture by admitting it is actually using a form of Transaction Script (p. 14).
 
-### Les causes historiques
+### Historical causes
 
-Vernon refuse l'explication paresseuse (« mentalité procédurale ») et en donne trois, datées (p. 15) :
+Vernon rejects the lazy explanation ("procedural mindset") and gives three, dated (p. 15):
 
-1. **Le code d'exemple recopié.** Les exemples visent la démonstration d'une API « de la façon la plus simple possible », donc avec des getters et setters, puis sont copiés « sans une seconde pensée pour le design » (p. 14).
-2. **Visual Basic.** Les propriétés et feuilles de propriétés du designer de formulaires ont rendu la chose populaire : quelques contrôles, une feuille remplie, une application Windows en minutes (p. 15).
-3. **Le standard JavaBean, puis Hibernate.** JavaBean est spécifié pour les outils de programmation visuelle ; presque tous les frameworks et bibliothèques « ont sauté dans le train », y compris Hibernate. Or, au début, tout modèle persisté devait exposer des getters et setters publics pour chaque attribut : même un POJO riche en comportement devait livrer ses entrailles (p. 15).
+1. **Copied sample code.** Examples aim to demonstrate an API "in the simplest possible way", hence with getters and setters, then are copied "without a second thought for design" (p. 14).
+2. **Visual Basic.** Properties and property sheets in the form designer made it popular: a few controls, a full sheet, a Windows application in minutes (p. 15).
+3. **The JavaBean standard, then Hibernate.** JavaBean is specified for visual programming tools; almost all frameworks and libraries "jumped on the bandwagon", including Hibernate. Yet at first, any persisted model had to expose public getters and setters for each attribute: even a behavior-rich POJO had to expose its innards (p. 15).
 
-Nuance que Vernon tient à ajouter : cette critique de Hibernate est **historique**. Hibernate supporte depuis longtemps les accesseurs cachés et l'accès direct aux champs (p. 15). Le problème d'aujourd'hui n'est plus l'ORM, c'est le réflexe. Les frameworks web ont prolongé l'effet : d'où « l'anémie partout » (p. 16).
+Nuance Vernon insists on adding: this critique of Hibernate is **historical**. Hibernate has long supported hidden accessors and direct field access (p. 15). Today's problem is no longer the ORM, it is the reflex. Web frameworks extended the effect: hence "anemia everywhere" (p. 16).
 
-### L'exemple `saveCustomer()` et ses trois défauts
+### The `saveCustomer()` example and its three defects
 
-La méthode prend douze paramètres, lit le client, le crée s'il n'existe pas, puis appelle douze setters et sauvegarde (p. 16-17). Une seconde version ajoute un `if (param != null)` autour de chaque setter : chaque paramètre devient optionnel (p. 18).
+The method takes twelve parameters, reads the customer, creates it if it does not exist, then calls twelve setters and saves (p. 16-17). A second version adds an `if (param != null)` around each setter: every parameter becomes optional (p. 18).
 
-Ce que le code ne dit pas : « nous n'avons aucune idée, pas exactement, des situations métier dans lesquelles cette méthode `saveCustomer()` est utilisée » (p. 17). L'intention d'origine et les motivations des modifications ont disparu « quelques semaines ou quelques mois » après la création (p. 17).
+What the code does not say: "we have no idea, not exactly, of the business situations in which this `saveCustomer()` method is used" (p. 17). The original intent and the motivations for changes have disappeared "a few weeks or a few months" after creation (p. 17).
 
-La version à base de `null` peut servir « au moins une douzaine de situations métier » (p. 18-19). Elle « pourrait fonctionner incorrectement de plus de façons qu'elle ne peut fonctionner correctement » (p. 19). Il faut lire la base pour connaître les contraintes — et découvrir qu'elles manquent ou sont incomplètes (p. 19).
+The `null`-based version can serve "at least a dozen business situations" (p. 18-19). It "could fail in more ways than it can work correctly" (p. 19). You must read the database to know the constraints — and discover that they are missing or incomplete (p. 19).
 
-Les trois problèmes, numérotés par Vernon (p. 19) :
+The three problems, numbered by Vernon (p. 19):
 
-1. L'interface `saveCustomer()` ne révèle presque aucune intention.
-2. Son implémentation ajoute de la complexité cachée.
-3. Le « domain object » `Customer` n'est pas un objet : c'est un porteur de données muet.
+1. The `saveCustomer()` interface reveals almost no intent.
+2. Its implementation adds hidden complexity.
+3. The `Customer` "domain object" is not an object: it is a mute data holder.
 
-Nom clinique : **anemia-induced memory loss** (p. 19). Les experts ne peuvent pas aider : « il faudrait qu'ils soient programmeurs pour comprendre le code » (p. 19).
+Clinical name: **anemia-induced memory loss** (p. 19). Experts cannot help: "they would have to be programmers to understand the code" (p. 19).
 
-### La réparation
+### The repair
 
-Trois mouvements, dans l'ordre du livre :
+Three moves, in the book's order:
 
-1. **Nommer les buts métier sur l'objet.** `Customer` expose `changePersonalName`, `relocateTo`, `disconnectHomeTelephone`, `primaryEmailAddress`… au lieu de douze setters (p. 23).
-2. **Un flux par méthode d'Application Service.** `changeCustomerPersonalName` ne fait que cela, et n'exige plus « dix `null` après les paramètres de prénom et de nom » (p. 24).
-3. **Mettre les règles dans le comportement.** `backlogItem.commitTo(sprint)` remplace `setSprintId()` + `setStatus()` : la garde « doit être planifié pour une release » est dans la méthode, le désengagement d'un autre sprint aussi, et l'événement est publié au bon moment (p. 32-34).
+1. **Name the business goals on the object.** `Customer` exposes `changePersonalName`, `relocateTo`, `disconnectHomeTelephone`, `primaryEmailAddress`… instead of twelve setters (p. 23).
+2. **One flow per Application Service method.** `changeCustomerPersonalName` does only that, and no longer requires "ten `null`s after the first-name and last-name parameters" (p. 24).
+3. **Put the rules into behavior.** `backlogItem.commitTo(sprint)` replaces `setSprintId()` + `setStatus()`: the guard "must be planned for a release" is in the method, disengagement from another sprint too, and the event is published at the right moment (p. 32-34).
 
-Le contraste est net : dans la version données, c'est au client de savoir quoi modifier ; s'il change le statut sans le sprint, ou l'inverse, rien ne le signale (p. 32). Et publier l'événement depuis le client « ferait fuir la logique du domaine hors du modèle. Mauvais » (p. 34).
+The contrast is clear: in the data version, the client must know what to modify; if it changes the status without the sprint, or vice versa, nothing signals it (p. 32). And publishing the event from the client "would leak domain logic out of the model. Bad" (p. 34).
 
-Coût honnête : la seconde version demande « plus de réflexion, plus d'effort, plus de collaboration » — mais « pas au point que DDD devienne lourd » (p. 34).
+Honest cost: the second version requires "more thought, more effort, more collaboration" — but "not to the point that DDD becomes heavy" (p. 34).
 
 ---
 
 ## 3. UBIQUITOUS LANGUAGE
 
-### La définition, et les trois contresens
+### The definition, and the three misinterpretations
 
-Vernon commence par éliminer trois réponses fausses (p. 20-21) :
+Vernon first eliminates three false answers (p. 20-21):
 
-| Proposition | Réponse |
+| Proposal | Answer |
 |---|---|
-| « C'est le langage du métier. » | « Eh bien, non. » |
-| « C'est adopter la terminologie standard du secteur. » | « Non, pas vraiment. » |
-| « C'est le jargon employé par les experts du domaine. » | « Désolé, mais non. » |
+| "It is the language of the business." | "Well, no." |
+| "It is adopting the industry's standard terminology." | "No, not really." |
+| "It is the jargon used by domain experts." | "Sorry, but no." |
 
-La définition : « L'UBIQUITOUS LANGUAGE est un langage partagé, développé par l'équipe — une équipe composée à la fois d'experts du domaine et de développeurs » (p. 21).
+The definition: "The UBIQUITOUS LANGUAGE is a shared language developed by the team — a team composed of both domain experts and developers" (p. 21).
 
-Ce n'est donc **pas le jargon des experts imposé aux développeurs** : « ce n'est pas juste un tas de jargon métier forcé aux développeurs » (p. 21). C'est un langage **fabriqué**, avec les experts comme influence forte mais non exclusive, « plus centré sur la façon dont le métier lui-même pense et opère » (p. 21).
+It is therefore **not the experts' jargon imposed on developers**: "it is not just a bunch of business jargon forced on developers" (p. 21). It is a **fabricated** language, with experts as a strong but not exclusive influence, "more centered on the way the business itself thinks and operates" (p. 21).
 
-### Consensus, compromis, qualité
+### Consensus, compromise, quality
 
-- Les experts ne sont pas d'accord entre eux, et « ils ont effectivement tort sur certains points » parce qu'ils n'ont pas pensé tous les cas (p. 21).
-- L'équipe avance par « consensus et compromis » pour trouver les meilleurs concepts, termes et sens (p. 21).
-- Mais elle « ne transige jamais sur la qualité du langage » — seulement sur le choix des concepts (p. 21).
-- Le langage vit : il grandit et change « comme toute langue vivante » (p. 21).
+- Experts disagree among themselves, and "they are indeed wrong on some points" because they have not thought of every case (p. 21).
+- The team moves by "consensus and compromise" to find the best concepts, terms, and meanings (p. 21).
+- But it "never compromises on the quality of the language" — only on the choice of concepts (p. 21).
+- The language lives: it grows and changes "like any living language" (p. 21).
 
-### Le test des trois phrases (tableau 1.4, p. 22)
+### The three-sentence test (table 1.4, p. 22)
 
-Le domaine est l'administration de vaccins antigrippaux.
+The domain is flu vaccine administration.
 
-| Formulation | Code produit | Verdict |
+| Formulation | Code produced | Verdict |
 |---|---|---|
-| « On s'en fiche, code-le. » | `patient.setShotType(TYPE_FLU); setDose(); setNurse();` | très loin du compte |
-| « On fait des piqûres de grippe aux patients. » | `patient.giveFluShot();` | mieux, mais il manque des concepts |
-| « Les infirmières administrent des vaccins antigrippaux aux patients en doses standard. » | `vaccines.standardAdultFluDose(); nurse.administerFluVaccine(patient, vaccine);` | ce que l'équipe veut porter |
+| "We don't care, just code it." | `patient.setShotType(TYPE_FLU); setDose(); setNurse();` | far off the mark |
+| "We give flu shots to patients." | `patient.giveFluShot();` | better, but concepts are missing |
+| "Nurses administer flu vaccines to patients in standard doses." | `vaccines.standardAdultFluDose(); nurse.administerFluVaccine(patient, vaccine);` | what the team wants to convey |
 
-La troisième phrase n'est pas plus jolie : elle est **plus juste**. Elle fait apparaître le vaccin comme objet, la dose comme concept, et le rôle de l'infirmière comme acteur.
+The third sentence is not prettier: it is **more accurate**. It brings out the vaccine as an object, the dose as a concept, and the nurse's role as an actor.
 
-### Capturer le langage
+### Capturing the language
 
-Quatre pratiques (p. 22-23) : dessiner le domaine physique et conceptuel et étiqueter noms et actions, en évitant toute cérémonie UML qui étouffe la discussion ; tenir un glossaire de définitions simples, en listant **les termes alternatifs, ceux qui promettaient et ceux qui ont échoué, et pourquoi** ; à défaut, produire un document avec les dessins informels, le but étant de faire surgir des termes ; faire relire par le reste de l'équipe, et éditer sans ménagement.
+Four practices (p. 22-23): draw the physical and conceptual domain and label names and actions, avoiding any UML ceremony that stifles discussion; keep a glossary of simple definitions, listing **alternative terms, those that promised and those that failed, and why**; failing that, produce a document with informal drawings, the aim being to make terms emerge; have the rest of the team review, and edit without mercy.
 
-### Le point le plus contre-intuitif
+### The most counterintuitive point
 
-Les artefacts de capture sont **jetables**. Dessins, glossaires et documents « seront très probablement rendus obsolètes » (p. 23). Ce qui reste, et qui seul fait foi : « le discours de l'équipe et le modèle dans le code » (p. 23).
+Capturing artifacts are **disposable**. Drawings, glossaries, and documents "will very likely become obsolete" (p. 23). What remains, and is the only thing that counts: "the team's speech and the model in the code" (p. 23).
 
-### Ubiquitous, mais pas universal
+### Ubiquitous, but not universal
 
-Sept points (p. 25). « Ubiquitous » veut dire « omniprésent », pas « universel ». Il y a **un seul UBIQUITOUS LANGUAGE par BOUNDED CONTEXT**. Les contextes sont « relativement petits », assez grands « uniquement pour capturer le langage omniprésent du domaine métier isolé, et pas plus ». Le langage n'est omniprésent que dans l'équipe du contexte. Tout projet sérieux a plusieurs contextes, donc plusieurs langages, avec des recouvrements partiels. Et « si vous essayez d'appliquer un seul UBIQUITOUS LANGUAGE à toute une entreprise, ou pire, universellement entre plusieurs entreprises, vous échouerez ».
+Seven points (p. 25). "Ubiquitous" means "everywhere present", not "universal". There is **one UBIQUITOUS LANGUAGE per BOUNDED CONTEXT**. Contexts are "relatively small", large enough "only to capture the ubiquitous language of the isolated business domain, and no more". The language is ubiquitous only within the context's team. Every serious project has several contexts, hence several languages, with partial overlaps. And "if you try to apply a single UBIQUITOUS LANGUAGE to an entire enterprise, or worse, universally across several enterprises, you will fail".
 
-Consigne d'application : dans le contexte, « rejetez tous les concepts qui ne font pas partie du langage convenu » (p. 25).
+Application instruction: in the context, "reject all concepts that are not part of the agreed language" (p. 25).
 
-Et la règle des deux piliers : UBIQUITOUS LANGUAGE et BOUNDED CONTEXT sont les deux piliers du DDD, et « l'une ne tient pas correctement sans l'autre » (p. 20).
+And the two-pillar rule: UBIQUITOUS LANGUAGE and BOUNDED CONTEXT are the two pillars of DDD, and "one does not hold properly without the other" (p. 20).
 
 ---
 
-## 4. DOMAIN et SUBDOMAIN
+## 4. DOMAIN and SUBDOMAIN
 
 ### DOMAIN
 
-« Un DOMAIN, au sens large, c'est ce qu'une organisation fait et le monde dans lequel elle le fait » (p. 44). Chaque organisation a son royaume de savoir-faire et sa manière d'opérer. Quand on développe pour elle, on travaille dans son DOMAIN.
+"A DOMAIN, in the broad sense, is what an organization does and the world in which it does it" (p. 44). Each organization has its kingdom of know-how and its way of operating. When developing for it, you work in its DOMAIN.
 
-Le terme est surchargé : il désigne tantôt tout le métier, tantôt une zone précise. Vernon qualifie alors : CORE DOMAIN, SUBDOMAIN (p. 44).
+The term is overloaded: it designates sometimes the whole business, sometimes a precise area. Vernon then qualifies: CORE DOMAIN, SUBDOMAIN (p. 44).
 
-Point décisif : le mot « domain model » ne doit pas faire croire qu'il faut **un** modèle de toute l'entreprise. Une tentative de définir le métier d'une organisation même modérément complexe « dans un seul modèle totalisant » sera « au mieux extrêmement difficile » et « échouera habituellement » (p. 44).
+Decisive point: the words "domain model" must not suggest that **one** model of the whole enterprise is needed. An attempt to define the business of an even moderately complex organization "in a single totalizing model" will be "at best extremely difficult" and "usually fails" (p. 44).
 
-### Les trois natures de sous-domaine
+### The three natures of subdomains
 
-| Type | Définition (p. 51-52) | Investissement |
+| Type | Definition (p. 51-52) | Investment |
 |---|---|---|
-| **CORE DOMAIN** | partie du domaine « d'importance primaire pour le succès de l'organisation » ; le métier doit y exceller | priorité maximale, experts à forte connaissance, meilleurs développeurs, marge de manœuvre |
-| **SUPPORTING SUBDOMAIN** | modélise un aspect essentiel mais non cœur ; le métier le crée parce qu'il est « quelque peu spécialisé » | important, sans obligation d'excellence |
-| **GENERIC SUBDOMAIN** | ne capture « rien de spécial pour le métier », mais est requis par la solution | important, sans obligation d'excellence ; candidat à l'achat |
+| **CORE DOMAIN** | part of the domain "of primary importance to the success of the organization"; the business must excel there | maximum priority, highly knowledgeable experts, best developers, room to maneuver |
+| **SUPPORTING SUBDOMAIN** | models an essential but non-core aspect; the business creates it because it is "somewhat specialized" | important, without obligation of excellence |
+| **GENERIC SUBDOMAIN** | captures "nothing special to the business", but is required by the solution | important, without obligation of excellence; candidate for purchase |
 
-« Être Supporting ou Generic ne signifie pas sans importance » (p. 52). La différence n'est pas l'utilité, c'est **l'obligation d'exceller**.
+"Being Supporting or Generic does not mean unimportant" (p. 52). The difference is not usefulness, it is **the obligation to excel**.
 
 ### Problem space / solution space
 
-C'est l'apport conceptuel majeur du chapitre 2 (p. 57) :
+This is chapter 2's major conceptual contribution (p. 57):
 
-| Espace | Contenu | Outil |
+| Space | Content | Tool |
 |---|---|---|
-| **Problem space** | le CORE DOMAIN à construire + les SUBDOMAINS qu'il doit utiliser | les SUBDOMAINS, pour découper le problème |
-| **Solution space** | un ou plusieurs BOUNDED CONTEXTS, c'est-à-dire des modèles logiciels concrets | le BOUNDED CONTEXT, réalisation logicielle |
+| **Problem space** | the CORE DOMAIN to build + the SUBDOMAINS it must use | SUBDOMAINS, to split the problem |
+| **Solution space** | one or more BOUNDED CONTEXTS, that is, concrete software models | BOUNDED CONTEXT, software realization |
 
-Les sous-domaines du problem space « diffèrent d'un projet à l'autre », puisqu'ils servent à explorer un problème stratégique courant (p. 57). Le solution space, lui, est contraint par l'existant technique et les actifs à créer (p. 59).
+The subdomains of the problem space "differ from one project to another", since they serve to explore a given strategic problem (p. 57). The solution space, for its part, is constrained by existing technology and the assets to create (p. 59).
 
-### Aligner 1:1, sans en faire un dogme
+### Aligning 1:1, without making it a dogma
 
-- L'alignement un-pour-un sous-domaine ↔ contexte est « un objectif souhaitable » : il sépare les modèles par objectif métier et soude problem space et solution space (p. 58).
-- Il est atteignable en greenfield. Sur un legacy, « les SUBDOMAINS intersectent souvent les BOUNDED CONTEXTS » (p. 58).
-- Un contexte peut couvrir plusieurs sous-domaines ; plusieurs contextes peuvent servir un même sous-domaine (p. 57-58).
-- On peut découper logiquement un gros contexte en sous-domaines pour l'analyse, sans prétendre avoir refactorisé le logiciel (p. 46). C'est ce que fait la figure 2.1 : les pointillés sont conceptuels, les traits pleins montrent les intégrations réelles.
+- The one-to-one alignment subdomain ↔ context is "a desirable goal": it separates models by business objective and welds problem space and solution space together (p. 58).
+- It is achievable on greenfield. On legacy, "SUBDOMAINS often intersect BOUNDED CONTEXTS" (p. 58).
+- A context may cover several subdomains; several contexts may serve the same subdomain (p. 57-58).
+- You can logically split a large context into subdomains for analysis, without claiming to have refactored the software (p. 46). That is what figure 2.1 does: dotted lines are conceptual, solid lines show actual integrations.
 
-### Le cas du service de cartographie (p. 61)
+### The mapping service case (p. 61)
 
-Il donne le test de relativité du cœur :
+It gives the relativity test of the core:
 
-- Pour l'entreprise qui développe l'Inventory Context, la cartographie est un **GENERIC SUBDOMAIN** : rien de spécial, plusieurs fournisseurs possibles, on peut changer.
-- Pour l'organisation qui vend le service de cartographie, c'est son **CORE DOMAIN** : elle doit sans cesse raffiner son modèle pour retenir ses abonnés.
-- Et dans le solution space, le service externe n'est pas dans l'Inventory Context : les deux langages sont « mutuellement exclusifs », donc ce sont deux contextes, avec au minimum une traduction minimale (p. 61).
+- For the company developing the Inventory Context, mapping is a **GENERIC SUBDOMAIN**: nothing special, several possible vendors, can be changed.
+- For the organization selling the mapping service, it is its **CORE DOMAIN**: it must constantly refine its model to retain subscribers.
+- And in the solution space, the external service is not in the Inventory Context: the two languages are "mutually exclusive", so they are two contexts, with at minimum a minimal translation (p. 61).
 
-Conclusion : **le cœur se définit du point de vue du sujet qui investit**, pas dans l'absolu.
+Conclusion: **the core is defined from the viewpoint of the subject who invests**, not in the absolute.
 
-### Les questions d'évaluation
+### The evaluation questions
 
-Problem space (p. 58) : nom et vision du CORE DOMAIN ; concepts qui en font partie ; SUBDOMAINS nécessaires ; qui fait quoi ; peut-on assembler les bonnes équipes.
+Problem space (p. 58): name and vision of the CORE DOMAIN; concepts that are part of it; SUBDOMAINS needed; who does what; can the right teams be assembled.
 
-Solution space (p. 59) : actifs réutilisables ; actifs à acquérir ou créer ; intégrations existantes et à venir ; effort requis ; probabilité de succès de chaque projet ; où les langages diffèrent complètement ; où il y a recouvrement de concepts et de données ; comment ces recouvrements sont traduits ; quel contexte porte le CORE DOMAIN et quels patterns tactiques y seront employés.
+Solution space (p. 59): reusable assets; assets to acquire or create; existing and upcoming integrations; effort required; probability of success of each project; where languages differ completely; where there is overlap of concepts and data; how these overlaps are translated; which context carries the CORE DOMAIN and which tactical patterns will be used there.
 
-Garder l'évaluation de haut niveau mais rigoureuse, et s'assurer que « toutes les parties prenantes sont alignées et engagées » (p. 59). Pour trancher : « demandez aux experts du domaine » (p. 52).
+Keep the evaluation high-level but rigorous, and ensure "all stakeholders are aligned and committed" (p. 59). To decide: "ask the domain experts" (p. 52).
 
 ---
 
 ## 5. BOUNDED CONTEXT
 
-### Définition
+### Definition
 
-« Un BOUNDED CONTEXT est une frontière explicite à l'intérieur de laquelle existe un modèle de domaine » (p. 62). À l'intérieur, tous les termes et phrases de l'UBIQUITOUS LANGUAGE ont un sens spécifique, et le modèle reflète le langage avec exactitude.
+"A BOUNDED CONTEXT is an explicit boundary within which a domain model exists" (p. 62). Inside, all terms and sentences of the UBIQUITOUS LANGUAGE have a specific meaning, and the model reflects the language accurately.
 
-C'est « principalement une frontière linguistique » (p. 62). Le test de bonne usage tient en une phrase : dans deux modèles explicitement différents, les objets de même nom ont des sens différents ; la frontière rend chaque sens certain.
+It is "primarily a linguistic boundary" (p. 62). The good-usage test is one sentence: in two explicitly different models, objects with the same name have different meanings; the boundary makes each meaning certain.
 
-### Ce que le contexte n'est pas
+### What the context is not
 
-- **Pas un artefact** : « ce n'est pas un composant, un document ou un diagramme » — donc pas un JAR ni une DLL, même si ceux-ci peuvent servir à le déployer (p. 62, 71).
-- **Pas un découpage technique** : un composant technique « ne définit pas le contexte » (p. 71).
-- **Pas un modèle global** : chercher un sens unique et mondial pour chaque concept est un piège ; l'accord est déjà improbable dans une petite entreprise, et impossible à obtenir de tous les acteurs d'une grande (p. 62).
+- **Not an artifact**: "it is not a component, a document, or a diagram" — hence not a JAR or a DLL, even if those can be used to deploy it (p. 62, 71).
+- **Not a technical split**: a technical component "does not define the context" (p. 71).
+- **Not a global model**: seeking a single global meaning for each concept is a trap; agreement is already unlikely in a small company, and impossible to obtain from all actors in a large one (p. 62).
 
-### Le test du mot « Account » (tableau 2.1, p. 63)
+### The word "Account" test (table 2.1, p. 63)
 
-| Contexte | Sens | Exemple |
+| Context | Meaning | Example |
 |---|---|---|
-| **Banking Context** | registre des débits et crédits indiquant l'état financier d'un client | Checking Account, Savings Account |
-| **Literary Context** | ensemble d'expressions littéraires sur un ou plusieurs événements | *Into Thin Air: A Personal Account of the Mt. Everest Disaster* |
+| **Banking Context** | record of debits and credits indicating a customer's financial state | Checking Account, Savings Account |
+| **Literary Context** | set of literary expressions about one or more events | *Into Thin Air: A Personal Account of the Mt. Everest Disaster* |
 
-Rien dans le nom `Account` ne distingue les deux. Seul le nom du conteneur conceptuel — le contexte — le fait : « le contexte est roi » (p. 63).
+Nothing in the name `Account` distinguishes the two. Only the name of the conceptual container — the context — does: "context is king" (p. 63).
 
-Le cas du livre (p. 64-65) pousse plus loin : conceptualisation, contrat, édition, mise en page, traduction, fabrication, marketing, vente, expédition. « Y a-t-il une seule façon correcte de modéliser un Book ? Absolument pas. » Chaque étape a sa définition ; l'identité circule, le modèle non. Un modèle central produirait « beaucoup de confusion, de désaccord et de conflit, et peu de logiciel livrable ».
+The book's case (p. 64-65) goes further: conceptualization, contract, editing, layout, translation, manufacturing, marketing, sales, shipping. "Is there a single correct way to model a Book? Absolutely not." Each stage has its definition; identity circulates, the model does not. A central model would produce "a lot of confusion, disagreement, and conflict, and little deliverable software".
 
-### Ce que le contexte contient
+### What the context contains
 
-Le modèle est « l'occupant principal », mais pas le seul (p. 66-68) :
+The model is "the principal occupant", but not the only one (p. 66-68):
 
-| Élément | Dedans ? | Condition |
+| Element | Inside? | Condition |
 |---|---|---|
-| Modèle de domaine | oui | toujours |
-| Schéma de base de données | oui | s'il est piloté par le modèle ; dehors s'il préexiste ou est imposé par une autre équipe |
-| Vues d'interface utilisateur | oui | si elles rendent le modèle et déclenchent ses comportements |
-| Services applicatifs | oui | gestion de sécurité, transactions, façade vers le modèle |
-| Points d'entrée REST / SOAP / messagerie | oui | ce sont les services exposés |
-| Smart UI | non | anti-pattern explicitement rejeté |
+| Domain model | yes | always |
+| Database schema | yes | if driven by the model; outside if pre-existing or imposed by another team |
+| User interface views | yes | if they render the model and trigger its behaviors |
+| Application services | yes | security management, transactions, facade to the model |
+| REST / SOAP / messaging entry points | yes | these are the exposed services |
+| Smart UI | no | explicitly rejected anti-pattern |
 
-Formule de synthèse : le contexte « encapsule principalement l'UBIQUITOUS LANGUAGE et son modèle de domaine », mais il inclut aussi « ce qui existe pour interagir avec le modèle et le supporter » (p. 68).
+Summary formula: the context "primarily encapsulates the UBIQUITOUS LANGUAGE and its domain model", but also includes "what exists to interact with the model and support it" (p. 68).
 
-### La taille
+### Size
 
-« Un BOUNDED CONTEXT doit être aussi grand qu'il le faut pour exprimer complètement son UBIQUITOUS LANGUAGE » (p. 68). La référence est musicale : l'empereur dit à Mozart qu'il y a « simplement trop de notes » ; Mozart répond « il y a exactement autant de notes qu'il m'en fallait, ni plus ni moins » (p. 69). Le bon nombre de MODULES, AGGREGATES, EVENTS et SERVICES est celui-là.
+"A BOUNDED CONTEXT should be as large as needed to fully express its UBIQUITOUS LANGUAGE" (p. 68). The reference is musical: the emperor tells Mozart there are "simply too many notes"; Mozart answers "there are just as many notes as I required, neither more nor less" (p. 69). The right number of MODULES, AGGREGATES, EVENTS, and SERVICES is that.
 
-Deux erreurs symétriques (p. 69) : **trop serré**, des trous béants et des concepts contextuels vitaux manquants ; **trop gonflé**, des eaux troublées au point qu'on ne voit plus l'essentiel.
+Two symmetrical errors (p. 69): **too tight**, gaping holes and vital contextual concepts missing; **too bloated**, waters so troubled that the essentials can no longer be seen.
 
-### Les deux causes d'un contexte mal dimensionné
+### The two causes of a badly sized context
 
-1. **L'influence architecturale.** La façon dont une plateforme, un framework ou une infrastructure conditionne le packaging et le déploiement fait traiter le contexte comme une frontière technique (p. 70).
-2. **La répartition des tâches.** Découper pour donner des lots plus petits aux développeurs disponibles. « Il n'y a aucun besoin d'imposer de fausses frontières pour gérer des ressources techniques » (p. 70).
+1. **Architectural influence.** The way a platform, framework, or infrastructure conditions packaging and deployment makes the context treated as a technical boundary (p. 70).
+2. **Task allocation.** Splitting to give smaller lots to available developers. "There is no need to impose false boundaries to manage technical resources" (p. 70).
 
-Dans les deux cas, « le langage se fragmente et perd son expressivité » (p. 70). Le remède est tactique : des MODULES bien choisis peuvent faire retomber plusieurs pseudo-contextes à un seul, et servir aussi à répartir les responsabilités (p. 70).
+In both cases, "the language fragments and loses its expressiveness" (p. 70). The remedy is tactical: well-chosen MODULES can collapse several pseudo-contexts into one, and also serve to distribute responsibilities (p. 70).
 
-### Alignement technique et taille d'équipe
+### Technical alignment and team size
 
-En Java, le package de premier niveau porte souvent le nom du contexte (`com.mycompany.optimalpurchasing`), puis se subdivise par responsabilité architecturale : `presentation`, `application`, `domain.model`, `infrastructure` (p. 71). Le contexte peut être déployé en un ou plusieurs JAR, WAR ou EAR, avec versionnage indépendant des parties faiblement couplées (p. 72) ; en .NET, les assemblies et DLL jouent le même rôle, le manifeste enregistrant versions et dépendances (p. 72).
+In Java, the top-level package often carries the context name (`com.mycompany.optimalpurchasing`), then subdivides by architectural responsibility: `presentation`, `application`, `domain.model`, `infrastructure` (p. 71). The context can be deployed as one or more JARs, WARs, or EARs, with independent versioning of loosely coupled parts (p. 72); in .NET, assemblies and DLLs play the same role, the manifest recording versions and dependencies (p. 72).
 
-Mais : « une seule équipe doit travailler dans un seul BOUNDED CONTEXT » (p. 71). Deux équipes distinctes produisent « un UBIQUITOUS LANGUAGE divergent et mal défini » (p. 72). Les personnes peuvent être affectées ailleurs ; la responsabilité du langage, non.
+But: "one team should work in one BOUNDED CONTEXT" (p. 71). Two distinct teams produce "a divergent and poorly defined UBIQUITOUS LANGUAGE" (p. 72). People can be assigned elsewhere; responsibility for the language cannot.
 
-### Le signal des objets dupliqués
+### The duplicated-objects signal
 
-Si les mêmes objets apparaissent à l'identique dans plusieurs contextes, « c'est probablement une erreur de modélisation, sauf si les deux contextes utilisent un SHARED KERNEL » (p. 66). Une séparation correcte se reconnaît à des propriétés et des opérations **différentes**.
+If the same objects appear identically in several contexts, "it is probably a modeling error, unless both contexts use a SHARED KERNEL" (p. 66). Correct separation is recognized by **different** properties and operations.
 
 ---
 
-## 6. SaaSOvation : une découpe réelle
+## 6. SaaSOvation: a real split
 
-Trois contextes, alignés un-pour-un sur trois sous-domaines après coup (p. 73) :
+Three contexts, aligned one-to-one on three subdomains after the fact (p. 73):
 
-| Contexte | Sous-domaine | Produit | Rôle |
+| Context | Subdomain | Product | Role |
 |---|---|---|---|
-| **Collaboration Context** | Supporting | CollabOvation | outils collaboratifs, add-on de ProjectOvation |
-| **Identity and Access Context** | Generic | IdOvation | tenants, utilisateurs, groupes, rôles |
-| **Agile Project Management Context** | Core | ProjectOvation | Scrum : produits, backlog, releases, sprints |
+| **Collaboration Context** | Supporting | CollabOvation | collaborative tools, add-on to ProjectOvation |
+| **Identity and Access Context** | Generic | IdOvation | tenants, users, groups, roles |
+| **Agile Project Management Context** | Core | ProjectOvation | Scrum: products, backlogs, releases, sprints |
 
-### L'erreur initiale : deux modèles dans un
+### The initial error: two models in one
 
-L'équipe CollabOvation démarre en **DDD-Lite** : elle prend les patterns tactiques pour le bénéfice technique, sans découvrir ni cultiver l'UBIQUITOUS LANGUAGE, et sans BOUNDED CONTEXTS ni cartographie (p. 41). Résultat : « les concepts cœur ont été mélangés avec des concepts génériques, créant deux modèles en un » (p. 53).
+The CollabOvation team starts in **DDD-Lite**: it takes tactical patterns for the technical benefit, without discovering or cultivating the UBIQUITOUS LANGUAGE, and without BOUNDED CONTEXTS or mapping (p. 41). Result: "core concepts were mixed with generic concepts, creating two models in one" (p. 53).
 
-Le symptôme est linguistique. Un `Forum`, un `Post`, un `Discussion`, un `Calendar` sont couplés à `User` et `Permission`. Le développeur senior tranche : « les linguistiques sont fausses ici » (p. 54). `User` et `Permission` sont des concepts d'identité et d'accès — de sécurité. Les concepts corrects du contexte collaboratif sont `Author`, `Owner`, `Participant`, `Moderator` (p. 54, 78).
+The symptom is linguistic. A `Forum`, a `Post`, a `Discussion`, a `Calendar` are coupled to `User` and `Permission`. The senior developer decides: "the linguistics are wrong here" (p. 54). `User` and `Permission` are identity and access concepts — security concepts. The correct concepts of the collaborative context are `Author`, `Owner`, `Participant`, `Moderator` (p. 54, 78).
 
-Le code fautif est montré (p. 75-76) : `Forum.startDiscussion(String aUsername, String aSubject)` interroge un `userRepository`, teste `user.hasPermissionTo(Permission.Forum.StartDiscussion)`, puis recompose à la main trois attributs d'auteur. Commentaire de Vernon : « c'était vraiment du mauvais design » (p. 76). Les développeurs ne devraient même pas pouvoir référencer `User` ici, encore moins un REPOSITORY. Et le concept manquant — `Author` comme VALUE OBJECT — a été raté.
+The faulty code is shown (p. 75-76): `Forum.startDiscussion(String aUsername, String aSubject)` queries a `userRepository`, tests `user.hasPermissionTo(Permission.Forum.StartDiscussion)`, then reassembles three author attributes by hand. Vernon's comment: "it was really bad design" (p. 76). Developers should not even be able to reference `User` here, much less a REPOSITORY. And the missing concept — `Author` as a VALUE OBJECT — was missed.
 
-### La sortie, en deux temps
+### The way out, in two steps
 
-1. **SEGREGATED CORE comme étape intermédiaire.** Deux options sont examinées (p. 77) : RESPONSIBILITY LAYERS (rejeté — ces couches servent les modèles à grande échelle, or ces concepts n'ont rien à faire dans le cœur) et SEGREGATED CORE (retenu). Le pattern s'applique quand « la partie essentielle du modèle est obscurcie par une grande quantité de capacité de support » (p. 77). Le code est déplacé en modules séparés ; les Application Services vérifient sécurité et permissions avant d'appeler le cœur ; `Forum.startDiscussionFor(navigation, author, subject)` ne connaît plus que des concepts collaboratifs (p. 77-79).
-2. **BOUNDED CONTEXT séparé.** Identity and Access devient un contexte autonome, GENERIC SUBDOMAIN pour les deux autres, produit nommé IdOvation (p. 80). Il porte `Tenant`, `Group`, `Role`, `User`, `Person`, `RegistrationInvitation`, et publie des Domain Events au passé : `TenantProvisioned`, `UserPasswordChanged`, `PersonNameChanged` (p. 81).
+1. **SEGREGATED CORE as an intermediate step.** Two options are examined (p. 77): RESPONSIBILITY LAYERS (rejected — these layers serve large-scale models, and these concepts have no business being in the core) and SEGREGATED CORE (retained). The pattern applies when "the essential part of the model is obscured by a large amount of supporting capability" (p. 77). The code is moved into separate modules; Application Services check security and permissions before calling the core; `Forum.startDiscussionFor(navigation, author, subject)` now knows only collaborative concepts (p. 77-79).
+2. **Separate BOUNDED CONTEXT.** Identity and Access becomes an autonomous context, a GENERIC SUBDOMAIN for the other two, product named IdOvation (p. 80). It carries `Tenant`, `Group`, `Role`, `User`, `Person`, `RegistrationInvitation`, and publishes past-tense Domain Events: `TenantProvisioned`, `UserPasswordChanged`, `PersonNameChanged` (p. 81).
 
-### La leçon transférée au cœur
+### The lesson transferred to the core
 
-Quand ProjectOvation démarre, la tentation est de partir d'une **branche du code source** de CollabOvation. « Cela aurait été une énorme erreur » (p. 82). L'équipe refuse : les rôles `ProductOwner` et `TeamMember` sont créés **dans** le contexte agile, à partir des utilisateurs et rôles gérés par IdOvation (p. 82-83).
+When ProjectOvation starts, the temptation is to start from a **branch of CollabOvation's source code**. "That would have been a huge mistake" (p. 82). The team refuses: the roles `ProductOwner` and `TeamMember` are created **within** the agile context, from the users and roles managed by IdOvation (p. 82-83).
 
-Et le modèle reste autonome : si IdOvation ou CollabOvation tombe, ProjectOvation continue de fonctionner, avec un décalage bref et accepté (p. 83).
+And the model remains autonomous: if IdOvation or CollabOvation goes down, ProjectOvation keeps working, with a brief accepted delay (p. 83).
 
-### Le même mot, deux types
+### The same word, two types
 
-`Discussion` existe dans les deux contextes. Dans Collaboration, c'est un AGGREGATE qui gère des `Post`. Dans Agile PM, c'est un VALUE OBJECT qui ne détient qu'une référence vers la discussion réelle (p. 107-108). Même nom, état et comportement différents : c'est le contexte qui tranche, pas le dictionnaire.
+`Discussion` exists in both contexts. In Collaboration, it is an AGGREGATE managing `Post`s. In Agile PM, it is a VALUE OBJECT holding only a reference to the actual discussion (p. 107-108). Same name, different state and behavior: the context decides, not the dictionary.
 
-Idem pour `Product` : un produit Scrum avec des `BacklogItem` n'a rien à voir avec un article dans un panier. « L'équipe n'a pas eu besoin de le nommer `ScrumProduct` pour communiquer la différence » (p. 84).
+Same for `Product`: a Scrum product with `BacklogItem`s has nothing to do with an item in a cart. "The team did not need to name it `ScrumProduct` to communicate the difference" (p. 84).
 
 ---
 
 ## 7. CONTEXT MAP
 
-### Pourquoi elle est indispensable
+### Why it is indispensable
 
-Un contexte isolé laisse des problèmes non résolus faute de vue d'ensemble. La carte sert deux fonctions (p. 88) :
+An isolated context leaves problems unresolved for lack of an overview. The map serves two functions (p. 88):
 
-1. **Inventaire** : quels systèmes je dois intégrer, avec quel type de relation.
-2. **Catalyseur de communication inter-équipes** : elle rend explicite ce que chacun suppose.
+1. **Inventory**: which systems must I integrate, with what type of relationship.
+2. **Cross-team communication catalyst**: it makes explicit what each party assumes.
 
-L'exemple canonique du malentendu (p. 89) : votre équipe croit être en CUSTOMER-SUPPLIER avec un monolithe legacy ; le legacy ne fournit que ce qu'il a déjà, donc vous êtes en fait **CONFORMIST**. « Cette relation invisible mais réelle pourrait retarder votre livraison ou même causer l'échec de votre projet. »
+The canonical misunderstanding example (p. 89): your team believes it is in CUSTOMER-SUPPLIER with a legacy monolith; the legacy only provides what it already has, so you are actually in **CONFORMIST**. "This invisible but real relationship could delay your delivery or even cause your project to fail."
 
-La citation d'Evans que Vernon reprend (p. 89) : identifier chaque modèle et définir son contexte, nommer chaque contexte et faire de ces noms une partie de l'UBIQUITOUS LANGUAGE, décrire les points de contact en exposant la traduction et en soulignant les partages.
+The Evans quote Vernon takes up (p. 89): identify each model and define its context, name each context and make those names part of the UBIQUITOUS LANGUAGE, describe contact points exposing translation and highlighting shared parts.
 
-### Comment la dessiner
+### How to draw it
 
-| Règle | Énoncé | Page |
+| Rule | Statement | Page |
 |---|---|---|
-| Cartographier le présent | « cartographiez le présent, pas le futur imaginé » ; on met à jour quand le paysage change | 89 |
-| Commencer simple | tableau blanc et feutres effaçables ; garder l'outil informel | 90 |
-| Ne pas confondre avec l'architecture | ce n'est « ni une architecture d'entreprise ni un diagramme de topologie système » | 90 |
-| Afficher | au mur de l'équipe ; le wiki seulement s'il est visité — sinon « un endroit où l'information va mourir » | 91 |
-| Zoomer | on peut ajouter MODULES, AGGREGATES significatifs, affectation des équipes, traductions | 90 |
-| Résister au détail | « plus vous ajoutez de cérémonie, moins les gens voudront utiliser la carte » | 90 |
+| Map the present | "map the present, not the imagined future"; update when the landscape changes | 89 |
+| Start simple | whiteboard and dry-erase markers; keep the tool informal | 90 |
+| Do not confuse with architecture | it is "neither an enterprise architecture nor a system topology diagram" | 90 |
+| Display it | on the team wall; the wiki only if it is visited — otherwise "a place where information goes to die" | 91 |
+| Zoom | you can add MODULES, significant AGGREGATES, team assignments, translations | 90 |
+| Resist detail | "the more ceremony you add, the less people will want to use the map" | 90 |
 
-Deux formes d'expression (p. 87) : le diagramme simple, et — plus détaillé — **le code source des intégrations**. Le diagramme « illustre seulement comment les contextes existants sont reliés » ; il ne prescrit rien. La carte est aussi un outil de gouvernement : elle « peut aider à identifier des problèmes de gouvernance collants » et des blocages d'organisation plus difficiles à voir autrement (p. 91). Mais elle reste « cachée en pleine vue » si l'équipe ne la commente pas régulièrement (p. 91).
+Two forms of expression (p. 87): the simple diagram, and — more detailed — **the source code of the integrations**. The diagram "only illustrates how existing contexts are connected"; it prescribes nothing. The map is also a governance tool: it "can help identify sticky governance problems" and organizational blockers harder to see otherwise (p. 91). But it remains "hidden in plain sight" if the team does not comment on it regularly (p. 91).
 
-### Les neuf relations (p. 92-94)
+### The nine relationships (p. 92-94)
 
-Vernon en donne neuf, « largement citées de [Evans] ». Une seule existe typiquement entre deux contextes donnés.
+Vernon gives nine, "largely quoted from [Evans]". Only one typically exists between two given contexts.
 
-**PARTNERSHIP** — deux équipes réussissent ou échouent ensemble. Planification coordonnée, gestion conjointe de l'intégration, interfaces qui évoluent pour les deux, fonctionnalités interdépendantes livrées dans la même release (p. 92).
+**PARTNERSHIP** — two teams succeed or fail together. Coordinated planning, joint integration management, interfaces that evolve for both, interdependent features delivered in the same release (p. 92).
 
-**SHARED KERNEL** — un sous-ensemble du modèle et du code est partagé, avec une frontière explicite. « Gardez le noyau petit. » Il a un statut spécial, ne change pas sans consultation, et exige une intégration continue qui garde le modèle serré et aligne les langages (p. 92). C'est une relation « intime », « moins courante et généralement évitée si possible » (p. 72).
+**SHARED KERNEL** — a subset of the model and code is shared, with an explicit boundary. "Keep the kernel small." It has special status, does not change without consultation, and requires continuous integration that keeps the model tight and aligns the languages (p. 92). It is an "intimate" relationship, "less common and generally avoided if possible" (p. 72).
 
-**CUSTOMER-SUPPLIER DEVELOPMENT** — relation amont/aval où l'amont peut réussir indépendamment de l'aval. Les priorités de l'aval entrent dans la planification de l'amont ; les tâches sont négociées **et budgétées** pour que l'engagement et le calendrier soient compris de tous (p. 92).
+**CUSTOMER-SUPPLIER DEVELOPMENT** — upstream/downstream relationship where upstream can succeed independently of downstream. Downstream's priorities enter upstream's planning; tasks are negotiated **and budgeted** so that commitment and schedule are understood by all (p. 92).
 
-**CONFORMIST** — l'amont n'a aucune motivation à servir l'aval. « L'altruisme peut motiver des promesses, mais elles ont peu de chances d'être tenues. » L'aval « adhère servilement » au modèle amont pour éliminer la traduction (p. 93).
+**CONFORMIST** — upstream has no motivation to serve downstream. "Altruism may motivate promises, but they are unlikely to be kept." Downstream "slavishly adheres" to the upstream model to eliminate translation (p. 93).
 
-**ANTICORRUPTION LAYER** — quand le contrôle ou la communication ne permettent ni SHARED KERNEL, ni PARTNERSHIP, ni CUSTOMER-SUPPLIER, la traduction prend « une tonalité défensive ». L'aval crée une couche isolante qui fournit la fonctionnalité amont **dans les termes de son propre modèle**, parle à l'autre via son interface existante, et traduit dans un sens ou les deux (p. 93).
+**ANTICORRUPTION LAYER** — when control or communication allows neither SHARED KERNEL, nor PARTNERSHIP, nor CUSTOMER-SUPPLIER, translation takes on a "defensive tone". Downstream creates an insulating layer that provides upstream functionality **in the terms of its own model**, talks to the other via its existing interface, and translates in one or both directions (p. 93).
 
-**OPEN HOST SERVICE** — définir un protocole qui donne accès au sous-système comme un ensemble de services, l'ouvrir à tous, l'enrichir pour les besoins communs ; les besoins idiosyncratiques d'une seule équipe passent par un traducteur one-off, « pour que le protocole partagé reste simple et cohérent » (p. 93).
+**OPEN HOST SERVICE** — define a protocol that gives access to the subsystem as a set of services, open it to all, enrich it for common needs; the idiosyncratic needs of a single team go through a one-off translator, "so that the shared protocol stays simple and consistent" (p. 93).
 
-**PUBLISHED LANGUAGE** — utiliser un langage partagé, bien documenté, capable d'exprimer l'information métier nécessaire, comme medium commun, avec traduction vers et depuis. « Souvent combiné avec OPEN HOST SERVICE » (p. 93).
+**PUBLISHED LANGUAGE** — use a shared, well-documented language capable of expressing the necessary business information, as a common medium, with translation to and from. "Often combined with OPEN HOST SERVICE" (p. 93).
 
-**SEPARATE WAYS** — deux ensembles de fonctionnalités sans relation significative peuvent être « complètement détachés ». « L'intégration est toujours chère, et parfois le bénéfice est faible. » On déclare alors le contexte sans connexion aux autres (p. 93).
+**SEPARATE WAYS** — two feature sets with no significant relationship can be "completely detached". "Integration is always expensive, and sometimes the benefit is small." The context is then declared without connection to the others (p. 93).
 
-**BIG BALL OF MUD** — des parties de systèmes, souvent grandes, où les modèles sont mélangés et les frontières incohérentes. On trace une frontière autour du désordre et on la nomme. « N'essayez pas d'appliquer une modélisation sophistiquée dans ce contexte. » Et surveiller la tendance à déborder (p. 93-94).
+**BIG BALL OF MUD** — parts of systems, often large, where models are mixed and boundaries inconsistent. A boundary is drawn around the mess and named. "Do not try to apply sophisticated modeling in this context." And watch for the tendency to overflow (p. 93-94).
 
-### Les erreurs de relation
+### Relationship mistakes
 
-| Erreur | Ce que le livre en dit | Page |
+| Mistake | What the book says about it | Page |
 |---|---|---|
-| Supposer une relation sans la vérifier | CUSTOMER-SUPPLIER imaginé, CONFORMIST subi : échec possible | 89 |
-| Forcer tout le monde en CONFORMIST | « la direction de SaaSOvation ne laissera aucune équipe forcer les autres » ; CUSTOMER-SUPPLIER engage le fournisseur | 94 |
-| Répliquer les bases amont dans l'aval | « la réplication forcerait le système local à assumer des responsabilités indésirables » et créerait un SHARED KERNEL, donc pas d'autonomie | 100 |
-| Croire que l'autonomie supprime la dépendance | le contexte cœur reste « downstream » des autres même s'il fonctionne seul | 99-100 |
-| Utiliser un diagramme d'architecture comme carte | la carte n'est pas une topologie ; le cœur peut y figurer en bas | 90, 98-99 |
-| Mettre deux équipes sur un contexte | langage divergent et mal défini | 72 |
+| Assuming a relationship without verifying it | Imagined CUSTOMER-SUPPLIER, suffered CONFORMIST: possible failure | 89 |
+| Forcing everyone into CONFORMIST | "SaaSOvation's management will not let any team force the others"; CUSTOMER-SUPPLIER commits the supplier | 94 |
+| Replicating upstream databases downstream | "replication would force the local system to take on undesirable responsibilities" and would create a SHARED KERNEL, hence no autonomy | 100 |
+| Believing autonomy removes dependency | the core context remains "downstream" of the others even if it works alone | 99-100 |
+| Using an architecture diagram as a map | the map is not a topology; the core may appear at the bottom | 90, 98-99 |
+| Putting two teams on one context | divergent and poorly defined language | 72 |
 
-### La lecture amont/aval
+### Upstream/downstream reading
 
-La métaphore est hydraulique : les activités en amont ont des effets sur les populations en aval, « que ce soit positif ou négatif » ; une ville peut polluer sans en souffrir (p. 99). D'où les étiquettes `U` et `D` sur chaque relation, et le fait que le CORE DOMAIN puisse être dessiné **en bas** : c'est un indice visuel de dépendance, pas une hiérarchie de valeur (p. 98-99).
+The metaphor is hydraulic: upstream activities have effects on downstream populations, "whether positive or negative"; a city can pollute without suffering (p. 99). Hence the `U` and `D` labels on each relationship, and the fact that the CORE DOMAIN can be drawn **at the bottom**: it is a visual clue of dependency, not a hierarchy of value (p. 98-99).
 
-### Le zoom et la Translation Map
+### Zoom and the Translation Map
 
-SaaSOvation utilise, en amont, **OHS/PL** ; en aval, **ACL** sur les trois connexions (p. 100).
+SaaSOvation uses, upstream, **OHS/PL**; downstream, **ACL** on all three connections (p. 100).
 
-- Identité et accès est le plus en amont : il impacte Collaboration et Agile PM (p. 100).
-- Collaboration est en amont d'Agile PM, qui dépend de son modèle et de ses services (p. 100).
-- Agile PM reste autonome « autant que pratique », mais demeure en aval (p. 100).
+- Identity and Access is the most upstream: it impacts Collaboration and Agile PM (p. 100).
+- Collaboration is upstream of Agile PM, which depends on its model and services (p. 100).
+- Agile PM remains autonomous "as much as practical", but stays downstream (p. 100).
 
-Le zoom montre les objets de frontière (p. 102-106) : `CollaboratorService` (Domain Service, interface de l'ACL), `HTTPClient` (façade), `CollaboratorTranslator`, `UserResource` et `UserRoleAdapter` côté amont. La **Translation Map** (p. 103) explicite la conversion : un `User` dans le rôle `Moderator` devient un VALUE OBJECT `Moderator` — « un concept du modèle aval, pas du modèle amont » (p. 101).
+The zoom shows the boundary objects (p. 102-106): `CollaboratorService` (Domain Service, the ACL interface), `HTTPClient` (facade), `CollaboratorTranslator`, `UserResource` and `UserRoleAdapter` on the upstream side. The **Translation Map** (p. 103) makes the conversion explicit: a `User` in the `Moderator` role becomes a `Moderator` VALUE OBJECT — "a concept of the downstream model, not the upstream model" (p. 101).
 
-Pour Agile PM, la synchronisation passe par des notifications d'événements : `NotificationResource`, log courant et archives, `MemberSynchronizer` → `MemberService.maintainMembers()` → `IdentityAccessNotificationAdapter` → `MemberTranslator` → `ProductOwner` ou `TeamMember` (p. 105-106).
+For Agile PM, synchronization goes through event notifications: `NotificationResource`, current log and archives, `MemberSynchronizer` → `MemberService.maintainMembers()` → `IdentityAccessNotificationAdapter` → `MemberTranslator` → `ProductOwner` or `TeamMember` (p. 105-106).
 
-Trois règles techniques qui sont aussi des règles de modèle :
+Three technical rules that are also model rules:
 
-1. **Minimalisme de l'état.** On ne copie que les attributs strictement nécessaires, pour limiter la synchronisation **et** parce que c'est un choix de modélisation (p. 104).
-2. **Pas d'hybridation.** Si `ProductOwner` et `TeamMember` prennent trop de caractéristiques du `User` distant, ils deviennent « un `UserOwner` et un `UserMember` » sans qu'on l'ait décidé (p. 104).
-3. **L'indisponibilité est un état.** `DiscussionAvailability` vaut `ADD_ON_NOT_ENABLED`, `NOT_REQUESTED`, `REQUESTED` ou `READY` ; le VALUE OBJECT protège ses usages et affiche un message adapté. « Contourner la cohérence à terme n'est en rien un bricolage. C'est juste un autre état valide qui doit être modélisé » (p. 108-109).
+1. **State minimalism.** Only strictly necessary attributes are copied, to limit synchronization **and** because it is a modeling choice (p. 104).
+2. **No hybridization.** If `ProductOwner` and `TeamMember` take on too many characteristics of the remote `User`, they become "a `UserOwner` and a `UserMember`" without anyone deciding it (p. 104).
+3. **Unavailability is a state.** `DiscussionAvailability` is `ADD_ON_NOT_ENABLED`, `NOT_REQUESTED`, `REQUESTED`, or `READY`; the VALUE OBJECT protects its usages and displays a suitable message. "Working around eventual consistency is not at all a hack. It is just another valid state that must be modeled" (p. 108-109).
 
-Un signal de traduction trop lourde : si l'objet traduit ressemble beaucoup à celui de l'autre modèle, « vous utilisez peut-être trop du contexte étranger » (p. 103).
+A signal of overly heavy translation: if the translated object looks very much like the one in the other model, "you are probably using too much of the foreign context" (p. 103).
 
 ---
 
-## 8. Tableau récapitulatif — patterns stratégiques
+## 8. Summary table — strategic patterns
 
-| Pattern | Question à laquelle il répond | Erreur typique | Page |
+| Pattern | Question it answers | Typical mistake | Page |
 |---|---|---|---|
-| **DDD SCORECARD** | Ce projet mérite-t-il l'investissement DDD ? | noter un projet dont les experts s'ennuient, ou sous-estimer la complexité à venir | 10-12 |
-| **DOMAIN** | Quel est le métier, et quel monde l'entoure ? | vouloir un modèle unique de toute l'entreprise | 44 |
-| **SUBDOMAIN** | Quelles parties du problème faut-il traiter ? | confondre découpage logique et découpage du code | 45-46, 57 |
-| **CORE DOMAIN** | Où le métier doit-il exceller ? | confier le cœur aux développeurs les moins expérimentés, ou le définir par la centralité apparente | 51, 61 |
-| **SUPPORTING / GENERIC** | Que faut-il sans devoir y exceller ? | investir l'effort du cœur dans ce qui ne distingue pas le métier, ou oublier que ces sous-domaines restent importants | 52, 61 |
-| **BOUNDED CONTEXT** | Où un terme a-t-il un sens unique ? | découper selon les composants techniques ou la charge des développeurs | 62, 70 |
-| **UBIQUITOUS LANGUAGE** | De quoi parle l'équipe, exactement ? | prendre le jargon des experts pour le langage, ou le figer dans un glossaire | 21, 23 |
-| **CONTEXT MAP** | Quelle relation réelle existe entre deux contextes ? | dessiner l'organisation rêvée ou l'architecture cible | 89-90 |
-| **PROBLEM / SOLUTION SPACE** | Quoi résoudre, et avec quels modèles ? | traiter les sous-domaines comme des livrables logiciels | 57-59 |
+| **DDD SCORECARD** | Does this project deserve the DDD investment? | scoring a project whose experts are bored, or underestimating future complexity | 10-12 |
+| **DOMAIN** | What is the business, and what world surrounds it? | wanting a single model of the whole enterprise | 44 |
+| **SUBDOMAIN** | Which parts of the problem must be addressed? | confusing logical split and code split | 45-46, 57 |
+| **CORE DOMAIN** | Where must the business excel? | entrusting the core to the least experienced developers, or defining it by apparent centrality | 51, 61 |
+| **SUPPORTING / GENERIC** | What is needed without having to excel there? | investing core effort in what does not distinguish the business, or forgetting that these subdomains remain important | 52, 61 |
+| **BOUNDED CONTEXT** | Where does a term have a single meaning? | splitting by technical components or developer workload | 62, 70 |
+| **UBIQUITOUS LANGUAGE** | What exactly does the team talk about? | taking experts' jargon for the language, or freezing it in a glossary | 21, 23 |
+| **CONTEXT MAP** | What actual relationship exists between two contexts? | drawing the dreamed organization or the target architecture | 89-90 |
+| **PROBLEM / SOLUTION SPACE** | What to solve, and with which models? | treating subdomains as software deliverables | 57-59 |
 
 ---
 
-## 9. Tableau récapitulatif — relations de context map
+## 9. Summary table — context map relationships
 
-| Relation | Quand l'employer | Coût assumé | Page |
+| Relationship | When to use it | Accepted cost | Page |
 |---|---|---|---|
-| **PARTNERSHIP** | les deux équipes réussissent ou échouent ensemble | planification coordonnée, intégration co-gérée, releases couplées | 92 |
-| **SHARED KERNEL** | un petit sous-ensemble commun est identifié et les deux équipes veulent collaborer | noyau gelé sans consultation, intégration continue croisée ; « généralement évitée si possible » | 72, 92 |
-| **CUSTOMER-SUPPLIER** | dépendance à sens unique, l'amont peut vivre sans l'aval, mais il existe une direction commune | négociation et budget des tâches aval ; engagement de l'amont | 92 |
-| **CONFORMIST** | l'amont n'a aucune motivation à servir l'aval | l'aval est sans recours et adopte un modèle qu'il n'a pas choisi | 93 |
-| **ANTICORRUPTION LAYER** | contrôle ou communication insuffisants pour les relations coopératives | couche de traduction défensive, à construire et maintenir | 93 |
-| **OPEN HOST SERVICE** | un sous-système sert plusieurs clients et veut un protocole stable | protocole à concevoir ; traducteurs one-off pour les besoins isolés | 93 |
-| **PUBLISHED LANGUAGE** | il faut un medium commun entre modèles, souvent avec OHS | langage à documenter et à maintenir ; combinaison fréquente avec OHS | 93 |
-| **SEPARATE WAYS** | aucune relation fonctionnelle significative | intégration refusée ; le lien restera coûteux si le besoin apparaît | 93 |
-| **BIG BALL OF MUD** | un existant mélangé qu'on ne peut pas démêler maintenant | aucune modélisation fine à l'intérieur ; risque de débordement | 93-94 |
+| **PARTNERSHIP** | both teams succeed or fail together | coordinated planning, co-managed integration, coupled releases | 92 |
+| **SHARED KERNEL** | a small common subset is identified and both teams want to collaborate | kernel frozen without consultation, cross continuous integration; "generally avoided if possible" | 72, 92 |
+| **CUSTOMER-SUPPLIER** | one-way dependency, upstream can live without downstream, but a common direction exists | negotiation and budgeting of downstream tasks; upstream commitment | 92 |
+| **CONFORMIST** | upstream has no motivation to serve downstream | downstream has no recourse and adopts a model it did not choose | 93 |
+| **ANTICORRUPTION LAYER** | insufficient control or communication for cooperative relationships | defensive translation layer, to build and maintain | 93 |
+| **OPEN HOST SERVICE** | a subsystem serves several clients and wants a stable protocol | protocol to design; one-off translators for isolated needs | 93 |
+| **PUBLISHED LANGUAGE** | a common medium is needed between models, often with OHS | language to document and maintain; frequent combination with OHS | 93 |
+| **SEPARATE WAYS** | no significant functional relationship | integration refused; the link will remain costly if the need appears | 93 |
+| **BIG BALL OF MUD** | an existing tangle that cannot be untangled now | no fine modeling inside; risk of overflow | 93-94 |
 
-Note de lecture : dans le cas SaaSOvation, OHS/PL en amont et ACL en aval **coexistent** — « ce n'est pas une contradiction » : l'aval garde les principes de l'isolation avec « moins de complexité que pour consommer un BIG BALL OF MUD » (p. 94).
+Reading note: in the SaaSOvation case, OHS/PL upstream and ACL downstream **coexist** — "it is not a contradiction": downstream keeps isolation principles with "less complexity than consuming a BIG BALL OF MUD" (p. 94).
 
 ---
 
-## Signaux d'alerte
+## Warning signals
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Les objets du modèle n'ont que des getters et setters, et la logique est dans la couche au-dessus | Anémie confirmée ; « ce n'est pas un modèle de domaine du tout » | 14 |
-| Personne ne sait dans quelles situations métier une méthode est appelée | « anemia-induced memory loss » ; l'intention est perdue en semaines | 17, 19 |
-| Une méthode prend douze paramètres dont dix `null` | Un seul flux d'interface pour une douzaine de situations métier | 18-19, 24 |
-| On ajoute un `if (x != null)` par paramètre pour « gérer » les cas | La méthode « peut fonctionner incorrectement de plus de façons qu'elle ne peut fonctionner correctement » | 18-19 |
-| Les experts ne peuvent pas lire le code | « Il faudrait qu'ils soient programmeurs » : le modèle a échoué | 19 |
-| Le glossaire est à jour, le code ne l'est pas | Le discours de l'équipe et le code sont les seules dénotations garanties | 23 |
-| Les mêmes objets apparaissent à l'identique dans deux contextes | Probable erreur de modélisation, sauf SHARED KERNEL | 66 |
-| Le contexte suit la structure des packages ou des JAR | La frontière est technique, pas linguistique | 70-71 |
-| Deux équipes travaillent dans le même contexte | Langage divergent et mal défini | 72 |
-| Les concepts de sécurité peuplent le modèle cœur | Deux modèles en un ; « les linguistiques sont fausses ici » | 53-54 |
-| Un service cœur doit interroger un REPOSITORY d'un autre domaine pour agir | Le modèle est contaminé ; le concept manquant (`Author`) n'a pas été vu | 76 |
-| La carte montre l'organisation souhaitée | Elle doit capturer le terrain existant | 89 |
-| La relation réelle n'est pas celle qu'on croyait | CUSTOMER-SUPPLIER supposé, CONFORMIST subi : retard ou échec | 89 |
-| Le contexte aval réplique la base amont | Responsabilités indésirables ; ce n'est plus de l'autonomie | 100 |
-| L'objet traduit ressemble à s'y méprendre à l'objet distant | Trop de modèle étranger absorbé | 103 |
-| La carte n'est plus commentée | Elle est « cachée en pleine vue », donc inutile | 91 |
-| Le projet applique les patterns tactiques sans langage ni contexte | C'est du DDD-Lite ; bénéfice plafonné, dérive probable | 41 |
+| Model objects have only getters and setters, and logic is in the layer above | Confirmed anemia; "it is not a domain model at all" | 14 |
+| No one knows in which business situations a method is called | "anemia-induced memory loss"; intent is lost within weeks | 17, 19 |
+| A method takes twelve parameters, ten of them `null` | A single interface flow for a dozen business situations | 18-19, 24 |
+| An `if (x != null)` is added per parameter to "handle" cases | The method "can fail in more ways than it can work correctly" | 18-19 |
+| Experts cannot read the code | "They would have to be programmers": the model has failed | 19 |
+| The glossary is up to date, the code is not | The team's speech and the code are the only guaranteed denotations | 23 |
+| The same objects appear identically in two contexts | Probable modeling error, unless SHARED KERNEL | 66 |
+| The context follows package or JAR structure | The boundary is technical, not linguistic | 70-71 |
+| Two teams work in the same context | Divergent and poorly defined language | 72 |
+| Security concepts populate the core model | Two models in one; "the linguistics are wrong here" | 53-54 |
+| A core service must query another domain's REPOSITORY to act | The model is contaminated; the missing concept (`Author`) was not seen | 76 |
+| The map shows the desired organization | It must capture the existing terrain | 89 |
+| The actual relationship is not what was believed | Assumed CUSTOMER-SUPPLIER, suffered CONFORMIST: delay or failure | 89 |
+| The downstream context replicates the upstream database | Undesirable responsibilities; this is no longer autonomy | 100 |
+| The translated object looks exactly like the distant object | Too much foreign model absorbed | 103 |
+| The map is no longer commented on | It is "hidden in plain sight", hence useless | 91 |
+| The project applies tactical patterns without language or context | It is DDD-Lite; capped benefit, probable drift | 41 |
+| A `saveCustomer()`-style method takes a dozen parameters | Missing business intent, hidden complexity | 16-19 |
 
 ---
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Utiliser DDD sur du CRUD pur.** « Ne gaspillez pas le temps et l'argent de votre entreprise avec DDD » (p. 11).
-- **Prendre le jargon des experts pour l'UBIQUITOUS LANGUAGE.** Ce n'est ni le langage du métier, ni la terminologie du secteur, ni le jargon des experts (p. 20-21).
-- **Imposer un langage unique à toute l'entreprise.** « Vous échouerez » (p. 25).
-- **Conserver dans le contexte un concept absent du langage.** « S'il n'est pas dans votre UBIQUITOUS LANGUAGE, il ne devrait pas être introduit dans votre modèle » (p. 69).
-- **Laisser un `if (param != null)` tenir lieu de règle métier.** La garde appartient au comportement de l'objet, pas au setter (p. 32-34).
-- **Publier les événements de domaine depuis le client du modèle.** « Cela ferait fuir la logique du domaine hors du modèle. Mauvais » (p. 34).
-- **Découper les contextes selon les composants techniques ou la répartition des tâches.** « Les composants techniques ne définissent pas le contexte » ; les fausses frontières fragmentent le langage (p. 70-71).
-- **Mettre deux équipes sur un seul BOUNDED CONTEXT.** « Une seule équipe doit travailler dans un seul BOUNDED CONTEXT » (p. 71).
-- **Dessiner la carte de l'avenir ou de l'architecture cible.** « Cartographiez le présent, pas le futur imaginé » (p. 89) ; ce n'est pas un diagramme de topologie (p. 90).
-- **Appliquer une modélisation sophistiquée dans un BIG BALL OF MUD.** On trace la frontière, on nomme, et on surveille le débordement (p. 93-94).
+- **Using DDD on pure CRUD.** "Do not waste your company's time and money with DDD" (p. 11).
+- **Taking experts' jargon for the UBIQUITOUS LANGUAGE.** It is neither the business language, nor industry terminology, nor experts' jargon (p. 20-21).
+- **Imposing a single language on the whole enterprise.** "You will fail" (p. 25).
+- **Keeping a concept in the context that is absent from the language.** "If it is not in your UBIQUITOUS LANGUAGE, it should not be introduced into your model" (p. 69).
+- **Letting an `if (param != null)` stand in for a business rule.** The guard belongs in the object's behavior, not the setter (p. 32-34).
+- **Publishing domain events from the model's client.** "That would leak domain logic out of the model. Bad" (p. 34).
+- **Splitting contexts according to technical components or task allocation.** "Technical components do not define the context"; false boundaries fragment the language (p. 70-71).
+- **Putting two teams on a single BOUNDED CONTEXT.** "One team should work in one BOUNDED CONTEXT" (p. 71).
+- **Drawing the map of the future or of the target architecture.** "Map the present, not the imagined future" (p. 89); it is not a topology diagram (p. 90).
+- **Applying sophisticated modeling in a BIG BALL OF MUD.** Draw the boundary, name it, and watch for overflow (p. 93-94).

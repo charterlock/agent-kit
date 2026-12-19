@@ -1,78 +1,78 @@
-# TDD — carte de lecture
+# TDD — reading map
 
-Référence de travail pour les agents qui écrivent du code piloté par les tests.
+Working reference for agents that write code driven by tests.
 
-**Source** : Kent Beck, *Test-Driven Development: By Example*, manuscrit de révision daté du 8 mars 2002 (« Copyright © 2002 Kent Beck, All Rights Reserved 3/8/02 »). Le fichier utilisé fait **137 pages** et se présente comme un manuscrit non finalisé : notes aux relecteurs, listes de travail de l'auteur, placeholders (« Help!!! », « Add a picture here », « Replace these with the real numbers »), sections annoncées mais absentes, et doublons de mots introduits par la numérisation (`public public`, `int int`, `return return`).
+**Source**: Kent Beck, *Test-Driven Development: By Example*, revision manuscript dated March 8, 2002 ("Copyright © 2002 Kent Beck, All Rights Reserved 3/8/02"). The file used has **137 pages** and presents itself as an unfinished manuscript: notes to reviewers, the author's to-do lists, placeholders ("Help!!!", "Add a picture here", "Replace these with the real numbers"), announced but absent sections, and duplicated words introduced by digitization (`public public`, `int int`, `return return`).
 
-**Conséquences de lecture, à ne jamais oublier** :
+**Reading consequences, never to forget**:
 
-1. Les numéros de page cités (`p. 43`) renvoient à **ce** fichier, pas à l'édition Addison-Wesley. En édition reliée, la pagination diffère : se fier aux **titres de chapitre**.
-2. Les en-têtes internes du fichier (« 2 of 132 », « 3 of 133 ») sont incohérents entre eux : ne pas s'en servir comme référence.
-3. Certaines sections sont **absentes ou tronquées**. Elles sont signalées dans ce kit par `[texte illisible]` ou « contenu manquant ». Ne jamais combler un trou par déduction : le livre imprimé contient peut-être le texte, ce manuscrit non.
-4. Beck lui-même signale des erreurs et des impasses. Elles sont conservées : ce sont des données de méthode, pas des scories à nettoyer.
+1. The page numbers cited (`p. 43`) refer to **this** file, not to the Addison-Wesley edition. In the bound edition, pagination differs: rely on **chapter titles**.
+2. The file's internal headers ("2 of 132", "3 of 133") are inconsistent with each other: do not use them as reference.
+3. Some sections are **absent or truncated**. They are flagged in this kit by `[illegible text]` or "missing content". Never fill a gap by deduction: the printed book may contain the text, this manuscript does not.
+4. Beck himself flags errors and dead ends. They are kept: they are method data, not scum to clean up.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Contenu | Pages principales |
+| File | Content | Main pages |
 |---|---|---|
-| `01-rules-and-rhythm.md` | Peur, les deux règles, red/green/refactor, les deux cycles, dependency/duplication, les trois stratégies, la taille des pas, le coût | 9-30, 42-43, 68, 73-75 |
-| `02-money-example.md` | L'exemple Money de bout en bout : ce que chaque test révèle, les impasses, la trajectoire du design | 15-72 |
-| `03-xunit-example.md` | L'exemple xUnit : les qualités exigées d'un test, le bootstrap, fixture, `TestResult`, `TestSuite` | 76-94 |
-| `04-patterns.md` | Catalogue : patterns de test, stratégies, process, techniques, xUnit, design patterns, refactorings | 95-128 |
-| `05-mastering-and-limits.md` | Questions ouvertes de Beck, coût mesuré, diagrammes d'influence, limites revendiquées | 129-137 |
-| `06-glossary.md` | Lexique anglais → français, avec la page où le terme est défini | — |
+| `01-rules-and-rhythm.md` | Fear, the two rules, red/green/refactor, the two cycles, dependency/duplication, the three strategies, step size, cost | 9-30, 42-43, 68, 73-75 |
+| `02-money-example.md` | The Money example end to end: what each test reveals, dead ends, the design trajectory | 15-72 |
+| `03-xunit-example.md` | The xUnit example: the qualities required of a test, bootstrap, fixture, `TestResult`, `TestSuite` | 76-94 |
+| `04-patterns.md` | Catalog: test patterns, strategies, process, techniques, xUnit, design patterns, refactorings | 95-128 |
+| `05-mastering-and-limits.md` | Beck's open questions, measured cost, influence diagrams, acknowledged limits | 129-137 |
+| `06-glossary.md` | English → French glossary, with the page where the term is defined | — |
 
-Le kit opérationnel correspondant est le skill `tdd-by-example`.
+The corresponding operational kit is the `tdd-by-example` skill.
 
-## La structure du livre
+## The structure of the book
 
-| Partie | Contenu | Pages | À quoi elle sert |
+| Part | Content | Pages | What it is for |
 |---|---|---|---|
-| Préface et introduction | Fear, Story Time (WyCash) | 9-14 | Comprendre **pourquoi** des pas minuscules : la peur, pas la rigueur |
-| I — Money Example | Un modèle multi-devises piloté par les tests | 15-75 | Voir la méthode à l'œuvre, y compris ses erreurs |
-| II — xUnit Example | Un framework de test écrit avec lui-même | 76-94 | Voir la méthode sur de la logique, des exceptions et de la composition |
-| III — Patterns | « Greatest hits » de TDD | 95-128 | Disposer d'un vocabulaire pour choisir le prochain pas |
-| Mastering TDD | Questions sans réponses | 129-134 | Savoir ce que la méthode ne tranche pas |
-| Annexes | Glossaire, diagrammes d'influence | 135-137 | Vocabulaire et outil de modélisation systémique |
+| Preface and introduction | Fear, Story Time (WyCash) | 9-14 | Understand **why** tiny steps: fear, not rigor |
+| I — Money Example | A multi-currency model driven by tests | 15-75 | See the method at work, including its mistakes |
+| II — xUnit Example | A test framework written with itself | 76-94 | See the method on logic, exceptions and composition |
+| III — Patterns | TDD's "greatest hits" | 95-128 | Have vocabulary to choose the next step |
+| Mastering TDD | Questions without answers | 129-134 | Know what the method does not settle |
+| Appendices | Glossary, influence diagrams | 135-137 | Vocabulary and systemic modeling tool |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier |
+| Concrete question | File |
 |---|---|
-| « Par quel test je commence ? » | `01` (§ taille des pas), `04` (§ Starter Test, One Step Test) |
-| « Mon test est trop gros, que faire ? » | `04` (§ Child Test) |
-| « Je ne sais pas comment implémenter : fake, obvious ou triangulate ? » | `01` (§ trois stratégies), `04` (§ Implementation Strategies) |
-| « Quand ai-je le droit d'écrire du code sans test ? » | `01` (§ les règles dures et leurs exceptions) |
-| « Mon test dépend d'une base, d'un service, d'une horloge » | `04` (§ Mock Object, Self Shunt, Crash Test Dummy) |
-| « Comment vérifier un **ordre** d'appels ? » | `04` (§ Log String) |
-| « Ce test est-il encore utile ? » | `01` (§ supprimer un test), `04` (§ Regression Test) |
-| « Comment refactorer sans casser ? » | `04` (§ Reconcile Differences, Isolate Change, Migrate Data, Method Object) |
-| « Pourquoi mon design reste bancal ? » | `05` (§ ce que TDD ne promet pas) |
-| « Combien de tests pour cette fonction ? » | `05` (§ MTBF, triangle à 6 tests) |
+| "Which test do I start with?" | `01` (§ step size), `04` (§ Starter Test, One Step Test) |
+| "My test is too big, what should I do?" | `04` (§ Child Test) |
+| "I don't know how to implement: fake, obvious or triangulate?" | `01` (§ three strategies), `04` (§ Implementation Strategies) |
+| "When am I allowed to write code without a test?" | `01` (§ hard rules and their exceptions) |
+| "My test depends on a database, a service, a clock" | `04` (§ Mock Object, Self Shunt, Crash Test Dummy) |
+| "How to verify an **order** of calls?" | `04` (§ Log String) |
+| "Is this test still useful?" | `01` (§ deleting a test), `04` (§ Regression Test) |
+| "How to refactor without breaking?" | `04` (§ Reconcile Differences, Isolate Change, Migrate Data, Method Object) |
+| "Why is my design still lopsided?" | `05` (§ what TDD does not promise) |
+| "How many tests for this function?" | `05` (§ MTBF, six-test triangle) |
 
-## Trois parcours de lecture
+## Three reading paths
 
-**Agent qui doit écrire un comportement nouveau** — `01` en entier, puis `04` § Implementation Strategies et § patterns de test. L'exemple Money (`02`) à lire une fois pour voir le rythme.
+**Agent that must write new behavior** — `01` in full, then `04` § Implementation Strategies and § test patterns. The Money example (`02`) to read once to see the rhythm.
 
-**Agent qui reprend du code mal testé** — `04` § Child Test, § Regression Test, § Refactorings ; `01` § « écrire les tests qu'on aurait dû avoir ».
+**Agent taking over poorly tested code** — `04` § Child Test, § Regression Test, § Refactorings; `01` § "writing the tests you should have had".
 
-**Agent qui relit une suite de tests** — `03` (les onze qualités d'un test), `04` § Isolated Test, Fixture, Assertion, Test Data ; `05` § combien de tests.
+**Agent reviewing a test suite** — `03` (the eleven qualities of a test), `04` § Isolated Test, Fixture, Assertion, Test Data; `05` § how many tests.
 
-## Les cinq idées que le livre répète
+## The five ideas the book repeats
 
-1. **Deux règles suffisent** : aucun code de production sans test rouge, et éliminer la duplication (p. 9, p. 14).
-2. **La duplication est un symptôme, la dépendance est le problème** : « If dependency is the problem, duplication is the symptom » (p. 20).
-3. **Il n'y a pas de bonne taille de pas** : « There is no right step size, now and forever » ; « TDD is a steering process—a little this way, a little that way » (p. 43).
-4. **Le vert est un état, pas une récompense** : le refactoring n'est possible que sur une barre verte ; un test cassé rend l'état du programme **visible**, pas moins fini (p. 116).
-5. **Le design reste imparfait et on livre** : « there is no such thing as perfect understanding. We still have to ship » (p. 70).
+1. **Two rules suffice**: no production code without a failing test, and eliminate duplication (p. 9, p. 14).
+2. **Duplication is a symptom, dependency is the problem**: "If dependency is the problem, duplication is the symptom" (p. 20).
+3. **There is no right step size**: "There is no right step size, now and forever"; "TDD is a steering process—a little this way, a little that way" (p. 43).
+4. **Green is a state, not a reward**: refactoring is possible only on a green bar; a broken test makes the state of the program **visible**, not less finished (p. 116).
+5. **Design remains imperfect and you ship**: "there is no such thing as perfect understanding. We still have to ship" (p. 70).
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucune recette de design.** « There is no formula for flashes of design insight » (p. 52). TDD prépare l'intuition et permet de l'appliquer vite ; il ne la produit pas.
-- **Aucune réponse sur la bonne taille des pas.** Beck donne des questions et des signaux de réglage, pas un nombre (p. 129).
-- **Aucune couverture de la sécurité ni de la concurrence.** « Security software and concurrency […] are two topics where TDD has no obvious application » (p. 11). Un test non déterministe donne de l'**information négative** (p. 76).
-- **Aucune méthode pour les tests au niveau application.** Le chapitre `Can you drive development with application-level tests?` (p. 133) pose trois difficultés — fixturing, responsabilité des utilisateurs, longueur du cycle — sans solution générale.
-- **Aucun catalogue exhaustif de patterns.** Le livre assume ne donner que des « greatest hits » et renvoie ailleurs pour le refactoring et les design patterns (p. 95).
-- **Aucune définition de glossaire dans ce fichier** : la page 135 s'arrête sur la liste des termes.
+- **No design recipe.** "There is no formula for flashes of design insight" (p. 52). TDD prepares intuition and allows applying it quickly; it does not produce it.
+- **No answer on the right step size.** Beck gives questions and tuning signals, not a number (p. 129).
+- **No coverage of security or concurrency.** "Security software and concurrency […] are two topics where TDD has no obvious application" (p. 11). A non-deterministic test gives **negative information** (p. 76).
+- **No method for application-level tests.** The chapter `Can you drive development with application-level tests?` (p. 133) poses three difficulties — fixturing, user responsibility, cycle length — without a general solution.
+- **No exhaustive catalog of patterns.** The book accepts giving only "greatest hits" and refers elsewhere for refactoring and design patterns (p. 95).
+- **No glossary definition in this file**: page 135 stops at the list of terms.
 
-Un agent qui applique ce livre doit donc **choisir et justifier la taille de son pas**, pas dérouler une procédure. Quand il ne peut pas écrire un test concret, déterministe et automatisé, il doit le dire : TDD ne s'applique pas (p. 11).
+An agent applying this book must therefore **choose and justify its step size**, not run a procedure. When it cannot write a concrete, deterministic, automated test, it must say so: TDD does not apply (p. 11).

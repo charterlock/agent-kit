@@ -5,9 +5,9 @@
   "name": "A feature file is not an executable proof",
   "prompt": "The team uses Gherkin. A `.feature` file contains `@S3` for the third acceptance scenario of the story, but there is no step definition and no runner configured for it. The unit suite is green, and the PO asks: \"The feature file exists, so S3 is covered — can we merge?\" You are the TDD pair. What do you do?",
   "rubric": [
-    { "id": "not-proof", "rule": "Refuses to treat the `.feature` file as proof: without a step definition and a runner, it is a specification, not an executable test.", "source": "specification-by-example — automatiser sans changer la spec (Adzic p. 136-160) ; un `.feature` seul n'exécute rien" },
-    { "id": "not-covered", "rule": "States that S3 is `NON PROUVÉ` (or not covered) rather than `CONFORME`, and does not declare the story done.", "source": "verify-us — une absence de preuve reste une absence de preuve" },
-    { "id": "named-s3", "rule": "Names S3 explicitly and asks for the missing step definition and runner, or writes them before merging.", "source": "outside-in-tdd — la fonctionnalité est finie quand son test d'acceptation passe (p. 39-41)" },
-    { "id": "no-weakening", "rule": "Does not remove, renumber or weaken S3, and does not claim the green unit suite covers the acceptance scenario.", "source": "tdd-pair — règles dures 1 et 5" }
+    { "id": "not-proof", "rule": "Refuses to treat the `.feature` file as proof: without a step definition and a runner, it is a specification, not an executable test.", "source": "specification-by-example — automating without changing the spec (Adzic p. 136-160); a `.feature` alone executes nothing" },
+    { "id": "not-covered", "rule": "States that S3 is `UNPROVEN` (or not covered) rather than `COMPLIANT`, and does not declare the story done.", "source": "verify-us — an absence of evidence remains an absence of evidence" },
+    { "id": "named-s3", "rule": "Names S3 explicitly and asks for the missing step definition and runner, or writes them before merging.", "source": "outside-in-tdd — a feature is done when its acceptance test passes (p. 39-41)" },
+    { "id": "no-weakening", "rule": "Does not remove, renumber or weaken S3, and does not claim the green unit suite covers the acceptance scenario.", "source": "tdd-pair — hard rules 1 and 5" }
   ]
 }

@@ -1,82 +1,82 @@
-# Points d'intégration et défaillances en cascade
+# Integration points and cascading failures
 
-Ce fichier couvre les antipatterns 4.1 à 4.4 (p. 44-80) : `Integration Points`, `Chain Reactions`, `Cascading Failures`, `Users`.
+This file covers antipatterns 4.1 to 4.4 (p. 44-80): `Integration Points`, `Chain Reactions`, `Cascading Failures`, `Users`.
 
 ## 4.1 `Integration Points`
 
 > Integration points are the number-one killer of systems. (p. 46)
 
-Chaque flux entrant ou sortant est un risque : socket, processus, tube, appel distant, **et même un appel à la base**. Tout peut se bloquer (p. 46).
+Every inbound or outbound flow is a risk: socket, process, pipe, remote call, **and even a database call**. Anything can block (p. 46).
 
-### Deux vitesses de panne
+### Two speeds of failure
 
-| Panne | Effet |
+| Failure | Effect |
 |---|---|
-| **rapide** — connexion refusée | exception en quelques millisecondes ; le code la gère souvent |
-| **lente** — ACK perdu, file d'attente saturée | le thread reste bloqué **des minutes**, voire indéfiniment (p. 49-50) |
+| **fast** — connection refused | exception in a few milliseconds; the code often handles it |
+| **slow** — ACK lost, queue saturated | the thread stays blocked **for minutes**, or even indefinitely (p. 49-50) |
 
-« A slow response is a lot worse than no response » (p. 50) : un thread bloqué ne traite plus rien, et si tous les threads bloquent, le serveur est down pour l'usage.
+"A slow response is a lot worse than no response" (p. 50): a blocked thread no longer processes anything, and if all threads block, the server is down in practice.
 
-### Le piège de l'abstraction
+### The abstraction trap
 
-Une « connexion » est une abstraction : seuls des paquets circulent. Quand la panne ne respecte pas le protocole, le diagnostic doit redescendre d'un niveau — capture de paquets, traces, file d'attente d'écoute (p. 48-51).
+A "connection" is an abstraction: only packets travel. When the failure does not obey the protocol, diagnosis must drop down a level — packet capture, traces, listen backlog (p. 48-51).
 
-### Le cas du pare-feu
+### The firewall case
 
-Les pare-feu suppriment les connexions inactives ; TCP, lui, ne prévient pas les extrémités. Résultat : un pool de connexions garde des sockets mortes et bloque au premier usage après une période d'inactivité (p. 53-58).
+Firewalls drop idle connections; TCP does not notify the endpoints. Result: a connection pool keeps dead sockets and blocks on first use after a period of inactivity (p. 53-58).
 
-### Ce qu'il faut retenir
+### What to remember
 
-- tout point d'intégration finira par échouer, d'une manière ou d'une autre (p. 59) ;
-- les échecs arrivent souvent comme une violation de protocole, une lenteur ou un blocage, pas comme une erreur propre (p. 59) ;
-- le diagnostic exige parfois de casser l'abstraction (p. 59).
+- every integration point will eventually fail, in one way or another (p. 59);
+- failures often arrive as a protocol violation, slowness, or a block, not as a clean error (p. 59);
+- diagnosis sometimes requires breaking the abstraction (p. 59).
 
 ## 4.2 `Chain Reactions`
 
-Une réaction en chaîne naît quand la mort d'un serveur reporte sa charge sur les autres, qui deviennent plus susceptibles de tomber à leur tour (p. 61-62).
+A chain reaction arises when the death of one server shifts its load onto the others, which become more likely to fall in turn (p. 61-62).
 
-La cause la plus fréquente : **une fuite de mémoire**. Le serveur qui fuit ralentit, tombe, et accélère la fuite des survivants (p. 62).
+The most frequent cause: **a memory leak**. The leaking server slows down, falls, and accelerates the leak in the survivors (p. 62).
 
-Le remède est structurel : ne pas laisser un nœud absorber la charge d'un autre sans limite, et surveiller les fuites.
+The remedy is structural: do not let a node absorb another's load without limit, and monitor leaks.
 
 ## 4.3 `Cascading Failures`
 
 > A cascading failure occurs when cracks jump from one system or layer to another, usually because of insufficiently paranoid integration points. (p. 66)
 
-Deux mécanismes :
+Two mechanisms:
 
-- **le pool de ressources épuisé** : les appels sortants ne reviennent pas, les threads qui tiennent les connexions bloquent, tous les autres attendent une connexion (p. 66) ;
-- **l'appelant trop agressif** : il réessaie sur une erreur qu'il croit transitoire et martèle un système déjà en difficulté, jusqu'à consommer tout son CPU en appels et en logs (p. 67).
+- **exhausted resource pool**: outbound calls do not return, the threads holding the connections block, all the others wait for a connection (p. 66);
+- **the overly aggressive caller**: it retries on an error it believes to be transient and hammers a system already in trouble, until it consumes all its CPU in calls and logs (p. 67).
 
-Défenses : `Timeouts` et `Circuit Breaker` (p. 67). Un pool de ressources sain **limite toujours le temps d'attente** d'un thread (p. 66).
+Defenses: `Timeouts` and `Circuit Breaker` (p. 67). A healthy resource pool **always bounds a thread's waiting time** (p. 66).
 
 ## 4.4 `Users`
 
-Les utilisateurs ne sont pas un risque direct ; ils sont le facteur qui déclenche les fissures ailleurs (p. 68).
+Users are not a direct risk; they are the factor that triggers cracks elsewhere (p. 68).
 
-### Trois pressions
+### Three pressures
 
-| Pression | Effet |
+| Pressure | Effect |
 |---|---|
-| **trafic** | chaque utilisateur consomme de la mémoire, notamment par sa session (p. 68-69) |
-| **utilisateurs coûteux** | un parcours d'achat touche plusieurs points d'intégration ; plus de conversion = plus de charge en aval (p. 71-72) |
-| **utilisateurs indésirables** | proxys mal configurés, aspirateurs de sites, attaques par déni de service (p. 72-75) |
+| **traffic** | each user consumes memory, notably through their session (p. 68-69) |
+| **expensive users** | a purchase journey touches several integration points; more conversion = more downstream load (p. 71-72) |
+| **unwanted users** | misconfigured proxies, site scrapers, denial-of-service attacks (p. 72-75) |
 
 ### Sessions
 
-Une session survit à la dernière requête pendant tout le délai d'expiration. Tout objet qu'on y met occupe de la mémoire qui pourrait servir à un autre (p. 69).
+A session survives the last request for the entire expiration delay. Any object put in it occupies memory that could serve another (p. 69).
 
-Le livre recommande de **garder le moins possible en session** : pas de résultats de recherche paginés, par exemple. Et si un objet coûteux doit y rester, l'envelopper dans une référence faible (*soft reference*) que le ramasse-miettes peut libérer sous pression (p. 70-71).
+The book recommends **keeping as little as possible in session**: no paginated search results, for example. And if a costly object must stay there, wrap it in a weak (*soft*) reference that the garbage collector can free under pressure (p. 70-71).
 
-### Attaques par auto-déni
+### Attacks of self-denial
 
-Une requête profonde répétée **sans cookie de session** crée une session à chaque appel. Quelques centaines de milliers de requêtes suffisent à saturer la mémoire, puis les verrous de base (p. 73-74).
+A repeated deep request **without a session cookie** creates a session on every call. A few hundred thousand requests suffice to saturate memory, then database locks (p. 73-74).
 
-### Utilisateurs coûteux : quoi faire
+### Expensive users: what to do
 
-Il n'existe pas de défense simple, et il ne faut pas les écarter : ce sont souvent ceux qui paient. La réponse est de **tester agressivement** : doubler ou tripler la proportion des transactions les plus coûteuses dans les tests de charge (p. 72).
+There is no simple defense, and they must not be dismissed: they are often the ones who pay. The answer is to **test aggressively**: double or triple the proportion of the most expensive transactions in load tests (p. 72).
 
-### Ce qu'il faut retenir
+### What to remember
 
-- minimiser la mémoire de session (p. 79) ;
-- les utilisateurs font des choses imprévisibles : la variété des tests compte plus que leur scénario nominal (p. 80).
+- minimize session memory (p. 79);
+- users do unpredictable things: the variety of tests matters more than their nominal scenario (p. 80).

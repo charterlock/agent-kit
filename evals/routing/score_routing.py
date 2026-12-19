@@ -56,7 +56,7 @@ def load_catalog(root: Path = ROOT) -> list[dict]:
 def load_cases(path: Path = CASES) -> list[dict]:
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(data, list):
-        raise SystemExit(f"{path} : un tableau de cas est attendu")
+        raise SystemExit(f"{path}: a list of cases is expected")
     return data
 
 
@@ -68,32 +68,32 @@ def validate(cases: list[dict], catalog: list[dict]) -> list[str]:
     for case in cases:
         cid = case.get("id")
         if not cid:
-            problems.append("un cas n'a pas d'id")
+            problems.append("a case has no id")
             continue
         if cid in seen:
-            problems.append(f"{cid} : id dupliqué")
+            problems.append(f"{cid}: duplicate id")
         seen.add(cid)
 
         expected = case.get("expected")
         if not expected or "kind" not in expected or "name" not in expected:
-            problems.append(f"{cid} : expected manquant")
+            problems.append(f"{cid}: missing expected")
         elif expected["kind"] != "none":
             if (expected["kind"], expected["name"]) not in known:
                 problems.append(
-                    f"{cid} : expected {expected['kind']}/{expected['name']} "
-                    "absent du catalogue"
+                    f"{cid}: expected {expected['kind']}/{expected['name']} "
+                    "not in the catalog"
                 )
 
         for alt in case.get("accept", []):
             if not isinstance(alt, dict) or "kind" not in alt or "name" not in alt:
-                problems.append(f"{cid} : accept doit être un objet {{kind, name}}")
+                problems.append(f"{cid}: accept must be a {{kind, name}} object")
             elif alt["kind"] != "none" and (alt["kind"], alt["name"]) not in known:
                 problems.append(
-                    f"{cid} : accept {alt['kind']}/{alt['name']} absent du catalogue"
+                    f"{cid}: accept {alt['kind']}/{alt['name']} not in the catalog"
                 )
 
         if not case.get("prompt"):
-            problems.append(f"{cid} : prompt vide")
+            problems.append(f"{cid}: empty prompt")
 
     return problems
 
@@ -107,11 +107,11 @@ def catalog_text(catalog: list[dict]) -> str:
 
 def case_prompt(case: dict, catalog: list[dict]) -> str:
     return (
-        "Tu es un routeur. Choisis exactement une entrée du catalogue pour la question.\n"
-        'Si aucune entrée ne convient, réponds "none".\n'
-        'Réponds par un JSON strict : {"choice": "<nom>", '
-        '"kind": "skill|agent|command|none", "why": "<une phrase>"}.\n'
-        "N'invente aucune entrée hors catalogue.\n\n"
+        "You are a router. Choose exactly one catalog entry for the question.\n"
+        'If no entry fits, answer "none".\n'
+        'Answer with strict JSON: {"choice": "<name>", '
+        '"kind": "skill|agent|command|none", "why": "<one sentence>"}.\n'
+        "Do not invent any entry outside the catalog.\n\n"
         f"## Catalogue\n{catalog_text(catalog)}\n\n"
         f"## Question\n{case['prompt']}\n"
     )
@@ -122,12 +122,12 @@ def batch_prompt(cases: list[dict], catalog: list[dict]) -> str:
         f"### {case['id']}\n{case['prompt']}" for case in cases
     )
     return (
-        "Tu es un routeur. Pour chaque question, choisis exactement une entrée "
-        "du catalogue.\n"
-        'Si aucune entrée ne convient, réponds "none".\n'
-        'Réponds par un JSON strict : {"<id>": {"choice": "<nom>", '
-        '"kind": "skill|agent|command|none", "why": "<une phrase>"}, ...}.\n'
-        "N'invente aucune entrée hors catalogue.\n\n"
+        "You are a router. For each question, choose exactly one catalog "
+        "entry.\n"
+        'If no entry fits, answer "none".\n'
+        'Answer with strict JSON: {"<id>": {"choice": "<name>", '
+        '"kind": "skill|agent|command|none", "why": "<one sentence>"}, ...}.\n'
+        "Do not invent any entry outside the catalog.\n\n"
         f"## Catalogue\n{catalog_text(catalog)}\n\n"
         f"## Questions\n{questions}\n"
     )
@@ -142,7 +142,7 @@ def load_answers(path: str) -> dict:
         return answers
     data = json.loads(target.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
-        raise SystemExit(f"{path} : un objet {{id: réponse}} est attendu")
+        raise SystemExit(f"{path}: an {{id: answer}} object is expected")
     return data
 
 
@@ -201,7 +201,7 @@ def report(rows: list[dict], catalog: list[dict]) -> None:
     missing = sum(1 for row in rows if row["status"] == "missing")
     print(f"Top-1 : {ok}/{total} ({pct(ok, total)})")
     print(f"Exact : {exact}/{total} ({pct(exact, total)})")
-    print(f"Sans réponse : {missing}")
+    print(f"No answer: {missing}")
 
     for kind in KINDS:
         subset = [row for row in rows if row["case"]["expected"]["kind"] == kind]
@@ -211,11 +211,11 @@ def report(rows: list[dict], catalog: list[dict]) -> None:
 
     misses = [row for row in rows if row["status"] != "ok"]
     if misses:
-        print("\nManqués :")
+        print("\nMisses:")
         for row in misses:
             expected = row["case"]["expected"]["name"]
             got = row["got"] or "—"
-            print(f"  {row['case']['id']:<10} attendu {expected:<30} obtenu {got}")
+            print(f"  {row['case']['id']:<10} expected {expected:<30} got {got}")
 
     covered = {
         (row["case"]["expected"]["kind"], row["case"]["expected"]["name"])
@@ -225,7 +225,7 @@ def report(rows: list[dict], catalog: list[dict]) -> None:
         entry for entry in catalog if (entry["kind"], entry["name"]) not in covered
     ]
     if uncovered:
-        print("\nEntrées sans cas :")
+        print("\nEntries without a case:")
         for entry in uncovered:
             print(f"  {entry['kind']}/{entry['name']}")
 
@@ -233,11 +233,11 @@ def report(rows: list[dict], catalog: list[dict]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cases", default=str(CASES))
-    parser.add_argument("--prompts", action="store_true", help="un prompt par cas")
-    parser.add_argument("--batch", action="store_true", help="un prompt pour tous les cas")
-    parser.add_argument("--case", help="limite --prompts à un id")
-    parser.add_argument("--answers", help="fichier JSON ou dossier de réponses")
-    parser.add_argument("--check", action="store_true", help="valide le jeu de cas")
+    parser.add_argument("--prompts", action="store_true", help="one prompt per case")
+    parser.add_argument("--batch", action="store_true", help="one prompt for all cases")
+    parser.add_argument("--case", help="limit --prompts to one id")
+    parser.add_argument("--answers", help="JSON file or folder of answers")
+    parser.add_argument("--check", action="store_true", help="validate the case set")
     args = parser.parse_args(argv)
 
     cases = load_cases(Path(args.cases))
@@ -246,16 +246,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.check:
         for problem in problems:
-            print(f"[cas] {problem}")
+            print(f"[case] {problem}")
         print(
-            f"{len(cases)} cas, {len(catalog)} entrées, "
-            f"{len(problems)} problème(s)"
+            f"{len(cases)} cases, {len(catalog)} entries, "
+            f"{len(problems)} problem(s)"
         )
         return 1 if problems else 0
 
     if problems:
         for problem in problems:
-            print(f"[cas] {problem}")
+            print(f"[case] {problem}")
         return 1
 
     if args.prompts:
@@ -273,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
         report(score(cases, load_answers(args.answers)), catalog)
         return 0
 
-    parser.error("choisir --check, --prompts, --batch ou --answers")
+    parser.error("choose --check, --prompts, --batch or --answers")
     return 2
 
 

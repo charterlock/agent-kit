@@ -120,7 +120,7 @@ A graph can call a versioned subgraph: an **embedded subprocess** shares the par
 
 | The subgraph… | Form |
 |---|---|
-| has its own lifecycle, suspension and version | **call** (`uses: nom@version`) |
+| has its own lifecycle, suspension and version | **call** (`uses: name@version`) |
 | is a mere control abbreviation, with no state of its own | embed, or no node |
 | is reused by several graphs | **versioned call** |
 | has no executable gate of its own | reject |
@@ -139,14 +139,14 @@ node s3
   fail: suspend:dev-stuck
 ```
 
-1. `uses` has the form `nom@version`; the `docs/agent-kit/graphs/` registry resolves the version.
+1. `uses` has the form `name@version`; the `docs/agent-kit/graphs/` registry resolves the version.
 2. `with` supplies every input declared by the subgraph, and nothing else.
 3. `out` binds the outputs; required as soon as the subgraph declares any.
 4. The call node has **no `check`, no `gate`, no `sees`**: the gate is the subgraph's; two gates can contradict each other.
 5. The subgraph has **exactly one `stop`**, **at least one executable gate** and a `version`.
 6. `max-depth` bounds the depth; a call cycle is rejected.
 7. The host prefixes the child's suspensions (`s3.test-design`), maps its failure to `fail` and keeps its history as evidence.
-8. `foreach: <revue>` reserves for the call node the loop over the findings of a `review: code` node: one call per finding, `max` a strictly positive integer, `${finding.<champ>}` and `${finding.location}` (`fichier:ligne`, or `fichier` if `line` is `null`) in `with`; unknown placeholder rejected. The `code-reviewer` returns the mandatory `findings` block; the runner tolerates its absence (unstructured, nothing to iterate over) and rejects an invalid block.
+8. `foreach: <review>` reserves for the call node the loop over the findings of a `review: code` node: one call per finding, `max` a strictly positive integer, `${finding.<field>}` and `${finding.location}` (`file:line`, or `file` if `line` is `null`) in `with`; unknown placeholder rejected. The `code-reviewer` returns the mandatory `findings` block; the runner tolerates its absence (unstructured, nothing to iterate over) and rejects an invalid block.
 
 The call does not make the subgraph more honest; replaying the test before the fix remains the external evidence.
 
@@ -228,7 +228,7 @@ The request:
 | “Make me a graph for the whole project” | Refuse: one graph per cap, not for the company. |
 | “Add a node that decides whether the step is good” | Refuse: self-assessment with a node name. |
 | “Copy the subgraph into the parent” | Refuse: a reusable subgraph is a versioned call, not a copy. |
-| “Call a subgraph without a version” | Refuse: `uses` requires `nom@version`; otherwise the parent changes under its feet. |
+| “Call a subgraph without a version” | Refuse: `uses` requires `name@version`; otherwise the parent changes under its feet. |
 | “Add a gate on the call node” | Refuse: the gate is the subgraph's; two gates can contradict each other. |
 | “We'll suspend later” | Refuse: an open question left unsuspended will be decided by default. |
 | “You can infer the cap from the code” | Refuse: the code says the what, not the why; suspend. |
@@ -238,6 +238,6 @@ The request:
 1. **The cap** — restated in one sentence, with its provenance.
 2. **The graph** — a complete ```` ```graph ```` block, compliant with the §8 checklist.
 3. **The gates** — one line per node: what verifies it, and who decides; for a call node, the gate is the subgraph's.
-4. **The composition** — called subgraphs (`nom@version`), inputs supplied, outputs bound; “none” if flat.
+4. **The composition** — called subgraphs (`name@version`), inputs supplied, outputs bound; “none” if flat.
 5. **What remains open** — suspensions, question and decider.
 6. **What the graph does not prove** — the properties no gate covers.

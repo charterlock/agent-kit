@@ -1,292 +1,291 @@
-# Chapitres 2 et 3 — Noms et fonctions (p. 17-52)
+# Chapters 2 and 3 — Names and functions (p. 17-52)
 
-Le chapitre 2 traite le nom comme la couche de compression du code : il doit porter le contexte qu'un lecteur n'a pas sous les yeux. Le chapitre 3 fait de la fonction l'unité où ce contexte se déploie, un niveau d'abstraction par fonction. Les deux chapitres partagent un même critère de réussite, le coût de lecture, mesuré au nombre de questions qu'un lecteur doit encore poser. Leurs règles sont presque toujours des signaux — un booléen en argument, un `switch`, un code d'erreur — plutôt que des interdits, et l'auteur le reconnaît explicitement. Le chapitre 2 est écrit par Tim Ottinger, le chapitre 3 par Robert C. Martin ; la différence de ton est sensible, le premier raisonne sur la langue, le second sur la refonte d'un fichier réel.
+Chapter 2 treats the name as the compression layer of code: it must carry the context a reader does not have before their eyes. Chapter 3 makes the function the unit where that context unfolds, one level of abstraction per function. Both chapters share the same success criterion, the cost of reading, measured by the number of questions a reader still has to ask. Their rules are almost always signals — a boolean argument, a `switch`, an error code — rather than prohibitions, and the author explicitly acknowledges this. Chapter 2 is written by Tim Ottinger, chapter 3 by Robert C. Martin; the difference in tone is noticeable, the first reasons about language, the second about refactoring a real file.
 
-*Toutes les références `(p. N)` renvoient à la page imprimée, jamais à la page PDF.*
+*All references `(p. N)` refer to the printed page, never to the PDF page.*
 
-## Chapitre 2 — Meaningful Names (Tim Ottinger, p. 17-30)
+## Chapter 2 — Meaningful Names (Tim Ottinger, p. 17-30)
 
-L'ouverture est une constatation d'échelle : on nomme des variables, fonctions, arguments, classes, packages, fichiers, répertoires, jars, wars et ears ; c'en est partout, autant le faire bien (p. 17, paraphrase). Le chapitre ne propose pas une théorie du nom, mais une collection de règles de rédaction, dont plusieurs se contredisent si on les lit hors contexte.
+The opening is an observation of scale: one names variables, functions, arguments, classes, packages, files, directories, jars, wars and ears; it is everywhere, so one might as well do it well (p. 17, paraphrase). The chapter does not propose a theory of naming, but a collection of writing rules, several of which contradict each other if read out of context.
 
-### Tableau des règles
+### Table of rules
 
-| Règle | Mauvais exemple | Bon exemple | Page |
+| Rule | Bad example | Good example | Page |
 |---|---|---|---|
-| Révéler l'intention | `int d; // elapsed time in days` | `int elapsedTimeInDays;` | 18 |
-| Ne pas désinformer | `accountList` alors que ce n'est pas une `List` ; `hp`, `aix`, `sco` | `accounts`, `accountGroup` | 19 |
-| Éviter les variantes subtiles | `XYZControllerForEfficientHandlingOfStrings` / `...StorageOfStrings` | une différence visible sans relecture | 20 |
-| Distinctions signifiantes | `a1`, `a2` ; `ProductInfo` / `ProductData` | `source`, `destination` | 21 |
-| Prononçable | `genymdhms`, `DtaRcrd102`, `pszqint` | `generationTimestamp`, `recordId` | 22 |
-| Recherchable | `7`, `e`, `34`, `5` | `MAX_CLASSES_PER_STUDENT`, `WORK_DAYS_PER_WEEK` | 22-23 |
-| Pas d'encodage de type | `PhoneNumber phoneString` | pas d'encodage : le type est dans le type | 24 |
-| Pas de préfixe de membre | `m_dsc` | `description` | 24 |
-| Interfaces non encodées | `IShapeFactory` | `ShapeFactory` + `ShapeFactoryImp` | 24 |
-| Pas de carte mentale | `r` pour l'URL privée de schéma et d'hôte | le nom du concept | 25 |
-| Noms de classes | `Manager`, `Processor`, `Data`, `Info`, un verbe | `Customer`, `WikiPage`, `AddressParser` | 25 |
-| Noms de méthodes | un nom sans verbe | `postPayment`, `deletePage`, `isPosted` | 25 |
-| Pas de nom « cute » | `HolyHandGrenade`, `whack`, `eatMyShorts` | `DeleteItems`, `kill`, `abort` | 26 |
-| Un mot par concept | `fetch` / `retrieve` / `get` pour la même idée | un seul verbe, appliqué partout | 26 |
-| Pas de calembour | `add` pour insérer dans une collection | `insert`, `append` | 27 |
-| Domaine solution | un terme métier là où le terme informatique existe | `AccountVisitor`, `JobQueue` | 27 |
-| Domaine problème | un terme purement informatique pour un concept métier | le mot du métier | 27 |
-| Contexte utile | `state`, `number`, `verb` isolés | classe `Address`, classe `GuessStatisticsMessage` | 27-29 |
-| Pas de contexte gratuit | préfixe `GSD` sur toutes les classes ; `GSDAccountAddress` | `Address`, `PostalAddress`, `MAC`, `URI` | 29-30 |
+| Reveal intent | `int d; // elapsed time in days` | `int elapsedTimeInDays;` | 18 |
+| Do not disinform | `accountList` when it is not a `List`; `hp`, `aix`, `sco` | `accounts`, `accountGroup` | 19 |
+| Avoid subtle variants | `XYZControllerForEfficientHandlingOfStrings` / `...StorageOfStrings` | a difference visible without re-reading | 20 |
+| Meaningful distinctions | `a1`, `a2`; `ProductInfo` / `ProductData` | `source`, `destination` | 21 |
+| Pronounceable | `genymdhms`, `DtaRcrd102`, `pszqint` | `generationTimestamp`, `recordId` | 22 |
+| Searchable | `7`, `e`, `34`, `5` | `MAX_CLASSES_PER_STUDENT`, `WORK_DAYS_PER_WEEK` | 22-23 |
+| No type encoding | `PhoneNumber phoneString` | no encoding: the type is in the type | 24 |
+| No member prefix | `m_dsc` | `description` | 24 |
+| Unencoded interfaces | `IShapeFactory` | `ShapeFactory` + `ShapeFactoryImp` | 24 |
+| No mental mapping | `r` for the private URL of scheme and host | the name of the concept | 25 |
+| Class names | `Manager`, `Processor`, `Data`, `Info`, a verb | `Customer`, `WikiPage`, `AddressParser` | 25 |
+| Method names | a name without a verb | `postPayment`, `deletePage`, `isPosted` | 25 |
+| No "cute" name | `HolyHandGrenade`, `whack`, `eatMyShorts` | `DeleteItems`, `kill`, `abort` | 26 |
+| One word per concept | `fetch` / `retrieve` / `get` for the same idea | a single verb, applied everywhere | 26 |
+| No pun | `add` for inserting into a collection | `insert`, `append` | 27 |
+| Solution domain | a business term where the computing term exists | `AccountVisitor`, `JobQueue` | 27 |
+| Problem domain | a purely computing term for a business concept | the business word | 27 |
+| Useful context | isolated `state`, `number`, `verb` | `Address` class, `GuessStatisticsMessage` class | 27-29 |
+| No gratuitous context | `GSD` prefix on all classes; `GSDAccountAddress` | `Address`, `PostalAddress`, `MAC`, `URI` | 29-30 |
 
-### Ce que « révéler l'intention » veut dire
+### What "reveal intent" means
 
-Le nom doit répondre aux grandes questions : pourquoi l'objet existe, ce qu'il fait, comment on s'en sert. D'où le critère opérationnel : « If a name requires a comment, then the name does not reveal its intent. » (p. 18). Le commentaire est traité comme un pansement sur un nom qui a échoué, pas comme un complément d'information.
+The name must answer the big questions: why the object exists, what it does, how one uses it. Hence the operational criterion: "If a name requires a comment, then the name does not reveal its intent." (p. 18). The comment is treated as a bandage on a name that failed, not as additional information.
 
-L'exemple `getThem()` (p. 18) est instructif parce que le code est *simple* : trois variables, deux constantes, aucune expression compliquée. Le problème n'est pas la complexité mais ce que l'auteur appelle l'*implicity*, « the degree to which the context is not explicit in the code itself » (p. 18). Quatre questions restent sans réponse dans le source : que contient `theList`, que signifie l'indice zéro, que signifie `4`, à quoi sert la liste retournée (p. 18-19). Le renommage en `getFlaggedCells()` avec `gameBoard`, `STATUS_VALUE` et `FLAGGED` ne change pas un opérateur ni un niveau d'imbrication, et pourtant le code devient lisible (p. 19). La leçon de méthode : nommer, c'est déplacer du contexte depuis la tête du lecteur vers le texte.
+The example `getThem()` (p. 18) is instructive because the code is *simple*: three variables, two constants, no complicated expression. The problem is not complexity but what the author calls *implicity*, "the degree to which the context is not explicit in the code itself" (p. 18). Four questions remain unanswered in the source: what `theList` contains, what index zero means, what `4` means, what the returned list is for (p. 18-19). Renaming to `getFlaggedCells()` with `gameBoard`, `STATUS_VALUE` and `FLAGGED` changes neither an operator nor a nesting level, and yet the code becomes readable (p. 19). The methodological lesson: naming means moving context from the reader's head into the text.
 
-Le mouvement suivant est le plus important du chapitre : remplacer `int[]` par une classe `Cell` dotée de `isFlagged()` (p. 19). Nommer un concept assez fort le fait devenir un type, et le type absorbe les nombres magiques. Autrement dit, la règle de nommage produit une règle de conception ; ce n'est pas un exercice cosmétique.
+The next move is the most important of the chapter: replacing `int[]` with a `Cell` class equipped with `isFlagged()` (p. 19). Naming a concept strongly enough makes it become a type, and the type absorbs magic numbers. In other words, the naming rule produces a design rule; it is not a cosmetic exercise.
 
-### Les tensions du chapitre 2
+### Tensions in chapter 2
 
-**Désinformation contre encodage du conteneur.** La règle naïve serait « appelez une liste une liste ». La note de bas de page la renverse : même si le conteneur *est* une `List`, il vaut probablement mieux ne pas encoder le type dans le nom (p. 19, n. 1). La règle réelle n'est donc pas « soyez exact sur le type » mais « nommez le concept, pas l'implémentation ». `accounts` bat `accountList` dans les deux cas, pour deux raisons différentes : mensonge dans un cas, couplage inutile dans l'autre.
+**Disinformation against container encoding.** The naive rule would be "call a list a list". The footnote overturns it: even if the container *is* a `List`, it is probably better not to encode the type in the name (p. 19, n. 1). The real rule is therefore not "be accurate about the type" but "name the concept, not the implementation". `accounts` beats `accountList` in both cases, for two different reasons: a lie in one case, unnecessary coupling in the other.
 
-**Longueur : trois règles qui se croisent.** Le chapitre affirme que les noms longs battent les noms courts pour la recherche (p. 22), que « The length of a name should correspond to the size of its scope » (p. 22-23, renvoi [N5]), et, à la page 30, que les noms courts sont généralement meilleurs *à condition d'être clairs*. Les trois tiennent ensemble si l'on comprend que la longueur se paie à la déclaration et se rembourse à chaque occurrence : un nom utilisé une fois dans trois lignes peut être court, un nom public utilisé partout doit être cherchable. Le corollaire implicite, jamais formulé ainsi : la longueur est une fonction de la fréquence d'usage, pas de l'importance du concept.
+**Length: three rules that cross.** The chapter asserts that long names beat short names for searching (p. 22), that "The length of a name should correspond to the size of its scope" (p. 22-23, reference [N5]), and, on page 30, that short names are generally better *provided they are clear*. The three hold together if one understands that length is paid at declaration and reimbursed at every occurrence: a name used once in three lines can be short, a public name used everywhere must be searchable. The implicit corollary, never formulated as such: length is a function of frequency of use, not of the importance of the concept.
 
-**Recherchable : la constante contre le nom.** Le critère est l'outil, pas l'élégance : `MAX_CLASSES_PER_STUDENT` se grep, `7` non, car le chiffre apparaît dans des noms de fichiers, d'autres constantes et des expressions sans rapport (p. 22). Le cas est pire pour un nombre long, où une inversion de chiffres crée un bug qui échappe à la recherche. La lettre `e` est disqualifiée comme variable parce qu'elle est la lettre la plus fréquente de l'anglais (p. 22). L'exemple de la page 23 est le plus démonstratif : `s += (t[j]*4)/5` devient une série de constantes nommées (`realDaysPerIdealDay`, `WORK_DAYS_PER_WEEK`, `NUMBER_OF_TASKS`) et la fonction s'allonge — l'auteur l'assume, en rappelant que `sum` lui-même n'est pas un bon nom mais qu'il est au moins cherchable. Le calcul imprimé contient une coquille (`realdays` au lieu de `realTaskDays`), signalée plus bas.
+**Searchable: the constant against the name.** The criterion is the tool, not elegance: `MAX_CLASSES_PER_STUDENT` can be grepped, `7` cannot, because the digit appears in file names, other constants and unrelated expressions (p. 22). The case is worse for a long number, where a digit inversion creates a bug that escapes search. The letter `e` is disqualified as a variable because it is the most frequent letter in English (p. 22). The example on page 23 is the most demonstrative: `s += (t[j]*4)/5` becomes a series of named constants (`realDaysPerIdealDay`, `WORK_DAYS_PER_WEEK`, `NUMBER_OF_TASKS`) and the function grows longer — the author accepts this, recalling that `sum` itself is not a good name but is at least searchable. The printed calculation contains a typo (`realdays` instead of `realTaskDays`), flagged below.
 
+**Single letters.** "Single-letter names can ONLY be used as local variables inside short methods" (p. 22), and `i`, `j`, `k` remain tolerated as loop counters by tradition, `l` never (p. 25). The exception is explicitly based on convention, not readability: it is an admission that the general rule is probabilistic.
 
-**Lettres seules.** « Single-letter names can ONLY be used as local variables inside short methods » (p. 22), et `i`, `j`, `k` restent tolérés comme compteurs de boucle par tradition, `l` jamais (p. 25). L'exception est explicitement fondée sur la convention, pas sur la lisibilité : c'est un aveu que la règle générale est probabiliste.
+**Series and noise: the false distinction.** Three processes produce different names without producing different meaning. The numeric series (`a1`, `a2`, …, `aN`) is the opposite of intentional naming: it is not disinforming, it is non-informative (p. 21); `copyChars(char a1[], char a2[])` reads better with `source` and `destination`. Noise words (`Info`, `Data`) are a disguised definite article: `ProductInfo` and `ProductData` distinguish nothing (p. 21). Container suffixes (`NameString`, `CustomerObject`) are worse, because they suggest a difference in nature that does not exist — and if `Name` could be a float, the disinformation rule would be violated (p. 21). The test is simple: if one cannot say what the alternative name brings, it brings nothing. The case `getActiveAccount` / `getActiveAccounts` / `getActiveAccountInfo` (p. 21) shows that the problem is not academic: without a convention, nobody knows which to call.
 
-**Séries et bruit : la fausse distinction.** Trois procédés produisent des noms différents sans produire de sens différent. La série numérique (`a1`, `a2`, …, `aN`) est le contraire du nommage intentionnel : elle n'est pas désinformante, elle est non informative (p. 21) ; `copyChars(char a1[], char a2[])` se lit mieux avec `source` et `destination`. Les mots de bruit (`Info`, `Data`) sont de l'article défini déguisé : `ProductInfo` et `ProductData` ne distinguent rien (p. 21). Les suffixes de conteneur (`NameString`, `CustomerObject`) sont pires, car ils suggèrent une différence de nature qui n'existe pas — et si `Name` pouvait être un flottant, la règle de désinformation serait violée (p. 21). Le test est simple : si l'on ne peut pas dire ce que le nom alternatif apporte, il n'apporte rien. Le cas `getActiveAccount` / `getActiveAccounts` / `getActiveAccountInfo` (p. 21) montre que le problème n'est pas académique : sans convention, personne ne sait laquelle appeler.
+**One word per concept against the pun.** The two rules make only one if taken seriously: there must be a bijection between words and concepts. "One word per concept" forbids three verbs for one action (`fetch`/`retrieve`/`get`, p. 26); "no pun" forbids one verb for three actions (the `add` of a collection that adds nothing, p. 27). Lexical consistency is therefore not the repetition of a word, it is the stability of a correspondence. Martin adds the choice criterion: keep `add` only if parameter lists and return values are semantically equivalent (p. 27).
 
-**Un mot par concept contre le calembour.** Les deux règles n'en font qu'une si on les prend au sérieux : il faut une bijection entre mots et concepts. « Un mot par concept » interdit trois verbes pour une action (`fetch`/`retrieve`/`get`, p. 26) ; « pas de calembour » interdit un verbe pour trois actions (le `add` d'une collection qui n'additionne rien, p. 27). La cohérence lexicale n'est donc pas la répétition d'un mot, c'est la stabilité d'une correspondance. Martin ajoute le critère de choix : garder `add` seulement si les listes de paramètres et les valeurs de retour sont sémantiquement équivalentes (p. 27).
+**Solution domain against problem domain.** The defect is the solution domain, because readers are programmers and `AccountVisitor` or `JobQueue` (p. 27) are immediately understood. The problem domain takes over when no adequate computing term exists, with a specific benefit: the maintainer can question a business expert (p. 27). The sharing criterion is therefore "who can answer the question": a developer colleague, or a domain expert.
 
-**Domaine solution contre domaine problème.** Le défaut est le domaine solution, parce que les lecteurs sont des programmeurs et que `AccountVisitor` ou `JobQueue` (p. 27) sont immédiatement compris. Le domaine problème prend le relais quand il n'existe pas de terme informatique adéquat, avec un bénéfice précis : le mainteneur peut interroger un expert métier (p. 27). Le critère de partage est donc « qui peut répondre à la question » : un collègue développeur, ou un expert du domaine.
+**Context: two symmetrical failures.** Too little context (`state` alone in a method, p. 28) and too much context (`GSDAccountAddress`, p. 29) fail for the same reason, the reader has to filter. The preferred solution is structural — an `Address` class (p. 28) — the prefix being only a "last resort" (p. 27). The `GSD` case adds a tooling argument: prefixing all classes ruins autocompletion, one types `G` and gets the whole system (p. 29). On `GSDAccountAddress`, ten of the seventeen characters are redundant or off-topic (p. 29).
 
-**Contexte : deux échecs symétriques.** Trop peu de contexte (`state` seul dans une méthode, p. 28) et trop de contexte (`GSDAccountAddress`, p. 29) échouent pour la même raison, le lecteur doit filtrer. La solution préférée est structurelle — une classe `Address` (p. 28) — le préfixe n'étant qu'un « last resort » (p. 27). Le cas `GSD` ajoute un argument d'outillage : préfixer toutes les classes ruine l'autocomplétion, on tape `G` et on obtient tout le système (p. 29). Sur `GSDAccountAddress`, dix des dix-sept caractères sont redondants ou hors sujet (p. 29).
+**Encodings: the only allowed exception is the implementation.** Hungarian notation, `m_` prefixes, `I` prefix: all condemned, with their history (Fortran, BASIC, C Windows API, p. 23). The passage on interfaces is a design argument disguised as a naming rule: the user of an interface does not need to know they are handed an interface; so if something must be encoded, encode the implementation (`ShapeFactoryImp`, or even `CShapeFactory`, p. 24). The price of this position is accepted: the implementation name becomes ugly so that the public name stays clean.
 
-**Encodages : la seule exception autorisée est l'implémentation.** Notation hongroise, préfixes `m_`, préfixe `I` : tous condamnés, avec leur histoire (Fortran, BASIC, API Windows C, p. 23). Le passage sur les interfaces est un raisonnement de conception déguisé en règle de nommage : l'utilisateur d'une interface n'a pas à savoir qu'on lui tend une interface ; donc si l'on doit encoder quelque chose, on encode l'implémentation (`ShapeFactoryImp`, voire `CShapeFactory`, p. 24). Le prix de cette position est assumé : le nom de l'implémentation devient laid pour que le nom public reste propre.
+**Pronounceable and "cute".** The criterion of pronounceability is social: "If you can't pronounce it, you can't discuss it without sounding like an idiot." (p. 22). The `genymdhms` anecdote (p. 22) shows the real cost — newcomers must have the variables explained to them, then speak an invented language. "Cute" (`HolyHandGrenade`, `whack`, `eatMyShorts`, p. 26) is the same problem taken to its limit: a funny name is memorable only to those who share the joke and remember it. The instruction is clear: "Choose clarity over entertainment value." (p. 26).
 
-**Prononçable et « cute ».** Le critère du prononçable est social : « If you can't pronounce it, you can't discuss it without sounding like an idiot. » (p. 22). L'anecdote `genymdhms` (p. 22) montre le coût réel — les nouveaux arrivants doivent se faire expliquer les variables, puis parlent une langue inventée. Le « cute » (`HolyHandGrenade`, `whack`, `eatMyShorts`, p. 26) est le même problème poussé au bout : un nom drôle n'est mémorable que pour ceux qui partagent la blague et s'en souviennent. La consigne est nette : « Choose clarity over entertainment value. » (p. 26).
+**Mental mapping.** The section is short but it moves the argument from style to ethics. `r` for the private URL of scheme and host is not unreadable: it is an exercise in mental agility, and the author concedes that whoever remembers it is clearly very intelligent (p. 25). The distinction he draws is that of the intelligent programmer and the professional programmer: the second knows that clarity comes first and puts their power at the service of others (p. 25). The formula `c` because `a` and `b` are taken (p. 25) is the limiting case: the name no longer encodes anything, it encodes the alphabetical order of declaration.
 
-**Carte mentale.** La section est courte mais elle déplace l'argument du style vers la déontologie. `r` pour l'URL privée de schéma et d'hôte n'est pas illisible : c'est un exercice d'agilité mentale, et l'auteur concède que celui qui s'en souvient est clairement très intelligent (p. 25). La distinction qu'il pose est celle du programmeur intelligent et du programmeur professionnel : le second sait que la clarté prime et met sa puissance au service des autres (p. 25). La formule `c` parce que `a` et `b` sont pris (p. 25) est le cas limite : le nom ne code plus rien, il code l'ordre alphabétique de la déclaration.
+### Class and method names (p. 25)
 
-### Noms de classes et de méthodes (p. 25)
+Classes and objects are nouns or noun phrases: `Customer`, `WikiPage`, `Account`, `AddressParser`. To avoid: `Manager`, `Processor`, `Data`, `Info` — words that do not say what the object is but what one would like it to do — and a verb, which would turn a class into an action (p. 25).
 
-Les classes et objets sont des noms ou des groupes nominaux : `Customer`, `WikiPage`, `Account`, `AddressParser`. À éviter : `Manager`, `Processor`, `Data`, `Info` — des mots qui ne disent pas ce que l'objet est mais ce qu'on aimerait qu'il fasse — et un verbe, qui transformerait une classe en action (p. 25).
+Methods are verbs or verb phrases: `postPayment`, `deletePage`, `save`. Accessors, mutators and predicates follow the JavaBean convention: `get`, `set`, `is` (p. 25). The most operational point is elsewhere: when a constructor is overloaded, the author wants static factories named after their arguments — `Complex.FromRealNumber(23.0)` rather than `new Complex(23.0)` — and suggests making constructors private to force their use (p. 25). It is the same idea as keyword arguments (p. 43): put in the name the information the signature does not carry.
 
-Les méthodes sont des verbes ou des groupes verbaux : `postPayment`, `deletePage`, `save`. Les accesseurs, mutateurs et prédicats suivent la convention JavaBean : `get`, `set`, `is` (p. 25). Le point le plus opérationnel est ailleurs : quand un constructeur est surchargé, l'auteur veut des fabriques statiques nommées d'après leurs arguments — `Complex.FromRealNumber(23.0)` plutôt que `new Complex(23.0)` — et suggère de rendre les constructeurs privés pour forcer l'usage (p. 25). C'est la même idée que les mots-clés d'arguments (p. 43) : mettre dans le nom l'information que la signature ne porte pas.
+### Listings 2-1 and 2-2 (p. 28-29)
 
-### Listings 2-1 et 2-2 (p. 28-29)
+`printGuessStatistics(char candidate, int count)` declares `number`, `verb`, `pluralModifier` as locals, fills them in an `if/else if/else`, then formats a message (Listing 2-1, p. 28). The author's diagnosis is twofold: the function is a little too long and the variables run through the whole function, so that their context must be guessed. The correction (Listing 2-2, p. 29) consists in creating `GuessStatisticsMessage`, promoting the three variables to fields, then splitting into `createPluralDependentMessageParts`, `thereAreNoLetters`, `thereIsOneLetter`, `thereAreManyLetters`.
 
-`printGuessStatistics(char candidate, int count)` déclare `number`, `verb`, `pluralModifier` en locaux, les remplit dans un `if/else if/else`, puis formate un message (Listing 2-1, p. 28). Le diagnostic de l'auteur est double : la fonction est un peu trop longue et les variables traversent toute la fonction, si bien que leur contexte doit être deviné. La correction (Listing 2-2, p. 29) consiste à créer `GuessStatisticsMessage`, à promouvoir les trois variables en champs, puis à découper en `createPluralDependentMessageParts`, `thereAreNoLetters`, `thereIsOneLetter`, `thereAreManyLetters`.
+The reasoning is worth isolating: context is not added by a prefix, it is added by a *boundary*. Once the variables are attached to an object, the long function can be cut because each piece shares a named state. Context and function size are therefore not two subjects: the first makes the second possible.
 
-Le raisonnement vaut d'être isolé : le contexte n'est pas ajouté par un préfixe, il est ajouté par une *frontière*. Une fois les variables rattachées à un objet, la fonction longue peut être coupée parce que chaque morceau partage un état nommé. Contexte et taille de fonction ne sont donc pas deux sujets : le premier rend le second possible.
-
-Deux réserves que le livre ne formule pas : les trois méthodes `thereAre...` sont quasi identiques (elles affectent les mêmes trois champs avec des valeurs différentes), ce qui frôle la duplication condamnée au chapitre 3 ; et le passage d'un objet à trois champs mutables introduit un état partagé que rien ne protège. Le texte ne les discute pas.
+Two caveats the book does not formulate: the three `thereAre...` methods are almost identical (they assign the same three fields with different values), which borders on the duplication condemned in chapter 3; and moving from one object to three mutable fields introduces shared state that nothing protects. The text does not discuss them.
 
 ### Final Words (p. 30)
 
-Le chapitre se termine sur un aveu utile : la difficulté du nommage est une difficulté de description et de culture partagée, donc un problème d'enseignement et non de technique, de commerce ou de management — ce qui explique que beaucoup ne l'apprennent pas. Second aveu : la peur de renommer. L'auteur la récuse, en s'appuyant sur le fait qu'on ne mémorise pas les noms, que les outils s'en chargent, et que le critère final est que le code se lise comme des paragraphes et des phrases (p. 30, paraphrase).
+The chapter ends with a useful admission: the difficulty of naming is a difficulty of description and shared culture, hence a problem of teaching, not of technique, commerce or management — which explains why many do not learn it. Second admission: the fear of renaming. The author rejects it, relying on the fact that one does not memorize names, that tools handle it, and that the final criterion is that code reads like paragraphs and sentences (p. 30, paraphrase).
 
-## Chapitre 3 — Functions (p. 31-52)
+## Chapter 3 — Functions (p. 31-52)
 
-L'introduction est historique : routines et sous-routines, puis programmes, sous-programmes et fonctions de l'ère Fortran/PL-1 ; seule la fonction survit, et elle est la première ligne d'organisation de tout programme (p. 31, paraphrase). Le chapitre est donc fondé sur une thèse de structure, pas de style.
+The introduction is historical: routines and subroutines, then programs, subprograms and functions of the Fortran/PL-1 era; only the function survives, and it is the first line of organization of every program (p. 31, paraphrase). The chapter is therefore founded on a thesis of structure, not style.
 
-### Le trajet Listing 3-1 → 3-2 → 3-3
+### The path Listing 3-1 → 3-2 → 3-3
 
-Le matériau est `HtmlUtil.testableHtml` dans FitNesse (Listing 3-1, p. 32-33), choisi parce qu'il est long, dupliqué, plein de chaînes opaques et de types obscurs. Le test proposé au lecteur est un test de lecture : trois minutes pour comprendre (p. 32). Le diagnostic tient en une phrase : trop de choses à trop de niveaux d'abstraction, des chaînes étranges et des appels mêlés à des `if` imbriqués pilotés par des drapeaux (p. 33).
+The material is `HtmlUtil.testableHtml` in FitNesse (Listing 3-1, p. 32-33), chosen because it is long, duplicated, full of opaque strings and obscure types. The test proposed to the reader is a reading test: three minutes to understand (p. 32). The diagnosis fits in one sentence: too many things at too many levels of abstraction, strange strings and calls mixed with nested `if`s driven by flags (p. 33).
 
-Le Listing 3-2 (p. 33) obtient la même intention en neuf lignes, par extraction de méthodes et renommage. Le Listing 3-3 (p. 35) le réduit à trois lignes utiles : un test, un appel, un retour. La progression n'est pas cosmétique : chaque étape enlève un niveau d'abstraction mélangé. Noter que 3-2 est déjà court et pourtant condamné — c'est la mesure de l'exigence du chapitre.
+Listing 3-2 (p. 33) achieves the same intention in nine lines, by extracting methods and renaming. Listing 3-3 (p. 35) reduces it to three useful lines: a test, a call, a return. The progression is not cosmetic: each step removes a mixed level of abstraction. Note that 3-2 is already short and yet condemned — this is the measure of the chapter's requirement.
 
-### Anatomie du Listing 3-1 (p. 32-33)
+### Anatomy of Listing 3-1 (p. 32-33)
 
-La structure du code original mérite d'être dépliée, parce que c'est elle qui rend la duplication invisible. Le corps de `testableHtml` contient deux blocs `if (pageData.hasAttribute("Test"))` symétriques. Dans le premier :
+The structure of the original code deserves to be unfolded, because it is what makes the duplication invisible. The body of `testableHtml` contains two symmetrical `if (pageData.hasAttribute("Test"))` blocks. In the first:
 
-1. si `includeSuiteSetup`, chercher la page héritée `SUITE_SETUP_NAME` par `PageCrawlerImpl.getInheritedPage`, obtenir son chemin complet, le rendre par `PathParser.render`, puis ajouter `"!include -setup ."` + chemin + saut de ligne ;
-2. chercher la page héritée `"SetUp"`, même chaîne de traitement, même suffixe.
+1. if `includeSuiteSetup`, look up the inherited page `SUITE_SETUP_NAME` via `PageCrawlerImpl.getInheritedPage`, get its full path, render it via `PathParser.render`, then add `"!include -setup ."` + path + newline;
+2. look up the inherited page `"SetUp"`, same processing chain, same suffix.
 
-Dans le second, entrecoupé de `buffer.append(pageData.getContent())` :
+In the second, interspersed with `buffer.append(pageData.getContent())`:
 
-3. chercher `"TearDown"`, même chaîne, avec `"!include -teardown ."` ;
-4. si `includeSuiteSetup`, chercher `SUITE_TEARDOWN_NAME`, même chaîne, même directive.
+3. look up `"TearDown"`, same chain, with `"!include -teardown ."`;
+4. if `includeSuiteSetup`, look up `SUITE_TEARDOWN_NAME`, same chain, same directive.
 
-Le motif répété quatre fois est donc : *chercher une page héritée, rendre son chemin, construire une directive d'inclusion, l'ajouter au buffer*. Ce qui varie : le nom de la page et le type de directive. Ce qui ne varie pas : les mêmes étapes. Voilà pourquoi le Listing 3-1 « fait plus d'une chose » au sens du chapitre : il fait quatre fois la même chose à un niveau bas, plus l'assemblage à un niveau haut. Et voilà pourquoi la duplication est difficile à repérer à l'œil : les quatre occurrences ne sont pas contiguës et l'une des conditions (`includeSuiteSetup`) est un drapeau.
+The pattern repeated four times is therefore: *look up an inherited page, render its path, build an include directive, add it to the buffer*. What varies: the page name and the directive type. What does not vary: the same steps. That is why Listing 3-1 "does more than one thing" in the chapter's sense: it does the same thing four times at a low level, plus assembly at a high level. And that is why the duplication is hard to spot by eye: the four occurrences are not contiguous and one of the conditions (`includeSuiteSetup`) is a flag.
 
-Deux détails que le texte ne relève pas et qui pèsent : la variable `includeSuiteSetup` porte le nom d'une condition alors qu'elle est un paramètre, et le second bloc teste la même condition que le premier sans que rien ne garantisse la cohérence des deux tests.
+Two details the text does not point out and which weigh: the variable `includeSuiteSetup` carries the name of a condition although it is a parameter, and the second block tests the same condition as the first without anything guaranteeing consistency between the two tests.
 
 ### Small! (p. 34-35)
 
-« The first rule of functions is that they should be small. The second rule of functions is that they should be smaller than that. » (p. 34). L'auteur précise aussitôt qu'il ne peut pas justifier cette règle par des références : c'est quarante ans d'essais et d'erreurs, des fonctions de 3 000 lignes, des séries de 100 à 300 lignes, et des fonctions de 20 à 30 lignes. La justification est biographique, et le texte l'assume.
+"The first rule of functions is that they should be small. The second rule of functions is that they should be smaller than that." (p. 34). The author immediately specifies that he cannot justify this rule with references: it is forty years of trial and error, functions of 3,000 lines, series of 100 to 300 lines, and functions of 20 to 30 lines. The justification is biographical, and the text acknowledges it.
 
-L'argument historique est plus intéressant que la règle : dans les années 1980 on disait « un écran », ce qui valait 24 × 80 sur un VT100 ; aujourd'hui un grand écran tient 150 caractères et 100 lignes, mais les lignes ne doivent pas faire 150 caractères et les fonctions ne doivent pas faire 100 lignes (p. 34). La contrainte matérielle a disparu, la contrainte de lecture est restée. La formule de terrain : les fonctions ne devraient « presque jamais » faire 20 lignes (p. 34).
+The historical argument is more interesting than the rule: in the 1980s one said "one screen", which was worth 24 × 80 on a VT100; today a large screen fits 150 characters and 100 lines, but lines must not be 150 characters and functions must not be 100 lines (p. 34). The hardware constraint has disappeared, the reading constraint has remained. The field formula: functions should "almost never" be 20 lines long (p. 34).
 
-La référence concrète est le programme Sparkle de Kent Beck : des fonctions de deux, trois ou quatre lignes, chacune « transparente », chacune racontant une histoire et menant à la suivante (p. 34). C'est le modèle, pas le cas limite.
+The concrete reference is Kent Beck's Sparkle program: functions of two, three or four lines, each "transparent", each telling a story and leading to the next (p. 34). It is the model, not the limit case.
 
 ### Blocks and Indenting (p. 35)
 
-Corollaire mécanique : le corps d'un `if`, `else`, `while` doit tenir en une ligne, et cette ligne devrait être un appel de fonction — ce qui garde la fonction courte et donne un nom au bloc. Second corollaire : pas d'imbrication profonde, un niveau d'indentation, deux au maximum. C'est la première règle du livre qui soit vérifiable automatiquement.
+Mechanical corollary: the body of an `if`, `else`, `while` must fit on one line, and that line should be a function call — which keeps the function short and gives a name to the block. Second corollary: no deep nesting, one level of indentation, two at most. It is the first rule in the book that is automatically verifiable.
 
-### Les seuils du chapitre
+### The chapter's thresholds
 
-| Dimension | Seuil affirmé | Page |
+| Dimension | Asserted threshold | Page |
 |---|---|---|
-| Longueur | « presque jamais » 20 lignes ; l'idéal observé est 2 à 4 | 34 |
-| Indentation | 1 niveau, 2 au maximum | 35 |
-| Corps de bloc | une ligne, si possible un appel de fonction | 35 |
-| Arguments | 0 idéal, 1 bien, 2 acceptable, 3 à éviter, >3 exceptionnel | 40 |
-| `switch` | une seule occurrence, création polymorphe, caché | 39 |
-| `return` | multiple toléré si la fonction est courte | 49 |
-| `try` | premier mot de la fonction, rien après `catch`/`finally` | 47 |
+| Length | "almost never" 20 lines; the observed ideal is 2 to 4 | 34 |
+| Indentation | 1 level, 2 at most | 35 |
+| Block body | one line, if possible a function call | 35 |
+| Arguments | 0 ideal, 1 good, 2 acceptable, 3 to avoid, >3 exceptional | 40 |
+| `switch` | a single occurrence, polymorphic creation, hidden | 39 |
+| `return` | multiple tolerated if the function is short | 49 |
+| `try` | first word of the function, nothing after `catch`/`finally` | 47 |
 
-Ce tableau est la partie la plus citable du chapitre, et aussi la plus fragile : aucun de ces seuils n'est dérivé d'une mesure, et plusieurs sont explicitement des préférences, non des mesures. Il faut le lire comme un jeu de valeurs par défaut pour la revue, pas comme une norme.
+This table is the most quotable part of the chapter, and also the most fragile: none of these thresholds is derived from a measurement, and several are explicitly preferences, not measurements. It must be read as a set of defaults for review, not as a standard.
 
 ### Do One Thing (p. 35-36)
 
-Le chapitre cite l'adage : « FUNCTIONS SHOULD DO ONE THING. THEY SHOULD DO IT WELL. THEY SHOULD DO IT ONLY. » (p. 35). Il en montre immédiatement la faiblesse : on peut soutenir que le Listing 3-3 fait trois choses — tester si la page est une page de test, inclure setups et teardowns, rendre le HTML.
+The chapter quotes the adage: "FUNCTIONS SHOULD DO ONE THING. THEY SHOULD DO IT WELL. THEY SHOULD DO IT ONLY." (p. 35). It immediately shows its weakness: one can argue that Listing 3-3 does three things — test whether the page is a test page, include setups and teardowns, render the HTML.
 
-La résolution est le point théorique du chapitre : ces trois étapes sont *un niveau d'abstraction en dessous du nom*. On peut donc décrire la fonction comme un paragraphe `TO` : pour rendre la page avec setups et teardowns, on vérifie que c'est une page de test, et si oui on inclut les setups et teardowns ; dans tous les cas on rend le HTML (p. 36, paraphrase du paragraphe `TO`). Si une fonction ne contient que les étapes situées un niveau sous son nom, elle fait une chose. La raison d'être de la fonction est exactement cela : décomposer un concept nommé en étapes du niveau suivant.
+The resolution is the theoretical point of the chapter: these three steps are *one level of abstraction below the name*. The function can therefore be described as a `TO` paragraph: to render the page with setups and teardowns, one checks that it is a test page, and if so one includes the setups and teardowns; in all cases one renders the HTML (p. 36, paraphrase of the `TO` paragraph). If a function contains only the steps located one level below its name, it does one thing. The raison d'être of the function is exactly that: decomposing a named concept into steps of the next level.
 
-D'où un test d'extraction, plus opérationnel que l'adage : une fonction fait plus d'une chose si l'on peut en extraire une autre fonction dont le nom n'est pas une simple reformulation de l'implémentation (p. 36, renvoi [G34]). Extraire `includeSetupsAndTeardownsIfTestPage` ne change pas de niveau d'abstraction : c'est une reformulation, donc un faux découpage. Le critère est donc *sémantique et relatif au nom*, pas syntaxique — ce qui le rend puissant et impossible à automatiser.
+Hence an extraction test, more operational than the adage: a function does more than one thing if one can extract from it another function whose name is not a simple restatement of the implementation (p. 36, reference [G34]). Extracting `includeSetupsAndTeardownsIfTestPage` does not change the level of abstraction: it is a restatement, hence a false split. The criterion is therefore *semantic and relative to the name*, not syntactic — which makes it powerful and impossible to automate.
 
 ### Sections within Functions (p. 36)
 
-Un symptôme : si une fonction se divise visiblement en sections — déclarations, initialisations, crible — elle fait plusieurs choses. L'exemple renvoie à `generatePrimes` au Listing 4-7, page 71, hors de cet extrait. Le raisonnement est négatif : l'absence de sections est une condition nécessaire, pas suffisante.
+A symptom: if a function visibly divides into sections — declarations, initializations, sieve — it does several things. The example refers to `generatePrimes` in Listing 4-7, page 71, outside this excerpt. The reasoning is negative: the absence of sections is a necessary condition, not a sufficient one.
 
-### Trois définitions de « une chose »
+### Three definitions of "one thing"
 
-Le chapitre donne en réalité trois critères, qu'il ne hiérarchise pas :
+The chapter actually gives three criteria, which it does not rank:
 
-1. **Le critère du nom.** La fonction ne contient que des étapes situées un niveau sous son nom (p. 36). C'est le critère de fond, et le seul qui produise un jugement stable.
-2. **Le critère de l'extraction.** Si l'on peut extraire une fonction dont le nom n'est pas une reformulation de l'implémentation, alors il y avait plus d'une chose (p. 36, [G34]). C'est un test opérationnel, mais il dépend du vocabulaire disponible : quelqu'un de créatif trouvera toujours un nom.
-3. **Le critère du symptôme.** Des sections visibles, un `switch`, un drapeau, une duplication interne signalent un découpage manqué (p. 36, 39, 41). Ce sont des indices, pas des preuves.
+1. **The name criterion.** The function contains only steps located one level below its name (p. 36). This is the underlying criterion, and the only one that produces a stable judgment.
+2. **The extraction criterion.** If one can extract a function whose name is not a restatement of the implementation, then there was more than one thing (p. 36, [G34]). It is an operational test, but it depends on the available vocabulary: a creative person will always find a name.
+3. **The symptom criterion.** Visible sections, a `switch`, a flag, internal duplication signal a missed split (p. 36, 39, 41). These are clues, not proofs.
 
-Les trois coïncident dans les exemples du livre, ce qui donne l'illusion d'un critère unique. En pratique, le critère 1 tranche et les deux autres alertent. Un agent qui n'applique que les critères 2 et 3 produit du code morcelé et nommé de façon plausible, sans garantie de cohérence.
+The three coincide in the book's examples, which gives the illusion of a single criterion. In practice, criterion 1 decides and the other two alert. An agent that applies only criteria 2 and 3 produces fragmented code with plausible names, without any guarantee of coherence.
 
 ### One Level of Abstraction per Function (p. 36-37)
 
-Le Listing 3-1 viole la règle de façon démonstrative : `getHtml()` est très haut, `String pagePathName = PathParser.render(pagePath);` est intermédiaire, `.append("\n")` est très bas (p. 36). Le mélange a deux effets : le lecteur ne sait plus si une expression est un concept essentiel ou un détail, et, comme des carreaux cassés, les détails attirent d'autres détails (p. 36-37). C'est la première occurrence d'un argument quasi esthétique — la prolifération — dans un chapitre qui se veut mécanique.
+Listing 3-1 violates the rule demonstratively: `getHtml()` is very high, `String pagePathName = PathParser.render(pagePath);` is intermediate, `.append("\n")` is very low (p. 36). The mixture has two effects: the reader no longer knows whether an expression is an essential concept or a detail, and, like broken windows, details attract other details (p. 36-37). It is the first occurrence of a quasi-aesthetic argument — proliferation — in a chapter that claims to be mechanical.
 
 ### Reading Code from Top to Bottom: The Stepdown Rule (p. 37)
 
-« We want the code to read like a top-down narrative. » (p. 37). Chaque fonction est suivie de celles du niveau d'abstraction immédiatement inférieur, si bien qu'on lit le programme en descendant un niveau à la fois. La forme canonique est le paragraphe `TO` :
+"We want the code to read like a top-down narrative." (p. 37). Each function is followed by those of the immediately lower level of abstraction, so that one reads the program by descending one level at a time. The canonical form is the `TO` paragraph:
 
-- *To include the setups and teardowns*, on inclut les setups, puis le contenu de la page de test, puis les teardowns.
-- *To include the setups*, on inclut le suite setup si c'est une suite, puis le setup ordinaire.
-- *To include the suite setup*, on cherche « SuiteSetUp » dans la hiérarchie parente et on ajoute une instruction d'inclusion avec son chemin.
+- *To include the setups and teardowns*, include the setups, then the content of the test page, then the teardowns.
+- *To include the setups*, include the suite setup if it is a suite, then the ordinary setup.
+- *To include the suite setup*, look up "SuiteSetUp" in the parent hierarchy and add an inclusion statement with its path.
 - *To search the parent*… (p. 37)
 
-L'auteur reconnaît que la règle est très difficile à apprendre et qu'elle est pourtant la clé : elle garde les fonctions courtes et garantit le « une seule chose » (p. 37). Le lien logique est important — la STEPDOWN RULE n'est pas une préférence de mise en page, c'est le mécanisme qui rend la définition du « une chose » applicable. Elle est aussi une règle d'*ordre de déclaration* : le lecteur descend, donc le fichier doit descendre.
+The author recognizes that the rule is very hard to learn and yet is the key: it keeps functions short and guarantees "one thing" (p. 37). The logical link is important — the STEPDOWN RULE is not a layout preference, it is the mechanism that makes the definition of "one thing" applicable. It is also a *declaration order* rule: the reader descends, so the file must descend.
 
 ### Switch Statements (p. 37-39)
 
-Constat : un `switch` est difficile à rendre petit, même à deux cas, et il fait par nature N choses (p. 37). L'exemple est `Payroll.calculatePay` (Listing 3-4, p. 38), qui aiguille sur `e.type`. Quatre défauts sont énumérés : il grandit à chaque nouveau type, il fait plus d'une chose, il viole SRP (plus d'une raison de changer) et OCP (il change à chaque ajout de type). Le pire est ailleurs : `isPayday`, `deliverPay` et une foule d'autres auront la même structure (p. 38). Le problème n'est pas la fonction, c'est le motif qui se réplique.
+Observation: a `switch` is hard to make small, even with two cases, and by nature it does N things (p. 37). The example is `Payroll.calculatePay` (Listing 3-4, p. 38), which dispatches on `e.type`. Four defects are listed: it grows with each new type, it does more than one thing, it violates SRP (more than one reason to change) and OCP (it changes with each added type). The worst is elsewhere: `isPayday`, `deliverPay` and a host of others will have the same structure (p. 38). The problem is not the function, it is the pattern that replicates.
 
-La solution (Listing 3-5, p. 39) est l'ABSTRACT FACTORY : le `switch` est enterré dans la fabrique, qui crée les dérivés de `Employee` ; le reste du système passe par l'interface et le dispatch polymorphe. La règle générale est triplement conditionnelle : un `switch` est toléré s'il apparaît une seule fois, s'il sert à créer des objets polymorphes, et s'il est caché derrière une relation d'héritage que le reste du système ne voit pas (p. 39, renvoi [G23]). L'auteur ajoute que chaque circonstance est unique et qu'il lui arrive de violer la règle — la seule formulation explicitement faillible du chapitre.
+The solution (Listing 3-5, p. 39) is the ABSTRACT FACTORY: the `switch` is buried in the factory, which creates the `Employee` derivatives; the rest of the system goes through the interface and polymorphic dispatch. The general rule is triply conditional: a `switch` is tolerated if it appears a single time, if it serves to create polymorphic objects, and if it is hidden behind an inheritance relation the rest of the system does not see (p. 39, reference [G23]). The author adds that each circumstance is unique and that he sometimes violates the rule — the only explicitly fallible formulation of the chapter.
 
 ### Use Descriptive Names (p. 39-40)
 
-`testableHtml` devient `SetupTeardownIncluder.render` (p. 39). Le nom dit ce que la fonction fait, et les méthodes privées reçoivent des noms du même registre, `isTestable`, `includeSetupAndTeardownPages`. Le principe invoqué est celui de Ward : « You know you are working on clean code when each routine turns out to be pretty much what you expected. » (p. 39). La moitié du travail consiste à trouver ces noms, et c'est plus facile quand la fonction est petite et focalisée — la causalité va dans les deux sens.
+`testableHtml` becomes `SetupTeardownIncluder.render` (p. 39). The name says what the function does, and the private methods receive names of the same register, `isTestable`, `includeSetupAndTeardownPages`. The principle invoked is Ward's: "You know you are working on clean code when each routine turns out to be pretty much what you expected." (p. 39). Half the work consists in finding these names, and it is easier when the function is small and focused — causality goes both ways.
 
-Le chapitre autorise explicitement le nom long : mieux vaut un nom long descriptif qu'un nom court énigmatique, et mieux vaut un nom long qu'un commentaire long (p. 39). Il recommande d'essayer plusieurs noms et de relire le code avec chacun, les IDE rendant le renommage trivial, et note qu'une bonne chasse au nom provoque souvent une restructuration (p. 40). Enfin, la cohérence de phrasé : `includeSetupPages`, `includeSuiteSetupPage`, `includeSetupPage` forment une série ; l'absence de `includeTeardownPages` dans la liste se remarque immédiatement (p. 40) — la cohérence produit une attente, et l'attente déçoit utilement.
+The chapter explicitly allows long names: better a long descriptive name than a short enigmatic one, and better a long name than a long comment (p. 39). It recommends trying several names and re-reading the code with each, IDEs making renaming trivial, and notes that a good name hunt often causes restructuring (p. 40). Finally, phrasing consistency: `includeSetupPages`, `includeSuiteSetupPage`, `includeSetupPage` form a series; the absence of `includeTeardownPages` in the list is immediately noticeable (p. 40) — consistency produces an expectation, and the expectation disappoints usefully.
 
 ### Function Arguments (p. 40-43)
 
-« The ideal number of arguments for a function is zero (niladic). » (p. 40). Ensuite un, puis deux, trois à éviter, plus de trois avec justification exceptionnelle — et alors il ne faut pas l'utiliser quand même (p. 40). La raison est le coût conceptuel : chaque argument est un détail que le lecteur doit interpréter. L'exemple est le `StringBuffer` du Listing 3-7 : on aurait pu le passer en argument, mais `includeSetupPage()` se lit mieux que `includeSetupPageInto(newPageContent)`, parce que l'argument est à un autre niveau d'abstraction que le nom (p. 40).
+"The ideal number of arguments for a function is zero (niladic)." (p. 40). Then one, then two, three to avoid, more than three with exceptional justification — and then it should not be used anyway (p. 40). The reason is conceptual cost: each argument is a detail the reader must interpret. The example is the `StringBuffer` in Listing 3-7: it could have been passed as an argument, but `includeSetupPage()` reads better than `includeSetupPageInto(newPageContent)`, because the argument is at a different level of abstraction from the name (p. 40).
 
-Second coût, celui des tests : zéro argument est trivial à couvrir, un seul reste simple, deux compliquent, plus de deux rendent l'exploration des combinaisons décourageante (p. 40). « Arguments are hard. They take a lot of conceptual power. » (p. 40).
+Second cost, that of testing: zero arguments is trivial to cover, one remains simple, two complicate, more than two make exploring combinations discouraging (p. 40). "Arguments are hard. They take a lot of conceptual power." (p. 40).
 
-| Forme | Exemple du livre | Verdict | Page |
+| Form | Book's example | Verdict | Page |
 |---|---|---|---|
-| Niladique (0) | `report.appendFooter()`, obtenu par refonte | idéal | 40, 45 |
-| Monadique (1) | `fileExists("MyFile")`, `fileOpen("MyFile")`, `passwordAttemptFailedNtimes(n)` | acceptable si l'une des trois formes canoniques | 41 |
-| Drapeau | `render(true)`, `render(boolean isSuite)` | à proscrire, découper en deux fonctions | 41 |
-| Dyadique (2) | `writeField(outputStream, name)`, `Point(0,0)`, `assertEquals(expected, actual)` | coûteux ; acceptable si cohésion et ordre naturels | 42 |
-| Triade (3) | `assertEquals(message, expected, actual)`, `assertEquals(1.0, amount, .001)` | à éviter ; parfois pédagogiquement justifiée | 42 |
-| Objet d'arguments | `makeCircle(Point center, double radius)` | recommandé dès que 2-3 arguments forment un concept | 43 |
-| Liste d'arguments | `format(String, Object...)`, `monad(Integer...)` | équivaut à un argument unique ; mêmes règles | 43 |
+| Niladic (0) | `report.appendFooter()`, obtained by redesign | ideal | 40, 45 |
+| Monadic (1) | `fileExists("MyFile")`, `fileOpen("MyFile")`, `passwordAttemptFailedNtimes(n)` | acceptable if one of the three canonical forms | 41 |
+| Flag | `render(true)`, `render(boolean isSuite)` | to be banned, split into two functions | 41 |
+| Dyadic (2) | `writeField(outputStream, name)`, `Point(0,0)`, `assertEquals(expected, actual)` | costly; acceptable if cohesion and natural order | 42 |
+| Triad (3) | `assertEquals(message, expected, actual)`, `assertEquals(1.0, amount, .001)` | to avoid; sometimes pedagogically justified | 42 |
+| Argument object | `makeCircle(Point center, double radius)` | recommended as soon as 2-3 arguments form a concept | 43 |
+| Argument list | `format(String, Object...)`, `monad(Integer...)` | equivalent to a single argument; same rules | 43 |
 
-**Formes monadiques courantes.** Trois usages légitimes : poser une question sur l'argument (`boolean fileExists("MyFile")`), transformer l'argument et le retourner (`InputStream fileOpen("MyFile")`), ou signaler un événement (`void passwordAttemptFailedNtimes(int attempts)`) — cette dernière forme étant à manier avec précaution, car elle modifie l'état du système sans retour (p. 41). Tout le reste est à éviter : `void includeSetupPageInto(StringBuffer pageText)` utilise un argument de sortie pour une transformation, et `StringBuffer transform(StringBuffer in)` vaut mieux que `void transform(StringBuffer out)`, même si l'implémentation retourne simplement son entrée (p. 41). Le critère est la *forme* attendue par le lecteur, pas l'efficacité.
+**Common monadic forms.** Three legitimate uses: ask a question about the argument (`boolean fileExists("MyFile")`), transform the argument and return it (`InputStream fileOpen("MyFile")`), or signal an event (`void passwordAttemptFailedNtimes(int attempts)`) — the last form being to be handled with care, because it changes system state without a return (p. 41). Everything else is to be avoided: `void includeSetupPageInto(StringBuffer pageText)` uses an output argument for a transformation, and `StringBuffer transform(StringBuffer in)` is better than `void transform(StringBuffer out)`, even if the implementation simply returns its input (p. 41). The criterion is the *form* expected by the reader, not efficiency.
 
-**Arguments drapeaux.** « Flag arguments are ugly. » (p. 41). Un booléen dans une signature annonce que la fonction fait deux choses, une selon la valeur. Le livre s'accuse lui-même : dans le Listing 3-7, `render(true)` est incompréhensible, et survoler l'appel pour voir `render(boolean isSuite)` n'aide qu'un peu ; il aurait fallu `renderForSuite()` et `renderForSingleTest()` (p. 41). Le drapeau est donc traité comme un symptôme de découpage manqué, pas comme un problème de nommage.
+**Flag arguments.** "Flag arguments are ugly." (p. 41). A boolean in a signature announces that the function does two things, one depending on the value. The book accuses itself: in Listing 3-7, `render(true)` is incomprehensible, and hovering over the call to see `render(boolean isSuite)` helps only a little; it should have been `renderForSuite()` and `renderForSingleTest()` (p. 41). The flag is therefore treated as a symptom of a missed split, not as a naming problem.
 
-**Dyades.** `writeField(name)` glisse sur l'œil, `writeField(outputStream, name)` impose une pause pour apprendre à ignorer le premier paramètre — et les parties qu'on ignore sont celles où se cachent les bugs (p. 42, paraphrase). Deux arguments restent légitimes quand ils sont les composantes ordonnées d'une valeur unique (`new Point(0,0)`), non quand ils sont simplement juxtaposés (`outputStream`, `name`). Même `assertEquals(expected, actual)` est un problème : l'ordre est une convention, et l'inversion est fréquente. Trois remèdes sont donnés : faire de la méthode un membre de l'objet (`outputStream.writeField(name)`), faire de l'objet un champ de la classe, ou extraire une classe `FieldWriter` qui prend le flux au constructeur (p. 42). Les dyades ne sont pas diaboliques, elles coûtent.
+**Dyads.** `writeField(name)` slides past the eye, `writeField(outputStream, name)` forces a pause to learn to ignore the first parameter — and the parts one ignores are where bugs hide (p. 42, paraphrase). Two arguments remain legitimate when they are the ordered components of a single value (`new Point(0,0)`), not when they are simply juxtaposed (`outputStream`, `name`). Even `assertEquals(expected, actual)` is a problem: the order is a convention, and inversion is frequent. Three remedies are given: make the method a member of the object (`outputStream.writeField(name)`), make the object a field of the class, or extract a `FieldWriter` class that takes the stream in the constructor (p. 42). Dyads are not diabolical, they cost.
 
-**Triades.** Difficulté « significantly harder », les problèmes d'ordre, de pause et d'ignorance étant plus que doublés (p. 42). `assertEquals(message, expected, actual)` est le mauvais cas d'école : on lit le message en croyant lire l'attendu. `assertEquals(1.0, amount, .001)` est une triade acceptable, parce que le troisième argument est un rappel utile — l'égalité des flottants est relative (p. 42). La différence entre les deux n'est pas le nombre, c'est ce que l'argument supplémentaire apprend au lecteur.
+**Triads.** "significantly harder" difficulty, the problems of order, pause and ignorance being more than doubled (p. 42). `assertEquals(message, expected, actual)` is the textbook bad case: one reads the message thinking one is reading the expected value. `assertEquals(1.0, amount, .001)` is an acceptable triad, because the third argument is a useful reminder — floating-point equality is relative (p. 42). The difference between the two is not the number, it is what the extra argument teaches the reader.
 
-**Objets d'arguments.** Au-delà de deux ou trois arguments, certains forment un concept : `makeCircle(double x, double y, double radius)` devient `makeCircle(Point center, double radius)` (p. 43). Ce n'est pas de la triche : des variables qui voyagent ensemble méritent un nom.
+**Argument objects.** Beyond two or three arguments, some form a concept: `makeCircle(double x, double y, double radius)` becomes `makeCircle(Point center, double radius)` (p. 43). This is not cheating: variables that travel together deserve a name.
 
-**Listes d'arguments.** `String.format("%s worked %.2f hours.", name, hours)` est en réalité dyadique, car les varargs sont traités identiquement et équivalent à une `List` (p. 43). Les mêmes règles s'appliquent : `monad(Integer...)`, `dyad(String, Integer...)`, `triad(String, int, Integer...)`, pas au-delà.
+**Argument lists.** `String.format("%s worked %.2f hours.", name, hours)` is actually dyadic, because varargs are treated identically and are equivalent to a `List` (p. 43). The same rules apply: `monad(Integer...)`, `dyad(String, Integer...)`, `triad(String, int, Integer...)`, no further.
 
-**Verbes et mots-clés.** Le nom de la fonction doit donner l'ordre et le sens des arguments. `write(name)` est un couple verbe/nom correct, `writeField(name)` est meilleur (p. 43). La forme « mot-clé » encode les noms d'arguments dans le nom de la fonction : `assertExpectedEqualsActual(expected, actual)` supprime le problème de l'ordre (p. 43).
+**Verbs and keywords.** The function name must give the order and meaning of the arguments. `write(name)` is a correct verb/noun pair, `writeField(name)` is better (p. 43). The "keyword" form encodes argument names in the function name: `assertExpectedEqualsActual(expected, actual)` removes the order problem (p. 43).
 
 ### Have No Side Effects (p. 44)
 
-« Side effects are lies. » (p. 44). La fonction promet une chose et en fait une autre, en modifiant l'état de sa classe, de ses paramètres ou de globales. L'exemple est `UserValidator.checkPassword` (Listing 3-6, p. 44) : la fonction vérifie le mot de passe, mais appelle `Session.initialize()` en cas de succès, ce que le nom ne dit pas. Le coût est un couplage temporel : `checkPassword` ne peut être appelé qu'à des moments sûrs, sinon la session existante est écrasée (p. 44).
+"Side effects are lies." (p. 44). The function promises one thing and does another, modifying the state of its class, its parameters or globals. The example is `UserValidator.checkPassword` (Listing 3-6, p. 44): the function checks the password, but calls `Session.initialize()` on success, which the name does not say. The cost is temporal coupling: `checkPassword` can be called only at safe times, otherwise the existing session is overwritten (p. 44).
 
-La sortie proposée est instructive par sa faiblesse : renommer en `checkPasswordAndInitializeSession`, ce qui viole certainement le principe de la fonction qui ne fait qu'une chose (p. 44). L'auteur préfère donc le nom honnête au nom court, tout en montrant que le vrai remède est de supprimer l'effet, pas de le documenter. C'est l'un des rares endroits du chapitre où deux règles sont explicitement en conflit et où l'auteur ne tranche qu'à moitié.
+The proposed exit is instructive for its weakness: renaming to `checkPasswordAndInitializeSession`, which certainly violates the principle of the function that does only one thing (p. 44). The author therefore prefers the honest name to the short name, while showing that the real remedy is to remove the effect, not to document it. It is one of the rare places in the chapter where two rules are explicitly in conflict and where the author only half decides.
 
 ### Output Arguments (p. 45)
 
-`appendFooter(s)` est ambigu : `s` est-il le pied de page ou le rapport ? La signature `public void appendFooter(StringBuffer report)` lève le doute, mais au prix d'une vérification : tout ce qui oblige à ouvrir la déclaration produit l'équivalent d'un double take, une rupture cognitive à éviter (p. 45). La solution orientée objet est `report.appendFooter()`. La règle : si une fonction doit changer un état, qu'elle change celui de son objet propriétaire.
+`appendFooter(s)` is ambiguous: is `s` the footer or the report? The signature `public void appendFooter(StringBuffer report)` removes the doubt, but at the price of a check: anything that forces one to open the declaration produces the equivalent of a double take, a cognitive break to avoid (p. 45). The object-oriented solution is `report.appendFooter()`. The rule: if a function must change a state, let it change that of its owning object.
 
 ### Command Query Separation (p. 45-46)
 
-« Functions should either do something or answer something, but not both. » (p. 45). Le contre-exemple est `public boolean set(String attribute, String value)`, qui affecte et retourne un succès. D'où `if (set("username", "unclebob"))`, où `set` est un verbe dont la phrase se lit comme un adjectif : si le nom d'utilisateur était déjà réglé à unclebob (p. 45). Renommer en `setAndCheckIfExists` n'aide pas la phrase ; la vraie solution est de séparer la commande de la requête : `attributeExists("username")` puis `setAttribute("username", "unclebob")` (p. 46).
+"Functions should either do something or answer something, but not both." (p. 45). The counterexample is `public boolean set(String attribute, String value)`, which assigns and returns a success. Hence `if (set("username", "unclebob"))`, where `set` is a verb whose sentence reads like an adjective: if the username was already set to unclebob (p. 45). Renaming to `setAndCheckIfExists` does not help the sentence; the real solution is to separate the command from the query: `attributeExists("username")` then `setAttribute("username", "unclebob")` (p. 46).
 
 ### Prefer Exceptions to Returning Error Codes (p. 46-48)
 
-Retourner un code d'erreur est une violation sournoise de COMMAND QUERY SEPARATION, parce que la commande devient une expression dans un prédicat (p. 46). `if (deletePage(page) == E_OK)` n'a pas l'ambiguïté verbe/adjectif, mais impose un traitement immédiat de l'erreur et produit des structures profondément imbriquées : trois appels, trois `else`, trois messages (p. 46). Les exceptions séparent le chemin nominal du traitement d'erreur et aplatissent le code : trois appels dans un `try`, un `catch` qui journalise.
+Returning an error code is a sneaky violation of COMMAND QUERY SEPARATION, because the command becomes an expression in a predicate (p. 46). `if (deletePage(page) == E_OK)` does not have the verb/adjective ambiguity, but forces immediate error handling and produces deeply nested structures: three calls, three `else`s, three messages (p. 46). Exceptions separate the nominal path from error handling and flatten the code: three calls in a `try`, one `catch` that logs.
 
-Le gain est présenté comme cognitif avant tout : le code heureux se lit d'un trait, et l'erreur est traitée en un seul endroit.
+The gain is presented as cognitive above all: the happy code reads in one go, and the error is handled in a single place.
 
 ### Extract Try/Catch Blocks (p. 46-47)
 
-Les `try/catch` sont laids en eux-mêmes : ils brouillent la structure et mélangent traitement d'erreur et traitement normal. Il faut donc extraire le corps du `try` et le corps du `catch` dans des fonctions. Le résultat est `delete(Page)` qui ne fait que gérer l'erreur, `deletePageAndAllReferences(Page)` qui ne fait que supprimer, `logError(Exception)` qui ne fait que journaliser (p. 47). La fonction `delete` devient assez simple pour être ignorée après lecture.
+`try/catch` blocks are ugly in themselves: they blur the structure and mix error handling with normal processing. The body of the `try` and the body of the `catch` must therefore be extracted into functions. The result is `delete(Page)` which only handles the error, `deletePageAndAllReferences(Page)` which only deletes, `logError(Exception)` which only logs (p. 47). The `delete` function becomes simple enough to be ignored after reading.
 
 ### Error Handling Is One Thing (p. 47)
 
-Application directe : gérer l'erreur est une chose, donc une fonction qui gère les erreurs ne fait rien d'autre. Conséquence syntaxique d'une précision rare : si le mot `try` est présent, il doit être le premier mot de la fonction, et il ne doit rien y avoir après les blocs `catch`/`finally` (p. 47). C'est la règle la plus mécanisable du chapitre.
+Direct application: handling the error is one thing, so a function that handles errors does nothing else. Syntactic consequence of a rare precision: if the word `try` is present, it must be the first word of the function, and there must be nothing after the `catch`/`finally` blocks (p. 47). It is the most mechanizable rule of the chapter.
 
 ### The Error.java Dependency Magnet (p. 47-48)
 
-L'exemple est `public enum Error { OK, INVALID, NO_SUCH, LOCKED, OUT_OF_RESOURCES, WAITING_FOR_EVENT; }`. Une telle classe est un aimant à dépendances : beaucoup de classes l'importent, donc tout changement force recompilation et redéploiement (p. 47). Pression perverse : les programmeurs réutilisent les anciens codes plutôt que d'en ajouter, parce que l'ajout coûte un redéploiement global (p. 48). Les exceptions, dérivées d'une classe de base, s'ajoutent sans recompilation — l'auteur y voit une illustration de l'OCP (p. 48, n. 12).
+The example is `public enum Error { OK, INVALID, NO_SUCH, LOCKED, OUT_OF_RESOURCES, WAITING_FOR_EVENT; }`. Such a class is a dependency magnet: many classes import it, so any change forces recompilation and redeployment (p. 47). Perverse pressure: programmers reuse old codes rather than add new ones, because adding costs a global redeployment (p. 48). Exceptions, derived from a base class, are added without recompilation — the author sees an illustration of OCP (p. 48, n. 12).
 
 ### Don't Repeat Yourself (p. 48)
 
-Le Listing 3-1 contient quatre fois le même algorithme : `SetUp`, `SuiteSetUp`, `TearDown`, `SuiteTearDown`. La duplication est difficile à voir parce qu'elle est entremêlée et non uniforme, mais elle quadruple le coût de toute modification et quadruple le risque d'oubli (p. 48). Elle est éliminée par la méthode `include` du Listing 3-7.
+Listing 3-1 contains the same algorithm four times: `SetUp`, `SuiteSetUp`, `TearDown`, `SuiteTearDown`. The duplication is hard to see because it is intertwined and non-uniform, but it quadruples the cost of any modification and quadruples the risk of omission (p. 48). It is eliminated by the `include` method of Listing 3-7.
 
-Le chapitre élargit alors la thèse : « Duplication may be the root of all evil in software. » (p. 48), et il enrôle les formes normales de Codd, l'héritage orienté objet, la programmation structurée, l'AOP et la COP comme autant de stratégies anti-duplication. C'est la généralisation la plus ambitieuse du chapitre, et la moins étayée.
+The chapter then broadens the thesis: "Duplication may be the root of all evil in software." (p. 48), and it enlists Codd's normal forms, object-oriented inheritance, structured programming, AOP and COP as so many anti-duplication strategies. It is the most ambitious generalization of the chapter, and the least supported.
 
 ### Structured Programming (p. 48-49)
 
-Rappel des règles de Dijkstra : un point d'entrée, une sortie, un seul `return`, pas de `break`/`continue`, jamais de `goto` (p. 48). Position de l'auteur : ces règles n'apportent presque rien aux fonctions très courtes ; elles valent pour les grandes fonctions (p. 49). Donc, si les fonctions sont petites, le `return` multiple, le `break` et le `continue` occasionnels sont inoffensifs et parfois plus expressifs. Le `goto` reste condamné, parce qu'il n'a de sens que dans les grandes fonctions (p. 49).
+Recall of Dijkstra's rules: one entry point, one exit, a single `return`, no `break`/`continue`, never `goto` (p. 48). The author's position: these rules bring almost nothing to very short functions; they are valid for large functions (p. 49). So, if functions are small, multiple `return`s, occasional `break` and `continue` are harmless and sometimes more expressive. `goto` remains condemned, because it only makes sense in large functions (p. 49).
 
-### Le conflit que le chapitre ne nomme pas
+### The conflict the chapter does not name
 
-Trois exigences du chapitre se contredisent en pratique : faire une seule chose, ne pas se répéter, et garder les noms descriptifs. Le découpage en petites fonctions produit souvent des variantes presque identiques — c'est exactement ce que fait le Listing 2-2 du chapitre précédent, avec ses trois méthodes `thereAre...`. À l'inverse, la factorisation de la duplication produit des fonctions à paramètres (`include(String, String)`, p. 51) qui portent moins bien leur nom. Le livre ne donne pas d'arbitrage : il traite DRY et « une chose » comme deux vertus compatibles, alors que le second chapitre fournit lui-même un contre-exemple.
+Three requirements of the chapter contradict each other in practice: do one thing, do not repeat yourself, and keep descriptive names. Splitting into small functions often produces almost identical variants — this is exactly what Listing 2-2 of the previous chapter does, with its three `thereAre...` methods. Conversely, factoring out duplication produces functions with parameters (`include(String, String)`, p. 51) that carry their name less well. The book gives no arbitration: it treats DRY and "one thing" as two compatible virtues, whereas the second chapter itself provides a counterexample.
 
-La position défendable, cohérente avec l'ensemble, est que la duplication à supprimer est celle de la *connaissance* — le format de la directive d'inclusion, l'algorithme de recherche de page — et non celle de la *forme*. Trois méthodes qui affectent trois champs différents ne dupliquent pas une connaissance, elles expriment trois cas. Le texte ne fait pas cette distinction ; elle est utile pourtant, parce qu'elle évite de factoriser des choses qui n'ont en commun que leur silhouette.
+The defensible position, consistent with the whole, is that the duplication to remove is that of *knowledge* — the format of the include directive, the page search algorithm — and not that of *form*. Three methods that assign three different fields do not duplicate knowledge, they express three cases. The text does not make this distinction; it is useful nonetheless, because it avoids factoring things that have only their silhouette in common.
 
 ### How Do You Write Functions Like This? (p. 49)
 
-Réponse procédurale, et l'une des plus honnêtes du livre : les premières versions sont longues, imbriquées, à listes d'arguments interminables, aux noms arbitraires, avec de la duplication — mais couvertes par des tests unitaires. Puis on masse le code : extractions, renommages, suppression de duplication, réduction, réordonnancement, parfois extraction de classes, tests toujours verts. « I don't write them that way to start. I don't think anyone could. » (p. 49). Le chapitre n'est donc pas une norme de production, c'est une norme de *sortie*, atteinte par refactoring.
+A procedural answer, and one of the most honest in the book: first versions are long, nested, with endless argument lists, arbitrary names, with duplication — but covered by unit tests. Then one massages the code: extractions, renamings, removal of duplication, reduction, reordering, sometimes class extraction, tests always green. "I don't write them that way to start. I don't think anyone could." (p. 49). The chapter is therefore not a production standard, it is an *output* standard, reached by refactoring.
 
-### Le rôle des tests dans l'argumentation
+### The role of tests in the argument
 
-Les tests apparaissent deux fois, et chaque fois comme une condition de possibilité plutôt que comme un sujet. D'abord au titre du coût des arguments : plus il y en a, plus couvrir les combinaisons devient décourageant (p. 40). Ensuite au titre de la méthode : la suite de tests couvre chaque ligne maladroite et permet de masser le code sans casser (p. 49).
+Tests appear twice, and each time as a condition of possibility rather than as a subject. First, on the cost of arguments: the more there are, the more discouraging covering combinations becomes (p. 40). Then, on the method: the test suite covers every clumsy line and allows massaging the code without breaking (p. 49).
 
-Il manque le maillon explicite : c'est parce que les tests sont là que le refactoring est sans risque, et donc que la norme de sortie est atteignable. Un lecteur qui retient les règles sans le filet de tests retient la partie la plus risquée du chapitre.
+The explicit link is missing: it is because the tests are there that refactoring is safe, and therefore the output standard is reachable. A reader who retains the rules without the safety net of tests retains the riskiest part of the chapter.
 
 ### Conclusion (p. 49-50)
 
-Chaque système est construit sur un langage spécifique au domaine, conçu par les programmeurs ; les fonctions en sont les verbes, les classes les noms. « The art of programming is, and has always been, the art of language design. » (p. 49). Les bons programmeurs pensent le système comme une histoire à raconter, et la hiérarchie des fonctions est le récit des actions. La conclusion déplace ainsi le critère : la propreté d'une fonction n'est pas une propriété locale, c'est la qualité de sa contribution à une langue.
+Each system is built on a domain-specific language designed by programmers; functions are its verbs, classes its nouns. "The art of programming is, and has always been, the art of language design." (p. 49). Good programmers think of the system as a story to tell, and the hierarchy of functions is the narrative of actions. The conclusion thus shifts the criterion: the cleanliness of a function is not a local property, it is the quality of its contribution to a language.
 
 ### SetupTeardownIncluder (Listing 3-7, p. 50-52)
 
-Le listing final est la version refactorée de `testableHtml`, et il faut le lire comme la démonstration de tout le chapitre.
+The final listing is the refactored version of `testableHtml`, and it must be read as the demonstration of the whole chapter.
 
-**La façade.** Deux `render` statiques publics : `render(PageData)` délègue à `render(pageData, false)`, et `render(PageData, boolean)` construit une instance puis appelle le `render(boolean)` privé (p. 50). L'API publique reste donc dyadique avec un drapeau — exactement ce que la page 41 condamne. L'auteur l'assume : les appelants passaient déjà ce drapeau et il voulait limiter la refonte à la fonction et en dessous (p. 41). C'est l'endroit le plus explicite du chapitre où une règle est sacrifiée à la compatibilité, et il faut le noter comme tel.
+**The facade.** Two public static `render` methods: `render(PageData)` delegates to `render(pageData, false)`, and `render(PageData, boolean)` builds an instance then calls the private `render(boolean)` (p. 50). The public API therefore remains dyadic with a flag — exactly what page 41 condemns. The author accepts it: callers were already passing that flag and he wanted to limit the refactoring to the function and below (p. 41). This is the most explicit place in the chapter where a rule is sacrificed to compatibility, and it must be noted as such.
 
-**Le constructeur privé comme collecte de contexte.** Il renseigne `pageData`, `testPage` (`pageData.getWikiPage()`), `pageCrawler` (`testPage.getPageCrawler()`) et `newPageContent` (un `StringBuffer`) (p. 50). C'est la réponse au problème des arguments de la page 40 : le `StringBuffer` n'est plus passé à chaque appel, il est devenu un champ, et `includeSetupPage()` peut se lire sans détail parasite. Le prix est un objet à état mutable, non réentrant — le livre ne le mentionne pas.
+**The private constructor as context collection.** It fills in `pageData`, `testPage` (`pageData.getWikiPage()`), `pageCrawler` (`testPage.getPageCrawler()`) and `newPageContent` (a `StringBuffer`) (p. 50). This is the answer to the argument problem of page 40: the `StringBuffer` is no longer passed to each call, it has become a field, and `includeSetupPage()` can be read without parasitic detail. The price is a mutable, non-reentrant stateful object — the book does not mention it.
 
-**Le `render` privé.** Quatre lignes : affecter `isSuite`, tester `isTestPage()`, inclure si nécessaire, retourner le HTML (p. 50). Un seul niveau d'abstraction, et le drapeau est consommé une fois pour devenir un champ, ce qui évite de le propager.
+**The private `render`.** Four lines: assign `isSuite`, test `isTestPage()`, include if necessary, return the HTML (p. 50). A single level of abstraction, and the flag is consumed once to become a field, which avoids propagating it.
 
-**La chaîne, niveau par niveau.** Le graphe d'appels se lit comme le plan du chapitre :
+**The chain, level by level.** The call graph reads like the chapter plan:
 
 ```
 render(PageData)                  → render(pageData, false)
@@ -302,82 +301,87 @@ render(PageData, boolean)         → new SetupTeardownIncluder(pageData).render
           buildIncludeDirective   → append("\n!include " + arg + " ." + path + "\n")
 ```
 
-Chaque ligne est un niveau ; aucune fonction ne mélange deux lignes du graphe. C'est la vérification la plus simple de la STEPDOWN RULE : si l'on peut dessiner ce graphe en couches et que chaque corps ne contient que des appels de la couche suivante, la règle est respectée. Le graphe est reconstitué depuis le source dégradé (voir plus bas), mais l'imbrication est sans ambiguïté.
+Each line is a level; no function mixes two lines of the graph. This is the simplest verification of the STEPDOWN RULE: if one can draw this graph in layers and each body contains only calls from the next layer, the rule is respected. The graph is reconstructed from the degraded source (see below), but the nesting is unambiguous.
 
-Un détail de nommage que le chapitre ne relève pas : trois méthodes s'appellent `render`, dont deux statiques et une d'instance, avec des signatures différentes (`PageData`, `PageData + boolean`, `boolean`). C'est une surcharge cohérente au sens Java, mais c'est aussi trois choses sous un mot — exactement ce que la règle « un mot par concept » du chapitre 2 cherche à éviter. L'auteur l'accepte parce que le nom public est le même contrat.
+A naming detail the chapter does not point out: three methods are called `render`, two static and one instance, with different signatures (`PageData`, `PageData + boolean`, `boolean`). It is a coherent overload in the Java sense, but it is also three things under one word — exactly what the "one word per concept" rule of chapter 2 seeks to avoid. The author accepts it because the public name is the same contract.
 
-**La descente.** `includeSetupAndTeardownPages()` énumère quatre étapes : `includeSetupPages()`, `includePageContent()`, `includeTeardownPages()`, `updatePageContent()` (p. 50). C'est le paragraphe `TO` du Listing 3-3 rendu exécutable. Puis `includeSetupPages()` inclut le suite setup si `isSuite`, puis le setup ; `includeTeardownPages()` inclut le teardown, puis le suite teardown si `isSuite` (p. 51). L'asymétrie des deux conditions n'est pas un détail : le suite setup vient en premier, le suite teardown en dernier, ce qui justifie de garder `isSuite` comme état plutôt que de le passer en argument à chaque méthode.
+**The descent.** `includeSetupAndTeardownPages()` lists four steps: `includeSetupPages()`, `includePageContent()`, `includeTeardownPages()`, `updatePageContent()` (p. 50). It is the `TO` paragraph of Listing 3-3 made executable. Then `includeSetupPages()` includes the suite setup if `isSuite`, then the setup; `includeTeardownPages()` includes the teardown, then the suite teardown if `isSuite` (p. 51). The asymmetry of the two conditions is not a detail: the suite setup comes first, the suite teardown last, which justifies keeping `isSuite` as state rather than passing it as an argument to each method.
 
-**La fin de la duplication.** Les quatre cas ne diffèrent que par deux chaînes : le nom de page (`SuiteResponder.SUITE_SETUP_NAME`, `"SetUp"`, `"TearDown"`, `SUITE_TEARDOWN_NAME`) et le type de directive (`"-setup"`, `"-teardown"`). D'où `include(String pageName, String arg)`, qui appelle `findInheritedPage`, `getPathNameForPage`, puis `buildIncludeDirective` (p. 51). La duplication quatre fois répétée du Listing 3-1 est ramenée à un seul chemin de code.
+**The end of duplication.** The four cases differ only by two strings: the page name (`SuiteResponder.SUITE_SETUP_NAME`, `"SetUp"`, `"TearDown"`, `SUITE_TEARDOWN_NAME`) and the directive type (`"-setup"`, `"-teardown"`). Hence `include(String pageName, String arg)`, which calls `findInheritedPage`, `getPathNameForPage`, then `buildIncludeDirective` (p. 51). The duplication repeated four times in Listing 3-1 is reduced to a single code path.
 
-**Ce que la factorisation laisse subsister.** `include` est une dyade de deux `String` sans cohésion, et le second paramètre est une chaîne magique qui encode une directive ; le chapitre, si sévère sur les drapeaux, ne commente pas cet encodage. `buildIncludeDirective` reconstitue la ligne `"\n!include " + arg + " ." + pagePathName + "\n"` (p. 51-52), c'est-à-dire le format que le Listing 3-1 écrivait à la main. Le résultat est plus court, plus homogène, et le format reste un détail enfermé dans une méthode — ce qui est précisément le résultat recherché.
+**What the factoring leaves behind.** `include` is a dyad of two `String`s without cohesion, and the second parameter is a magic string that encodes a directive; the chapter, so severe on flags, does not comment on this encoding. `buildIncludeDirective` reconstructs the line `"\n!include " + arg + " ." + pagePathName + "\n"` (p. 51-52), that is, the format Listing 3-1 wrote by hand. The result is shorter, more homogeneous, and the format remains a detail enclosed in a method — which is precisely the desired result.
 
-**Le bilan.** Le listing illustre la chaîne complète : nom descriptif, façade statique, constructeur qui capture le contexte, méthodes d'un seul niveau, duplication éliminée, format confiné. Il illustre aussi les limites : un drapeau subsiste dans l'API publique, l'objet est à état, et deux `String` nus portent la variation. Un listing qui applique les règles n'est pas un listing sans compromis.
+**The assessment.** The listing illustrates the complete chain: descriptive name, static facade, constructor that captures context, single-level methods, duplication eliminated, format confined. It also illustrates the limits: a flag remains in the public API, the object is stateful, and two bare `String`s carry the variation. A listing that applies the rules is not a listing without compromises.
 
-## Listings et figures : état du texte
+## Listings and figures: state of the text
 
-| Élément | Page | État |
+| Element | Page | State |
 |---|---|---|
-| Listing 2-1 (`printGuessStatistics`) | 28 | Complet et lisible |
-| Listing 2-2 (`GuessStatisticsMessage`) | 29 | Complet et lisible |
-| Listing 3-1 (`HtmlUtil.testableHtml`) | 32-33 | Complet, coupé en deux pages, long |
-| Listing 3-2 (refactor) | 33 | Complet |
-| Listing 3-3 (re-refactor) | 35 | Complet |
-| Listing 3-4 (`Payroll.calculatePay`) | 38 | Complet |
-| Listing 3-5 (`Employee` et fabrique) | 39 | Complet ; coquille `SalariedEmploye` (p. 39) |
-| Listing 3-6 (`UserValidator`) | 44 | Complet |
-| Listing 3-7 (`SetupTeardownIncluder`) | 50-52 | **Dégradé** : la plupart des accolades fermantes ont disparu, l'ordre des blocs est brouillé (`render` se ferme avant `isTestPage`), l'indentation seule permet de reconstituer l'imbrication |
-| Listing 4-7 (`generatePrimes`, p. 71) | 36 | **Absent** de cet extrait, seulement référencé |
-| Exemple de recherche `realDaysPerIdealDay` | 23 | **Dégradé** : le calcul utilise `realdays`, identifiant non déclaré (coquille du texte) |
-| Exemple `try/catch` de `deletePage` | 46 | **Dégradé** : le `catch` apparaît avant l'accolade fermante du `try` |
-| Notes 2 et 3 de la page 34 | 34 | Numérotation mélangée, les deux notes sont imprimées sur la même ligne |
-| Encadré « FUNCTIONS SHOULD DO ONE THING » | 35 | Présent ; ce n'est pas une figure mais un callout |
+| Listing 2-1 (`printGuessStatistics`) | 28 | Complete and readable |
+| Listing 2-2 (`GuessStatisticsMessage`) | 29 | Complete and readable |
+| Listing 3-1 (`HtmlUtil.testableHtml`) | 32-33 | Complete, split across two pages, long |
+| Listing 3-2 (refactor) | 33 | Complete |
+| Listing 3-3 (re-refactor) | 35 | Complete |
+| Listing 3-4 (`Payroll.calculatePay`) | 38 | Complete |
+| Listing 3-5 (`Employee` and factory) | 39 | Complete; typo `SalariedEmploye` (p. 39) |
+| Listing 3-6 (`UserValidator`) | 44 | Complete |
+| Listing 3-7 (`SetupTeardownIncluder`) | 50-52 | **Degraded**: most closing braces have disappeared, block order is scrambled (`render` closes before `isTestPage`), indentation alone allows reconstructing the nesting |
+| Listing 4-7 (`generatePrimes`, p. 71) | 36 | **Absent** from this excerpt, only referenced |
+| Search example `realDaysPerIdealDay` | 23 | **Degraded**: the calculation uses `realdays`, an undeclared identifier (typo in the text) |
+| `try/catch` example of `deletePage` | 46 | **Degraded**: the `catch` appears before the closing brace of the `try` |
+| Notes 2 and 3 on page 34 | 34 | Mixed numbering, both notes are printed on the same line |
+| Callout "FUNCTIONS SHOULD DO ONE THING" | 35 | Present; it is not a figure but a callout |
 
-Aucune figure graphique identifiable dans ces pages. Certains passages sont composés en lignes très courtes (p. 20, 26, 35, 48), ce qui suggère un encadré ou un flottant dont la mise en page est perdue dans l'extraction : le texte est continu, l'objet graphique ne l'est pas. À traiter comme un artefact de conversion, non comme un contenu manquant du livre.
+No identifiable graphical figure in these pages. Some passages are set in very short lines (p. 20, 26, 35, 48), which suggests a sidebar or float whose layout is lost in extraction: the text is continuous, the graphical object is not. To be treated as a conversion artifact, not as missing book content.
 
-## Ce que les chapitres ne disent pas
+## What the chapters do not say
 
-- **Aucune preuve.** L'auteur l'admet pour la taille des fonctions (p. 34). Il n'y a ni mesure, ni étude de défauts, ni corrélation entre longueur et coût de maintenance. Les chiffres cités (3 000, 100-300, 20-30 lignes) sont une autobiographie, pas une donnée.
-- **Aucun critère de sortie stable pour « une chose ».** Le critère dépend du nom et du niveau d'abstraction, donc du jugement. Deux développeurs peuvent extraire des ensembles différents sans violer le texte.
-- **Rien sur le sur-découpage.** Le chapitre pousse à extraire, mais ne dit jamais quand une fonction est trop petite, ni comment éviter la cascade de méthodes à un appel. Le Listing 3-3 est présenté comme un idéal, ce qui suggère que la limite est très basse, sans être définie.
-- **Rien sur le coût d'exécution.** L'affirmation que les petites fonctions sont préférables ne discute ni l'inlining, ni la pile d'appels, ni les langages sans optimisation : la question n'est jamais posée.
-- **Rien sur les API publiques.** Renommer est présenté comme peu coûteux (p. 30, p. 40), ce qui vaut pour un code privé ou un IDE qui refactorise tout le dépôt. Le coût d'un renommage de contrat public, de sérialisation ou d'URL n'est pas traité.
-- **Rien sur les exceptions elles-mêmes.** Le chapitre recommande les exceptions plutôt que les codes d'erreur, mais ne traite ni leur hiérarchie, ni les exceptions vérifiées de Java (contexte de l'époque), ni le coût d'un `catch` trop large — alors que l'exemple de la page 47 attrape `Exception`.
-- **Rien sur la concurrence ni l'état.** `SetupTeardownIncluder` est un objet à champs mutables ; `Session.initialize()` est un effet global. Le chapitre raisonne sur un seul fil d'exécution.
-- **Rien sur l'internationalisation ni la culture.** Le nommage est supposé anglophone et l'humour supposé partagé, ce qui est justement le point du « cute » — mais aucune règle n'est donnée pour les équipes non anglophones.
-- **Rien sur la testabilité au-delà des arguments.** Le lien arguments/tests est quantitatif (combinaisons), pas qualitatif.
+- **No proof.** The author admits it for function size (p. 34). There is neither measurement, nor defect study, nor correlation between length and maintenance cost. The cited figures (3,000, 100-300, 20-30 lines) are an autobiography, not data.
+- **No stable exit criterion for "one thing".** The criterion depends on the name and the level of abstraction, hence on judgment. Two developers can extract different sets without violating the text.
+- **Nothing on over-splitting.** The chapter pushes to extract, but never says when a function is too small, nor how to avoid the cascade of one-call methods. Listing 3-3 is presented as an ideal, which suggests that the limit is very low, without being defined.
+- **Nothing on execution cost.** The claim that small functions are preferable discusses neither inlining, nor the call stack, nor languages without optimization: the question is never asked.
+- **Nothing on public APIs.** Renaming is presented as inexpensive (p. 30, p. 40), which holds for private code or an IDE that refactors the whole repository. The cost of renaming a public contract, a serialization format or a URL is not addressed.
+- **Nothing on exceptions themselves.** The chapter recommends exceptions rather than error codes, but addresses neither their hierarchy, nor Java's checked exceptions (context of the time), nor the cost of an overly broad `catch` — although the example on page 47 catches `Exception`.
+- **Nothing on concurrency or state.** `SetupTeardownIncluder` is an object with mutable fields; `Session.initialize()` is a global effect. The chapter reasons on a single thread of execution.
+- **Nothing on internationalization or culture.** Naming is assumed to be English-speaking and humor assumed to be shared, which is precisely the point of "cute" — but no rule is given for non-English-speaking teams.
+- **Nothing on testability beyond arguments.** The link between arguments and tests is quantitative (combinations), not qualitative.
 
-## Lecture d'agent
+## Agent reading
 
-Ce que ces deux chapitres donnent à un agent, c'est un **modèle de coût de lecture**, pas une checklist.
+What these two chapters give an agent is a **cost model of reading**, not a checklist.
 
-1. **Un nom est un cache de contexte.** `getThem()` oblige le lecteur à charger quatre faits externes ; `getFlaggedCells()` les inline. Un agent qui écrit du code pour un humain doit considérer chaque identifiant comme une occasion de supprimer une question, et chaque commentaire explicatif comme l'aveu d'un nom raté (p. 18). Corollaire pratique : si un agent doit commenter une variable, il doit d'abord essayer de la renommer.
-2. **Le test d'extraction [G34] est mécanisable à moitié.** Un agent peut détecter qu'une fonction contient plusieurs niveaux d'abstraction (appels de haut niveau mêlés à des `append`, des arithmétiques, des littéraux), mais il ne peut pas décider seul si le nom extrait est une reformulation ou un vrai concept. C'est le point où l'agent doit proposer, pas appliquer.
-3. **Les signaux sont plus fiables que les règles.** Un booléen en paramètre, un `switch` sur un type, un code d'erreur retourné, une fonction qui affecte et retourne : ce sont des motifs détectables syntaxiquement, et chacun pointe vers un défaut de découpage. Un agent peut les signaler avec un taux de faux positifs faible, ce qui est plus utile que d'annoncer « cette fonction fait plus d'une chose ».
-4. **La STEPDOWN RULE est une règle d'ordre de fichier.** Elle se traduit directement en convention de génération : fonction publique d'abord, puis les niveaux suivants dans l'ordre d'appel. Un agent qui génère un module peut l'appliquer sans comprendre le domaine, et le résultat est lisible même si le découpage est imparfait.
-5. **La séquence d'écriture compte plus que le résultat.** Le chapitre 3 dit explicitement que personne n'écrit propre du premier coup (p. 49). Pour un agent, cela légitime un flux en deux temps : produire une version qui marche et qui est testée, puis refactorer sous tests. Un agent qui tente d'écrire directement la version finale produit souvent du code élégant et faux ; un agent qui refactore sans tests produit du code cassé et élégant.
-6. **Les limites à ne pas franchir sans demander.** Renommer une API publique, changer la signature d'une méthode exportée, remplacer des codes d'erreur par des exceptions : ce sont des changements de contrat, pas des refactorings. Le livre les présente comme des améliorations locales ; dans un dépôt réel, ils ont un coût de coordination que le texte ignore.
-7. **Le critère final n'est pas la conformité.** La conclusion du chapitre 3 (p. 49) déplace le but : les fonctions doivent former une langue. Une base qui respecte toutes les règles et dont les noms ne racontent rien a échoué au test de Ward (p. 39). Inversement, `SetupTeardownIncluder` viole sa propre règle sur les drapeaux et reste un bon exemple — ce qui est peut-être la leçon la plus utile du chapitre : les règles servent à voir les compromis, pas à les nier.
+1. **A name is a context cache.** `getThem()` forces the reader to load four external facts; `getFlaggedCells()` inlines them. An agent that writes code for a human must consider each identifier as an opportunity to remove a question, and each explanatory comment as the admission of a failed name (p. 18). Practical corollary: if an agent must comment a variable, it must first try to rename it.
 
-### Table de diagnostic
+2. **The extraction test [G34] is half mechanizable.** An agent can detect that a function contains several levels of abstraction (high-level calls mixed with `append`s, arithmetic, literals), but it cannot decide alone whether the extracted name is a restatement or a real concept. This is the point where the agent must propose, not apply.
 
-| Signal observable | Lecture | Action proposée | Page |
+3. **Signals are more reliable than rules.** A boolean in a parameter, a `switch` on a type, a returned error code, a function that assigns and returns: these are syntactically detectable patterns, and each points to a splitting defect. An agent can flag them with a low false-positive rate, which is more useful than announcing "this function does more than one thing".
+
+4. **The STEPDOWN RULE is a file-order rule.** It translates directly into a generation convention: public function first, then the following levels in call order. An agent that generates a module can apply it without understanding the domain, and the result is readable even if the split is imperfect.
+
+5. **The writing sequence matters more than the result.** Chapter 3 explicitly says that nobody writes clean code on the first try (p. 49). For an agent, this legitimizes a two-step flow: produce a version that works and is tested, then refactor under tests. An agent that tries to write the final version directly often produces elegant and wrong code; an agent that refactors without tests produces broken and elegant code.
+
+6. **Limits not to cross without asking.** Renaming a public API, changing the signature of an exported method, replacing error codes with exceptions: these are contract changes, not refactorings. The book presents them as local improvements; in a real repository, they have a coordination cost that the text ignores.
+
+7. **The final criterion is not conformity.** The conclusion of chapter 3 (p. 49) shifts the goal: functions must form a language. A codebase that respects all the rules and whose names tell nothing has failed Ward's test (p. 39). Conversely, `SetupTeardownIncluder` violates its own rule on flags and remains a good example — which is perhaps the most useful lesson of the chapter: rules serve to see compromises, not to deny them.
+
+### Diagnostic table
+
+| Observable signal | Reading | Proposed action | Page |
 |---|---|---|---|
-| Un commentaire décrit ce que fait un nom | le nom a échoué | renommer avant de commenter | 18 |
-| Un nom de conteneur (`List`, `Map`, `[]`) | encodage d'implémentation | nommer le concept | 19, 24 |
-| Un suffixe `Info`, `Data`, `Object`, `String` | bruit | supprimer le suffixe ou changer le concept | 21 |
-| Une série `a1`, `a2` ou un nom d'une lettre hors boucle courte | non-information | nommer par rôle | 21-22, 25 |
-| Un booléen dans la signature | fonction à deux comportements | scinder en deux fonctions | 41 |
-| Un `switch` sur un type | polymorphisme manquant | ABSTRACT FACTORY + interface | 39 |
-| Une fonction qui modifie un paramètre | argument de sortie | méthode sur l'objet, ou retour | 45 |
-| Une fonction qui agit et retourne un statut | CQS violé | séparer commande et requête | 45-46 |
-| Un code d'erreur retourné et testé dans un `if` | couplage et imbrication | exceptions | 46 |
-| Un `try` qui n'est pas le premier mot | traitement d'erreur mélangé | extraire le corps, isoler le `catch` | 47 |
-| Une énumération `Error` partagée | aimant à dépendances | hiérarchie d'exceptions | 47-48 |
-| Le même bloc recopié | duplication | extraire, nommer le concept commun | 48 |
-| Trois `return` dans une fonction de 5 lignes | faux problème | laisser tel quel | 49 |
+| A comment describes what a name does | the name failed | rename before commenting | 18 |
+| A container name (`List`, `Map`, `[]`) | implementation encoding | name the concept | 19, 24 |
+| A suffix `Info`, `Data`, `Object`, `String` | noise | remove the suffix or change the concept | 21 |
+| A series `a1`, `a2` or a one-letter name outside a short loop | non-information | name by role | 21-22, 25 |
+| A boolean in the signature | function with two behaviors | split into two functions | 41 |
+| A `switch` on a type | missing polymorphism | ABSTRACT FACTORY + interface | 39 |
+| A function that modifies a parameter | output argument | method on the object, or return | 45 |
+| A function that acts and returns a status | CQS violated | separate command and query | 45-46 |
+| A returned error code tested in an `if` | coupling and nesting | exceptions | 46 |
+| A `try` that is not the first word | mixed error handling | extract the body, isolate the `catch` | 47 |
+| A shared `Error` enumeration | dependency magnet | exception hierarchy | 47-48 |
+| The same block copied | duplication | extract, name the common concept | 48 |
+| Three `return`s in a 5-line function | false problem | leave as is | 49 |
 
-### Ce qu'un agent ne peut pas décider seul
+### What an agent cannot decide alone
 
-Trois jugements restent hors de portée d'une analyse syntaxique : le niveau d'abstraction d'une expression (dépend du domaine), le caractère « reformulation » d'un nom extrait (dépend du vocabulaire), et le degré de détail utile au lecteur (dépend du public). Un agent peut produire des candidats et des mesures — nombre d'arguments, profondeur d'indentation, présence de drapeaux, duplication textuelle — mais la décision de découper reste une décision de conception. Le chapitre lui-même ne fournit pas d'algorithme : il fournit des exemples et un critère esthétique, ce qui est probablement tout ce qu'on peut fournir.
-
+Three judgments remain beyond syntactic analysis: the level of abstraction of an expression (depends on the domain), whether an extracted name is a "restatement" (depends on vocabulary), and the degree of detail useful to the reader (depends on the audience). An agent can produce candidates and measurements — number of arguments, indentation depth, presence of flags, textual duplication — but the decision to split remains a design decision. The chapter itself provides no algorithm: it provides examples and an aesthetic criterion, which is probably all that can be provided.

@@ -1,10 +1,10 @@
-# Chapitre 17 — Smells and Heuristics (p. 285-316)
+# Chapter 17 — Smells and Heuristics (p. 285-316)
 
-Le chapitre 17 est le catalogue de référence de *Clean Code* : **66 entrées** réparties en sept catégories, qui nomment ce qui « sent mauvais » à la lecture du code. Martin l'a compilé en refactorant plusieurs programmes et en notant, à chaque changement, la raison qui l'avait motivé (p. 286) — c'est donc un condensé de pratique, pas une théorie déduite. Ce n'est ni une checklist ni un ensemble de règles absolues : chaque entrée est une **heuristique**, un signalement à instruire, et le chapitre conclut lui-même que le code propre ne s'écrit pas en suivant une liste (p. 314). Sa valeur est celle d'un vocabulaire partagé et d'un index : une table de renvois (annexe C, p. 409) indique où chaque entrée est reprise dans le reste du livre. Il se lit de deux façons assumées, de haut en bas ou comme dictionnaire (p. 286).
+Chapter 17 is the reference catalog of *Clean Code*: **66 entries** divided into seven categories, which name what "smells" when reading code. Martin compiled it while refactoring several programs and noting, at each change, the reason that motivated it (p. 286) — it is therefore a condensation of practice, not a deduced theory. It is neither a checklist nor a set of absolute rules: each entry is a **heuristic**, a signal to investigate, and the chapter itself concludes that clean code is not written by following a list (p. 314). Its value is that of a shared vocabulary and an index: a cross-reference table (appendix C, p. 409) indicates where each entry is taken up in the rest of the book. It is meant to be read in two accepted ways, top to bottom or as a dictionary (p. 286).
 
-## Repères
+## Landmarks
 
-| Catégorie | Entrées | Codes | Pages |
+| Category | Entries | Codes | Pages |
 |---|---|---|---|
 | Comments | 5 | C1-C5 | 286-287 |
 | Environment | 2 | E1-E2 | 287 |
@@ -15,253 +15,253 @@ Le chapitre 17 est le catalogue de référence de *Clean Code* : **66 entrées**
 | Tests | 9 | T1-T9 | 313-314 |
 | **Total** | **66** | | **285-314** |
 
-Le corps du chapitre s'achève p. 314 ; la p. 315 est la bibliographie et la p. 316 est blanche. Il n'y a **aucune figure**. Un seul listing numéroté, le **Listing 17-1** (`HourlyReporter.java`, p. 298-299), et il est présent dans la source, en deux fragments avec la mention « continued ». Les autres exemples de code sont des extraits non numérotés, souvent abrégés par l'auteur lui-même. Deux renvois sortent de l'extrait et ne peuvent pas être vérifiés ici : les Listings B-7 à B-14 (annexe B, p. 394) cités par G24, et l'exemple `SerialDate` de la p. 267 cité par T7.
+The body of the chapter ends on p. 314; p. 315 is the bibliography and p. 316 is blank. There is **no figure**. A single numbered listing, **Listing 17-1** (`HourlyReporter.java`, p. 298-299), and it is present in the source, in two fragments with the mention "continued". The other code examples are unnumbered excerpts, often abridged by the author himself. Two references leave this excerpt and cannot be verified here: Listings B-7 to B-14 (appendix B, p. 394) cited by G24, and the `SerialDate` example of p. 267 cited by T7.
 
-Deux artefacts de mise en page, à ne pas lire comme des choix : p. 287, le titre courant indique « Environment » alors que les entrées C4 et C5 appartiennent encore à **Comments** ; p. 307, le titre courant indique « Java » alors que G36 commence p. 306 et se termine sur cette page. Les numéros de page imprimés font foi.
+Two layout artifacts, not to be read as choices: p. 287, the running head says "Environment" whereas entries C4 and C5 still belong to **Comments**; p. 307, the running head says "Java" whereas G36 starts on p. 306 and ends on that page. The printed page numbers are authoritative.
 
-### Renvois internes explicitement cités
+### Explicitly cited internal references
 
-Le catalogue renvoie souvent ailleurs dans le livre. Ces renvois sont peu nombreux et valent d'être relevés, parce qu'ils indiquent où chaque heuristique est démontrée :
+The catalog often refers elsewhere in the book. These references are few and worth noting, because they indicate where each heuristic is demonstrated:
 
-| Renvoi | Contexte dans le chapitre | Page |
+| Reference | Context in the chapter | Page |
 |---|---|---|
-| « Function Arguments » | F1, seuil des arguments | 40 |
-| « Flag Arguments » | F3, booléen en argument | 41 |
-| « Output Arguments » | F2, arguments de sortie | 45 |
-| « Do One Thing » | G30, découpage de `pay()` | 35 |
-| Exemple `SerialDate` | T7, motifs d'échec | 267 |
-| Listings B-7 à B-14 | G24, conventions de l'auteur | 394 |
-| Annexe C | index de toutes les heuristiques | 409 |
-| Citation de Ward Cunningham | N1, pouvoir des noms | 11 |
+| "Function Arguments" | F1, argument threshold | 40 |
+| "Flag Arguments" | F3, boolean argument | 41 |
+| "Output Arguments" | F2, output arguments | 45 |
+| "Do One Thing" | G30, splitting `pay()` | 35 |
+| `SerialDate` example | T7, failure patterns | 267 |
+| Listings B-7 to B-14 | G24, author conventions | 394 |
+| Appendix C | index of all heuristics | 409 |
+| Ward Cunningham quote | N1, power of names | 11 |
 
-Le reste des références est bibliographique et regroupé p. 315. Le catalogue ne se cite pas lui-même comme un chapitre, mais il emploie des crochets internes — `[G17]` dans G22, par exemple — pour signaler qu'une entrée en éclaire une autre.
+The rest of the references is bibliographic and grouped on p. 315. The catalog does not cite itself as a chapter, but uses internal brackets — `[G17]` in G22, for example — to signal that one entry illuminates another.
 
-## Comment utiliser ce catalogue
+## How to use this catalog
 
-**Deux lectures, deux usages.** La lecture de haut en bas (p. 285-314) donne la taxonomie complète et son ordre : commentaires, environnement, fonctions, général, Java, noms, tests. La consultation, elle, part d'un symptôme observé dans un diff ou une revue, cherche l'entrée correspondante, puis remonte au chapitre du livre qui la traite. C'est l'usage prévu par l'annexe C (p. 409) : le catalogue est un index, pas un traité.
+**Two readings, two uses.** Reading top to bottom (p. 285-314) gives the complete taxonomy and its order: comments, environment, functions, general, Java, names, tests. Consultation, for its part, starts from a symptom observed in a diff or a review, looks up the corresponding entry, then goes back to the book chapter that treats it. It is the use planned by appendix C (p. 409): the catalog is an index, not a treatise.
 
-**Un statut d'heuristique, pas de règle.** Martin parle de « smells » et de « heuristics », jamais de violations. Le texte contient lui-même ses dérogations : G7 admet les hiérarchies à nombre fixe de dérivées, G14 admet le *feature envy* dans un objet de rapport, G25 admet `5280`, `8` et `2` en clair, G23 nuance explicitement la recommandation du chapitre 6, G18 conseille le non-statique « en cas de doute ». Une entrée déclenche donc une **question**, pas une correction automatique.
+**A status of heuristic, not rule.** Martin speaks of "smells" and "heuristics", never of violations. The text itself contains its own exemptions: G7 allows hierarchies with a fixed number of derivatives, G14 allows *feature envy* in a report object, G25 allows `5280`, `8` and `2` in plain text, G23 explicitly nuances the recommendation of chapter 6, G18 advises non-static "when in doubt". An entry therefore triggers a **question**, not an automatic correction.
 
-**Pas de classement, sauf une exception.** Le catalogue n'est pas ordonné par gravité. La seule hiérarchie explicite est pour G5 (Duplication), qualifiée de l'une des règles les plus importantes du livre (p. 289), avec le rappel que Ron Jeffries la classe juste après « faire passer tous les tests ». Les autres entrées sont présentées à plat, dans un ordre qui suit à peu près celui des chapitres du livre.
+**No ranking, except one.** The catalog is not ordered by severity. The only explicit hierarchy is for G5 (Duplication), described as one of the most important rules of the book (p. 289), with the reminder that Ron Jeffries ranks it just after "make all the tests pass". The other entries are presented flat, in an order that roughly follows the book's chapters.
 
-**Trois échelles d'application.** Certaines entrées portent sur un **caractère** (`i++` commenté), d'autres sur une **unité** (fonction, classe, module), d'autres sur l'**environnement** (E1-E2). Un audit qui traite E1 comme un défaut de code se trompe d'échelle : le premier geste est de vérifier si le build et les tests tiennent en une commande.
+**Three scales of application.** Some entries concern a **character** (`i++` commented), others a **unit** (function, class, module), others the **environment** (E1-E2). An audit that treats E1 as a code defect is at the wrong scale: the first gesture is to check whether the build and the tests fit in one command.
 
-**Ce que le catalogue ne remplace pas.** Il ne dit ni quoi corriger en premier, ni comment mesurer, ni quand s'arrêter. Il fournit des noms pour argumenter : « ceci est G30 » vaut mieux qu'« cette fonction est trop longue », parce que le nom circonscrit le problème et renvoie à une définition partagée.
+**What the catalog does not replace.** It says neither what to fix first, nor how to measure, nor when to stop. It provides names for arguing: "this is G30" is worth more than "this function is too long", because the name circumscribes the problem and refers to a shared definition.
 
 ---
 
 ## 1. Comments (C1-C5) — p. 286-287
 
-Cinq entrées, toutes négatives : le chapitre ne dit jamais quel commentaire écrire, seulement lequel supprimer. Le fil commun est que le commentaire ne doit compenser ni un défaut du code ni un défaut d'outillage.
+Five entries, all negative: the chapter never says which comment to write, only which to delete. The common thread is that a comment must compensate neither a defect in the code nor a defect in tooling.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **C1** | Inappropriate Information | Ne pas stocker dans un commentaire ce qui appartient à un autre système : gestion de versions, suivi de tickets, registre quelconque. | Historiques de modification, auteur, date de dernière modification, numéro de SPR. | 286 |
-| **C2** | Obsolete Comment | Un commentaire devenu vieux, hors sujet et faux est à mettre à jour ou à supprimer sans délai. | Mieux vaut ne pas écrire un commentaire destiné à vieillir ; les obsolètes « migrent » loin du code qu'ils décrivaient et deviennent des îlots de désinformation. | 286 |
-| **C3** | Redundant Comment | Un commentaire qui décrit ce qui se décrit déjà tout seul est redondant. | `i++; // increment i` ; Javadoc qui répète la signature (`@param sellRequest` sans contenu). | 286 |
-| **C4** | Poorly Written Comment | Un commentaire qui vaut la peine d'être écrit vaut la peine d'être bien écrit. | Choisir les mots, grammaire et ponctuation correctes, ne pas divaguer, ne pas énoncer l'évidence, être bref. | 287 |
-| **C5** | Commented-Out Code | Supprimer le code commenté ; le système de versions s'en souvient. | Il pourrit, appelle des fonctions disparues, utilise des variables renommées, suit des conventions obsolètes et distrait le lecteur. | 287 |
+| **C1** | Inappropriate Information | Do not store in a comment what belongs to another system: version control, issue tracking, any register. | Change histories, author, last modified date, SPR number. | 286 |
+| **C2** | Obsolete Comment | A comment that has become old, off-topic and false must be updated or deleted without delay. | Better not to write a comment destined to age; obsolete ones "migrate" far from the code they described and become islands of disinformation. | 286 |
+| **C3** | Redundant Comment | A comment that describes what already describes itself is redundant. | `i++; // increment i`; Javadoc repeating the signature (`@param sellRequest` without content). | 286 |
+| **C4** | Poorly Written Comment | A comment worth writing is worth writing well. | Choose words, correct grammar and punctuation, do not ramble, do not state the obvious, be brief. | 287 |
+| **C5** | Commented-Out Code | Delete commented-out code; the version system remembers it. | It rots, calls disappeared functions, uses renamed variables, follows obsolete conventions and distracts the reader. | 287 |
 
-> « Comments should be reserved for technical notes about the code and design. » (p. 286)
+> "Comments should be reserved for technical notes about the code and design." (p. 286)
 
-> « Comments should say things that the code cannot say for itself. » (p. 286)
+> "Comments should say things that the code cannot say for itself." (p. 286)
 
-> « Commented-out code is an abomination. » (p. 287)
+> "Commented-out code is an abomination." (p. 287)
 
-Nuance de C5 : le texte ne prévoit aucune exception, pas même « au cas où ». La seule réserve est pratique — retrouver la version précédente dans le VCS — et elle règle la question de la récupération, pas celle de la présence.
+Nuance on C5: the text provides no exception, not even "just in case". The only caveat is practical — finding the previous version in the VCS — and it settles the question of recovery, not that of presence.
 
-**Le critère commun.** Un commentaire n'est justifié que s'il dit ce que le code ne peut pas dire : une intention, une contrainte, une raison, un avertissement. Les cinq entrées sont les cinq façons de manquer ce critère — C1 en déplaçant l'information vers un autre système, C2 et C5 en laissant survivre du texte mort, C3 et C4 en écrivant mal ou pour ne rien dire. Le chapitre ne demande jamais d'**ajouter** un commentaire ; il ne fournit aucune recette positive, ce qui le distingue du chapitre 4 et rend le catalogue asymétrique : on y cherche ce qu'il faut retirer, pas ce qu'il faut écrire.
+**The common criterion.** A comment is justified only if it says what the code cannot say: an intention, a constraint, a reason, a warning. The five entries are the five ways of missing this criterion — C1 by moving information to another system, C2 and C5 by letting dead text survive, C3 and C4 by writing badly or to say nothing. The chapter never asks to **add** a comment; it provides no positive recipe, which distinguishes it from chapter 4 and makes the catalog asymmetrical: one looks there for what to remove, not what to write.
 
-Détail de fidélité : le sigle `SPR` de C1 n'est pas développé dans le texte. Il appartient au vocabulaire des systèmes de suivi de défauts et illustre précisément la thèse de l'entrée — une référence qui n'a de sens que dans l'outil qui la gère n'a rien à faire dans le source.
+Fidelity detail: the acronym `SPR` of C1 is not expanded in the text. It belongs to the vocabulary of defect tracking systems and illustrates precisely the thesis of the entry — a reference that only makes sense in the tool that manages it has nothing to do in the source.
 
 ## 2. Environment (E1-E2) — p. 287
 
-Deux entrées seulement, et ce sont les seules du catalogue qui ne parlent pas de code. Elles fixent une condition de possibilité : si le build ou les tests coûtent plus d'une commande, aucune des autres heuristiques ne sera appliquée assez souvent pour produire un effet.
+Only two entries, and they are the only ones in the catalog that do not speak of code. They set a condition of possibility: if the build or the tests cost more than one command, none of the other heuristics will be applied often enough to produce an effect.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **E1** | Build Requires More Than One Step | Le build doit être une opération triviale et unique : un checkout, puis une commande. | `svn get mySystem` / `cd mySystem` / `ant all`. Pas de séquence de commandes obscures, de scripts dépendants du contexte, ni de chasse aux JARs et XML épars. | 287 |
-| **E2** | Tests Require More Than One Step | Toute la suite de tests doit tourner en une commande, idéalement un bouton d'IDE. | Le texte exige que ce soit rapide, facile et évident : le caractère fondamental de l'exécution des tests justifie l'exigence d'immédiateté. | 287 |
+| **E1** | Build Requires More Than One Step | The build must be a trivial and single operation: a checkout, then one command. | `svn get mySystem` / `cd mySystem` / `ant all`. No sequence of obscure commands, no context-dependent scripts, nor hunting for scattered JARs and XML. | 287 |
+| **E2** | Tests Require More Than One Step | The whole test suite must run in one command, ideally an IDE button. | The text demands that it be fast, easy and obvious: the fundamental nature of running tests justifies the requirement of immediacy. | 287 |
 
-Le vocabulaire est daté (`svn`, `ant`), l'exigence ne l'est pas. Noter que E1 décrit le *checkout* et le build, pas le déploiement ni l'intégration continue, que le chapitre ne mentionne pas.
+The vocabulary is dated (`svn`, `ant`), the requirement is not. Note that E1 describes the *checkout* and the build, not deployment or continuous integration, which the chapter does not mention.
 
-**Pourquoi l'exigence est si catégorique.** E1 et E2 ne sont pas de l'ergonomie : elles conditionnent la fréquence des autres pratiques. Un build en cinq étapes décourage l'exécution fréquente ; une suite de tests en plusieurs commandes décourage la vérification avant chaque commit. Martin décrit les symptômes de E1 de façon cumulative — plusieurs checkouts, séquences de commandes obscures, scripts dépendants du contexte, recherche de JARs et de XML épars — et pose le critère minimal : un checkout, puis une commande. E2 ajoute une hiérarchie d'acceptabilité : le bouton d'IDE est le meilleur cas, la commande shell unique le pire cas acceptable. Rien en dessous n'est censé exister.
+**Why the requirement is so categorical.** E1 and E2 are not ergonomics: they condition the frequency of the other practices. A five-step build discourages frequent runs; a test suite in several commands discourages verification before each commit. Martin describes the symptoms of E1 cumulatively — several checkouts, obscure command sequences, context-dependent scripts, searching for scattered JARs and XML — and sets the minimal criterion: one checkout, then one command. E2 adds a hierarchy of acceptability: the IDE button is the best case, the single shell command the worst acceptable case. Nothing below is supposed to exist.
 
-La transposition hors Java est directe : un `make`, un `npm test`, un script unique. Le chapitre ne traite ni la reproductibilité de l'environnement, ni les dépendances réseau, ni les temps de build — seulement le **nombre d'étapes**.
+Transposition outside Java is direct: a `make`, an `npm test`, a single script. The chapter treats neither environment reproducibility, nor network dependencies, nor build times — only the **number of steps**.
 
 ## 3. Functions (F1-F4) — p. 288
 
-Quatre entrées, toutes renvoyées au chapitre 3 pour le développement : le catalogue ne fait ici que rappeler les seuils et les symptômes.
+Four entries, all referred to chapter 3 for development: the catalog here only recalls thresholds and symptoms.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **F1** | Too Many Arguments | Peu d'arguments : zéro est le mieux, puis un, deux, trois. | Plus de trois est très douteux et à éviter résolument. Renvoi à « Function Arguments », p. 40. | 288 |
-| **F2** | Output Arguments | Les arguments de sortie sont contre-intuitifs : le lecteur attend des entrées. | Si la fonction doit changer un état, qu'elle change celui de l'objet sur lequel elle est appelée. Renvoi p. 45. | 288 |
-| **F3** | Flag Arguments | Un booléen en argument annonce que la fonction fait plus d'une chose. | À éliminer ; renvoi à « Flag Arguments », p. 41. C'est le lien direct avec G15 (Selector Arguments). | 288 |
-| **F4** | Dead Function | Toute méthode jamais appelée doit être supprimée. | La garder est un gaspillage ; le VCS la retrouvera. Même logique que G9 (Dead Code), à l'échelle de la fonction. | 288 |
+| **F1** | Too Many Arguments | Few arguments: zero is best, then one, two, three. | More than three is very doubtful and to be avoided resolutely. Reference to "Function Arguments", p. 40. | 288 |
+| **F2** | Output Arguments | Output arguments are counter-intuitive: the reader expects inputs. | If the function must change a state, let it change that of the object on which it is called. Reference p. 45. | 288 |
+| **F3** | Flag Arguments | A boolean argument announces that the function does more than one thing. | To eliminate; reference to "Flag Arguments", p. 41. This is the direct link with G15 (Selector Arguments). | 288 |
+| **F4** | Dead Function | Any method never called must be deleted. | Keeping it is waste; the VCS will find it again. Same logic as G9 (Dead Code), at function scale. | 288 |
 
-**Une échelle explicite, pas de borne dure.** F1 est la seule entrée du catalogue qui donne un ordre de préférence numérique : zéro, puis un, deux, trois ; au-delà, la prudence devient méfiance. Ce n'est pas une borne arithmétique mais une pente : chaque argument supplémentaire ajoute une combinaison à tester et une position à mémoriser. F2 et F3 nomment les deux mauvais arguments : celui qui sort (le lecteur attend une entrée) et celui qui sélectionne (le booléen annonce plusieurs fonctions). F4 ferme la liste : une fonction que personne n'appelle est un coût sans contrepartie.
+**An explicit scale, no hard bound.** F1 is the only entry of the catalog that gives a numerical order of preference: zero, then one, two, three; beyond that, caution becomes suspicion. It is not an arithmetic bound but a slope: each additional argument adds a combination to test and a position to memorize. F2 and F3 name the two bad arguments: the one that goes out (the reader expects an input) and the one that selects (the boolean announces several functions). F4 closes the list: a function nobody calls is a cost without counterpart.
 
-Le chapitre renvoie au chapitre 3 au lieu de redémontrer. C'est un choix de catalogue : les entrées F ne sont pas des définitions, ce sont des **rappels** pour la revue, et leur brièveté suppose que le lecteur connaisse déjà l'argument.
+The chapter refers to chapter 3 instead of demonstrating again. It is a catalog choice: F entries are not definitions, they are **reminders** for review, and their brevity assumes the reader already knows the argument.
 
 ## 4. General (G1-G36) — p. 288-307
 
-La masse du catalogue : 36 entrées qui vont du fichier source à la navigation entre objets. Le tableau donne la règle et l'exemple ; les entrées les plus riches sont développées ensuite en zooms, parce qu'elles contiennent des exceptions que la ligne de tableau ne peut pas porter.
+The bulk of the catalog: 36 entries going from the source file to navigation between objects. The table gives the rule and the example; the richest entries are then developed in zooms, because they contain exceptions that the table line cannot carry.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **G1** | Multiple Languages in One Source File | Un fichier source devrait contenir un seul langage. | En pratique, réduire le nombre **et l'étendue** des langages annexes : XML, HTML, YAML, JavaDoc, JS dans un `.java` ; Java, taglib, XML, JS dans un JSP. L'idéal est irréaliste, la minimisation ne l'est pas. | 288 |
-| **G2** | Obvious Behavior Is Unimplemented | Implémenter les comportements qu'un autre programmeur peut raisonnablement attendre (*Principle of Least Surprise*). | `DayDate.StringToDay("Monday")` doit rendre `Day.MONDAY`, accepter les abréviations usuelles et ignorer la casse. Sinon, l'intuition sur les noms cesse d'être fiable. | 288-289 |
-| **G3** | Incorrect Behavior at the Boundaries | Ne pas se fier à l'intuition pour les cas limites : chaque coin, chaque bizarrerie, chaque exception peut défaire un algorithme élégant. | « There is no replacement for due diligence. » Chercher chaque boundary et écrire un test. | 289 |
-| **G4** | Overridden Safeties | Ne pas désactiver les garde-fous. | `serialVersionUID` manuel, warnings du compilateur coupés, tests rouges mis de côté. L'analogie avec Tchernobyl est rhétorique, l'avertissement est littéral. | 289 |
-| **G5** | Duplication | Toute duplication est une occasion manquée d'abstraction. | DRY (Hunt et Thomas), « Once, and only once » (Beck), classée par Jeffries juste après « tous les tests passent ». Voir le zoom ci-dessous pour les trois formes. | 289-290 |
-| **G6** | Code at Wrong Level of Abstraction | Séparer complètement les concepts de haut niveau et ceux de bas niveau. | `Stack.percentFull()` n'a pas sa place dans `Stack` : toutes les piles ne connaissent pas leur remplissage. Voir le zoom. | 290-291 |
-| **G7** | Base Classes Depending on Their Derivatives | Une classe de base ne doit rien savoir de ses dérivées. | Exception : nombre de dérivées strictement fixe, avec sélection dans la base (machines à états finis), et déploiement dans le même JAR. Le cas général veut des JARs séparés. | 291 |
-| **G8** | Too Much Information | Interfaces étroites et peu profondes : moins de méthodes, moins de variables connues, moins de champs d'instance, moins de `protected`. | Un module bien défini permet beaucoup avec peu ; un module mal défini impose beaucoup de gestes pour peu de résultat. | 291-292 |
-| **G9** | Dead Code | Le code qui ne s'exécute pas doit être supprimé. | `if` sur une condition impossible, `catch` d'un `try` qui ne lève jamais, méthode utilitaire jamais appelée, `case` inatteignable. Il compile encore, mais ne suit plus les conventions. | 292 |
-| **G10** | Vertical Separation | Déclarer les variables et définir les fonctions près de leur usage. | Locale juste au-dessus de sa première utilisation, portée verticale courte ; fonction privée juste sous son premier appel, pour que la trouver soit une lecture vers le bas. | 292 |
-| **G11** | Inconsistency | Faire toutes les choses semblables de la même façon. | `response` pour un `HttpServletResponse` partout ; `processVerificationRequest` et `processDeletionRequest` pour des méthodes jumelles. | 292 |
-| **G12** | Clutter | Retirer tout ce qui n'a pas d'usage : constructeur par défaut vide, variables inutilisées, fonctions jamais appelées, commentaires sans information. | Le constructeur par défaut sans implémentation est l'exemple canonique : il n'apporte rien et encombre. | 293 |
-| **G13** | Artificial Coupling | Ne pas coupler ce qui ne dépend pas l'un de l'autre. | Une enum générale ne se niche pas dans une classe spécifique ; une fonction statique d'usage général non plus. Le couplage artificiel vient d'un placement « commodément » choisi puis laissé là. | 293 |
-| **G14** | Feature Envy | Une méthode doit s'intéresser aux données de sa propre classe, pas à celles d'une autre. | `HourlyPayCalculator.calculateWeeklyPay(HourlyEmployee)` en est le cas typique ; le rapport d'heures est l'exception légitime. Voir le zoom. | 293-294 |
-| **G15** | Selector Arguments | Un argument qui sélectionne le comportement est une façon paresseuse d'éviter de découper la fonction. | `calculateWeeklyPay(boolean overtime)` : que signifie `false` au point d'appel ? Découper en `straightPay()`, `overTimePay()`, `overTimeBonus()`. Le sélecteur peut être une enum ou un entier, pas seulement un booléen. | 294-295 |
-| **G16** | Obscured Intent | Les expressions à rallonge, la notation hongroise et les nombres magiques masquent l'intention. | `m_otCalc()` avec `iThsWkd * iThsRte + ...` : compact et impénétrable. Prendre le temps de rendre l'intention visible. | 295 |
-| **G17** | Misplaced Responsibility | Placer le code là où un lecteur l'attendrait naturellement. | `PI` avec les fonctions trigonométriques, `OVERTIME_RATE` dans `HourlyPayCalculator`. Le nom des fonctions arbitre : `getTotalHours` implique le calcul, `saveTimeCard` non ; si la performance impose un total courant, le nom doit le dire (`computeRunningTotalOfHours`). | 295-296 |
-| **G18** | Inappropriate Static | Préférer les méthodes non statiques ; rendre statique seulement si aucun comportement polymorphe n'est envisageable. | `Math.max(double, double)` est un bon statique ; `HourlyPayCalculator.calculatePay(...)` ne l'est pas, car on peut vouloir `OvertimeHourlyPayCalculator` et `StraightTimeHourlyPayCalculator`. En cas de doute : non statique. | 296 |
-| **G19** | Use Explanatory Variables | Décomposer les calculs en valeurs intermédiaires aux noms significatifs. | Dans FitNesse, `match.group(1)` et `group(2)` deviennent `key` et `value`. Le texte insiste : il est difficile d'en faire trop, et plus de variables explicatives vaut mieux que moins. | 296-297 |
-| **G20** | Function Names Should Say What They Do | Le nom doit dire l'effet et le sens, sans qu'il faille lire l'implémentation. | `date.add(5)` : cinq jours, semaines, heures ? L'instance change-t-elle ? `addDaysTo`/`increaseByDays` si mutation, `daysLater`/`daysSince` si retour d'une nouvelle date. | 297 |
-| **G21** | Understand the Algorithm | Faire passer les tests ne suffit pas : il faut savoir que la solution est correcte. | Le « work » entre guillemets obtenu en empilant `if` et flags n'est pas une compréhension. Le meilleur moyen d'y voir clair est de refactorer jusqu'à l'évidence. | 297-298 |
-| **G22** | Make Logical Dependencies Physical | Une dépendance doit être explicite, non supposée. | `HourlyReporter` suppose une taille de page de 55 au lieu de demander `getMaxPageSize()` au formateur. Voir le zoom et le Listing 17-1. | 298-299 |
-| **G23** | Prefer Polymorphism to If/Else or Switch/Case | Envisager le polymorphisme avant un `switch`. | La règle « ONE SWITCH » : au plus un `switch` par type de sélection, et ses cas doivent créer les objets polymorphes qui remplacent les autres `switch`. Tension assumée avec le chapitre 6. | 299 |
-| **G24** | Follow Standard Conventions | Une équipe suit une norme de codage fondée sur les usages de l'industrie. | Emplacement des champs, nommage, accolades ; le code doit être l'exemple, sans document séparé. L'emplacement des accolades n'a aucune importance en soi, dès lors que l'équipe est d'accord. Renvoi aux Listings B-7 à B-14, p. 394. | 299-300 |
-| **G25** | Replace Magic Numbers with Named Constants | Cacher derrière des constantes nommées les valeurs brutes qui ne se décrivent pas elles-mêmes. | `86400` → `SECONDS_PER_DAY`, `55` → `LINES_PER_PAGE`. Exceptions : `5280.0`, `* 8`, `* 2`, et `Math.PI` (à cause des variantes fautives). Le terme couvre aussi les tokens : `7777` et `"John Doe"` dans un `assertEquals`. | 300-301 |
-| **G26** | Be Precise | Prendre chaque décision de façon précise, en connaissant la raison et le traitement des exceptions. | Premier match ≠ match unique ; flottants pour la monnaie, jugés presque criminels ; verrouillage si concurrence ; `List` plutôt que `ArrayList` ; ni tout `protected` ni tout public ; vérifier les `null`. Entiers ou classe `Money`. | 301 |
-| **G27** | Structure over Convention | Faire respecter une décision de conception par la structure plutôt que par la convention. | Une hiérarchie avec méthodes abstraites contraint davantage qu'un `switch` sur une enum bien nommée : personne n'est forcé de réécrire le `switch` de la même façon, la classe de base force l'implémentation. | 301 |
-| **G28** | Encapsulate Conditionals | Extraire une fonction qui explique l'intention du conditionnel. | `if (shouldBeDeleted(timer))` plutôt que `if (timer.hasExpired() && !timer.isRecurrent())`. | 301 |
-| **G29** | Avoid Negative Conditionals | Exprimer les conditions en positif quand c'est possible. | `if (buffer.shouldCompact())` plutôt que `if (!buffer.shouldNotCompact())`. Le négatif est juste un peu plus difficile à lire. | 302 |
-| **G30** | Functions Should Do One Thing | Découper les fonctions à plusieurs sections en fonctions qui font une seule chose. | `pay()` boucle, teste le jour de paie et paie : trois choses. Extraire `payIfNecessary` et `calculateAndDeliverPay`. Renvoi à « Do One Thing », p. 35. | 302 |
-| **G31** | Hidden Temporal Couplings | Ne pas cacher l'ordre obligatoire des appels ; le rendre visible par les arguments. | `MoogDiver` : saturer le gradient, réticuler les splines, plonger. La version corrigée fait circuler les résultats de l'un à l'autre. Voir le zoom. | 302-303 |
-| **G32** | Don't Be Arbitrary | Avoir une raison pour chaque structure, et que la structure la communique. | `AliasLinkWidget.VariableExpandingWidgetRoot` niche une classe publique sans besoin : les classes publiques non utilitaires vont au niveau supérieur du package. Une structure arbitraire invite les autres à la changer. | 303-304 |
-| **G33** | Encapsulate Boundary Conditions | Regrouper le traitement des bornes en un seul endroit. | `level + 1` répété deux fois dans FIT ; extraire `int nextLevel = level + 1;`. Éviter la dispersion des `+1` et `-1`. | 304 |
-| **G34** | Functions Should Descend Only One Level of Abstraction | Toutes les instructions d'une fonction au même niveau, un cran sous l'opération décrite par son nom. | Le plus difficile à interpréter et à suivre. `HruleWidget.render` mélange la notion de taille et la syntaxe HTML. Voir le zoom. | 304-306 |
-| **G35** | Keep Configurable Data at High Levels | Les constantes de configuration connues au niveau haut ne doivent pas être enterrées dans une fonction basse. | `DEFAULT_PATH`, `DEFAULT_ROOT`, `DEFAULT_PORT`, `DEFAULT_VERSION_DAYS` en tête de `Arguments`, passés vers le bas ; pas de `if (arguments.port == 0) // use 80 by default` au fond du système. | 306 |
-| **G36** | Avoid Transitive Navigation | Un module ne doit connaître que ses collaborateurs immédiats. | `a.getB().getC().doSomething()` viole la *Law of Demeter* (les Pragmatic Programmers disent « Writing Shy Code »). Préférer `myCollaborator.doSomething()`. | 306-307 |
+| **G1** | Multiple Languages in One Source File | A source file should contain a single language. | In practice, reduce the number **and extent** of auxiliary languages: XML, HTML, YAML, JavaDoc, JS in a `.java`; Java, taglib, XML, JS in a JSP. The ideal is unrealistic, minimization is not. | 288 |
+| **G2** | Obvious Behavior Is Unimplemented | Implement the behaviors another programmer can reasonably expect (*Principle of Least Surprise*). | `DayDate.StringToDay("Monday")` must return `Day.MONDAY`, accept usual abbreviations and ignore case. Otherwise, intuition about names ceases to be reliable. | 288-289 |
+| **G3** | Incorrect Behavior at the Boundaries | Do not trust intuition for boundary cases: every corner, every oddity, every exception can defeat an elegant algorithm. | "There is no replacement for due diligence." Look for every boundary and write a test. | 289 |
+| **G4** | Overridden Safeties | Do not disable safeguards. | Manual `serialVersionUID`, compiler warnings turned off, red tests set aside. The Chernobyl analogy is rhetorical, the warning is literal. | 289 |
+| **G5** | Duplication | All duplication is a missed opportunity for abstraction. | DRY (Hunt and Thomas), "Once, and only once" (Beck), ranked by Jeffries just after "all tests pass". See the zoom below for the three forms. | 289-290 |
+| **G6** | Code at Wrong Level of Abstraction | Completely separate high-level concepts from low-level ones. | `Stack.percentFull()` has no place in `Stack`: not all stacks know their fill level. See the zoom. | 290-291 |
+| **G7** | Base Classes Depending on Their Derivatives | A base class must know nothing of its derivatives. | Exception: strictly fixed number of derivatives, with selection in the base (finite state machines), and deployment in the same JAR. The general case wants separate JARs. | 291 |
+| **G8** | Too Much Information | Narrow and shallow interfaces: fewer methods, fewer known variables, fewer instance fields, fewer `protected`. | A well-defined module allows much with little; a poorly defined module imposes many gestures for little result. | 291-292 |
+| **G9** | Dead Code | Code that does not execute must be deleted. | `if` on an impossible condition, `catch` of a `try` that never throws, utility method never called, unreachable `case`. It still compiles, but no longer follows conventions. | 292 |
+| **G10** | Vertical Separation | Declare variables and define functions close to their use. | Local just above its first use, short vertical scope; private function just below its first call, so finding it is a downward read. | 292 |
+| **G11** | Inconsistency | Do similar things the same way. | `response` for an `HttpServletResponse` everywhere; `processVerificationRequest` and `processDeletionRequest` for twin methods. | 292 |
+| **G12** | Clutter | Remove everything that has no use: empty default constructor, unused variables, never-called functions, uninformative comments. | The default constructor without implementation is the canonical example: it brings nothing and clutters. | 293 |
+| **G13** | Artificial Coupling | Do not couple what does not depend on each other. | A general enum is not nested in a specific class; neither is a static function of general use. Artificial coupling comes from a placement chosen "conveniently" then left there. | 293 |
+| **G14** | Feature Envy | A method must be interested in the data of its own class, not those of another. | `HourlyPayCalculator.calculateWeeklyPay(HourlyEmployee)` is the typical case; the hours report is the legitimate exception. See the zoom. | 293-294 |
+| **G15** | Selector Arguments | An argument that selects behavior is a lazy way of avoiding splitting the function. | `calculateWeeklyPay(boolean overtime)`: what does `false` mean at the call site? Split into `straightPay()`, `overTimePay()`, `overTimeBonus()`. The selector can be an enum or an integer, not only a boolean. | 294-295 |
+| **G16** | Obscured Intent | Long-winded expressions, Hungarian notation and magic numbers mask intention. | `m_otCalc()` with `iThsWkd * iThsRte + ...`: compact and impenetrable. Take the time to make intention visible. | 295 |
+| **G17** | Misplaced Responsibility | Place code where a reader would naturally expect it. | `PI` with the trigonometric functions, `OVERTIME_RATE` in `HourlyPayCalculator`. Function names arbitrate: `getTotalHours` implies calculation, `saveTimeCard` does not; if performance imposes a running total, the name must say so (`computeRunningTotalOfHours`). | 295-296 |
+| **G18** | Inappropriate Static | Prefer non-static methods; make static only if no polymorphic behavior is conceivable. | `Math.max(double, double)` is a good static; `HourlyPayCalculator.calculatePay(...)` is not, because one may want `OvertimeHourlyPayCalculator` and `StraightTimeHourlyPayCalculator`. When in doubt: non-static. | 296 |
+| **G19** | Use Explanatory Variables | Decompose calculations into intermediate values with meaningful names. | In FitNesse, `match.group(1)` and `group(2)` become `key` and `value`. The text insists: it is hard to overdo it, and more explanatory variables are better than fewer. | 296-297 |
+| **G20** | Function Names Should Say What They Do | The name must say the effect and the meaning, without having to read the implementation. | `date.add(5)`: five days, weeks, hours? Does the instance change? `addDaysTo`/`increaseByDays` if mutation, `daysLater`/`daysSince` if returning a new date. | 297 |
+| **G21** | Understand the Algorithm | Passing the tests is not enough: one must know that the solution is correct. | The "work" in quotes obtained by piling up `if`s and flags is not understanding. The best way to see clearly is to refactor until obvious. | 297-298 |
+| **G22** | Make Logical Dependencies Physical | A dependency must be explicit, not assumed. | `HourlyReporter` assumes a page size of 55 instead of asking the formatter for `getMaxPageSize()`. See the zoom and Listing 17-1. | 298-299 |
+| **G23** | Prefer Polymorphism to If/Else or Switch/Case | Consider polymorphism before a `switch`. | The "ONE SWITCH" rule: at most one `switch` per selection type, and its cases must create the polymorphic objects that replace the other `switch` statements. Accepted tension with chapter 6. | 299 |
+| **G24** | Follow Standard Conventions | A team follows a coding standard based on industry usage. | Placement of fields, naming, braces; the code must be the example, without a separate document. Brace placement does not matter in itself, as long as the team agrees. Reference to Listings B-7 to B-14, p. 394. | 299-300 |
+| **G25** | Replace Magic Numbers with Named Constants | Hide behind named constants the raw values that do not describe themselves. | `86400` → `SECONDS_PER_DAY`, `55` → `LINES_PER_PAGE`. Exceptions: `5280.0`, `* 8`, `* 2`, and `Math.PI` (because of faulty variants). The term also covers tokens: `7777` and `"John Doe"` in an `assertEquals`. | 300-301 |
+| **G26** | Be Precise | Make each decision precisely, knowing the reason and the handling of exceptions. | First match ≠ unique match; floats for currency, judged almost criminal; locking if concurrency; `List` rather than `ArrayList`; neither all `protected` nor all public; check `null`s. Integers or `Money` class. | 301 |
+| **G27** | Structure over Convention | Enforce a design decision by structure rather than by convention. | A hierarchy with abstract methods constrains more than a `switch` on a well-named enum: nobody is forced to rewrite the `switch` the same way, the base class forces the implementation. | 301 |
+| **G28** | Encapsulate Conditionals | Extract a function that explains the intention of the conditional. | `if (shouldBeDeleted(timer))` rather than `if (timer.hasExpired() && !timer.isRecurrent())`. | 301 |
+| **G29** | Avoid Negative Conditionals | Express conditions positively when possible. | `if (buffer.shouldCompact())` rather than `if (!buffer.shouldNotCompact())`. The negative is just a little harder to read. | 302 |
+| **G30** | Functions Should Do One Thing | Split functions with several sections into functions that do one thing. | `pay()` loops, tests the payday and pays: three things. Extract `payIfNecessary` and `calculateAndDeliverPay`. Reference to "Do One Thing", p. 35. | 302 |
+| **G31** | Hidden Temporal Couplings | Do not hide the mandatory order of calls; make it visible through arguments. | `MoogDiver`: saturate the gradient, reticulate the splines, dive. The corrected version passes results from one to the next. See the zoom. | 302-303 |
+| **G32** | Don't Be Arbitrary | Have a reason for each structure, and let the structure communicate it. | `AliasLinkWidget.VariableExpandingWidgetRoot` nests a public class without need: public non-utility classes go at the top level of the package. An arbitrary structure invites others to change it. | 303-304 |
+| **G33** | Encapsulate Boundary Conditions | Group boundary handling in a single place. | `level + 1` repeated twice in FIT; extract `int nextLevel = level + 1;`. Avoid scattering `+1`s and `-1`s. | 304 |
+| **G34** | Functions Should Descend Only One Level of Abstraction | All statements of a function at the same level, one notch below the operation described by its name. | The hardest to interpret and follow. `HruleWidget.render` mixes the notion of size and HTML syntax. See the zoom. | 304-306 |
+| **G35** | Keep Configurable Data at High Levels | Configuration constants known at the high level must not be buried in a low function. | `DEFAULT_PATH`, `DEFAULT_ROOT`, `DEFAULT_PORT`, `DEFAULT_VERSION_DAYS` at the top of `Arguments`, passed downward; no `if (arguments.port == 0) // use 80 by default` at the bottom of the system. | 306 |
+| **G36** | Avoid Transitive Navigation | A module must know only its immediate collaborators. | `a.getB().getC().doSomething()` violates the *Law of Demeter* (the Pragmatic Programmers say "Writing Shy Code"). Prefer `myCollaborator.doSomething()`. | 306-307 |
 
-### Zooms sur les entrées à plusieurs niveaux
+### Zooms on multi-level entries
 
-#### G1 — Le mélange des langages
+#### G1 — Mixing languages
 
-Le cas Java est simple : un fichier peut contenir du XML, du HTML, du YAML, du JavaDoc, de l'anglais et du JavaScript. Le cas JSP est le vrai test : HTML, Java, syntaxe de tag library, commentaires anglais, Javadoc, XML et JavaScript dans le même fichier. Martin ne demande pas l'impossible — un seul langage par fichier — il demande de **minimiser le nombre et l'étendue** des langages annexes.
+The Java case is simple: a file can contain XML, HTML, YAML, JavaDoc, English and JavaScript. The JSP case is the real test: HTML, Java, tag library syntax, English comments, Javadoc, XML and JavaScript in the same file. Martin does not ask for the impossible — one language per file — he asks to **minimize the number and extent** of auxiliary languages.
 
-Le jugement est gradué : le mélange est au mieux confus, au pire négligé. La règle n'est donc pas une interdiction mais une direction, et le chapitre ne dit ni comment découper un JSP, ni où placer le JavaScript, ni quel outil de templating utiliser. C'est une entrée de diagnostic, pas de solution.
+The judgment is graduated: the mixture is at best confusing, at worst negligent. The rule is therefore not a prohibition but a direction, and the chapter says neither how to split a JSP, nor where to place JavaScript, nor which templating tool to use. It is a diagnostic entry, not a solution.
 
-#### G2 — Le comportement évident et la confiance
+#### G2 — Obvious behavior and trust
 
-Le *Principle of Least Surprise* n'est pas défini dans le chapitre ; il est seulement illustré par `DayDate.StringToDay`. L'attente raisonnable porte sur trois choses : la traduction du nom complet, celle des abréviations usuelles, et l'insensibilité à la casse. Aucune n'est explicitement spécifiée par la signature ; toutes découlent du nom.
+The *Principle of Least Surprise* is not defined in the chapter; it is only illustrated by `DayDate.StringToDay`. The reasonable expectation concerns three things: translation of the full name, that of usual abbreviations, and case insensitivity. None is explicitly specified by the signature; all follow from the name.
 
-Le coût d'un comportement manquant n'est pas fonctionnel mais **épistémique** : les lecteurs et les utilisateurs ne peuvent plus se fier à leur intuition sur les noms de fonctions. Ils perdent confiance dans l'auteur et doivent lire les détails de l'implémentation. C'est le même mécanisme que G20 (le nom doit dire ce qu'il fait) et N7 (le nom doit dire les effets de bord) : un nom est un contrat, et un contrat non tenu oblige à tout vérifier.
+The cost of a missing behavior is not functional but **epistemic**: readers and users can no longer trust their intuition about function names. They lose confidence in the author and must read implementation details. It is the same mechanism as G20 (the name must say what it does) and N7 (the name must state side effects): a name is a contract, and an unfulfilled contract forces one to check everything.
 
-La difficulté pratique est que « évident » dépend du domaine et de la culture de l'équipe. Un agent ne peut pas trancher seul ce qui est évident pour les utilisateurs d'une API métier ; il peut en revanche signaler l'écart entre le nom et les cas réellement traités.
+The practical difficulty is that "obvious" depends on the domain and the culture of the team. An agent cannot decide alone what is obvious for users of a business API; it can however point out the gap between the name and the cases actually handled.
 
-#### G5 — Duplication : trois formes, un même remède
+#### G5 — Duplication: three forms, one remedy
 
-Le texte distingue trois formes par ordre de subtilité croissante :
+The text distinguishes three forms in order of increasing subtlety:
 
-1. **Blocs identiques copiés-collés** — le cas visible, à remplacer par de simples méthodes.
-2. **Chaînes `switch/case` ou `if/else` répétées** dans plusieurs modules, testant toujours le même jeu de conditions — à remplacer par du polymorphisme.
-3. **Modules aux algorithmes semblables mais sans lignes communes** — c'est encore de la duplication, à traiter par `TEMPLATE METHOD` ou `STRATEGY`.
+1. **Identical blocks copied and pasted** — the visible case, to be replaced by simple methods.
+2. **`switch/case` or `if/else` chains repeated** in several modules, always testing the same set of conditions — to be replaced by polymorphism.
+3. **Modules with similar algorithms but no common lines** — still duplication, to be handled by `TEMPLATE METHOD` or `STRATEGY`.
 
-Martin élargit ensuite la thèse : la plupart des design patterns des quinze dernières années sont des manières connues d'éliminer de la duplication ; les formes normales de Codd font la même chose pour les schémas de base de données ; l'orienté objet et la programmation structurée sont eux aussi des stratégies d'organisation et d'élimination de la duplication. La conséquence pratique est que G5 n'autorise pas seulement l'extraction de méthodes : elle autorise, et parfois exige, un changement de structure.
+Martin then broadens the thesis: most design patterns of the last fifteen years are known ways of eliminating duplication; Codd's normal forms do the same for database schemas; object orientation and structured programming are also strategies of organizing and eliminating duplication. The practical consequence is that G5 does not only authorize method extraction: it authorizes, and sometimes demands, a change of structure.
 
-> « Every time you see duplication in the code, it represents a missed opportunity for abstraction. » (p. 289)
+> "Every time you see duplication in the code, it represents a missed opportunity for abstraction." (p. 289)
 
-#### G6 — `Stack.percentFull()` : l'abstraction mal placée
+#### G6 — `Stack.percentFull()`: the misplaced abstraction
 
-L'exemple est une interface `Stack` avec `pop`, `push` et `percentFull`. Les deux premières sont au bon niveau ; la troisième ne l'est pas, parce que beaucoup d'implémentations de pile ne peuvent pas connaître leur remplissage. Elle devrait vivre dans une interface dérivée, `BoundedStack`.
+The example is a `Stack` interface with `pop`, `push` and `percentFull`. The first two are at the right level; the third is not, because many stack implementations cannot know their fill level. It should live in a derived interface, `BoundedStack`.
 
-Le contre-argument — « il suffit de retourner zéro pour une pile non bornée » — est refusé : aucune pile n'est réellement sans borne, et vérifier `percentFull() < 50.0` ne protège pas d'une `OutOfMemoryException`. Retourner zéro serait mentir. La leçon dépasse les classes : le même découpage vaut pour les fichiers sources, les composants et les modules, et la séparation doit être **complète** — pas de constante, variable ou utilitaire d'implémentation dans la classe de base.
+The counter-argument — "just return zero for an unbounded stack" — is refused: no stack is truly unbounded, and checking `percentFull() < 50.0` does not protect against an `OutOfMemoryException`. Returning zero would be lying. The lesson goes beyond classes: the same split holds for source files, components and modules, and the separation must be **complete** — no implementation constant, variable or utility in the base class.
 
-> « The point is that you cannot lie or fake your way out of a misplaced abstraction. » (p. 291)
+> "The point is that you cannot lie or fake your way out of a misplaced abstraction." (p. 291)
 
-#### G7 — Base et dérivées : le critère est le déploiement
+#### G7 — Base and derivatives: the criterion is deployment
 
-La règle générale est que la classe de base ignore les noms de ses dérivées. L'exception est précise : un nombre de dérivées strictement fixe, un code de sélection dans la base, et un déploiement conjoint dans le même JAR — le cas typique étant la machine à états finis. Martin ajoute que, dans ce cas, base et dérivées sont fortement couplées et changent ensemble.
+The general rule is that the base class ignores the names of its derivatives. The exception is precise: a strictly fixed number of derivatives, selection code in the base, and joint deployment in the same JAR — the typical case being the finite state machine. Martin adds that, in this case, base and derivatives are tightly coupled and change together.
 
-Le critère opérationnel n'est donc pas l'héritage mais le **déploiement** : si les dérivées peuvent partir dans un autre JAR, la base ne doit rien en savoir. C'est ce qui permet de redéployer un composant sans toucher la base, donc de réduire l'impact d'un changement. La formule du texte — l'impact d'un changement s'en trouve fortement diminué — vaut comme test : si modifier une dérivée oblige à reconstruire et redéployer la base, le couplage est réel, même s'il est caché.
+The operational criterion is therefore not inheritance but **deployment**: if the derivatives can leave in another JAR, the base must know nothing of them. This is what makes it possible to redeploy a component without touching the base, and hence to reduce the impact of a change. The text's formula — the impact of a change is thereby greatly diminished — holds as a test: if modifying a derivative forces rebuilding and redeploying the base, the coupling is real, even if hidden.
 
-#### G8 et G13 — La surface exposée et le bon propriétaire
+#### G8 and G13 — Exposed surface and the right owner
 
-G8 traite de la **quantité** d'information exposée ; G13 du **lieu** où elle est déclarée. Les deux se rejoignent : un module bien défini a une interface petite, et ses éléments vivent chez leur propriétaire naturel. Martin donne trois critères informels : moins de méthodes, moins de variables connues, moins de champs d'instance. Il ajoute les `protected`, souvent multipliés pour les sous-classes sans besoin réel.
+G8 deals with the **quantity** of information exposed; G13 with the **place** where it is declared. The two meet: a well-defined module has a small interface, and its elements live with their natural owner. Martin gives three informal criteria: fewer methods, fewer known variables, fewer instance fields. He adds `protected`, often multiplied for subclasses without real need.
 
-G13 fournit les exemples qui rendent la règle concrète : une enum générale ne se niche pas dans une classe spécifique, sinon toute l'application doit connaître cette classe ; une fonction statique d'usage général ne se déclare pas dans une classe particulière. Le mécanisme fautif est toujours le même — un placement choisi pour la commodité du moment, puis oublié. Le remède est une question unique : quel module est le propriétaire naturel de ce symbole ?
+G13 provides the examples that make the rule concrete: a general enum is not nested in a specific class, otherwise the whole application must know that class; a static function of general use is not declared in a particular class. The faulty mechanism is always the same — a placement chosen for the convenience of the moment, then forgotten. The remedy is a single question: which module is the natural owner of this symbol?
 
-#### G14 — Feature Envy : le cas typique et l'exception
+#### G14 — Feature Envy: the typical case and the exception
 
-`HourlyPayCalculator.calculateWeeklyPay(HourlyEmployee e)` tire de `e` son taux, ses dixièmes travaillés, calcule heures normales et supplémentaires, et rend un `Money`. La méthode « envie » la portée de `HourlyEmployee` : elle aimerait être à l'intérieur pour accéder directement aux données qu'elle manipule. En règle générale, ce couplage expose les internes d'une classe à une autre et doit disparaître.
+`HourlyPayCalculator.calculateWeeklyPay(HourlyEmployee e)` draws from `e` its rate, its tenths worked, calculates regular and overtime hours, and returns a `Money`. The method "envies" the scope of `HourlyEmployee`: it would like to be inside to access directly the data it manipulates. As a rule, this coupling exposes the internals of one class to another and must disappear.
 
-L'exception est instructive : `HourlyEmployeeReport.reportHours()` lit aussi les données de `HourlyEmployee`, et c'est légitime. Déplacer le format du rapport dans `HourlyEmployee` couplerait l'employé au format d'affichage et violerait plusieurs principes — la note 7 cite SRP, OCP et Common Closure Principle. Autrement dit, le critère n'est pas « qui lit les données » mais « où doit vivre la connaissance ». Un objet de présentation a le droit d'envier ; un calculateur de paie, non.
+The exception is instructive: `HourlyEmployeeReport.reportHours()` also reads `HourlyEmployee` data, and that is legitimate. Moving the report format into `HourlyEmployee` would couple the employee to the display format and violate several principles — note 7 cites SRP, OCP and Common Closure Principle. In other words, the criterion is not "who reads the data" but "where knowledge must live". A presentation object has the right to envy; a payroll calculator does not.
 
-#### G17 — Où placer `PI` ?
+#### G17 — Where to place `PI`?
 
-L'exemple est volontairement modeste, et c'est ce qui le rend utile. `PI` pourrait aller dans `Math`, dans `Trigonometry` ou dans `Circle` ; la réponse de Martin est celle du lecteur : là où sont déclarées les fonctions trigonométriques. De même, `OVERTIME_RATE` appartient à `HourlyPayCalculator`, pas à une classe de constantes générales.
+The example is deliberately modest, and that is what makes it useful. `PI` could go in `Math`, in `Trigonometry` or in `Circle`; Martin's answer is the reader's: where the trigonometric functions are declared. Likewise, `OVERTIME_RATE` belongs to `HourlyPayCalculator`, not to a general constants class.
 
-Le cas du total d'heures est plus subtil, parce qu'il oppose deux emplacements plausibles. Le calcul peut se faire au moment du rapport (`getTotalHours`) ou à l'acceptation des feuilles de temps (`saveTimeCard`). Le nom arbitre : seul `getTotalHours` implique le calcul. Si la performance impose un total courant, le nom doit le dire — `computeRunningTotalOfHours` — pour que le lecteur ne cherche pas le calcul là où il n'est pas. Le critère de G17 est donc la **surprise**, pas la proximité physique du code.
+The total-hours case is subtler, because it opposes two plausible locations. The calculation can be done at report time (`getTotalHours`) or at time card acceptance (`saveTimeCard`). The name arbitrates: only `getTotalHours` implies calculation. If performance imposes a running total, the name must say so — `computeRunningTotalOfHours` — so that the reader does not look for the calculation where it is not. The criterion of G17 is therefore **surprise**, not physical proximity of the code.
 
-#### G21 — Comprendre, pas seulement faire passer
+#### G21 — Understanding, not only passing
 
-Le texte commence par une observation de pratique : beaucoup de code bizarre est écrit parce que personne n'a pris le temps de comprendre l'algorithme, et qu'on a empilé des `if` et des flags jusqu'à ce que « ça marche ». Martin ne condamne pas cette exploration — il la dit souvent nécessaire — mais il refuse de la laisser en l'état : les guillemets autour de « work » doivent disparaître.
+The text begins with an observation of practice: much bizarre code is written because nobody took the time to understand the algorithm, and `if`s and flags were piled up until "it works". Martin does not condemn this exploration — he calls it often necessary — but refuses to leave it as is: the quotation marks around "work" must disappear.
 
-La note 10 précise la distinction, et c'est la partie la plus utile de l'entrée : savoir **comment** le code fonctionne n'est pas savoir si l'algorithme **convient** au problème. On peut être légitimement incertain de l'adéquation d'un algorithme ; on ne peut pas être incertain de ce que son propre code fait. La sortie de l'incertitude est le refactoring vers une forme assez expressive pour que le fonctionnement soit évident.
+Note 10 specifies the distinction, and it is the most useful part of the entry: knowing **how** the code works is not knowing whether the algorithm **suits** the problem. One can legitimately be uncertain about the adequacy of an algorithm; one cannot be uncertain about what one's own code does. The way out of uncertainty is refactoring toward a form expressive enough for the operation to be obvious.
 
-#### G22 — La dépendance logique et le Listing 17-1
+#### G22 — The logical dependency and Listing 17-1
 
-Le listing est présent dans la source (p. 298-299). `HourlyReporter` collecte des `LineItem` et les remet à un `HourlyReportFormatter` toutes les 55 lignes (`PAGE_SIZE = 55`). Le défaut est que la taille de page appartient au formateur, pas au rapport : `HourlyReporter` fait une **supposition** sur ce que le formateur sait gérer. C'est une dépendance logique, doublée d'une responsabilité mal placée (G17).
+The listing is present in the source (p. 298-299). `HourlyReporter` collects `LineItem`s and hands them to an `HourlyReportFormatter` every 55 lines (`PAGE_SIZE = 55`). The defect is that the page size belongs to the formatter, not to the report: `HourlyReporter` makes an **assumption** about what the formatter can handle. It is a logical dependency, doubled by a misplaced responsibility (G17).
 
-Le remède est mécanique : ajouter `getMaxPageSize()` à `HourlyReportFormatter` et appeler cette méthode au lieu de la constante. La dépendance devient physique — visible dans la signature et dans l'appel — au lieu d'être une convention implicite que seule la lecture des deux classes révèle.
+The remedy is mechanical: add `getMaxPageSize()` to `HourlyReportFormatter` and call that method instead of the constant. The dependency becomes physical — visible in the signature and in the call — instead of being an implicit convention that only reading both classes reveals.
 
-#### G23 — « ONE SWITCH » et la tension avec le chapitre 6
+#### G23 — "ONE SWITCH" and the tension with chapter 6
 
-Le chapitre 6 défend les `switch` là où l'ajout de fonctions est plus probable que l'ajout de types. G23 ne l'oublie pas : il commence par reconnaître que la recommandation peut sembler étrange. Sa thèse est double : la plupart des gens choisissent le `switch` parce que c'est la solution de force brute, pas parce qu'elle convient ; et les cas où les fonctions sont plus volatiles que les types sont relativement rares. D'où la formule : tout `switch` doit être suspect.
+Chapter 6 defends `switch` where adding functions is more likely than adding types. G23 does not forget it: it starts by acknowledging that the recommendation may seem strange. Its thesis is twofold: most people choose `switch` because it is the brute-force solution, not because it fits; and cases where functions are more volatile than types are relatively rare. Hence the formula: every `switch` must be suspect.
 
-La règle opérationnelle est **ONE SWITCH** : au plus un `switch` par type de sélection, et ses cas doivent créer les objets polymorphes qui prennent le relais partout ailleurs. Un second `switch` sur le même type signale que la décision n'a pas été convertie en objet.
+The operational rule is **ONE SWITCH**: at most one `switch` per selection type, and its cases must create the polymorphic objects that take over everywhere else. A second `switch` on the same type signals that the decision has not been converted into an object.
 
-> « Every switch statement should be suspect. » (p. 299)
+> "Every switch statement should be suspect." (p. 299)
 
-#### G25 — Les exceptions des nombres magiques
+#### G25 — The exceptions to magic numbers
 
-Le chapitre est ici plus nuancé que sa réputation. Trois exemples sont explicitement dispensés de constante nommée : `feetWalked / 5280.0`, `hourlyRate * 8`, `radius * Math.PI * 2`. Le raisonnement est celui du lecteur : `5280` est unique et universellement reconnu ; `8` s'insère dans une formule qui se lit bien ; `2` n'a aucun sens à nommer. Ajouter `FEET_PER_MILE`, `WORK_HOURS_PER_DAY` et `TWO` alourdirait la lecture sans rien clarifier.
+The chapter is here more nuanced than its reputation. Three examples are explicitly exempted from a named constant: `feetWalked / 5280.0`, `hourlyRate * 8`, `radius * Math.PI * 2`. The reasoning is the reader's: `5280` is unique and universally recognized; `8` fits into a formula that reads well; `2` has no meaning to name. Adding `FEET_PER_MILE`, `WORK_HOURS_PER_DAY` and `TWO` would weigh down reading without clarifying anything.
 
-`Math.PI` est l'exception inverse, et instructive : la valeur est reconnaissable, mais le risque de faute de frappe est trop grand. Le texte cite une variante erronée, `3.1415927535890793`, que l'œil corrige automatiquement tant elle ressemble à π. C'est précisément pourquoi il faut une constante unique : elle empêche aussi la coexistence de `3.14`, `3.14159` et `3.142`.
+`Math.PI` is the inverse exception, and instructive: the value is recognizable, but the risk of a typo is too great. The text cites a faulty variant, `3.1415927535890793`, which the eye corrects automatically so much does it resemble π. That is precisely why a single constant is needed: it also prevents `3.14`, `3.14159` and `3.142` from coexisting.
 
-Enfin, « magic number » couvre tout token non auto-descriptif. Dans `assertEquals(7777, Employee.find("John Doe").employeeNumber())`, les deux arguments sont magiques : l'identifiant et le nom. La correction montre que la constante peut porter du sens métier (`HOURLY_EMPLOYEE_ID`, `HOURLY_EMPLOYEE_NAME`), pas seulement une valeur.
+Finally, "magic number" covers any non-self-descriptive token. In `assertEquals(7777, Employee.find("John Doe").employeeNumber())`, both arguments are magic: the identifier and the name. The correction shows that the constant can carry business meaning (`HOURLY_EMPLOYEE_ID`, `HOURLY_EMPLOYEE_NAME`), not only a value.
 
-#### G26 — La précision comme décision
+#### G26 — Precision as decision
 
-G26 est une liste de décisions concrètes, chacune avec son alternative précise : premier match contre unicité vérifiée ; flottant contre entier (ou classe `Money`) pour la monnaie ; absence de verrou contre verrouillage ; `ArrayList` contre `List` ; `protected` par défaut contre visibilité choisie ; `null` supposé contre `null` vérifié.
+G26 is a list of concrete decisions, each with its precise alternative: first match versus verified uniqueness; float versus integer (or `Money` class) for currency; no lock versus locking; `ArrayList` versus `List`; default `protected` versus chosen visibility; `null` assumed versus `null` checked.
 
-Le texte ne demande pas la perfection, il demande la conscience : savoir pourquoi la décision a été prise et comment les exceptions seront traitées. La formule finale est dure : l'ambiguïté et l'imprécision viennent soit d'un désaccord, soit de la paresse ; dans les deux cas, elles doivent être éliminées.
+The text does not ask for perfection, it asks for awareness: knowing why the decision was made and how exceptions will be handled. The final formula is harsh: ambiguity and imprecision come either from disagreement or from laziness; in both cases, they must be eliminated.
 
-> « Ambiguities and imprecision in code are either a result of disagreements or laziness. » (p. 301)
+> "Ambiguities and imprecision in code are either a result of disagreements or laziness." (p. 301)
 
-Le lien avec G3 est direct : une frontière non testée est une imprécision, pas seulement un oubli de test.
+The link with G3 is direct: an untested boundary is an imprecision, not only a forgotten test.
 
-#### G30 — `pay()` : trois choses dans une boucle
+#### G30 — `pay()`: three things in a loop
 
-La version d'origine fait trois choses en un seul corps : elle boucle sur les employés, vérifie si c'est le jour de paie, et paie. La boucle est une chose, la condition une autre, le paiement une troisième. La version corrigée garde la boucle dans `pay()`, délègue la condition à `payIfNecessary(e)`, puis le calcul et la livraison à `calculateAndDeliverPay(e)`.
+The original version does three things in one body: it loops over employees, checks whether it is payday, and pays. The loop is one thing, the condition another, the payment a third. The corrected version keeps the loop in `pay()`, delegates the condition to `payIfNecessary(e)`, then the calculation and delivery to `calculateAndDeliverPay(e)`.
 
-L'intérêt n'est pas la longueur — le code d'origine est court — mais la **nommabilité** : chaque étape reçoit un nom, et ce nom peut être discuté, testé, remplacé. C'est le critère pratique de G30 : si les sections d'une fonction ne peuvent pas être nommées sans employer « et », elle fait plus d'une chose. Noter que le découpage produit trois fonctions, dont deux privées, et ne change pas le comportement observable.
+The interest is not length — the original code is short — but **nameability**: each step receives a name, and that name can be discussed, tested, replaced. This is the practical criterion of G30: if the sections of a function cannot be named without using "and", it does more than one thing. Note that the split produces three functions, two of them private, and does not change observable behavior.
 
-#### G31 — Le « bucket brigade » temporel
+#### G31 — The temporal "bucket brigade"
 
-`MoogDiver.dive(reason)` appelle `saturateGradient()`, `reticulateSplines()`, `diveForMoog(reason)`. L'ordre est obligatoire — réticuler des splines non saturées lève `UnsaturatedGradientException` — mais rien dans le code ne l'impose. Un autre programmeur peut appeler les trois méthodes dans le désordre, et le compilateur ne dira rien.
+`MoogDiver.dive(reason)` calls `saturateGradient()`, `reticulateSplines()`, `diveForMoog(reason)`. The order is mandatory — reticulating unsatured splines throws `UnsaturatedGradientException` — but nothing in the code imposes it. Another programmer can call the three methods out of order, and the compiler will say nothing.
 
-La correction fait circuler les résultats : `Gradient gradient = saturateGradient()`, `List<Spline> splines = reticulateSplines(gradient)`, `diveForMoog(splines, reason)`. Chaque fonction produit ce que la suivante exige, donc l'appel dans le désordre devient impossible. Martin concède que cela augmente la complexité syntaxique, et assume : cette complexité expose la complexité temporelle réelle. Il laisse les champs d'instance en place, supposés nécessaires à des méthodes privées, mais tient à garder les arguments pour rendre le couplage explicite.
+The correction passes results along: `Gradient gradient = saturateGradient()`, `List<Spline> splines = reticulateSplines(gradient)`, `diveForMoog(splines, reason)`. Each function produces what the next requires, so calling out of order becomes impossible. Martin concedes that this increases syntactic complexity, and accepts it: this complexity exposes the real temporal complexity. He leaves the instance fields in place, assumed necessary to private methods, but insists on keeping the arguments to make the coupling explicit.
 
-#### G32 et G33 — Structure lisible, bornes nommées
+#### G32 and G33 — Readable structure, named bounds
 
-G32 ne demande pas une structure particulière : il demande que la structure **communique sa raison**. Une classe publique nichée dans une autre sans nécessité (`AliasLinkWidget.VariableExpandingWidgetRoot`) force des classes sans rapport à connaître `AliasLinkWidget` ; la convention est de la mettre au niveau supérieur du package. Une structure arbitraire n'est pas seulement laide, elle est instable : les autres se sentent autorisés à la modifier.
+G32 does not ask for a particular structure: it asks that the structure **communicate its reason**. A public class nested in another without necessity (`AliasLinkWidget.VariableExpandingWidgetRoot`) forces unrelated classes to know `AliasLinkWidget`; the convention is to put it at the top level of the package. An arbitrary structure is not only ugly, it is unstable: others feel authorized to change it.
 
-G33 est un cas particulier de G10 et G19 appliqué aux bornes. Dans FIT, `level + 1` apparaît deux fois — dans la condition et dans l'appel. La variable `nextLevel` ne fait pas que raccourcir : elle nomme la borne, la rend vérifiable et empêche les deux occurrences de diverger. Le critère : si un `+1` ou un `-1` apparaît plus d'une fois, il mérite un nom.
+G33 is a special case of G10 and G19 applied to bounds. In FIT, `level + 1` appears twice — in the condition and in the call. The variable `nextLevel` does not merely shorten: it names the bound, makes it verifiable and prevents the two occurrences from diverging. The criterion: if a `+1` or a `-1` appears more than once, it deserves a name.
 
 ```java
 int nextLevel = level + 1;
@@ -271,9 +271,9 @@ if (nextLevel < tags.length) {
 }
 ```
 
-#### G34 — Trois versions de `HruleWidget.render`
+#### G34 — Three versions of `HruleWidget.render`
 
-La première version construit la balise à la main :
+The first version builds the tag by hand:
 
 ```java
 StringBuffer html = new StringBuffer("<hr");
@@ -283,153 +283,153 @@ html.append(">");
 return html.toString();
 ```
 
-Deux niveaux d'abstraction s'y mélangent : la notion qu'une règle horizontale a une taille, et la syntaxe de la balise `HR`. La deuxième version introduit `HtmlTag` mais laisse `""+(size+1)` dans `render` : la construction de la balise est séparée, l'interprétation et le formatage de la taille ne le sont pas. La troisième extrait `hrSize(int height)` et renomme le champ `size` en `extraDashes`, ce qui dit sa vraie nature.
+Two levels of abstraction mix there: the notion that a horizontal rule has a size, and the syntax of the `HR` tag. The second version introduces `HtmlTag` but leaves `""+(size+1)` in `render`: building the tag is separated, interpreting and formatting the size are not. The third extracts `hrSize(int height)` and renames the `size` field to `extraDashes`, which says its true nature.
 
-C'est cette dernière séparation qui révèle un bug : le code d'origine émettait `<hr>` sans barre oblique fermante, alors que `HtmlTag` respectait déjà XHTML. Leçon annexe, explicitement tirée : découper par niveaux d'abstraction fait apparaître des lignes de découpage que la structure précédente masquait.
+It is this last separation that reveals a bug: the original code emitted `<hr>` without a closing slash, whereas `HtmlTag` already respected XHTML. An incidental lesson, explicitly drawn: splitting by levels of abstraction brings out cutting lines that the previous structure masked.
 
-#### G36 — La navigation transitive et la rigidité
+#### G36 — Transitive navigation and rigidity
 
-`a.getB().getC().doSomething()` n'est pas seulement une chaîne d'appels : c'est la preuve que le module connaît la carte du système. La conséquence est architecturale. Pour interposer un objet `Q` entre `B` et `C`, il faut retrouver chaque occurrence de `a.getB().getC()` et la réécrire en `a.getB().getQ().getC()`. Plus il y a d'occurrences, plus l'architecture est rigide — non par choix, mais parce que trop de modules savent trop de choses.
+`a.getB().getC().doSomething()` is not only a chain of calls: it is proof that the module knows the map of the system. The consequence is architectural. To interpose a `Q` object between `B` and `C`, one must find every occurrence of `a.getB().getC()` and rewrite it as `a.getB().getQ().getC()`. The more occurrences there are, the more rigid the architecture — not by choice, but because too many modules know too many things.
 
-Le remède est que le collaborateur immédiat offre le service demandé : `myCollaborator.doSomething()`. Martin rattache l'entrée à la *Law of Demeter* et à l'expression des Pragmatic Programmers, « Writing Shy Code ». Le lien avec G8 est net : moins un module expose, moins les autres peuvent naviguer à travers lui.
+The remedy is for the immediate collaborator to offer the requested service: `myCollaborator.doSomething()`. Martin links the entry to the *Law of Demeter* and to the Pragmatic Programmers' expression, "Writing Shy Code". The link with G8 is clear: the less a module exposes, the less others can navigate through it.
 
 ## 5. Java (J1-J3) — p. 307-309
 
-Trois entrées spécifiques au langage, dont deux sur les imports et une sur les enums, cette dernière explicitement datée de Java 5. Elles se lisent comme des conseils de couplage, pas de style.
+Three language-specific entries, two on imports and one on enums, the latter explicitly dated from Java 5. They read as coupling advice, not style.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **J1** | Avoid Long Import Lists by Using Wildcards | Dès que deux classes d'un même package sont utilisées, importer le package entier. | `import package.*;` est une collaboration déclarée, pas une dépendance dure : la classe nommée doit exister, le package non. Exceptions : conflits de noms entre packages (qualifier alors explicitement) et recherche de mocks dans du legacy — cas rare ; les IDE convertissent les wildcards en imports spécifiques d'une commande. | 307 |
-| **J2** | Don't Inherit Constants | Ne pas faire hériter d'une interface pour récupérer ses constantes. | `PayrollConstants` avec `TENTHS_PER_WEEK` et `OVERTIME_RATE`, héritée par `Employee` : les constantes sont cachées au sommet de la hiérarchie. Remplacer par `import static PayrollConstants.*;`. | 307-308 |
-| **J3** | Constants versus Enums | Utiliser les enums plutôt que des `public static final int`. | Le sens d'un `int` se perd, celui d'une enum est nommé. Une enum peut avoir méthodes et champs : `HourlyPayGrade` déclare `rate()` abstraite et une implémentation par constante (`APPRENTICE` 1.0, `LEUTENANT_JOURNEYMAN` 1.2, `JOURNEYMAN` 1.5, `MASTER` 2.0). | 308-309 |
+| **J1** | Avoid Long Import Lists by Using Wildcards | As soon as two classes from the same package are used, import the whole package. | `import package.*;` is a declared collaboration, not a hard dependency: the named class must exist, the package need not. Exceptions: name conflicts between packages (then qualify explicitly) and mock hunting in legacy code — rare case; IDEs convert wildcards to specific imports with one command. | 307 |
+| **J2** | Don't Inherit Constants | Do not inherit from an interface to retrieve its constants. | `PayrollConstants` with `TENTHS_PER_WEEK` and `OVERTIME_RATE`, inherited by `Employee`: the constants are hidden at the top of the hierarchy. Replace with `import static PayrollConstants.*;`. | 307-308 |
+| **J3** | Constants versus Enums | Use enums rather than `public static final int`. | The meaning of an `int` is lost, that of an enum is named. An enum can have methods and fields: `HourlyPayGrade` declares abstract `rate()` and one implementation per constant (`APPRENTICE` 1.0, `LEUTENANT_JOURNEYMAN` 1.2, `JOURNEYMAN` 1.5, `MASTER` 2.0). | 308-309 |
 
-La faute de frappe `LEUTENANT_JOURNEYMAN` est dans la source (p. 309) ; elle n'est pas une convention de nommage à reproduire.
+The typo `LEUTENANT_JOURNEYMAN` is in the source (p. 309); it is not a naming convention to reproduce.
 
-**Le fil de J1-J3 est le couplage, pas l'esthétique.** Un import spécifique crée une dépendance dure : la classe doit exister à la compilation. Un import de package élargit seulement le chemin de recherche des noms, donc il ne crée pas de dépendance équivalente. C'est pourquoi J1 préfère `import package.*;` dès deux classes utilisées, et pourquoi l'exception des homonymes est traitée par qualification explicite plutôt que par import massif.
+**The thread of J1-J3 is coupling, not aesthetics.** A specific import creates a hard dependency: the class must exist at compile time. A package import only widens the name search path, so it does not create an equivalent dependency. That is why J1 prefers `import package.*;` from two classes used onward, and why the homonym exception is handled by explicit qualification rather than massive import.
 
-J2 est un cas de couplage par héritage : `Employee implements PayrollConstants` fait remonter des constantes au sommet de la hiérarchie, où leur origine devient invisible depuis les feuilles. Le remède — `import static PayrollConstants.*;` — conserve l'accès sans imposer une relation d'héritage. J3 prolonge : une enum nommée porte son sens, et peut porter du comportement, comme `HourlyPayGrade.rate()`. Le chapitre ne discute pas le coût de J1 sur les builds incrémentaux, ni les conventions des IDE modernes, qui ont souvent inversé la préférence.
+J2 is a case of coupling by inheritance: `Employee implements PayrollConstants` brings constants up to the top of the hierarchy, where their origin becomes invisible from the leaves. The remedy — `import static PayrollConstants.*;` — keeps access without imposing an inheritance relation. J3 extends: a named enum carries its meaning, and can carry behavior, like `HourlyPayGrade.rate()`. The chapter does not discuss the cost of J1 on incremental builds, nor the conventions of modern IDEs, which have often reversed the preference.
 
 ## 6. Names (N1-N7) — p. 309-313
 
-Sept entrées qui reprennent le chapitre 2 en format court. Le fil directeur : un nom est un outil de conception, pas une étiquette, et il doit être réévalué quand le sens du code dérive.
+Seven entries that take up chapter 2 in short format. The guiding thread: a name is a design tool, not a label, and it must be re-evaluated when the meaning of the code drifts.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **N1** | Choose Descriptive Names | Prendre le temps de choisir un nom descriptif, et réévaluer son à-propos à mesure que le logiciel évolue. | Le bowling anonyme (`x`, `q`, `z`, `kk`, `l`) devient `score()`, `frame`, `isStrike(frame)`, `nextTwoBallsForStrike(frame)`. La version nommée est même moins complète, et pourtant immédiatement compréhensible. | 309-310 |
-| **N2** | Choose Names at the Appropriate Level of Abstraction | Ne pas nommer l'implémentation ; nommer au niveau d'abstraction de la classe ou de la fonction. | `Modem.dial(String phoneNumber)` suppose un modem téléphonique ; `connect(String connectionLocator)` couvre le câble, l'USB et le reste. | 311 |
-| **N3** | Use Standard Nomenclature Where Possible | S'appuyer sur les conventions existantes : patterns, langage, vocabulaire du projet. | `AutoHangupModemDecorator` pour un DECORATOR, `toString` en Java, et le *ubiquitous language* d'Eric Evans pour le domaine. | 311-312 |
-| **N4** | Unambiguous Names | Choisir des noms qui lèvent l'ambiguïté sur ce que font la fonction ou la variable. | `doRename()` contient un appel à `renamePage()` : la différence est invisible. `renamePageAndOptionallyAllReferences` est long, mais appelé d'un seul endroit, et sa valeur explicative l'emporte. | 312 |
-| **N5** | Use Long Names for Long Scopes | La longueur du nom suit la longueur de la portée. | `i` et `j` conviennent sur cinq lignes (`for (int i=0; i<n; i++)`) ; les remplacer par `rollCount` obscurcit. Plus la portée est longue, plus le nom doit être long et précis. | 312 |
-| **N6** | Avoid Encodings | Ne pas encoder le type ou la portée dans le nom. | Préfixes `m_` ou `f`, encodages de sous-système comme `vis_` : inutiles, distrayants, redondants avec l'outillage moderne. Le texte parle de « pollution hongroise » des noms. | 312-313 |
-| **N7** | Names Should Describe Side-Effects | Le nom doit décrire tout ce que la fonction, la variable ou la classe fait ou est. | `getOos()` crée l'`ObjectOutputStream` s'il n'existe pas : le nom cache un effet de bord. `createOrReturnOos` le dit. | 313 |
+| **N1** | Choose Descriptive Names | Take the time to choose a descriptive name, and re-evaluate its appropriateness as the software evolves. | The anonymous bowling (`x`, `q`, `z`, `kk`, `l`) becomes `score()`, `frame`, `isStrike(frame)`, `nextTwoBallsForStrike(frame)`. The named version is even less complete, and yet immediately comprehensible. | 309-310 |
+| **N2** | Choose Names at the Appropriate Level of Abstraction | Do not name the implementation; name at the level of abstraction of the class or function. | `Modem.dial(String phoneNumber)` assumes a telephone modem; `connect(String connectionLocator)` covers cable, USB and the rest. | 311 |
+| **N3** | Use Standard Nomenclature Where Possible | Rely on existing conventions: patterns, language, project vocabulary. | `AutoHangupModemDecorator` for a DECORATOR, `toString` in Java, and Eric Evans's *ubiquitous language* for the domain. | 311-312 |
+| **N4** | Unambiguous Names | Choose names that remove ambiguity about what the function or variable does. | `doRename()` contains a call to `renamePage()`: the difference is invisible. `renamePageAndOptionallyAllReferences` is long, but called from a single place, and its explanatory value prevails. | 312 |
+| **N5** | Use Long Names for Long Scopes | The length of the name follows the length of the scope. | `i` and `j` suit five lines (`for (int i=0; i<n; i++)`); replacing them with `rollCount` obscures. The longer the scope, the longer and more precise the name must be. | 312 |
+| **N6** | Avoid Encodings | Do not encode the type or scope in the name. | `m_` or `f` prefixes, subsystem encodings like `vis_`: useless, distracting, redundant with modern tooling. The text speaks of "Hungarian pollution" of names. | 312-313 |
+| **N7** | Names Should Describe Side-Effects | The name must describe everything the function, variable or class does or is. | `getOos()` creates the `ObjectOutputStream` if it does not exist: the name hides a side effect. `createOrReturnOos` says it. | 313 |
 
-> « Names in software are 90 percent of what make software readable. » (p. 309)
+> "Names in software are 90 percent of what make software readable." (p. 309)
 
-**N1 est l'exemple le plus long du chapitre, et le plus convaincant.** Le programme de bowling anonyme (`x`, `q`, `z`, `kk`, `l`) est remplacé par une version nommée qui est *moins complète* et pourtant immédiatement lisible. Martin en tire une thèse forte : les noms bien choisis ajoutent une couche de description à la structure du code, au point qu'on peut inférer l'implémentation des fonctions appelées (`isStrike`) avant de les lire. C'est un argument de prédictibilité, pas d'élégance.
+**N1 is the longest and most convincing example of the chapter.** The anonymous bowling program (`x`, `q`, `z`, `kk`, `l`) is replaced by a named version that is *less complete* and yet immediately readable. Martin draws a strong thesis from it: well-chosen names add a layer of description to the structure of the code, to the point that one can infer the implementation of the called functions (`isStrike`) before reading them. It is an argument of predictability, not elegance.
 
-N5 corrige l'excès inverse : la brièveté est une vertu dans une petite portée. `i` dans une boucle de cinq lignes est parfait ; `rollCount` y ajoute du bruit. La règle est relative à la distance entre déclaration et usage, ce qui la rend incompatible avec toute longueur minimale fixe. N6 vise les encodages (`m_`, `f`, `vis_`) que l'outillage rend redondants ; N7 rappelle qu'un nom doit couvrir les effets de bord, pas seulement l'action principale.
+N5 corrects the opposite excess: brevity is a virtue in a small scope. `i` in a five-line loop is perfect; `rollCount` adds noise. The rule is relative to the distance between declaration and use, which makes it incompatible with any fixed minimum length. N6 targets encodings (`m_`, `f`, `vis_`) that tooling makes redundant; N7 recalls that a name must cover side effects, not only the main action.
 
 ## 7. Tests (T1-T9) — p. 313-314
 
-Neuf entrées, dont aucune ne définit la manière d'écrire un test : toutes portent sur la **couverture**, la **détection** et la **vitesse**. Elles recoupent le chapitre 9 sans le citer.
+Nine entries, none of which defines how to write a test: all bear on **coverage**, **detection** and **speed**. They overlap chapter 9 without citing it.
 
-| # | Nom | Règle | Exemple / nuance | p. |
+| # | Name | Rule | Example / nuance | p. |
 |---|---|---|---|---|
-| **T1** | Insufficient Tests | Tester tout ce qui peut casser. | « Ça a l'air suffisant » n'est pas une métrique. Une suite est insuffisante tant qu'une condition n'est pas explorée ou un calcul validé. | 313 |
-| **T2** | Use a Coverage Tool! | Utiliser un outil de couverture pour révéler les trous. | L'IDE marque en vert les lignes couvertes, en rouge les autres ; les corps de `if` et de `catch` non exercés deviennent visibles. | 313 |
-| **T3** | Don't Skip Trivial Tests | Écrire aussi les tests triviaux. | Faciles à écrire, et leur valeur documentaire dépasse leur coût. | 313 |
-| **T4** | An Ignored Test Is a Question about an Ambiguity | Un test ignoré est une question sur une ambiguïté des exigences. | Test commenté ou `@Ignore` selon que l'ambiguïté porte sur quelque chose qui compilerait ou non. | 313 |
-| **T5** | Test Boundary Conditions | Tester spécialement les bornes. | Le milieu d'un algorithme est souvent juste, les frontières mal jugées. | 314 |
-| **T6** | Exhaustively Test Near Bugs | Tester exhaustivement autour d'un bug trouvé. | Les bugs se regroupent : le bug trouvé est rarement seul. | 314 |
-| **T7** | Patterns of Failure Are Revealing | Lire les motifs d'échec, pas seulement les échecs. | Tous les tests avec une entrée de plus de cinq caractères échouent ? Tout second argument négatif échoue ? Voir l'exemple `SerialDate`, p. 267. | 314 |
-| **T8** | Test Coverage Patterns Can Be Revealing | Lire aussi ce que les tests **qui passent** exécutent. | Le motif de couverture des tests verts éclaire la cause des tests rouges. | 314 |
-| **T9** | Tests Should Be Fast | Garder les tests rapides. | Sous pression, ce sont les tests lents qui disparaissent de la suite. | 314 |
+| **T1** | Insufficient Tests | Test everything that can break. | "It looks sufficient" is not a metric. A suite is insufficient as long as a condition is not explored or a calculation validated. | 313 |
+| **T2** | Use a Coverage Tool! | Use a coverage tool to reveal holes. | The IDE marks covered lines in green, others in red; unexercised `if` and `catch` bodies become visible. | 313 |
+| **T3** | Don't Skip Trivial Tests | Write trivial tests too. | Easy to write, and their documentary value exceeds their cost. | 313 |
+| **T4** | An Ignored Test Is a Question about an Ambiguity | An ignored test is a question about an ambiguity in requirements. | Commented test or `@Ignore` depending on whether the ambiguity concerns something that would compile or not. | 313 |
+| **T5** | Test Boundary Conditions | Test bounds specially. | The middle of an algorithm is often right, boundaries poorly judged. | 314 |
+| **T6** | Exhaustively Test Near Bugs | Test exhaustively around a found bug. | Bugs cluster: the found bug is rarely alone. | 314 |
+| **T7** | Patterns of Failure Are Revealing | Read failure patterns, not only failures. | All tests with an input longer than five characters fail? All negative second arguments fail? See the `SerialDate` example, p. 267. | 314 |
+| **T8** | Test Coverage Patterns Can Be Revealing | Also read what the **passing** tests execute. | The coverage pattern of green tests illuminates the cause of red tests. | 314 |
+| **T9** | Tests Should Be Fast | Keep tests fast. | Under pressure, it is the slow tests that disappear from the suite. | 314 |
 
-> « Bugs tend to congregate. » (p. 314)
+> "Bugs tend to congregate." (p. 314)
 
-> « A slow test is a test that won't get run. » (p. 314)
+> "A slow test is a test that won't get run." (p. 314)
 
-T2 ne fixe aucun seuil, et T1 non plus : le chapitre prescrit l'exhaustivité des conditions, pas un pourcentage. Cette absence est cohérente avec la conclusion, mais elle rend les deux entrées inopérantes sans jugement humain.
+T2 sets no threshold, and neither does T1: the chapter prescribes completeness of conditions, not a percentage. This absence is consistent with the conclusion, but it makes the two entries inoperative without human judgment.
 
-**T4 est la seule entrée qui traite du test comme document de question.** Quand les exigences sont ambiguës, le test ignoré (ou commenté) matérialise la question ; le choix entre `@Ignore` et commentaire dépend de la nature de l'ambiguïté — si elle empêche la compilation, il faut commenter, sinon `@Ignore` suffit. Le test n'est donc pas seulement un vérificateur : c'est un emplacement où l'incertitude est consignée.
+**T4 is the only entry that treats the test as a question document.** When requirements are ambiguous, the ignored (or commented) test materializes the question; the choice between `@Ignore` and comment depends on the nature of the ambiguity — if it prevents compilation, one must comment, otherwise `@Ignore` suffices. The test is therefore not only a verifier: it is a place where uncertainty is recorded.
 
-**T7 et T8 se lisent ensemble.** T7 regarde les échecs et cherche un motif (taille d'entrée, signe, valeur limite) ; T8 regarde la couverture des tests qui passent pour comprendre pourquoi d'autres échouent. Les deux supposent une suite ordonnée et complète, ce qui renvoie à T1. Le chapitre ne mentionne ni le TDD, ni F.I.R.S.T., ni le chapitre 9 : les entrées sont autonomes et brèves, parfois au prix d'un lien avec le reste du livre.
+**T7 and T8 are read together.** T7 looks at failures and seeks a pattern (input size, sign, limit value); T8 looks at the coverage of passing tests to understand why others fail. Both assume an ordered and complete suite, which refers back to T1. The chapter mentions neither TDD, nor F.I.R.S.T., nor chapter 9: the entries are self-contained and brief, sometimes at the cost of a link with the rest of the book.
 
-**T1 et T2 : l'exhaustivité, pas le chiffre.** T1 ne demande pas « beaucoup de tests » mais que toute condition explorable le soit et que tout calcul soit validé ; la difficulté est qu'« explorable » n'est pas défini. T2 apporte le seul instrument concret du chapitre : l'outil de couverture, qui rend visibles les corps de `if` et de `catch` jamais exécutés. Aucun seuil n'est donné, et c'est cohérent : la couverture révèle des trous, elle ne prouve pas la correction. Un code couvert à 100 % peut n'avoir jamais été testé sur ses bornes (T5).
+**T1 and T2: completeness, not the number.** T1 does not ask for "many tests" but that every explorable condition be explored and every calculation validated; the difficulty is that "explorable" is not defined. T2 brings the only concrete instrument of the chapter: the coverage tool, which makes visible `if` and `catch` bodies never executed. No threshold is given, and that is consistent: coverage reveals holes, it does not prove correctness. Code covered at 100% may never have been tested on its bounds (T5).
 
 ## 8. Conclusion (p. 314)
 
-La conclusion désarme l'objection que le catalogue appelle lui-même : la liste n'est pas complète, et Martin doute qu'elle puisse jamais l'être. Ce n'est pas un défaut, parce que la complétude n'est pas le but. Ce que la liste fait, c'est **impliquer un système de valeurs** — et ce système a été le sujet du livre entier.
+The conclusion disarms the objection the catalog itself raises: the list is not complete, and Martin doubts it ever can be. It is not a defect, because completeness is not the goal. What the list does is **imply a system of values** — and that system has been the subject of the whole book.
 
-La thèse finale est anti-prescriptive : le code propre ne s'écrit pas en suivant un ensemble de règles, et on ne devient pas artisan en apprenant une liste d'heuristiques. Le professionnalisme et l'artisanat viennent de valeurs qui produisent des disciplines. Autrement dit, les 66 entrées sont les **symptômes** d'un système de valeurs, pas le système lui-même : appliquées sans les valeurs, elles deviennent une checklist de conformité, exactement ce que le chapitre refuse.
+The final thesis is anti-prescriptive: clean code is not written by following a set of rules, and one does not become a craftsman by learning a list of heuristics. Professionalism and craftsmanship come from values that produce disciplines. In other words, the 66 entries are the **symptoms** of a system of values, not the system itself: applied without the values, they become a conformity checklist, exactly what the chapter refuses.
 
-> « Clean code is not written by following a set of rules. » (p. 314)
+> "Clean code is not written by following a set of rules." (p. 314)
 
-**Le système de valeurs n'est pas énuméré.** Martin affirme que la liste implique un système de valeurs, que ce système a été le sujet du livre, et que le professionnalisme vient de valeurs qui produisent des disciplines. Mais il ne donne pas la liste de ces valeurs dans le chapitre. Le lecteur doit les reconstituer à partir des entrées : soin du lecteur, refus de la duplication, honnêteté de l'abstraction, préférence pour la structure, respect des conventions de l'équipe. C'est une conclusion rhétorique efficace, et volontairement non opérationnelle.
+**The system of values is not enumerated.** Martin asserts that the list implies a system of values, that this system has been the subject of the book, and that professionalism comes from values that produce disciplines. But he does not give the list of these values in the chapter. The reader must reconstruct them from the entries: care for the reader, refusal of duplication, honesty of abstraction, preference for structure, respect for team conventions. It is an effective rhetorical conclusion, and deliberately non-operational.
 
-**Une conséquence pour l'usage du catalogue.** Si les entrées sont des symptômes et non des règles, alors la conformité mécanique n'est pas un critère de réussite. Un code qui satisfait les 66 entrées peut rester mauvais — le chapitre ne prétend pas le contraire. Inversement, un code qui en viole plusieurs peut être bon si les violations sont justifiées et comprises. C'est exactement la différence entre une heuristique et une norme.
+**A consequence for using the catalog.** If the entries are symptoms and not rules, then mechanical conformity is not a success criterion. Code that satisfies the 66 entries can remain bad — the chapter does not claim otherwise. Conversely, code that violates several can be good if the violations are justified and understood. This is exactly the difference between a heuristic and a standard.
 
-La bibliographie (p. 315) liste sept références : `[Refactoring]`, `[PRAG]`, `[GOF]`, `[Beck97]`, `[Beck07]`, `[PPP]`, `[DDD]`. La mise en page de la source est dégradée pour `[PPP]` — l'éditeur et l'année sont détachés du titre, et l'entrée `[DDD]` s'intercale — mais le contenu se reconstitue sans ambiguïté. Toutes sont citées en note de bas de page dans le corps du chapitre, mais aucune n'y est développée.
+The bibliography (p. 315) lists seven references: `[Refactoring]`, `[PRAG]`, `[GOF]`, `[Beck97]`, `[Beck07]`, `[PPP]`, `[DDD]`. The source layout is degraded for `[PPP]` — the publisher and year are detached from the title, and the `[DDD]` entry interposes itself — but the content is reconstructed unambiguously. All are cited in footnotes in the body of the chapter, but none is developed there.
 
 ---
 
-## Ce que le chapitre ne dit pas
+## What the chapter does not say
 
-**Aucune métrique, aucun seuil.** Pas de nombre maximal d'arguments au-delà de « plus de trois est très douteux », pas de taille de fonction, pas de pourcentage de couverture, pas de durée pour T9, pas de nombre de tests. Le catalogue est qualitatif de bout en bout, et les quelques chiffres qu'il contient (`55`, `400`, `1.5`, `5280`) sont des exemples, pas des normes.
+**No metric, no threshold.** No maximum number of arguments beyond "more than three is very doubtful", no function size, no coverage percentage, no duration for T9, no number of tests. The catalog is qualitative from end to end, and the few figures it contains (`55`, `400`, `1.5`, `5280`) are examples, not standards.
 
-**Aucune priorisation.** Les entrées sont à plat, dans un ordre qui suit approximativement les chapitres. La seule hiérarchie est locale à G5. Le chapitre ne dit pas si une duplication vaut mieux qu'un commentaire obsolète, ni si G6 coûte plus cher que C1. Un lecteur qui cherche « par quoi commencer » ne trouvera pas de réponse.
+**No prioritization.** The entries are flat, in an order that roughly follows the chapters. The only hierarchy is local to G5. The chapter does not say whether duplication is worth more than an obsolete comment, nor whether G6 costs more than C1. A reader looking for "where to start" will find no answer.
 
-**Aucun critère de faux positif.** Les exceptions sont dispersées dans le texte (G7, G14, G18, G23, G25, J1), jamais rassemblées en règles de recevabilité. Rien n'indique comment distinguer une duplication réelle d'une coïncidence de forme, ni un `switch` légitime d'un `switch` paresseux, sinon le jugement du lecteur.
+**No false-positive criterion.** The exceptions are scattered in the text (G7, G14, G18, G23, G25, J1), never gathered into admissibility rules. Nothing indicates how to distinguish real duplication from a coincidence of form, nor a legitimate `switch` from a lazy `switch`, except the reader's judgment.
 
-**Aucune méthode de détection.** Le catalogue nomme des smells, il ne fournit pas d'outil, de métrique ou de requête pour les trouver. T2 renvoie à un outil de couverture, sans nom ni seuil. Rien sur l'analyse statique, les linters, la revue automatisée, les métriques de complexité.
+**No detection method.** The catalog names smells, it does not provide a tool, metric or query to find them. T2 refers to a coverage tool, without name or threshold. Nothing on static analysis, linters, automated review, complexity metrics.
 
-**Rien sur le coût ni sur le calendrier.** Le chapitre ne dit jamais combien de temps prend un refactoring, ni comment arbitrer face à une échéance, ni comment vendre la correction à un management. G24 suppose une équipe mature ; E1 et E2 supposent une organisation qui investit dans l'outillage. Aucune de ces hypothèses n'est discutée.
+**Nothing on cost or schedule.** The chapter never says how much time a refactoring takes, nor how to arbitrate against a deadline, nor how to sell the correction to management. G24 assumes a mature team; E1 and E2 assume an organization that invests in tooling. None of these hypotheses is discussed.
 
-**Rien sur le legacy à grande échelle.** C5 et F4 renvoient au VCS comme filet, ce qui suppose un historique propre et un droit de suppression. G1 recommande un seul langage par fichier sans traiter les JSP, les templates ou le code généré comme des cas structurels. Aucune entrée ne traite la migration progressive, les *strangler patterns* ou le code qu'on ne peut pas supprimer parce qu'un appelant externe en dépend.
+**Nothing on large-scale legacy.** C5 and F4 refer to the VCS as a safety net, which assumes a clean history and a right to delete. G1 recommends a single language per file without treating JSPs, templates or generated code as structural cases. No entry addresses progressive migration, strangler patterns, or code that cannot be deleted because an external caller depends on it.
 
-**Rien sur les langages autres que Java.** Les entrées « Java » sont explicitement locales ; mais G18 (statique), G23 (polymorphisme), J3 (enums) et une partie de N3 (`toString`) sont formulées dans les termes de Java. Le chapitre ne dit pas ce qui se transpose à un langage fonctionnel, à un langage à prototypes ou à un DSL.
+**Nothing on languages other than Java.** The "Java" entries are explicitly local; but G18 (static), G23 (polymorphism), J3 (enums) and part of N3 (`toString`) are formulated in Java terms. The chapter does not say what transposes to a functional language, a prototype-based language or a DSL.
 
-**Rien sur l'observation empirique.** L'argument est l'expérience de l'auteur — il a compilé la liste en parcourant plusieurs programmes — pas une étude. L'anecdote de Tchernobyl (G4) est rhétorique. La phrase sur les 90 % (N1) n'est pas sourcée. Ce n'est pas une faiblesse en soi, mais cela interdit de présenter le catalogue comme une preuve.
+**Nothing on empirical observation.** The argument is the author's experience — he compiled the list while going through several programs — not a study. The Chernobyl anecdote (G4) is rhetorical. The sentence on 90% (N1) is unsourced. It is not a weakness in itself, but it forbids presenting the catalog as proof.
 
-**Rien sur la complétude, assumée.** Le chapitre le dit lui-même : la liste ne peut probablement pas être complète. Il faut donc la lire comme un ensemble ouvert, et non comme une norme à saturer.
+**Nothing on completeness, which is accepted.** The chapter says it itself: the list probably cannot be complete. It must therefore be read as an open set, not as a standard to saturate.
 
-**Aucune définition du smell.** Fowler est cité en ouverture, mais le chapitre ne définit jamais ce qu'est un smell, ni ne distingue un smell de conception d'un smell de code. Le lecteur doit inférer la définition de l'usage : un écart entre ce que le code montre et ce qu'il devrait montrer.
+**No definition of smell.** Fowler is quoted at the opening, but the chapter never defines what a smell is, nor distinguishes a design smell from a code smell. The reader must infer the definition from usage: a gap between what the code shows and what it should show.
 
-**Aucun test exemple pour T1-T9.** Les entrées Tests, comme Environment et Functions, ne sont illustrées par aucun listing. T2 renvoie à un outil sans le nommer, T7 à un exemple situé p. 267, mais aucun code de test n'est reproduit. Le chapitre suppose la lecture du chapitre 9.
+**No example test for T1-T9.** The Tests entries, like Environment and Functions, are illustrated by no listing. T2 refers to a tool without naming it, T7 to an example located on p. 267, but no test code is reproduced. The chapter assumes reading chapter 9.
 
-**Aucune architecture.** G36 effleure la rigidité architecturale, G7 le déploiement par JAR, mais le catalogue reste au niveau du code et du module. Rien sur les couches, les services, les frontières de contexte, les dépendances entre systèmes. Un audit d'architecture ne peut pas s'appuyer sur ce chapitre seul.
+**No architecture.** G36 touches architectural rigidity, G7 deployment by JAR, but the catalog remains at the code and module level. Nothing on layers, services, context boundaries, dependencies between systems. An architecture audit cannot rely on this chapter alone.
 
-**Aucun cas de conflit entre entrées.** Le texte reconnaît des exceptions locales, jamais des contradictions globales : que faire si G5 (extraire) et G30 (une seule chose) poussent dans des directions opposées ? Si G8 (cacher) et G36 (collaborateur immédiat) se contredisent sur l'API à exposer ? Ces arbitrages sont laissés au lecteur.
+**No case of conflict between entries.** The text acknowledges local exceptions, never global contradictions: what to do if G5 (extract) and G30 (one thing) push in opposite directions? If G8 (hide) and G36 (immediate collaborator) contradict each other on the API to expose? These trade-offs are left to the reader.
 
-**Rien sur la mesure de l'effet.** Aucune entrée ne dit comment vérifier qu'une correction a amélioré les choses : pas de métrique avant/après, pas de définition du succès, pas de retour d'expérience. Le catalogue est un langage de diagnostic, pas un protocole d'évaluation.
+**Nothing on measuring the effect.** No entry says how to verify that a correction improved things: no before/after metric, no definition of success, no feedback. The catalog is a diagnostic language, not an evaluation protocol.
 
-## Lecture d'agent
+## Agent reading
 
-**Trier avant de corriger.** Toutes les entrées ne coûtent pas pareil. Un tri utile, fondé sur le texte et non sur le catalogue, sépare trois familles :
+**Sort before correcting.** Not all entries cost the same. A useful sort, based on the text and not on the catalog, separates three families:
 
-| Famille | Entrées | Pourquoi |
+| Family | Entries | Why |
 |---|---|---|
-| **Structurelle** | G5, G6, G7, G14, G22, G23, G26, G27, G30, G31, G34, G36 | Le remède change des frontières ou des dépendances ; coût élevé, bénéfice durable, risque de régression. |
-| **Locale** | C1-C5, F1-F4, G9-G13, G15, G16, G19, G20, G25, G28, G29, G33, N1-N7 | Le remède est mécanique et réversible ; bon candidat à une passe de nettoyage. |
-| **Tests et environnement** | E1, E2, T1-T9 | Le remède porte sur la suite de tests ou l'outillage : couverture, vitesse, exécution en une commande. Un agent seul ne peut pas la traiter. |
+| **Structural** | G5, G6, G7, G14, G22, G23, G26, G27, G30, G31, G34, G36 | The remedy changes boundaries or dependencies; high cost, durable benefit, risk of regression. |
+| **Local** | C1-C5, F1-F4, G9-G13, G15, G16, G19, G20, G25, G28, G29, G33, N1-N7 | The remedy is mechanical and reversible; good candidate for a cleanup pass. |
+| **Tests and environment** | E1, E2, T1-T9 | The remedy bears on the test suite or tooling: coverage, speed, execution in one command. An agent alone cannot handle it. |
 
-Cette table est une commodité de lecture, pas une hiérarchie du livre. Elle sert à éviter l'erreur la plus fréquente : proposer un renommage (N1) là où le problème est une abstraction mal placée (G6), ou l'inverse.
+This table is a reading convenience, not a hierarchy from the book. It serves to avoid the most frequent error: proposing a renaming (N1) where the problem is a misplaced abstraction (G6), or the reverse.
 
-**Le geste minimal, puis la citation.** Pour chaque constat, l'agent devrait produire : l'entrée, la page, le symptôme localisé, le remède minimal, et ce qui reste à décider. « G30, p. 302 : `pay()` fait trois choses ; extraire `payIfNecessary` et `calculateAndDeliverPay` » est actionnable. « Ce code n'est pas propre » ne l'est pas. La page ancrée dans le livre permet à un humain de vérifier l'interprétation.
+**The minimal gesture, then the citation.** For each observation, the agent should produce: the entry, the page, the localized symptom, the minimal remedy, and what remains to be decided. "G30, p. 302: `pay()` does three things; extract `payIfNecessary` and `calculateAndDeliverPay`" is actionable. "This code is not clean" is not. The page anchored in the book allows a human to verify the interpretation.
 
-**Ne pas confondre smell et violation.** Le texte donne des contre-exemples explicites qu'un agent trop zélé transformera en dette imaginaire :
+**Do not confuse smell and violation.** The text gives explicit counterexamples that an overzealous agent will turn into imaginary debt:
 
-- **G14** : un objet de rapport a le droit de lire les données d'un employé ; déplacer le format dans l'employé serait pire.
-- **G23** : un `switch` unique qui crée des objets polymorphes est conforme à ONE SWITCH ; le supprimer au nom du polymorphisme serait une régression.
-- **G25** : `5280.0`, `* 8`, `* 2` et `Math.PI` sont des exceptions nommées ; les remplacer par des constantes ajoute du bruit.
-- **G18** : `Math.max` est le bon statique ; l'heuristique ne demande pas de rendre tout non statique.
-- **J1** : deux classes homonymes de packages différents exigent des imports explicites.
-- **G7** : une hiérarchie à nombre fixe de dérivées, déployée dans un même JAR, est l'exception prévue.
-- **G2** : « évident » dépend du domaine et de la culture de l'équipe ; l'agent ne peut pas décider seul de ce qui est évident pour les utilisateurs.
+- **G14**: a report object has the right to read employee data; moving the format into the employee would be worse.
+- **G23**: a single `switch` that creates polymorphic objects complies with ONE SWITCH; removing it in the name of polymorphism would be a regression.
+- **G25**: `5280.0`, `* 8`, `* 2` and `Math.PI` are named exceptions; replacing them with constants adds noise.
+- **G18**: `Math.max` is the right static; the heuristic does not ask to make everything non-static.
+- **J1**: two homonymous classes from different packages require explicit imports.
+- **G7**: a hierarchy with a fixed number of derivatives, deployed in the same JAR, is the planned exception.
+- **G2**: "obvious" depends on the domain and the culture of the team; the agent cannot decide alone what is obvious for users.
 
-**Faux positifs fréquents, à instruire avant de signaler.** Une duplication de trois lignes dans deux tests n'est pas forcément G5 ; deux algorithmes similaires sans lignes communes le sont, mais le remède (`TEMPLATE METHOD`, `STRATEGY`) est une décision de conception, pas une extraction automatique. Un nom long (N5) n'est pas un défaut dans une portée longue. Un commentaire qui explique un *pourquoi* non évident n'est ni C3 ni C4. Un `catch` qui semble impossible peut être un point d'entrée défensif (G9 ne s'applique qu'au code réellement inatteignable). Un `getOos()` qui crée l'objet peut être un cache assumé — mais alors N7 demande de le nommer.
+**Frequent false positives, to investigate before reporting.** A three-line duplication in two tests is not necessarily G5; two similar algorithms without common lines are, but the remedy (`TEMPLATE METHOD`, `STRATEGY`) is a design decision, not an automatic extraction. A long name (N5) is not a defect in a long scope. A comment that explains a non-obvious *why* is neither C3 nor C4. A `catch` that seems impossible may be a defensive entry point (G9 applies only to actually unreachable code). A `getOos()` that creates the object may be an accepted cache — but then N7 requires naming it.
 
-**Exemple de triage sur un diff.** Soit le fragment suivant, typique d'un ajout pressé :
+**Triage example on a diff.** Let the following fragment be typical of a rushed addition:
 
 ```java
 // last modified: 2023-11-02, author: JV
@@ -442,22 +442,22 @@ public int m_otCalc(Employee e, boolean flag) {
 }
 ```
 
-Cinq constats, dans l'ordre où je les instruirais :
+Five findings, in the order I would investigate them:
 
-| Constat | Entrée | Pourquoi ce rang |
+| Finding | Entry | Why this rank |
 |---|---|---|
-| La méthode appelle trois fois `getTenthRate()` et manipule `Employee` de l'extérieur | G14 | Structurel : la méthode est au mauvais endroit ; la déplacer règle aussi le nom. |
-| `flag` sélectionne deux comportements | F3, G15 | Structurel : découper en deux méthodes supprime le booléen et la duplication du calcul de base. |
-| `400` et `0.5` en clair | G25 | Local, mais lié au découpage : les constantes apparaîtront dans les méthodes extraites. |
-| `m_otCalc` | N6, G16 | Local : renommer après le découpage, pas avant. |
-| Le commentaire d'en-tête | C1 | Local et indépendant : supprimer, le VCS et le ticket suffisent. |
+| The method calls `getTenthRate()` three times and manipulates `Employee` from outside | G14 | Structural: the method is in the wrong place; moving it also settles the name. |
+| `flag` selects two behaviors | F3, G15 | Structural: splitting into two methods removes the boolean and the duplication of the base calculation. |
+| `400` and `0.5` in plain text | G25 | Local, but linked to the split: the constants will appear in the extracted methods. |
+| `m_otCalc` | N6, G16 | Local: rename after the split, not before. |
+| The header comment | C1 | Local and independent: remove, the VCS and the ticket suffice. |
 
-Le point important est l'ordre : renommer d'abord (`m_otCalc` → `calculateOvertimePay`) obligerait à renommer deux fois si le découpage change la nature de la méthode. La règle pratique est de traiter les changements de **frontière** avant les changements de **surface**. Le commentaire, lui, peut partir immédiatement : il ne dépend d'aucune décision.
+The important point is the order: renaming first (`m_otCalc` → `calculateOvertimePay`) would force renaming twice if the split changes the nature of the method. The practical rule is to handle **boundary** changes before **surface** changes. The comment, for its part, can leave immediately: it does not depend on any decision.
 
-**Quand ne rien signaler.** Un diff de trois lignes qui ajoute un `if` défensif, un test supplémentaire ou une constante nommée n'appelle pas d'audit. Le catalogue est fait pour le code qui sera relu et modifié, pas pour chaque écriture. Signaler douze entrées sur une fonction de dix lignes produit le même effet qu'aucun signalement : l'auteur cesse d'écouter. Mieux vaut une entrée structurelle bien étayée que six entrées locales.
+**When to report nothing.** A three-line diff that adds a defensive `if`, an additional test or a named constant does not call for an audit. The catalog is meant for code that will be reviewed and modified, not for every write. Reporting twelve entries on a ten-line function produces the same effect as no reporting: the author stops listening. Better one well-supported structural entry than six local entries.
 
-**Ce qu'un agent doit refuser de faire sans validation humaine.** Supprimer du code « mort » (F4, G9) sans vérifier les appels réflexifs, les points d'entrée, les tests et les consommateurs externes. Renommer une API publique au nom de N4 ou N1 sans vérifier les appelants. Changer un `switch` en hiérarchie (G23) sans tests de comportement. Extraire une abstraction (G5, G6) avant que le changement soit réel : le livre lui-même prévient qu'une abstraction prématurée coûte plus qu'elle ne rapporte. Réorganiser un package (G13, G32) sans mesurer l'impact sur les builds.
+**What an agent must refuse to do without human validation.** Deleting "dead" code (F4, G9) without checking reflective calls, entry points, tests and external consumers. Renaming a public API in the name of N4 or N1 without checking callers. Changing a `switch` into a hierarchy (G23) without behavior tests. Extracting an abstraction (G5, G6) before the change is real: the book itself warns that a premature abstraction costs more than it brings. Reorganizing a package (G13, G32) without measuring the impact on builds.
 
-**Priorisation suggérée, en l'absence de hiérarchie dans le livre.** D'abord ce qui bloque le feedback : E1, E2, T9 (si les tests ne tournent pas vite, rien d'autre ne tient). Ensuite ce qui propage le changement : G5, G6, G7, G22, G23, G36. Puis ce qui trompe le lecteur : G2, G16, G20, N1-N4, C2, C3. Enfin l'hygiène : C1, C5, G9, G12, G13, G25, G28, G29. Cette séquence est une extrapolation raisonnée, pas une prescription du chapitre — elle doit être annoncée comme telle dans un rapport.
+**Suggested prioritization, in the absence of hierarchy in the book.** First what blocks feedback: E1, E2, T9 (if tests do not run fast, nothing else holds). Then what propagates change: G5, G6, G7, G22, G23, G36. Then what misleads the reader: G2, G16, G20, N1-N4, C2, C3. Finally hygiene: C1, C5, G9, G12, G13, G25, G28, G29. This sequence is a reasoned extrapolation, not a prescription of the chapter — it must be announced as such in a report.
 
-**Le point aveugle à signaler.** Un audit fondé sur ce chapitre peut nommer des smells, citer une page et proposer un remède local. Il ne peut pas conclure sur la couverture réelle (T1, T2), la vitesse de la suite (T9), le coût d'un refactoring structurel, ni la légitimité d'une abstraction dans un domaine qu'il ne connaît pas (G2, G6, G14). Ces jugements exigent le contexte du projet. Le catalogue fournit le vocabulaire de la discussion, pas la décision.
+**The blind spot to point out.** An audit based on this chapter can name smells, cite a page and propose a local remedy. It cannot conclude on real coverage (T1, T2), the speed of the suite (T9), the cost of a structural refactoring, nor the legitimacy of an abstraction in a domain it does not know (G2, G6, G14). These judgments require the project context. The catalog provides the vocabulary of discussion, not the decision.

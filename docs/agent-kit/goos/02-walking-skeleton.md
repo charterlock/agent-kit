@@ -1,178 +1,178 @@
-# Démarrer et tenir le cycle — chapitres 4-5
+# Starting and maintaining the cycle — chapters 4-5
 
-Ces deux chapitres répondent à la question que le reste du livre présuppose : **comment une fonctionnalité entre-t-elle dans le cycle TDD ?** Le chapitre 4 traite le tout premier pas d'un système ; le chapitre 5, le régime de croisière. C'est ici que se trouve la réponse à « US → scénarios → tests » : la réponse des auteurs n'est pas une méthode de rédaction d'US, c'est un **test d'acceptation par fonctionnalité**, écrit avant tout code et dans le vocabulaire du domaine.
+These two chapters answer the question the rest of the book presupposes: **how does a feature enter the TDD cycle?** Chapter 4 handles the very first step of a system; chapter 5, steady state. This is where the answer to "US → scenarios → tests" is found: the authors' answer is not a method for writing user stories, it is an **acceptance test per feature**, written before any code and in the domain vocabulary.
 
-## Ce que ces chapitres règlent
+## What these chapters settle
 
-| Question | Réponse | Page |
+| Question | Answer | Page |
 |---|---|---|
-| Par quoi commence un projet ? | Un WALKING SKELETON, pas une fonctionnalité | 32 |
-| Comment une fonctionnalité entre-t-elle dans le cycle ? | Par un test d'acceptation rouge | 39 |
-| Où commence-t-on à coder une fonctionnalité ? | Aux entrées du système, pas au modèle | 43 |
-| Comment savoir si on avance ? | Les tests d'acceptation qui passent | 40 |
-| Que faire quand un test est difficile à écrire ? | Corriger le design, pas le test | 44 |
+| Where does a project start? | With a WALKING SKELETON, not a feature | 32 |
+| How does a feature enter the cycle? | Through a failing acceptance test | 39 |
+| Where do you start coding a feature? | At the system's inputs, not at the model | 43 |
+| How do you know you are making progress? | Passing acceptance tests | 40 |
+| What do you do when a test is hard to write? | Fix the design, not the test | 44 |
 
-## Chapitre 4 — Démarrer le cycle
+## Chapter 4 — Kick-Starting the Cycle
 
-### Le paradoxe de la première fonctionnalité
+### The first-feature paradox
 
-Le TDD décrit au chapitre 1 suppose une infrastructure de tests déjà en place : on insère les tests des nouvelles fonctionnalités dans un dispositif existant. La première n'a rien de tout cela. Comme test d'acceptation, elle doit tourner de bout en bout, ce qui exige d'avoir déjà réalisé « a whole automated build, deploy, and test cycle » — beaucoup de travail avant même de voir un premier rouge (p. 31).
+The TDD described in chapter 1 assumes a test infrastructure already in place: tests for new features are inserted into an existing setup. The first has none of that. As an acceptance test, it must run end-to-end, which requires having already built "a whole automated build, deploy, and test cycle" — a lot of work before even seeing a first red (p. 31).
 
-Les auteurs assument l'ordre inverse de l'intuition : commencer par « build, deploy, and test » sur un système qui n'existe pas encore. La justification est un coût observé, pas un principe :
+The authors accept the counterintuitive order: start with "build, deploy, and test" on a system that does not exist yet. The justification is an observed cost, not a principle:
 
-> « We have seen projects canceled after months of development because they could not reliably deploy their system. We have seen systems discarded because new features required months of manual regression testing and even then the error rates were too high. » (p. 31)
+> "We have seen projects canceled after months of development because they could not reliably deploy their system. We have seen systems discarded because new features required months of manual regression testing and even then the error rates were too high." (p. 31)
 
-### Le WALKING SKELETON
+### The WALKING SKELETON
 
-> « A "walking skeleton" is an implementation of the thinnest possible slice of real functionality that we can automatically build, deploy, and test end-to-end. » (p. 32)
+> "A 'walking skeleton' is an implementation of the thinnest possible slice of real functionality that we can automatically build, deploy, and test end-to-end." (p. 32)
 
-Trois propriétés :
+Three properties:
 
-1. **la plus fine tranche possible** de fonctionnalité réelle — pas une maquette, pas un squelette vide ;
-2. **construite, déployée et testée automatiquement** ;
-3. **de bout en bout**, et le « bout » désigne le *processus* autant que le système.
+1. **the thinnest possible slice** of real functionality — not a mock-up, not an empty skeleton;
+2. **built, deployed, and tested automatically**;
+3. **end-to-end**, and "end" designates the *process* as much as the system.
 
-Ce dernier point est celui qu'on rate le plus souvent : le test doit partir de zéro, construire un système déployable, le déployer dans un environnement de production, **puis** exécuter les tests à travers le système déployé. Deux raisons (p. 32) :
+This last point is the most often missed: the test must start from zero, build a deployable system, deploy it to a production environment, **then** run the tests through the deployed system. Two reasons (p. 32):
 
-- l'automatisation d'une activité error-prone : « nothing forces us to understand a process better than trying to automate it » ;
-- le contact avec le reste de l'organisation : si monter une base prend six semaines et quatre signatures, autant le découvrir maintenant.
+- automating an error-prone activity: "nothing forces us to understand a process better than trying to automate it";
+- contact with the rest of the organization: if setting up a database takes six weeks and four signatures, better find out now.
 
-L'exemple du livre est explicitement imparfait : les tests de `Auction Sniper` tournent contre un serveur factice, pas le vrai site. Les auteurs le signalent comme une dette : « this is a stop-gap […] unknown risks remain until our tests really run end-to-end » (p. 32-33).
+The book's example is explicitly imperfect: the `Auction Sniper` tests run against a fake server, not the real site. The authors flag it as debt: "this is a stop-gap […] unknown risks remain until our tests really run end-to-end" (p. 32-33).
 
-Pendant la construction du squelette, **on ne soigne pas l'expression du test**. On se concentre sur la structure. Le soin viendra avec le test de la première vraie fonctionnalité : « then we need to "write the test you want to read" » (p. 33).
+While building the skeleton, **the test's expression is not polished**. The focus is on structure. Polish will come with the test of the first real feature: "then we need to 'write the test you want to read'" (p. 33).
 
-### Le coût de l'intégration tardive
+### The cost of late integration
 
-Le contre-exemple est instructif. Un projet de deux ans n'avait jamais testé de bout en bout ; les pannes de production étaient fréquentes. Ses composants utilisaient des minuteurs internes planifiant des activités « days or weeks into the future » : impossible de tester en temps réel, impossible d'influencer la planification depuis l'extérieur. Il a fallu **redessiner le système** pour que les activités périodiques soient déclenchées par un planificateur distant remplaçable — et le faire sans couverture de bout en bout (p. 33).
+The counterexample is instructive. A two-year project had never tested end-to-end; production failures were frequent. Its components used internal timers scheduling activities "days or weeks into the future": impossible to test in real time, impossible to influence scheduling from outside. The system had to be **redesigned** so that periodic activities were triggered by a replaceable remote scheduler — and that without end-to-end coverage (p. 33).
 
-C'est l'argument le plus concret du livre contre « on verra les tests d'intégration plus tard » : certaines décisions de structure ne sont réversibles qu'à un coût qu'on ne peut plus payer.
+It is the book's most concrete argument against "we will look at integration tests later": some structural decisions are only reversible at a cost that can no longer be paid.
 
-### La forme du squelette
+### The shape of the skeleton
 
-Dessiner la structure du squelette est le premier moment où l'on tranche l'architecture de haut niveau. La règle des auteurs :
+Drawing the skeleton's structure is the first moment when high-level architecture is decided. The authors' rule:
 
-> « Our rule of thumb is that we should be able to draw the design for the "walking skeleton" in a few minutes on a whiteboard. » (p. 33)
+> "Our rule of thumb is that we should be able to draw the design for the 'walking skeleton' in a few minutes on a whiteboard." (p. 33)
 
-Il faut une compréhension du but du système, fonctionnelle et non fonctionnelle ; le travail de cadrage du projet (« chartering ») est explicitement hors du périmètre du livre (p. 34). La carte publique du système sur le mur de l'équipe — la « Mappa Mundi » — sert à garder l'orientation (p. 34).
+It takes an understanding of the system's purpose, functional and non-functional; project scoping work ("chartering") is explicitly outside the book's scope (p. 34). The public map of the system on the team's wall — the "Mappa Mundi" — serves to keep orientation (p. 34).
 
-Ce n'est pas du BDUF, et les auteurs prennent la peine de le dire :
+It is not BDUF, and the authors take care to say so:
 
-> « We're making the smallest number of decisions we can to kick-start the TDD cycle, to allow us to start learning and improving from real feedback. » (p. 35)
+> "We're making the smallest number of decisions we can to kick-start the TDD cycle, to allow us to start learning and improving from real feedback." (p. 35)
 
-La distinction est utile : BDUF cherche à tout détailler avant de coder ; le squelette cherche le **minimum de décisions qui rend possible le premier retour d'expérience**.
+The distinction is useful: BDUF seeks to detail everything before coding; the skeleton seeks the **minimum number of decisions that makes the first feedback possible**.
 
-### Construire les sources de feedback
+### Building feedback sources
 
-Le squelette n'est pas une fin : c'est l'outillage qui rend l'apprentissage possible. L'idéal est une livraison régulière en production réelle, qui donne aux parties prenantes le retour sur la compréhension du domaine, et à l'équipe celui sur la qualité de l'implémentation (p. 35-36). L'automatisation de la construction et du déploiement mesure des qualités du système : facilité à couper une version, solidité du design, qualité du code (p. 36).
+The skeleton is not an end: it is the tooling that makes learning possible. The ideal is regular delivery to real production, giving stakeholders feedback on understanding of the domain, and the team feedback on implementation quality (p. 35-36). Automating build and deployment measures qualities of the system: ease of cutting a release, soundness of design, code quality (p. 36).
 
-### Exposer l'incertitude tôt
+### Exposing uncertainty early
 
-Le squelette prend « fréquemment » plus de temps que prévu, parce qu'il établit de l'infrastructure et force à poser des questions inconfortables (p. 36). L'observation de Fred Tingey citée par les auteurs : le développement incrémental **front-loads the stress**. Un projet à intégration tardive démarre calmement et finit mal ; un projet incrémental démarre agité et se stabilise (p. 36). D'où la figure 4.4 : l'incertitude visible d'un côté, cachée puis explosive de l'autre.
+The skeleton "often" takes longer than expected, because it establishes infrastructure and forces uncomfortable questions (p. 36). Fred Tingey's observation cited by the authors: incremental development **front-loads the stress**. A late-integration project starts calmly and ends badly; an incremental project starts agitated and stabilizes (p. 36). Hence figure 4.4: uncertainty visible on one side, hidden then explosive on the other.
 
-Bornage : « we limit ourselves to whiteboard-level decisions and reserve the right to change our mind when we have to » (p. 36).
+Bounding: "we limit ourselves to whiteboard-level decisions and reserve the right to change our mind when we have to" (p. 36).
 
-### Le code existant
+### Existing code
 
-Sur un système existant, pas de squelette possible : on automatise la construction et le déploiement, on ajoute des tests de bout en bout **sur les zones à modifier**, puis on refactore et on introduit des tests unitaires au fil des fonctionnalités ajoutées (p. 37). Le livre renvoie à Feathers pour le travail legacy, et le dit sans détour : commencer à remanier un système sans tests de régression est risqué.
+On an existing system, no skeleton is possible: automate build and deployment, add end-to-end tests **on the areas to be modified**, then refactor and introduce unit tests as features are added (p. 37). The book refers to Feathers for legacy work, and says it plainly: starting to rework a system without regression tests is risky.
 
-## Chapitre 5 — Tenir le cycle
+## Chapter 5 — Maintaining the Cycle
 
-### Chaque fonctionnalité commence par un test d'acceptation
+### Every feature starts with an acceptance test
 
-> « We start work on a new feature by writing failing acceptance tests that demonstrate that the system does not yet have the feature we're about to write and track our progress towards completion of the feature. » (p. 39)
+> "We start work on a new feature by writing failing acceptance tests that demonstrate that the system does not yet have the feature we're about to write and track our progress towards completion of the feature." (p. 39)
 
-La règle de rédaction est celle qui manque à la plupart des équipes :
+The writing rule is the one most teams lack:
 
-> « We write the acceptance test using only terminology from the application's domain, not from the underlying technologies (such as databases or web servers). » (p. 39)
+> "We write the acceptance test using only terminology from the application's domain, not from the underlying technologies (such as databases or web servers)." (p. 39)
 
-Deux bénéfices, tous deux architecturaux : le test clarifie ce que le système doit faire **sans lier l'équipe à ses hypothèses d'implémentation**, et il protège la suite des changements d'infrastructure. L'exemple donné : si un partenaire passe de FTP et fichiers binaires à des services web XML, les tests de la logique applicative ne doivent pas bouger (p. 39).
+Two benefits, both architectural: the test clarifies what the system must do **without tying the team to its implementation assumptions**, and it protects the suite from infrastructure changes. The example given: if a partner moves from FTP and binary files to XML web services, the application logic tests must not move (p. 39).
 
-Les auteurs ajoutent un effet qu'on sous-estime : écrire le test avant de coder force à clarifier l'objectif et **révèle les hypothèses implicites** ; il fait regarder le système du point de vue de l'utilisateur plutôt que de l'implémenteur (p. 39-40).
+The authors add an underestimated effect: writing the test before coding forces clarification of the objective and **reveals implicit assumptions**; it makes you look at the system from the user's point of view rather than the implementer's (p. 39-40).
 
-### Tests d'acceptation et tests unitaires ne jouent pas le même rôle
+### Acceptance tests and unit tests do not play the same role
 
-> « Unit tests […] exercise objects, or small clusters of objects, in isolation. They're important to help us design classes and give us confidence that they work, but they don't say anything about whether they work together with the rest of the system. Acceptance tests both test the integration of unit-tested objects and push the project forwards. » (p. 40)
+> "Unit tests […] exercise objects, or small clusters of objects, in isolation. They're important to help us design classes and give us confidence that they work, but they don't say anything about whether they work together with the rest of the system. Acceptance tests both test the integration of unit-tested objects and push the project forwards." (p. 40)
 
-C'est la formulation la plus nette de la double boucle dans le livre : **le test d'acceptation pousse le projet, le test unitaire fait le design**. Aucun des deux ne remplace l'autre.
+This is the book's clearest formulation of the double loop: **the acceptance test pushes the project, the unit test does the design**. Neither replaces the other.
 
-### Séparer la mesure du progrès de la détection de régression
+### Separating progress measurement from regression detection
 
-Trois suites, trois rôles (p. 40) :
+Three suites, three roles (p. 40):
 
-| Suite | Rôle | Attendu |
+| Suite | Role | Expected |
 |---|---|---|
-| Tests unitaires et d'intégration | soutenir l'équipe | rapides, toujours verts |
-| Tests d'acceptation des fonctionnalités terminées | attraper les régressions | toujours verts, plus lents |
-| Nouveaux tests d'acceptation | mesurer l'avancement | rouges jusqu'à la fin de la fonctionnalité |
+| Unit and integration tests | support the team | fast, always green |
+| Acceptance tests for finished features | catch regressions | always green, slower |
+| New acceptance tests | measure progress | red until the feature is finished |
 
-Le corollaire est une règle de maintenance : si une exigence change, il faut **sortir** le test d'acceptation concerné de la suite de régression, le remettre dans la suite « en cours », le réécrire, puis refaire passer le système (p. 40). Un test d'acceptation qu'on laisse rouge « en attendant » détruit la valeur du signal.
+The corollary is a maintenance rule: if a requirement changes, you must **remove** the relevant acceptance test from the regression suite, put it back in the "in progress" suite, rewrite it, then make the system pass again (p. 40). An acceptance test left red "for now" destroys the value of the signal.
 
-### Commencer par le cas de succès le plus simple
+### Starting with the simplest success case
 
-Contre une lecture littérale de « do the simplest thing that could possibly work » : les cas dégénérés et d'échec sont souvent plus faciles à écrire, mais n'apportent pas assez de retour sur la validité des idées, et travailler d'abord sur la gestion d'erreur est démoralisant (p. 41). Une fois le succès simple obtenu, on connaît mieux la structure réelle et on peut arbitrer entre les échecs repérés et les succès suivants.
+Against a literal reading of "do the simplest thing that could possibly work": degenerate and failure cases are often easier to write, but they do not give enough feedback on the validity of the ideas, and working on error handling first is demoralizing (p. 41). Once simple success is obtained, you know the real structure better and can choose between the identified failures and the next successes.
 
-Le geste de mémoire est le même que la Test List de Beck :
+The memory aid is the same as Beck's Test List:
 
-> « We find it useful to keep a notepad or index cards by the keyboard to jot down failure cases, refactorings, and other technical tasks that need to be addressed. […] The feature is finished only when we've crossed off everything on the list. » (p. 41)
+> "We find it useful to keep a notepad or index cards by the keyboard to jot down failure cases, refactorings, and other technical tasks that need to be addressed. […] The feature is finished only when we've crossed off everything on the list." (p. 41)
 
-### Écrire le test qu'on aimerait lire
+### Writing the test you want to read
 
-> « We want each test to be as clear as possible an expression of the behavior to be performed by the system or object. » (p. 42)
+> "We want each test to be as clear as possible an expression of the behavior to be performed by the system or object." (p. 42)
 
-La méthode : écrire le test en ignorant qu'il ne compile pas, « act as if the supporting code to let us run the test already exists » (p. 42). Puis construire l'infrastructure jusqu'à ce que le test échoue **de la façon attendue**, avec un message clair. Alors seulement, écrire le code de production.
+The method: write the test ignoring that it does not compile, "act as if the supporting code to let us run the test already exists" (p. 42). Then build the infrastructure until the test fails **the expected way**, with a clear message. Only then write the production code.
 
-### Regarder le test échouer
+### Watching the test fail
 
-> « We always watch the test fail before writing the code to make it pass, and check the diagnostic message. » (p. 42)
+> "We always watch the test fail before writing the code to make it pass, and check the diagnostic message." (p. 42)
 
-Deux raisons : vérifier les hypothèses sur le code, et traiter le message d'échec comme une partie du design. Un test qui échoue pour une mauvaise raison est un test qui n'apprend rien. Le livre fait de l'amélioration des diagnostics une activité *dans* le cycle, pas après (p. 42-43).
+Two reasons: check assumptions about the code, and treat the failure message as part of the design. A test that fails for the wrong reason is a test that teaches nothing. The book makes improving diagnostics an activity *inside* the cycle, not after it (p. 42-43).
 
-### Développer des entrées vers les sorties
+### Developing from inputs toward outputs
 
-C'est la règle de parcours qui distingue GOOS d'un TDD par le modèle :
+This is the traversal rule that distinguishes GOOS from model-first TDD:
 
-> « We start developing a feature by considering the events coming into the system that will trigger the new behavior. » (p. 43)
+> "We start developing a feature by considering the events coming into the system that will trigger the new behavior." (p. 43)
 
-On part des objets qui reçoivent les événements externes, on traverse les couches intermédiaires, on atteint le modèle de domaine, puis on ressort par les objets qui produisent une réponse visible. L'avertissement vise explicitement l'approche inverse :
+You start from the objects that receive external events, traverse the intermediate layers, reach the domain model, then come out through the objects that produce a visible response. The warning explicitly targets the opposite approach:
 
-> « It's tempting to start by unit-testing new domain model objects and then trying to hook them into the rest of the application. […] we're more likely to get bitten by integration problems later. » (p. 43)
+> "It's tempting to start by unit-testing new domain model objects and then trying to hook them into the rest of the application. […] we're more likely to get bitten by integration problems later." (p. 43)
 
-L'argument est un argument de feedback : en commençant par le domaine, on construit des fonctionnalités inutiles ou fausses parce qu'on ne reçoit pas le bon retour au bon moment.
+The argument is a feedback argument: starting with the domain builds useless or wrong features because the right feedback does not arrive at the right time.
 
-### Tester le comportement, pas les méthodes
+### Testing behavior, not methods
 
-> « A test called testBidAccepted() tells us what it does, but not what it's for. » (p. 43)
+> "A test called testBidAccepted() tells us what it does, but not what it's for." (p. 43)
 
-Le livre raconte l'anecdote d'un jeu de stratégie de Formule 1 écrit test-first, devenu le contenu le plus populaire d'un site, puis impossible à faire évoluer : les tests couvraient chaque méthode de chaque objet, mais aucun ne disait ce que l'objet **était censé faire** (p. 44). La couverture élevée n'est pas un critère de maintenabilité.
+The book tells the anecdote of a Formula 1 strategy game written test-first, which became the most popular content on a site, then impossible to evolve: the tests covered every method of every object, but none said what the object **was supposed to do** (p. 44). High coverage is not a maintainability criterion.
 
-### Écouter les tests
+### Listening to the tests
 
-> « When we find a feature that's difficult to test, we don't just ask ourselves how to test it, but also why is it difficult to test. » (p. 44)
+> "When we find a feature that's difficult to test, we don't just ask ourselves how to test it, but also why is it difficult to test." (p. 44)
 
-Réponse des auteurs : dans la majorité des cas, le design doit être amélioré. La structure qui rend le test difficile rendra le changement difficile plus tard. Le geste prescrit est de refactorer **avant** de continuer, pendant que le problème est frais (p. 44-45). C'est la version GOOS de la règle « le test révèle la frontière » : ici, c'est le test qui révèle le design, et le refactor fait partie du cycle, pas d'une phase ultérieure.
+The authors' answer: in most cases, the design must be improved. The structure that makes the test difficult will make change difficult later. The prescribed move is to refactor **before** continuing, while the problem is fresh (p. 44-45). It is the GOOS version of the rule "the test reveals the boundary": here, it is the test that reveals the design, and refactoring is part of the cycle, not a later phase.
 
-### Régler le cycle
+### Tuning the cycle
 
-Pas de réponse unique à la question « combien de tests unitaires, combien d'intégration » : cela dépend du contexte de l'équipe et de l'environnement (p. 45). Deux erreurs symétriques : trop gros grain, l'explosion combinatoire des chemins bloque le développement ; trop fin grain, on rate les problèmes d'objets qui ne travaillent pas ensemble. Le critère de réussite n'est pas la couverture :
+No single answer to "how many unit tests, how much integration": it depends on the team's context and environment (p. 45). Two symmetrical errors: too coarse-grained, the combinatorial explosion of paths blocks development; too fine-grained, you miss problems of objects that do not work together. The success criterion is not coverage:
 
-> « The best we can get from the testing part of TDD (which is a lot) is the confidence that we can change the code without breaking it: Fear kills progress. » (p. 45)
+> "The best we can get from the testing part of TDD (which is a lot) is the confidence that we can change the code without breaking it: Fear kills progress." (p. 45)
 
-## Articulation avec le kit
+## Articulation with the kit
 
-- Ces chapitres sont la réponse à « d'où viennent les scénarios » : ils ne viennent pas d'une US mieux écrite, ils viennent d'un **test d'acceptation en vocabulaire de domaine**, un par fonctionnalité, écrit avant le code (p. 39).
-- La règle « un test d'acceptation par fonctionnalité » ne dit pas comment découper une US trop grosse. GOOS présuppose la fonctionnalité déjà bornée ; le découpage reste hors de son périmètre, comme le cadrage (p. 34).
-- L'ordre « entrées → sorties » (p. 43) contredit l'usage courant de commencer par le modèle. Pour un agent, c'est une règle de parcours : le premier test est un test de bout en bout, le premier objet est à la frontière.
-- Le WALKING SKELETON (p. 32) est un critère de fin pour un incrément d'infrastructure : il n'est terminé que lorsqu'il est construit, déployé et testé automatiquement.
+- These chapters answer "where do scenarios come from": they do not come from a better-written user story, they come from an **acceptance test in domain vocabulary**, one per feature, written before the code (p. 39).
+- The rule "one acceptance test per feature" does not say how to split an oversized user story. GOOS presupposes the feature already bounded; splitting remains outside its scope, as does scoping (p. 34).
+- The "inputs → outputs" order (p. 43) contradicts the common habit of starting with the model. For an agent, it is a traversal rule: the first test is an end-to-end test, the first object is at the boundary.
+- The WALKING SKELETON (p. 32) is a done criterion for an infrastructure increment: it is finished only when it is built, deployed, and automatically tested.
 
-## Ce que le livre affirme sans le prouver
+## What the book asserts without proving
 
-- Que le squelette « paie » toujours : l'argument est une collection d'anecdotes (projets annulés, systèmes jetés) et une règle empirique de tableau blanc, sans mesure ni contre-exemple documenté.
-- Que l'incertitude est toujours *front-loadée* : l'observation de Tingey est présentée comme une règle générale, sans données sur les projets où ce n'est pas vrai.
-- Que les tests d'acceptation en vocabulaire de domaine restent stables quand l'infrastructure change : c'est un principe d'architecture, pas un résultat mesuré.
-- Que commencer par les entrées évite les problèmes d'intégration : l'affirmation est catégorique (« more likely to get bitten »), mais aucun cas où l'ordre inverse aurait mieux valu n'est examiné.
+- That the skeleton always "pays off": the argument is a collection of anecdotes (canceled projects, discarded systems) and a whiteboard rule of thumb, with no measurement or documented counterexample.
+- That uncertainty is always *front-loaded*: Tingey's observation is presented as a general rule, with no data on projects where it is not true.
+- That acceptance tests in domain vocabulary remain stable when infrastructure changes: it is an architectural principle, not a measured result.
+- That starting from inputs avoids integration problems: the claim is categorical ("more likely to get bitten"), but no case where the reverse order would have been better is examined.
 
-## Ce qu'un agent peut conclure, et ce qu'il ne peut pas
+## What an agent can conclude, and what it cannot
 
-Il peut conclure : qu'un incrément doit commencer par un test d'acceptation rouge en vocabulaire métier ; qu'un squelette est terminé quand il est construit, déployé et testé automatiquement ; qu'un test unitaire ne remplace jamais un test d'acceptation, et réciproquement ; qu'un test difficile à écrire est un signal de design.
+It can conclude: that an increment must start with a failing acceptance test in business vocabulary; that a skeleton is finished when it is built, deployed, and automatically tested; that a unit test never replaces an acceptance test, and vice versa; that a test hard to write is a design signal.
 
-Il ne peut pas conclure : qu'un découpage d'US est correct (le livre ne traite pas la découpe) ; qu'un test d'acceptation couvre réellement le besoin (il couvre ce qui y est écrit) ; qu'une architecture est bonne parce que les tests passent ; ni qu'il faut construire un squelette sur un projet legacy (le livre décrit un autre chemin, sans garantie de coût).
+It cannot conclude: that a user-story split is correct (the book does not address splitting); that an acceptance test really covers the need (it covers what is written in it); that an architecture is good because tests pass; nor that a skeleton must be built on a legacy project (the book describes another path, with no cost guarantee).

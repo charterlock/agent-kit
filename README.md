@@ -124,9 +124,9 @@ agent-kit/
 Each book produces two artifacts; the kit adds cross-cutting role agents and commands to them. **Everything is written without reference to a host**:
 
 1. **reference documentation** (`docs/agent-kit/<book>/`): the book content, chapter by chapter, with quotes and pages;
-2. **one or more skills** (`skills/<nom>/SKILL.md`): the operational version, with hard rules, decision trees and checklists;
-3. **role agents** (`agents/<nom>.md`): cross-cutting across books, they load the skills and apply a response format;
-4. **commands** (`commands/<nom>.md`): named prompts, with no role or authority — for the steps that produce *hypotheses* and not decisions.
+2. **one or more skills** (`skills/<name>/SKILL.md`): the operational version, with hard rules, decision trees and checklists;
+3. **role agents** (`agents/<name>.md`): cross-cutting across books, they load the skills and apply a response format;
+4. **commands** (`commands/<name>.md`): named prompts, with no role or authority — for the steps that produce *hypotheses* and not decisions.
 
 None of these paths belongs to a tool. `targets/<host>.json` says where each artifact lands, which frontmatter fields the host reads, and how a kit capability (`access: read-only`, `isolation: child`) translates for it.
 
@@ -136,8 +136,8 @@ The repository is the **source**; `dist/` is the **delivery**. A target is a JSO
 
 | Target | Skills | Agents | Commands | Read-only |
 |---|---|---|---|---|
-| `opencode-v1` | `.opencode/skill/<nom>/SKILL.md` | `.opencode/agent/<nom>.md` | `.opencode/command/<nom>.md` | `permission: {edit, bash, webfetch: deny}` |
-| `opencode-v2` | `.opencode/skills/<nom>/SKILL.md` | `.opencode/agents/<nom>.md` | `.opencode/commands/<nom>.md` | `permissions: [{action, resource, effect}]` |
+| `opencode-v1` | `.opencode/skill/<name>/SKILL.md` | `.opencode/agent/<name>.md` | `.opencode/command/<name>.md` | `permission: {edit, bash, webfetch: deny}` |
+| `opencode-v2` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/<name>.md` | `.opencode/commands/<name>.md` | `permissions: [{action, resource, effect}]` |
 
 OpenCode V2 still discovers V1 folders: the `opencode-v1` delivery is a **compatibility**, not a relic. For a fresh install, use `opencode-v2`.
 
@@ -189,8 +189,8 @@ The kit installs under `docs/agent-kit/`, never at the root of the project's `do
 | Have a method applied | the skill that owns the question — see "Which skill to load?" |
 | Link a scenario to an executable test | `docs/agent-kit/scenarios-executables.md` — named test by default, `.feature` + step definition as an option |
 | Prove a boundary in a diff | `docs/agent-kit/boundaries.md` — layer and port declaration, four evidences, baseline and `design-gate` gate |
-| Entrust a full role | `agents/<nom>.md` (source), shipped in `.opencode/agent/` or `.opencode/agents/`: `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
-| Run a named step | `commands/<nom>.md` (source), shipped in `.opencode/command/` or `.opencode/commands/`: `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/setup`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
+| Entrust a full role | `agents/<name>.md` (source), shipped in `.opencode/agent/` or `.opencode/agents/`: `domain-modeler`, `tdd-pair`, `tdd-worker`, `code-reviewer`, `loop-engineer` |
+| Run a named step | `commands/<name>.md` (source), shipped in `.opencode/command/` or `.opencode/commands/`: `/backlog`, `/discover`, `/graph`, `/impact-map`, `/refine-us`, `/route`, `/setup`, `/start`, `/survey`, `/sync-docs`, `/verify-us` |
 
 In OpenCode, a skill is triggered by its `description`; a primary agent is selected by its name (`Tab`), a subagent is invoked as `@nom`; a command is launched as `/nom`. V1 reads `agent/` and `command/`, V2 prefers `agents/` and `commands/` but still discovers both. When two skills seem to fit, start with [`docs/agent-kit/skills-map.md`](docs/agent-kit/skills-map.md): it says which one owns the decision and whom to delegate to.
 
@@ -234,8 +234,8 @@ The kit is measured at three levels: **routing** (is the right skill chosen?), *
 The principle: one task = one prompt + a **binary rubric per rule**, each item traceable to a skill rule. A judge (model or human) answers `oui`/`non` per item; `score.py` totals, without ever inventing the judge's verdict.
 
 ```bash
-python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md   # judge prompt
-python3 evals/score.py --task evals/tasks/tdd-01.json --completion sortie.md --judge verdicts.json
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion output.md   # judge prompt
+python3 evals/score.py --task evals/tasks/tdd-01.json --completion output.md --judge verdicts.json
 python3 evals/score.py --compare baseline/ avec-skill/ --judge-baseline v-b.json --judge-skill v-s.json   # A/B
 ```
 

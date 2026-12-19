@@ -166,4 +166,4 @@ If the request does not call for an impact map: say so in one sentence and point
 
 ## Full reference
 
-`docs/agent-kit/impact-mapping/` — full book (133 printed pages), printed page = PDF page − 7. Start with `00-index.md` for the file map; the sequence is in `05-construire-la-carte.md`, the named mistakes in `06-erreurs-typiques.md`.
+`docs/agent-kit/impact-mapping/` — full book (133 printed pages), printed page = PDF page − 7. Start with `00-index.md` for the file map; the sequence is in `05-building-the-map.md`, the named mistakes in `06-typical-mistakes.md`.

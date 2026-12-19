@@ -1,69 +1,69 @@
-# DDD — carte de lecture
+# DDD — reading map
 
-Référence de travail pour les agents qui modélisent et codent un domaine métier.
+Working reference for agents that model and code a business domain.
 
-**Source** : Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*, manuscrit final du 15 avril 2003 (359 pages). Les numéros de page cités (`p. 142`) renvoient à **ce** PDF. Dans l'édition Addison-Wesley reliée, la pagination diffère : se fier aux titres de chapitre, pas aux numéros.
+**Source**: Eric Evans, *Domain-Driven Design: Tackling Complexity in the Heart of Software*, final manuscript of April 15, 2003 (359 pages). The page numbers cited (`p. 142`) refer to **that** PDF. In the bound Addison-Wesley edition, pagination differs: rely on chapter titles, not numbers.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Contenu | Pages du livre |
+| File | Content | Book pages |
 |---|---|---|
-| `01-language-and-model.md` | Domaine, modèle, knowledge crunching, UBIQUITOUS LANGUAGE, MODEL-DRIVEN DESIGN | 12-48 |
-| `02-building-blocks.md` | Couches, associations, ENTITY, VALUE OBJECT, SERVICE, MODULES, AGGREGATE, FACTORY, REPOSITORY | 49-114 |
-| `03-deep-modeling.md` | Refactoring vers l'insight, percées, concepts implicites, contraintes, processus, SPECIFICATION | 133-169 |
-| `04-supple-design.md` | Design souple, design déclaratif, patterns d'analyse et de conception | 170-232 |
-| `05-strategic-design.md` | BOUNDED CONTEXT, CONTEXT MAP, relations entre contextes, distillation, structure à grande échelle | 233-348 |
-| `06-glossary.md` | Dictionnaire des termes du livre | 353-355 |
-| `07-pattern-catalog.md` | Table unique de tous les patterns : page, question, quand l'utiliser, quand s'abstenir | — |
+| `01-language-and-model.md` | Domain, model, knowledge crunching, UBIQUITOUS LANGUAGE, MODEL-DRIVEN DESIGN | 12-48 |
+| `02-building-blocks.md` | Layers, associations, ENTITY, VALUE OBJECT, SERVICE, MODULES, AGGREGATE, FACTORY, REPOSITORY | 49-114 |
+| `03-deep-modeling.md` | Refactoring toward insight, breakthroughs, implicit concepts, constraints, processes, SPECIFICATION | 133-169 |
+| `04-supple-design.md` | Supple design, declarative design, analysis and design patterns | 170-232 |
+| `05-strategic-design.md` | BOUNDED CONTEXT, CONTEXT MAP, relationships between contexts, distillation, large-scale structure | 233-348 |
+| `06-glossary.md` | Dictionary of the book's terms | 353-355 |
+| `07-pattern-catalog.md` | Single table of all patterns: page, question, when to use, when to refrain | — |
 
-## Les quatre parties du livre, et ce qu'elles servent à faire
+## The four parts of the book, and what they are for
 
-| Partie | Titre | Question à laquelle elle répond | Pages |
+| Part | Title | Question it answers | Pages |
 |---|---|---|---|
-| I | Putting the Domain Model to Work | Pourquoi le modèle doit vivre dans le code, et comment l'équipe en parle | 12-48 |
-| II | Building Blocks of a Model-Driven Design | Comment exprimer un modèle au niveau des éléments : objets, agrégats, cycles de vie | 49-114 |
-| III | Refactoring Toward Deeper Insight | Comment trouver un modèle *meilleur* : implicite → explicite, design souple | 133-232 |
-| IV | Strategic Design | Comment découper et coordonner quand un modèle ne suffit plus | 233-348 |
-| V | Conclusions | Ce qui survit à un projet, et ce que le DDD ne promet pas | 349-359 |
+| I | Putting the Domain Model to Work | Why the model must live in the code, and how the team talks about it | 12-48 |
+| II | Building Blocks of a Model-Driven Design | How to express a model at the level of elements: objects, aggregates, life cycles | 49-114 |
+| III | Refactoring Toward Deeper Insight | How to find a *better* model: implicit → explicit, supple design | 133-232 |
+| IV | Strategic Design | How to partition and coordinate when one model is no longer enough | 233-348 |
+| V | Conclusions | What survives a project, and what DDD does not promise | 349-359 |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Chapitre | Fichier |
+| Concrete question | Chapter | File |
 |---|---|---|
-| « Ce concept est-il une ENTITY ou un VALUE OBJECT ? » | 5 | `02-building-blocks.md` |
-| « Où couper mon agrégat ? Qui a le droit de référencer quoi ? » | 6 | `02-building-blocks.md` |
-| « Puis-je sauvegarder cet objet sans revalider le total ? » | 6 | `02-building-blocks.md` |
-| « Une règle métier qui ne rentre dans aucun objet » | 9 | `03-deep-modeling.md` |
-| « Ce service doit-il exister ? » | 5 | `02-building-blocks.md` |
-| « Le nom de cette méthode dit-il ce qu'elle fait ? » | 10 | `04-supple-design.md` |
-| « Pourquoi ce code est-il pénible à modifier ? » | 10 | `04-supple-design.md` |
-| « Faut-il un deuxième modèle/service pour cette partie ? » | 14 | `05-strategic-design.md` |
-| « Comment intégrer ce legacy sans qu'il contamine le modèle ? » | 14 | `05-strategic-design.md` |
-| « Qu'est-ce qui est vraiment le cœur de mon produit ? » | 15 | `05-strategic-design.md` |
-| « Mon architecture globale est-elle trop rigide ? » | 16 | `05-strategic-design.md` |
-| « Par où commencer ? » | 17 | `05-strategic-design.md` |
+| "Is this concept an ENTITY or a VALUE OBJECT?" | 5 | `02-building-blocks.md` |
+| "Where do I split my aggregate? Who is allowed to reference what?" | 6 | `02-building-blocks.md` |
+| "Can I save this object without revalidating the total?" | 6 | `02-building-blocks.md` |
+| "A business rule that fits in no object" | 9 | `03-deep-modeling.md` |
+| "Should this service exist?" | 5 | `02-building-blocks.md` |
+| "Does this method name say what it does?" | 10 | `04-supple-design.md` |
+| "Why is this code painful to change?" | 10 | `04-supple-design.md` |
+| "Do we need a second model/service for this part?" | 14 | `05-strategic-design.md` |
+| "How do I integrate this legacy without letting it contaminate the model?" | 14 | `05-strategic-design.md` |
+| "What is really the core of my product?" | 15 | `05-strategic-design.md` |
+| "Is my overall architecture too rigid?" | 16 | `05-strategic-design.md` |
+| "Where do I start?" | 17 | `05-strategic-design.md` |
 
-## Trois parcours de lecture
+## Three reading paths
 
-**Agent qui écrit du code de domaine** — `01` (langage et modèle), `02` (building blocks), `04` (design souple). Le reste à la demande.
+**Agent writing domain code** — `01` (language and model), `02` (building blocks), `04` (supple design). The rest on demand.
 
-**Agent qui conçoit une découpe de système ou intègre un legacy** — `01`, `05`, puis `03` pour les concepts implicites.
+**Agent designing a system split or integrating a legacy** — `01`, `05`, then `03` for implicit concepts.
 
-**Agent qui relit du code** — `07` (catalogue) comme index, puis le fichier correspondant au pattern suspecté ; `02` pour les invariants d'agrégat, `04` pour les odeurs de design.
+**Agent reviewing code** — `07` (catalog) as an index, then the file matching the suspected pattern; `02` for aggregate invariants, `04` for design smells.
 
-## Les cinq idées que le livre répète
+## The five ideas the book repeats
 
-1. **Le modèle doit être dans le code**, pas dans un document à côté (MODEL-DRIVEN DESIGN, p. 38).
-2. **Le langage de l'équipe est le modèle** : un terme absent du code est un signal d'alarme (UBIQUITOUS LANGUAGE, p. 25 ; p. 145).
-3. **La connaissance se broie** : beaucoup d'essais, des concepts abandonnés, des modèles retournés (p. 19-23).
-4. **Les frontières sont un choix de conception**, pas une donnée du réel : ni pour l'agrégat (p. 90), ni pour le contexte (p. 238).
-5. **Le DDD coûte cher et se mérite** : sur-ingénierie, couches inutiles et frameworks déclaratifs sont des échecs aussi fréquents que l'absence de modèle (p. 170, 192).
+1. **The model must be in the code**, not in a document beside it (MODEL-DRIVEN DESIGN, p. 38).
+2. **The team's language is the model**: a term missing from the code is an alarm signal (UBIQUITOUS LANGUAGE, p. 25; p. 145).
+3. **Knowledge is crunched**: many attempts, abandoned concepts, overturned models (p. 19-23).
+4. **Boundaries are a design choice**, not a given of reality: neither for the aggregate (p. 90) nor for the context (p. 238).
+5. **DDD is expensive and must be earned**: overengineering, useless layers, and declarative frameworks are failures as frequent as the absence of a model (p. 170, 192).
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucune méthode pas à pas.** Evans refuse explicitement le « livre de recettes » (p. 133) : la modélisation est « aussi intrinsèquement non structurée que n'importe quelle exploration ».
-- **Aucun catalogue exhaustif de refactorings de modèle** : il juge qu'un catalogue complet n'est pas près d'exister (p. 133).
-- **Aucune garantie de résultat** : les percées « ne sont pas une technique, c'est un événement » (p. 136).
-- **Aucune prescription d'outil.** UML, DSL, frameworks déclaratifs : le livre en donne les usages et les dangers, jamais un choix par défaut.
+- **No step-by-step method.** Evans explicitly rejects the "cookbook" (p. 133): modeling is "as inherently unstructured as any exploration".
+- **No exhaustive catalog of model refactorings**: he judges that a complete catalog is nowhere near existing (p. 133).
+- **No guarantee of results**: breakthroughs "are not a technique; they are an event" (p. 136).
+- **No tool prescription.** UML, DSLs, declarative frameworks: the book gives their uses and dangers, never a default choice.
 
-Un agent qui applique ce livre doit donc produire des **jugements argumentés et traçables**, pas des procédures.
+An agent applying this book must therefore produce **argued and traceable judgments**, not procedures.

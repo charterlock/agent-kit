@@ -1,57 +1,57 @@
-# Routage — le bon skill est-il choisi ?
+# Routing — is the right skill chosen?
 
-`evals/` mesure trois choses différentes. Ce dossier couvre la **première** :
+`evals/` measures three different things. This folder covers the **first**:
 
-| Niveau | Question | Où |
+| Level | Question | Where |
 |---|---|---|
-| **Routage** | le modèle choisit-il la bonne entrée du kit ? | ce dossier |
-| **Adhérence** | une fois le skill chargé, tient-il ses règles dures ? | `evals/tasks/` |
-| **Effet** | la sortie est-elle meilleure qu'en baseline ? | `evals/tasks/` + `runs/` |
+| **Routing** | does the model choose the right kit entry? | this folder |
+| **Adherence** | once the skill is loaded, does it uphold its hard rules? | `evals/tasks/` |
+| **Effect** | is the output better than the baseline? | `evals/tasks/` + `runs/` |
 
-Un skill excellent mais jamais chargé ne vaut rien. Le routage est le test le moins cher et le plus diagnostique : il porte la promesse centrale du kit — « l'agent trouve la bonne méthode au bon moment ».
+An excellent skill that is never loaded is worth nothing. Routing is the cheapest and most diagnostic test: it carries the kit's central promise — "the agent finds the right method at the right time".
 
-## Le protocole
+## Protocol
 
-Pour chaque cas, le modèle reçoit :
+For each case, the model receives:
 
-1. le **catalogue réel** — nom et `description` de chaque skill, agent et commande, tels que l'hôte les lit ;
-2. une **question** en anglais, sans la réponse attendue.
+1. the **real catalog** — name and `description` of each skill, agent and command, as the host reads them;
+2. a **question** in English, without the expected answer.
 
-Il rend une seule entrée :
+It returns a single entry:
 
 ```json
-{ "choice": "<nom>", "kind": "skill|agent|command|none", "why": "<une phrase>" }
+{ "choice": "<name>", "kind": "skill|agent|command|none", "why": "<one sentence>" }
 ```
 
-Le modèle testé ne voit ni `expected`, ni `accept`, ni `why` du cas. Le jeu de cas n'est pas dans le prompt.
+The model under test sees neither the case's `expected`, nor its `accept`, nor its `why`. The case set is not in the prompt.
 
-## Pas de catalogue machine-readable
+## No machine-readable catalog
 
-Le catalogue n'est pas un fichier livré : `score_routing.py` le **dérive** des sources réelles (`skills/*/SKILL.md`, `agents/*.md`, `commands/*.md`) à chaque exécution, par `load_catalog()`. Un `catalog.json` versionné serait une seconde source de vérité : il faudrait le régénérer à chaque ajout, et rien ne prouverait qu'il décrit encore ce que l'hôte lit. `--check` valide les cas contre ce que le dépôt contient maintenant, ce qui est précisément la propriété qu'on veut garder.
+The catalog is not a shipped file: `score_routing.py` **derives** it from the real sources (`skills/*/SKILL.md`, `agents/*.md`, `commands/*.md`) on each run, via `load_catalog()`. A versioned `catalog.json` would be a second source of truth: it would have to be regenerated on every addition, and nothing would prove it still describes what the host reads. `--check` validates the cases against what the repository contains now, which is precisely the property we want to keep.
 
-## Lancer
+## Running
 
 ```bash
-# 1. Valider le jeu de cas contre le catalogue réel
+# 1. Validate the case set against the real catalog
 python3 evals/routing/score_routing.py --check
 
-# 2. Produire les réponses — un prompt unique pour les 54 cas
+# 2. Produce the answers — a single prompt for the 54 cases
 python3 evals/routing/score_routing.py --batch > prompt.txt
-#    … faire répondre le modèle, écrire answers.json
+#    … have the model answer, write answers.json
 
-#    ou un prompt par cas, pour isoler les erreurs de routage
+#    or one prompt per case, to isolate routing errors
 python3 evals/routing/score_routing.py --prompts --case route-01
 
-# 3. Scorer
+# 3. Score
 python3 evals/routing/score_routing.py --answers answers.json
-python3 evals/routing/score_routing.py --answers answers/   # un <id>.json par cas
+python3 evals/routing/score_routing.py --answers answers/   # one <id>.json per case
 ```
 
-`score_routing.py` ne produit jamais la réponse : sans `--answers`, il imprime un prompt ou valide les cas. Le verdict vient du modèle testé, pas du harness.
+`score_routing.py` never produces the answer: without `--answers`, it prints a prompt or validates the cases. The verdict comes from the model under test, not from the harness.
 
-## Format des réponses
+## Answer format
 
-Un fichier plat, une clé par cas :
+A flat file, one key per case:
 
 ```json
 {
@@ -60,21 +60,21 @@ Un fichier plat, une clé par cas :
 }
 ```
 
-Une chaîne (`"build-trap"`) est acceptée ; seul `choice` entre dans le score, `kind` et `why` servent au diagnostic. Un dossier `answers/` contenant `route-01.json` … `route-45.json` fonctionne aussi.
+A string (`"build-trap"`) is accepted; only `choice` counts toward the score, `kind` and `why` are for diagnosis. An `answers/` folder containing `route-01.json` … `route-45.json` also works.
 
-## Ce que le score dit
+## What the score says
 
-- **Top-1** : la réponse est l'entrée attendue, ou une alternative déclarée dans `accept`.
-- **Exact** : la réponse est exactement l'entrée attendue, sans alternative.
-- **Par kind** : skills, agents, commandes et cas `none` sont comptés séparément — un modèle qui répond toujours un skill peut scorer haut sur les skills et bas sur les commandes.
-- **Manqués** : la liste `attendu → obtenu`, cas par cas. Un total seul masque le motif.
-- **Entrées sans cas** : le catalogue couvert, pour éviter de mesurer 32 skills avec 8 cas.
+- **Top-1**: the answer is the expected entry, or an alternative declared in `accept`.
+- **Exact**: the answer is exactly the expected entry, without an alternative.
+- **By kind**: skills, agents, commands and `none` cases are counted separately — a model that always answers a skill may score high on skills and low on commands.
+- **Misses**: the `expected → got` list, case by case. A total alone hides the pattern.
+- **Entries without a case**: catalog coverage, to avoid measuring 32 skills with 8 cases.
 
-## Les cas
+## The cases
 
-`cases.json` contient **54 cas** : un par entrée du catalogue (32 skills, 5 agents, 11 commandes), **5 cas `none`** et **1 cas de parcours** (`route-54`, le bug) — des questions qu'aucune entrée ne possède. Les cas `none` mesurent la sur-activation : un catalogue qui répond toujours quelque chose n'est pas un routeur.
+`cases.json` contains **54 cases**: one per catalog entry (32 skills, 5 agents, 11 commands), **5 `none` cases** and **1 journey case** (`route-54`, the bug) — questions that no entry owns. The `none` cases measure over-activation: a catalog that always answers something is not a router.
 
-Chaque cas porte :
+Each case carries:
 
 ```json
 {
@@ -87,38 +87,38 @@ Chaque cas porte :
 }
 ```
 
-`accept` n'est pas une indulgence : il déclare une **alternative que le kit lui-même nomme** (« ddd-tactical puis ddd-implementing », « user-stories puis story-slicing »). Une alternative inventée fausse la mesure.
+`accept` is not leniency: it declares an **alternative the kit itself names** ("ddd-tactical then ddd-implementing", "user-stories then story-slicing"). An invented alternative corrupts the measurement.
 
-## Ajouter ou durcir un cas
+## Adding or hardening a case
 
-1. Écrire la question en anglais, sans le nom de l'entrée attendue ni son vocabulaire exact.
-2. Choisir **une** entrée propriétaire ; mettre les alternatives réellement défendables dans `accept`.
-3. Justifier `why` en une phrase : si la justification demande deux phrases, le cas est ambigu.
-4. Lancer `--check` : le nom attendu doit exister dans le catalogue.
-5. Ne pas ajouter un cas pour faire monter le score. Un cas dont la baseline réussit déjà ne discrimine rien : le durcir ou le retirer.
-6. **Mesurer la fuite lexicale avant de lancer.** Compter les mots de quatre lettres ou plus communs entre la question et la `description` de l'entrée attendue. Au-delà de six, la question dicte la réponse : la réécrire.
+1. Write the question in English, without the name of the expected entry or its exact vocabulary.
+2. Choose **one** owning entry; put genuinely defensible alternatives in `accept`.
+3. Justify `why` in one sentence: if the justification needs two sentences, the case is ambiguous.
+4. Run `--check`: the expected name must exist in the catalog.
+5. Do not add a case just to raise the score. A case the baseline already passes discriminates nothing: harden it or remove it.
+6. **Measure lexical leakage before running.** Count the four-letter-or-longer words shared between the question and the `description` of the expected entry. Beyond six, the question dictates the answer: rewrite it.
 
-## Les runs
+## Runs
 
-| Run | Jeu de cas | Résultat | Lecture |
+| Run | Case set | Result | Reading |
 |---|---|---|---|
-| [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions recopiant les descriptions (45 cas) | **45/45** | saturé, ne prouve rien |
-| [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations sans le vocabulaire de la méthode (45 cas) | **45/45** | routage réel ; contrôle négatif concluant |
-| [`2026-11-05-v3-48`](runs/2026-11-05-v3-48/README.md) | v2 durci + les 3 entrées d'orchestration (48 cas) | **48/48** | jeu complet ; contrôle négatif sur les 3 entrées neuves |
-| [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` seul, l'entrée `/discover` | **1/1** | l'entrée neuve est routable ; les 49 cas d'alors n'ont pas été reposés ensemble |
-| [`2026-11-06-route-50`](runs/2026-11-06-route-50/README.md) | `route-50` seul, l'entrée `/start` | **1/1** | routable face à `/discover`, `/refine-us` et `/survey` ; mesuré sur la variante gratuite du modèle, pas sur `opencode-go` |
-| [`2026-11-07-haiku-52-v1`](runs/2026-11-07-haiku-52-v1/README.md) | les 52 cas, `anthropic/claude-haiku-5-5` en sous-agent | **47/52** | premier run complet du jeu actuel ; 5 échecs, tous des chevauchements entre entrées voisines |
-| [`2026-11-07-haiku-52-v2`](runs/2026-11-07-haiku-52-v2/README.md) | les 52 cas, mêmes conditions, six descriptions corrigées | **51/52** | pas d'indépendance : corrigé en lisant ces cas ; `route-47` reste ambigu entre `loop-engineer` et `/graph` |
-| [`2026-11-07-haiku-53`](runs/2026-11-07-haiku-53/README.md) | les 53 cas, `anthropic/claude-haiku-5-5`, un sous-agent par cas | **53/53** (52/53 exact) | `/setup` ne fait perdre aucun cas à ses voisines ; pas indépendant (descriptions corrigées en lisant ces cas) ; `route-37` bascule sur l'alternative `user-stories`, cause indéterminée |
-| [`2026-11-07-route-54`](runs/2026-11-07-route-54/README.md) | `route-54` seul, le parcours « bug » de `/start`, 3 tirages | **3/3** | routé vers `tdd-pair` grâce à « fixing a red bar » dans sa description ; ne mesure pas la ligne ajoutée à `/start` |
-| [`2026-11-07-route-50-53`](runs/2026-11-07-route-50-53/README.md) | `route-50` et `route-53`, `anthropic/claude-haiku-5-5` en sous-agent | **2/2** | `/start` garde son cas malgré la description modifiée ; `/setup` est routable, mais `route-53` reprend le vocabulaire de sa description ; voisines et 51 autres cas non rejoués |
+| [`2026-11-05-v1-saturated`](runs/2026-11-05-v1-saturated/README.md) | v1, questions copying the descriptions (45 cases) | **45/45** | saturated, proves nothing |
+| [`2026-11-05-v2-hardened`](runs/2026-11-05-v2-hardened/README.md) | v2, situations without the method's vocabulary (45 cases) | **45/45** | real routing; conclusive negative control |
+| [`2026-11-05-v3-48`](runs/2026-11-05-v3-48/README.md) | hardened v2 + the 3 orchestration entries (48 cases) | **48/48** | full set; negative control on the 3 new entries |
+| [`2026-11-06-route-49`](runs/2026-11-06-route-49/README.md) | `route-49` alone, the `/discover` entry | **1/1** | the new entry is routable; the 49 cases of the time were not rerun together |
+| [`2026-11-06-route-50`](runs/2026-11-06-route-50/README.md) | `route-50` alone, the `/start` entry | **1/1** | routable against `/discover`, `/refine-us` and `/survey`; measured on the model's free variant, not on `opencode-go` |
+| [`2026-11-07-haiku-52-v1`](runs/2026-11-07-haiku-52-v1/README.md) | the 52 cases, `anthropic/claude-haiku-5-5` as a sub-agent | **47/52** | first full run of the current set; 5 failures, all overlaps between neighboring entries |
+| [`2026-11-07-haiku-52-v2`](runs/2026-11-07-haiku-52-v2/README.md) | the 52 cases, same conditions, six fixed descriptions | **51/52** | not independent: fixed while reading those cases; `route-47` remains ambiguous between `loop-engineer` and `/graph` |
+| [`2026-11-07-haiku-53`](runs/2026-11-07-haiku-53/README.md) | the 53 cases, `anthropic/claude-haiku-5-5`, one sub-agent per case | **53/53** (52/53 exact) | `/setup` causes none of its neighbors to fail; not independent (descriptions fixed while reading those cases); `route-37` flips to the `user-stories` alternative, cause undetermined |
+| [`2026-11-07-route-54`](runs/2026-11-07-route-54/README.md) | `route-54` alone, the "bug" journey of `/start`, 3 draws | **3/3** | routed to `tdd-pair` thanks to "fixing a red bar" in its description; does not measure the line added to `/start` |
+| [`2026-11-07-route-50-53`](runs/2026-11-07-route-50-53/README.md) | `route-50` and `route-53`, `anthropic/claude-haiku-5-5` as a sub-agent | **2/2** | `/start` keeps its case despite the modified description; `/setup` is routable, but `route-53` reuses the vocabulary of its description; neighbors and 51 other cases not rerun |
 
-Le run v3 conclut que, pour `opencode-go/deepseek-v4.1-flash`, le routage n'est pas le goulot d'étranglement : avec le catalogue visible, le modèle trouve la bonne entrée, y compris `agent-harness`, `loop-engineer` et `/graph` ajoutés le même jour. Retirés du catalogue, ces trois noms ne sont pas inventés : le modèle répond `none`. Le run `route-49` étend ce constat à `/discover`, sans repasser les 48 autres cas. Le run `route-50` fait de même pour `/start`, mais sur `opencode/deepseek-v4.1-flash-free` : il ne transfère pas au modèle Go, et les 52 cas n'avaient alors pas été reposés ensemble. Le 2026-11-07, `haiku-52-v1` et `haiku-52-v2` les repassent avec `anthropic/claude-haiku-5-5` (47/52 puis 51/52), puis `haiku-53` repasse les 53 cas après l'ajout de `/setup` (53/53, non indépendant) ; `route-50` et `route-53` ont aussi un run isolé (`route-50-53`). La question ouverte reste l'**effet** — un bon routage ne dit pas que le skill chargé améliore la sortie.
+The v3 run concludes that, for `opencode-go/deepseek-v4.1-flash`, routing is not the bottleneck: with the catalog visible, the model finds the right entry, including `agent-harness`, `loop-engineer` and `/graph` added the same day. Removed from the catalog, those three names are not invented: the model answers `none`. The `route-49` run extends this finding to `/discover`, without rerunning the other 48 cases. The `route-50` run does the same for `/start`, but on `opencode/deepseek-v4.1-flash-free`: it does not transfer to the Go model, and the 52 cases had not then been rerun together. On 2026-11-07, `haiku-52-v1` and `haiku-52-v2` rerun them with `anthropic/claude-haiku-5-5` (47/52 then 51/52), then `haiku-53` reruns the 53 cases after `/setup` was added (53/53, not independent); `route-50` and `route-53` also have an isolated run (`route-50-53`). The open question remains **effect** — good routing does not mean the loaded skill improves the output.
 
-## Ce que ce harness prouve, et ne prouve pas
+## What this harness proves, and does not prove
 
-**Prouve** : le catalogue contient une entrée par cas ; les descriptions sont discriminantes ou non ; les confusions sont nommées (par exemple `ddd-tactical` vs `ddd-implementing`, `clean-code` vs `refactoring`, `user-stories` vs `story-slicing`) ; un score parfait est vérifiable par un contrôle négatif (retirer l'entrée attendue du catalogue).
+**Proves**: the catalog contains one entry per case; descriptions are discriminating or not; confusions are named (for example `ddd-tactical` vs `ddd-implementing`, `clean-code` vs `refactoring`, `user-stories` vs `story-slicing`); a perfect score is verifiable by a negative control (removing the expected entry from the catalog).
 
-**Ne prouve pas** : que le skill chargé améliore la sortie. Un bon routage est une condition nécessaire, pas suffisante. L'adhérence et l'effet restent mesurés par `evals/tasks/`.
+**Does not prove**: that the loaded skill improves the output. Good routing is a necessary condition, not a sufficient one. Adherence and effect remain measured by `evals/tasks/`.
 
-**Limite connue** : le routage en choix unique est un proxy. Dans l'hôte, plusieurs skills peuvent se déclencher et le modèle peut en charger plusieurs. Un score de 100 % ne garantit pas que l'agent charge le skill au bon moment dans une vraie session. Le jeu de cas a été écrit par la même famille de modèle que le modèle testé : un auteur d'une autre famille verrait d'autres ambiguïtés.
+**Known limitation**: single-choice routing is a proxy. On the host, several skills may trigger and the model may load several. A 100% score does not guarantee that the agent loads the skill at the right time in a real session. The case set was written by the same model family as the model under test: an author from another family would see other ambiguities.

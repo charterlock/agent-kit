@@ -1,72 +1,72 @@
-# Routage — quel skill, agent ou commande ?
+# Routing — which skill, agent or command?
 
-Table d'entrée, à lire en premier. Elle tient en une page pour ne pas coûter un contexte entier : `skills-map.md` (la carte complète) ne se lit que pour arbitrer une collision, section « Les frontières chaudes » seulement.
+Entry table, to read first. It fits on one page so it does not cost a whole context: `skills-map.md` (the full map) is read only to settle a collision, and only its "Hot boundaries" section.
 
-**Un skill = une question.** Deux ou trois skills suffisent ; n'en charger qu'un tant que la question n'en exige pas un second.
+**One skill = one question.** Two or three skills are enough; load only one as long as the question does not require a second.
 
 ## Skills
 
 | Question | Skill |
 |---|---|
-| Qui décide du tour suivant, qu'est-ce qui prouve que c'est fini ? | `agent-harness` |
-| Livre-t-on de la valeur ou juste des features ? | `build-trap` |
-| Quel résultat poursuivre, comment le mesurer ? | `framing-outcomes` |
-| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` |
-| Comment le décomposer en outcomes mesurables ? | `mapping-jobs` |
-| Comment structurer l'espace des opportunités ? | `mapping-opportunities` |
-| Quelle opportunité travailler maintenant ? | `prioritizing-opportunities` |
-| Comment produire trois solutions candidates ? | `generating-solutions` |
-| Comment garder un contact client chaque semaine ? | `conducting-weekly-customer-interviews` |
-| Quelle hypothèse risque le plus, quel plus petit test ? | `testing-assumptions` |
-| Quel impact changer, chez quel acteur, par quel livrable ? | `impact-mapping` |
-| Cette story est-elle prête, comment la découper ? | `user-stories` |
-| Ce travail est trop gros, où le couper ? | `story-slicing` |
-| Comment spécifier avec des exemples exécutables ? | `specification-by-example` |
-| Comment écrire un scénario, à quel niveau de but ? | `use-cases` |
-| À qui revient cette décision Scrum ? | `scrum` |
-| Par où commencer une fonctionnalité, quand est-elle finie ? | `outside-in-tdd` |
-| Quel test écrire maintenant ? | `tdd-by-example` |
-| Ce code est-il lisible au niveau unité ? | `clean-code` |
-| Comment changer la structure sans changer le comportement ? | `refactoring` |
-| Comment changer du code sans tests ? | `legacy-code` |
-| Mes tests détectent-ils un défaut ? | `mutation-testing` |
-| Où tracer une frontière, quel sens pour les dépendances ? | `clean-architecture` |
-| Comment documenter et évaluer une architecture (HLD) ? | `architecture-practice` |
-| Que fait le système quand une dépendance tombe ? | `resilience` |
-| Faut-il un modèle objet, comment persister sans coupler ? | `enterprise-persistence` |
-| Par où commencer en DDD ? | `ddd` (routeur) |
-| Un objet est-il ENTITY ou VALUE OBJECT, quels invariants ? | `ddd-tactical` |
-| Comment tenir un agrégat dans du code réel ? | `ddd-implementing` |
-| Le modèle est correct mais ne dit rien ? | `ddd-deep-modeling` |
-| Faut-il scinder un modèle, quelle relation entre contextes ? | `ddd-strategic` |
-| Comment câbler deux contextes ? | `ddd-integrating` |
+| Who decides the next turn, and what proves that it is finished? | `agent-harness` |
+| Are we shipping value, or just features? | `build-trap` |
+| Which result should we pursue, and how should we measure it? | `framing-outcomes` |
+| What job is the customer trying to get done? | `defining-core-functional-jobs` |
+| How do we break it down into measurable outcomes? | `mapping-jobs` |
+| How do we structure the opportunity space? | `mapping-opportunities` |
+| Which opportunity should we work on now? | `prioritizing-opportunities` |
+| How do we produce three candidate solutions? | `generating-solutions` |
+| How do we keep a weekly customer touchpoint? | `conducting-weekly-customer-interviews` |
+| Which assumption is riskiest, and what is the smallest test? | `testing-assumptions` |
+| Which impact should change, for which actor, through which deliverable? | `impact-mapping` |
+| Is this story ready, and how should it be sliced? | `user-stories` |
+| This work is too big — where should we cut it? | `story-slicing` |
+| How do we specify with executable examples? | `specification-by-example` |
+| How do we write a scenario, and at what goal level? | `use-cases` |
+| Who owns this Scrum decision? | `scrum` |
+| Where do we start a feature, and when is it finished? | `outside-in-tdd` |
+| Which test should we write now? | `tdd-by-example` |
+| Is this code readable at the unit level? | `clean-code` |
+| How do we change structure without changing behavior? | `refactoring` |
+| How do we change code without tests? | `legacy-code` |
+| Do my tests detect a defect? | `mutation-testing` |
+| Where do we draw a boundary, and which way do dependencies point? | `clean-architecture` |
+| How do we document and evaluate an architecture (HLD)? | `architecture-practice` |
+| What does the system do when a dependency goes down? | `resilience` |
+| Do we need an object model, and how do we persist without coupling? | `enterprise-persistence` |
+| Where do we start in DDD? | `ddd` (router) |
+| Is an object an ENTITY or a VALUE OBJECT, and what invariants does it carry? | `ddd-tactical` |
+| How do we hold an aggregate together in real code? | `ddd-implementing` |
+| The model is correct but says nothing? | `ddd-deep-modeling` |
+| Should we split a model, and what relation holds between contexts? | `ddd-strategic` |
+| How do we wire two contexts together? | `ddd-integrating` |
 
 ## Agents
 
-| Agent | À prendre quand |
+| Agent | When to use it |
 |---|---|
-| `domain-modeler` | il faut trancher un modèle ou une frontière de contexte |
-| `tdd-pair` | on implémente une US test-first avec un humain |
-| `tdd-worker` | un graphe délègue un seul scénario ou finding, sans humain |
-| `code-reviewer` | on relit un diff sans le modifier |
-| `loop-engineer` | on transforme un cap en graphe d'orchestration |
+| `domain-modeler` | we need to settle a model or a context boundary |
+| `tdd-pair` | we are implementing a US test-first with a human |
+| `tdd-worker` | a graph delegates a single scenario or finding, without a human |
+| `code-reviewer` | we are reviewing a diff without modifying it |
+| `loop-engineer` | we are turning a goal into an orchestration graph |
 
-## Commandes
+## Commands
 
-| Commande | À lancer quand |
+| Command | When to run it |
 |---|---|
-| `/start` | on ne sait pas par où entrer |
-| `/setup` | le projet n'a jamais été préparé à `tdd-pair` : commande de test, couches |
-| `/discover` | on part d'un outcome et de récits clients |
-| `/impact-map` | il manque la chaîne objectif → acteurs → livrables |
-| `/backlog` | on transforme une feature ou une spec en US |
-| `/refine-us` | une US doit passer la porte de readiness |
-| `/verify-us` | un diff livré doit être comparé aux scénarios de l'US |
-| `/sync-docs` | une passe de code a pu invalider des docs |
-| `/survey` | un code existant doit être inventorié avant d'y toucher |
-| `/graph` | pour l'humain dans l'UI ; l'appel outillé passe par `loop-engineer` |
-| `/route` | on ne sait pas quel skill, agent ou commande applique |
+| `/start` | we do not know where to begin |
+| `/setup` | the project has never been prepared for `tdd-pair`: test command, layers |
+| `/discover` | we start from an outcome and customer stories |
+| `/impact-map` | the goal → actors → deliverables chain is missing |
+| `/backlog` | we are turning a feature or a spec into US |
+| `/refine-us` | a US must pass the readiness gate |
+| `/verify-us` | a delivered diff must be compared with the US scenarios |
+| `/sync-docs` | a code pass may have invalidated some docs |
+| `/survey` | existing code must be inventoried before touching it |
+| `/graph` | for a human in the UI; the tooled agent call goes through `loop-engineer` |
+| `/route` | we do not know which skill, agent or command applies |
 
-Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO. En amont : `/discover`.
+Complete flow: `/impact-map` → PO validation → `/backlog` → PO validation → `/refine-us` → PO validation → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → PO validation. Upstream: `/discover`.
 
-Bug, dette ou ajustement sans décision métier, sans US : `tdd-pair` (entrée B ou D) → `design-gate` → `code-reviewer` → `/sync-docs`. Une correction qui change une règle passe par la US.
+Bug, debt or adjustment without a business decision, without a US: `tdd-pair` (input B or D) → `design-gate` → `code-reviewer` → `/sync-docs`. A fix that changes a rule goes through the US.

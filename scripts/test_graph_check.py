@@ -1,8 +1,8 @@
-"""Tests de `scripts/graph_check.py` — le format de graphe est lui-même gardé.
+"""Tests for `scripts/graph_check.py` — the graph format is itself guarded.
 
-Un graphe est conforme par sa forme : porte exécutable sur chaque nœud, arrêt
-sur un événement, suspension sur une question ouverte, boucle bornée. Chaque
-test dégrade un graphe valide d'un seul cran et exige le problème correspondant.
+A graph is conformant by its shape: executable gate on each node, stop on an
+event, suspend on an open question, bounded loop. Each test degrades a valid
+graph by one notch and requires the corresponding problem.
 
     python3 -m unittest discover -s scripts -p 'test_*.py'
 """
@@ -22,11 +22,11 @@ ROOT = Path(__file__).resolve().parent.parent
 VALID = """\
 ```graph
 graph: demo
-cap: livrer une tranche de bout en bout
+cap: deliver a slice end to end
 start: build
 
 node build
-  does: construire la tranche
+  does: build the slice
   check: `pytest`
   gate: auto
   max: 3
@@ -34,18 +34,18 @@ node build
   fail: build
 
 node review
-  does: relire le diff
+  does: review the diff
   check: none
   gate: human:dev
-  sees: le diff et les findings
+  sees: the diff and the findings
   pass: done
   fail: build
 
 stop done
-  event: `pytest` passe et human:dev approuve
+  event: `pytest` passes and human:dev approves
 
 suspend blocked
-  asks: le PO accepte-t-il la tranche ?
+  asks: does the PO accept the slice ?
   owner: PO
   resume: review
 ```
@@ -58,7 +58,7 @@ def problems(text: str) -> list[str]:
 
 def variant(before: str, after: str) -> list[str]:
     text = VALID.replace(before, after, 1)
-    assert text != VALID, f"variante inopérante : {before!r}"
+    assert text != VALID, f"ineffective variant: {before!r}"
     return problems(text)
 
 
@@ -73,19 +73,19 @@ class TestValidGraph(unittest.TestCase):
 class TestNodes(unittest.TestCase):
     def test_auto_gate_without_a_command_is_refused(self) -> None:
         found = variant("  check: `pytest`\n  gate: auto", "  check: none\n  gate: auto")
-        self.assertTrue(any("gate auto sans commande" in p for p in found), found)
+        self.assertTrue(any("auto gate without a backticked command" in p for p in found), found)
 
     def test_human_gate_without_sees_is_refused(self) -> None:
-        found = variant("  sees: le diff et les findings\n", "")
-        self.assertTrue(any("sans champ « sees »" in p for p in found), found)
+        found = variant("  sees: the diff and the findings\n", "")
+        self.assertTrue(any("without a \"sees\" field" in p for p in found), found)
 
     def test_agent_true_is_accepted(self) -> None:
         found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: true\n  gate: auto")
         self.assertEqual([], found)
 
     def test_agent_value_must_be_true(self) -> None:
-        found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: oui\n  gate: auto")
-        self.assertTrue(any("doit valoir « true »" in p for p in found), found)
+        found = variant("  check: `pytest`\n  gate: auto", "  check: `pytest`\n  agent: yes\n  gate: auto")
+        self.assertTrue(any("must be \"true\"" in p for p in found), found)
 
     def test_budgets_on_a_node_are_accepted(self) -> None:
         found = variant(
@@ -96,70 +96,70 @@ class TestNodes(unittest.TestCase):
 
     def test_budgets_in_the_header_are_accepted(self) -> None:
         found = variant(
-            "cap: livrer une tranche de bout en bout\n",
-            "cap: livrer une tranche de bout en bout\n"
+            "cap: deliver a slice end to end\n",
+            "cap: deliver a slice end to end\n"
             "max_cost: 2\nmax_tokens: 50000\nmax_time: 900.5\n",
         )
         self.assertEqual([], found)
 
     def test_budget_values_must_be_strictly_positive_numbers(self) -> None:
         cases = (
-            ("  max: 3\n", "  max: 3\n  max_tokens: beaucoup\n", "max_tokens"),
+            ("  max: 3\n", "  max: 3\n  max_tokens: lots\n", "max_tokens"),
             ("  max: 3\n", "  max: 3\n  max_tokens: 0\n", "max_tokens"),
             ("  max: 3\n", "  max: 3\n  max_cost: -1\n", "max_cost"),
-            ("  max: 3\n", "  max: 3\n  max_cost: cher\n", "max_cost"),
+            ("  max: 3\n", "  max: 3\n  max_cost: expensive\n", "max_cost"),
             ("  max: 3\n", "  max: 3\n  max_time: 0\n", "max_time"),
         )
         for before, after, field in cases:
             with self.subTest(field=field, after=after):
                 found = variant(before, after)
-                self.assertTrue(any(field in p and "positif" in p for p in found), found)
+                self.assertTrue(any(field in p and "positive" in p for p in found), found)
 
     def test_header_budget_values_must_be_strictly_positive_numbers(self) -> None:
         found = variant(
-            "cap: livrer une tranche de bout en bout\n",
-            "cap: livrer une tranche de bout en bout\nmax_tokens: -5\n",
+            "cap: deliver a slice end to end\n",
+            "cap: deliver a slice end to end\nmax_tokens: -5\n",
         )
-        self.assertTrue(any("max_tokens" in p and "positif" in p for p in found), found)
+        self.assertTrue(any("max_tokens" in p and "positive" in p for p in found), found)
 
     def test_unknown_gate_is_refused(self) -> None:
         found = variant("  gate: human:dev", "  gate: model")
-        self.assertTrue(any("inconnue" in p for p in found), found)
+        self.assertTrue(any("unknown" in p for p in found), found)
 
     def test_missing_field_is_refused(self) -> None:
-        found = variant("  does: relire le diff\n", "")
-        self.assertTrue(any("champ « does » absent" in p for p in found), found)
+        found = variant("  does: review the diff\n", "")
+        self.assertTrue(any("field \"does\" missing" in p for p in found), found)
 
     def test_edge_to_nowhere_is_refused(self) -> None:
         found = variant("  pass: done", "  pass: nowhere")
-        self.assertTrue(any("ne désigne rien" in p for p in found), found)
+        self.assertTrue(any("designates nothing" in p for p in found), found)
 
 
 class TestStops(unittest.TestCase):
     def test_a_graph_without_a_stop_is_refused(self) -> None:
         text = VALID.replace("stop done", "node done").replace(
-            "  event: `pytest` passe et human:dev approuve", "  does: finir"
+            "  event: `pytest` passes and human:dev approves", "  does: finish"
         )
-        self.assertTrue(any("aucun arrêt" in p for p in problems(text)))
+        self.assertTrue(any("no stop" in p for p in problems(text)))
 
     def test_an_event_that_is_a_judgement_is_refused(self) -> None:
         found = variant(
-            "  event: `pytest` passe et human:dev approuve",
-            "  event: le modèle estime que c'est fini",
+            "  event: `pytest` passes and human:dev approves",
+            "  event: the model considers it is done",
         )
-        self.assertTrue(any("commande backtickée" in p for p in found), found)
+        self.assertTrue(any("backticked command" in p for p in found), found)
 
     def test_f1_unreachable_stop_is_refused(self) -> None:
         text = VALID.replace(
             "stop done\n",
-            "stop orphan\n  event: `pytest` passe\n\nstop done\n",
+            "stop orphan\n  event: `pytest` passes\n\nstop done\n",
             1,
         )
         self.assertNotEqual(VALID, text)
         found = problems(text)
         self.assertTrue(
             any(
-                "inatteignable" in p and "arrêt" in p and "orphan" in p
+                "unreachable" in p and "stop" in p and "orphan" in p
                 for p in found
             ),
             found,
@@ -168,49 +168,49 @@ class TestStops(unittest.TestCase):
 
 class TestSuspends(unittest.TestCase):
     def test_asks_must_be_a_question(self) -> None:
-        found = variant("  asks: le PO accepte-t-il la tranche ?", "  asks: le PO accepte la tranche")
-        self.assertTrue(any("question ouverte" in p for p in found), found)
+        found = variant("  asks: does the PO accept the slice ?", "  asks: the PO accepts the slice")
+        self.assertTrue(any("open question" in p for p in found), found)
 
     def test_resume_must_point_to_a_node(self) -> None:
         found = variant("  resume: review", "  resume: nowhere")
-        self.assertTrue(any("ne désigne aucun nœud" in p for p in found), found)
+        self.assertTrue(any("designates no node" in p for p in found), found)
 
 
 class TestLoops(unittest.TestCase):
     def test_a_loop_without_an_executable_gate_is_refused(self) -> None:
         text = VALID.replace("  check: `pytest`\n  gate: auto", "  check: none\n  gate: human:dev")
-        text = text.replace("  sees: le diff et les findings\n  pass: done", "  sees: le diff\n  pass: done")
+        text = text.replace("  sees: the diff and the findings\n  pass: done", "  sees: the diff\n  pass: done")
         found = problems(text)
-        self.assertTrue(any("aucune porte exécutable" in p for p in found), found)
+        self.assertTrue(any("no executable gate" in p for p in found), found)
 
     def test_a_loop_without_a_bound_is_refused(self) -> None:
         text = VALID.replace("  max: 3\n", "")
         found = problems(text)
-        self.assertTrue(any("aucune borne" in p for p in found), found)
+        self.assertTrue(any("no \"max\" bound" in p for p in found), found)
 
 
 class TestStructure(unittest.TestCase):
     def test_an_unreachable_node_is_refused(self) -> None:
         text = VALID.replace(
             "stop done",
-            "node orphan\n  does: rien\n  check: none\n  gate: human:dev\n"
-            "  sees: rien\n  pass: stop:done\n  fail: stop:done\n\nstop done",
+            "node orphan\n  does: nothing\n  check: none\n  gate: human:dev\n"
+            "  sees: nothing\n  pass: stop:done\n  fail: stop:done\n\nstop done",
         )
         found = problems(text)
-        self.assertTrue(any("inatteignable" in p for p in found), found)
+        self.assertTrue(any("unreachable" in p for p in found), found)
 
     def test_a_duplicate_identifier_is_refused(self) -> None:
         text = VALID.replace("suspend blocked", "suspend review")
         found = problems(text)
-        self.assertTrue(any("plusieurs nœuds" in p for p in found), found)
+        self.assertTrue(any("several nodes" in p for p in found), found)
 
     def test_a_missing_cap_is_refused(self) -> None:
-        found = variant("cap: livrer une tranche de bout en bout\n", "")
-        self.assertTrue(any("« cap » absent" in p for p in found), found)
+        found = variant("cap: deliver a slice end to end\n", "")
+        self.assertTrue(any("\"cap\" missing" in p for p in found), found)
 
 
 class TestKitGraphs(unittest.TestCase):
-    """Les graphes livrés dans le kit restent conformes."""
+    """The graphs delivered in the kit remain conformant."""
 
     def test_the_delivered_graphs_pass(self) -> None:
         count, found = graph_check.check_file(ROOT / "docs" / "agent-kit" / "graphs.md")
@@ -232,13 +232,13 @@ if __name__ == "__main__":
 MICRO = """\
 graph: micro
 version: 1
-cap: un cycle borné pour un scénario
+cap: a bounded cycle for one scenario
 inputs: scenario, test-command
 outputs: proof
 start: red
 
 node red
-  does: écrire le test du scénario
+  does: write the test for the scenario
   check: `test-command`
   gate: auto
   max: 3
@@ -246,7 +246,7 @@ node red
   fail: suspend:blocked
 
 node green
-  does: écrire le code qui fait passer le test
+  does: write the code that makes the test pass
   check: `test-command`
   gate: auto
   max: 5
@@ -254,10 +254,10 @@ node green
   fail: green
 
 stop done
-  event: `test-command` passe
+  event: `test-command` passes
 
 suspend blocked
-  asks: le scénario est-il clair ?
+  asks: is the scenario clear ?
   owner: dev
   resume: red
 """
@@ -265,7 +265,7 @@ suspend blocked
 CALLER = """\
 ```graph
 graph: caller
-cap: appeler un sous-graphe borné
+cap: call a bounded subgraph
 start: call
 
 node call
@@ -277,7 +277,7 @@ node call
   fail: stop:done
 
 stop done
-  event: `pytest -q` passe
+  event: `pytest -q` passes
 ```
 """
 
@@ -295,27 +295,27 @@ class TestComposition(unittest.TestCase):
     def test_a_call_without_version_is_refused(self) -> None:
         text = CALLER.replace("uses: micro@1", "uses: micro")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("nom@version" in p for p in found), found)
+        self.assertTrue(any("name@version" in p for p in found), found)
 
     def test_an_unknown_subgraph_is_refused(self) -> None:
         text = CALLER.replace("uses: micro@1", "uses: micro@2")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("introuvable" in p for p in found), found)
+        self.assertTrue(any("not found" in p for p in found), found)
 
     def test_a_missing_input_is_refused(self) -> None:
         text = CALLER.replace(", test-command=`pytest -q`", "")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("entrée(s) manquante(s)" in p for p in found), found)
+        self.assertTrue(any("missing input(s)" in p for p in found), found)
 
     def test_an_unknown_input_is_refused(self) -> None:
         text = CALLER.replace("scenario=S1", "scenario=S1, other=x")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("entrée(s) inconnue(s)" in p for p in found), found)
+        self.assertTrue(any("unknown input(s)" in p for p in found), found)
 
     def test_a_missing_output_binding_is_refused(self) -> None:
         text = CALLER.replace("  out: proof\n", "")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("sortie non liée" in p for p in found), found)
+        self.assertTrue(any("output not bound" in p for p in found), found)
 
     def test_a_call_node_cannot_declare_its_own_gate(self) -> None:
         text = CALLER.replace(
@@ -323,35 +323,35 @@ class TestComposition(unittest.TestCase):
             "  uses: micro@1\n  check: `pytest`\n  gate: auto\n",
         )
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("porte propre" in p for p in found), found)
+        self.assertTrue(any("gate of its own" in p for p in found), found)
 
     def test_a_callable_subgraph_needs_exactly_one_stop(self) -> None:
         text = MICRO.replace(
             "suspend blocked",
-            "stop autre\n  event: `test-command` passe\n\nsuspend blocked",
+            "stop other\n  event: `test-command` passes\n\nsuspend blocked",
         )
         _, found = graph_check.load_registry_text([text])
-        self.assertTrue(any("exactement un arrêt" in p for p in found), found)
+        self.assertTrue(any("exactly one stop" in p for p in found), found)
 
     def test_a_callable_subgraph_needs_an_executable_gate(self) -> None:
-        text = MICRO.replace("  check: `test-command`\n  gate: auto", "  check: none\n  gate: human:dev\n  sees: le test", 2)
+        text = MICRO.replace("  check: `test-command`\n  gate: auto", "  check: none\n  gate: human:dev\n  sees: the test", 2)
         _, found = graph_check.load_registry_text([text])
-        self.assertTrue(any("au moins une porte exécutable" in p for p in found), found)
+        self.assertTrue(any("at least one executable gate" in p for p in found), found)
 
     def test_a_registry_cycle_is_refused(self) -> None:
         second = MICRO.replace("graph: micro", "graph: other").replace(
             "start: red", "start: call"
         )
         second = second.replace(
-            "node red\n  does: écrire le test du scénario\n  check: `test-command`\n  gate: auto\n  max: 3\n  pass: green\n  fail: suspend:blocked",
+            "node red\n  does: write the test for the scenario\n  check: `test-command`\n  gate: auto\n  max: 3\n  pass: green\n  fail: suspend:blocked",
             "node call\n  uses: micro@1\n  with: scenario=S1, test-command=`pytest`\n  out: proof\n  max: 2\n  pass: stop:done\n  fail: stop:done",
         )
         first = MICRO.replace(
-            "node green\n  does: écrire le code qui fait passer le test\n  check: `test-command`\n  gate: auto\n  max: 5\n  pass: stop:done\n  fail: green",
+            "node green\n  does: write the code that makes the test pass\n  check: `test-command`\n  gate: auto\n  max: 5\n  pass: stop:done\n  fail: green",
             "node call\n  uses: other@1\n  with: scenario=S1, test-command=`pytest`\n  out: proof\n  max: 2\n  pass: stop:done\n  fail: stop:done",
         )
         _, found = graph_check.load_registry_text([first, second])
-        self.assertTrue(any("cycle d'appels" in p for p in found), found)
+        self.assertTrue(any("call cycle" in p for p in found), found)
 
     def test_max_depth_must_be_bounded(self) -> None:
         text = CALLER.replace("  out: proof\n", "  out: proof\n  max-depth: 0\n")
@@ -383,7 +383,7 @@ class TestComposition(unittest.TestCase):
         self.assertEqual([], found)
 
     def test_the_delivered_microcycle_locks_the_red_test(self) -> None:
-        """red écrit l'empreinte du test ; green et refactor ne peuvent pas la changer."""
+        """red writes the test fingerprint; green and refactor cannot change it."""
         path = ROOT / "docs" / "agent-kit" / "graphs" / "tdd-microcycle.graph"
         graph, syntax = graph_check.parse(path.read_text(encoding="utf-8"))
         self.assertEqual([], syntax)
@@ -392,7 +392,7 @@ class TestComposition(unittest.TestCase):
             self.assertEqual(
                 "true",
                 nodes[phase].get("agent"),
-                f"la phase {phase} doit être exécutée par un agent",
+                f"phase {phase} must be executed by an agent",
             )
         lock = (
             ".agentkit/tdd/$(printf '%s' \"${scenario}\" | "
@@ -435,7 +435,7 @@ class TestComposition(unittest.TestCase):
         import subprocess
 
         command = (
-            "printf '%s' \"F1 noeud/essai, test\" | "
+            "printf '%s' \"F1 node/trial, test\" | "
             "LC_ALL=C tr -c 'A-Za-z0-9_.-' '_'"
         )
         result = subprocess.run(
@@ -459,36 +459,36 @@ class TestComposition(unittest.TestCase):
     def test_an_unknown_node_field_is_refused(self) -> None:
         text = CALLER.replace("  max: 2\n", "  max: 2\n  maxdepth: 2\n")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("champ inconnu" in p for p in found), found)
+        self.assertTrue(any("unknown field" in p for p in found), found)
 
     def test_a_call_node_without_fail_is_refused(self) -> None:
         text = CALLER.replace("  fail: stop:done\n", "")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("champ « fail » absent" in p for p in found), found)
+        self.assertTrue(any("field \"fail\" missing" in p for p in found), found)
 
     def test_a_call_node_cannot_declare_its_own_budget(self) -> None:
         text = CALLER.replace("  max: 2\n", "  max: 2\n  max_tokens: 1000\n")
         found = graph_check.check_text(text, micro_registry())
-        self.assertTrue(any("budget propre" in p for p in found), found)
+        self.assertTrue(any("budget of its own" in p for p in found), found)
 
 
 def review_valid() -> str:
     return VALID.replace(
-        "  does: relire le diff\n  check: none\n",
-        "  does: relire le diff\n  review: code\n  grid: clean-code\n  check: none\n",
+        "  does: review the diff\n  check: none\n",
+        "  does: review the diff\n  review: code\n  grid: clean-code\n  check: none\n",
         1,
     )
 
 
 class TestReviewNode(unittest.TestCase):
-    """Le format de revue outillée : review + grid + gate humaine."""
+    """The tooled review format: review + grid + human gate."""
 
     def test_a_review_node_with_code_grid_and_human_gate_is_accepted(self) -> None:
         self.assertEqual([], problems(review_valid()))
 
     def test_an_unknown_review_kind_is_refused(self) -> None:
         found = problems(review_valid().replace("  review: code\n", "  review: doc\n", 1))
-        self.assertTrue(any("inconnu" in p.lower() for p in found), found)
+        self.assertTrue(any("unknown" in p.lower() for p in found), found)
 
     def test_review_without_grid_is_refused(self) -> None:
         found = problems(review_valid().replace("  grid: clean-code\n", "", 1))
@@ -497,7 +497,7 @@ class TestReviewNode(unittest.TestCase):
     def test_grid_without_review_is_refused(self) -> None:
         found = problems(review_valid().replace("  review: code\n", "", 1))
         self.assertTrue(
-            any("review" in p.lower() or "revue" in p.lower() for p in found), found
+            any("review" in p.lower() for p in found), found
         )
 
     def test_grid_must_be_a_lowercase_slug(self) -> None:
@@ -515,8 +515,8 @@ class TestReviewNode(unittest.TestCase):
         self.assertTrue(found)
         self.assertTrue(
             any(
-                ("revue" in p.lower() or "review" in p.lower())
-                and ("gate" in p.lower() or "humaine" in p.lower())
+                "review" in p.lower()
+                and ("gate" in p.lower() or "human" in p.lower())
                 for p in found
             ),
             found,
@@ -532,7 +532,7 @@ class TestReviewNode(unittest.TestCase):
         self.assertTrue(
             any(
                 "agent" in p.lower()
-                and ("review" in p.lower() or "revue" in p.lower())
+                and "review" in p.lower()
                 for p in found
             ),
             found,
@@ -543,13 +543,13 @@ class TestReviewNode(unittest.TestCase):
             with self.subTest(extra=extra.strip()):
                 text = CALLER.replace("  uses: micro@1\n", "  uses: micro@1\n" + extra, 1)
                 found = graph_check.check_text(text, micro_registry())
-                self.assertTrue(any("nœud d'appel" in p for p in found), found)
+                self.assertTrue(any("call node" in p for p in found), found)
 
 
 FOREACH_REVIEW = """\
 ```graph
 graph: foreach-review
-cap: rejouer une correction par finding issu d'une revue outillée
+cap: replay a fix per finding from a tooled review
 start: fix
 
 node fix
@@ -563,23 +563,23 @@ node fix
   fail: review
 
 node review
-  does: relire le diff et produire les findings structurés
+  does: review the diff and produce structured findings
   review: code
   grid: clean-code
   check: none
   gate: human:dev
-  sees: le diff et les findings classés par sévérité
+  sees: the diff and the findings sorted by severity
   pass: stop:done
   fail: stop:done
 
 stop done
-  event: `pytest -q` passe et human:dev a approuvé
+  event: `pytest -q` passes and human:dev has approved
 ```
 """
 
 
 class TestForeach(unittest.TestCase):
-    """Un nœud d'appel peut itérer sur les findings d'un nœud de revue."""
+    """A call node can iterate over the findings of a review node."""
 
     def test_k1_foreach_call_on_review_node_is_accepted(self) -> None:
         found = graph_check.check_text(FOREACH_REVIEW, micro_registry())
@@ -622,63 +622,63 @@ class TestForeach(unittest.TestCase):
 
     def test_f4_unknown_field_message_lists_only_contract_fields(self) -> None:
         text = FOREACH_REVIEW.replace(
-            "scenario=${finding.id}", "scenario=${finding.inconnu}", 1
+            "scenario=${finding.id}", "scenario=${finding.unknown}", 1
         )
         found = graph_check.check_text(text, micro_registry())
         unknown = [problem for problem in found if "finding" in problem]
         self.assertEqual(1, len(unknown), found)
-        declared = unknown[0].split("champs : ", 1)[1].rstrip(")")
+        declared = unknown[0].split("fields: ", 1)[1].rstrip(")")
         self.assertEqual(list(graph_check.FINDING_FIELDS), declared.split(", "))
         self.assertNotIn("location", graph_check.FINDING_FIELDS)
 
     def test_f2_empty_foreach_on_non_call_node_is_refused(self) -> None:
         text = VALID.replace(
-            "  does: relire le diff\n",
-            "  does: relire le diff\n  foreach:\n",
+            "  does: review the diff\n",
+            "  does: review the diff\n  foreach:\n",
             1,
         )
         self.assertNotEqual(VALID, text)
         found = problems(text)
         self.assertTrue(
-            any("foreach" in p.lower() and "appel" in p.lower() for p in found),
+            any("foreach" in p.lower() and "call" in p.lower() for p in found),
             found,
         )
 
     def test_k2_foreach_invalid_forms_are_refused(self) -> None:
         cases = (
             (
-                "foreach sans uses",
+                "foreach without uses",
                 FOREACH_REVIEW.replace(
                     "  review: code\n", "  foreach: review\n  review: code\n", 1
                 ),
-                ("foreach", "appel"),
+                ("foreach", "call"),
             ),
             (
-                "foreach vers un nœud inexistant",
+                "foreach to a nonexistent node",
                 FOREACH_REVIEW.replace("  foreach: review\n", "  foreach: ghost\n", 1),
-                ("foreach", "ne désigne aucun nœud"),
+                ("foreach", "designates no node"),
             ),
             (
-                "foreach vers un nœud sans review",
+                "foreach to a node without review",
                 FOREACH_REVIEW.replace("  foreach: review\n", "  foreach: fix\n", 1),
-                ("foreach", "revue"),
+                ("foreach", "review"),
             ),
             (
-                "foreach sans max",
+                "foreach without max",
                 FOREACH_REVIEW.replace("  max: 3\n", "", 1),
-                ("foreach", "max", "positif"),
+                ("foreach", "max", "positive"),
             ),
             (
-                "foreach avec max zéro",
+                "foreach with zero max",
                 FOREACH_REVIEW.replace("  max: 3\n", "  max: 0\n", 1),
-                ("foreach", "max", "positif"),
+                ("foreach", "max", "positive"),
             ),
             (
-                "placeholder finding inconnu",
+                "unknown finding placeholder",
                 FOREACH_REVIEW.replace(
-                    "scenario=${finding.id}", "scenario=${finding.inconnu}", 1
+                    "scenario=${finding.id}", "scenario=${finding.unknown}", 1
                 ),
-                ("finding", "inconnu"),
+                ("finding", "unknown"),
             ),
         )
         for label, text, expected in cases:
@@ -687,12 +687,12 @@ class TestForeach(unittest.TestCase):
                 found = graph_check.check_text(text, micro_registry())
                 self.assertTrue(
                     any(all(word in p.lower() for word in expected) for p in found),
-                    f"{label} : {found}",
+                    f"{label}: {found}",
                 )
 
 
 class TestGwtMethodContract(unittest.TestCase):
-    """La méthode TDD grave le format Given-When-Then et le skill specification-by-example."""
+    """The TDD method pins the Given-When-Then format and the specification-by-example skill."""
 
     def test_k3_gwt_method_contract_is_declared(self) -> None:
         required_gwt = (
@@ -722,5 +722,5 @@ class TestGwtMethodContract(unittest.TestCase):
             (line for line in readme.splitlines() if line.startswith("| `tdd-worker` |")),
             "",
         )
-        self.assertNotEqual("", row, "ligne tdd-worker absente de README.md")
+        self.assertNotEqual("", row, "tdd-worker row missing from README.md")
         self.assertIn("specification-by-example", row)

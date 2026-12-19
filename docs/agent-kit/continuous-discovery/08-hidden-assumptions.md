@@ -1,137 +1,137 @@
-# Identifier les hypothèses cachées — chapitre 9
+# Identifying hidden assumptions — chapter 9
 
-Source : Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination : pages 164-191 de l'édition PDF de 271 pages (voir la réserve du `00-index.md`).
+Source: Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination: pages 164-191 of the 271-page PDF edition (see the caveat in `00-index.md`).
 
-## Le cas d'ouverture : un produit juste, pour les mauvaises personnes
+## The opening case: the right product, for the wrong people
 
-Portland finance un immeuble d'accession sociale pour ramener dans leur quartier des familles noires déplacées par la gentrification (p. 164). Des millions dépensés, des années plus tard, la plupart des logements sont invendus ; la ville doit autoriser la vente au prix du marché (p. 164-165).
+Portland funds an affordable homeownership building to bring back to their neighborhood Black families displaced by gentrification (p. 164). Millions spent, years later, most of the units are unsold; the city must authorize sale at market price (p. 164-165).
 
-Pourquoi ? Le conseil municipal et le promoteur ont supposé que les familles déplacées voulaient acheter, et construit majoritairement des un et deux pièces — alors que la plupart de ces familles comptent quatre personnes ou plus (p. 165). Personne n'a testé l'hypothèse la plus élémentaire : *pour qui* construit-on, et *quoi*.
+Why? The city council and the developer assumed that displaced families wanted to buy, and built mostly one- and two-bedroom units — whereas most of these families count four people or more (p. 165). Nobody tested the most elementary assumption: *for whom* are we building, and *what*.
 
-> « Chaque équipe produit a connu ce moment : du temps, de l'énergie et de l'argent investis dans le mauvais produit. » (p. 165, traduit)
+> "Every product team has experienced this moment: time, energy and money invested in the wrong product." (p. 165, translated)
 
-## 1. Deux biais, pas un
+## 1. Two biases, not one
 
-Torres emprunte à Kahneman (p. 166) et nomme le couple qui produit ce genre d'échec :
+Torres borrows from Kahneman (p. 166) and names the pair that produces this kind of failure:
 
-| Biais | Mécanisme | Effet sur une équipe |
+| Bias | Mechanism | Effect on a team |
 |---|---|---|
-| **Biais de confirmation** | On cherche et retient les données qui confirment | On célèbre les retours positifs, on ignore les négatifs (p. 166) |
-| **Escalade d'engagement** | Plus on investit dans une idée, plus on y tient | Chaque exploration supplémentaire rend l'abandon plus coûteux (p. 166) |
+| **Confirmation bias** | One seeks and retains data that confirm | One celebrates positive feedback, ignores negative (p. 166) |
+| **Escalation of commitment** | The more one invests in an idea, the more one clings to it | Each additional exploration makes abandoning more costly (p. 166) |
 
-Les équipes produit y sont particulièrement exposées parce qu'elles doivent **défendre** leurs idées devant les parties prenantes (p. 166). La défense n'est pas un accident de communication : c'est un mécanisme qui augmente l'attachement.
+Product teams are particularly exposed because they must **defend** their ideas before stakeholders (p. 166). Defense is not a communication accident: it is a mechanism that increases attachment.
 
-La conséquence méthodologique est directe : il ne suffit pas d'être conscient du biais, il faut une procédure qui le contredise. Torres en donne deux, héritées de *Decisive* : comparer plusieurs options (ch. 7), réduire à trois idées (ch. 8) — et, ici, traiter **un ensemble** d'idées en parallèle (p. 166-167).
+The methodological consequence is direct: being aware of the bias is not enough, a procedure that contradicts it is needed. Torres gives two, inherited from *Decisive*: compare several options (ch. 7), reduce to three ideas (ch. 8) — and, here, process **a set** of ideas in parallel (p. 166-167).
 
-## 2. Tester les hypothèses, pas les idées
+## 2. Test assumptions, not ideas
 
-Le raisonnement est économique avant d'être épistémologique : on ne peut pas construire trois idées et lancer un A/B test pour choisir (p. 166-167). Concevoir et prototyper chaque idée dépasse le temps disponible.
+The reasoning is economic before being epistemological: one cannot build three ideas and run an A/B test to choose (p. 166-167). Designing and prototyping each idea exceeds the available time.
 
-> « Pour atteindre ce rythme, il faut abandonner l'idée de tester l'idée entière et se concentrer sur les hypothèses qui doivent être vraies pour qu'elle marche. » (p. 167, traduit)
+> "To hit this cadence, you have to let go of the idea of testing the entire idea and focus on the assumptions that must be true for it to work." (p. 167, translated)
 
-Deux bénéfices :
+Two benefits:
 
-1. **On cherche les preuves pour *et* contre**, sur chaque hypothèse (p. 167).
-2. **C'est plus rapide** — donc on s'attache moins à l'idée (p. 167). La vitesse est ici un garde-fou contre l'escalade d'engagement, pas seulement un gain de temps.
+1. **One looks for evidence *for* and *against***, on each assumption (p. 167).
+2. **It is faster** — so one becomes less attached to the idea (p. 167). Speed is here a safeguard against escalation of commitment, not only a time saving.
 
-Le vrai obstacle n'est pas de tester : c'est de **voir** qu'on a fait une hypothèse (p. 167).
+The real obstacle is not testing: it is **seeing** that one has made an assumption (p. 167).
 
-## 3. Les cinq catégories
+## 3. The five categories
 
-Torres limite volontairement le champ à cinq familles (p. 167-169), parce qu'une liste trop longue ne se retient pas.
+Torres deliberately limits the field to five families (p. 167-169), because a list that is too long is not retained.
 
-| Catégorie | Question | Ce qu'elle couvre | Page |
+| Category | Question | What it covers | Page |
 |---|---|---|---|
-| **Désirabilité** | Quelqu'un en veut-il ? | envie, valeur perçue, disposition à faire ce qu'on demande | 167 |
-| **Viabilité business** | Devons-nous le construire ? | retour supérieur au coût de développement, de service et de maintenance | 168 |
-| **Faisabilité technique** | Pouvons-nous le construire ? | technique, mais aussi juridique, sécurité, culture, conformité | 168 |
-| **Utilisabilité** | Est-ce utilisable ? | trouver, comprendre, accomplir, accessibilité | 168 |
-| **Éthique** | Quel mal cela peut-il causer ? | données, addiction, exclusion, inégalité, sécurité des personnes | 168-169 |
+| **Desirability** | Does someone want it? | desire, perceived value, willingness to do what is asked | 167 |
+| **Business viability** | Should we build it? | return greater than development, service and maintenance cost | 168 |
+| **Technical feasibility** | Can we build it? | technical, but also legal, security, culture, compliance | 168 |
+| **Usability** | Is it usable? | find, understand, accomplish, accessibility | 168 |
+| **Ethics** | What harm can it cause? | data, addiction, exclusion, inequality, personal safety | 168-169 |
 
-Deux précisions qui comptent :
+Two precisions that matter:
 
-- **Faisabilité ≠ technique.** Le guide inclut le juridique, la sécurité, la culture et la réglementation (p. 168).
-- **L'éthique n'est pas réservée aux produits dangereux.** Torres prend l'exemple des réseaux sociaux et de la peur de manquer quelque chose (p. 169). Tout produit peut nuire ; l'obligation est de le savoir, pas de tout éliminer (p. 169).
+- **Feasibility ≠ technical.** The guide includes legal, security, culture and regulation (p. 168).
+- **Ethics is not reserved for dangerous products.** Torres takes the example of social networks and the fear of missing out (p. 169). Any product can harm; the obligation is to know it, not to eliminate everything (p. 169).
 
-## 4. Quatre gestes pour faire apparaître les hypothèses
+## 4. Four gestures to bring assumptions to light
 
-### a. Cartographier l'histoire du solution (p. 169-180)
+### a. Mapping the story of the solution (p. 169-180)
 
-Le problème de départ : une idée reste un post-it, donc chaque membre du trio en a sa propre version, donc chacun fait ses propres hypothèses (p. 169).
+The initial problem: an idea remains a sticky note, so each member of the trio has their own version of it, so each makes their own assumptions (p. 169).
 
-Le geste : cartographier le parcours de l'utilisateur **comme si la solution existait déjà**.
+The gesture: map the user's journey **as if the solution already existed**.
 
-| Règle | Ce qu'elle interdit | Page |
+| Rule | What it forbids | Page |
 |---|---|---|
-| Partir de la solution existante | Cartographier le travail de construction | 171 |
-| Identifier tous les acteurs clés | Oublier le second utilisateur, l'acheteur, ou le système lui-même | 171 |
-| Lister les étapes de chaque acteur, concrètement | Rester au niveau « l'utilisateur se connecte » | 171 |
-| Ordonner chronologiquement | Trier par composant technique | 171 |
-| Dessiner les chemins de succès | Cartographier les erreurs avant le nominal | 171 |
+| Start from the existing solution | Mapping the construction work | 171 |
+| Identify all key actors | Forgetting the second user, the buyer, or the system itself | 171 |
+| List each actor's steps, concretely | Staying at the level of "the user logs in" | 171 |
+| Order chronologically | Sorting by technical component | 171 |
+| Draw the success paths | Mapping errors before the nominal path | 171 |
 
-Une carte de **cinq étapes** sur l'exemple du sport en streaming produit **vingt hypothèses** (p. 180). Torres assume le chiffre : ce n'est pas un problème, c'est le but. La plupart seront vraies si le travail de découverte en amont a été fait (p. 180), et la carte sert à trouver celles qui ne le sont pas.
+A map of **five steps** on the streaming sports example produces **twenty assumptions** (p. 180). Torres accepts the figure: it is not a problem, it is the goal. Most will be true if the upstream discovery work has been done (p. 180), and the map serves to find those that are not.
 
-### b. Le pré-mortem (p. 180-181)
+### b. The pre-mortem (p. 180-181)
 
-Question exacte :
+Exact question:
 
-> « Imaginez que nous sommes six mois plus tard, que le produit est sorti et a échoué. Qu'est-ce qui a mal tourné ? » (p. 181, traduit)
+> "Imagine it's six months later, the product has shipped and failed. What went wrong?" (p. 181, translated)
 
-La condition de réussite est précise et non négociable : **énoncer l'échec comme certain**, pas comme possible. Les travaux de Mitchell, Russo et Pennington cités par Torres montrent que la technique ne produit de meilleures explications que si le résultat est posé comme acquis (p. 181).
+The condition of success is precise and non-negotiable: **state the failure as certain**, not as possible. The work of Mitchell, Russo and Pennington cited by Torres shows that the technique produces better explanations only if the result is posited as a given (p. 181).
 
-Ce que le pré-mortem révèle : les hypothèses sur lesquelles repose l'idée, et qui pourraient être fausses.
+What the pre-mortem reveals: the assumptions on which the idea rests, and which could be false.
 
-### c. Remonter l'arbre opportunité → solution (p. 181-182)
+### c. Climbing the opportunity → solution tree (p. 181-182)
 
-Deux phrases à compléter, dans cet ordre :
+Two sentences to complete, in this order:
 
-- « Cette solution répond à l'opportunité cible parce que… »
-- « Résoudre cette opportunité produit le résultat attendu parce que… »
+- "This solution addresses the target opportunity because…"
+- "Solving this opportunity produces the expected outcome because…"
 
-Chaque maillon est une hypothèse (p. 182). Torres ajoute le maillon business : si le résultat visé est un *product outcome*, il faut encore justifier le lien vers le *business outcome* — « les gens qui regardent plus longtemps renouvellent davantage », « le coût des chaînes locales est couvert par les renouvellements » (p. 182).
+Each link is an assumption (p. 182). Torres adds the business link: if the targeted result is a *product outcome*, the link to the *business outcome* must still be justified — "people who watch longer renew more", "the cost of local channels is covered by renewals" (p. 182).
 
-### d. Chercher le mal (p. 183-185)
+### d. Looking for harm (p. 183-185)
 
-L'éthique est la catégorie la plus souvent oubliée (p. 183). Les questions de Torres :
+Ethics is the most often forgotten category (p. 183). Torres's questions:
 
-- Quelles données collecte-t-on ? Le client le sait-il ? Comprend-il l'usage qui en sera fait ? Partage-t-on avec des tiers, et pour quoi faire ? L'accepterait-il s'il savait tout ? (p. 183)
-- Le produit peut-il rendre accro ? Qui exclut-on — par le prix, le temps, le logement, l'accès réseau ? L'inégalité augmente-t-elle ? Expose-t-on des personnes qui ont besoin d'anonymat ? Les relations entre utilisateurs peuvent-elles être abîmées ? Comment des trolls l'exploiteraient-ils ? (p. 184)
-- Pour l'entreprise : la marque, les promesses tenues, le coût d'opportunité (p. 185).
+- What data is collected? Does the customer know? Do they understand the use that will be made of it? Is it shared with third parties, and for what? Would they accept it if they knew everything? (p. 183)
+- Can the product be addictive? Who is excluded — by price, time, housing, network access? Does inequality increase? Are people exposed who need anonymity? Can relationships between users be damaged? How would trolls exploit it? (p. 184)
+- For the company: the brand, promises kept, opportunity cost (p. 185).
 
-Le test le plus opérant du chapitre :
+The most operative test of the chapter:
 
-> « Si le *New York Times* publiait un article sur votre solution — comment elle marche, quelles données vous collectez, comment vous les utilisez, qui en profite et qui n'en profite pas — serait-ce une bonne chose ? Sinon, pourquoi ? » (p. 185, traduit)
+> "If the *New York Times* published an article about your solution — how it works, what data you collect, how you use it, who benefits and who doesn't — would that be a good thing? If not, why?" (p. 185, translated)
 
-## 5. Prioriser : la carte des hypothèses
+## 5. Prioritizing: the assumption map
 
-Torres reprend l'exercice de David Bland (p. 186) et le réduit à deux axes :
+Torres takes up David Bland's exercise (p. 186) and reduces it to two axes:
 
-| Axe | Question | Extrémité gauche / basse | Extrémité droite / haute |
+| Axis | Question | Left / bottom end | Right / top end |
 |---|---|---|---|
-| **Preuve** | Que savons-nous déjà ? | beaucoup de preuves | peu ou pas de preuves |
-| **Importance** | Est-ce contournable si c'est faux ? | facile à contourner | difficile à contourner |
+| **Evidence** | What do we already know? | a lot of evidence | little or no evidence |
+| **Importance** | Is it avoidable if false? | easy to work around | hard to work around |
 
-Le coin **haut-droite** contient les hypothèses « leap of faith » : les plus importantes et les moins étayées (p. 186, 189-190).
+The **top-right** corner contains the "leap of faith" assumptions: the most important and the least supported (p. 186, 189-190).
 
-Trois règles de conduite :
+Three rules of conduct:
 
-1. **Commencer par deux ou trois**, pas par tout le quadrant (p. 190).
-2. **Placer en relatif**, pas en absolu : « plus ou moins de preuves que la précédente ? » (p. 189).
-3. **Dix minutes par idée suffisent** ; l'exercice rapide vaut l'exercice minutieux (p. 189).
+1. **Start with two or three**, not the whole quadrant (p. 190).
+2. **Place relatively**, not absolutely: "more or less evidence than the previous one?" (p. 189).
+3. **Ten minutes per idea suffice**; the quick exercise is worth the meticulous one (p. 189).
 
-## 6. Quatre anti-patterns (p. 190-191)
+## 6. Four anti-patterns (p. 190-191)
 
-| Anti-pattern | Ce qui se passe | Correction |
+| Anti-pattern | What happens | Correction |
 |---|---|---|
-| **Trop peu d'hypothèses** | on rate la plus risquée | viser 20 à 30 pour une idée simple (p. 190) |
-| **Hypothèse formulée en négatif** | « le client ne se souviendra pas de son mot de passe » | la formuler dans le sens qu'il faut pour que l'idée marche (p. 191) |
-| **Hypothèse floue** | « le client aura le temps » | nommer l'action, l'objet, la condition (p. 191) |
-| **Biais de catégorie** | équipe forte en utilisabilité, aveugle en éthique | choisir la méthode qui couvre le point faible (p. 186, 191) |
+| **Too few assumptions** | one misses the riskiest | aim for 20 to 30 for a simple idea (p. 190) |
+| **Assumption phrased negatively** | "the customer won't remember their password" | phrase it in the direction needed for the idea to work (p. 191) |
+| **Vague assumption** | "the customer will have time" | name the action, the object, the condition (p. 191) |
+| **Category bias** | team strong in usability, blind in ethics | choose the method that covers the weak point (p. 186, 191) |
 
-Le point sur la formulation négative mérite d'être retenu : une hypothèse est une **condition de réussite**, pas une crainte. « Le client se souviendra de son mot de passe » se teste ; « il l'oubliera » ne se teste pas de la même façon.
+The point on negative phrasing deserves to be retained: an assumption is a **condition of success**, not a fear. "The customer will remember their password" is testable; "they will forget it" is not testable in the same way.
 
-## 7. Ce que le chapitre ne donne pas
+## 7. What the chapter does not give
 
-- **Aucun seuil de preuve.** Combien d'entretiens, combien de tests avant de considérer une hypothèse étayée ? Le chapitre renvoie au chapitre 10 et à la négociation d'équipe.
-- **Aucune méthode pour choisir entre deux hypothèses également risquées.** La carte donne un ordre partiel, pas un tri.
-- **Aucune garantie sur la vérité des hypothèses générées.** Torres le dit : on cherche à réduire le risque, pas à prouver (p. 203-204, ch. 10).
+- **No evidence threshold.** How many interviews, how many tests before considering an assumption supported? The chapter refers to chapter 10 and to team negotiation.
+- **No method to choose between two equally risky assumptions.** The map gives a partial order, not a sort.
+- **No guarantee about the truth of the generated assumptions.** Torres says it: one seeks to reduce risk, not to prove (p. 203-204, ch. 10).

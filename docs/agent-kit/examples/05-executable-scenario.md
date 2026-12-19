@@ -1,38 +1,38 @@
-# Scénario exécutable — de la US au test qui le prouve
+# Executable scenario — from the US to the test that proves it
 
-*Exemple fictif. Le scénario `S1` de [l'US prête](02-user-story.md) est lié à un test
-d'acceptation, puis projeté en Gherkin. Aucun test n'est réellement exécuté : l'exemple
-montre la forme de la liaison et du rapport, pas une sortie de runner.*
+*Fictitious example. Scenario `S1` from [the ready US](02-user-story.md) is linked to an
+acceptance test, then projected into Gherkin. No test is actually run: the example
+shows the shape of the link and of the report, not runner output.*
 
-**Scénario canonique — `docs/us/01-export-factures-csv.md` :**
+**Canonical scenario — `docs/us/01-export-factures-csv.md`:**
 
 ```text
-### S1 — Export nominal
-Étant donné 1 248 factures émises en mars 2026 pour 2 341 780,00 € HT
-Quand j'exporte mars 2026 en CSV
-Alors le fichier contient 1 248 lignes et le total affiché vaut 2 341 780,00 € HT
+### S1 — Nominal export
+Given 1,248 invoices issued in March 2026 for 2,341,780.00 € excl. tax
+When I export March 2026 as CSV
+Then the file contains 1,248 lines and the displayed total is 2,341,780.00 € excl. tax
 ```
 
-La US reste la spécification. Le test ci-dessous est une **projection** : il porte
-l'identifiant, les valeurs concrètes et le résultat observable, sans reformuler le
-scénario.
+The US remains the specification. The test below is a **projection**: it carries the
+identifier, the concrete values and the observable result, without restating the
+scenario.
 
-## 1. Liaison par défaut — test nommé
+## 1. Default link — named test
 
-`docs/us/00-index.md` déclare la convention :
+`docs/us/00-index.md` declares the convention:
 
 ```text
-## Exécution
+## Execution
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Commande de test | `pytest -q` |
-| Dossier des tests | `tests/` |
-| Liaison par défaut | `test-nommé` |
-| Filtre par scénario | `-k S{n}` |
+| Test command | `pytest -q` |
+| Tests folder | `tests/` |
+| Default link | `named-test` |
+| Per-scenario filter | `-k S{n}` |
 ```
 
-Le test d'acceptation :
+The acceptance test:
 
 ```python
 # tests/acceptance/test_export_factures.py
@@ -41,36 +41,36 @@ from datetime import date
 from app.export import exporter
 
 
-def test_s1_export_nominal_1248_factures():
-    fichier = exporter(date(2026, 3, 1), date(2026, 3, 31))
+def test_s1_export_nominal_1248_invoices():
+    export_file = exporter(date(2026, 3, 1), date(2026, 3, 31))
 
-    assert len(fichier.lignes) == 1248
-    assert fichier.total == "2 341 780,00 € HT"
+    assert len(export_file.lines) == 1248
+    assert export_file.total == "2,341,780.00 € excl. tax"
 ```
 
-La preuve attendue :
+The expected evidence:
 
 ```console
 $ pytest -q tests/acceptance/test_export_factures.py -k S1
 1 passed
 ```
 
-Le nom du test contient `S1` ; le filtre `-k S1` exécute ce scénario seul. C'est un test
-d'acceptation : il parle en vocabulaire métier et vérifie le résultat observable, pas le
-détail d'implémentation de l'export.
+The test name contains `S1`; the `-k S1` filter runs that scenario alone. It is an acceptance
+test: it speaks in business vocabulary and checks the observable result, not the
+implementation detail of the export.
 
-## 2. Variante — projection Gherkin
+## 2. Variant — Gherkin projection
 
-Si le projet a déjà un runner BDD, le même scénario devient :
+If the project already has a BDD runner, the same scenario becomes:
 
 ```gherkin
 # tests/features/export_factures.feature
 @S1
-Fonctionnalité: Export des factures d'un mois
-  Scénario: Export nominal
-    Étant donné 1 248 factures émises en mars 2026 pour 2 341 780,00 € HT
-    Quand j'exporte mars 2026 en CSV
-    Alors le fichier contient 1 248 lignes et le total affiché vaut 2 341 780,00 € HT
+Feature: Export invoices for a month
+  Scenario: Nominal export
+    Given 1,248 invoices issued in March 2026 for 2,341,780.00 € excl. tax
+    When I export March 2026 as CSV
+    Then the file contains 1,248 lines and the displayed total is 2,341,780.00 € excl. tax
 ```
 
 ```python
@@ -82,57 +82,57 @@ from behave import then, when
 from app.export import exporter
 
 
-@when("j'exporte {mois} en CSV")
-def export_mois(context, mois):
-    annee, numero = mois.split()
-    context.fichier = exporter(date(int(annee), 3, 1), date(int(annee), 3, 31))
+@when("I export {month} as CSV")
+def export_month(context, month):
+    year, number = month.split()
+    context.export_file = exporter(date(int(year), 3, 1), date(int(year), 3, 31))
 
 
-@then("le fichier contient {nombre:d} lignes et le total affiché vaut {total}")
-def verifie_export(context, nombre, total):
-    assert len(context.fichier.lignes) == nombre
-    assert context.fichier.total == total
+@then("the file contains {count:d} lines and the displayed total is {total}")
+def verify_export(context, count, total):
+    assert len(context.export_file.lines) == count
+    assert context.export_file.total == total
 ```
 
-La preuve attendue :
+The expected evidence:
 
 ```console
 $ behave tests/features/export_factures.feature --tags @S1
 1 scenario passed
 ```
 
-Le `.feature` vit dans `tests/features/`, pas dans `docs/us/`. `@S1` est la clé de
-liaison ; la step definition est le code exécutable. **Sans step definition ni runner, le
-`.feature` ne prouve rien** : il est classé `spec seule`.
+The `.feature` lives in `tests/features/`, not in `docs/us/`. `@S1` is the link
+key; the step definition is the executable code. **Without a step definition or runner, the
+`.feature` proves nothing**: it is classified as `spec only`.
 
-## 3. Le rapport `/verify-us`
+## 3. The `/verify-us` report
 
 ```text
 ### Verdict
 
-CONFORME — S1 est lié à un test d'acceptation vert, et le diff n'implémente rien du hors-périmètre.
+COMPLIANT — S1 is linked to a passing acceptance test, and the diff implements nothing out of scope.
 
-### Couverture des scénarios
+### Scenario coverage
 
-| Scénario | Type | Liaison (fichier:ligne) | Vert ? | Asserte ? | Rouge d'abord ? | Preuve |
+| Scenario | Type | Link (file:line) | Green? | Asserts? | Red first? | Evidence |
 |---|---|---|---|---|---|---|
-| S1 | test nommé | tests/acceptance/test_export_factures.py:7 | oui | oui (1 248 lignes, total `2 341 780,00 € HT`) | oui (`AssertionError` sur la base) | `pytest -q … -k S1` → 1 passed ; sur la base : 1 failed |
+| S1 | named test | tests/acceptance/test_export_factures.py:7 | yes | yes (1,248 lines, total `2,341,780.00 € excl. tax`) | yes (`AssertionError` on the base) | `pytest -q … -k S1` → 1 passed ; on the base: 1 failed |
 
-### Scénarios non couverts
+### Uncovered scenarios
 
-Aucun.
+None.
 
-### Spécifications sans preuve exécutable
+### Specifications without executable evidence
 
-Aucune : le `.feature` de la variante Gherkin n'est pas utilisé dans ce projet.
+None: the `.feature` of the Gherkin variant is not used in this project.
 ```
 
-## 4. Ce que l'exemple ne prouve pas
+## 4. What the example does not prove
 
-- **La sensibilité fine du test** : il asserte les valeurs du scénario, mais une assertion
-  peut rester trop faible. C'est l'objet de `mutation-testing`.
-- **L'ordre de travail** : le rouge sur la base prouve que le test échoue sans le diff, pas
-  qu'il a été écrit avant le code. Cette preuve vient de `tdd-pair`.
-- **L'équivalence sémantique US ↔ test** : l'exemple conserve les valeurs, pas chaque mot.
-- **L'exécution réelle** : les sorties `1 passed` et `1 scenario passed` sont des formes de
-  preuve attendues, pas des sorties produites par le kit.
+- **Fine test sensitivity**: it asserts the scenario values, but an assertion
+  may remain too weak. That is the purpose of `mutation-testing`.
+- **Work order**: red on the base proves that the test fails without the diff, not
+  that it was written before the code. That proof comes from `tdd-pair`.
+- **Semantic equivalence US ↔ test**: the example keeps the values, not every word.
+- **Actual execution**: the outputs `1 passed` and `1 scenario passed` are expected
+  evidence shapes, not outputs produced by the kit.

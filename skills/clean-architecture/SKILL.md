@@ -46,7 +46,7 @@ A boundary without a named axis of change is accidental complexity. A partial bo
 
 | Evidence | Command | Observable failure |
 |---|---|---|
-| Import direction | project `<boundary-command>` (`lint-imports`, `depcruise`, ArchUnit, `deptrac`, `go-arch-lint`…) | edge inside → outside, `fichier:ligne` |
+| Import direction | project `<boundary-command>` (`lint-imports`, `depcruise`, ArchUnit, `deptrac`, `go-arch-lint`…) | edge inside → outside, `file:line` |
 | Port provenance | “port owner” rule of the same tool, or path + import | port in the adapter, or adapter imported by the domain |
 | Core without infrastructure | `<core-test-command>` with adapters absent or not started | import error, or red test on a domain that reaches the infra |
 | Diff scope | `git diff --name-only --diff-filter=ACM` + declared denylist | a modified internal file contains an infra symbol |

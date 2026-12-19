@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Construit une livraison par hôte à partir des artefacts canoniques du kit.
+"""Build a per-host delivery from the kit's canonical artifacts.
 
-La source est neutre : `skills/`, `agents/`, `commands/` et `docs/agent-kit/`.
-Une cible est un manifeste JSON dans `targets/` qui déclare trois choses :
+The source is neutral: `skills/`, `agents/`, `commands/` and `docs/agent-kit/`.
+A target is a JSON manifest in `targets/` that declares three things:
 
-1. où chaque artefact atterrit chez l'hôte (`paths`) ;
-2. quels champs de frontmatter l'hôte attend (`frontmatter`) ;
-3. comment traduire une capacité canonique (`access`, `isolation`) en configuration d'hôte.
+1. where each artifact lands on the host (`paths`);
+2. which frontmatter fields the host expects (`frontmatter`);
+3. how to translate a canonical capability (`access`, `isolation`) into host configuration.
 
-Le contenu n'est jamais réécrit : seuls le chemin et le frontmatter sont projetés.
-Le corps Markdown est recopié à l'identique.
+Content is never rewritten: only the path and frontmatter are projected.
+The Markdown body is copied verbatim.
 
-Usage :
-    python3 scripts/build.py                      # toutes les cibles → dist/
+Usage:
+    python3 scripts/build.py                      # all targets → dist/
     python3 scripts/build.py --target opencode-v2
-    python3 scripts/build.py --install            # + copie le dossier d'hôte à la racine
-    python3 scripts/build.py --zip                # + dist/<cible>.zip
-    python3 scripts/build.py --check              # échoue si dist/ ou l'installation dérive
+    python3 scripts/build.py --install            # also copy the host folder to the repository root
+    python3 scripts/build.py --zip                # also produce dist/<target>.zip
+    python3 scripts/build.py --check              # fail if dist/ or the install has drifted
     python3 scripts/build.py --clean
 
-Aucune dépendance : bibliothèque standard seule.
+No dependencies: standard library only.
 """
 
 from __future__ import annotations
@@ -33,15 +33,15 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-# Les scripts ne forment pas un paquet : le module partagé vit à côté, et Python
-# ne l'ajoute pas au chemin quand le script est chargé par les tests.
+# The scripts are not a package: the shared module lives next to them, and
+# Python does not add it to the path when the script is loaded by tests.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit_layout import DOCS_ROOT, TARGETS_ROOT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = "dist"
 
-# Les artefacts canoniques, dans l'ordre de construction.
+# The canonical artifacts, in build order.
 SOURCES = (
     ("skills", "skills"),
     ("agents", "agents"),
@@ -49,18 +49,18 @@ SOURCES = (
 )
 
 REQUIRED_TARGET_KEYS = ("name", "paths", "frontmatter")
-# Champs neutres de la source : traduits par la cible, jamais recopiés.
+# Neutral source fields: translated by the target, never copied as-is.
 CAPABILITIES = ("access", "isolation")
-# Champs de frontmatter qui restent facultatifs même si la cible les projette.
-# `agent` est une capacité optionnelle d'une commande : une commande sans agent
-# reste constructible.
+# Frontmatter fields that remain optional even when the target projects them.
+# `agent` is an optional capability of a command: a command without an agent
+# remains buildable.
 OPTIONAL_FIELDS = {"commands": {"agent"}}
 SAFE_SCALAR = re.compile(r"^[A-Za-z0-9_./-]+$")
 IGNORED = shutil.ignore_patterns(".DS_Store")
 
 
 class BuildError(Exception):
-    """Une source ou une cible ne permet pas de construire une livraison."""
+    """A source or target cannot produce a delivery."""
 
 
 # --------------------------------------------------------------------------- #
@@ -69,17 +69,17 @@ class BuildError(Exception):
 
 
 def parse_frontmatter(path: Path) -> tuple[dict[str, str], str]:
-    """Lit un frontmatter YAML plat et rend `(valeurs brutes, corps)`.
+    """Read a flat YAML frontmatter and return `(raw values, body)`.
 
-    Les valeurs sont gardées telles quelles : une description qui contient
-    `: ` ou une apostrophe est réémise à l'identique, sans requoting.
+    Values are kept as-is: a description containing `: ` or an apostrophe is
+    re-emitted unchanged, without re-quoting.
     """
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---\n"):
-        raise BuildError(f"{path}: frontmatter absent")
+        raise BuildError(f"{path}: missing frontmatter")
     end = text.find("\n---\n", 4)
     if end == -1:
-        raise BuildError(f"{path}: frontmatter non fermé")
+        raise BuildError(f"{path}: unclosed frontmatter")
 
     values: dict[str, str] = {}
     for line in text[4:end].splitlines():
@@ -87,19 +87,19 @@ def parse_frontmatter(path: Path) -> tuple[dict[str, str], str]:
             continue
         key, sep, value = line.partition(":")
         if not sep:
-            raise BuildError(f"{path}: ligne de frontmatter illisible : {line!r}")
+            raise BuildError(f"{path}: unreadable frontmatter line: {line!r}")
         values[key.strip()] = value.strip()
     return values, text[end + 5 :]
 
 
 def yaml_scalar(value: object) -> str:
-    """Rend une valeur injectée par une cible, en la quotant si nécessaire."""
+    """Render a value injected by a target, quoting it if needed."""
     text = str(value)
     return text if SAFE_SCALAR.match(text) else json.dumps(text, ensure_ascii=False)
 
 
 def yaml_block(key: str, value: object) -> str:
-    """Rend une entrée de frontmatter : scalaire, mapping ou liste de mappings."""
+    """Render a frontmatter entry: scalar, mapping, or list of mappings."""
     if isinstance(value, dict):
         lines = [f"{key}:"]
         lines += [f"  {k}: {yaml_scalar(v)}" for k, v in value.items()]
@@ -108,7 +108,7 @@ def yaml_block(key: str, value: object) -> str:
         lines = [f"{key}:"]
         for item in value:
             if not isinstance(item, dict):
-                raise BuildError(f"frontmatter : {key} attend une liste de mappings")
+                raise BuildError(f"frontmatter: {key} expects a list of mappings")
             for index, (k, v) in enumerate(item.items()):
                 lines.append(f"{'  - ' if index == 0 else '    '}{k}: {yaml_scalar(v)}")
         return "\n".join(lines)
@@ -120,22 +120,22 @@ def render_frontmatter(blocks: list[str], body: str) -> str:
 
 
 def project(path: Path, target: dict, kind: str) -> str:
-    """Projette un artefact canonique vers le frontmatter attendu par l'hôte."""
+    """Project a canonical artifact to the frontmatter expected by the host."""
     meta, body = parse_frontmatter(path)
     keys = target["frontmatter"][kind]
     optional = OPTIONAL_FIELDS.get(kind, set())
     missing = [key for key in keys if key not in meta and key not in optional]
     if missing:
-        raise BuildError(f"{path}: champ(s) requis par « {target['name']} » absent(s) : {missing}")
+        raise BuildError(f"{path}: field(s) required by \"{target['name']}\" missing: {missing}")
 
-    # Un champ de la source que la cible ne projette pas disparaîtrait sans bruit :
-    # le build réussirait, et le champ ne serait absent qu'à l'installation.
-    # Les capacités sont les seules exceptions : elles sont traduites, pas recopiées.
+    # A source field the target does not project would disappear silently:
+    # the build would succeed, and the field would only be missing at install time.
+    # Capabilities are the only exceptions: they are translated, not copied as-is.
     unprojected = [key for key in meta if key not in keys and key not in CAPABILITIES]
     if unprojected:
         raise BuildError(
-            f"{path}: champ(s) de source non projeté(s) par « {target['name']} » : {unprojected} "
-            "— déclarer le champ dans targets/*.json, ou le retirer de la source"
+            f"{path}: source field(s) not projected by \"{target['name']}\": {unprojected} "
+            "— declare the field in targets/*.json, or remove it from the source"
         )
 
     blocks = [f"{key}: {meta[key]}" for key in keys if key in meta]
@@ -147,7 +147,7 @@ def project(path: Path, target: dict, kind: str) -> str:
         bundle = target.get(capability, {}).get(value)
         if bundle is None:
             raise BuildError(
-                f"{path}: {capability} « {value} » non traduit par la cible « {target['name']} »"
+                f"{path}: {capability} \"{value}\" not translated by target \"{target['name']}\""
             )
         blocks += [yaml_block(key, item) for key, item in bundle.items()]
 
@@ -155,41 +155,41 @@ def project(path: Path, target: dict, kind: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# Cibles
+# Targets
 # --------------------------------------------------------------------------- #
 
 
 def load_targets(root: Path) -> dict[str, dict]:
     folder = root / TARGETS_ROOT
     if not folder.is_dir():
-        raise BuildError(f"{TARGETS_ROOT}/ absent : aucune cible à construire")
+        raise BuildError(f"{TARGETS_ROOT}/ missing: no target to build")
 
     targets: dict[str, dict] = {}
     for path in sorted(folder.glob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as error:
-            raise BuildError(f"{path}: JSON invalide ({error})") from error
+            raise BuildError(f"{path}: invalid JSON ({error})") from error
 
         missing = [key for key in REQUIRED_TARGET_KEYS if key not in data]
         if missing:
-            raise BuildError(f"{path}: clé(s) manquante(s) : {missing}")
+            raise BuildError(f"{path}: missing key(s): {missing}")
         for kind, _ in SOURCES:
             if kind not in data["paths"]:
-                raise BuildError(f"{path}: chemin « {kind} » absent")
+                raise BuildError(f"{path}: path \"{kind}\" missing")
             if "{name}" not in data["paths"][kind] and kind != "docs":
-                raise BuildError(f"{path}: le chemin « {kind} » doit contenir {{name}}")
+                raise BuildError(f"{path}: path \"{kind}\" must contain {{name}}")
             if kind not in data["frontmatter"]:
-                raise BuildError(f"{path}: frontmatter « {kind} » absent")
+                raise BuildError(f"{path}: frontmatter \"{kind}\" missing")
         targets[data["name"]] = data
 
     if not targets:
-        raise BuildError(f"{TARGETS_ROOT}/ ne contient aucun manifeste")
+        raise BuildError(f"{TARGETS_ROOT}/ contains no manifest")
     return targets
 
 
 # --------------------------------------------------------------------------- #
-# Construction
+# Build
 # --------------------------------------------------------------------------- #
 
 
@@ -199,7 +199,7 @@ def emit_artifacts(root: Path, target: dict, dest: Path) -> int:
     for kind, source in SOURCES:
         folder = root / source
         if not folder.is_dir():
-            raise BuildError(f"{source}/ absent : la source du kit est incomplète")
+            raise BuildError(f"{source}/ missing: the kit source is incomplete")
 
         for entry in sorted(folder.iterdir()):
             if kind == "skills":
@@ -240,7 +240,7 @@ def build(root: Path = ROOT, names: list[str] | None = None, dest: Path | None =
 
     unknown = [name for name in selected if name not in targets]
     if unknown:
-        raise BuildError(f"cible(s) inconnue(s) : {', '.join(unknown)} — connues : {', '.join(sorted(targets))}")
+        raise BuildError(f"unknown target(s): {', '.join(unknown)} — known: {', '.join(sorted(targets))}")
 
     base = dest or root / DIST
     base.mkdir(parents=True, exist_ok=True)
@@ -256,7 +256,7 @@ def snapshot(folder: Path) -> dict[str, bytes]:
 
 
 def check(root: Path = ROOT, names: list[str] | None = None) -> list[str]:
-    """Compare `dist/` à une construction fraîche, puis l'installation à `dist/`."""
+    """Compare `dist/` to a fresh build, then the install to `dist/`."""
     problems: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
         fresh = build(root, names, Path(tmp))
@@ -264,38 +264,38 @@ def check(root: Path = ROOT, names: list[str] | None = None) -> list[str]:
             expected = snapshot(built)
             committed = snapshot(root / DIST / built.name)
             if not committed:
-                problems.append(f"[dist] {built.name}/ absent ou vide : lancer le build")
+                problems.append(f"[dist] {built.name}/ missing or empty: run the build")
                 continue
             for path in sorted(expected.keys() - committed.keys()):
-                problems.append(f"[dist] {built.name}/{path} manquant")
+                problems.append(f"[dist] {built.name}/{path} missing")
             for path in sorted(committed.keys() - expected.keys()):
-                problems.append(f"[dist] {built.name}/{path} en trop")
+                problems.append(f"[dist] {built.name}/{path} unexpected")
             for path in sorted(expected.keys() & committed.keys()):
                 if expected[path] != committed[path]:
-                    problems.append(f"[dist] {built.name}/{path} diffère de la source")
+                    problems.append(f"[dist] {built.name}/{path} differs from source")
     for name in names or sorted(load_targets(root)):
         problems += check_install(root, name)
     return problems
 
 
-# Marqueur écrit dans le dossier installé : il distingue notre copie d'un
-# dossier que l'utilisateur aurait écrit à la main.
+# Marker written into the installed folder: it distinguishes our copy from a
+# folder the user would have written by hand.
 INSTALL_MARKER = ".agent-kit-install"
 
 
 def install(root: Path = ROOT, name: str = "opencode-v2", force: bool = False) -> Path:
-    """Rend le kit utilisable dans le dépôt : recopie `<top>/` à la racine.
+    """Make the kit usable in the repository: copy `<top>/` to the root.
 
-    Une copie plutôt qu'un lien symbolique : un hôte qui rescanne son dossier de
-    configuration remplace le lien par un dossier vide, et les skills
-    disparaissent. La copie survit au rescan ; elle reste gitignorée.
+    A copy rather than a symlink: a host that rescans its configuration folder
+    replaces the link with an empty folder, and the skills disappear. The copy
+    survives a rescan; it remains gitignored.
     """
     targets = load_targets(root)
     if name not in targets:
-        raise BuildError(f"cible inconnue : {name}")
+        raise BuildError(f"unknown target: {name}")
     built = root / DIST / name
     if not built.is_dir():
-        raise BuildError(f"{DIST}/{name}/ absent : construire d'abord")
+        raise BuildError(f"{DIST}/{name}/ missing: build first")
 
     top = Path(targets[name]["paths"]["skills"]).parts[0]
     dest = root / top
@@ -305,7 +305,7 @@ def install(root: Path = ROOT, name: str = "opencode-v2", force: bool = False) -
         dest.unlink()
     elif dest.is_dir():
         if any(dest.iterdir()) and not ours and not force:
-            raise BuildError(f"{top} non vide : refus d'écraser sans --force")
+            raise BuildError(f"{top} is not empty: refusing to overwrite without --force")
         shutil.rmtree(dest)
 
     shutil.copytree(built / top, dest)
@@ -314,11 +314,10 @@ def install(root: Path = ROOT, name: str = "opencode-v2", force: bool = False) -
 
 
 def installed_folder(root: Path, target: dict) -> Path | None:
-    """Rend le dossier d'hôte installé pour cette cible, ou `None`.
+    """Return the installed host folder for this target, or `None`.
 
-    Deux cibles peuvent viser le même dossier (`.opencode/`) : le marqueur dit
-    laquelle est réellement installée, et une cible non installée n'est pas
-    comparée.
+    Two targets may point to the same folder (`.opencode/`): the marker says
+    which one is actually installed, and an uninstalled target is not compared.
     """
     dest = root / Path(target["paths"]["skills"]).parts[0]
     if dest.is_symlink():
@@ -330,8 +329,8 @@ def installed_folder(root: Path, target: dict) -> Path | None:
 
 
 def check_install(root: Path, name: str) -> list[str]:
-    """Compare le dossier installé à `dist/<cible>/` ; une source modifiée sans
-    `--install` laisse une installation périmée que `--check` doit signaler."""
+    """Compare the installed folder to `dist/<target>/`; a source modified without
+    `--install` leaves a stale install that `--check` must report."""
     target = load_targets(root)[name]
     dest = installed_folder(root, target)
     if dest is None:
@@ -340,21 +339,21 @@ def check_install(root: Path, name: str) -> list[str]:
     top = Path(target["paths"]["skills"]).parts[0]
     built = root / DIST / name / top
     if not built.is_dir():
-        return [f"[install] {top}/ installé mais {DIST}/{name}/ absent : relancer le build"]
+        return [f"[install] {top}/ installed but {DIST}/{name}/ missing: rebuild"]
 
     expected = snapshot(built)
-    # Le marqueur et le `.gitignore` que l'hôte écrit dans son dossier ne
-    # viennent pas de `dist/` : ce sont des fichiers locaux, pas une dérive.
+    # The marker and the `.gitignore` that the host writes into its folder do
+    # not come from `dist/`: they are local files, not drift.
     local = {INSTALL_MARKER, ".gitignore"}
     installed = {k: v for k, v in snapshot(dest).items() if k not in local}
     problems: list[str] = []
     for path in sorted(expected.keys() - installed.keys()):
-        problems.append(f"[install] {top}/{path} manquant : relancer --install")
+        problems.append(f"[install] {top}/{path} missing: rerun --install")
     for path in sorted(installed.keys() - expected.keys()):
-        problems.append(f"[install] {top}/{path} en trop : relancer --install")
+        problems.append(f"[install] {top}/{path} unexpected: rerun --install")
     for path in sorted(expected.keys() & installed.keys()):
         if expected[path] != installed[path]:
-            problems.append(f"[install] {top}/{path} diffère de {DIST}/ : relancer --install")
+            problems.append(f"[install] {top}/{path} differs from {DIST}/: rerun --install")
     return problems
 
 
@@ -365,10 +364,10 @@ def archive(root: Path = ROOT, names: list[str] | None = None) -> list[Path]:
 
     for name in selected:
         if name not in targets:
-            raise BuildError(f"cible inconnue : {name}")
+            raise BuildError(f"unknown target: {name}")
         folder = root / DIST / name
         if not folder.is_dir():
-            raise BuildError(f"{DIST}/{name}/ absent : construire d'abord")
+            raise BuildError(f"{DIST}/{name}/ missing: build first")
         out = root / DIST / f"{name}.zip"
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as bundle:
             for path in sorted(folder.rglob("*")):
@@ -382,7 +381,7 @@ def clean(root: Path = ROOT) -> None:
     folder = root / DIST
     if folder.is_dir():
         shutil.rmtree(folder)
-    # Ne pas laisser une installation pointer vers une source supprimée.
+    # Do not leave an installation pointing to a removed source.
     for manifest in (root / TARGETS_ROOT).glob("*.json") if (root / TARGETS_ROOT).is_dir() else ():
         try:
             top = Path(json.loads(manifest.read_text(encoding="utf-8"))["paths"]["skills"]).parts[0]
@@ -396,25 +395,25 @@ def clean(root: Path = ROOT) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Construit la livraison par hôte.")
-    parser.add_argument("--target", action="append", help="cible à construire (répétable)")
-    parser.add_argument("--dest", type=Path, help="dossier de sortie (défaut : dist/)")
-    parser.add_argument("--install", nargs="?", const="opencode-v2", metavar="CIBLE",
-                        help="recopie le dossier d'hôte à la racine (défaut : opencode-v2)")
+    parser = argparse.ArgumentParser(description="Build the per-host delivery.")
+    parser.add_argument("--target", action="append", help="target to build (repeatable)")
+    parser.add_argument("--dest", type=Path, help="output folder (default: dist/)")
+    parser.add_argument("--install", nargs="?", const="opencode-v2", metavar="TARGET",
+                        help="copy the host folder to the root (default: opencode-v2)")
     parser.add_argument("--force", action="store_true",
-                        help="autorise --install à écraser un dossier non vide")
-    parser.add_argument("--zip", action="store_true", help="écrit aussi un zip par cible")
-    parser.add_argument("--check", action="store_true", help="échoue si dist/ dérive")
-    parser.add_argument("--clean", action="store_true", help="supprime dist/")
+                        help="allow --install to overwrite a non-empty folder")
+    parser.add_argument("--zip", action="store_true", help="also write one zip per target")
+    parser.add_argument("--check", action="store_true", help="fail if dist/ has drifted")
+    parser.add_argument("--clean", action="store_true", help="remove dist/")
     args = parser.parse_args(argv)
 
     try:
         if args.dest and args.install:
-            raise BuildError("--install et --dest sont incompatibles")
+            raise BuildError("--install and --dest are incompatible")
 
         if args.clean:
             clean()
-            print(f"{DIST}/ supprimé")
+            print(f"{DIST}/ removed")
             return 0
 
         if args.check:
@@ -422,9 +421,9 @@ def main(argv: list[str] | None = None) -> int:
             if problems:
                 for problem in problems:
                     print(f"  - {problem}")
-                print(f"\n{len(problems)} dérive(s) entre dist/ et la source")
+                print(f"\n{len(problems)} drift(s) between dist/ and the source")
                 return 1
-            print("dist/ est à jour")
+            print("dist/ is up to date")
             return 0
 
         built = build(names=args.target, dest=args.dest)
@@ -432,7 +431,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}/")
 
         if args.install:
-            print(f"  installé {install(name=args.install, force=args.force)}")
+            print(f"  installed {install(name=args.install, force=args.force)}")
         if args.zip:
             for path in archive(names=args.target):
                 print(f"  archive {path.relative_to(ROOT)}")

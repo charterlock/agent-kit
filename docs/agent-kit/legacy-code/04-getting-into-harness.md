@@ -1,8 +1,8 @@
-# Chapitres 9 et 10 — Entrer dans le harnais de test (p. 105-150)
+# Chapters 9 and 10 — Getting into the test harness (p. 105-150)
 
-Le cœur opératoire du livre. Tant qu'une classe ne peut pas être instanciée et qu'une méthode ne peut pas être exécutée dans un test, il n'y a pas de filet — et sans filet, pas de changement sûr. Ces deux chapitres sont un **catalogue de cas** : chaque situation concrète, la technique qui en sort, et le prix à payer.
+The operational heart of the book. As long as a class cannot be instantiated and a method cannot be executed in a test, there is no net — and without a net, no safe change. These two chapters are a **catalog of cases**: each concrete situation, the technique that gets out of it, and the price to pay.
 
-La règle d'entrée est donnée au chapitre 9 (p. 105) : **essayer d'abord**. On écrit le test de construction, on laisse le compilateur dire ce qui manque, et on découvre le vrai obstacle au lieu de le supposer.
+The entry rule is given in chapter 9 (p. 105): **try first**. You write the construction test, let the compiler say what is missing, and discover the real obstacle instead of assuming it.
 
 ```java
 public void testCreate() {
@@ -10,24 +10,24 @@ public void testCreate() {
 }
 ```
 
-> « The best way to see if you will have trouble instantiating a class in a test harness is to just try to do it. » (p. 107)
+> "The best way to see if you will have trouble instantiating a class in a test harness is to just try to do it." (p. 107)
 
-## 1. Les quatre problèmes du chapitre 9
+## 1. The four problems of chapter 9
 
-Feathers les énumère dès la première page (p. 105) :
+Feathers lists them from the first page (p. 105):
 
-1. **Les objets de la classe ne peuvent pas être créés facilement.**
-2. **Le harnais de test ne compile pas facilement avec la classe dedans.**
-3. **Le constructeur qu'on doit utiliser a de mauvais effets de bord.**
-4. **Un travail significatif se fait dans le constructeur, et il faut l'observer.**
+1. **The class's objects cannot be created easily.**
+2. **The test harness does not compile easily with the class in it.**
+3. **The constructor we must use has bad side effects.**
+4. **Significant work happens in the constructor, and we need to observe it.**
 
-Les sept cas qui suivent sont des instances de ces quatre problèmes. Un agent qui sait lequel des quatre il rencontre choisit plus vite sa technique.
+The seven cases that follow are instances of those four problems. An agent that knows which of the four it is facing chooses its technique faster.
 
-## 2. Cas 1 — Le paramètre irritant (p. 106-112)
+## 2. Case 1 — The irritating parameter (p. 106-112)
 
-### Le problème
+### The problem
 
-`CreditValidator` prend trois paramètres (p. 106) :
+`CreditValidator` takes three parameters (p. 106):
 
 ```java
 public CreditValidator(RGHConnection connection,
@@ -35,12 +35,12 @@ public CreditValidator(RGHConnection connection,
                        String validatorID)
 ```
 
-- `CreditMaster` charge un fichier en lecture seule : **pas un problème** (p. 108).
-- `RGHConnection` ouvre une connexion réseau vers un serveur : **le paramètre irritant**. Il est lent, le serveur n'est pas toujours disponible, et le test dépend d'un tiers.
+- `CreditMaster` loads a read-only file: **not a problem** (p. 108).
+- `RGHConnection` opens a network connection to a server: **the irritating parameter**. It is slow, the server is not always available, and the test depends on a third party.
 
-### La sortie : `Extract Interface` puis un fake
+### The way out: `Extract Interface` then a fake
 
-On extrait `IRGHConnection` de `RGHConnection`, puis on écrit un fake minimal (p. 109) :
+You extract `IRGHConnection` from `RGHConnection`, then write a minimal fake (p. 109):
 
 ```java
 public class FakeConnection implements IRGHConnection {
@@ -52,22 +52,22 @@ public class FakeConnection implements IRGHConnection {
 }
 ```
 
-Le fake **semble** violer toutes les règles du code de production — champ public, méthodes vides, `null` en retour. Et c'est acceptable, parce que **ce n'est pas du code de production** (p. 110) : les règles sont différentes pour une classe qui rend le test possible. La règle du livre : le code de test n'a pas à respecter les standards du code de production, mais il doit rester **propre et lisible** (p. 110). Les trois lignes dupliquées des tests vont dans `setUp()`.
+The fake **seems** to violate every rule of production code — public field, empty methods, `null` return. And that is acceptable, because **it is not production code** (p. 110): the rules are different for a class that makes testing possible. The book's rule: test code does not have to meet production standards, but it must remain **clean and readable** (p. 110). The three duplicated lines in the tests go into `setUp()`.
 
-### Les deux variantes
+### The two variants
 
-| Technique | Quand | Limite | Page |
+| Technique | When | Limit | Page |
 |---|---|---|---|
-| **`Pass Null`** | le paramètre n'est pas utilisé par le code testé | Java/C# uniquement : il faut que le runtime lève une exception. En C/C++, corruption mémoire silencieuse | 111 |
-| **`Subclass and Override Method`** | la dépendance est créée par un appel de méthode dans le constructeur (`connect()`), pas par le constructeur lui-même | il faut être sûr de ne pas altérer le comportement testé | 112 |
+| **`Pass Null`** | the parameter is not used by the code under test | Java/C# only: the runtime must throw an exception. In C/C++, silent memory corruption | 111 |
+| **`Subclass and Override Method`** | the dependency is created by a method call in the constructor (`connect()`), not by the constructor itself | you must be sure not to alter the tested behavior | 112 |
 
-`Pass Null` n'est **pas** une technique de production : « Don't pass null in production code unless you have no other choice » (p. 111). En production, le livre renvoie au **Null Object Pattern** (p. 112), avec l'avertissement qui va avec : un `NullEmployee` fausse un comptage (`employeesPaid++` compte les employés fantômes).
+`Pass Null` is **not** a production technique: "Don't pass null in production code unless you have no other choice" (p. 111). In production, the book refers to the **Null Object Pattern** (p. 112), with the accompanying warning: a `NullEmployee` skews a count (`employeesPaid++` counts ghost employees).
 
-## 3. Cas 2 — La dépendance cachée (p. 113-116)
+## 3. Case 2 — The hidden dependency (p. 113-116)
 
-### Le problème
+### The problem
 
-`mailing_list_dispatcher` crée son `mail_service` **dans l'initialiseur du constructeur** (p. 113) :
+`mailing_list_dispatcher` creates its `mail_service` **in the constructor initializer** (p. 113):
 
 ```cpp
 mailing_list_dispatcher::mailing_list_dispatcher()
@@ -83,11 +83,11 @@ mailing_list_dispatcher::mailing_list_dispatcher()
 }
 ```
 
-On peut créer l'objet, mais le test envoie du vrai courrier. La dépendance n'est pas dans la signature : elle est **cachée dans le corps**.
+You can create the object, but the test sends real mail. The dependency is not in the signature: it is **hidden in the body**.
 
-### La sortie : `Parameterize Constructor` (p. 114)
+### The way out: `Parameterize Constructor` (p. 114)
 
-On extrait le corps dans un constructeur qui accepte le service, et l'ancien constructeur délègue :
+You extract the body into a constructor that accepts the service, and the old constructor delegates:
 
 ```cpp
 mailing_list_dispatcher::mailing_list_dispatcher()
@@ -98,17 +98,17 @@ mailing_list_dispatcher::mailing_list_dispatcher(mail_service *service)
 { ... }
 ```
 
-Le point que Feathers souligne : **les clients existants n'ont pas à changer** (p. 114). C'est ce qui rend la technique utilisable sans tests. Ensuite seulement, `Extract Interface` sur `mail_service` permet un fake.
+The point Feathers emphasizes: **existing clients do not have to change** (p. 114). That is what makes the technique usable without tests. Only then does `Extract Interface` on `mail_service` allow a fake.
 
-## 4. Cas 3 — Le « construction blob » (p. 116-118)
+## 4. Case 3 — The "construction blob" (p. 116-118)
 
-### Le problème
+### The problem
 
-`WatercolorPane` construit `Panel`, `FocusWidget` et consorts dans son constructeur, avec des appels en cascade (p. 117). Le constructeur fait un travail significatif qu'on veut observer, et les objets créés sont difficiles à fabriquer.
+`WatercolorPane` constructs `Panel`, `FocusWidget` and the like in its constructor, with cascading calls (p. 117). The constructor does significant work that we want to observe, and the created objects are hard to make.
 
-### La sortie : `Supersede Instance Variable` (p. 117)
+### The way out: `Supersede Instance Variable` (p. 117)
 
-On ajoute un setter qui remplace l'instance **après** construction :
+You add a setter that replaces the instance **after** construction:
 
 ```cpp
 void supersedeCursor(FocusWidget *newCursor) {
@@ -117,38 +117,38 @@ void supersedeCursor(FocusWidget *newCursor) {
 }
 ```
 
-| Langage | Piège |
+| Language | Trap |
 |---|---|
-| **C++** | il faut `delete` l'ancien objet : le destructeur peut détruire des choses passées au constructeur. « we can introduce some subtle bugs » (p. 117) |
-| **Java/C#** | le GC s'en occupe, mais **ne jamais utiliser la méthode en production** : les objets remplacés peuvent gérer des ressources (p. 117) |
+| **C++** | you must `delete` the old object: the destructor may destroy things passed to the constructor. "we can introduce some subtle bugs" (p. 117) |
+| **Java/C#** | the GC handles it, but **never use the method in production**: replaced objects may hold resources (p. 117) |
 
-Feathers est explicite sur son propre usage : « I don't like to use Supersede Instance Variable unless I can't avoid it » (p. 118). Il l'utilise en C++ parce que `Extract and Override Factory Method` **ne marche pas dans un constructeur C++** (un constructeur de base ne peut pas appeler une fonction virtuelle de la classe dérivée).
+Feathers is explicit about his own use: "I don't like to use Supersede Instance Variable unless I can't avoid it" (p. 118). He uses it in C++ because `Extract and Override Factory Method` **does not work in a C++ constructor** (a base constructor cannot call a virtual function of the derived class).
 
-## 5. Cas 4 — La dépendance globale irritante (p. 118-127)
+## 5. Case 4 — The irritating global dependency (p. 118-127)
 
-### Le problème
+### The problem
 
-Le constructeur de `Facility` appelle un singleton (p. 119) :
+The `Facility` constructor calls a singleton (p. 119):
 
 ```java
 Permit associatedPermit =
     PermitRepository.getInstance().findAssociatedPermit(notice);
 ```
 
-Le test compile, mais il faut initialiser le dépôt avec les bons permis. Et ce n'est pas isolé : « There are 10 other classes that have roughly the same line of code » (p. 119), dans des constructeurs, des méthodes et des méthodes statiques.
+The test compiles, but you must initialize the repository with the right permits. And it is not isolated: "There are 10 other classes that have roughly the same line of code" (p. 119), in constructors, methods and static methods.
 
-### Pourquoi les globals gênent
+### Why globals get in the way
 
-Deux raisons, énoncées p. 120 :
+Two reasons, stated p. 120:
 
-- **Opacité** : on ne peut pas savoir, en lisant un appel, quels états extérieurs il touche.
-- **Mise en place** : il faut trouver quels globals la classe utilise et leur donner le bon état **avant chaque test**.
+- **Opacity**: reading a call, you cannot know which external states it touches.
+- **Setup**: you must find which globals the class uses and give them the right state **before each test**.
 
-Un singleton est un global déguisé (p. 120). Et un test doit être « a mini-application » isolée des autres (p. 120) : la propriété « une seule instance » est exactement ce qui empêche l'isolation.
+A singleton is a disguised global (p. 120). And a test must be "a mini-application" isolated from the others (p. 120): the "single instance" property is exactly what prevents isolation.
 
-### La sortie : `Introduce Static Setter` (p. 121-122)
+### The way out: `Introduce Static Setter` (p. 121-122)
 
-On ajoute un setter statique qui remplace l'instance :
+You add a static setter that replaces the instance:
 
 ```java
 public static void setTestingInstance(PermitRepository newInstance) {
@@ -156,43 +156,43 @@ public static void setTestingInstance(PermitRepository newInstance) {
 }
 ```
 
-Mais le constructeur est privé. Le livre propose deux issues :
+But the constructor is private. The book proposes two exits:
 
-| Option | Mécanisme | Quand |
+| Option | Mechanism | When |
 |---|---|---|
-| **`setTestingInstance`** | on injecte une instance construite dans le test | quand les méthodes publiques ne suffisent pas à mettre l'état en place |
-| **`resetForTesting()`** | on remet `instance = null` dans `setUp`/`tearDown` | quand les méthodes publiques permettent de tout configurer (p. 122) |
+| **`setTestingInstance`** | you inject an instance built in the test | when public methods are not enough to set up the state |
+| **`resetForTesting()`** | you set `instance = null` in `setUp`/`tearDown` | when public methods allow configuring everything (p. 122) |
 
-### Faut-il garder le singleton ?
+### Should you keep the singleton?
 
-Feathers distingue **pourquoi on veut une instance unique** de **pourquoi on utilise un singleton** (p. 122-123) :
+Feathers distinguishes **why you want a single instance** from **why you use a singleton** (p. 122-123):
 
-1. Le monde réel n'en contient qu'un (une base de permis, une carte matérielle).
-2. Deux instances seraient un accident grave (deux contrôleurs de barres de contrôle).
-3. Deux instances consommeraient trop de ressources (disque, mémoire, licences).
+1. The real world contains only one (a permit database, a hardware card).
+2. Two instances would be a serious accident (two control-bar controllers).
+3. Two instances would consume too many resources (disk, memory, licenses).
 
-Si la raison est « c'est pratique d'avoir un global », il n'y a **aucune raison de garder la propriété singleton** (p. 123). On peut ouvrir le constructeur en `protected`, sous-classer pour les tests (`TestingPermitRepository`, p. 124), ou extraire une interface et `Lean on the Compiler` pour changer les références (p. 125).
+If the reason is "it's convenient to have a global", there is **no reason to keep the singleton property** (p. 123). You can open the constructor to `protected`, subclass for tests (`TestingPermitRepository`, p. 124), or extract an interface and `Lean on the Compiler` to change references (p. 125).
 
-### Le coût des alternatives
+### The cost of the alternatives
 
-Le livre chiffre les deux refactorings de fond (p. 126) :
+The book puts numbers on the two underlying refactorings (p. 126):
 
-| Technique | Coût |
+| Technique | Cost |
 |---|---|
-| **`Parameterize Method`** | beaucoup de méthodes supplémentaires qui distraient le lecteur |
-| **`Parameterize Constructor`** | un champ supplémentaire dans chaque objet, donc la mémoire, et le constructeur du créateur doit avoir accès à l'instance |
+| **`Parameterize Method`** | many extra methods that distract the reader |
+| **`Parameterize Constructor`** | an extra field in every object, hence memory, and the creator's constructor must have access to the instance |
 
-Et l'observation qui vaut comme diagnostic : « variables that are global are globally accessible, but they really aren't globally used » (p. 126). Un global est presque toujours utilisé dans **peu d'endroits**. S'il est vraiment utilisé partout, ce n'est pas un problème de global : c'est un problème d'absence de couches (p. 127).
+And the observation that serves as a diagnosis: "variables that are global are globally accessible, but they really aren't globally used" (p. 126). A global is almost always used in **few places**. If it really is used everywhere, it is not a global problem: it is a problem of missing layers (p. 127).
 
-## 6. Cas 5 — Les dépendances d'include horribles (p. 127-130)
+## 6. Case 5 — Horrible include dependencies (p. 127-130)
 
-### Le problème
+### The problem
 
-En C++, une déclaration de classe **inclut textuellement** les déclarations dont elle a besoin (p. 127). `Scheduler` a plus de 200 méthodes et inclut `Meeting.h`, `MailDaemon.h`, `SchedulerDisplay.h`, `DayTime.h`… Pour compiler un `Scheduler` dans un test, il faut satisfaire toute la chaîne transitive.
+In C++, a class declaration **textually includes** the declarations it needs (p. 127). `Scheduler` has more than 200 methods and includes `Meeting.h`, `MailDaemon.h`, `SchedulerDisplay.h`, `DayTime.h`… To compile a `Scheduler` in a test, you must satisfy the whole transitive chain.
 
-### La sortie : redéfinir la définition manquante
+### The way out: redefine the missing definition
 
-On fournit une définition de remplacement pour la méthode gênante, dans le fichier de test (p. 129) :
+You provide a replacement definition for the irritating method, in the test file (p. 129):
 
 ```cpp
 #include "TestHarness.h"
@@ -205,43 +205,43 @@ TEST(create, Scheduler) {
 }
 ```
 
-C'est une forme de **`Definition Completion`** (p. 337). Trois conséquences, toutes coûteuses :
+This is a form of **`Definition Completion`** (p. 337). Three consequences, all costly:
 
-- il faut un **programme de test séparé** (une seule définition par méthode dans un programme) ;
-- on ne casse **pas** la dépendance au niveau du langage : le code ne devient pas plus propre ;
-- les définitions dupliquées doivent être **maintenues** aussi longtemps que les tests existent (p. 130).
+- you need a **separate test program** (only one definition per method in a program);
+- you do **not** break the dependency at the language level: the code does not become cleaner;
+- the duplicated definitions must be **maintained** for as long as the tests exist (p. 130).
 
-Feathers le réserve aux classes énormes aux dépendances sévères (p. 130) : « It is not a technique to use often or lightly. »
+Feathers reserves it for huge classes with severe dependencies (p. 130): "It is not a technique to use often or lightly."
 
-## 7. Cas 6 — Le paramètre en oignon (p. 130-133)
+## 7. Case 6 — The onion parameter (p. 130-133)
 
-### Le problème
+### The problem
 
-`SchedulingTaskPane` a besoin d'un `SchedulingTask`, qui a besoin d'un `Scheduler` et d'un `MeetingResolver`, qui ont besoin d'autres objets… « Objects inside of other objects — it seems like a big onion » (p. 131).
+`SchedulingTaskPane` needs a `SchedulingTask`, which needs a `Scheduler` and a `MeetingResolver`, which need other objects… "Objects inside of other objects — it seems like a big onion" (p. 131).
 
-Le livre donne le seul réconfort logique : il existe forcément **une classe qui ne demande aucun objet** en argument, sinon le système n'aurait jamais compilé (p. 131).
+The book offers the only logical comfort: there is necessarily **a class that requires no object** as an argument, otherwise the system would never have compiled (p. 131).
 
-### La sortie : couper au niveau le plus immédiat
+### The way out: cut at the most immediate level
 
-Trois options, dans l'ordre (p. 131) :
+Three options, in order (p. 131):
 
-1. **`Pass Null`** si les paramètres ne servent pas au test.
-2. **`Extract Interface`** ou **`Extract Implementer`** sur la dépendance **la plus immédiate** — ici `SchedulingTask`, pas `Scheduler`.
-3. En Java, l'interface peut inclure les méthodes héritées de `SerialTask`. En C++, il faut fournir un corps qui délègue (`virtual void run() { SerialTask::run(); }`, p. 132).
+1. **`Pass Null`** if the parameters are not used by the test.
+2. **`Extract Interface`** or **`Extract Implementer`** on the **most immediate** dependency — here `SchedulingTask`, not `Scheduler`.
+3. In Java, the interface can include methods inherited from `SerialTask`. In C++, you must provide a body that delegates (`virtual void run() { SerialTask::run(); }`, p. 132).
 
-La leçon transférable : **on ne casse pas l'oignon entier, on coupe la première couche**.
+The transferable lesson: **you do not break the whole onion, you cut the first layer**.
 
-## 8. Cas 7 — Le paramètre aliasé (p. 133-136)
+## 8. Case 7 — The aliased parameter (p. 133-136)
 
-### Le problème
+### The problem
 
-`IndustrialFacility` accepte un `OriginationPermit` et le passe à `PermitRepository`, qui renvoie un `Permit`. Or `OriginationPermit` hérite de `FacilityPermit` qui hérite de `Permit` (p. 134). On ne peut pas extraire une interface de `OriginationPermit` et l'affecter au champ `Permit` : en Java, une interface ne peut pas hériter d'une classe.
+`IndustrialFacility` accepts an `OriginationPermit` and passes it to `PermitRepository`, which returns a `Permit`. Yet `OriginationPermit` inherits from `FacilityPermit` which inherits from `Permit` (p. 134). You cannot extract an interface from `OriginationPermit` and assign it to the `Permit` field: in Java, an interface cannot inherit from a class.
 
-La solution « propre » — extraire une interface pour **chaque** classe de la hiérarchie — est jugée sévèrement : « Yuck. That is a ridiculous amount of work » (p. 134). Un rapport presque un-pour-un entre classes et interfaces encombre le design.
+The "clean" solution — extracting an interface for **each** class in the hierarchy — is judged harshly: "Yuck. That is a ridiculous amount of work" (p. 134). An almost one-to-one ratio between classes and interfaces clutters the design.
 
-### La sortie : `Subclass and Override Method` (p. 135)
+### The way out: `Subclass and Override Method` (p. 135)
 
-On regarde **pourquoi** la dépendance est mauvaise. Ici, `OriginationPermit.validate()` parle à la base de données. On sous-classe uniquement ce point :
+You look at **why** the dependency is bad. Here, `OriginationPermit.validate()` talks to the database. You subclass only that point:
 
 ```java
 class AlwaysValidPermit extends FakeOriginationPermit {
@@ -249,41 +249,41 @@ class AlwaysValidPermit extends FakeOriginationPermit {
 }
 ```
 
-La classe anonyme locale est acceptable **en test** (p. 136), pas en production. Et la limite est nommée : si les dépendances ne sont pas isolées dans une seule méthode, il faut d'abord extraire des méthodes — ce qui renvoie au chapitre 22 (non distillé).
+The local anonymous class is acceptable **in tests** (p. 136), not in production. And the limit is named: if the dependencies are not isolated in a single method, you must first extract methods — which refers to chapter 22 (not distilled).
 
-## 9. Les trois problèmes du chapitre 10
+## 9. The three problems of chapter 10
 
-Le chapitre 10 part d'un constat : instancier la classe n'est que la moitié du travail (p. 137). Quatre obstacles possibles (p. 137) :
+Chapter 10 starts from an observation: instantiating the class is only half the work (p. 137). Four possible obstacles (p. 137):
 
-- la méthode n'est **pas accessible** (privée) ;
-- ses **paramètres** sont difficiles à construire ;
-- elle a de **mauvais effets de bord** ;
-- il faut **observer** à travers un objet qu'elle utilise.
+- the method is **not accessible** (private);
+- its **parameters** are hard to build;
+- it has **bad side effects**;
+- you must **observe** through an object it uses.
 
-Trois cas sont traités.
+Three cases are handled.
 
-## 10. Cas 8 — La méthode cachée (p. 138-141)
+## 10. Case 8 — The hidden method (p. 138-141)
 
-### La première question
+### The first question
 
-« The first question to ask is whether we can test through a public method » (p. 138). Tester à travers l'API publique a deux vertus : c'est moins de travail, et cela garantit qu'on teste la méthode **telle qu'elle est utilisée**. Cela évite aussi de rendre la méthode plus générale qu'elle ne doit l'être.
+"The first question to ask is whether we can test through a public method" (p. 138). Testing through the public API has two virtues: less work, and it guarantees that you test the method **as it is used**. It also avoids making the method more general than it should be.
 
-### La réponse directe
+### The direct answer
 
-Si l'on veut vraiment tester la méthode privée : **la rendre publique** (p. 138). Et si cela gêne, c'est en général le symptôme d'une classe qui fait trop de choses :
+If you really want to test the private method: **make it public** (p. 138). And if that bothers you, it is usually the symptom of a class doing too much:
 
-> « Good design is testable, and design that isn't testable is bad. » (p. 139)
+> "Good design is testable, and design that isn't testable is bad." (p. 139)
 
-Deux raisons de rechigner, et leurs réponses (p. 138) :
+Two reasons to balk, and their answers (p. 138):
 
-| Raison | Réponse |
+| Reason | Answer |
 |---|---|
-| « c'est un détail utilitaire, pas une affaire de client » | une méthode publique en trop est pardonnable ; envisager de la déplacer |
-| « un client pourrait perturber les autres méthodes » | déplacer les méthodes privées dans une nouvelle classe, publique sur celle-ci |
+| "it's a utility detail, not a client matter" | one extra public method is forgivable; consider moving it |
+| "a client could disturb the other methods" | move the private methods into a new class, public on that one |
 
-### La sortie graduée : `protected` + sous-classe
+### The graduated way out: `protected` + subclass
 
-Sur `CCAImage::setSnapRegion`, rendre public est dangereux : un appel externe perturberait le suivi caméra (p. 139). La solution est **`protected` + sous-classe de test** (p. 140) :
+On `CCAImage::setSnapRegion`, making it public is dangerous: an external call would disturb the camera tracking (p. 139). The solution is **`protected` + test subclass** (p. 140):
 
 ```cpp
 class TestingCCAImage : public CCAImage {
@@ -294,17 +294,17 @@ public:
 };
 ```
 
-Feathers assume la violation d'encapsulation : « For me, getting the tests in place is a fair trade » (p. 140). C'est un pas temporaire, pas un état final.
+Feathers accepts the encapsulation violation: "For me, getting the tests in place is a fair trade" (p. 140). It is a temporary step, not a final state.
 
-## 11. Cas 9 — La « gentille » fonctionnalité du langage (p. 141-144)
+## 11. Case 9 — The "nice" language feature (p. 141-144)
 
-### Le problème
+### The problem
 
-`HttpPostedFile` et `HttpFileCollection` sont **`sealed`** (C#) ou **`final`** (Java), sans constructeur public : impossible d'en dériver, impossible d'en extraire une interface. Et ce n'est pas un caprice : `sealed` et `final` protègent des classes sensibles (sécurité des chaînes, des fichiers postés) (p. 141-142).
+`HttpPostedFile` and `HttpFileCollection` are **`sealed`** (C#) or **`final`** (Java), with no public constructor: impossible to derive from them, impossible to extract an interface from them. And it is not a whim: `sealed` and `final` protect sensitive classes (string security, posted files) (p. 141-142).
 
-### La sortie : `Adapt Parameter` + `Skin and Wrap the API`
+### The way out: `Adapt Parameter` + `Skin and Wrap the API`
 
-On ne peut pas extraire d'interface depuis une classe scellée, et en Java on ne peut pas extraire d'interface depuis une interface standard (p. 142). On **enveloppe** donc le paramètre derrière une interface étroite :
+You cannot extract an interface from a sealed class, and in Java you cannot extract an interface from a standard interface (p. 142). So you **wrap** the parameter behind a narrow interface:
 
 ```java
 public interface IHttpPostedFile {
@@ -314,21 +314,21 @@ public interface IHttpPostedFile {
 }
 ```
 
-Puis un wrapper de production (`HttpPostedFileWrapper`) et un fake de test (`FakeHttpPostedFile`) (p. 143). La méthode de production prend désormais l'interface. Le prix : il faut **itérer la collection d'origine et envelopper chaque élément** avant l'appel (p. 143-144). « That's the price of security. »
+Then a production wrapper (`HttpPostedFileWrapper`) and a test fake (`FakeHttpPostedFile`) (p. 143). The production method now takes the interface. The price: you must **iterate the original collection and wrap each element** before the call (p. 143-144). "That's the price of security."
 
-La règle de fond n'est pas contre `sealed` : elle est contre **la dépendance directe à une bibliothèque qu'on ne contrôle pas** (p. 144). Un wrapper donne la marge de manœuvre.
+The underlying rule is not against `sealed`: it is against **direct dependency on a library you do not control** (p. 144). A wrapper gives you room to maneuver.
 
-## 12. Cas 10 — L'effet de bord indétectable (p. 144-150)
+## 12. Case 10 — The undetectable side effect (p. 144-150)
 
-### Le problème
+### The problem
 
-`AccountDetailFrame.actionPerformed` crée une fenêtre, l'affiche, attend une interaction, récupère un symbole, puis écrit dans un champ texte (p. 144-145). « There is no decent place to sense what this code does » (p. 145). Le test ouvrirait une fenêtre et attendrait un humain.
+`AccountDetailFrame.actionPerformed` creates a window, displays it, waits for an interaction, gets a symbol, then writes into a text field (p. 144-145). "There is no decent place to sense what this code does" (p. 145). The test would open a window and wait for a human.
 
-### La sortie en trois temps
+### The way out in three steps
 
-**1. Séparer le hook GUI du travail** — extraire le corps dans `performCommand(String source)`, ce qui coupe la dépendance à `ActionEvent` (p. 145).
+**1. Separate the GUI hook from the work** — extract the body into `performCommand(String source)`, which cuts the dependency on `ActionEvent` (p. 145).
 
-**2. Extraire les accès à l'autre fenêtre** — faire de `detailDisplay` un champ, puis extraire des méthodes nommées **par ce qu'elles calculent pour cette classe**, pas par le composant qu'elles manipulent (p. 147) :
+**2. Extract the accesses to the other window** — make `detailDisplay` a field, then extract methods named **by what they compute for that class**, not by the component they manipulate (p. 147):
 
 ```java
 void setDescription(String description) { ... }
@@ -336,7 +336,7 @@ String getAccountSymbol() { ... }
 void setDisplayText(String description) { ... }
 ```
 
-**3. `Subclass and Override Method`** — la sous-classe de test remplace les méthodes extraites et enregistre ce qui aurait été affiché (p. 148-149) :
+**3. `Subclass and Override Method`** — the test subclass replaces the extracted methods and records what would have been displayed (p. 148-149):
 
 ```java
 public void testPerformCommand() {
@@ -347,61 +347,61 @@ public void testPerformCommand() {
 }
 ```
 
-### Ce que la technique produit, et ce qu'elle ne produit pas
+### What the technique produces, and what it does not
 
-Le résultat est **laid** : `setDescription` crée et affiche une fenêtre (p. 149). Feathers l'assume : « doing these coarse extractions is a decent first step ». On obtient un test qui exécute la logique métier ; on n'obtient pas un bon design.
+The result is **ugly**: `setDescription` creates and displays a window (p. 149). Feathers accepts it: "doing these coarse extractions is a decent first step". You get a test that executes the business logic; you do not get a good design.
 
-La suite est nommée : `SymbolSource` représente la décision de créer une fenêtre pour obtenir un symbole, et pourrait devenir une interface (p. 150). Mais **on n'y va pas tant que les tests ne sont pas en place**.
+The next step is named: `SymbolSource` represents the decision to create a window to obtain a symbol, and could become an interface (p. 150). But **you do not go there until the tests are in place**.
 
-Le principe de nommage est important pour un agent : **nommer d'après la responsabilité, pas d'après le widget**. `getAccountSymbol()` peut cacher un `DetailFrame` aujourd'hui et autre chose demain ; `getDetailFrameSymbol()` fige l'implémentation dans le nom.
+The naming principle is important for an agent: **name after the responsibility, not after the widget**. `getAccountSymbol()` can hide a `DetailFrame` today and something else tomorrow; `getDetailFrameSymbol()` freezes the implementation in the name.
 
-### Le principe qui justifie l'extraction
+### The principle that justifies extraction
 
-L'encadré **Command/Query Separation** (p. 147) : une méthode est une commande **ou** une requête, pas les deux. Une commande modifie l'état sans retourner de valeur ; une requête retourne une valeur sans modifier l'état. La raison première est la **communication** : si une méthode est une requête, on ne devrait pas avoir à lire son corps pour savoir si on peut l'appeler plusieurs fois de suite.
+The **Command/Query Separation** box (p. 147): a method is a command **or** a query, not both. A command modifies state without returning a value; a query returns a value without modifying state. The primary reason is **communication**: if a method is a query, you should not have to read its body to know whether you can call it several times in a row.
 
-C'est ce qui rend `setDescription` / `getAccountSymbol` testables séparément.
+That is what makes `setDescription` / `getAccountSymbol` testable separately.
 
-## 13. Tableau de décision
+## 13. Decision table
 
-| Symptôme observé | Technique | Page | Coût principal |
+| Observed symptom | Technique | Page | Main cost |
 |---|---|---|---|
-| Un paramètre ouvre une connexion, parle à un serveur | `Extract Interface` + fake | 108 | une interface de plus |
-| Un paramètre n'est pas utilisé par le code testé | `Pass Null` (test seulement) | 111 | aucun, mais interdit en production |
-| Le constructeur crée sa dépendance | `Parameterize Constructor` | 114 | un paramètre, mais les clients existants sont préservés |
-| Le constructeur fait un travail qu'on doit observer | `Supersede Instance Variable` | 117 | gestion des ressources ; à éviter |
-| Un singleton bloque l'isolation | `Introduce Static Setter` / `resetForTesting` | 121-122 | relâche la propriété singleton |
-| Un include C++ tire toute la chaîne | `Definition Completion` + build séparé | 129 | définitions dupliquées à maintenir |
-| Les paramètres forment un oignon | couper la dépendance la plus immédiate | 131 | jugement sur la couche à couper |
-| L'interface extraite ne s'affecte pas au champ | `Subclass and Override Method` ciblé | 135 | il faut que la dépendance soit isolée |
-| La méthode est privée | public, ou `protected` + sous-classe | 138-140 | violation d'encapsulation temporaire |
-| La classe est `sealed` / `final` | `Adapt Parameter` + `Skin and Wrap the API` | 143 | wrapper à écrire, collection à ré-envelopper |
-| L'effet est indétectable (GUI, I/O) | `Extract Method` puis `Subclass and Override Method` | 145-148 | extractions grossières, noms provisoires |
+| A parameter opens a connection, talks to a server | `Extract Interface` + fake | 108 | one more interface |
+| A parameter is not used by the code under test | `Pass Null` (test only) | 111 | none, but forbidden in production |
+| The constructor creates its dependency | `Parameterize Constructor` | 114 | one parameter, but existing clients are preserved |
+| The constructor does work we must observe | `Supersede Instance Variable` | 117 | resource management; to avoid |
+| A singleton blocks isolation | `Introduce Static Setter` / `resetForTesting` | 121-122 | relaxes the singleton property |
+| A C++ include pulls the whole chain | `Definition Completion` + separate build | 129 | duplicated definitions to maintain |
+| The parameters form an onion | cut the most immediate dependency | 131 | judgment on which layer to cut |
+| The extracted interface cannot be assigned to the field | targeted `Subclass and Override Method` | 135 | the dependency must be isolated |
+| The method is private | public, or `protected` + subclass | 138-140 | temporary encapsulation violation |
+| The class is `sealed` / `final` | `Adapt Parameter` + `Skin and Wrap the API` | 143 | wrapper to write, collection to re-wrap |
+| The effect is undetectable (GUI, I/O) | `Extract Method` then `Subclass and Override Method` | 145-148 | coarse extractions, provisional names |
 
-## 14. Ce que ces chapitres interdisent
+## 14. What these chapters forbid
 
-| Erreur | Pourquoi elle est refusée | Page |
+| Mistake | Why it is rejected | Page |
 |---|---|---|
-| « Je passe `null` en production, ça marche » | `Pass Null` est une technique de test ; en production, Null Object | 111 |
-| « En C/C++, `null` lèvera une exception » | Non : corruption mémoire silencieuse, tests faux sans le dire | 111 |
-| « J'utilise `Supersede Instance Variable` partout » | Risque de ressources ; l'auteur lui-même l'évite | 118 |
-| « Je garde le singleton parce que c'est le design » | Souvent un global déguisé ; la propriété n'apporte rien | 123 |
-| « Je casse l'oignon couche par couche » | On coupe la dépendance la plus immédiate, pas l'arbre entier | 131 |
-| « J'extrais une interface pour chaque classe de la hiérarchie » | « Yuck » : rapport un-pour-un, design encombré | 134 |
-| « Je nomme la méthode d'après le widget » | Le nom doit dire la responsabilité, pas l'implémentation | 147 |
-| « Le code extrait est laid, donc je le jette » | Le premier pas peut être laid ; les tests viennent d'abord | 149-150 |
-| « Je dépends directement d'une API tierce scellée » | On s'isole derrière un wrapper avant d'en dépendre | 144 |
+| "I pass `null` in production, it works" | `Pass Null` is a test technique; in production, Null Object | 111 |
+| "In C/C++, `null` will throw an exception" | No: silent memory corruption, tests wrong without saying so | 111 |
+| "I use `Supersede Instance Variable` everywhere" | Resource risk; the author himself avoids it | 118 |
+| "I keep the singleton because that's the design" | Often a disguised global; the property brings nothing | 123 |
+| "I break the onion layer by layer" | You cut the most immediate dependency, not the whole tree | 131 |
+| "I extract an interface for every class in the hierarchy" | "Yuck": one-to-one ratio, cluttered design | 134 |
+| "I name the method after the widget" | The name must say the responsibility, not the implementation | 147 |
+| "The extracted code is ugly, so I throw it away" | The first step can be ugly; tests come first | 149-150 |
+| "I depend directly on a sealed third-party API" | You isolate behind a wrapper before depending on it | 144 |
 
-## 15. Signaux d'alerte
+## 15. Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| On analyse longuement avant d'écrire le test de construction | Il suffit d'essayer : le compilateur dit ce qui manque | 107 |
-| Le test ouvre une connexion réseau ou attend un serveur | Paramètre irritant : extraire une interface, faire un fake | 108 |
-| Un test passe `null` et le code ne lève rien | En langage non sûr, le test est peut-être faux | 111 |
-| Le constructeur contient `new` sur un collaborateur | Dépendance cachée : `Parameterize Constructor` | 114 |
-| Un test doit initialiser un singleton avant chaque cas | Le singleton empêche l'isolation ; setter ou reset | 120-122 |
-| Le build de test inclut des dizaines d'en-têtes | Dépendances d'include ; build séparé, dernier recours | 129 |
-| Une méthode privée est testée par une sous-classe `public` | Acceptable, mais c'est le signe d'une classe trop grosse | 140 |
-| On ne peut pas dériver d'une classe de bibliothèque | `sealed`/`final` : wrapper avant de dépendre | 142 |
-| Un test ne peut rien observer après l'appel | Effet indétectable : extraire des méthodes, puis override | 145 |
-| Une méthode extraite porte le nom d'un composant GUI | Nommer par responsabilité, sinon le nom ment | 147 |
+| You analyze at length before writing the construction test | Just try: the compiler says what is missing | 107 |
+| The test opens a network connection or waits for a server | Irritating parameter: extract an interface, make a fake | 108 |
+| A test passes `null` and the code raises nothing | In an unsafe language, the test may be wrong | 111 |
+| The constructor contains `new` on a collaborator | Hidden dependency: `Parameterize Constructor` | 114 |
+| A test must initialize a singleton before each case | The singleton prevents isolation; setter or reset | 120-122 |
+| The test build includes dozens of headers | Include dependencies; separate build, last resort | 129 |
+| A private method is tested through a `public` subclass | Acceptable, but it is the sign of a class that is too big | 140 |
+| You cannot derive from a library class | `sealed`/`final`: wrap before depending | 142 |
+| A test cannot observe anything after the call | Undetectable effect: extract methods, then override | 145 |
+| An extracted method is named after a GUI component | Name by responsibility, otherwise the name lies | 147 |

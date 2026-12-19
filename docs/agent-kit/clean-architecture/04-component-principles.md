@@ -1,115 +1,115 @@
-# Chapitres 12 à 14 — Principes de composants (p. 105-140)
+# Chapters 12 to 14 — Component principles (p. 105-140)
 
-Un composant est « the granule of deployment » (p. 105) : le fichier jar, le gem, la DLL, l'agrégat de binaires ou de sources qu'on déploie ensemble. Cette définition apparemment technique commande tout le reste. Ce qui se déploie ensemble se versionne ensemble (REP), se réutilise ensemble (CRP), et ne peut pas former de cycle avec ce dont il dépend (ADP).
+A component is "the granule of deployment" (p. 105): the jar file, the gem, the DLL, the aggregate of binaries or source files deployed together. This apparently technical definition governs everything else. What is deployed together is versioned together (REP), reused together (CRP), and cannot form a cycle with what it depends on (ADP).
 
-Les six principes se répartissent en deux familles :
+The six principles fall into two families:
 
-- **cohésion** — quelles classes mettre dans quel composant : REP, CCP, CRP (p. 112) ;
-- **couplage** — quelles relations autoriser entre composants : ADP, SDP, SAP (p. 119, 126, 132).
+- **cohesion** — which classes go into which component: REP, CCP, CRP (p. 112);
+- **coupling** — which relations to allow between components: ADP, SDP, SAP (p. 119, 126, 132).
 
-Ce ne sont pas des règles mais des **tensions**. Martin le dit de trois façons : les principes de cohésion « tend to fight each other » (p. 116) ; l'équilibre est « almost always dynamic » et le découpage valable aujourd'hui peut ne plus l'être l'an prochain (p. 118) ; le couplage est soumis à des forces « technical, political, and volatile » (p. 119). Enfin, les métriques du chapitre 14 ne sont pas des verdicts : « a metric is not a god; it is merely a measurement against an arbitrary standard » (p. 139).
+These are not rules but **tensions**. Martin says so in three ways: the cohesion principles "tend to fight each other" (p. 116); the balance is "almost always dynamic" and the split valid today may no longer be valid next year (p. 118); coupling is subject to forces that are "technical, political, and volatile" (p. 119). Finally, the metrics of chapter 14 are not verdicts: "a metric is not a god; it is merely a measurement against an arbitrary standard" (p. 139).
 
-Conséquence pour un agent : il n'existe pas de diagramme de composants universel à produire. Il existe des **critères de décision** et des **signaux de dérive**.
+Consequence for an agent: there is no universal component diagram to produce. There are **decision criteria** and **signals of drift**.
 
 ---
 
-## 1. Qu'est-ce qu'un composant ? (p. 105-111)
+## 1. What is a component? (p. 105-111)
 
-> « Components are the units of deployment. » (p. 105)
+> "Components are the units of deployment." (p. 105)
 
-Ce sont « the smallest entities that can be deployed as part of a system » (p. 105). La forme varie : jar en Java, gem en Ruby, DLL en .NET, agrégation de fichiers binaires en compilé, agrégation de fichiers source en interprété. Le critère est constant : c'est le **granule de déploiement**.
+They are "the smallest entities that can be deployed as part of a system" (p. 105). The form varies: jar in Java, gem in Ruby, DLL in .NET, an aggregation of binary files in compiled languages, an aggregation of source files in interpreted languages. The criterion is constant: it is the **granule of deployment**.
 
-Trois modes de déploiement coexistent (p. 105) :
+Three deployment modes coexist (p. 105):
 
-| Mode | Exemple | Conséquence |
+| Mode | Example | Consequence |
 |---|---|---|
-| Liés dans un exécutable unique | composants liés au build | le composant reste une unité de conception, pas de release |
-| Agrégés dans une archive | `.war` | le déploiement est collectif, la release est collective |
-| Déployés séparément | `.jar`, `.dll`, `.exe`, plugins | release et adoption indépendantes |
+| Linked into a single executable | components linked at build time | the component remains a unit of design, not of release |
+| Aggregated into an archive | `.war` | deployment is collective, release is collective |
+| Deployed separately | `.jar`, `.dll`, `.exe`, plugins | independent release and adoption |
 
-La propriété qui compte n'est pas le mode réel, mais la **capacité** : « well-designed components always retain the ability to be independently deployable » (p. 105), et donc *independently developable*. Un composant qui ne peut être déployé seul fige aussi son développement : chaque changement oblige à redéployer tout le reste.
+The property that matters is not the actual mode, but the **ability**: "well-designed components always retain the ability to be independently deployable" (p. 105), and therefore *independently developable*. A component that cannot be deployed alone also freezes its development: every change forces everything else to be redeployed.
 
-### Pourquoi l'histoire compte
+### Why history matters
 
-Le chapitre 12 est un récit technique, pas une nostalgie. Il explique pourquoi le composant est devenu l'unité de release.
+Chapter 12 is a technical narrative, not nostalgia. It explains why the component became the unit of release.
 
-| Époque | Contrainte | Mécanisme | Ce que cela règle | Page |
+| Era | Constraint | Mechanism | What it settles | Page |
 |---|---|---|---|---|
-| Débuts | mémoire chère, programmes non relogeables | `origin` / `*200` : le programme est chargé à une adresse fixe ; la bibliothèque est copiée **en source** | rien : tout est recompilé ensemble, pendant des heures | 106-107 |
-| Séparation | compilateur multi-passes, mémoire insuffisante | bibliothèque compilée à part, chargée à une adresse connue (2000 octal) ; table de symboles | temps de compilation ; mais l'application doit tenir entre 0000 et 1777 octal | 107-108 |
-| Débordement | application et bibliothèque trop grosses | découpage en deux segments, bibliothèque déplacée vers 7000 octal | rien de durable : la fragmentation recommence | 108 |
-| Relogeabilité | fragmentation permanente | binaire relogeable + loader qui ajoute l'adresse de chargement | chargement à l'adresse choisie, seulement les fonctions utiles | 108-109 |
-| Liaison | bibliothèques nombreuses, bandes magnétiques | *external references* / *external definitions*, puis linking loader | résolution des symboles au chargement | 109 |
-| Années 1970 | linkers trop lents (plus d'une heure) | séparation link / load : le linker produit un relogeable lié | link lent une fois, load rapide ensuite | 109 |
-| Années 1980 | C, `.c` → `.o` → linker | compilation séparée, link final | turnaround à nouveau d'une heure ou plus | 109-110 |
-| Mi-1990s | Moore : disques rapides, RAM bon marché, 1 MHz → 100 MHz | link en quelques secondes | Active-X, shared libraries, début des `.jar` ; naissance du plugin | 110 |
+| Beginnings | expensive memory, non-relocatable programs | `origin` / `*200`: the program is loaded at a fixed address; the library is copied **as source** | nothing: everything is recompiled together, for hours | 106-107 |
+| Separation | multi-pass compiler, insufficient memory | library compiled separately, loaded at a known address (2000 octal); symbol table | compilation time; but the application must fit between 0000 and 1777 octal | 107-108 |
+| Overflow | application and library too large | split into two segments, library moved to 7000 octal | nothing durable: fragmentation starts again | 108 |
+| Relocatability | permanent fragmentation | relocatable binary + loader that adds the load address | loading at the chosen address, only the useful functions | 108-109 |
+| Linking | many libraries, magnetic tapes | *external references* / *external definitions*, then linking loader | symbol resolution at load time | 109 |
+| 1970s | linkers too slow (over an hour) | separation of link / load: the linker produces a linked relocatable | slow link once, fast load afterwards | 109 |
+| 1980s | C, `.c` → `.o` → linker | separate compilation, final link | turnaround back to an hour or more | 109-110 |
+| Mid-1990s | Moore: fast disks, cheap RAM, 1 MHz → 100 MHz | link in a few seconds | Active-X, shared libraries, beginnings of `.jar`; birth of the plugin | 110 |
 
-La loi de Murphy formulée par Martin résume la période : « Programs will grow to fill all available compile and link time » (p. 110). Moore finit par gagner la course, mais seulement pour un temps : la note de bas de page du livre rappelle que la loi a tenu jusque vers 2000, puis s'est arrêtée « cold » pour les fréquences d'horloge (p. 111).
+Murphy's law as formulated by Martin summarizes the period: "Programs will grow to fill all available compile and link time" (p. 110). Moore eventually wins the race, but only for a time: the book's footnote recalls that the law held until around 2000, then stopped "cold" for clock frequencies (p. 111).
 
-Aujourd'hui, un mod Minecraft est un `.jar` déposé dans un dossier, un plugin Resharper est une DLL copiée dans Visual Studio (p. 110). Ce qui était un exploit d'ingénierie est devenu « the casual default » (p. 110-111).
+Today, a Minecraft mod is a `.jar` dropped into a folder, a Resharper plugin is a DLL copied into Visual Studio (p. 110). What was an engineering feat has become "the casual default" (p. 110-111).
 
-### Ce que l'histoire enseigne
+### What history teaches
 
-1. Le composant n'est défini ni par sa taille ni par sa fonction, mais par son **unité de déploiement** (p. 105).
-2. La raison d'être du découpage est économique : réduire le temps de cycle, permettre à une équipe de livrer sans bloquer les autres (p. 109-110).
-3. Un composant doit pouvoir être **remplacé** sans reconstruire le monde : c'est la propriété que les principes de couplage protègent.
-4. La structure des composants est historique et contingente ; elle n'est pas déductible de l'organigramme fonctionnel (p. 126).
+1. A component is defined neither by its size nor by its function, but by its **unit of deployment** (p. 105).
+2. The reason for splitting is economic: reduce cycle time, allow one team to deliver without blocking others (p. 109-110).
+3. A component must be **replaceable** without rebuilding the world: this is the property that the coupling principles protect.
+4. Component structure is historical and contingent; it is not deducible from the functional organization chart (p. 126).
 
 ---
 
-## 2. Cohésion — quelles classes vont ensemble (p. 112-118)
+## 2. Cohesion — which classes go together (p. 112-118)
 
-La question est posée d'emblée : « Which classes belong in which components? » (p. 112). Longtemps la réponse a été ad hoc, fondée « almost entirely on context ». Les trois principes ne donnent pas une formule, mais trois forces à équilibrer.
+The question is asked up front: "Which classes belong in which components?" (p. 112). For a long time the answer was ad hoc, based "almost entirely on context". The three principles do not give a formula, but three forces to balance.
 
 ### 2.1 REP — Reuse/Release Equivalence Principle
 
-> « The granule of reuse is the granule of release. » (p. 113)
+> "The granule of reuse is the granule of release." (p. 113)
 
-Le constat de départ est celui des outils de gestion de modules — Maven, Leiningen, RVM — et de l'âge de la réutilisation (p. 113). On ne réutilise pas un composant qui n'est pas **suivi par un processus de release** et doté d'un numéro de version. La raison n'est pas seulement la compatibilité :
+The starting observation is that of module management tools — Maven, Leiningen, RVM — and the age of reuse (p. 113). A component that is not **tracked by a release process** and given a version number is not reused. The reason is not only compatibility:
 
-- les développeurs doivent savoir **quand** une nouvelle release arrive et **ce qu'elle change** ;
-- il est normal d'être alerté d'une release et de décider, au vu des changements, de **rester sur l'ancienne** ;
-- le processus doit donc produire notifications et documentation de release pour permettre une décision informée (p. 113).
+- developers must know **when** a new release arrives and **what it changes**;
+- it is normal to be alerted of a release and to decide, given the changes, to **stay on the old one**;
+- the process must therefore produce notifications and release documentation to allow an informed decision (p. 113).
 
-Côté conception, le REP impose que les classes d'un composant forment un groupe cohérent, avec un thème ou un but commun, et qu'elles soient **releasables ensemble** : même numéro de version, même suivi, même documentation (p. 113).
+On the design side, REP requires that the classes of a component form a coherent group, with a common theme or purpose, and that they be **releasable together**: same version number, same tracking, same documentation (p. 113).
 
-Martin reconnaît la faiblesse de l'énoncé : dire que cela doit « make sense » pour l'auteur et les utilisateurs, c'est « waving your hands in the air » (p. 113-114). Mais les violations sont faciles à détecter : elles ne font pas sens pour les utilisateurs, et ceux-ci le savent (p. 114). Le CCP et le CRP viennent définir le principe **négativement**, en disant ce qu'il faut séparer.
+Martin acknowledges the weakness of the statement: saying that this must "make sense" to the author and users is "waving your hands in the air" (p. 113-114). But violations are easy to detect: they do not make sense to users, and users know it (p. 114). CCP and CRP define the principle **negatively**, by saying what must be separated.
 
 ### 2.2 CCP — Common Closure Principle
 
-> « Gather into components those classes that change for the same reasons and at the same times. » (p. 114)
+> "Gather into components those classes that change for the same reasons and at the same times." (p. 114)
 >
-> « Separate into different components those classes that change at different times and for different reasons. » (p. 114)
+> "Separate into different components those classes that change at different times and for different reasons." (p. 114)
 
-C'est le SRP transposé aux composants : un composant ne doit pas avoir plusieurs raisons de changer (p. 114). La justification est un arbitrage explicite : « For most applications, maintainability is more important than reusability » (p. 114). Si le code doit changer, mieux vaut que tous les changements tombent dans **un seul** composant :
+This is SRP transposed to components: a component must not have several reasons to change (p. 114). The justification is an explicit trade-off: "For most applications, maintainability is more important than reusability" (p. 114). If the code must change, it is better that all changes fall into **a single** component:
 
-- on ne redéploie que le composant modifié ;
-- les composants qui n'en dépendent pas n'ont ni à être revalidés ni à être redéployés (p. 114) ;
-- la charge de release, de revalidation et de redéploiement est minimisée.
+- only the modified component is redeployed;
+- components that do not depend on it need neither be revalidated nor redeployed (p. 114);
+- the burden of release, revalidation and redeployment is minimized.
 
-Le critère pratique : si deux classes sont si étroitement liées, physiquement ou conceptuellement, qu'elles changent **toujours** ensemble, elles appartiennent au même composant (p. 114).
+The practical criterion: if two classes are so tightly bound, physically or conceptually, that they **always** change together, they belong in the same component (p. 114).
 
-Le CCP est aussi la face « fermeture » de l'OCP. La fermeture à 100 % étant impossible, elle doit être **stratégique** : on ferme les classes aux changements les plus fréquents, attendus ou déjà vécus (p. 114-115). Le CCP amplifie ce choix en réunissant les classes fermées aux **mêmes types** de changements, de sorte qu'une nouvelle exigence reste confinée à un nombre minimal de composants (p. 115).
+CCP is also the "closure" side of OCP. Since 100% closure is impossible, it must be **strategic**: classes are closed to the most frequent, expected or already experienced changes (p. 114-115). CCP amplifies this choice by gathering classes closed to the **same types** of changes, so that a new requirement remains confined to a minimal number of components (p. 115).
 
-Formule commune au SRP et au CCP : « Gather together those things that change at the same times and for the same reasons » (p. 115) — et séparer ce qui change à des moments ou pour des raisons différents.
+Formula common to SRP and CCP: "Gather together those things that change at the same times and for the same reasons" (p. 115) — and separate what changes at different times or for different reasons.
 
 ### 2.3 CRP — Common Reuse Principle
 
-> « Don't force users of a component to depend on things they don't need. » (p. 115)
+> "Don't force users of a component to depend on things they don't need." (p. 115)
 
-Les classes et modules qui sont réutilisés ensemble appartiennent au même composant (p. 115). Les classes sont rarement réutilisées isolément : elles collaborent avec d'autres classes de la même abstraction réutilisable, et l'on s'attend à beaucoup de dépendances **internes** au composant. L'exemple canonique est la classe conteneur et ses itérateurs (p. 115).
+Classes and modules that are reused together belong to the same component (p. 115). Classes are rarely reused in isolation: they collaborate with other classes of the same reusable abstraction, and many dependencies **internal** to the component are expected. The canonical example is the container class and its iterators (p. 115).
 
-Le CRP dit surtout ce qu'il ne faut **pas** mettre ensemble. Dès qu'un composant en utilise un autre, la dépendance existe au niveau des composants : utiliser une seule classe d'un composant suffit à dépendre de tout le composant (p. 115). Donc :
+CRP mainly says what must **not** be put together. As soon as a component uses another, the dependency exists at the component level: using a single class of a component is enough to depend on the whole component (p. 115). Therefore:
 
-- à chaque changement du composant utilisé, le composant utilisateur devra probablement s'adapter ;
-- même sans adaptation, il devra être recompilé, revalidé et redéployé ;
-- cela vaut même s'il ne se soucie pas du changement (p. 115-116).
+- with every change to the used component, the using component will probably have to adapt;
+- even without adaptation, it will have to be recompiled, revalidated and redeployed;
+- this holds even if it does not care about the change (p. 115-116).
 
-D'où le critère des classes **inséparables** : on veut dépendre de chaque classe du composant, ou d'aucune. « The CRP says that classes that are not tightly bound to each other should not be in the same component » (p. 116). Le CRP est plus prescriptif sur les séparations que sur les regroupements.
+Hence the criterion of **inseparable** classes: one wants to depend on every class of the component, or on none. "The CRP says that classes that are not tightly bound to each other should not be in the same component" (p. 116). CRP is more prescriptive about separations than about groupings.
 
-Le lien avec l'ISP est explicite : « The CRP is the generic version of the ISP » (p. 116). L'ISP dit de ne pas dépendre d'une classe dont on n'utilise pas toutes les méthodes ; le CRP dit de ne pas dépendre d'un composant dont on n'utilise pas toutes les classes. Les deux se résument par : « Don't depend on things you don't need » (p. 116).
+The link with ISP is explicit: "The CRP is the generic version of the ISP" (p. 116). ISP says not to depend on a class of which one does not use all the methods; CRP says not to depend on a component of which one does not use all the classes. Both come down to: "Don't depend on things you don't need" (p. 116).
 
-### 2.4 Le triangle de tension
+### 2.4 The tension triangle
 
 ```
                     REP
@@ -120,206 +120,206 @@ Le lien avec l'ISP est explicite : « The CRP is the generic version of the ISP 
                     (c)
 ```
 
-- (a) **REP–CCP** : abandonner le CRP → trop de releases inutiles (p. 117).
-- (b) **REP–CRP** : abandonner le CCP → trop de composants impactés par un changement simple (p. 117).
-- (c) **CCP–CRP** : abandonner le REP → conséquence non explicitée dans le texte ; la figure 13.1 est une image, cette arête reste [texte illisible].
+- (a) **REP–CCP**: abandon CRP → too many unnecessary releases (p. 117).
+- (b) **REP–CRP**: abandon CCP → too many components affected by a simple change (p. 117).
+- (c) **CCP–CRP**: abandon REP → consequence not spelled out in the text; figure 13.1 is an image, this edge remains [texte illisible].
 
-Les trois phrases du triangle :
+The three statements of the triangle:
 
-1. Le REP et le CCP sont **inclusifs** — ils font grossir les composants — tandis que le CRP est **exclusif** — il les fait maigrir ; le triangle matérialise cette opposition (p. 116).
-2. Chaque arête porte le **coût d'abandon du principe situé au sommet opposé**, et le livre n'en documente explicitement que deux (p. 117).
-3. Le bon point n'est pas fixe : il doit répondre aux préoccupations **actuelles** de l'équipe, tout en sachant qu'elles changeront (p. 117).
+1. REP and CCP are **inclusive** — they make components grow — while CRP is **exclusive** — it makes them shrink; the triangle materializes this opposition (p. 116).
+2. Each edge carries the **cost of abandoning the principle at the opposite vertex**, and the book explicitly documents only two of them (p. 117).
+3. The right point is not fixed: it must answer the team's **current** concerns, while knowing they will change (p. 117).
 
-### 2.5 Choisir selon la maturité
+### 2.5 Choosing according to maturity
 
-Le livre donne une chronologie type, et c'est peut-être son conseil le plus opérationnel :
+The book gives a typical chronology, and it is perhaps its most operational advice:
 
-- **Début de projet** : le CCP domine le REP, parce que la *develop-ability* — la facilité à faire évoluer le projet pendant qu'on le construit — compte plus que la réutilisation (p. 117).
-- **Projet qui mûrit** : d'autres projets commencent à en dépendre ; le curseur glisse vers le REP (p. 117).
-- **En pratique** : les projets partent du pôle où le seul sacrifice est la réutilisation, puis se déplacent vers le REP à mesure qu'ils sont réutilisés (p. 117).
+- **Start of a project**: CCP dominates REP, because *develop-ability* — the ease of evolving the project while building it — matters more than reuse (p. 117).
+- **Project maturing**: other projects begin to depend on it; the cursor slides toward REP (p. 117).
+- **In practice**: projects start from the pole where the only sacrifice is reuse, then move toward REP as they are reused (p. 117).
 
-La structure des composants varie donc avec le temps et la maturité. Elle a « more to do with the way that project is developed and used, than with what the project actually does » (p. 117). Conclusion du chapitre : la cohésion n'est plus « un module fait une seule chose » ; c'est un compromis dynamique entre réutilisabilité et develop-ability, et le découpage « will likely jitter and evolve » (p. 117-118).
+Component structure therefore varies with time and maturity. It has "more to do with the way that project is developed and used, than with what the project actually does" (p. 117). Conclusion of the chapter: cohesion is no longer "a module does one thing"; it is a dynamic compromise between reusability and develop-ability, and the split "will likely jitter and evolve" (p. 117-118).
 
 ---
 
-## 3. Couplage — quelles dépendances autoriser (p. 119-139)
+## 3. Coupling — which dependencies to allow (p. 119-139)
 
-Trois principes, une même finalité : isoler la volatilité. Les forces en jeu sont « technical, political, and volatile » (p. 119), et l'équilibre est entre develop-ability et design logique.
+Three principles, one same goal: isolate volatility. The forces at play are "technical, political, and volatile" (p. 119), and the balance is between develop-ability and logical design.
 
 ### 3.1 ADP — Acyclic Dependencies Principle
 
-> « Allow no cycles in the component dependency graph. » (p. 119)
+> "Allow no cycles in the component dependency graph." (p. 119)
 
-**Le symptôme** est raconté avant la règle : travailler toute la journée, rentrer chez soi, revenir le lendemain et constater que « your stuff no longer works » parce qu'un collègue resté plus tard a modifié ce dont on dépend (p. 119-120). Martin l'appelle le « morning after syndrome » (p. 120).
+**The symptom** is told before the rule: work all day, go home, come back the next day and find that "your stuff no longer works" because a colleague who stayed later modified what you depend on (p. 119-120). Martin calls it the "morning after syndrome" (p. 120).
 
-Le phénomène est bénin sur un petit projet ; il devient cauchemardesque quand l'équipe grandit : des semaines passent sans qu'une version stable puisse être construite, chacun modifiant son code pour suivre les changements des autres (p. 120).
+The phenomenon is benign on a small project; it becomes a nightmare as the team grows: weeks pass without a stable version being buildable, everyone modifying their code to follow the changes of others (p. 120).
 
-**La première solution historique** est le *weekly build* : quatre jours d'isolement sur des copies privées, intégration le vendredi (p. 120). Son avantage est réel — quatre jours sur cinq dans un monde isolé —, son coût aussi : la pénalité d'intégration du vendredi. À mesure que le projet grossit, l'intégration déborde sur le samedi, puis commence le jeudi, puis glisse au milieu de la semaine ; le *duty cycle* développement/intégration baisse, l'efficacité baisse, on passe au build bihebdomadaire, puis à la crise : allonger le cycle accroît le risque et fait perdre le feedback rapide (p. 120-121).
+**The first historical solution** is the *weekly build*: four days of isolation on private copies, integration on Friday (p. 120). Its advantage is real — four days out of five in an isolated world — and so is its cost: the Friday integration penalty. As the project grows, integration spills over into Saturday, then starts on Thursday, then slides to midweek; the development/integration *duty cycle* drops, efficiency drops, one moves to a biweekly build, then to crisis: lengthening the cycle increases risk and loses fast feedback (p. 120-121).
 
-**La seconde solution** est l'ADP. On partitionne l'environnement en **composants releasables**, unités de travail d'un développeur ou d'une équipe :
+**The second solution** is ADP. The environment is partitioned into **releasable components**, units of work for a developer or a team:
 
-- une équipe termine un composant, lui donne un numéro de release et le dépose dans un répertoire partagé ;
-- elle continue à le modifier dans sa zone privée ; les autres utilisent la version **released** ;
-- chaque équipe décide **quand** adopter une nouvelle release ; personne n'est à la merci des autres ;
-- l'intégration se fait par petits incréments, sans point de rendez-vous unique (p. 121).
+- a team finishes a component, gives it a release number and deposits it in a shared directory;
+- it continues to modify it in its private area; others use the **released** version;
+- each team decides **when** to adopt a new release; nobody is at the mercy of others;
+- integration happens in small increments, without a single rendezvous point (p. 121).
 
-Pour que ce processus fonctionne, il faut **gérer** la structure de dépendances : « There can be no cycles » (p. 121). Un cycle réintroduit le morning after syndrome.
+For this process to work, the dependency structure must be **managed**: "There can be no cycles" (p. 121). A cycle reintroduces the morning after syndrome.
 
-**Le graphe sain** est un graphe orienté acyclique (DAG) : composants = nœuds, dépendances = arêtes orientées (p. 121-122). Ses propriétés sont directement opérationnelles :
+**The healthy graph** is a directed acyclic graph (DAG): components = nodes, dependencies = directed edges (p. 121-122). Its properties are directly operational:
 
-| Question | Réponse dans un DAG | Page |
+| Question | Answer in a DAG | Page |
 |---|---|---|
-| Qui est affecté par une release de `Presenters` ? | on remonte les flèches : `View` et `Main` | 122 |
-| Une release de `Main` affecte-t-elle les autres ? | non : personne ne dépend de `Main` | 122 |
-| Peut-on tester `Presenters` seul ? | oui, avec `Interactors` et `Entities` seulement | 122 |
-| Dans quel ordre construire et publier les composants ? | de bas en haut : `Entities`, `Database`, `Interactors`, `Presenters`, `View`, `Controllers`, `Authorizer`, `Main` | 122-123 |
+| Who is affected by a release of `Presenters`? | follow the arrows upward: `View` and `Main` | 122 |
+| Does a release of `Main` affect the others? | no: nobody depends on `Main` | 122 |
+| Can `Presenters` be tested alone? | yes, with `Interactors` and `Entities` only | 122 |
+| In what order should components be built and published? | from bottom to top: `Entities`, `Database`, `Interactors`, `Presenters`, `View`, `Controllers`, `Authorizer`, `Main` | 122-123 |
 
-**Ce qu'un cycle casse.** Une nouvelle exigence fait que `User`, dans `Entities`, utilise `Permissions`, dans `Authorizer` (p. 123). Alors :
+**What a cycle breaks.** A new requirement makes `User`, in `Entities`, use `Permissions`, in `Authorizer` (p. 123). Then:
 
-- `Database`, qui doit être compatible avec `Entities`, doit aussi l'être avec `Authorizer`, lequel dépend d'`Interactors` : la release devient beaucoup plus difficile ;
-- `Entities`, `Authorizer` et `Interactors` deviennent de fait **un seul gros composant**, avec le morning after syndrome pour tous leurs développeurs (p. 123) ;
-- tester `Entities` exige de construire et d'intégrer `Authorizer` et `Interactors` (p. 123) ;
-- l'ordre de build devient indéterminé — « there probably is no correct order » — avec des problèmes graves dans les langages comme Java qui lisent les déclarations dans des binaires compilés (p. 124) ;
-- les problèmes de build croissent « geometrically with the number of modules » (p. 124).
+- `Database`, which must be compatible with `Entities`, must also be compatible with `Authorizer`, which depends on `Interactors`: the release becomes much more difficult;
+- `Entities`, `Authorizer` and `Interactors` effectively become **a single big component**, with the morning after syndrome for all their developers (p. 123);
+- testing `Entities` requires building and integrating `Authorizer` and `Interactors` (p. 123);
+- the build order becomes indeterminate — "there probably is no correct order" — with serious problems in languages like Java that read declarations from compiled binaries (p. 124);
+- build problems grow "geometrically with the number of modules" (p. 124).
 
-C'est l'explication d'un phénomène courant : pourquoi faut-il embarquer tant de bibliothèques pour tester une seule classe ? Parce que le graphe contient des cycles (p. 124).
+This explains a common phenomenon: why must so many libraries be included to test a single class? Because the graph contains cycles (p. 124).
 
-**Briser un cycle** est toujours possible ; deux mécanismes principaux (p. 124-125) :
+**Breaking a cycle** is always possible; two main mechanisms (p. 124-125):
 
-1. **Appliquer le DIP** : créer dans `Entities` une interface contenant les méthodes dont `User` a besoin, et la faire implémenter par `Authorizer`. La dépendance `Entities → Authorizer` est inversée, le cycle disparaît.
-2. **Créer un nouveau composant** dont `Entities` et `Authorizer` dépendent tous les deux, et y déplacer la ou les classes partagées.
+1. **Apply DIP**: create in `Entities` an interface containing the methods `User` needs, and have `Authorizer` implement it. The `Entities → Authorizer` dependency is inverted, the cycle disappears.
+2. **Create a new component** on which `Entities` and `Authorizer` both depend, and move the shared class or classes there.
 
-**Conséquence assumée** : la structure des composants est volatile. Elle « jitters and grows » avec les exigences ; il faut la surveiller en permanence, et chaque cycle brisé peut ajouter un composant (p. 125).
+**Acknowledged consequence**: component structure is volatile. It "jitters and grows" with requirements; it must be monitored continuously, and each broken cycle may add a component (p. 125).
 
-**Conséquence plus radicale** : « The component structure cannot be designed from the top down » (p. 125). On attend intuitivement qu'un découpage à gros grain soit une décomposition fonctionnelle de haut niveau ; c'est faux. Un diagramme de dépendances de composants n'a que très peu à voir avec la description de la fonction de l'application : c'est « a map to the buildability and maintainability of the application » (p. 126). Au début, il n'y a rien à construire ni à maintenir, donc pas besoin de carte ; la structure émerge à mesure que les modules s'accumulent.
+**A more radical consequence**: "The component structure cannot be designed from the top down" (p. 125). One intuitively expects a coarse-grained split to be a high-level functional decomposition; that is false. A component dependency diagram has very little to do with the description of the application's function: it is "a map to the buildability and maintainability of the application" (p. 126). At the beginning there is nothing to build or maintain, so no need for a map; the structure emerges as modules accumulate.
 
-Ce qui pilote cette émergence :
+What drives this emergence:
 
-- garder les changements localisés → SRP et CCP (p. 126) ;
-- **isoler la volatilité** : les changements cosmétiques de l'interface ne doivent pas toucher les règles métier, l'ajout d'un rapport ne doit pas toucher les politiques de haut niveau (p. 126) ;
-- quand la réutilisation devient un enjeu, le CRP influence la composition (p. 126) ;
-- quand des cycles apparaissent, l'ADP les casse et le graphe se déforme (p. 126).
+- keep changes localized → SRP and CCP (p. 126);
+- **isolate volatility**: cosmetic changes to the interface must not touch business rules, adding a report must not touch high-level policies (p. 126);
+- when reuse becomes a stake, CRP influences composition (p. 126);
+- when cycles appear, ADP breaks them and the graph deforms (p. 126).
 
-Concevoir la structure avant les classes échouerait : on ignorerait la fermeture commune, on ne verrait aucun élément réutilisable, et on créerait presque certainement des cycles (p. 126).
+Designing the structure before the classes would fail: one would ignore common closure, see no reusable element, and almost certainly create cycles (p. 126).
 
 ### 3.2 SDP — Stable Dependencies Principle
 
-> « Depend in the direction of stability. » (p. 126)
+> "Depend in the direction of stability." (p. 126)
 
-Un design ne peut pas être entièrement statique : une certaine volatilité est nécessaire pour qu'il reste maintenable (p. 126). Le CCP crée des composants sensibles à certains changements et immunisés à d'autres ; certains sont **conçus** pour être volatils, et on s'attend à ce qu'ils changent. La règle en découle :
+A design cannot be entirely static: some volatility is necessary for it to remain maintainable (p. 126). CCP creates components sensitive to certain changes and immune to others; some are **designed** to be volatile, and are expected to change. The rule follows:
 
-- un composant volatil ne doit pas servir de dépendance à un composant **difficile à changer** ;
-- sinon, le volatil devient lui aussi difficile à changer (p. 127).
+- a volatile component must not serve as a dependency for a component **difficult to change**;
+- otherwise, the volatile one also becomes difficult to change (p. 127).
 
-C'est la « perversité » du logiciel : un module conçu pour être facile à changer devient difficile à changer dès que quelqu'un « simply hangs a dependency on it », sans qu'une seule ligne de son code change (p. 127).
+This is the "perversity" of software: a module designed to be easy to change becomes hard to change as soon as someone "simply hangs a dependency on it", without a single line of its code changing (p. 127).
 
-**Stabilité ne veut pas dire fréquence de changement.** La pièce de monnaie posée sur la tranche ne change pas, mais elle n'est pas stable : le moindre choc la renverse (p. 127). La stabilité se mesure au **travail nécessaire pour changer** : une table est stable, une pièce sur la tranche ne l'est pas. En logiciel, le facteur retenu est le nombre de composants qui dépendent du composant : beaucoup de dépendances entrantes = beaucoup de travail pour réconcilier un changement = grande stabilité (p. 127).
+**Stability does not mean frequency of change.** A coin standing on its edge does not change, but it is not stable: the slightest shock knocks it over (p. 127). Stability is measured by the **work required to change**: a table is stable, a coin on its edge is not. In software, the factor retained is the number of components that depend on the component: many incoming dependencies = much work to reconcile a change = high stability (p. 127).
 
-| Composant | Dépendants | Dépendances sortantes | Qualificatif | Page |
+| Component | Dependents | Outgoing dependencies | Qualifier | Page |
 |---|---|---|---|---|
-| `X` | 3 | 0 | *responsible* et *independent* : très stable | 127-128 |
-| `Y` | 0 | 3 | *irresponsible* et *dependent* : très instable | 128 |
+| `X` | 3 | 0 | *responsible* and *independent*: very stable | 127-128 |
+| `Y` | 0 | 3 | *irresponsible* and *dependent*: very unstable | 128 |
 
-**Les métriques positionnelles** (p. 128-129) :
+**Positional metrics** (p. 128-129):
 
-- **Fan-in** : nombre de classes **hors** du composant qui dépendent de classes **dans** le composant.
-- **Fan-out** : nombre de classes **dans** le composant qui dépendent de classes **hors** du composant.
-- **I** (instabilité) : `I = Fan-out ÷ (Fan-in + Fan-out)`, dans `[0, 1]`.
+- **Fan-in**: number of classes **outside** the component that depend on classes **inside** the component.
+- **Fan-out**: number of classes **inside** the component that depend on classes **outside** the component.
+- **I** (instability): `I = Fan-out ÷ (Fan-in + Fan-out)`, in `[0, 1]`.
 
-`I = 0` : composant maximalement stable (beaucoup de dépendants, aucune dépendance sortante). `I = 1` : maximalement instable (aucun dépendant, des dépendances sortantes) (p. 129). L'exemple du livre : `Cc` a un fan-in de 3 et un fan-out de 1, donc `I = 1/4` (p. 129). En C++, on compte les `#include` ; en Java, les `import` et les noms qualifiés ; le calcul est plus simple avec une classe par fichier (p. 129).
+`I = 0`: maximally stable component (many dependents, no outgoing dependency). `I = 1`: maximally unstable (no dependents, outgoing dependencies) (p. 129). The book's example: `Cc` has a fan-in of 3 and a fan-out of 1, so `I = 1/4` (p. 129). In C++, one counts `#include`; in Java, `import` and qualified names; the calculation is simpler with one class per file (p. 129).
 
-**La règle** : le `I` d'un composant doit être **supérieur** au `I` des composants dont il dépend ; les valeurs de `I` doivent **décroître** dans la direction des dépendances (p. 130).
+**The rule**: the `I` of a component must be **greater** than the `I` of the components it depends on; `I` values must **decrease** in the direction of dependencies (p. 130).
 
-**Tout ne doit pas être stable.** Un système dont tous les composants seraient maximalement stables serait inchangeable (p. 130). La configuration idéale place les composants changeants en haut et le composant stable en bas ; par convention, toute flèche qui pointe **vers le haut** viole le SDP — et, plus tard, l'ADP (p. 130).
+**Not everything must be stable.** A system whose components were all maximally stable would be unchangeable (p. 130). The ideal configuration places changing components at the top and the stable component at the bottom; by convention, any arrow pointing **upward** violates SDP — and, later, ADP (p. 130).
 
-**La violation type** : `Flexible` est conçu pour être facile à changer, donc instable ; un développeur de `Stable` ajoute une dépendance de `Stable` vers `Flexible`. Le `I` de `Stable` étant bien plus petit que celui de `Flexible`, ce dernier perd sa facilité de changement (p. 131).
+**The typical violation**: `Flexible` is designed to be easy to change, hence unstable; a developer of `Stable` adds a dependency from `Stable` to `Flexible`. Since the `I` of `Stable` is much smaller than that of `Flexible`, the latter loses its ease of change (p. 131).
 
-**La correction** passe encore par le DIP : si `U` (dans `Stable`) a besoin de `C` (dans `Flexible`), on crée une interface `US` dans un composant `UServer`, déclarant les méthodes dont `U` a besoin, et `C` l'implémente (p. 131-132). Les deux composants dépendent alors de `UServer`, dont `I = 0`, et `Flexible` retrouve `I = 1`. Toutes les dépendances vont dans le sens du `I` décroissant (p. 132).
+**The fix** also goes through DIP: if `U` (in `Stable`) needs `C` (in `Flexible`), one creates an interface `US` in a component `UServer`, declaring the methods `U` needs, and `C` implements it (p. 131-132). Both components then depend on `UServer`, whose `I = 0`, and `Flexible` regains `I = 1`. All dependencies go in the direction of decreasing `I` (p. 132).
 
-**Les composants abstraits** : un composant qui ne contient qu'une interface, sans code exécutable, peut surprendre ; c'est pourtant une tactique « very common, and necessary » en Java ou C# (p. 132). Ces composants très stables sont des cibles idéales pour les composants moins stables. En Ruby ou Python, ils n'existent pas — ni les dépendances qui les viseraient : l'inversion de dépendance n'y exige ni déclaration ni héritage d'interface (p. 132).
+**Abstract components**: a component that contains only an interface, with no executable code, may surprise; yet it is a "very common, and necessary" tactic in Java or C# (p. 132). These very stable components are ideal targets for less stable components. In Ruby or Python, they do not exist — nor do the dependencies that would target them: dependency inversion there requires neither declaration nor interface inheritance (p. 132).
 
 ### 3.3 SAP — Stable Abstractions Principle
 
-> « A component should be as abstract as it is stable. » (p. 132)
+> "A component should be as abstract as it is stable." (p. 132)
 
-Le problème que le SAP résout est celui des politiques de haut niveau. Elles ne doivent pas changer souvent ; on les place donc dans des composants stables (`I = 0`). Mais un composant stable est difficile à changer : comment rester flexible ? La réponse est dans l'OCP — des classes abstraites, extensibles sans modification (p. 133).
+The problem SAP solves is that of high-level policies. They must not change often; they are therefore placed in stable components (`I = 0`). But a stable component is difficult to change: how to remain flexible? The answer is in OCP — abstract classes, extensible without modification (p. 133).
 
-- Un composant **stable** doit être **abstrait**, pour que sa stabilité n'empêche pas son extension.
-- Un composant **instable** doit être **concret**, puisque son instabilité permet de changer facilement le code concret qu'il contient (p. 133).
+- A **stable** component must be **abstract**, so that its stability does not prevent its extension.
+- An **unstable** component must be **concrete**, since its instability makes it easy to change the concrete code it contains (p. 133).
 
-**SDP + SAP = le DIP pour les composants** (p. 133). Le SDP dit que les dépendances vont vers la stabilité ; le SAP dit que la stabilité implique l'abstraction ; donc les dépendances vont vers l'abstraction. Nuance : le DIP parle de classes, et une classe est abstraite ou ne l'est pas ; le couple SDP/SAP parle de composants, qui peuvent être **partiellement** abstraits et **partiellement** stables (p. 133).
+**SDP + SAP = DIP for components** (p. 133). SDP says that dependencies go toward stability; SAP says that stability implies abstraction; therefore dependencies go toward abstraction. Nuance: DIP speaks of classes, and a class is abstract or it is not; the SDP/SAP pair speaks of components, which can be **partially** abstract and **partially** stable (p. 133).
 
-**La métrique A** (p. 134) : `Nc` = nombre de classes du composant, `Na` = nombre de classes abstraites et d'interfaces, `A = Na ÷ Nc`, dans `[0, 1]`. `A = 0` : aucune abstraction ; `A = 1` : uniquement des abstractions.
+**Metric A** (p. 134): `Nc` = number of classes in the component, `Na` = number of abstract classes and interfaces, `A = Na ÷ Nc`, in `[0, 1]`. `A = 0`: no abstraction; `A = 1`: only abstractions.
 
-**La Main Sequence.** En portant `A` en ordonnée et `I` en abscisse, les deux bons extrêmes sont `(0, 1)` — stable et abstrait — et `(1, 0)` — instable et concret (p. 134). Tous les composants ne sont pas aux extrémités : une classe abstraite qui dérive d'une autre classe abstraite est maximalement abstraite mais pas maximalement stable, puisqu'elle a une dépendance (p. 134-135). On infère donc une **ligne de positions raisonnables** en identifiant d'abord les zones à éviter (p. 135).
+**The Main Sequence.** Plotting `A` on the ordinate and `I` on the abscissa, the two good extremes are `(0, 1)` — stable and abstract — and `(1, 0)` — unstable and concrete (p. 134). Not all components are at the extremes: an abstract class that derives from another abstract class is maximally abstract but not maximally stable, since it has a dependency (p. 134-135). One therefore infers a **line of reasonable positions** by first identifying the zones to avoid (p. 135).
 
-| Zone | Position | Défaut | Exemple | Page |
+| Zone | Position | Defect | Example | Page |
 |---|---|---|---|---|
-| **Zone of Pain** | proche de `(0, 0)` : stable et concret | rigide : ni extensible (pas abstrait), ni modifiable (trop stable) | schéma de base de données ; bibliothèque utilitaire concrète | 135-136 |
-| **Zone of Uselessness** | proche de `(1, 1)` : abstrait sans dépendant | inutile : abstractions que personne n'implémente | classes abstraites abandonnées | 136 |
+| **Zone of Pain** | near `(0, 0)`: stable and concrete | rigid: neither extensible (not abstract) nor modifiable (too stable) | database schema; concrete utility library | 135-136 |
+| **Zone of Uselessness** | near `(1, 1)`: abstract with no dependent | useless: abstractions nobody implements | abandoned abstract classes | 136 |
 
-Nuance importante sur la Zone of Pain : elle n'est douloureuse que si le composant est **volatile**. Une bibliothèque utilitaire concrète peut avoir un `I` de 1 et rester non volatile ; `String` en est l'exemple : toutes ses classes sont concrètes, mais il est si communément utilisé que le changer créerait le chaos (p. 135-136). Personne ne veut le changer, donc il est inoffensif à `(0, 0)`. La volatilité est un troisième axe implicite ; la figure ne montre que le plan le plus douloureux, où volatilité = 1 (p. 136).
+Important nuance on the Zone of Pain: it hurts only if the component is **volatile**. A concrete utility library can have an `I` of 1 and remain non-volatile; `String` is the example: all its classes are concrete, but it is so commonly used that changing it would create chaos (p. 135-136). Nobody wants to change it, so it is harmless at `(0, 0)`. Volatility is an implicit third axis; the figure shows only the most painful plane, where volatility = 1 (p. 136).
 
-La **Main Sequence** est la droite qui relie `(1, 0)` et `(0, 1)`, lieu des points les plus éloignés des deux zones (p. 136). Un composant dessus n'est ni « trop abstrait pour sa stabilité », ni « trop instable pour son abstraction » : d'autres dépendent de lui dans la mesure où il est abstrait, et il dépend des autres dans la mesure où il est concret. Les bons architectes placent la majorité de leurs composants aux extrémités ; une petite fraction reste au milieu, et doit être **sur** ou **proche** de la droite (p. 136-137).
+The **Main Sequence** is the line joining `(1, 0)` and `(0, 1)`, the locus of points farthest from the two zones (p. 136). A component on it is neither "too abstract for its stability", nor "too unstable for its abstraction": others depend on it to the extent that it is abstract, and it depends on others to the extent that it is concrete. Good architects place most of their components at the extremes; a small fraction remains in the middle, and must be **on** or **near** the line (p. 136-137).
 
-**La métrique D** : `D = |A + I – 1|`, dans `[0, 1]`. `D = 0` : sur la Main Sequence ; `D = 1` : aussi loin que possible (p. 137). Un composant dont `D` n'est pas proche de zéro mérite un réexamen. On peut aussi analyser la distribution : moyenne et variance proches de zéro pour un design conforme ; la variance fournit des limites de contrôle et signale les composants « exceptionnels » (p. 137).
+**Metric D**: `D = |A + I – 1|`, in `[0, 1]`. `D = 0`: on the Main Sequence; `D = 1`: as far as possible (p. 137). A component whose `D` is not close to zero deserves re-examination. One can also analyze the distribution: mean and variance close to zero for a compliant design; the variance provides control limits and flags "exceptional" components (p. 137).
 
-Le livre donne deux lectures du même outil :
+The book gives two readings of the same tool:
 
-- **le nuage de points** : la majorité des composants suit la droite, quelques-uns sont à plus d'un écart-type (`Z = 1`) — soit très abstraits avec peu de dépendants, soit très concrets avec beaucoup de dépendants (p. 137) ;
-- **la série temporelle** : tracer `D` par composant au fil des releases. L'exemple `Payroll` montre des dépendances étranges qui s'accumulent ; avec un seuil de contrôle à `D = 0.1`, le point `R2.1` dépasse la limite et mérite une enquête (p. 138).
+- **the scatter plot**: most components follow the line, a few are more than one standard deviation away (`Z = 1`) — either very abstract with few dependents, or very concrete with many dependents (p. 137);
+- **the time series**: plot `D` per component over releases. The `Payroll` example shows strange dependencies accumulating; with a control threshold at `D = 0.1`, the point `R2.1` exceeds the limit and deserves investigation (p. 138).
 
-Conclusion du chapitre, à garder comme garde-fou : ces métriques mesurent la conformité à un « bon » motif de dépendances et d'abstractions, fondé sur l'expérience, mais elles restent imparfaites. « A metric is not a god » (p. 139).
+Conclusion of the chapter, to keep as a safeguard: these metrics measure conformity to a "good" pattern of dependencies and abstractions, based on experience, but they remain imperfect. "A metric is not a god" (p. 139).
 
 ---
 
-## Tableau des six principes
+## Table of the six principles
 
-| Acronyme | Nom | Ce qu'il protège | Ce qu'il coûte | Page |
+| Acronym | Name | What it protects | What it costs | Page |
 |---|---|---|---|---|
-| **REP** | Reuse/Release Equivalence | la décision informée de l'utilisateur : versions, changements, compatibilité | un processus de release complet : numéros, notes, notifications | 113-114 |
-| **CCP** | Common Closure | la localisation des changements ; un seul composant à redéployer | des composants plus gros, donc moins réutilisables | 114-115 |
-| **CRP** | Common Reuse | l'absence de dépendances et de redéploiements inutiles | des composants plus petits et plus nombreux, donc plus de releases | 115-116 |
-| **ADP** | Acyclic Dependencies | la testabilité, l'ordre de build, l'autonomie des équipes | du travail pour briser les cycles et des composants supplémentaires | 119-125 |
-| **SDP** | Stable Dependencies | la facilité de changement des composants volatils | des abstractions et des composants-interface pour inverser | 126-132 |
-| **SAP** | Stable Abstractions | l'extensibilité des composants stables | de l'abstraction à maintenir ; risque d'abstractions sans implémentation | 132-139 |
+| **REP** | Reuse/Release Equivalence | the user's informed decision: versions, changes, compatibility | a full release process: numbers, notes, notifications | 113-114 |
+| **CCP** | Common Closure | localization of changes; a single component to redeploy | larger components, hence less reusable | 114-115 |
+| **CRP** | Common Reuse | absence of unnecessary dependencies and redeployments | smaller and more numerous components, hence more releases | 115-116 |
+| **ADP** | Acyclic Dependencies | testability, build order, team autonomy | work to break cycles and additional components | 119-125 |
+| **SDP** | Stable Dependencies | ease of change of volatile components | abstractions and interface components to invert | 126-132 |
+| **SAP** | Stable Abstractions | extensibility of stable components | abstraction to maintain; risk of abstractions without implementation | 132-139 |
 
-## Signaux d'alerte
+## Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Un composant est un dossier de classes sans thème ni version | Violation du REP ; les utilisateurs ne peuvent pas décider d'adopter | 113-114 |
-| Deux classes changent toujours ensemble mais vivent dans deux composants | Le CCP demande de les réunir | 114 |
-| Une exigence simple touche cinq composants | Le CCP n'a pas joué ; la closure n'est pas stratégique | 115, 117 |
-| Un composant force ses clients à embarquer des classes inutilisées | Violation du CRP ; redéploiements inutiles | 115-116 |
-| Deux équipes se bloquent mutuellement sur les mêmes releases | Morning after syndrome ; cycle ou absence de composants releasables | 120 |
-| Tester un composant exige d'en construire trois autres | Cycle dans le graphe de dépendances | 123-124 |
-| L'ordre de build n'est pas déterminable | Cycle ; problème aggravé en Java | 124 |
-| Le graphe de composants est figé depuis le début du projet | La structure ne peut pas être conçue top-down | 125-126 |
-| Un composant stable dépend d'un composant volatil | Violation du SDP ; le volatil devient difficile à changer | 131 |
-| Toutes les flèches du graphe pointent vers le haut | Configuration inverse de l'idéale ; SDP et ADP violés | 130 |
-| Un composant stable et concret (`I = 0`, `A = 0`) | Zone of Pain, si le composant est volatil | 135-136 |
-| Un composant abstrait sans aucun dépendant (`I = 1`, `A = 1`) | Zone of Uselessness ; abstractions mortes | 136 |
-| `D` supérieur à 0.1, ou dérive sur plusieurs releases | Composant hors Main Sequence ; à réexaminer | 137-138 |
-| Les métriques servent à classer les équipes | « A metric is not a god » ; elles mesurent, elles ne jugent pas | 139 |
+| A component is a folder of classes with no theme or version | REP violation; users cannot decide to adopt it | 113-114 |
+| Two classes always change together but live in two components | CCP requires gathering them | 114 |
+| A simple requirement touches five components | CCP did not play its role; closure is not strategic | 115, 117 |
+| A component forces its clients to include unused classes | CRP violation; unnecessary redeployments | 115-116 |
+| Two teams block each other on the same releases | Morning after syndrome; cycle or absence of releasable components | 120 |
+| Testing a component requires building three others | Cycle in the dependency graph | 123-124 |
+| The build order cannot be determined | Cycle; problem aggravated in Java | 124 |
+| The component graph has been frozen since the start of the project | The structure cannot be designed top-down | 125-126 |
+| A stable component depends on a volatile component | SDP violation; the volatile one becomes hard to change | 131 |
+| All the arrows in the graph point upward | Inverse of the ideal configuration; SDP and ADP violated | 130 |
+| A stable and concrete component (`I = 0`, `A = 0`) | Zone of Pain, if the component is volatile | 135-136 |
+| An abstract component with no dependent (`I = 1`, `A = 1`) | Zone of Uselessness; dead abstractions | 136 |
+| `D` above 0.1, or drifting over several releases | Component off the Main Sequence; to be re-examined | 137-138 |
+| The metrics are used to rank teams | "A metric is not a god"; they measure, they do not judge | 139 |
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Traiter un composant comme un simple regroupement de classes**, sans thème, sans version ni documentation de release (p. 113).
-- **Sacrifier la maintenabilité à la réutilisation en début de projet** : le CCP prime alors sur le REP (p. 117).
-- **Laisser un cycle dans le graphe de dépendances** : il réintroduit le morning after syndrome (p. 119, 121).
-- **Concevoir la structure des composants de haut en bas, avant les classes** : elle émerge et doit être surveillée (p. 125-126).
-- **Faire dépendre un composant stable d'un composant volatil** (p. 127, 131).
-- **Rendre tous les composants stables** : le système deviendrait inchangeable (p. 130).
-- **Placer les politiques de haut niveau dans des composants instables** (p. 133).
-- **Créer un composant-interface par réflexe dans un langage dynamique** : la tactique est propre aux langages statiques et n'y a pas d'objet (p. 132).
-- **Prendre les métriques `I`, `A`, `D` pour des verdicts** : elles sont « imperfect, at best » (p. 139).
+- **Treating a component as a mere grouping of classes**, without theme, version or release documentation (p. 113).
+- **Sacrificing maintainability to reuse at the start of a project**: CCP then takes precedence over REP (p. 117).
+- **Leaving a cycle in the dependency graph**: it reintroduces the morning after syndrome (p. 119, 121).
+- **Designing the component structure top-down, before the classes**: it emerges and must be monitored (p. 125-126).
+- **Making a stable component depend on a volatile component** (p. 127, 131).
+- **Making all components stable**: the system would become unchangeable (p. 130).
+- **Placing high-level policies in unstable components** (p. 133).
+- **Creating an interface component by reflex in a dynamic language**: the tactic is specific to static languages and has no object there (p. 132).
+- **Taking the `I`, `A`, `D` metrics as verdicts**: they are "imperfect, at best" (p. 139).
 
-## Note d'extraction
+## Extraction note
 
-- p. 135 : « Figure 11.13 » — lire **14.13** (numérotation erronée dans le fichier).
-- p. 129 : « depenencies » (lire *dependencies*) et « Fan-ou t » coupé par la mise en page.
-- p. 132 : « since it its instability » — lire *since its instability* ; le texte alterne « UServer » (composant) et « UService » (même composant) — lire `UServer`.
-- p. 126 : « have very little do to do » — lire *very little to do*.
-- p. 139, note 1 : `Fan-out` / `Fan-in` s'appelaient auparavant `Ce` / `Ca` (*Efferent* / *Afferent*) ; note 3 : `D` s'appelait `D′`.
-- p. 111, note 3 : la loi de Moore a tenu jusque vers 2000, puis s'est arrêtée pour les fréquences d'horloge — nuance de l'auteur, pas une correction.
+- p. 135: "Figure 11.13" — read **14.13** (wrong numbering in the file).
+- p. 129: "depenencies" (read *dependencies*) and "Fan-ou t" split by the layout.
+- p. 132: "since it its instability" — read *since its instability*; the text alternates "UServer" (component) and "UService" (same component) — read `UServer`.
+- p. 126: "have very little do to do" — read *very little to do*.
+- p. 139, note 1: `Fan-out` / `Fan-in` were previously called `Ce` / `Ca` (*Efferent* / *Afferent*); note 3: `D` was called `D′`.
+- p. 111, note 3: Moore's law held until around 2000, then stopped for clock frequencies — a nuance by the author, not a correction.

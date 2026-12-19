@@ -1,131 +1,131 @@
-# The Scrum Guide — carte de lecture
+# The Scrum Guide — reading map
 
-Référence de travail pour les agents qui doivent **trancher une redevabilité Scrum** : qui décide, dans quel artefact, au cours de quel événement, et ce qui rend la décision inspectable. Ce n'est pas un livre de gestion de projet : c'est la **définition du cadre**, et elle est volontairement incomplète.
+Working reference for agents that must **settle a Scrum accountability**: who decides, in which artifact, during which event, and what makes the decision inspectable. This is not a project management book: it is the **definition of the framework**, and it is deliberately incomplete.
 
-**Source** : Ken Schwaber & Jeff Sutherland, *The Scrum Guide: The Rules of the Game*, novembre 2020, publié sous licence CC BY-SA 4.0. PDF de **14 pages** (couverture non paginée + 13 pages imprimées), texte extractible.
+**Source**: Ken Schwaber & Jeff Sutherland, *The Scrum Guide: The Rules of the Game*, November 2020, published under CC BY-SA 4.0 license. **14-page** PDF (unpaginated cover + 13 printed pages), extractable text.
 
-**Pagination** : la page imprimée 1 est la page PDF 2. Correspondance **page imprimée = page PDF − 1**. Toutes les références (`p. 5`) renvoient à la page imprimée, jamais à la page PDF. Le guide compte 13 pages.
+**Pagination**: printed page 1 is PDF page 2. Correspondence **printed page = PDF page − 1**. All references (`p. 5`) refer to the printed page, never to the PDF page. The guide has 13 pages.
 
-**Nature du texte** : le guide dit ce qui est **obligatoire**, pas comment faire. Les tactiques, patterns et processus sont explicitement laissés dehors parce qu'ils dépendent du contexte (p. 1). Le digest suit cette limite : il rapporte les règles et signale les trous au lieu de les combler.
+**Nature of the text**: the guide states what is **mandatory**, not how to do it. Tactics, patterns, and processes are explicitly left out because they depend on context (p. 1). The digest follows that limit: it reports the rules and flags the gaps instead of filling them.
 
-## Ce que ce kit contient
+## What this kit contains
 
-| Fichier | Sections | Contenu | Pages |
+| File | Sections | Content | Pages |
 |---|---|---|---|
-| `01-theory-values-team.md` | Purpose, Definition, Theory, Values, Team | Empirisme, trois piliers, cinq valeurs, trois redevabilités | 1, 3-7 |
-| `02-events.md` | Scrum Events, Sprint | Sprint conteneur, Planning, Daily, Review, Retrospective, timeboxes | 7-10 |
+| `01-theory-values-team.md` | Purpose, Definition, Theory, Values, Team | Empiricism, three pillars, five values, three accountabilities | 1, 3-7 |
+| `02-events.md` | Scrum Events, Sprint | Sprint container, Planning, Daily, Review, Retrospective, timeboxes | 7-10 |
 | `03-artifacts.md` | Scrum Artifacts | Product Backlog/Product Goal, Sprint Backlog/Sprint Goal, Increment/DoD | 10-12 |
-| `04-limits-and-placement.md` | End Note et hors texte | Immutabilité, ce que le guide ne dit pas, place dans le kit | 1, 3, 13 |
+| `04-limits-and-placement.md` | End Note and outside the text | Immutability, what the guide does not say, place in the kit | 1, 3, 13 |
 
-## Les sections et ce qu'elles règlent
+## The sections and what they settle
 
-| Section | Question à laquelle elle répond | Page |
+| Section | Question it answers | Page |
 |---|---|---|
-| Purpose of the Scrum Guide | Pourquoi le cadre est-il incomplet ? | 1 |
-| Scrum Definition | Que faut-il au minimum pour faire du Scrum ? | 3 |
-| Scrum Theory | Sur quelle théorie repose le cadre ? | 3 |
-| Transparency | Qu'est-ce qui doit être visible, et pour qui ? | 3-4 |
-| Inspection | Qu'est-ce qui doit être inspecté, et à quelle cadence ? | 4 |
-| Adaptation | Quand et comment ajuster ? | 4 |
-| Scrum Values | Quelles valeurs rendent les piliers praticables ? | 4 |
-| Scrum Team | Quelle est l'unité de base, et de quelle taille ? | 5 |
-| Developers | De quoi les Developers sont-ils redevables ? | 5 |
-| Product Owner | De quoi le PO est-il redevable, et peut-il déléguer ? | 5-6 |
-| Scrum Master | De quoi le SM est-il redevable, et auprès de qui ? | 6-7 |
-| Scrum Events | Pourquoi les événements sont-ils formels ? | 7 |
-| The Sprint | Quelles règles tiennent pendant un Sprint ? | 7-8 |
-| Sprint Planning | Comment le Sprint est-il planifié, et par qui ? | 8-9 |
-| Daily Scrum | À quoi sert le Daily, et qui y participe ? | 9 |
-| Sprint Review | Comment inspecte-t-on le résultat ? | 9 |
-| Sprint Retrospective | Comment améliorer la qualité et l'efficacité ? | 10 |
-| Scrum Artifacts | Quels artefacts, et quel engagement chacun porte-t-il ? | 10 |
-| Product Backlog | Qu'est-ce qui est ordonné, par qui, et quand un item est-il prêt ? | 10-11 |
-| Commitment: Product Goal | Quel objectif de long terme ? | 11 |
-| Sprint Backlog | Que contient le plan du Sprint, et à qui appartient-il ? | 11 |
-| Commitment: Sprint Goal | Quel objectif unique pour le Sprint ? | 11 |
-| Increment | Qu'est-ce qui est livrable, et quand ? | 11-12 |
-| Commitment: Definition of Done | Qu'est-ce qui prouve qu'un item est fini ? | 12 |
-| End Note | Que signifie « le cadre est immuable » ? | 13 |
+| Purpose of the Scrum Guide | Why is the framework incomplete? | 1 |
+| Scrum Definition | What is the minimum needed to do Scrum? | 3 |
+| Scrum Theory | On what theory is the framework based? | 3 |
+| Transparency | What must be visible, and to whom? | 3-4 |
+| Inspection | What must be inspected, and at what cadence? | 4 |
+| Adaptation | When and how to adjust? | 4 |
+| Scrum Values | Which values make the pillars practicable? | 4 |
+| Scrum Team | What is the basic unit, and what size? | 5 |
+| Developers | What are the Developers accountable for? | 5 |
+| Product Owner | What is the PO accountable for, and can they delegate? | 5-6 |
+| Scrum Master | What is the SM accountable for, and to whom? | 6-7 |
+| Scrum Events | Why are the events formal? | 7 |
+| The Sprint | Which rules hold during a Sprint? | 7-8 |
+| Sprint Planning | How is the Sprint planned, and by whom? | 8-9 |
+| Daily Scrum | What is the Daily for, and who takes part? | 9 |
+| Sprint Review | How is the outcome inspected? | 9 |
+| Sprint Retrospective | How to improve quality and effectiveness? | 10 |
+| Scrum Artifacts | Which artifacts, and what commitment does each carry? | 10 |
+| Product Backlog | What is ordered, by whom, and when is an item ready? | 10-11 |
+| Commitment: Product Goal | What long-term objective? | 11 |
+| Sprint Backlog | What does the Sprint plan contain, and who owns it? | 11 |
+| Commitment: Sprint Goal | What single objective for the Sprint? | 11 |
+| Increment | What is deliverable, and when? | 11-12 |
+| Commitment: Definition of Done | What proves that an item is done? | 12 |
+| End Note | What does "the framework is immutable" mean? | 13 |
 
-## Où chercher quoi
+## Where to look for what
 
-| Question concrète | Fichier | Page |
+| Concrete question | File | Page |
 |---|---|---|
-| « Qui décide de l'ordre du backlog ? » | `01-theory-values-team.md` | 5-6 |
-| « Le PO peut-il être un comité ? » | `01-theory-values-team.md` | 6 |
-| « Le SM peut-il assigner les tâches ? » | `01-theory-values-team.md` | 5-7 |
-| « L'équipe peut-elle être composée de sous-équipes ? » | `01-theory-values-team.md` | 5 |
-| « Que signifie "self-managing" ? » | `01-theory-values-team.md` | 5 |
-| « Combien de personnes dans une équipe Scrum ? » | `01-theory-values-team.md` | 5 |
-| « Quels sont les trois piliers ? » | `01-theory-values-team.md` | 3-4 |
-| « Quelles sont les cinq valeurs ? » | `01-theory-values-team.md` | 4 |
-| « Le Sprint peut-il durer deux mois ? » | `02-events.md` | 7 |
-| « Qui peut annuler un Sprint ? » | `02-events.md` | 8 |
-| « Que se passe-t-il pendant le Sprint ? » | `02-events.md` | 7-8 |
-| « Quelles sont les trois questions du Sprint Planning ? » | `02-events.md` | 8-9 |
-| « Qui participe au Daily, et combien de temps ? » | `02-events.md` | 9 |
-| « La Sprint Review est-elle une démo ? » | `02-events.md` | 9 |
-| « Combien de temps pour chaque événement ? » | `02-events.md` | 8-10 |
-| « Qu'est-ce qu'un Product Goal ? » | `03-artifacts.md` | 11 |
-| « Qu'est-ce qu'un Sprint Goal ? » | `03-artifacts.md` | 11 |
-| « Qui estime la taille des items ? » | `03-artifacts.md` | 10-11 |
-| « Quand un item est-il "prêt" ? » | `03-artifacts.md` | 10-11 |
-| « Quand un Increment existe-t-il ? » | `03-artifacts.md` | 11-12 |
-| « Peut-on présenter un item non fini ? » | `03-artifacts.md` | 12 |
-| « La Review autorise-t-elle la mise en production ? » | `03-artifacts.md` | 12 |
-| « Que faire si le DoD n'existe pas ? » | `03-artifacts.md` | 12 |
-| « Que laisse le guide aux autres méthodes ? » | `04-limits-and-placement.md` | 1, 3, 13 |
-| « Peut-on faire du Scrum partiel ? » | `04-limits-and-placement.md` | 13 |
+| "Who decides the order of the backlog?" | `01-theory-values-team.md` | 5-6 |
+| "Can the PO be a committee?" | `01-theory-values-team.md` | 6 |
+| "Can the SM assign tasks?" | `01-theory-values-team.md` | 5-7 |
+| "Can the team be made of sub-teams?" | `01-theory-values-team.md` | 5 |
+| "What does 'self-managing' mean?" | `01-theory-values-team.md` | 5 |
+| "How many people in a Scrum Team?" | `01-theory-values-team.md` | 5 |
+| "What are the three pillars?" | `01-theory-values-team.md` | 3-4 |
+| "What are the five values?" | `01-theory-values-team.md` | 4 |
+| "Can the Sprint last two months?" | `02-events.md` | 7 |
+| "Who can cancel a Sprint?" | `02-events.md` | 8 |
+| "What happens during the Sprint?" | `02-events.md` | 7-8 |
+| "What are the three topics of Sprint Planning?" | `02-events.md` | 8-9 |
+| "Who takes part in the Daily, and for how long?" | `02-events.md` | 9 |
+| "Is the Sprint Review a demo?" | `02-events.md` | 9 |
+| "How long for each event?" | `02-events.md` | 8-10 |
+| "What is a Product Goal?" | `03-artifacts.md` | 11 |
+| "What is a Sprint Goal?" | `03-artifacts.md` | 11 |
+| "Who estimates the size of items?" | `03-artifacts.md` | 10-11 |
+| "When is an item 'ready'?" | `03-artifacts.md` | 10-11 |
+| "When does an Increment exist?" | `03-artifacts.md` | 11-12 |
+| "May an unfinished item be presented?" | `03-artifacts.md` | 12 |
+| "Does the Review authorize deployment to production?" | `03-artifacts.md` | 12 |
+| "What to do if there is no DoD?" | `03-artifacts.md` | 12 |
+| "What does the guide leave to other methods?" | `04-limits-and-placement.md` | 1, 3, 13 |
+| "Can you do partial Scrum?" | `04-limits-and-placement.md` | 13 |
 
-## Quatre parcours de lecture
+## Four reading paths
 
-**Agent qui doit trancher une redevabilité** — `01-theory-values-team.md` (§ 6-7), puis le tableau « décision → redevable » du skill `scrum`. C'est le socle : une décision mal attribuée produit un faux Scrum même si les événements ont lieu.
+**Agent that must settle an accountability** — `01-theory-values-team.md` (§ 6-7), then the "decision → accountable" table in the `scrum` skill. This is the foundation: a misattributed decision produces a false Scrum even if the events take place.
 
-**Agent qui prépare ou anime un événement** — `02-events.md` : but, participants, timebox, sortie. Lire la section de l'événement avant d'en proposer un ordre du jour.
+**Agent preparing or facilitating an event** — `02-events.md`: purpose, participants, timebox, output. Read the event's section before proposing an agenda.
 
-**Agent qui vérifie un artefact ou une Definition of Done** — `03-artifacts.md` : l'artefact, son engagement, et ce que le guide interdit de présenter ou de livrer.
+**Agent checking an artifact or a Definition of Done** — `03-artifacts.md`: the artifact, its commitment, and what the guide forbids presenting or delivering.
 
-**Agent qui doit situer Scrum par rapport au reste du kit** — `04-limits-and-placement.md` : ce que le guide ne fournit pas (estimation, découpe, discovery, engineering) et à quel skill le demander.
+**Agent that must place Scrum relative to the rest of the kit** — `04-limits-and-placement.md`: what the guide does not provide (estimation, slicing, discovery, engineering) and which skill to ask for it.
 
-## Ce que le guide répète
+## What the guide repeats
 
-1. **Scrum est volontairement incomplet.** Il ne définit que ce qui est nécessaire pour appliquer sa théorie ; les tactiques sont ailleurs, parce qu'elles dépendent du contexte (p. 1, 3).
-2. **Les décisions reposent sur ce qui est observé.** L'empirisme affirme que la connaissance vient de l'expérience ; dans un environnement complexe, seul ce qui a déjà eu lieu peut éclairer une prévision (p. 3, 8).
-3. **Trois redevabilités, une seule équipe.** Un Scrum Master, un Product Owner, des Developers ; pas de sous-équipes ni de hiérarchies (p. 5).
-4. **Le Product Owner est une personne, pas un comité.** Il est redevable de la valeur et de l'ordre du backlog ; il peut déléguer le travail, jamais la redevabilité (p. 5-6).
-5. **Chaque artefact porte un engagement.** Product Goal, Sprint Goal, Definition of Done : sans eux, l'artefact ne sert pas à inspecter (p. 10).
-6. **La Definition of Done est un seuil, pas une intention.** Un item qui ne la respecte pas ne peut être ni livré ni présenté à la Review (p. 12).
-7. **Le cadre est immuable.** En appliquer une partie donne autre chose que Scrum (p. 13).
+1. **Scrum is deliberately incomplete.** It defines only what is necessary to apply its theory; tactics are elsewhere, because they depend on context (p. 1, 3).
+2. **Decisions rest on what is observed.** Empiricism asserts that knowledge comes from experience; in a complex environment, only what has already happened can inform a forecast (p. 3, 8).
+3. **Three accountabilities, one single team.** One Scrum Master, one Product Owner, Developers; no sub-teams or hierarchies (p. 5).
+4. **The Product Owner is a person, not a committee.** Accountable for value and backlog order; they may delegate the work, never the accountability (p. 5-6).
+5. **Each artifact carries a commitment.** Product Goal, Sprint Goal, Definition of Done: without them, the artifact does not serve inspection (p. 10).
+6. **The Definition of Done is a threshold, not an intention.** An item that does not meet it can be neither delivered nor presented at the Review (p. 12).
+7. **The framework is immutable.** Applying part of it produces something other than Scrum (p. 13).
 
-## Ce que le guide ne donne pas
+## What the guide does not provide
 
-- **Aucune technique d'estimation.** Ni points, ni vélocité, ni vélocité de référence. Le guide mentionne les burn-downs, burn-ups et flux cumulés comme des pratiques utiles, mais précise qu'elles ne remplacent pas l'empirisme (p. 8). Cohn couvre l'estimation des stories (ch. 8), pas le guide.
-- **Aucun format d'item de backlog.** Ni user story, ni cas d'usage, ni critère d'acceptation. Pour l'écriture et la découpe : `user-stories` ; pour le scénario : `use-cases`.
-- **Aucune définition de « prêt » au-delà d'un Sprint.** Un item est prêt quand l'équipe peut le finir dans un Sprint (p. 10-11). INVEST et la readiness de Cohn sont des ajouts du kit, pas des règles Scrum.
-- **Aucune pratique d'ingénierie.** Pas de TDD, pas d'intégration continue, pas de refactoring. Le guide dit que Scrum entoure les pratiques existantes ou les rend inutiles (p. 3) ; les pratiques elles-mêmes sont hors guide.
-- **Aucune méthode de découverte produit.** Le guide ne dit pas quoi construire ni comment choisir un problème. Pour la découverte : `framing-outcomes`, `mapping-opportunities`, et les digests `docs/agent-kit/continuous-discovery/` et `docs/agent-kit/jtbd/`.
-- **Aucun cadre de mise à l'échelle.** Le guide dit seulement qu'une équipe trop grande devrait se réorganiser en plusieurs équipes cohésives partageant le même Product Goal, le même Product Backlog et le même Product Owner (p. 5). Il ne décrit ni SAFe, ni LeSS, ni aucun framework.
-- **Aucune mesure de la valeur.** Le mot *value* n'est pas défini. Le guide dit que le PO maximise la valeur (p. 5-6) sans donner d'indicateur. Ne pas inventer un score de valeur « Scrum ».
-- **Aucune résolution de conflit.** Pour changer le backlog, le guide dit seulement qu'il faut convaincre le Product Owner (p. 6).
-- **Rien sur les contrats, budgets, RH ou cycle de vie produit.** Ce sont des questions d'organisation, pas des règles du cadre.
+- **No estimation technique.** No points, no velocity, no reference velocity. The guide mentions burn-downs, burn-ups, and cumulative flow as useful practices, but specifies that they do not replace empiricism (p. 8). Cohn covers story estimation (ch. 8), not the guide.
+- **No backlog item format.** No user story, no use case, no acceptance criterion. For writing and slicing: `user-stories`; for the scenario: `use-cases`.
+- **No definition of "ready" beyond one Sprint.** An item is ready when the team can finish it within a Sprint (p. 10-11). INVEST and Cohn's readiness are additions of the kit, not Scrum rules.
+- **No engineering practice.** No TDD, no continuous integration, no refactoring. The guide says that Scrum surrounds existing practices or renders them unnecessary (p. 3); the practices themselves are outside the guide.
+- **No product discovery method.** The guide does not say what to build or how to choose a problem. For discovery: `framing-outcomes`, `mapping-opportunities`, and the digests `docs/agent-kit/continuous-discovery/` and `docs/agent-kit/jtbd/`.
+- **No scaling framework.** The guide only says that a team that is too large should reorganize into several cohesive teams sharing the same Product Goal, the same Product Backlog, and the same Product Owner (p. 5). It describes neither SAFe, nor LeSS, nor any framework.
+- **No measure of value.** The word *value* is not defined. The guide says that the PO maximizes value (p. 5-6) without giving any indicator. Do not invent a "Scrum" value score.
+- **No conflict resolution.** To change the backlog, the guide only says that one must convince the Product Owner (p. 6).
+- **Nothing on contracts, budgets, HR, or product lifecycle.** These are organizational questions, not rules of the framework.
 
-## Place dans le kit
+## Place in the kit
 
 | Question | Skill |
 |---|---|
-| À qui revient cette décision, et quel artefact la rend inspectable ? | `scrum` |
-| Cette story est-elle prête, et comment la découper ? | `user-stories` |
-| Ce travail est trop gros — où et comment le couper ? | `story-slicing` |
-| Quel résultat produit poursuivre, et comment le mesurer ? | `framing-outcomes` |
-| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` puis `mapping-jobs` |
-| Comment écrire ce comportement en scénario complet ? | `use-cases` |
-| Quel test d'acceptation prouve que c'est fini ? | `outside-in-tdd` |
-| Quel test unitaire écrire maintenant ? | `tdd-by-example` |
-| Quelles structures d'architecture documenter ? | `architecture-practice` |
-| Que fait le système quand une dépendance tombe ? | `resilience` |
+| Who owns this decision, and which artifact makes it inspectable? | `scrum` |
+| Is this story ready, and how to slice it? | `user-stories` |
+| This work is too big — where and how to cut it? | `story-slicing` |
+| Which product outcome to pursue, and how to measure it? | `framing-outcomes` |
+| What job is the customer trying to get done? | `defining-core-functional-jobs` then `mapping-jobs` |
+| How to write this behavior as a complete scenario? | `use-cases` |
+| Which acceptance test proves it is done? | `outside-in-tdd` |
+| Which unit test to write now? | `tdd-by-example` |
+| Which architecture structures to document? | `architecture-practice` |
+| What does the system do when a dependency goes down? | `resilience` |
 
-Le guide fournit le **contenant** : redevabilités, événements, artefacts. Il ne fournit ni l'entrée (la story), ni la preuve (le test), ni la structure (l'architecture). Aucun des skills voisins ne le remplace.
+The guide provides the **container**: accountabilities, events, artifacts. It provides neither the input (the story), nor the proof (the test), nor the structure (the architecture). None of the neighboring skills replaces it.
 
 ## Provenance
 
-PDF officiel de novembre 2020, 14 pages, texte extractible, sans figure. Le texte est publié sous licence Creative Commons Attribution Share-Alike 4.0 (mention en p. 1 et 13). Aucun texte intégral n'est reproduit : les citations sont courtes, attribuées et paginées, dans un but de documentation interne. La source reste hors du dépôt.
+Official November 2020 PDF, 14 pages, extractable text, no figures. The text is published under Creative Commons Attribution Share-Alike 4.0 license (notice on p. 1 and 13). No full text is reproduced: quotations are short, attributed, and paginated, for internal documentation purposes. The source remains outside the repository.

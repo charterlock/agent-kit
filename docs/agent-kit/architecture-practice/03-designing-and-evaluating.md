@@ -1,127 +1,127 @@
-# Concevoir et évaluer une architecture
+# Designing and evaluating an architecture
 
-Chapitres 20 (p. 289-307) et 21 (p. 309-327).
+Chapters 20 (p. 289-307) and 21 (p. 309-327).
 
 ## ADD — Attribute-Driven Design
 
 > Design—including architectural design—is a complex activity. […] A systematic method provides guidance in performing this complex activity so that it can be learned and capably performed by mere mortals. (p. 289)
 
-ADD transforme des **pilotes architecturaux** en **structures** (p. 289-290). Les pilotes comprennent les ASR, mais aussi la fonctionnalité principale, les contraintes, les préoccupations architecturales et le but de la conception (p. 289).
+ADD transforms **architectural drivers** into **structures** (p. 289-290). Drivers include ASRs, but also the main functionality, constraints, architectural concerns and the design purpose (p. 289).
 
-### Le contexte d'abord
+### Context first
 
-Avant de concevoir, délimiter le système : un **diagramme de contexte** montre ce qui est dedans, ce qui est dehors, et quelles entités externes interagissent (p. 290).
+Before designing, delimit the system: a **context diagram** shows what is inside, what is outside, and which external entities interact (p. 290).
 
-### Sept étapes
+### Seven steps
 
-| Étape | Contenu |
+| Step | Content |
 |---|---|
-| 1. **Revoir les entrées** | but de la conception, fonctionnalités principales, scénarios de qualité, contraintes, préoccupations (p. 292) |
-| 2. **Fixer le but de l'itération** | choisir un sous-ensemble de pilotes à satisfaire dans cette itération (p. 292-293) |
-| 3. **Choisir l'élément à raffiner** | décomposer, combiner ou améliorer un élément existant (p. 293) |
-| 4. **Choisir un ou des concepts de conception** | tactiques, patterns, architectures de référence, composants tiers (p. 293) |
-| 5. **Instancier les éléments, allouer les responsabilités, définir les interfaces** | un pattern ne prescrit pas le nombre de couches ni les contrats (p. 294) |
-| 6. **Esquisser les vues et consigner les décisions** | sinon les structures conçues en réunion sont perdues (p. 294-295) |
-| 7. **Analyser la conception courante** | vérifier le but de l'itération et l'atteinte des pilotes (p. 295-298) |
+| 1. **Review the inputs** | design purpose, main features, quality scenarios, constraints, concerns (p. 292) |
+| 2. **Set the iteration goal** | choose a subset of drivers to satisfy in this iteration (p. 292-293) |
+| 3. **Choose the element to refine** | decompose, combine or improve an existing element (p. 293) |
+| 4. **Choose the design concept(s)** | tactics, patterns, reference architectures, third-party components (p. 293) |
+| 5. **Instantiate the elements, allocate responsibilities, define interfaces** | a pattern does not prescribe the number of layers or the contracts (p. 294) |
+| 6. **Sketch the views and record the decisions** | otherwise structures designed in a meeting are lost (p. 294-295) |
+| 7. **Analyze the current design** | check the iteration goal and the achievement of drivers (p. 295-298) |
 
-Les étapes 2 à 7 forment une itération ; une **ronde** en contient plusieurs (p. 291).
+Steps 2 to 7 form an iteration; a **round** contains several (p. 291).
 
-### Le backlog architectural
+### The architectural backlog
 
-Les pilotes forment un **backlog de conception** : la ronde est terminée quand chaque item a reçu une décision qui le traite (p. 292).
+The drivers form a **design backlog**: the round is finished when each item has received a decision that addresses it (p. 292).
 
-### L'étape 4 est la plus difficile
+### Step 4 is the hardest
 
 > Choosing the design concept(s) is probably the most difficult decision you will face. (p. 293)
 
-Il faut identifier les concepts plausibles, puis **choisir entre les alternatives** (p. 293).
+One must identify plausible concepts, then **choose between the alternatives** (p. 293).
 
-### L'étape 5 décide vraiment
+### Step 5 is where the real decisions happen
 
-Choisir « layers » ne dit ni combien de couches, ni quelles dépendances sont permises. Instancier, c'est décider du nombre, des responsabilités et des **interfaces** — le contrat par lequel les éléments échangent (p. 294).
+Choosing "layers" says neither how many layers nor which dependencies are allowed. Instantiating means deciding the number, responsibilities and **interfaces** — the contract by which elements exchange (p. 294).
 
-## Évaluer une architecture
+## Evaluating an architecture
 
 > Evaluation as a risk reduction activity. (p. 309)
 
-Une évaluation ne dit pas si l'architecture est « bonne » dans l'absolu : elle identifie les **risques** au regard des exigences de qualité (p. 309-310).
+An evaluation does not say whether the architecture is "good" in the abstract: it identifies **risks** with respect to quality requirements (p. 309-310).
 
-### Qui évalue
+### Who evaluates
 
-| Acteur | Rôle |
+| Actor | Role |
 |---|---|
-| équipe d'évaluation | 3 à 5 personnes, externes au projet, sans conflit d'intérêts (p. 313) |
-| décideurs du projet | chef de projet, client ; **l'architecte participe toujours** (p. 313) |
-| parties prenantes | 10 à 25 pour un grand système ; elles apportent les scénarios (p. 314) |
+| evaluation team | 3 to 5 people, external to the project, without conflicts of interest (p. 313) |
+| project decision makers | project manager, client; **the architect always participates** (p. 313) |
+| stakeholders | 10 to 25 for a large system; they provide the scenarios (p. 314) |
 
 > A cardinal rule of architecture evaluation is that the architect must willingly participate. (p. 313)
 
-### Les sorties de l'ATAM
+### ATAM outputs
 
-1. une présentation concise de l'architecture (une heure maximum) ;
-2. l'articulation des objectifs métier ;
-3. des scénarios de qualité priorisés ;
-4. des **risques** et des **non-risques** ;
-5. des **thèmes de risque** (faiblesses systémiques) ;
-6. la correspondance entre décisions architecturales et exigences de qualité ;
-7. des **points de sensibilité** et des **points de compromis** (p. 314-315).
+1. a concise presentation of the architecture (one hour maximum);
+2. the articulation of business goals;
+3. prioritized quality scenarios;
+4. **risks** and **non-risks**;
+5. **risk themes** (systemic weaknesses);
+6. the mapping between architectural decisions and quality requirements;
+7. **sensitivity points** and **trade-off points** (p. 314-315).
 
-Définitions qui comptent :
+Definitions that matter:
 
-- **risque** : décision susceptible d'avoir une conséquence indésirable au regard d'une exigence de qualité (p. 314) ;
-- **non-risque** : décision jugée sûre après analyse (p. 314) ;
-- **point de sensibilité** : décision qui a un effet marqué sur une réponse de qualité (p. 315) ;
-- **compromis** : deux réponses de qualité sensibles à la même décision, l'une s'améliorant quand l'autre se dégrade (p. 315).
+- **risk**: a decision likely to have an undesirable consequence with respect to a quality requirement (p. 314);
+- **non-risk**: a decision judged safe after analysis (p. 314);
+- **sensitivity point**: a decision that has a marked effect on a quality response (p. 315);
+- **trade-off**: two quality responses sensitive to the same decision, one improving while the other degrades (p. 315).
 
-### Les quatre phases
+### The four phases
 
-| Phase | Contenu | Durée typique |
+| Phase | Content | Typical duration |
 |---|---|---|
-| 0 | partenariat et préparation | quelques semaines, informel |
-| 1 | évaluation avec les décideurs | 1 à 2 jours |
-| 2 | évaluation avec les parties prenantes | 2 jours |
-| 3 | suivi et rapport | 1 semaine |
+| 0 | partnership and preparation | a few weeks, informal |
+| 1 | evaluation with decision makers | 1 to 2 days |
+| 2 | evaluation with stakeholders | 2 days |
+| 3 | follow-up and report | 1 week |
 
-D'après la table 21.2, p. 316.
+From Table 21.2, p. 316.
 
-### Les neuf étapes
+### The nine steps
 
-1. présenter l'ATAM ;
-2. présenter les objectifs métier ;
-3. présenter l'architecture ;
-4. identifier les approches architecturales ;
-5. construire l'arbre d'utilité ;
-6. analyser les approches sur les scénarios les mieux classés ;
-7. brainstormer et prioriser de nouveaux scénarios avec les parties prenantes ;
-8. analyser ces scénarios ;
-9. présenter les résultats (p. 316-321).
+1. present the ATAM;
+2. present the business goals;
+3. present the architecture;
+4. identify architectural approaches;
+5. build the utility tree;
+6. analyze the approaches against the highest-ranked scenarios;
+7. brainstorm and prioritize new scenarios with stakeholders;
+8. analyze these scenarios;
+9. present the results (p. 316-321).
 
-**Le point de contrôle** : en phase 2, si les scénarios des parties prenantes diffèrent fortement de l'arbre d'utilité de l'architecte, c'est déjà un risque — le désaccord porte sur ce qui compte (p. 320).
+**The checkpoint**: in phase 2, if the stakeholders' scenarios differ sharply from the architect's utility tree, that is already a risk — the disagreement concerns what matters (p. 320).
 
-### La fiche d'analyse
+### The analysis template
 
-Le livre propose un gabarit qui rend l'analyse vérifiable (p. 319) :
+The book proposes a template that makes the analysis verifiable (p. 319):
 
 ```
-Scénario # : ...        Attribut : ...
-Environnement : ...     Stimulus : ...     Réponse : ...
-Décisions architecturales | Sensibilité | Compromis | Risque | Non-risque
-Raisonnement : ...
+Scenario #: ...          Attribute: ...
+Environment: ...         Stimulus: ...       Response: ...
+Architectural decisions | Sensitivity | Trade-off | Risk | Non-risk
+Reasoning: ...
 ```
 
-### L'évaluation légère (LAE)
+### Lightweight evaluation (LAE)
 
-Version interne, par les pairs, répétée régulièrement (p. 324). Mêmes concepts que l'ATAM, mais beaucoup d'étapes peuvent être omises ou abrégées (p. 324-325) :
+Internal, peer-based version, repeated regularly (p. 324). Same concepts as ATAM, but many steps can be omitted or shortened (p. 324-325):
 
-- durée de quelques heures à une journée ;
-- menée par l'architecte du projet ;
-- centrée sur **ce qui a changé** depuis la revue précédente ;
-- l'arbre d'utilité existe déjà et est mis à jour.
+- duration of a few hours to a day;
+- led by the project architect;
+- focused on **what changed** since the previous review;
+- the utility tree already exists and is updated.
 
-## Ce que ces chapitres imposent à un HLD
+## What these chapters require of a HLD
 
-1. **Une méthode par itérations**, pas une conception en un seul jet (p. 291).
-2. **Un but par itération**, explicite (p. 292).
-3. **Chaque décision consignée** avec son alternative écartée (p. 294-295).
-4. **Une évaluation** au regard des scénarios, pas des goûts (p. 309).
-5. **Des risques nommés**, pas un verdict « bonne architecture » (p. 314).
+1. **An iterative method**, not a one-shot design (p. 291).
+2. **One goal per iteration**, explicit (p. 292).
+3. **Every decision recorded** with the alternative rejected (p. 294-295).
+4. **An evaluation** against scenarios, not tastes (p. 309).
+5. **Named risks**, not a verdict of "good architecture" (p. 314).

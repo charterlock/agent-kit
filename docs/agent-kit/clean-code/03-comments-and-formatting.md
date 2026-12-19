@@ -1,32 +1,32 @@
-# Chapitres 4 et 5 — Commentaires et formatage (p. 53-92)
+# Chapters 4 and 5 — Comments and formatting (p. 53-92)
 
-Le chapitre 4 renverse une intuition : un commentaire n'est pas un ornement mais l'aveu d'un échec d'expression, et il ment dès qu'il vieillit. Martin en tire non pas une interdiction mais une discipline : d'abord essayer de dire la même chose en code (renommage, extraction de fonction ou de variable), puis, si cela échoue vraiment, écrire le meilleur commentaire possible. Le chapitre 5 déplace la même exigence sur la géométrie du fichier : la mise en page est un acte de communication, pas une préférence esthétique, et elle se règle au niveau de l'équipe plutôt qu'au niveau de l'individu. Les deux chapitres partagent une thèse : ce qui survit d'un programme, ce n'est pas sa fonctionnalité mais la lisibilité de sa structure. Le chapitre 5 est aussi l'un des plus normatifs du livre, tout en distinguant mal ce qui relève de la règle et ce qui relève de la convention.
+Chapter 4 overturns an intuition: a comment is not an ornament but the admission of a failure of expression, and it lies as soon as it ages. Martin draws not a prohibition but a discipline: first try to say the same thing in code (renaming, function or variable extraction), then, if that really fails, write the best possible comment. Chapter 5 moves the same requirement to the geometry of the file: layout is an act of communication, not an aesthetic preference, and it is settled at the team level rather than at the individual level. Both chapters share a thesis: what survives of a program is not its functionality but the readability of its structure. Chapter 5 is also one of the most prescriptive in the book, while poorly distinguishing what belongs to rule and what belongs to convention.
 
-Repères de pagination : chapitre 4, p. 53-74 (bonnes pratiques p. 55-59, mauvaises p. 59-71, exemple refactoré p. 71-74, bibliographie p. 74) ; chapitre 5, p. 75-92 (formatage vertical p. 76-85, horizontal p. 85-90, règles d'équipe p. 90, listing final p. 90-92).
+Pagination landmarks: chapter 4, p. 53-74 (good practices p. 55-59, bad ones p. 59-71, refactored example p. 71-74, bibliography p. 74); chapter 5, p. 75-92 (vertical formatting p. 76-85, horizontal p. 85-90, team rules p. 90, final listing p. 90-92).
 
 ---
 
-## Chapitre 4 — Comments
+## Chapter 4 — Comments
 
-### 1. La thèse : le commentaire est un aveu
+### 1. The thesis: the comment is an admission
 
-L'épigraphe du chapitre, empruntée à Kernighan et Plaugher, donne le ton : « Don't comment bad code—rewrite it. » (p. 53). Martin refuse le statut de bien moral : les commentaires ne sont pas *pure good*, ils sont au mieux un mal nécessaire. Un commentaire bien placé aide ; un commentaire dogmatique encombre ; un commentaire périmé propage des mensonges.
+The chapter's epigraph, borrowed from Kernighan and Plaugher, sets the tone: "Don't comment bad code—rewrite it." (p. 53). Martin refuses the status of moral good: comments are not *pure good*, they are at best a necessary evil. A well-placed comment helps; a dogmatic comment clutters; an outdated comment propagates lies.
 
-Le raisonnement tient en trois temps :
+The reasoning has three steps:
 
-1. **Le commentaire compense une défaillance.** Le bon usage du commentaire est de compenser notre échec à nous exprimer en code, et Martin insiste sur le mot *failure*. Il ne s'agit pas de honte, mais d'un diagnostic : si l'on doit expliquer, c'est que le code n'a pas su dire. D'où la formule, que l'auteur assume comme un jugement global : « Comments are always failures. » (p. 54)
-2. **Le commentaire ne survit pas à la maintenance.** Le code se déplace, se scinde, se recompose ; les commentaires ne suivent pas. Martin en donne une illustration clinique (p. 54) : dans une classe, plusieurs champs (`response`, `context`, `responder`, `saveLocale`) ont été insérés entre la constante `HTTP_DATE_REGEXP` et le commentaire qui l'expliquait, `// Example: "Tue, 02 Apr 2003 22:18:49 GMT"`. Le commentaire est devenu orphelin, à plusieurs dizaines de lignes de sa cible.
-3. **Le code est la seule vérité.** « Truth can only be found in one place: the code. » (p. 54). Conséquence pratique : « Inaccurate comments are far worse than no comments at all. » (p. 54) — un commentaire faux crée une attente qui ne sera jamais satisfaite et impose des règles qui ne devraient plus être suivies.
+1. **The comment compensates for a failure.** The right use of comments is to compensate for our failure to express ourselves in code, and Martin insists on the word *failure*. It is not about shame, but about diagnosis: if one must explain, the code failed to say it. Hence the formula, which the author accepts as an overall judgment: "Comments are always failures." (p. 54)
+2. **Comments do not survive maintenance.** Code moves, splits, recomposes; comments do not follow. Martin gives a clinical illustration (p. 54): in a class, several fields (`response`, `context`, `responder`, `saveLocale`) were inserted between the constant `HTTP_DATE_REGEXP` and the comment explaining it, `// Example: "Tue, 02 Apr 2003 22:18:49 GMT"`. The comment became orphaned, dozens of lines from its target.
+3. **Code is the only truth.** "Truth can only be found in one place: the code." (p. 54). Practical consequence: "Inaccurate comments are far worse than no comments at all." (p. 54) — a false comment creates an expectation that will never be met and imposes rules that should no longer be followed.
 
-Le programme d'effort qui en découle est explicite : on ne demande pas aux programmeurs de maintenir leurs commentaires avec discipline (Martin concède qu'ils le devraient), on préfère dépenser cette énergie à rendre le code assez expressif pour se passer d'eux (p. 54).
+The program of effort that follows is explicit: programmers are not asked to maintain their comments with discipline (Martin concedes they should), one prefers to spend that energy making code expressive enough to do without them (p. 54).
 
 ### 2. Comments Do Not Make Up for Bad Code
 
-La motivation la plus fréquente du commentaire est un code mauvais. Le réflexe consistant à se dire *je ferais mieux de commenter ça* reçoit une réponse sèche : il faut nettoyer le code, pas le commenter (p. 55). Le critère comparatif est net : du code clair avec peu de commentaires vaut mieux que du code confus abondamment commenté.
+The most frequent motivation for a comment is bad code. The reflex of saying *I'd better comment this* receives a curt answer: clean up the code, do not comment it (p. 55). The comparative criterion is clear: clear code with few comments is worth more than confusing code abundantly commented.
 
 ### 3. Explain Yourself in Code
 
-Martin corrige une lecture abusive de son propre chapitre : si le code est parfois un mauvais véhicule pour l'explication, il l'est bien moins qu'on ne le prétend. La démonstration tient en deux versions (p. 55) :
+Martin corrects an abusive reading of his own chapter: if code is sometimes a poor vehicle for explanation, it is far less so than is claimed. The demonstration comes in two versions (p. 55):
 
 ```java
 // Check to see if the employee is eligible for full benefits
@@ -34,348 +34,348 @@ if ((employee.flags & HOURLY_FLAG) &&
 (employee.age > 65))
 ```
 
-puis :
+then:
 
 ```java
 if (employee.isEligibleForFullBenefits())
 ```
 
-« It takes only a few seconds of thought to explain most of your intent in code » (p. 55). Le mouvement est toujours le même : créer une fonction qui dit exactement ce que le commentaire voulait dire. C'est le geste central du chapitre, et il revient quatre fois sous des formes différentes (p. 55, p. 56, p. 67, p. 71-74).
+"It takes only a few seconds of thought to explain most of your intent in code" (p. 55). The movement is always the same: create a function that says exactly what the comment meant. It is the central gesture of the chapter, and it returns four times in different forms (p. 55, p. 56, p. 67, p. 71-74).
 
-### 4. Tableau de triage des commentaires
+### 4. Comment triage table
 
-Le chapitre classe les commentaires en deux familles, mais la frontière n'est pas celle de la syntaxe : c'est celle du **remplacement possible par du code** et de la **fiabilité de l'information**. Le tableau ci-dessous reprend chaque type traité, avec le verdict que Martin lui applique.
+The chapter classifies comments into two families, but the boundary is not syntactic: it is that of **possible replacement by code** and the **reliability of the information**. The table below takes up each type treated, with the verdict Martin applies to it.
 
-| Type | Utile ou nuisible | Règle énoncée | Page |
+| Type | Useful or harmful | Stated rule | Page |
 |---|---|---|---|
-| **Legal** (copyright, licence) | Utile, imposé | Rester bref ; renvoyer à une licence ou un document externe plutôt que recopier les clauses | p. 55-56 |
-| **Informative** | Utile mais souvent évitable | Préférer un nom de fonction qui porte l'information (`responderBeingTested`) | p. 56 |
-| **Explanation of Intent** | Utile | Documenter une décision et son pourquoi, pas le fonctionnement | p. 56-57 |
-| **Clarification** | Utile sous conditions strictes | Seulement quand l'argument ou le retour ne peut pas être rendu clair (lib standard, code non modifiable) ; vérifier l'exactitude | p. 57 |
-| **Warning of Consequences** | Utile | Avertir d'un coût ou d'un danger ; aujourd'hui, préférer `@Ignore("...")` à un test désactivé par un commentaire | p. 58 |
-| **TODO** | Toléré, à durée limitée | « it is not an excuse to leave bad code in the system » ; balayer et éliminer régulièrement | p. 58-59 |
-| **Amplification** | Utile | Signaler l'importance d'un détail qui paraît anodin (le `trim()` qui évite de fabriquer un autre élément de liste) | p. 59 |
-| **Javadoc in Public APIs** | Attendu | À écrire pour toute API publique, avec les mêmes exigences de véracité que le reste | p. 59 |
-| **Mumbling** | Nuisible | Si l'on écrit, écrire le meilleur commentaire possible ; un commentaire obscur renvoie à un autre module | p. 59-60 |
-| **Redundant** | Nuisible | Ne pas répéter le code ; un commentaire moins précis que le code fait accepter cette imprécision | p. 60-61 |
-| **Misleading** | Nuisible, pire que rien | Chaque affirmation doit être exacte ; l'à-peu-près sur un comportement temporel coûte des heures de debug | p. 63 |
-| **Mandated** | Nuisible | Refuser la règle de la javadoc sur chaque fonction et du commentaire sur chaque variable | p. 63 |
-| **Journal** | Nuisible | L'historique des modifications appartient au système de gestion de version ; à supprimer entièrement | p. 63-64 |
-| **Noise** | Nuisible | Ne pas redire le nom (`/** The day of the month. */ private int dayOfMonth;`) | p. 64-65 |
-| **Scary Noise** | Nuisible | Relire ce qu'on colle ; le copier-coller produit un commentaire *The version.* sur un champ `info` | p. 66 |
-| **Comment au lieu d'une fonction/variable** | Nuisible | Extraire une variable (`moduleDependees`, `ourSubSystem`) ou une fonction | p. 67 |
-| **Position Markers** | Toléré, rarement | Bannière utile si rare ; les trains de slashs deviennent du bruit | p. 67 |
-| **Closing Brace Comments** | Nuisible | `} //while`, `} //try` : raccourcir la fonction plutôt que marquer les accolades | p. 67-68 |
-| **Attributions / Bylines** | Nuisible | `/* Added by Rick */` : le système de version sait qui a ajouté quoi et quand | p. 68 |
-| **Commented-Out Code** | Nuisible | Supprimer ; le code est dans l'historique, personne n'osera effacer plus tard | p. 68-69 |
-| **HTML Comments** | Nuisible | La décoration HTML est la responsabilité de l'outil (Javadoc), pas du programmeur | p. 69 |
-| **Nonlocal Information** | Nuisible | Décrire le code proche ; un commentaire sur le port par défaut ne dépend pas de `setFitnessePort` | p. 69-70 |
-| **Too Much Information** | Nuisible | Pas d'historique ni de RFC recopiée ; le numéro de RFC suffit | p. 70 |
-| **Inobvious Connection** | Nuisible | Le lien commentaire-code doit être évident ; un commentaire qui exige son propre commentaire est un échec | p. 70 |
-| **Function Headers** | Nuisible | Un bon nom sur une petite fonction qui fait une chose vaut mieux qu'un en-tête | p. 70 |
-| **Javadoc in Nonpublic Code** | Nuisible | La javadoc interne est *anathema* : formalisme inutile, cruft et distraction | p. 71 |
+| **Legal** (copyright, license) | Useful, required | Stay brief; refer to a license or external document rather than copying clauses | p. 55-56 |
+| **Informative** | Useful but often avoidable | Prefer a function name that carries the information (`responderBeingTested`) | p. 56 |
+| **Explanation of Intent** | Useful | Document a decision and its why, not the operation | p. 56-57 |
+| **Clarification** | Useful under strict conditions | Only when the argument or return cannot be made clear (standard library, code that cannot be modified); check accuracy | p. 57 |
+| **Warning of Consequences** | Useful | Warn of a cost or danger; today, prefer `@Ignore("...")` to a test disabled by a comment | p. 58 |
+| **TODO** | Tolerated, with limited duration | "it is not an excuse to leave bad code in the system"; sweep and eliminate regularly | p. 58-59 |
+| **Amplification** | Useful | Signal the importance of a detail that looks harmless (the `trim()` that avoids creating another list element) | p. 59 |
+| **Javadoc in Public APIs** | Expected | To be written for every public API, with the same truthfulness requirements as the rest | p. 59 |
+| **Mumbling** | Harmful | If writing, write the best possible comment; an obscure comment sends one to another module | p. 59-60 |
+| **Redundant** | Harmful | Do not repeat the code; a comment less precise than the code makes one accept that imprecision | p. 60-61 |
+| **Misleading** | Harmful, worse than nothing | Every statement must be exact; approximating a temporal behavior costs hours of debugging | p. 63 |
+| **Mandated** | Harmful | Refuse the rule of javadoc on every function and comment on every variable | p. 63 |
+| **Journal** | Harmful | Change history belongs to the version control system; remove entirely | p. 63-64 |
+| **Noise** | Harmful | Do not repeat the name (`/** The day of the month. */ private int dayOfMonth;`) | p. 64-65 |
+| **Scary Noise** | Harmful | Re-read what one pastes; copy-paste produces a comment *The version.* on an `info` field | p. 66 |
+| **Comment instead of a function/variable** | Harmful | Extract a variable (`moduleDependees`, `ourSubSystem`) or a function | p. 67 |
+| **Position Markers** | Tolerated, rarely | A useful banner if rare; trains of slashes become noise | p. 67 |
+| **Closing Brace Comments** | Harmful | `} //while`, `} //try`: shorten the function rather than mark braces | p. 67-68 |
+| **Attributions / Bylines** | Harmful | `/* Added by Rick */`: the version system knows who added what and when | p. 68 |
+| **Commented-Out Code** | Harmful | Delete; the code is in history, nobody will dare erase it later | p. 68-69 |
+| **HTML Comments** | Harmful | HTML decoration is the tool's responsibility (Javadoc), not the programmer's | p. 69 |
+| **Nonlocal Information** | Harmful | Describe nearby code; a comment on the default port does not depend on `setFitnessePort` | p. 69-70 |
+| **Too Much Information** | Harmful | No history or copied RFC; the RFC number is enough | p. 70 |
+| **Inobvious Connection** | Harmful | The link between comment and code must be obvious; a comment that requires its own comment is a failure | p. 70 |
+| **Function Headers** | Harmful | A good name on a small function that does one thing is better than a header | p. 70 |
+| **Javadoc in Nonpublic Code** | Harmful | Internal javadoc is *anathema*: useless formalism, cruft and distraction | p. 71 |
 
-Le constat d'ensemble est dur : la plupart des commentaires tombent dans la catégorie des mauvais, béquilles ou excuses pour du code insuffisant (p. 59).
+The overall observation is harsh: most comments fall into the category of bad ones, crutches or excuses for insufficient code (p. 59).
 
-### 5. Les cas ambigus
+### 5. The ambiguous cases
 
-Le chapitre est plus utile là où il hésite que là où il tranche. Quatre cas méritent d'être dépliés.
+The chapter is more useful where it hesitates than where it decides. Four cases deserve to be unfolded.
 
-#### 5.1 Le commentaire de clarification (p. 57)
+#### 5.1 The clarification comment (p. 57)
 
-C'est le seul type que Martin autorise explicitement à exister malgré l'existence d'une meilleure solution. Le cas type est un test de `compareTo` où chaque assertion est annotée de sa signification (`// a == a`, `// a < b`, `// ba < bb`). La clarification est utile parce que la sémantique de `compareTo` est encodée dans des entiers et que le lecteur doit traduire mentalement.
+It is the only type that Martin explicitly allows to exist despite the existence of a better solution. The typical case is a test of `compareTo` where each assertion is annotated with its meaning (`// a == a`, `// a < b`, `// ba < bb`). The clarification is useful because the semantics of `compareTo` are encoded in integers and the reader must translate mentally.
 
-Mais Martin retourne immédiatement l'argument : ces commentaires sont aussi **difficiles à vérifier** que le code est difficile à lire. Il en tire une double conclusion (p. 57) : c'est à la fois ce qui rend la clarification nécessaire et ce qui la rend risquée. La règle opératoire est donc double : d'abord chercher une meilleure façon, ensuite — et seulement ensuite — garantir l'exactitude. Un commentaire de clarification est un aveu localisé, pas un blanc-seing.
+But Martin immediately turns the argument around: these comments are as **hard to verify** as the code is hard to read. He draws a double conclusion (p. 57): this is both what makes clarification necessary and what makes it risky. The operational rule is therefore double: first look for a better way, then — and only then — guarantee accuracy. A clarification comment is a localized admission, not a blank check.
 
-#### 5.2 Le TODO (p. 58-59)
+#### 5.2 The TODO (p. 58-59)
 
-Le TODO est traité comme une dette explicite, pas comme une pratique propre. Le modèle donné est `//TODO-MdM these are not needed` suivi de `// We expect this to go away when we do the checkout model`, sur une méthode qui retourne `null` : le commentaire explique pourquoi l'implémentation est dégénérée et à quelle condition elle disparaîtra. Trois usages légitimes sont cités : rappeler de supprimer une fonctionnalité dépréciée, demander à quelqu'un d'étudier un problème, ou marquer un changement dépendant d'un événement planifié.
+A TODO is treated as an explicit debt, not as a clean practice. The model given is `//TODO-MdM these are not needed` followed by `// We expect this to go away when we do the checkout model`, on a method that returns `null`: the comment explains why the implementation is degenerate and under what condition it will disappear. Three legitimate uses are cited: reminding to remove a deprecated feature, asking someone to study a problem, or marking a change dependent on a scheduled event.
 
-Deux limites : le TODO ne justifie jamais de laisser du mauvais code en place ; et il ne faut pas en parsemer le code. Les IDE savent les retrouver, donc ils ne se perdent pas — ce qui n'est pas une raison pour les accumuler. Le critère implicite de qualité d'un TODO est qu'il soit **actionnable et borné par une condition**, pas une plainte.
+Two limits: a TODO never justifies leaving bad code in place; and one must not pepper the code with them. IDEs can find them, so they are not lost — which is not a reason to accumulate them. The implicit quality criterion of a TODO is that it be **actionable and bounded by a condition**, not a complaint.
 
-#### 5.3 La Javadoc (p. 59, p. 63, p. 71)
+#### 5.3 Javadoc (p. 59, p. 63, p. 71)
 
-Martin distingue trois situations, et c'est la distinction la plus fine du chapitre :
+Martin distinguishes three situations, and this is the finest distinction of the chapter:
 
-- **API publique** : la javadoc est attendue, et la javadoc standard de Java est citée comme modèle. Mais elle n'est pas exemptée des défauts des autres commentaires : elle peut être trompeuse, non locale et malhonnête (p. 59).
-- **Javadoc imposée partout** : c'est l'abomination. Le listing 4-3 (`addCD(String title, String author, int tracks, int durationInMinutes)`) répète chaque paramètre dans un `@param` qui n'apprend rien. La règle de la javadoc obligatoire sur chaque fonction est jugée « just plain silly » (p. 63).
-- **Code non public** : la javadoc y est *anathema* (p. 71). Générer des pages de documentation pour l'intérieur d'un système n'apporte rien ; la formalité supplémentaire devient du bruit.
+- **Public API**: javadoc is expected, and standard Java javadoc is cited as a model. But it is not exempt from the defects of other comments: it can be misleading, nonlocal and dishonest (p. 59).
+- **Javadoc mandated everywhere**: that is the abomination. Listing 4-3 (`addCD(String title, String author, int tracks, int durationInMinutes)`) repeats each parameter in a `@param` that teaches nothing. The rule of mandatory javadoc on every function is judged "just plain silly" (p. 63).
+- **Nonpublic code**: javadoc there is *anathema* (p. 71). Generating documentation pages for the inside of a system brings nothing; the additional formality becomes noise.
 
-Autrement dit, le critère n'est pas *documenté / non documenté* mais **qui lit**. Une javadoc publique est un contrat pour un inconnu ; une javadoc interne est un rituel pour un lecteur qui a déjà le code sous les yeux.
+In other words, the criterion is not *documented / undocumented* but **who reads**. Public javadoc is a contract for a stranger; internal javadoc is a ritual for a reader who already has the code before their eyes.
 
-#### 5.4 Le commentaire supplétif
+#### 5.4 The substitute comment
 
-On peut nommer ainsi le commentaire qui tient lieu de ce que le code devrait porter : un nom, une fonction, une variable. C'est la cible principale du chapitre, et elle apparaît sous trois formes :
+One can name thus the comment that stands in for what the code should carry: a name, a function, a variable. It is the main target of the chapter, and it appears in three forms:
 
-1. **Supplée au nom** (p. 55) : `isEligibleForFullBenefits()` remplace le commentaire et la condition composée.
-2. **Supplée à la variable** (p. 67) : `moduleDependees` et `ourSubSystem` remplacent le commentaire qui précédait un `if` à deux appels chaînés.
-3. **Supplée à la structure** (p. 65-66) : le `//Give me a break!` de `startSending` ne décrit rien ; il exprime une frustration. La réponse est d'extraire le `try/catch` imbriqué dans `addExceptionAndCloseResponse`, ce qui supprime le besoin de commenter.
+1. **Substitutes for the name** (p. 55): `isEligibleForFullBenefits()` replaces the comment and the compound condition.
+2. **Substitutes for the variable** (p. 67): `moduleDependees` and `ourSubSystem` replace the comment that preceded an `if` with two chained calls.
+3. **Substitutes for the structure** (p. 65-66): the `//Give me a break!` of `startSending` describes nothing; it expresses frustration. The answer is to extract the nested `try/catch` into `addExceptionAndCloseResponse`, which removes the need to comment.
 
-Le commentaire supplétif n'est pas toujours nuisible au moment où il est écrit ; il le devient parce qu'il **absorbe** une information que le code aurait pu porter et qu'il la garde hors de portée des outils (renommage, recherche, refactoring). C'est l'argument le plus solide du chapitre, et le plus opérationnel.
+The substitute comment is not always harmful at the moment it is written; it becomes so because it **absorbs** information that the code could have carried and keeps it out of reach of tools (renaming, search, refactoring). It is the most solid argument of the chapter, and the most operational.
 
-Deux commentaires échappent à cette critique et sont, dans les faits, des supplétifs acceptés : l'**amplification** (p. 59), quand un détail anodin en apparence porte une contrainte forte — le `trim()` qui évite qu'un item soit interprété comme un nouvel élément de liste — et l'**avertissement de conséquence** (p. 58), quand le code correct est piégeux — `SimpleDateFormat` n'est pas thread-safe, donc pas d'instance statique.
+Two comments escape this criticism and are, in fact, accepted substitutes: **amplification** (p. 59), when a detail that looks harmless carries a strong constraint — the `trim()` that prevents an item from being interpreted as a new list element — and **warning of consequences** (p. 58), when correct code is tricky — `SimpleDateFormat` is not thread-safe, hence no static instance.
 
-### 6. L'exemple de refactoring (p. 71-74)
+### 6. The refactoring example (p. 71-74)
 
-Le module `GeneratePrimes.java` (listing 4-7) a une histoire : écrit pour le premier XP Immersion comme exemple de mauvais style, refactoré par Kent Beck devant plusieurs dizaines d'étudiants, puis réutilisé dans *Agile Software Development* et dans les premiers articles *Craftsman* (p. 71). Martin en tire une remarque de relativité historique : « there was a time when many of us would have considered it "well documented." Now we see it as a small mess » (p. 71).
+The module `GeneratePrimes.java` (Listing 4-7) has a history: written for the first XP Immersion as an example of bad style, refactored by Kent Beck in front of several dozen students, then reused in *Agile Software Development* and in the early *Craftsman* articles (p. 71). Martin draws a remark of historical relativity from it: "there was a time when many of us would have considered it "well documented." Now we see it as a small mess" (p. 71).
 
-Les transformations, décrites sans recopier le listing :
+The transformations, described without copying the listing:
 
-1. **Renommage du type et du fichier.** `GeneratePrimes` devient `PrimeGenerator`, ce qui déplace l'accent du procédé (générer) vers l'objet (le générateur).
-2. **Purge de l'apparat documentaire.** La javadoc de classe perd la biographie d'Ératosthène (dates, lieu de naissance, bibliothèque d'Alexandrie), les balises `<p>`, l'`@author Alphonse` et le `@version 13 Feb 2002 atp`. Il reste une description de l'algorithme en quatre phrases, qui sert d'introduction et non de contrat.
-3. **Découpage de la fonction-monolithe.** La méthode unique `generatePrimes`, longue d'une quarantaine de lignes et parsemée de commentaires de section, devient sept méthodes privées nommées : `uncrossIntegersUpTo`, `crossOutMultiples`, `determineIterationLimit`, `crossOutMultiplesOf`, `notCrossed`, `putUncrossedIntegersIntoResult`, `numberOfUncrossedIntegers`. Chaque ancien commentaire de section devient un nom de fonction.
-4. **Inversion de la condition d'entrée.** Le test initial `if (maxValue >= 2) { ... } else return new int[0];` devient une garde `if (maxValue < 2) return new int[0];` suivie du chemin nominal. Le cas dégénéré est traité d'abord, le corps principal n'est plus englobé dans un `if`.
-5. **Remplacement des tableaux parallèles par un état nommé.** Le tableau local `f`, les compteurs `i`, `j`, `count` et la variable `s` deviennent deux champs statiques `crossedOut` et `result`, plus des variables locales à portée courte. Le nom `crossedOut` porte la sémantique : `true` signifie *barré*, alors que `f[i] = true` signifiait *premier* dans la version d'origine. Le sens est inversé et le nom le dit.
-6. **Suppression des cas particuliers redondants.** `f[0] = f[1] = false;` et le commentaire `// get rid of known non-primes` disparaissent : les boucles commencent à l'indice 2.
-7. **Extraction des prédicats.** `if (f[i])` devient `if (notCrossed(i))` ; le test acquiert un nom, et la négation du champ (`crossedOut[i] == false`) est isolée derrière un prédicat au nom positif.
-8. **Réduction du nombre de commentaires à deux.** La version refactorée n'en contient que deux, tous deux explicatifs (p. 72) : la javadoc de classe, et le commentaire sur la racine carrée comme limite d'itération.
+1. **Renaming the type and the file.** `GeneratePrimes` becomes `PrimeGenerator`, which shifts the emphasis from the process (generating) to the object (the generator).
+2. **Purging the documentary apparatus.** The class javadoc loses the biography of Eratosthenes (dates, birthplace, library of Alexandria), the `<p>` tags, the `@author Alphonse` and the `@version 13 Feb 2002 atp`. There remains a description of the algorithm in four sentences, which serves as an introduction and not as a contract.
+3. **Splitting the monolithic function.** The single method `generatePrimes`, about forty lines long and peppered with section comments, becomes seven named private methods: `uncrossIntegersUpTo`, `crossOutMultiples`, `determineIterationLimit`, `crossOutMultiplesOf`, `notCrossed`, `putUncrossedIntegersIntoResult`, `numberOfUncrossedIntegers`. Each former section comment becomes a function name.
+4. **Inverting the entry condition.** The initial test `if (maxValue >= 2) { ... } else return new int[0];` becomes a guard `if (maxValue < 2) return new int[0];` followed by the nominal path. The degenerate case is handled first, the main body is no longer wrapped in an `if`.
+5. **Replacing parallel arrays with named state.** The local array `f`, the counters `i`, `j`, `count` and the variable `s` become two static fields `crossedOut` and `result`, plus short-lived local variables. The name `crossedOut` carries the semantics: `true` means *crossed out*, whereas `f[i] = true` meant *prime* in the original version. The meaning is inverted and the name says so.
+6. **Removing redundant special cases.** `f[0] = f[1] = false;` and the comment `// get rid of known non-primes` disappear: the loops start at index 2.
+7. **Extracting predicates.** `if (f[i])` becomes `if (notCrossed(i))`; the test acquires a name, and the negation of the field (`crossedOut[i] == false`) is isolated behind a positively named predicate.
+8. **Reducing the number of comments to two.** The refactored version contains only two, both explanatory (p. 72): the class javadoc, and the comment on the square root as iteration limit.
 
-Le résultat est un module où les commentaires restants ne décrivent plus *ce que fait* le code mais *pourquoi* il le fait ainsi. C'est exactement le partage que le chapitre recommande : au code le quoi, au commentaire le pourquoi — et seulement quand le pourquoi résiste au nommage.
+The result is a module where the remaining comments no longer describe *what the code does* but *why it does so*. This is exactly the division the chapter recommends: the what to the code, the why to the comment — and only when the why resists naming.
 
-Martin discute ensuite ses deux commentaires survivants (p. 74), avec une honnêteté qui tranche sur le ton prescriptif du reste :
+Martin then discusses his two surviving comments (p. 74), with an honesty that contrasts with the prescriptive tone of the rest:
 
-- Le premier (la javadoc de classe) est **probablement redondant**, puisqu'il répète `generatePrimes`. Il le garde parce qu'il aide le lecteur à entrer dans l'algorithme.
-- Le second (la racine carrée) est **presque certainement nécessaire** : aucun nom de variable ni structure de code simple ne dit pourquoi la boucle s'arrête à √n. Martin avoue n'avoir trouvé aucune alternative.
-- Mais il met aussitôt en doute l'optimisation elle-même : le calcul de la racine coûte-t-il moins que les itérations épargnées ? Il reconnaît que cette limite satisfait le vieux programmeur C et assembleur qu'il est resté, sans être convaincu que le gain vaille l'effort d'explication demandé à tous les autres lecteurs (p. 74). Le commentaire est donc justifié *conditionnellement* : il documente une décision dont la valeur est elle-même discutable.
+- The first (the class javadoc) is **probably redundant**, since it repeats `generatePrimes`. He keeps it because it helps the reader enter the algorithm.
+- The second (the square root) is **almost certainly necessary**: no variable name or simple code structure says why the loop stops at √n. Martin admits he found no alternative.
+- But he immediately questions the optimization itself: does computing the square root cost less than the saved iterations? He acknowledges that this limit satisfies the old C and assembly programmer he remained, without being convinced that the gain is worth the explanatory effort asked of all other readers (p. 74). The comment is therefore justified *conditionally*: it documents a decision whose value is itself debatable.
 
-C'est la meilleure page du chapitre : elle montre qu'un bon commentaire peut être le symptôme d'un choix technique douteux, et que la question *faut-il commenter ?* est parfois la mauvaise question — il faut d'abord demander *faut-il garder ce code ?*
+It is the best page of the chapter: it shows that a good comment can be the symptom of a doubtful technical choice, and that the question *should this be commented?* is sometimes the wrong question — one must first ask *should this code be kept?*
 
 ### 7. Bibliography (p. 74)
 
-Une seule entrée : `[KP78]` Kernighan et Plaugher, *The Elements of Programming Style*, 2e éd., McGraw-Hill, 1978. C'est la source de l'épigraphe (citée p. 144 de l'ouvrage). Le livre orthographie *Plaugher* ; l'auteur est plus connu sous le nom de Plauger.
+A single entry: `[KP78]` Kernighan and Plaugher, *The Elements of Programming Style*, 2nd ed., McGraw-Hill, 1978. It is the source of the epigraph (cited p. 144 of the work). The book spells it *Plaugher*; the author is better known as Plauger.
 
 ---
 
-## Chapitre 5 — Formatting
+## Chapter 5 — Formatting
 
 ### 8. The Purpose of Formatting (p. 76)
 
-L'ouverture du chapitre est une scène de visite : si quelqu'un regarde sous le capot, il doit voir de l'ordre, de la consistance, du soin ; sinon il conclura que le même laisser-aller imprègne tout le projet (p. 75). L'argument est réputationnel avant d'être technique.
+The opening of the chapter is a visit scene: if someone looks under the hood, they must see order, consistency, care; otherwise they will conclude that the same sloppiness permeates the whole project (p. 75). The argument is reputational before being technical.
 
-La thèse est ensuite énoncée sans détour : « Code formatting is about communication, and communication is the professional developer's first order of business » (p. 76). Martin anticipe l'objection (*faire marcher* serait la priorité) et y répond par un argument de durée : la fonctionnalité d'aujourd'hui a de bonnes chances de changer à la prochaine version, alors que la lisibilité affecte *tous* les changements futurs. « Your style and discipline survives, even though your code does not » (p. 76).
+The thesis is then stated bluntly: "Code formatting is about communication, and communication is the professional developer's first order of business" (p. 76). Martin anticipates the objection (*making it work* would be the priority) and answers it with an argument of duration: today's functionality is likely to change at the next version, whereas readability affects *all* future changes. "Your style and discipline survives, even though your code does not" (p. 76).
 
-La conséquence méthodologique est posée dès la p. 76 : choisir un petit ensemble de règles simples, les appliquer avec constance, et — en équipe — s'accorder sur un seul jeu de règles, avec un outil automatique si possible.
+The methodological consequence is set from p. 76: choose a small set of simple rules, apply them consistently, and — as a team — agree on a single set of rules, with an automatic tool if possible.
 
-### 9. Vertical vs horizontal : ce que chaque axe contrôle
+### 9. Vertical vs horizontal: what each axis controls
 
-| Axe | Question posée | Unité | Ce que révèle une violation | Pages |
+| Axis | Question asked | Unit | What a violation reveals | Pages |
 |---|---|---|---|---|
-| **Vertical** | Où les choses sont-elles placées les unes par rapport aux autres ? | le fichier, la classe, l'ordre des déclarations | la distance entre concepts liés ; l'ordre haut niveau → bas niveau | p. 76-85 |
-| **Horizontal** | Jusqu'où la ligne s'étend-elle et comment l'espace y est-il réparti ? | la ligne, l'indentation, l'espacement | la largeur, l'alignement, la visibilité de la hiérarchie des portées | p. 85-90 |
+| **Vertical** | Where are things placed relative to each other? | the file, the class, declaration order | the distance between related concepts; high level → low level order | p. 76-85 |
+| **Horizontal** | How far does the line extend and how is space distributed on it? | the line, indentation, spacing | width, alignment, visibility of the scope hierarchy | p. 85-90 |
 
-Les deux axes ne sont pas symétriques. Le vertical est surtout une question de **distance** (ce qui est proche doit être lié) ; l'horizontal est surtout une question de **densité** (ce qui est lié doit être proche) et de **hiérarchie visible**.
+The two axes are not symmetrical. The vertical is mainly a question of **distance** (what is close must be related); the horizontal is mainly a question of **density** (what is related must be close) and **visible hierarchy**.
 
 ### 10. Vertical Formatting
 
-#### 10.1 La taille des fichiers (p. 76-77)
+#### 10.1 File size (p. 76-77)
 
-En Java, la taille du fichier est liée à celle de la classe ; Martin renvoie la question de la taille des classes à plus tard et ne traite ici que le fichier. La figure 5-1 compare sept projets : JUnit, FitNesse, TestNG, Time and Money, JDepend, Ant, Tomcat. Les boîtes sont en échelle logarithmique, la hauteur représente environ un écart-type (± sigma/2), le trait médian la moyenne. FitNesse : moyenne d'environ 65 lignes, un tiers des fichiers entre 40 et 100+, le plus gros à environ 400 lignes, le plus petit à 6.
+In Java, file size is tied to class size; Martin refers the question of class size to later and treats only the file here. Figure 5-1 compares seven projects: JUnit, FitNesse, TestNG, Time and Money, JDepend, Ant, Tomcat. The boxes are on a logarithmic scale, the height represents about one standard deviation (± sigma/2), the median line the mean. FitNesse: mean of about 65 lines, a third of the files between 40 and 100+, the largest at about 400 lines, the smallest at 6.
 
-Lecture : JUnit, FitNesse et Time and Money tiennent sous 500 lignes, la plupart sous 200. Tomcat et Ant ont des fichiers de plusieurs milliers de lignes, et près de la moitié dépassent 200. Conclusion prudente : il est possible de construire un système significatif (FitNesse, près de 50 000 lignes) avec des fichiers typiquement de 200 lignes et un plafond de 500. Martin ajoute la nuance qui compte : « Although this should not be a hard and fast rule, it should be considered very desirable » (p. 77). Et le critère réel : les petits fichiers sont en général plus faciles à comprendre que les gros.
+Reading: JUnit, FitNesse and Time and Money fit under 500 lines, most under 200. Tomcat and Ant have files of several thousand lines, and nearly half exceed 200. Cautious conclusion: it is possible to build a significant system (FitNesse, nearly 50,000 lines) with files typically of 200 lines and a ceiling of 500. Martin adds the nuance that matters: "Although this should not be a hard and fast rule, it should be considered very desirable" (p. 77). And the real criterion: small files are generally easier to understand than large ones.
 
 #### 10.2 The Newspaper Metaphor (p. 77-78)
 
-Un article de journal se lit verticalement : titre, puis chapeau qui résume, puis détails croissants. Un fichier source doit faire de même. Le nom doit être simple mais explicatif, et suffire à savoir si l'on est dans le bon module. Le haut du fichier porte les concepts et algorithmes de haut niveau ; le détail augmente en descendant ; les fonctions les plus bas niveau sont en bas. Le journal est aussi composé de nombreux articles courts : un seul long récit aggloméré serait illisible — argument direct pour le découpage en petits fichiers.
+A newspaper article is read vertically: headline, then lead summarizing, then increasing detail. A source file must do the same. The name must be simple but explanatory, and sufficient to know whether one is in the right module. The top of the file carries high-level concepts and algorithms; detail increases as one goes down; the lowest-level functions are at the bottom. A newspaper is also made of many short articles: a single long aggregated narrative would be unreadable — a direct argument for splitting into small files.
 
 #### 10.3 Vertical Openness Between Concepts (p. 78-79)
 
-Règle : chaque groupe de lignes exprime une pensée complète ; les pensées sont séparées par une ligne vide. Le listing 5-1 (`BoldWidget.java`) sépare par des blancs le `package`, les `import`, et chaque fonction. Le listing 5-2 est le même code sans les blancs, et l'effet est qualifié d'*obscuring*. Martin propose un test perceptif : plisser les yeux ; dans le premier cas les groupes ressortent, dans le second c'est une bouillie. Chaque ligne vide est un repère visuel ; l'œil est attiré par la première ligne qui suit un blanc.
+Rule: each group of lines expresses a complete thought; thoughts are separated by a blank line. Listing 5-1 (`BoldWidget.java`) separates the `package`, the `import`s, and each function with blanks. Listing 5-2 is the same code without the blanks, and the effect is called *obscuring*. Martin proposes a perceptual test: squint; in the first case the groups stand out, in the second it is mush. Each blank line is a visual landmark; the eye is drawn to the first line after a blank.
 
 #### 10.4 Vertical Density (p. 79-80)
 
-Symétrique : si l'ouverture sépare, la densité associe. Des lignes fortement liées doivent être verticalement denses. Le contre-exemple est le listing 5-3 (`ReporterConfig`) : deux champs d'instance, chacun précédé d'une javadoc inutile (*The class name of the reporter listener*, *The properties of the reporter listener*) qui casse l'association et allonge artificiellement la classe. Le listing 5-4, sans ces commentaires, tient dans un *eye-full*. L'argument est ergonomique : moins de mouvement des yeux et de la tête pour la même compréhension.
+Symmetrical: if openness separates, density associates. Strongly related lines must be vertically dense. The counterexample is Listing 5-3 (`ReporterConfig`): two instance fields, each preceded by useless javadoc (*The class name of the reporter listener*, *The properties of the reporter listener*) which breaks the association and artificially lengthens the class. Listing 5-4, without these comments, fits in an *eye-full*. The argument is ergonomic: less eye and head movement for the same understanding.
 
-C'est le point où les chapitres 4 et 5 se rejoignent le plus concrètement : un commentaire inutile n'est pas seulement du bruit sémantique, c'est un coût de mise en page.
+This is where chapters 4 and 5 meet most concretely: a useless comment is not only semantic noise, it is a layout cost.
 
 #### 10.5 Vertical Distance (p. 79-84)
 
-Le diagnostic d'ouverture est physique : courir dans la classe, faire défiler, chercher d'où vient une variable, remonter la chaîne d'héritage. Le principe : les concepts étroitement liés doivent être verticalement proches (règle `[G10]`, citée sans être reproduite). Corollaire structurel : si deux concepts liés ne peuvent pas être dans le même fichier, c'est souvent le signe d'un mauvais découpage ; c'est aussi l'une des raisons d'éviter les variables `protected` (p. 80).
+The opening diagnosis is physical: running through the class, scrolling, looking for where a variable comes from, going back up the inheritance chain. The principle: closely related concepts must be vertically close (rule `[G10]`, cited without being reproduced). Structural corollary: if two related concepts cannot be in the same file, it is often a sign of a poor split; it is also one of the reasons to avoid `protected` variables (p. 80).
 
-**Déclarations de variables (p. 80-82).**
+**Variable declarations (p. 80-82).**
 
-- Les variables locales se déclarent au plus près de leur usage ; comme les fonctions sont courtes, elles apparaissent en haut de chaque fonction. Exemple : `readPreferences()` dans JUnit 4.3.1.
-- Les variables de contrôle de boucle se déclarent dans l'instruction de boucle (`for (Test each : tests)`).
-- Rarement, une variable peut être déclarée en haut d'un bloc ou juste avant une boucle dans une fonction longue (exemple TestNG avec `TestRunner tr` et `invoker`).
-- Les variables d'instance se déclarent en haut de la classe, parce qu'elles sont utilisées par la plupart des méthodes et que leur distance n'augmente donc pas. Martin mentionne la *scissors rule* du C++ (tout en bas) et la convention Java (tout en haut) sans trancher sur le fond : « The important thing is for the instance variables to be declared in one well-known place » (p. 81). Le contre-exemple est `TestSuite` de JUnit 4.3.1, où `fName` et `fTests` sont déclarés à mi-fichier, à un endroit où on ne peut que tomber dessus par accident (p. 81-82).
+- Local variables are declared as close as possible to their use; as functions are short, they appear at the top of each function. Example: `readPreferences()` in JUnit 4.3.1.
+- Loop control variables are declared in the loop statement (`for (Test each : tests)`).
+- Rarely, a variable can be declared at the top of a block or just before a loop in a long function (TestNG example with `TestRunner tr` and `invoker`).
+- Instance variables are declared at the top of the class, because they are used by most methods and their distance therefore does not increase. Martin mentions C++'s *scissors rule* (at the very bottom) and the Java convention (at the very top) without deciding on the substance: "The important thing is for the instance variables to be declared in one well-known place" (p. 81). The counterexample is `TestSuite` of JUnit 4.3.1, where `fName` and `fTests` are declared mid-file, in a place one can only stumble upon by accident (p. 81-82).
 
-**Fonctions dépendantes (p. 82-83).** Si une fonction en appelle une autre, elles doivent être proches, et l'appelante au-dessus de l'appelée si possible. Le programme acquiert un flux naturel : le lecteur peut faire confiance au fait que la définition suit peu après l'usage. Le listing 5-5 (`WikiPageResponder`) est l'exemple canonique : `makeResponse` appelle `getPageNameOrDefault`, `loadPage`, `notFoundResponse`, `makePageResponse`, qui sont définies juste en dessous, dans l'ordre d'appel.
+**Dependent functions (p. 82-83).** If a function calls another, they must be close, and the caller above the callee if possible. The program acquires a natural flow: the reader can trust that the definition follows soon after the use. Listing 5-5 (`WikiPageResponder`) is the canonical example: `makeResponse` calls `getPageNameOrDefault`, `loadPage`, `notFoundResponse`, `makePageResponse`, which are defined just below, in call order.
 
-Martin en profite pour un aparté sur les constantes (`[G35]`) : `"FrontPage"` est passé depuis `makeResponse` plutôt que caché dans `getPageNameOrDefault`, parce qu'une constante bien connue ne doit pas être enterrée dans une fonction de bas niveau (p. 83).
+Martin takes the opportunity for an aside on constants (`[G35]`): `"FrontPage"` is passed from `makeResponse` rather than hidden in `getPageNameOrDefault`, because a well-known constant must not be buried in a low-level function (p. 83).
 
-**Affinité conceptuelle (p. 84).** La proximité ne vient pas seulement des appels : des fonctions qui font des variantes de la même tâche veulent être ensemble. Exemple : `assertTrue` / `assertFalse` en versions avec et sans message, dans `Assert` de JUnit 4.3.1. Elles s'appellent entre elles, mais l'appel mutuel n'est que secondaire : même sans lui, l'affinité de nom et de tâche suffirait.
+**Conceptual affinity (p. 84).** Proximity does not come only from calls: functions that do variants of the same task want to be together. Example: `assertTrue` / `assertFalse` in versions with and without message, in `Assert` of JUnit 4.3.1. They call each other, but mutual calling is only secondary: even without it, the affinity of name and task would suffice.
 
 #### 10.6 Vertical Ordering (p. 84-85)
 
-Les dépendances d'appel doivent pointer vers le bas : l'appelée sous l'appelante. Cela produit un flux du haut niveau vers le bas niveau, conforme à la métaphore du journal : les concepts importants d'abord, avec le moins de détail polluant, les détails techniques à la fin. L'intérêt pratique est explicitement la lecture en diagonale : on peut lire les premières fonctions pour saisir l'essentiel sans s'immerger.
+Call dependencies must point downward: the callee below the caller. This produces a flow from high level to low level, consistent with the newspaper metaphor: important concepts first, with as little polluting detail, technical details at the end. The practical interest is explicitly skimming: one can read the first functions to grasp the essentials without immersing oneself.
 
-Une note de bas de page importante (p. 84) : c'est l'inverse exact de Pascal, C et C++, qui imposent de définir ou déclarer avant usage. La règle est donc en partie rendue possible par Java, et Martin ne prétend pas qu'elle soit transposable telle quelle.
+An important footnote (p. 84): it is the exact opposite of Pascal, C and C++, which require defining or declaring before use. The rule is therefore partly made possible by Java, and Martin does not claim it is transposable as is.
 
 ### 11. Horizontal Formatting
 
-#### 11.1 La largeur des lignes (p. 85-86)
+#### 11.1 Line width (p. 85-86)
 
-La figure 5-2 donne la distribution des longueurs de ligne sur les mêmes sept projets. Observations : régularité frappante autour de 45 caractères ; chaque taille de 20 à 60 représente environ 1 % des lignes, soit 40 % du total ; environ 30 % de lignes font moins de 10 caractères ; la chute au-delà de 80 est linéaire en échelle log, donc très forte en absolu. Conclusion : les programmeurs préfèrent nettement les lignes courtes.
+Figure 5-2 gives the line length distribution on the same seven projects. Observations: striking regularity around 45 characters; each size from 20 to 60 represents about 1% of lines, i.e. 40% of the total; about 30% of lines are under 10 characters; the drop beyond 80 is linear on a log scale, hence very strong in absolute terms. Conclusion: programmers clearly prefer short lines.
 
-La limite de 80 colonnes (héritage Hollerith) est jugée arbitraire ; 100 voire 120 sont acceptables ; au-delà, c'est probablement de la négligence. Martin refuse la règle du *jamais de scroll horizontal* (écrans trop larges, polices rétrécies jusqu'à 200 colonnes) et fixe sa propre limite : « I personally set my limit at 120 » (p. 86). Noter le statut : c'est une préférence personnelle assumée, pas une règle universelle.
+The 80-column limit (Hollerith legacy) is judged arbitrary; 100 or even 120 are acceptable; beyond that, it is probably negligence. Martin rejects the rule of *never horizontal scroll* (screens too wide, fonts shrunk to 200 columns) and sets his own limit: "I personally set my limit at 120" (p. 86). Note the status: it is an accepted personal preference, not a universal rule.
 
 #### 11.2 Horizontal Openness and Density (p. 86)
 
-L'espace horizontal associe et dissocie, exactement comme la ligne vide verticale. Sur `measureLine` :
+Horizontal space associates and dissociates, exactly like the vertical blank line. On `measureLine`:
 
-- espaces autour des opérateurs d'affectation, parce qu'une affectation a deux parties distinctes (gauche, droite) ;
-- pas d'espace entre le nom de fonction et la parenthèse ouvrante, parce que la fonction et ses arguments sont liés ;
-- espaces après les virgules dans les arguments, pour marquer la séparation.
+- spaces around assignment operators, because an assignment has two distinct parts (left, right);
+- no space between the function name and the opening parenthesis, because the function and its arguments are related;
+- spaces after commas in arguments, to mark separation.
 
-Puis l'espacement comme marqueur de **précédence**, dans `Quadratic` : `(-b + Math.sqrt(determinant)) / (2*a)`. Les facteurs (`2*a`) sont collés parce que la multiplication est de précédence haute ; les termes sont séparés parce que l'addition et la soustraction sont de précédence basse. Martin signale la fragilité : la plupart des reformateurs sont aveugles à la précédence et imposent un espacement uniforme, ce qui détruit ces nuances (p. 86). C'est un argument contre l'automatisation intégrale, en tension avec la recommandation d'outil automatique de la p. 76.
+Then spacing as a marker of **precedence**, in `Quadratic`: `(-b + Math.sqrt(determinant)) / (2*a)`. Factors (`2*a`) are glued because multiplication has high precedence; terms are separated because addition and subtraction have low precedence. Martin points out the fragility: most reformatters are blind to precedence and impose uniform spacing, which destroys these nuances (p. 86). It is an argument against full automation, in tension with the recommendation of an automatic tool on p. 76.
 
 #### 11.3 Horizontal Alignment (p. 87-88)
 
-Récit personnel : l'alignement des noms de variables et des valeurs vient de l'assembleur. Martin l'a pratiqué en C, C++ et Java, puis l'a abandonné. Trois raisons :
+Personal account: alignment of variable names and values comes from assembly. Martin practiced it in C, C++ and Java, then abandoned it. Three reasons:
 
-1. L'alignement met en avant ce qu'il ne faut pas : on lit la colonne des noms sans voir les types, ou la colonne des valeurs sans voir l'opérateur d'affectation.
-2. Les outils de reformatage l'éliminent de toute façon.
-3. L'alignement masque un problème de taille : « the problem is the length of the lists, not the lack of alignment » (p. 87). Une liste de dix champs dans `FitNesseExpediter` signale que la classe devrait être découpée, pas qu'il faut aligner.
+1. Alignment highlights what should not be: one reads the column of names without seeing the types, or the column of values without seeing the assignment operator.
+2. Reformatting tools eliminate it anyway.
+3. Alignment masks a size problem: "the problem is the length of the lists, not the lack of alignment" (p. 87). A list of ten fields in `FitNesseExpediter` signals that the class should be split, not that one must align.
 
-La préférence finale est donc pour des déclarations et affectations non alignées (p. 87-88), l'irrégularité servant de signal.
+The final preference is therefore for unaligned declarations and assignments (p. 87-88), irregularity serving as a signal.
 
 #### 11.4 Indentation (p. 88-89)
 
-L'indentation rend visible la hiérarchie des portées, comparée à un plan de document : fichier, classes, méthodes, blocs, blocs imbriqués. Chaque niveau est une portée où des noms peuvent être déclarés. La règle est mécanique : les déclarations de classe au niveau du fichier ne sont pas indentées ; les méthodes d'un cran ; le corps des méthodes d'un cran de plus que la déclaration ; les blocs d'un cran de plus que le bloc contenant.
+Indentation makes the hierarchy of scopes visible, compared to a document outline: file, classes, methods, blocks, nested blocks. Each level is a scope where names can be declared. The rule is mechanical: class declarations at file level are not indented; methods one step; method bodies one step more than the declaration; blocks one step more than the containing block.
 
-L'enjeu est fort : les programmeurs s'appuient sur l'alignement à gauche pour repérer les portées et sauter ce qui ne les concerne pas. « Without indentation, programs would be virtually unreadable by humans » (p. 88). La démonstration est un `FitNesseServer` compacté en un paragraphe, syntaxiquement et sémantiquement identique à la version indentée, mais pratiquement impénétrable sans étude attentive (p. 89).
+The stake is high: programmers rely on left alignment to spot scopes and skip what does not concern them. "Without indentation, programs would be virtually unreadable by humans" (p. 88). The demonstration is a `FitNesseServer` compacted into one paragraph, syntactically and semantically identical to the indented version, but practically impenetrable without careful study (p. 89).
 
-**Breaking Indentation (p. 89).** La tentation de compacter les `if`, `while` ou fonctions courtes sur une ligne est condamnée par l'expérience : « Whenever I have succumbed to this temptation, I have almost always gone back and put the indentation back in. » L'exemple est `CommentWidget`, avec `public CommentWidget(ParentWidget parent, String text){super(parent, text);}` et `public String render() throws Exception {return ""; }`, réécrits en portées développées.
+**Breaking Indentation (p. 89).** The temptation to compact `if`, `while` or short functions onto one line is condemned by experience: "Whenever I have succumbed to this temptation, I have almost always gone back and put the indentation back in." The example is `CommentWidget`, with `public CommentWidget(ParentWidget parent, String text){super(parent, text);}` and `public String render() throws Exception {return ""; }`, rewritten as expanded scopes.
 
 #### 11.5 Dummy Scopes (p. 90)
 
-Cas particulier : un corps de boucle vide. Martin n'aime pas ces structures et les évite ; quand il ne peut pas, il rend le point-virgule visible en l'indentant sur sa propre ligne (le texte mentionne aussi l'encadrement par accolades, absent du fragment reproduit) :
+Special case: an empty loop body. Martin does not like these structures and avoids them; when he cannot, he makes the semicolon visible by indenting it on its own line (the text also mentions enclosing braces, absent from the reproduced fragment):
 
 ```java
 while (dis.read(buf, 0, readBufferSize) != -1)
 ;
 ```
 
-La justification est concrète : un point-virgule en fin de ligne de `while` est invisible, et il s'est fait piéger plusieurs fois. C'est un cas où la règle de formatage corrige un risque de bug de lecture, pas seulement d'esthétique.
+The justification is concrete: a semicolon at the end of a `while` line is invisible, and he has been trapped by it several times. It is a case where the formatting rule corrects a risk of reading bugs, not only aesthetics.
 
-### 12. Règles absolues ou conventions d'équipe ?
+### 12. Absolute rules or team conventions?
 
-Le chapitre 5 mélange deux registres, et il faut les séparer pour l'utiliser.
+Chapter 5 mixes two registers, and they must be separated to use it.
 
-| Énoncé | Statut explicite dans le texte | Portée |
+| Statement | Explicit status in the text | Scope |
 |---|---|---|
-| Le formatage est important, mais pas une religion | affirmé (p. 76) | principe |
-| Le formatage relève de la communication | affirmé (p. 76) | principe |
-| Fichiers ~200 lignes, plafond 500 | nuancé comme une préférence forte, pas une règle stricte (p. 77) | heuristique |
-| Lignes vides entre concepts | présenté comme règle simple à effet profond (p. 78) | règle de lecture |
-| Densité verticale des lignes liées | présenté comme règle (p. 79) | règle de lecture |
-| Proximité verticale des concepts liés (`[G10]`) | présenté comme règle (p. 80) | règle |
-| Variables locales en haut de fonction, boucles dans l'instruction | présenté comme règle (p. 80-81) | règle, adossée à la brièveté des fonctions |
-| Variables d'instance en haut de classe | affirmé comme convention sans alternative sérieuse (p. 81) ; l'essentiel est un emplacement unique et connu | convention, avec un invariant |
-| Appelante au-dessus de l'appelée | posé comme préférable *si possible* (p. 82) | convention forte, dépendante du langage |
-| 80 colonnes | qualifié d'arbitraire (p. 85) | repère historique |
-| 100-120 colonnes | acceptable ; au-delà, jugé négligé (p. 85-86) | préférence argumentée |
-| 120 colonnes | limite personnelle revendiquée (p. 86) | préférence personnelle |
-| Indentation proportionnelle aux portées | présenté comme condition de lisibilité (p. 88) | règle quasi absolue |
-| Ne pas compacter les portées | retour d'expérience appuyé (p. 89) | règle forte |
-| Point-virgule du corps vide sur sa ligne | préférence assumée, justifiée par le risque (p. 90) | règle locale |
-| Placement des accolades, taille d'indentation, schéma de nommage | décidés par l'équipe, encodés dans le formateur (p. 90) | convention d'équipe |
+| Formatting is important, but not a religion | asserted (p. 76) | principle |
+| Formatting is about communication | asserted (p. 76) | principle |
+| Files ~200 lines, ceiling 500 | nuanced as a strong preference, not a strict rule (p. 77) | heuristic |
+| Blank lines between concepts | presented as a simple rule with deep effect (p. 78) | reading rule |
+| Vertical density of related lines | presented as a rule (p. 79) | reading rule |
+| Vertical proximity of related concepts (`[G10]`) | presented as a rule (p. 80) | rule |
+| Local variables at top of function, loops in the statement | presented as a rule (p. 80-81) | rule, backed by brevity of functions |
+| Instance variables at top of class | asserted as a convention with no serious alternative (p. 81); the essential point is a single known place | convention, with an invariant |
+| Caller above callee | posited as preferable *if possible* (p. 82) | strong convention, language-dependent |
+| 80 columns | called arbitrary (p. 85) | historical landmark |
+| 100-120 columns | acceptable; beyond that, judged negligent (p. 85-86) | argued preference |
+| 120 columns | claimed personal limit (p. 86) | personal preference |
+| Indentation proportional to scopes | presented as a condition of readability (p. 88) | near-absolute rule |
+| Do not compact scopes | backed experiential feedback (p. 89) | strong rule |
+| Semicolon of empty body on its own line | accepted preference, justified by risk (p. 90) | local rule |
+| Brace placement, indentation size, naming scheme | decided by the team, encoded in the formatter (p. 90) | team convention |
 
-Ce qui reste véritablement **non négociable** dans le chapitre tient en trois points : la cohérence (un seul style par équipe), la visibilité de la hiérarchie (indentation), et la séparation des concepts (blancs verticaux et horizontaux). Le reste — 120 colonnes, accolades, ordre des membres, alignement — est argumenté mais révisable.
+What is truly **non-negotiable** in the chapter comes down to three points: consistency (a single style per team), visibility of hierarchy (indentation), and separation of concepts (vertical and horizontal blanks). The rest — 120 columns, braces, order of members, alignment — is argued but revisable.
 
 ### 13. Team Rules (p. 90)
 
-Le titre est un jeu de mots assumé : chaque programmeur a ses règles préférées, mais en équipe *the team rules* — l'équipe gouverne. La règle est simple : une seule norme, appliquée par tous, pour que le logiciel ne semble pas écrit par une série d'individus en désaccord.
+The title is an accepted pun: each programmer has their preferred rules, but as a team *the team rules* — the team governs. The rule is simple: a single standard, applied by all, so that the software does not look written by a series of disagreeing individuals.
 
-L'anecdote de FitNesse (2002) donne la procédure réelle : une réunion d'environ dix minutes pour fixer le placement des accolades, la taille d'indentation, le nommage des classes, variables et méthodes ; puis encodage de ces règles dans le formateur de l'IDE, et application depuis. Le point politique est explicite : « These were not the rules that I prefer; they were rules decided by the team » (p. 90). Martin les a suivies comme membre de l'équipe, pas comme auteur.
+The FitNesse anecdote (2002) gives the actual procedure: a meeting of about ten minutes to fix brace placement, indentation size, naming of classes, variables and methods; then encoding these rules in the IDE formatter, and application from then on. The political point is explicit: "These were not the rules that I prefer; they were rules decided by the team" (p. 90). Martin followed them as a member of the team, not as an author.
 
-L'argument final est celui de la confiance : un bon système est un ensemble de documents qui se lisent bien ; le lecteur doit pouvoir supposer qu'un geste de formatage vu dans un fichier signifie la même chose dans les autres (p. 90).
+The final argument is that of trust: a good system is a set of documents that read well; the reader must be able to assume that a formatting gesture seen in one file means the same thing in the others (p. 90).
 
 ### 14. Uncle Bob's Formatting Rules (p. 90-92)
 
-La section est paradoxale : elle annonce des règles, et ne contient qu'un listing. Le texte introductif est court : les règles personnelles de Martin sont très simples et illustrées par le code de `CodeAnalyzer.java` (listing 5-6). La phrase clé est un manifeste méthodologique : « Consider this an example of how code makes the best coding standard document » (p. 90). Autrement dit, la règle de formatage n'est pas une liste de prescriptions mais un exemple faisant autorité — ce que le code fait, plutôt que ce qu'un document dit.
+The section is paradoxical: it announces rules, and contains only a listing. The introductory text is short: Martin's personal rules are very simple and illustrated by the code of `CodeAnalyzer.java` (Listing 5-6). The key sentence is a methodological manifesto: "Consider this an example of how code makes the best coding standard document" (p. 90). In other words, the formatting rule is not a list of prescriptions but an authoritative example — what the code does, rather than what a document says.
 
-Ce que le listing 5-6 montre effectivement, et qui peut être relevé sans être présenté comme une règle énoncée :
+What Listing 5-6 actually shows, which can be noted without being presented as a stated rule:
 
-- les champs d'instance en tête de classe, non alignés ;
-- un constructeur juste après les champs, puis les méthodes ;
-- une méthode publique statique (`findJavaFiles`) au-dessus de sa surcharge privée récursive, elle-même au-dessus des méthodes d'instance ;
-- l'ordre haut niveau → bas niveau : `analyzeFile` appelle `measureLine`, qui appelle `recordWidestLine` ;
-- l'absence de commentaires, y compris pour `getMedianLineWidth` ;
-- des indentations régulières, accolades ouvrantes en fin de ligne ;
-- l'usage de `while ((line = br.readLine()) != null)` dont le corps d'une seule instruction n'est pas accolé — détail que le chapitre ne commente pas.
+- instance fields at the top of the class, unaligned;
+- a constructor just after the fields, then the methods;
+- a public static method (`findJavaFiles`) above its recursive private overload, itself above the instance methods;
+- high level → low level order: `analyzeFile` calls `measureLine`, which calls `recordWidestLine`;
+- no comments, including for `getMedianLineWidth`;
+- regular indentations, opening braces at end of line;
+- the use of `while ((line = br.readLine()) != null)` whose single-statement body is not braced — a detail the chapter does not comment on.
 
-Aucune liste numérotée de règles n'est donnée. C'est un choix cohérent avec la thèse, mais cela laisse au lecteur le soin d'inférer les règles — et rend la section peu citable comme norme.
-
----
-
-## 15. Figures et listings : ce qui manque dans la source
-
-Le fichier source ne contient que le texte : les deux figures sont décrites mais **absentes**. Il faut le signaler pour éviter toute reconstitution inventée.
-
-- **Figure 5-1** (p. 77), *File length distributions LOG scale (box height = sigma)* : décrite par la prose (sept projets, échelle log, boîte = ± sigma/2, médiane = moyenne). Le graphique lui-même n'est pas présent.
-- **Figure 5-2** (p. 85), *Java line width distribution* : décrite par la prose (régularité autour de 45, 40 % des lignes entre 20 et 60, etc.). Pas de données brutes, pas de tableau.
-- **Listings 4-1 à 4-8** et **5-1 à 5-6** : présents, mais l'extraction du texte a abîmé certains blocs. Les javadocs de 4-2, 4-7 et 5-3 ont des `/**` et `*/` déplacés ; les accolades de 4-5, 4-8 et 5-6 sont parfois déséquilibrées (par exemple `private int lineCountForWidth` semble imbriqué dans `getMedianLineWidth`, et la fermeture de classe manque). Ces artefacts viennent de la source, pas du livre imprimé ; ils ne doivent pas être lus comme des choix de style.
-- **Références internes non reproduites** : `[G10]` (proximité verticale) et `[G35]` (niveau des constantes) renvoient à la liste de règles générales du chapitre 17, absent de ce fichier. De même, les renvois au listing 15-5 (p. 263) et au listing 3-7 (p. 50) pointent hors du périmètre.
+No numbered list of rules is given. It is a choice consistent with the thesis, but it leaves the reader to infer the rules — and makes the section hard to cite as a standard.
 
 ---
 
-## 16. Ce que les chapitres ne disent pas
+## 15. Figures and listings: what is missing from the source
 
-**Sur les commentaires.**
+The source file contains only text: the two figures are described but **absent**. This must be pointed out to avoid any invented reconstruction.
 
-- Aucun critère **mesurable** ne distingue un commentaire nécessaire d'un commentaire supplétif. Martin dit de chercher une meilleure façon et de vérifier l'exactitude, mais ne donne ni test, ni heuristique de décision, ni procédure de revue. Le tri repose sur le jugement.
-- Le chapitre reconnaît que les commentaires **vieillissent mal** sans proposer de mécanisme pour les garder synchronisés : pas de test, pas de lint, pas de convention de révision. La seule réponse est d'en écrire moins.
-- Rien sur les **docstrings** des langages à documentation intégrée (Python, Rust, Go), ni sur les commentaires de type `///` que les outils extraient et vérifient. Le modèle Javadoc est traité comme un cas unique.
-- Rien sur la **langue** des commentaires, l'orthographe, la traduction, ni sur les commentaires générés (marqueurs de code généré, directives de formateur, `// eslint-disable`). Ces commentaires-là sont souvent fonctionnels et échappent au cadre.
-- Rien sur les commentaires **d'architecture** (ADR, diagrammes), les messages de commit, ni la documentation externe — alors que le chapitre 4 parle de *nonlocal information* sans traiter le lieu où cette information devrait aller.
-- La tension entre l'idée que le seul bon commentaire est celui qu'on a évité d'écrire (p. 55) et la liste de huit bons commentaires n'est jamais résolue explicitement. La résolution est implicite : les bons commentaires sont des échecs *assumés*.
-- Le chapitre ne dit pas **qui** vérifie l'exactitude d'une clarification, ni à quel moment — revue de code ? tests ? Les exemples donnés (p. 57) sont justement ceux où la vérification est difficile.
-
-**Sur le formatage.**
-
-- Aucune règle **chiffrée et justifiée** : 200 lignes, 500 lignes, 120 colonnes, 10 minutes de réunion. Les chiffres viennent de l'observation de sept projets, sans méthode d'échantillonnage ni test statistique. Martin le concède pour la figure 5-1 (distribution non normale, pas de prétention à la précision, p. 76).
-- Le chapitre ne tranche pas sur **espaces vs tabulations**, sur les fins de ligne, l'encodage, la longueur des blocs, l'ordre des modificateurs, le nombre de paramètres. Ces sujets sont laissés aux formateurs et aux guides de style.
-- La recommandation d'un **outil automatique** (p. 76) contredit en partie l'argument sur la précédence des opérateurs (p. 86) : les outils uniformisent et détruisent les nuances que Martin valorise. Aucune synthèse n'est proposée.
-- La section Uncle Bob's Formatting Rules ne contient **aucune règle énoncée**, seulement un listing. Le titre promet une norme, le contenu livre un exemple.
-- Rien sur l'effet du formatage sur les **diffs et la revue** — argument pourtant décisif en pratique, et cohérent avec la thèse de communication.
-- Rien sur les **coûts** : temps de reformatage, bruit dans l'historique Git, résistance des équipes, arbitrage entre style local et style global.
+- **Figure 5-1** (p. 77), *File length distributions LOG scale (box height = sigma)*: described by the prose (seven projects, log scale, box = ± sigma/2, median = mean). The graph itself is not present.
+- **Figure 5-2** (p. 85), *Java line width distribution*: described by the prose (regularity around 45, 40% of lines between 20 and 60, etc.). No raw data, no table.
+- **Listings 4-1 to 4-8** and **5-1 to 5-6**: present, but text extraction has damaged some blocks. The javadocs of 4-2, 4-7 and 5-3 have misplaced `/**` and `*/`; the braces of 4-5, 4-8 and 5-6 are sometimes unbalanced (for example `private int lineCountForWidth` seems nested inside `getMedianLineWidth`, and the class closing is missing). These artifacts come from the source, not from the printed book; they must not be read as style choices.
+- **Internal references not reproduced**: `[G10]` (vertical proximity) and `[G35]` (level of constants) refer to the general rules list of chapter 17, absent from this file. Likewise, references to listing 15-5 (p. 263) and listing 3-7 (p. 50) point outside the scope.
 
 ---
 
-## 17. Lecture d'agent
+## 16. What the chapters do not say
 
-Ces deux chapitres sont, pour un agent qui produit du code, les plus directement actionnables du livre — et ceux où il est le plus susceptible de mal faire, parce que sa pente naturelle est exactement celle que Martin dénonce.
+**On comments.**
 
-**Commentaires.**
+- No **measurable** criterion distinguishes a necessary comment from a substitute comment. Martin says to look for a better way and check accuracy, but gives neither test, nor decision heuristic, nor review procedure. Sorting relies on judgment.
+- The chapter acknowledges that comments **age badly** without proposing a mechanism to keep them synchronized: no test, no lint, no review convention. The only answer is to write fewer.
+- Nothing on the **docstrings** of languages with built-in documentation (Python, Rust, Go), nor on `///` comments that tools extract and check. The Javadoc model is treated as a single case.
+- Nothing on the **language** of comments, spelling, translation, nor on generated comments (generated-code markers, formatter directives, `// eslint-disable`). Those comments are often functional and escape the framework.
+- Nothing on **architecture** comments (ADRs, diagrams), commit messages, nor external documentation — although chapter 4 speaks of *nonlocal information* without addressing where that information should go.
+- The tension between the idea that the only good comment is the one one avoided writing (p. 55) and the list of eight good comments is never explicitly resolved. The resolution is implicit: good comments are *accepted* failures.
+- The chapter does not say **who** checks the accuracy of a clarification, nor when — code review? tests? The examples given (p. 57) are precisely those where verification is difficult.
 
-1. **Un commentaire est un ticket de refactoring.** Avant d'écrire une ligne de commentaire, l'agent doit tenter le remplacement : nommer la condition (`isEligibleForFullBenefits`), extraire la variable intermédiaire (`moduleDependees`), extraire la fonction (`addExceptionAndCloseResponse`). Si le remplacement réussit, le commentaire disparaît. Si le remplacement échoue pour une raison nommable, le commentaire est légitime.
-2. **Ne jamais produire de javadoc de routine.** Les agents génèrent massivement des `@param` qui répètent le nom du paramètre, des `@return` qui répètent le type, et des en-têtes de fonction pour des fonctions de trois lignes. C'est le cas *mandated* (p. 63) et le *noise* (p. 64) réunis. Sur du code non public, c'est explicitement condamné (p. 71).
-3. **Ne jamais laisser de code commenté.** La suppression est sûre : l'historique Git conserve tout. Un agent qui commente *au cas où* impose à l'humain une décision de nettoyage et brouille la revue.
-4. **Pas de journal, pas de byline, pas de bannière décorative.** L'historique et l'attribution sont dans Git. Les marqueurs de position sont tolérés à dose homéopathique, sans train de slashs.
-5. **Un TODO doit être actionnable.** Forme minimale : condition de disparition et portée. Un TODO qui masque un `return null` non traité est une dette cachée ; le chapitre demande explicitement de ne pas s'en servir comme excuse (p. 59).
-6. **Les commentaires qui restent doivent dire le pourquoi, pas le quoi.** Le modèle est le commentaire sur la racine carrée (p. 73) : une décision, sa justification, et l'aveu de son coût. Un bon commentaire d'agent ressemble à ça — court, contre-intuitif, vérifiable.
-7. **Amplification et avertissement sont les deux formes les plus rentables.** Signaler qu'un `trim()` est fonctionnellement nécessaire, qu'une classe n'est pas thread-safe, qu'un test est désactivé pour une raison précise : ces commentaires évitent des régressions que les tests ne couvrent pas.
-8. **Ne pas recopier de spécification.** Un numéro de RFC, un lien, une contrainte en une ligne. Le commentaire RFC 2045 intégral (p. 70) est l'anti-modèle : il vieillit, il est illisible dans l'éditeur, et il détourne l'attention du code testé.
-9. **Pas de HTML dans les commentaires.** Si la documentation doit être publiée, l'outil s'en charge. Un agent qui écrit `<p/>` et `&quot;` dans un commentaire reproduit l'abomination de la p. 69.
+**On formatting.**
 
-**Formatage.**
+- No **quantified and justified** rule: 200 lines, 500 lines, 120 columns, 10-minute meeting. The figures come from observing seven projects, without sampling method or statistical test. Martin concedes this for figure 5-1 (non-normal distribution, no claim to precision, p. 76).
+- The chapter does not decide on **spaces vs tabs**, line endings, encoding, block length, modifier order, number of parameters. These subjects are left to formatters and style guides.
+- The recommendation of an **automatic tool** (p. 76) partly contradicts the argument on operator precedence (p. 86): tools uniformize and destroy the nuances Martin values. No synthesis is proposed.
+- The Uncle Bob's Formatting Rules section contains **no stated rule**, only a listing. The title promises a standard, the content delivers an example.
+- Nothing on the effect of formatting on **diffs and review** — an argument that is decisive in practice, and consistent with the communication thesis.
+- Nothing on the **costs**: reformatting time, noise in Git history, team resistance, trade-off between local and global style.
 
-10. **Conformer, pas imposer.** Le style appartient à l'équipe (p. 90). Un agent doit détecter le formateur et la configuration existants (`.editorconfig`, `prettier`, `spotless`, `gofmt`) et s'y plier, même si ses préférences diffèrent. Introduire son propre style dans un dépôt existant est une faute, pas une amélioration.
-11. **Ne pas reformater hors périmètre.** Un diff qui change 400 lignes d'espaces pour modifier 3 lignes de logique est illisible et masque le vrai changement. C'est l'application directe de la thèse : un diff est un message.
-12. **Respecter les blancs comme des unités de sens.** Séparer les concepts, densifier ce qui est lié. Concrètement : pas de blanc entre un champ et son initialisation, pas de commentaire inutile entre deux champs liés (listing 5-3), un blanc entre les méthodes.
-13. **Ordre haut niveau → bas niveau.** L'appelante au-dessus de l'appelée rend le fichier lisible en diagonale et facilite la revue. Un agent qui ajoute une méthode à la fin du fichier casse silencieusement cette propriété : il faut l'insérer près de son appelante.
-14. **Signaux de taille.** Un fichier qui dépasse ~500 lignes, une classe à dix champs, une ligne à 140 colonnes : ce ne sont pas des fautes de style, ce sont des indices de découpage. Le chapitre le dit pour l'alignement (p. 87) et pour les fichiers (p. 77).
-15. **Indenter, toujours, même les cas courts.** Pas de `if (x) return;` compacté si le style local ne le fait pas ; pas de point-virgule de boucle vide en fin de ligne. Ces micro-choix sont des pièges de lecture, et le livre les traite comme des bugs de communication.
-16. **Ne pas aligner.** L'alignement des déclarations et des affectations est explicitement abandonné par Martin (p. 87) et détruit par les formateurs. Un agent qui aligne produit un diff bruyant pour un gain nul.
+---
 
-**Grille d'auto-vérification avant de rendre un patch :**
+## 17. Agent reading
 
-- [ ] Chaque commentaire ajouté a-t-il résisté à une tentative de remplacement par un nom, une variable ou une fonction ?
-- [ ] Les commentaires restants disent-ils *pourquoi*, et sont-ils exacts au regard du code tel qu'il est maintenant ?
-- [ ] Aucun code commenté, aucun journal, aucune byline, aucun HTML ?
-- [ ] Les TODO éventuels portent-ils une condition de disparition ?
-- [ ] Le style suit-il la configuration du dépôt, sans reformatage hors périmètre ?
-- [ ] L'ordre des méthodes respecte-t-il le flux appelante → appelée ?
-- [ ] Les tailles (fichier, classe, ligne) sont-elles dans les clous, ou signalent-elles un découpage à faire ?
+These two chapters are, for an agent that produces code, the most directly actionable in the book — and those where it is most likely to do badly, because its natural slope is exactly the one Martin denounces.
 
-La leçon transversale est inconfortable pour un agent : ses deux productions les plus typiques — la documentation exhaustive générée et le reformatage global — sont précisément les deux anti-patterns que ces chapitres décrivent. La discipline demandée n'est pas d'écrire plus, mais de déplacer l'effort du commentaire vers le nom, et du style personnel vers la convention d'équipe.
+**Comments.**
+
+1. **A comment is a refactoring ticket.** Before writing a line of comment, the agent must attempt replacement: name the condition (`isEligibleForFullBenefits`), extract the intermediate variable (`moduleDependees`), extract the function (`addExceptionAndCloseResponse`). If the replacement succeeds, the comment disappears. If the replacement fails for a nameable reason, the comment is legitimate.
+2. **Never produce routine javadoc.** Agents massively generate `@param`s that repeat the parameter name, `@return`s that repeat the type, and function headers for three-line functions. It is the *mandated* case (p. 63) and *noise* (p. 64) combined. On nonpublic code, it is explicitly condemned (p. 71).
+3. **Never leave commented-out code.** Deletion is safe: Git history keeps everything. An agent that comments *just in case* imposes a cleanup decision on the human and blurs the review.
+4. **No journal, no byline, no decorative banner.** History and attribution are in Git. Position markers are tolerated in homeopathic doses, without trains of slashes.
+5. **A TODO must be actionable.** Minimal form: disappearance condition and scope. A TODO that hides an unhandled `return null` is a hidden debt; the chapter explicitly asks not to use it as an excuse (p. 59).
+6. **The comments that remain must say the why, not the what.** The model is the comment on the square root (p. 73): a decision, its justification, and the admission of its cost. A good agent comment looks like that — short, counter-intuitive, verifiable.
+7. **Amplification and warning are the two most profitable forms.** Signalling that a `trim()` is functionally necessary, that a class is not thread-safe, that a test is disabled for a specific reason: these comments prevent regressions that tests do not cover.
+8. **Do not copy a specification.** An RFC number, a link, a one-line constraint. The full RFC 2045 comment (p. 70) is the anti-model: it ages, it is unreadable in the editor, and it distracts attention from the tested code.
+9. **No HTML in comments.** If documentation must be published, the tool handles it. An agent that writes `<p/>` and `&quot;` in a comment reproduces the abomination of p. 69.
+
+**Formatting.**
+
+10. **Conform, do not impose.** Style belongs to the team (p. 90). An agent must detect the existing formatter and configuration (`.editorconfig`, `prettier`, `spotless`, `gofmt`) and comply with it, even if its preferences differ. Introducing one's own style into an existing repository is a fault, not an improvement.
+11. **Do not reformat out of scope.** A diff that changes 400 lines of whitespace to modify 3 lines of logic is unreadable and hides the real change. This is the direct application of the thesis: a diff is a message.
+12. **Respect whitespace as units of meaning.** Separate concepts, densify what is related. Concretely: no blank between a field and its initialization, no useless comment between two related fields (Listing 5-3), a blank between methods.
+13. **High level → low level order.** The caller above the callee makes the file skimmable and facilitates review. An agent that adds a method at the end of the file silently breaks this property: it must be inserted near its caller.
+14. **Size signals.** A file exceeding ~500 lines, a class with ten fields, a line at 140 columns: these are not style faults, they are clues to split. The chapter says so for alignment (p. 87) and for files (p. 77).
+15. **Indent, always, even short cases.** No compacted `if (x) return;` if the local style does not do it; no empty-loop semicolon at end of line. These micro-choices are reading traps, and the book treats them as communication bugs.
+16. **Do not align.** Alignment of declarations and assignments is explicitly abandoned by Martin (p. 87) and destroyed by formatters. An agent that aligns produces a noisy diff for zero gain.
+
+**Self-check grid before delivering a patch:**
+
+- [ ] Has each added comment resisted an attempt to replace it with a name, a variable or a function?
+- [ ] Do the remaining comments say *why*, and are they accurate with respect to the code as it is now?
+- [ ] No commented-out code, no journal, no byline, no HTML?
+- [ ] Do any TODOs carry a disappearance condition?
+- [ ] Does the style follow the repository configuration, without out-of-scope reformatting?
+- [ ] Does the method order respect the caller → callee flow?
+- [ ] Are the sizes (file, class, line) within bounds, or do they signal a split to make?
+
+The cross-cutting lesson is uncomfortable for an agent: its two most typical outputs — exhaustive generated documentation and global reformatting — are precisely the two anti-patterns these chapters describe. The discipline asked for is not to write more, but to move effort from comment to name, and from personal style to team convention.

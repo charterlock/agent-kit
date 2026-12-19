@@ -1,197 +1,131 @@
-# Les entretiens continus — chapitre 5
+# Continuous interviews — chapter 5
 
-Source : Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination : pages 83-109 de
-l'édition PDF de 271 pages (voir la réserve du `00-index.md`).
+Source: Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination: pages 83-109 of
+the 271-page PDF edition (see the caveat in `00-index.md`).
 
-## Le point de départ : Jobs a raison, et pourtant il faut parler aux clients
+## The starting point: Jobs is right, and yet one must talk to customers
 
-Torres ouvre le chapitre sur la citation la plus célèbre contre les entretiens : « les clients ne
-savent pas ce qu'ils veulent avant qu'on leur montre » (p. 83, citant Steve Jobs). Elle lui donne
-raison sur le fond — la plupart des gens ne sont pas experts du domaine, n'ont pas le temps
-d'imaginer les possibilités, et c'est le travail de l'équipe produit (p. 83-84).
+Torres opens the chapter with the most famous quote against interviews: "customers don't know what they want until you show it to them" (p. 83, citing Steve Jobs). She agrees with him in substance — most people are not domain experts, do not have time to imagine possibilities, and that is the product team's job (p. 83-84).
 
-Puis elle renverse l'argument. Le but d'un entretien **n'est pas** de demander aux clients quoi
-construire. C'est de **découvrir des opportunités** : des besoins, des douleurs, des désirs
-(p. 84). Le premier iPhone n'était pas le premier smartphone ; personne n'aurait réclamé la
-messagerie vocale visuelle, parce que personne ne savait que la messagerie pouvait être visuelle.
-La douleur existait pourtant : composer son propre numéro, taper un code, écouter les messages
-dans l'ordre, décider pour chacun s'il faut réécouter, garder ou supprimer, avant d'atteindre le
-troisième (p. 84-85).
+Then she turns the argument around. The purpose of an interview **is not** to ask customers what to build. It is to **discover opportunities**: needs, pains, desires (p. 84). The first iPhone was not the first smartphone; nobody would have asked for visual voicemail, because nobody knew voicemail could be visual. The pain existed nevertheless: dialing your own number, entering a code, listening to messages in order, deciding for each one whether to listen again, keep or delete, before reaching the third (p. 84-85).
 
-**La leçon méthodologique** : on n'interroge pas les clients sur la solution, on leur fait raconter
-une expérience où la douleur apparaît. La douleur de la messagerie vocale était trop petite pour
-qu'on la remarque, mais assez réelle pour qu'une solution la fasse disparaître.
+**The methodological lesson**: one does not question customers about the solution, one has them tell an experience where the pain appears. The pain of voicemail was too small to be noticed, but real enough for a solution to make it disappear.
 
-## Pourquoi la question directe échoue (p. 86-90)
+## Why the direct question fails (p. 86-90)
 
-L'exemple du jean. Une participante affirme que le critère numéro un est « la coupe ». Torres lui
-demande de raconter son dernier achat : elle a commandé sur Amazon, sans savoir si ça tomberait
-bien, parce que c'était sa marque préférée et qu'il y avait une promotion (p. 86). Ce n'est pas un
-mensonge : **nous sommes mauvais pour expliquer nos propres comportements.**
+The jeans example. A participant asserts that the number one criterion is "the cut". Torres asks her to describe her last purchase: she ordered on Amazon, without knowing whether it would fit, because it was her favorite brand and there was a promotion (p. 86). It is not a lie: **we are bad at explaining our own behavior.**
 
-Le chapitre aligne les preuves :
+The chapter lines up the evidence:
 
-- la recherche sur les entretiens d'enquête (journalistes, avocats, enquêteurs) montre que les
-  témoins répondent mal aux questions factuelles directes (p. 87) ;
-- nous estimons mal nos fréquences, nous généralisons, et nos réponses servent davantage notre
-  identité que nos actes (p. 87) ;
-- l'expérience des patients split-brain de Gazzaniga : le cerveau gauche fabrique une explication
-  cohérente d'un comportement décidé par le droit, sans accès à la cause (p. 88). Torres en tire
-  le nom du mécanisme : le **« left-brain interpreter »**, qui comble les trous pour rendre
-  l'histoire cohérente (p. 88) ;
-- Kahneman : la confiance mesure la cohérence d'une histoire, pas sa vérité (p. 83, 88-89).
+- research on investigative interviews (journalists, lawyers, investigators) shows that witnesses answer direct factual questions poorly (p. 87);
+- we misestimate our frequencies, we generalize, and our answers serve our identity more than our actions (p. 87);
+- Gazzaniga's split-brain patients experiment: the left brain fabricates a coherent explanation of a behavior decided by the right, without access to the cause (p. 88). Torres draws the name of the mechanism from it: the **"left-brain interpreter"**, which fills gaps to make the story coherent (p. 88);
+- Kahneman: confidence measures the coherence of a story, not its truth (p. 83, 88-89).
 
-L'échec personnel qu'elle raconte rend la règle concrète. En 2007, son équipe construit un produit
-pour recruter des « candidats passifs » — des personnes en poste, ouvertes à une opportunité.
-Tous les recruteurs interrogés disent que c'est ce qu'ils veulent. Le produit échoue : en réalité,
-les recruteurs contactent des candidats actifs, parce qu'ils sont mesurés sur la vitesse de
-placement (p. 89-90). Le problème n'était pas l'absence de recherche, mais **la mauvaise
-question** : ils avaient demandé ce que les gens voulaient faire, pas ce qu'ils faisaient.
+The personal failure she recounts makes the rule concrete. In 2007, her team builds a product to recruit "passive candidates" — people in a job, open to an opportunity. All the recruiters interviewed say that is what they want. The product fails: in reality, recruiters contact active candidates, because they are measured on speed of placement (p. 89-90). The problem was not the absence of research, but **the wrong question**: they had asked what people wanted to do, not what they did.
 
-## Question de recherche et question d'entretien (p. 90-92)
+## Research question and interview question (p. 90-92)
 
-La distinction qui structure tout le chapitre :
+The distinction that structures the whole chapter:
 
-| | Question de recherche | Question d'entretien |
+| | Research question | Interview question |
 |---|---|---|
-| Ce qu'elle exprime | Ce que l'équipe veut savoir | Ce qu'on dit à voix haute |
-| Forme | « Quels critères comptent pour choisir un jean ? » | « Racontez-moi la dernière fois que vous avez acheté un jean. » |
-| Ce qu'elle produit | Une réponse cohérente, pas nécessairement vraie | Un récit ancré dans un événement réel |
+| What it expresses | What the team wants to know | What one says out loud |
+| Form | "Which criteria matter when choosing jeans?" | "Tell me about the last time you bought jeans." |
+| What it produces | A coherent answer, not necessarily true | A narrative anchored in a real event |
 
-Deux exigences à équilibrer dans chaque entretien (p. 91) : **explorer large** — quels besoins,
-douleurs et désirs comptent le plus pour cette personne — puis **creuser** l'opportunité qui
-intéresse l'équipe. La priorité appartient au participant : si l'opportunité visée ne l'intéresse
-pas, il ne faut pas lui prendre son temps avec.
+Two requirements to balance in each interview (p. 91): **explore broadly** — which needs, pains and desires matter most to this person — then **dig into** the opportunity that interests the team. Priority belongs to the participant: if the targeted opportunity does not interest them, one must not take their time with it.
 
-**L'échelle de portée** (p. 91-92) :
+**The scope scale** (p. 91-92):
 
-| Portée | Question | Ce qu'elle sert |
+| Scope | Question | What it serves |
 |---|---|---|
-| Le produit | « Racontez-moi la dernière fois que vous avez utilisé notre service. » | Optimiser l'existant |
-| La catégorie | « … la dernière fois que vous avez regardé un contenu en streaming. » | Comprendre contre quoi on se bat |
-| La vie | « … la dernière fois que vous vous êtes diverti. » | Chercher un nouveau marché |
+| The product | "Tell me about the last time you used our service." | Optimize what exists |
+| The category | "… the last time you watched streamed content." | Understand what one is competing against |
+| Life | "… the last time you entertained yourself." | Look for a new market |
 
-## Creuser le récit (p. 92-94)
+## Digging into the narrative (p. 92-94)
 
-Un récit utile n'arrive pas spontanément. « Hier soir, j'ai regardé *The Good Place* » n'est pas un
-récit. Il faut casser la norme conversationnelle du 50/50 : annoncer qu'on veut une histoire
-complète, avec tous les détails, et qu'on posera les questions après (p. 93).
+A useful narrative does not come spontaneously. "Last night I watched *The Good Place*" is not a narrative. One must break the conversational 50/50 norm: announce that one wants a complete story, with all the details, and that questions will come afterwards (p. 93).
 
-| Relance | Ce qu'elle obtient |
+| Follow-up | What it obtains |
 |---|---|
-| « Commencez par le début. Qu'est-ce qui s'est passé en premier ? » | Le déclencheur |
-| « Où étiez-vous ? Décrivez-moi l'endroit. » | Le contexte |
-| « Et ensuite ? » | La suite, sans suggérer |
-| « Qu'est-ce qui s'est passé juste avant ? » | L'étape sautée |
-| « Qui était avec vous ? » | Les autres acteurs |
-| « Quelles difficultés avez-vous rencontrées ? » | Les frictions |
-| « Comment l'avez-vous contournée ? » | Le workaround, souvent le vrai signal |
-| « Quelqu'un vous a-t-il aidé ? » | Les rôles secondaires |
+| "Start at the beginning. What happened first?" | The trigger |
+| "Where were you? Describe the place to me." | The context |
+| "And then?" | What follows, without suggesting |
+| "What happened just before?" | The skipped step |
+| "Who was with you?" | The other actors |
+| "What difficulties did you encounter?" | Frictions |
+| "How did you work around it?" | The workaround, often the real signal |
+| "Did anyone help you?" | Secondary roles |
 
-Le piège principal est le passage à la généralité : « en général, je… », « ça m'arrive toujours
-de… ». Il faut ramener doucement : « dans l'exemple précis que vous venez de raconter, est-ce que
-cette difficulté est apparue ? » (p. 93-94). Une généralité n'est pas une donnée : c'est une
-reconstruction.
+The main trap is the shift to generality: "in general, I…", "it always happens to me that…". One must gently bring it back: "in the specific example you just told, did that difficulty appear?" (p. 93-94). A generality is not data: it is a reconstruction.
 
-## On n'obtient pas toujours ce qu'on veut (p. 94-95)
+## One does not always get what one wants (p. 94-95)
 
-Règle d'or : **laisser le participant parler de ce qui compte pour lui.** Deux leviers seulement —
-choisir le type de récit demandé, choisir la partie du récit à creuser (p. 94-95). Le reste
-appartient au participant.
+Golden rule: **let the participant talk about what matters to them.** Only two levers — choose the type of narrative requested, choose the part of the narrative to dig into (p. 94-95). The rest belongs to the participant.
 
-Un entretien décevant coûte peu quand la cadence est continue : le suivant est déjà programmé
-(p. 95). C'est un argument pratique en faveur de la fréquence, pas seulement une question de
-volume de données.
+A disappointing interview costs little when the cadence is continuous: the next one is already scheduled (p. 95). It is a practical argument in favor of frequency, not only a question of data volume.
 
-## Le snapshot d'entretien (p. 95-100)
+## The interview snapshot (p. 95-100)
 
-Une page, écrite pendant ou juste après l'entretien. Torres refuse la synthèse différée : en
-continu, il n'y a pas de « moment de synthèse », on synthétise en marchant (p. 95).
+One page, written during or just after the interview. Torres refuses deferred synthesis: in continuous discovery, there is no "synthesis moment", one synthesizes while walking (p. 95).
 
-| Élément | Rôle | Règle |
+| Element | Role | Rule |
 |---|---|---|
-| **Photo** | Rappeler le contexte | Avec consentement ; à défaut, un visuel évocateur (logo, objet, mème) (p. 98) |
-| **Citation** | Ancrer le souvenir | Les mots exacts, jamais la reformulation de l'équipe (p. 98) |
-| **Informations de base** | Situer le participant | Segment, ancienneté, usage — ce qui aide à comparer les récits (p. 98-99) |
-| **Récit dessiné** | Voir la structure | Nœuds et liens de l'expérience, pas un paragraphe (p. 100-101) |
-| **Opportunités** | Ce qu'on peut explorer | Formulées en **besoins**, dans les mots du client (p. 99) |
-| **Insights** | Ce qu'on ne sait pas encore classer | À conserver quand même : ils deviennent souvent des opportunités (p. 100) |
+| **Photo** | Recall the context | With consent; failing that, an evocative visual (logo, object, meme) (p. 98) |
+| **Quote** | Anchor the memory | The exact words, never the team's reformulation (p. 98) |
+| **Basic information** | Situate the participant | Segment, tenure, usage — what helps compare narratives (p. 98-99) |
+| **Drawn narrative** | See the structure | Nodes and links of the experience, not a paragraph (p. 100-101) |
+| **Opportunities** | What can be explored | Phrased as **needs**, in the customer's words (p. 99) |
+| **Insights** | What one does not yet know how to classify | Keep anyway: they often become opportunities (p. 100) |
 
-**Le test de la solution déguisée.** Si le participant demande une fonctionnalité, demander :
-« qu'est-ce que cela vous apporterait ? » Exemple du livre : « j'aimerais juste dire le nom du
-film » est une solution ; « je ne veux pas taper un long titre lettre par lettre » est le besoin —
-et il ouvre plusieurs solutions, dont la recherche vocale et l'autocomplétion (p. 99).
+**The disguised solution test.** If the participant asks for a feature, ask: "what would that bring you?" Example from the book: "I'd just like to say the name of the movie" is a solution; "I don't want to type a long title letter by letter" is the need — and it opens several solutions, including voice search and autocomplete (p. 99).
 
-**L'exhaustivité est volontaire.** Un comportement qui semble unique à un participant doit être
-noté : il devient souvent un motif dans les entretiens suivants (p. 100).
+**Exhaustiveness is deliberate.** A behavior that seems unique to one participant must be noted: it often becomes a pattern in the following interviews (p. 100).
 
-## La cadence hebdomadaire (p. 101-102)
+## The weekly cadence (p. 101-102)
 
-L'espace des opportunités n'est jamais complet : les besoins changent, de nouveaux produits
-arrivent, les concurrents déplacent le marché (p. 101). Conséquence : **on n'arrête pas les
-entretiens après avoir choisi une opportunité.** Si l'équipe doit pivoter et que les entretiens
-ont cessé, il faut tout relancer avant de pouvoir agir.
+The opportunity space is never complete: needs change, new products arrive, competitors move the market (p. 101). Consequence: **one does not stop interviews after choosing an opportunity.** If the team has to pivot and interviews have stopped, everything must be relaunched before it can act.
 
-Le cas Simply Business (Raya Raycheva) montre le bénéfice : l'équipe abandonne une opportunité le
-mardi, en choisit une autre le mercredi, et utilise l'entretien déjà programmé le jeudi pour
-l'explorer (p. 102).
+The Simply Business case (Raya Raycheva) shows the benefit: the team abandons an opportunity on Tuesday, chooses another on Wednesday, and uses the interview already scheduled for Thursday to explore it (p. 102).
 
-La règle pratique : **au moins un entretien par semaine**, parce qu'une habitude se maintient mieux
-qu'elle ne se relance. Chaque semaine sautée augmente la probabilité d'arrêter (p. 102).
+The practical rule: **at least one interview per week**, because a habit is better maintained than relaunched. Each skipped week increases the probability of stopping (p. 102).
 
-## Le recrutement doit tourner tout seul (p. 102-105)
+## Recruiting must run by itself (p. 102-105)
 
-L'objectif est explicite : **lundi matin, la semaine est déjà remplie, sans rien faire** (p. 102).
+The goal is explicit: **Monday morning, the week is already full, without doing anything** (p. 102).
 
-| Canal | Comment | Quand |
+| Channel | How | When |
 |---|---|---|
-| **Dans le produit** | Une question en fin de parcours : « 20 minutes d'échange contre une récompense ? » | Produit à trafic suffisant |
-| **Landing page** | Publicité vers une page qui recrute | Produit pas encore lancé |
-| **Collègues face au client** | Cinq minutes à la fin d'un appel existant, puis des déclencheurs | Le plus universel |
-| **Conseil client** | Un panneau de clients, un entretien individuel par mois | Clients très difficiles d'accès |
+| **In the product** | A question at the end of a journey: "20 minutes of conversation in exchange for a reward?" | Product with sufficient traffic |
+| **Landing page** | Advertising to a recruiting page | Product not yet launched |
+| **Colleagues facing the customer** | Five minutes at the end of an existing call, then triggers | The most universal |
+| **Customer advisory board** | A customer panel, one individual interview per month | Very hard-to-reach customers |
 
-Les **déclencheurs** sont le mécanisme clé du troisième canal : « si le client appelle pour
-résilier, programmer un entretien », « s'il pose une question sur la fonction X », « s'il demande
-du sur-mesure » (p. 104-105). Ils peuvent changer chaque semaine ; l'important est que le collègue
-sache qui vous cherchez et puisse le faire sans effort.
+**Triggers** are the key mechanism of the third channel: "if the customer calls to cancel, schedule an interview", "if they ask a question about feature X", "if they ask for customization" (p. 104-105). They can change every week; the important thing is that the colleague knows whom you are looking for and can do it without effort.
 
-Le dimensionnement du conseil client se calcule : trois trios qui veulent un entretien par semaine
-demandent environ douze clients (p. 105-106). Le risque est de ne concevoir que pour ces quelques
-clients : il faut panacher avec un autre canal.
+Sizing the customer advisory board is calculated: three trios that want one interview per week require about twelve customers (p. 105-106). The risk is designing only for those few customers: one must mix in another channel.
 
-## L'entretien se fait à trois (p. 106-107)
+## The interview is done in three (p. 106-107)
 
-Torres refuse le rôle de « voix du client » attribué à une personne. Si toutes les interviews sont
-faites par le designer, il peut dire « c'est ce que veulent les clients » sans contradicteur — et
-le débat d'équipe devient un rapport de force (p. 106).
+Torres rejects the "voice of the customer" role assigned to one person. If all interviews are done by the designer, they can say "this is what customers want" without a contradictor — and the team debate becomes a power struggle (p. 106).
 
-L'argument positif : **des oreilles différentes entendent des choses différentes.** Dans l'exemple
-Netflix du livre, le PM retient « les recommandations sont pleines de films pour enfants », le
-designer retient « on n'arrive pas à chercher un film précis », l'ingénieur retient « il faudrait
-identifier les différents profils d'utilisateurs » (p. 107). Trois lectures, trois améliorations
-possibles.
+The positive argument: **different ears hear different things.** In the Netflix example from the book, the PM retains "the recommendations are full of kids' movies", the designer retains "we can't search for a specific movie", the engineer retains "we should identify the different user profiles" (p. 107). Three readings, three possible improvements.
 
-Et une interview peut durer cinq minutes : la barrière de temps n'est pas une excuse (p. 107).
+And an interview can last five minutes: the time barrier is not an excuse (p. 107).
 
-## Cinq anti-patterns (p. 108-109)
+## Five anti-patterns (p. 108-109)
 
-1. **Une seule personne recrute et interviewe.** Si elle part, la cadence s'arrête. Tout le monde
-   doit savoir recruter et conduire.
-2. **Le questionnaire qui / quoi / pourquoi / comment / quand.** Il rassure parce qu'il couvre tout,
-   mais il sature le participant et produit des données peu fiables. Remplacer par une liste de
-   questions de recherche et une ou deux questions narratives (p. 108).
-3. **Interviewer seulement quand on en ressent le besoin.** C'est traiter la découverte comme une
-   étape linéaire ; la cadence est le mécanisme, pas un supplément (p. 108).
-4. **Partager des notes brutes ou l'enregistrement complet.** Cela demande aux collègues de
-   fournir le même effort que l'équipe. Partager le snapshot (p. 108-109).
-5. **Arrêter pour synthétiser un lot de 6 à 12 entretiens.** C'est le réflexe projet. En continu,
-   on synthétise chaque entretien et on organise au fil de l'eau (p. 109).
+1. **A single person recruits and interviews.** If they leave, the cadence stops. Everyone must know how to recruit and conduct.
+2. **The who / what / why / how / when questionnaire.** It reassures because it covers everything, but it saturates the participant and produces unreliable data. Replace with a list of research questions and one or two narrative questions (p. 108).
+3. **Interviewing only when one feels the need.** That treats discovery as a linear step; cadence is the mechanism, not a supplement (p. 108).
+4. **Sharing raw notes or the full recording.** That asks colleagues to provide the same effort as the team. Share the snapshot (p. 108-109).
+5. **Stopping to synthesize a batch of 6 to 12 interviews.** That is the project reflex. In continuous discovery, one synthesizes each interview and organizes as one goes (p. 109).
 
-## Ce que le chapitre ne dit pas
+## What the chapter does not say
 
-- **Comment organiser les opportunités** en arbre : `05-opportunity-space.md`, chapitre 6.
-- **Comment tester les hypothèses** : `08-hidden-assumptions.md` et `09-testing-assumptions.md`, chapitres 9-10.
-- **Combien d'entretiens suffisent** pour un segment : le livre donne une cadence, pas un seuil
-  d'échantillonnage statistique. Ne pas citer un nombre comme s'il était démontré.
-- **La recherche sur les biais** est citée par Torres, pas produite par elle : Gazzaniga et
-  Kahneman sont des appuis, pas des preuves issues du terrain produit.
+- **How to organize opportunities** into a tree: `05-opportunity-space.md`, chapter 6.
+- **How to test assumptions**: `08-hidden-assumptions.md` and `09-testing-assumptions.md`, chapters 9-10.
+- **How many interviews suffice** for a segment: the book gives a cadence, not a statistical sampling threshold. Do not cite a number as if it were demonstrated.
+- **Research on biases** is cited by Torres, not produced by her: Gazzaniga and Kahneman are supports, not evidence from the product field.

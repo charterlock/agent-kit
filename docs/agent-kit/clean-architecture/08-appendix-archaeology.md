@@ -1,249 +1,249 @@
-# Annexe A — Architecture Archaeology (p. 294-334)
+# Appendix A — Architecture Archaeology (p. 294-334)
 
-Martin termine par une archéologie de ses propres projets, de la fin des années 1960 au début des années 1990, et non par un récapitulatif de principes. Il prévient : l'annexe est en partie autobiographique (p. 294). Le choix est argumenté. Les principes du livre n'ont pas été déduits d'une théorie ; ils ont été payés par des échecs observés sur des machines qui n'avaient ni système d'exploitation, ni système de fichiers, ni langage de haut niveau.
+Martin ends with an archaeology of his own projects, from the late 1960s to the early 1990s, not with a recapitulation of principles. He warns: the appendix is partly autobiographical (p. 294). The choice is argued. The book's principles were not deduced from a theory; they were paid for by failures observed on machines that had neither an operating system, nor a file system, nor a high-level language.
 
-Ce que l'archéologie prouve, en trois temps :
+What the archaeology proves, in three steps:
 
-- les frontières qui ont tenu n'étaient pas des frontières de **technologie**, mais de **politique** ;
-- les innovations que Martin croyait inventer — dispatch polymorphe, plugins, micro-services, XML — existaient déjà sous contrainte ;
-- les erreurs sont toujours les mêmes : coupler le métier au matériel, à la base ou à un framework ; sur-architecturer ; croire qu'un framework est réutilisable dès sa première application.
+- the boundaries that held were not boundaries of **technology**, but of **policy**;
+- the innovations Martin thought he was inventing — polymorphic dispatch, plugins, microservices, XML — already existed under constraint;
+- the mistakes are always the same: coupling the business to hardware, to the database or to a framework; over-architecting; believing that a framework is reusable from its first application.
 
-La traversée s'arrête volontairement au début des années 1990, Martin réservant la suite à un autre livre (p. 334).
+The journey deliberately stops in the early 1990s, Martin reserving the continuation for another book (p. 334).
 
 ---
 
-## 1. Le fil des projets (p. 294-334)
+## 1. The thread of projects (p. 294-334)
 
-| Projet | Période | Machine / contexte | Décision ou leçon | Page |
+| Project | Period | Machine / context | Decision or lesson | Page |
 |---|---|---|---|---|
-| Union Accounting (ASC) | fin 1960s-1971 | GE Datanet 30, 16K | remplacement par un Varian 620/f | 294-299 |
-| Minicomputer Orphanage | 1971 | Varian 620/f, 32K | overlay et superviseur ; deux frontières | 299-301 |
-| Laser Trim | 1973 | M365 (PDP-8), bandes | frontières floues ; DSL métier | 301-304 |
-| Aluminum die-cast | mi-1970s | IBM System/7 | `SPI` = `Thread.yield()` ; code brut | 304-305 |
-| 4-Tel COLT/SAC | 1976- | M365, 300 bauds | séparation mesure/analyse | 305-307 |
-| 4-Tel Micro | fin 1970s | 8085, EPROM | vectorisation, chips déployables | 307-309 |
-| SAC | 1976-1980s | M365, 60 000 lignes | code verrouillé ; hack modem | 309-311 |
-| Grand redesign | 1980s | 8086/80286, C/UNIX | échec du Tiger Team ; fork Europe | 311-313 |
-| C, BOSS, pCCU | fin 1970s-80s | PDP-11, 8085 | cross-compilation ; OS minimal | 313-318 |
-| DLU/DRU | début 1980s | 8085, 9600 bps | deux architectures également efficaces | 318-319 |
-| VRS | 1980s | UNIX, C, UNIFY | SQL partout ; fournisseur annulé | 320-322 |
-| Electronic Receptionist | 1983 | 80286, MP/M-86 | services par fichiers disque | 322-324 |
-| CDS | 1985 | MP/M-86, 3DBB | machine à états, micro-services, FLD | 324-326 |
-| Clear Communications | 1988-1991 | Sun, C, C++ | pas d'architecture ; dettes | 326-329 |
-| ROSE | 1990-1991 | C++, base objet | couches réelles, dépendances vers la base ; sur-architecture | 329-331 |
-| Architects Registry | début 1990s | C++ statique | framework réutilisable après plusieurs applications | 331-333 |
+| Union Accounting (ASC) | late 1960s-1971 | GE Datanet 30, 16K | replacement by a Varian 620/f | 294-299 |
+| Minicomputer Orphanage | 1971 | Varian 620/f, 32K | overlay and supervisor; two boundaries | 299-301 |
+| Laser Trim | 1973 | M365 (PDP-8), tapes | fuzzy boundaries; business DSL | 301-304 |
+| Aluminum die-cast | mid-1970s | IBM System/7 | `SPI` = `Thread.yield()`; raw code | 304-305 |
+| 4-Tel COLT/SAC | 1976- | M365, 300 baud | separation of measurement/analysis | 305-307 |
+| 4-Tel Micro | late 1970s | 8085, EPROM | vectorization, deployable chips | 307-309 |
+| SAC | 1976-1980s | M365, 60,000 lines | locked code; modem hack | 309-311 |
+| Grand redesign | 1980s | 8086/80286, C/UNIX | failure of the Tiger Team; Europe fork | 311-313 |
+| C, BOSS, pCCU | late 1970s-80s | PDP-11, 8085 | cross-compilation; minimal OS | 313-318 |
+| DLU/DRU | early 1980s | 8085, 9600 bps | two equally effective architectures | 318-319 |
+| VRS | 1980s | UNIX, C, UNIFY | SQL everywhere; vendor cancelled | 320-322 |
+| Electronic Receptionist | 1983 | 80286, MP/M-86 | services through disk files | 322-324 |
+| CDS | 1985 | MP/M-86, 3DBB | state machine, microservices, FLD | 324-326 |
+| Clear Communications | 1988-1991 | Sun, C, C++ | no architecture; debts | 326-329 |
+| ROSE | 1990-1991 | C++, object database | real layers, dependencies toward the database; over-architecture | 329-331 |
+| Architects Registry | early 1990s | static C++ | reusable framework after several applications | 331-333 |
 
-Deux projets servent de pivot. Le **Minicomputer Orphanage** invente, sans le vocabulaire, l'inversion de dépendance. **ROSE** montre l'inverse : de vraies couches, mais des dépendances dirigées vers la base, et une sur-architecture qui tue le produit.
+Two projects serve as pivots. The **Minicomputer Orphanage** invents dependency inversion without the vocabulary. **ROSE** shows the opposite: real layers, but dependencies directed toward the database, and an over-architecture that kills the product.
 
 ---
 
-## 2. Les contraintes matérielles
+## 2. Hardware constraints
 
-| Contrainte | Chiffre | Conséquence d'architecture | Page |
+| Constraint | Figure | Architectural consequence | Page |
 |---|---|---|---|
-| Mémoire centrale, Datanet 30 | 16K × 18 bits, cycle ~7 µs | tout tenir dans 16K ; recours à l'overlay ensuite | 295, 298 |
-| Mémoire, Varian 620/f | 32K × 16, cycle ~1 µs | overlay et swap préemptif | 299 |
-| Disque | 20 Mo, plateaux de 36 pouces, seek 0,5-1 s | accès par piste, plateau et secteur ; pas de fichier | 295-296, 298 |
-| Absence d'OS et de FS | un assembleur, rien d'autre | écrire les drivers disque, terminal, bande, et le superviseur | 297, 299-300 |
-| Terminaux | 30 caractères/s, modems 300 bauds | buffers de sortie, swap pendant l'attente | 297, 300 |
-| Bande magnétique | cartouche en boucle, sans rembobinage, ~1 pied/s | édition linéaire, double écriture, compilation de 30 min | 302-303 |
-| ROM / EPROM | 30 chips de 1K par installation | changer une adresse oblige à remplacer les 30 chips | 307-308 |
-| Mémoire de développement | 64K de RAM, pas de ROM | binaire téléchargé en RAM pour tester | 307 |
-| Partitions MP/M | pas de pointeurs entre processus | 3DBB indexé par nom ; FLD sérialisé | 325-326 |
-| Modem | 300 bps, puis 9600 conditionné | DLU/DRU, protocole maison | 318 |
-| GUI | X-Windows naissant, Macintosh vieux de cinq ans | choix Sun, C, UNIX | 326 |
+| Core memory, Datanet 30 | 16K × 18 bits, cycle ~7 µs | fit everything in 16K; recourse to overlay afterwards | 295, 298 |
+| Memory, Varian 620/f | 32K × 16, cycle ~1 µs | overlay and preemptive swap | 299 |
+| Disk | 20 MB, 36-inch platters, seek 0.5-1 s | access by track, platter and sector; no files | 295-296, 298 |
+| No OS and no FS | one assembler, nothing else | write the disk, terminal and tape drivers, and the supervisor | 297, 299-300 |
+| Terminals | 30 characters/s, 300-baud modems | output buffers, swap during waiting | 297, 300 |
+| Magnetic tape | loop cartridge, no rewind, ~1 foot/s | linear editing, double write, 30-min compilation | 302-303 |
+| ROM / EPROM | 30 chips of 1K per installation | changing an address forces replacing all 30 chips | 307-308 |
+| Development memory | 64K of RAM, no ROM | binary downloaded into RAM for testing | 307 |
+| MP/M partitions | no pointers between processes | 3DBB indexed by name; serialized FLD | 325-326 |
+| Modem | 300 bps, then 9600 conditioned | DLU/DRU, homegrown protocol | 318 |
+| GUI | nascent X-Windows, Macintosh five years old | choice of Sun, C, UNIX | 326 |
 
-La contrainte n'explique pas tout, mais elle explique le **sens** des décisions. Quand la mémoire coûte cher, on découpe pour tenir ; quand le disque est lent, on bufferise ; quand la ROM est le seul support, on rend les chips indépendants. Le principe reste, le mécanisme change.
+Constraint does not explain everything, but it explains the **meaning** of decisions. When memory is expensive, one splits to fit; when the disk is slow, one buffers; when ROM is the only medium, one makes chips independent. The principle remains, the mechanism changes.
 
 ---
-## 3. Les décisions d'architecture
 
-### 3.1 Minicomputer Orphanage : deux frontières, deux directions (p. 299-301)
+## 3. Architecture decisions
 
-32K de mémoire, pas de système d'exploitation, pas de fichier, un assembleur. Plutôt que de tout faire tenir, l'équipe écrit un **overlay** : les applications sont chargées dans un bloc réservé, exécutées, puis échangées préemptivement avec leur RAM locale. Un programme remplit son tampon de sortie, puis laisse la place. À 30 caractères par seconde, l'attente du terminal finance le swap.
+### 3.1 Minicomputer Orphanage: two boundaries, two directions (p. 299-301)
 
-Le superviseur gère les interruptions et les entrées-sorties ; les applications comme les pilotes disque, terminal et bande sortent de la même équipe. « There was not a single bit in that system that we did not write. » (p. 300). Cette autonomie rend l'architecture lisible : deux frontières seulement.
+32K of memory, no operating system, no file, one assembler. Rather than making everything fit, the team writes an **overlay**: applications are loaded into a reserved block, executed, then preemptively swapped with their local RAM. A program fills its output buffer, then yields its place. At 30 characters per second, waiting for the terminal finances the swap.
 
-| Frontière | Sens des dépendances | Mécanisme | Ce qu'elle cache | Page |
+The supervisor manages interrupts and input-output; applications and the disk, terminal and tape drivers come from the same team. "There was not a single bit in that system that we did not write." (p. 300). This autonomy makes the architecture readable: only two boundaries.
+
+| Boundary | Dependency direction | Mechanism | What it hides | Page |
 |---|---|---|---|---|
-| Sortie caractères | applications → superviseur, dans le sens du contrôle | appels d'écriture et tampons | le terminal à 30 cps et le swap | 300-301 |
-| Démarrage des applications | superviseur → applications, dépendance inversée | saut à une adresse fixe dans l'overlay | l'identité et le code des applications | 301 |
+| Character output | applications → supervisor, in the direction of control | write calls and buffers | the 30 cps terminal and the swap | 300-301 |
+| Application startup | supervisor → applications, inverted dependency | jump to a fixed address in the overlay | the identity and code of applications | 301 |
 
-La seconde frontière est une inversion de dépendance sans le vocabulaire. L'interface polymorphe tient en une convention : « Every application was started by jumping to the exact same memory address within the overlay area. » (p. 301). Le superviseur ne connaît des applications que leur point d'entrée. Le mécanisme — une adresse fixe — mourra avec la machine ; la direction des dépendances, elle, est définitive.
+The second boundary is a dependency inversion without the vocabulary. The polymorphic interface holds in one convention: "Every application was started by jumping to the exact same memory address within the overlay area." (p. 301). The supervisor knows only the entry point of applications. The mechanism — a fixed address — would die with the machine; the direction of dependencies, for its part, is definitive.
 
-### 3.2 COLT/SAC : la frontière qui a payé (p. 305-307)
+### 3.2 COLT/SAC: the boundary that paid off (p. 305-307)
 
-Les COLT sont dans les centraux téléphoniques, le SAC au centre de service, reliés par modem à 300 bauds. Au départ, le COLT fait tout, y compris menus et rapports ; le SAC n'est qu'un multiplexeur. Deux coûts apparaissent : 30 cps est pénible pour le testeur, et la mémoire à tores est chère pour un gros programme.
+COLT units are in telephone exchanges, the SAC at the service center, connected by 300-baud modems. At first, the COLT does everything, including menus and reports; the SAC is only a multiplexer. Two costs appear: 30 cps is painful for the tester, and core memory is expensive for a large program.
 
-La séparation est économique avant d'être technique : le **dialing et la mesure** restent dans le COLT, l'**analyse et les rapports** migrent dans le SAC. Écrans rapides, empreinte mémoire du COLT réduite. « The boundary was very clean and highly decoupled. » (p. 306). Les échanges sont de courts paquets, une DSL primitive : `DIAL XXXX`, `MEASURE`.
+The separation is economic before being technical: **dialing and measurement** stay in the COLT, **analysis and reports** migrate to the SAC. Fast screens, reduced COLT memory footprint. "The boundary was very clean and highly decoupled." (p. 306). Exchanges are short packets, a primitive DSL: `DIAL XXXX`, `MEASURE`.
 
-C'est la meilleure frontière du portfolio, et celle dont l'absence coûtera le plus cher. Quand le cuivre se raccourcit jusqu'au point de distribution local, le dialing doit rester au central et la mesure doit sortir : « We could have saved ourselves a fortune had we recognized that obvious architectural boundary a few years earlier! » (p. 316). Une frontière juste à une époque peut être incomplète pour la suivante ; il faut la dessiner sur la politique, pas sur la topologie du moment.
+It is the best boundary in the portfolio, and the one whose absence will cost the most. When copper shortens down to the local distribution point, dialing must stay at the exchange and measurement must come out: "We could have saved ourselves a fortune had we recognized that obvious architectural boundary a few years earlier!" (p. 316). A boundary right for one era can be incomplete for the next; it must be drawn on policy, not on the topology of the moment.
 
-### 3.3 Vectorisation : les chips comme plugins (p. 307-309)
+### 3.3 Vectorization: chips as plugins (p. 307-309)
 
-Le programme COLT tient en un binaire de 30K, gravé sur 30 EPROM de 1K réparties sur trois cartes. Toute modification décale toutes les adresses : il faut remplacer les 30 chips à chaque site. Les étiquettes tombent, les ingénieurs se trompent de slot, cassent une broche, et doivent transporter 30 rechanges.
+The COLT program fits in a 30K binary, burned onto 30 EPROMs of 1K spread across three boards. Any modification shifts all addresses: all 30 chips must be replaced at every site. Labels fall off, engineers pick the wrong slot, break a pin, and must carry 30 spares.
 
-La solution prend trois mois et six gestes :
+The solution takes three months and six gestures:
 
-1. découper le programme en 32 fichiers sources indépendants, chacun sous 1K ;
-2. fixer l'adresse de chargement de chaque fichier (`ORG C400` pour le slot C4) ;
-3. placer en tête de chaque fichier une table fixe de 40 octets, soit au plus 20 adresses de sous-routines ;
-4. réserver en RAM 32 tables de 40 octets, les **vecteurs** ;
-5. transformer chaque appel en appel indirect par le vecteur RAM ;
-6. au boot, recopier la table de chaque chip dans les vecteurs, puis sauter au programme principal.
+1. split the program into 32 independent source files, each under 1K;
+2. fix the load address of each file (`ORG C400` for slot C4);
+3. place at the head of each file a fixed table of 40 bytes, at most 20 subroutine addresses;
+4. reserve 32 tables of 40 bytes in RAM, the **vectors**;
+5. transform each call into an indirect call through the RAM vector;
+6. at boot, copy the table of each chip into the vectors, then jump to the main program.
 
-Un correctif ne touche plus qu'un ou deux chips. Les sockets libres deviennent des emplacements de fonctionnalités : on insère le chip, le menu apparaît, le binding se fait seul. Le patch à distance devient possible : on détourne un vecteur vers de la RAM vide et on tape la sous-routine en hexadécimal (p. 309).
+A fix now touches only one or two chips. Free sockets become feature slots: insert the chip, the menu appears, binding happens by itself. Remote patching becomes possible: redirect a vector to empty RAM and type the subroutine in hexadecimal (p. 309).
 
-« We had made the chips independently deployable. We had invented polymorphic dispatch. We had invented objects. » (p. 308). Martin ajoute aussitôt la limite : aucune connaissance des principes objet, aucune séparation de l'interface et des règles métier (p. 309). Le motif a précédé le principe. La contrainte — une EPROM que l'on ne peut pas réécrire — a imposé le **late binding**, et le late binding est l'essence de l'architecture.
+"We had made the chips independently deployable. We had invented polymorphic dispatch. We had invented objects." (p. 308). Martin immediately adds the limit: no knowledge of object principles, no separation between interface and business rules (p. 309). The pattern preceded the principle. The constraint — an EPROM that cannot be rewritten — imposed **late binding**, and late binding is the essence of architecture.
 
-### 3.4 SAC : le code verrouillé et le hack modem (p. 309-311)
+### 3.4 SAC: locked code and the modem hack (p. 309-311)
 
-Le SAC est un monolithe de 60 000 lignes d'assembleur M365, sur un ordonnanceur maison non préemptif et à polling, MPS. Le M365 n'a pas de pile matérielle : les variables de tâche sont échangées à chaque contexte, les variables partagées sont protégées par verrous et sémaphores ; réentrance et races sont permanentes (p. 310). Le contrôle des périphériques et de l'interface n'est isolé nulle part : le code modem est répandu dans tout le métier, au niveau du bit.
+The SAC is a monolith of 60,000 lines of M365 assembly, on a homegrown non-preemptive polling scheduler, MPS. The M365 has no hardware stack: task variables are swapped at each context switch, shared variables are protected by locks and semaphores; reentrancy and races are permanent (p. 310). Device and interface control is isolated nowhere: modem code is spread throughout the business code, down to the bit level.
 
-Le code qui décide quel corps de métier envoyer — central office, câble, drop — est écrit par « someone who was very bright, but a terrible communicator » (p. 310). Personne ne le comprend ; chaque évolution le casse ; il porte un bénéfice économique majeur. La direction le verrouille : « That code became officially rigid. » (p. 310). La leçon n'est pas esthétique. Un module que l'on n'ose plus modifier signale une frontière qui a échoué, et le verrouillage est l'aveu que le produit ne peut plus évoluer à cet endroit.
+The code that decides which line of business to send — central office, cable, drop — is written by "someone who was very bright, but a terrible communicator" (p. 310). Nobody understands it; every evolution breaks it; it carries a major economic benefit. Management locks it: "That code became officially rigid." (p. 310). The lesson is not aesthetic. A module one no longer dares modify signals a boundary that has failed, and locking it is the admission that the product can no longer evolve there.
 
-Le second désastre est le modem. L'équipe obtient du matériel neuf, mais le concepteur ignore la supplique : le nouveau modem est « entirely, and completely, different » (p. 311). Anciens et nouveaux coexistent, et des centaines d'endroits dans le code manipulent les modems. Faute de mieux, une seule sous-routine d'écriture sur le bus série apprend à reconnaître les motifs de l'ancien modem et à les traduire en séquences d'adresses, de timings et de positions de bits pour le nouveau. « It was the worst hack imaginable. » (p. 311).
+The second disaster is the modem. The team gets new hardware, but the designer ignores the plea: the new modem is "entirely, and completely, different" (p. 311). Old and new coexist, and hundreds of places in the code manipulate modems. For want of better, a single subroutine writing to the serial bus learns to recognize the patterns of the old modem and translate them into sequences of addresses, timings and bit positions for the new one. "It was the worst hack imaginable." (p. 311).
 
-Le hack est centralisé, ce qui lui donne l'apparence d'un adaptateur ; mais il est placé trop bas, dans le transport, et doit comprendre des **séquences** de commandes. La frontière est tracée après coup, au mauvais niveau. La leçon explicite : isoler le matériel des règles métier et abstraire les interfaces (p. 311).
+The hack is centralized, which gives it the appearance of an adapter; but it is placed too low, in transport, and must understand **sequences** of commands. The boundary is drawn after the fact, at the wrong level. The explicit lesson: isolate hardware from business rules and abstract interfaces (p. 311).
 
-### 3.5 Le grand redesign et le fork européen (p. 311-313)
+### 3.5 The grand redesign and the European fork (p. 311-313)
 
-Les minicomputers maison passent de mode, et l'architecture du SAC est mauvaise. La direction lance une réécriture en C sous UNIX sur 8086. La première « Tiger Team » échoue entièrement après deux ou trois années-homme et ne livre rien. La seconde tentative, vers 1982, vise un 80286 maison, « Deep Thought ». Le projet dure des années ; Martin pense avoir quitté l'entreprise avant tout déploiement, et n'est pas sûr qu'il ait eu lieu (p. 312).
+Homegrown minicomputers go out of fashion, and the SAC architecture is bad. Management launches a rewrite in C under UNIX on 8086. The first "Tiger Team" fails completely after two or three person-years and delivers nothing. The second attempt, around 1982, targets a homegrown 80286, "Deep Thought". The project lasts for years; Martin thinks he left the company before any deployment, and is not sure it ever happened (p. 312).
 
-La raison est structurelle : « it is very difficult for a redesign team to catch up with a large staff of programmers who are actively maintaining the old system » (p. 312). Le legacy bouge pendant que la réécriture avance ; la cible se déplace plus vite que le nouveau système.
+The reason is structural: "it is very difficult for a redesign team to catch up with a large staff of programmers who are actively maintaining the old system" (p. 312). Legacy moves while the rewrite advances; the target moves faster than the new system.
 
-L'Europe ajoute une seconde divergence. Les ventes précèdent la réécriture ; les vieux M365 sont déployés au Royaume-Uni, où les centraux, l'organisation des corps de métier et les bureaucraties diffèrent. Faute de réseau transatlantique, un bon programmeur forke le code. Les bugs se corrigent des deux côtés, les modules ont divergé, les correctifs ne se transportent plus. Une ligne haut débit est installée ; la réunification échoue « the first, second, and third times » (p. 313), malgré des bases « remarkably similar ». La Tiger Team doit elle aussi gérer la dichotomie.
+Europe adds a second divergence. Sales precede the rewrite; old M365s are deployed in the United Kingdom, where exchanges, the organization of lines of business and bureaucracies differ. Lacking a transatlantic network, a good programmer forks the code. Bugs are fixed on both sides, modules have diverged, fixes are no longer portable. A high-speed line is installed; reunification fails "the first, second, and third times" (p. 313), despite "remarkably similar" baselines. The Tiger Team must also manage the dichotomy.
 
-Un fork n'est pas une frontière d'architecture : c'est une frontière d'organisation devenue frontière de code. Elle se paie en intérêts composés, et la similarité ne suffit pas à réunifier ce que la divergence continue a séparé.
+A fork is not an architecture boundary: it is an organizational boundary that became a code boundary. It is paid in compound interest, and similarity is not enough to reunify what continuous divergence has separated.
 
-### 3.6 DLU/DRU : deux architectures également efficaces (p. 318-319)
+### 3.6 DLU/DRU: two equally effective architectures (p. 318-319)
 
-Les terminaux doivent être éloignés du SAC, qui présume un bus série propriétaire local ; les modems à 300 bps ne suffisent pas, et les modems rapides exigent une ligne conditionnée. La DLU se fait passer pour une carte gestionnaire de terminaux dans le châssis du SAC et multiplexe les caractères sur une liaison conditionnée à 9600 bps ; la DRU démultiplexe sur le site distant. Protocole maison : les standards de communication n'étaient pas librement disponibles à l'époque.
+Terminals must be moved away from the SAC, which assumes a local proprietary serial bus; 300 bps modems are not enough, and fast modems require a conditioned line. The DLU impersonates a terminal management board in the SAC chassis and multiplexes characters onto a conditioned 9600 bps link; the DRU demultiplexes at the remote site. Homegrown protocol: communication standards were not freely available at the time.
 
-Deux développeurs, deux styles. La DLU est un **dataflow** : chaque tâche fait un travail étroit et passe sa sortie à la suivante par une file ; les files se divisent et se rejoignent, comme une ligne d'assemblage. La DRU est l'inverse : une tâche par terminal, aucune file, chaque tâche fait tout le travail de son terminal, comme autant d'artisans complets. Les deux fonctionnent.
+Two developers, two styles. The DLU is a **dataflow**: each task does a narrow job and passes its output to the next through a queue; queues split and merge, like an assembly line. The DRU is the opposite: one task per terminal, no queues, each task does all the work for its terminal, like so many complete craftsmen. Both work.
 
-« Software architectures can be wildly different, yet equally effective. » (p. 319). La leçon porte sur l'organisation locale des composants, pas sur la direction des dépendances. Le livre ne dit pas que la règle des dépendances est optionnelle ; il dit que la forme des composants n'est pas unique.
+"Software architectures can be wildly different, yet equally effective." (p. 319). The lesson concerns the local organization of components, not the direction of dependencies. The book does not say the dependency rule is optional; it says the shape of components is not unique.
 
-### 3.7 ER et CDS : services, état externalisé, FLD (p. 322-326)
+### 3.7 ER and CDS: services, externalized state, FLD (p. 322-326)
 
-ER, en 1983, est un réceptionniste téléphonique automatique : 80286 « Deep Thought », C, MP/M-86 ; les cartes voix sont des 80186 en assembleur, une par ligne, reliées par mémoire partagée. L'architecture est **service oriented** avant le terme : un processus d'écoute par ligne, un processus gestionnaire par état, les messages passant par des fichiers disque. Les services sont déployables indépendamment, avec leur domaine de responsabilité ; processus de haut et de bas niveau, dépendances souvent dans le bon sens. Ce n'est pourtant ni un plugin ni du « clean » au sens du livre (p. 323). La demande de brevet est abandonnée ; le concurrent qui avait déposé trois mois après eux la reprend, et le marché de la messagerie vocale est perdu.
+ER, in 1983, is an automatic telephone receptionist: 80286 "Deep Thought", C, MP/M-86; voice boards are 80186s in assembly, one per line, linked by shared memory. The architecture is **service oriented** before the term: one listening process per line, one manager process per state, messages passing through disk files. Services are independently deployable, with their own domain of responsibility; high- and low-level processes, dependencies often in the right direction. Yet it is neither a plugin nor "clean" in the book's sense (p. 323). The patent application is abandoned; the competitor who filed three months after them takes it, and the voicemail market is lost.
 
-CDS reprend ER pour la répartition des réparateurs. La machine à états d'un ticket est bien plus riche : elle est **externalisée** dans un fichier texte, chaque transition démarre un processus, et le flux change sans code — l'Open-Closed Principle en acte. Martin y voit du hot-swapping et un BPEL avant l'heure (p. 325). Les fichiers disque étant trop lents, les services échangent par une mémoire partagée indexée par nom, la **3DBB**. Comme chaque processus MP/M vit dans sa partition, les données ne peuvent contenir de pointeurs : seules les chaînes passent.
+CDS takes up ER for dispatcher scheduling. The state machine of a ticket is much richer: it is **externalized** in a text file, each transition starts a process, and the flow changes without code — the Open-Closed Principle in action. Martin sees hot-swapping and BPEL before its time (p. 325). Disk files being too slow, services exchange through shared memory indexed by name, the **3DBB**. Since each MP/M process lives in its own partition, data cannot contain pointers: only strings pass.
 
-Les tickets arrivent en texte semi-libre, avec des milliers de codes `/`, des fautes et des formats humains. Il faut analyser, corriger et lire le résultat au téléphone. Martin invente en avion le **FLD**, Field Labeled Data : des arbres binaires associant des noms à des données, hiérarchiques et récursifs, interrogeables par une API simple et sérialisables en chaînes pour la 3DBB (p. 326). « So, micro-services communicating through shared memory analog of sockets using an XML analog—in 1985. » Et la conclusion : « There is nothing new under the Sun. » (p. 326).
+Tickets arrive in semi-free text, with thousands of `/` codes, typos and human formats. One must parse, correct and read the result over the phone. Martin invents on a plane the **FLD**, Field Labeled Data: binary trees associating names with data, hierarchical and recursive, queryable through a simple API and serializable into strings for the 3DBB (p. 326). "So, micro-services communicating through shared memory analog of sockets using an XML analog—in 1985." And the conclusion: "There is nothing new under the Sun." (p. 326).
 
-La nuance compte : ces services tournent sur une seule machine MP/M, pas sur un réseau. L'analogie est structurelle — décomposition, état externalisé, échange par messages — et les contraintes sont celles des partitions, non celles d'un réseau distribué. Ce qui a vieilli, c'est le transport ; ce qui reste, c'est le découpage.
+The nuance counts: these services run on a single MP/M machine, not on a network. The analogy is structural — decomposition, externalized state, message exchange — and the constraints are those of partitions, not those of a distributed network. What has aged is transport; what remains is the split.
 
-### 3.8 ROSE : les couches ne suffisent pas (p. 329-331)
+### 3.8 ROSE: layers are not enough (p. 329-331)
 
-En 1990, Martin rejoint Rational pour ROSE, l'outil de dessin des diagrammes de Booch. Le produit a une vraie architecture : des couches authentiques, des dépendances contrôlées, un système livrable, développable et déployable indépendamment (p. 329).
+In 1990, Martin joins Rational for ROSE, the Booch diagram drawing tool. The product has a real architecture: genuine layers, controlled dependencies, a system deliverable, developable and deployable independently (p. 329).
 
-Mais la règle n'est pas celle du livre : « We did not point our dependencies toward high-level policies. » (p. 330). Les dépendances suivent le flux de contrôle — l'interface graphique pointe la représentation, qui pointe les règles de manipulation, qui pointe la base. La base devait être un détail ; elle devient une base **orientée objet**, « a big, slow, intrusive, expensive third-party framework » (p. 330-331), qui entrave le projet à tous les niveaux.
+But the rule is not the book's: "We did not point our dependencies toward high-level policies." (p. 330). Dependencies follow the flow of control — the graphical interface points to the representation, which points to manipulation rules, which point to the database. The database was supposed to be a detail; it becomes an **object-oriented** database, "a big, slow, intrusive, expensive third-party framework" (p. 330-331), which hampers the project at every level.
 
-La faute principale est la sur-architecture : trop de couches, chacune avec son surcoût de communication, et une productivité qui s'effondre. Après des années-homme et deux versions tièdes, l'outil est abandonné et remplacé par une petite application écrite par une équipe du Wisconsin. « Great architectures sometimes lead to great failures. » « Architecture must be flexible enough to adapt to the size of the problem. » (p. 331).
+The main fault is over-architecture: too many layers, each with its communication overhead, and productivity collapsing. After person-years and two lukewarm versions, the tool is abandoned and replaced by a small application written by a Wisconsin team. "Great architectures sometimes lead to great failures." "Architecture must be flexible enough to adapt to the size of the problem." (p. 331).
 
-ROSE est le contre-exemple indispensable. Il prouve que des couches bien faites ne suffisent pas : sans la règle des dépendances, la hiérarchie des couches devient une hiérarchie de causes, et la base devient la politique. Il prouve aussi qu'une architecture doit être dimensionnée au problème, pas à l'entreprise imaginaire.
+ROSE is the indispensable counterexample. It proves that well-made layers are not enough: without the dependency rule, the hierarchy of layers becomes a hierarchy of causes, and the database becomes the policy. It also proves that an architecture must be sized to the problem, not to the imaginary enterprise.
 
-### 3.9 Architects Registry : réutilisable après utilisable (p. 331-333)
+### 3.9 Architects Registry: reusable after usable (p. 331-333)
 
-ETS et NCARB veulent automatiser l'examen d'architecte : 18 vignettes, chacune avec une application graphique de conception et une application de notation, soit 36 programmes. Les gestes des 18 GUI se ressemblent, les mathématiques des 18 applications de notation aussi. Martin et Jim Newkirk promettent un framework réutilisable : un long travail sur la première application, puis une toutes les quelques semaines.
+ETS and NCARB want to automate the architect exam: 18 vignettes, each with a graphical design application and a grading application, 36 programs. The gestures of the 18 GUIs resemble each other, as do the mathematics of the 18 grading applications. Martin and Jim Newkirk promise a reusable framework: a long effort on the first application, then one every few weeks.
 
-« Vignette Grande », la plus complexe, prend un an : 45 000 lignes de framework et 6 000 lignes d'application. Le framework ne se réutilise pas ; il y a des « subtle frictions » (p. 332). La livraison est renégociée. Nouvelle tentative : le framework est mis de côté, quatre vignettes sont écrites simultanément, en reprenant idées et code de l'ancien. Encore un an, encore 45 000 lignes de framework, plus quatre applications de 3 000 à 6 000 lignes. Ensuite, les quatre suivantes sortent toutes les quelques semaines, comme promis.
+"Vignette Grande", the most complex, takes a year: 45,000 lines of framework and 6,000 lines of application. The framework is not reusable; there are "subtle frictions" (p. 332). Delivery is renegotiated. New attempt: the framework is set aside, four vignettes are written simultaneously, reusing ideas and code from the old one. Another year, another 45,000 lines of framework, plus four applications of 3,000 to 6,000 lines. Then the next four come out every few weeks, as promised.
 
-Les dépendances sont conformes à la règle, même en C++ lié statiquement, où la notion de plugin n'existe pas dans les esprits : les vignettes GUI sont des plugins du framework, la politique GUI de haut niveau est dans le framework, le code de vignette n'est que de la colle. Pour la notation, la relation s'inverse : la politique de notation est dans la vignette, et le framework de notation se branche dans la vignette (p. 333). La direction compte, pas le mécanisme de chargement.
+The dependencies conform to the rule, even in statically linked C++, where the notion of plugin does not exist in people's minds: the GUI vignettes are plugins of the framework, the high-level GUI policy is in the framework, the vignette code is only glue. For grading, the relationship is inverted: the grading policy is in the vignette, and the grading framework plugs into the vignette (p. 333). Direction counts, not the loading mechanism.
 
-« You can't make a reusable framework until you first make a usable framework. » Et : « Reusable frameworks require that they be built in concert with several reusing applications. » (p. 333). Le premier framework n'est pas un pur gaspillage : des idées et du code ont été repris. C'est une tuition. La réutilisabilité est une propriété empirique, constatée sur plusieurs applications, pas une intention déclarée sur la première.
+"You can't make a reusable framework until you first make a usable framework." And: "Reusable frameworks require that they be built in concert with several reusing applications." (p. 333). The first framework is not a pure waste: ideas and code were reused. It is tuition. Reusability is an empirical property, observed across several applications, not an intention declared on the first one.
 
 ---
 
-## 4. Ce qui a survécu, ce qui a été jeté
+## 4. What survived, what was thrown away
 
-| Élément | Projet | Sort | Raison | Page |
+| Element | Project | Outcome | Reason | Page |
 |---|---|---|---|---|
-| Overlay et swap préemptif | Minicomputer | jeté | la mémoire cesse d'être la contrainte | 299-300 |
-| Frontière de sortie caractères | Minicomputer | survécu | le principe, pas le mécanisme | 300 |
-| Démarrage par adresse fixe | Minicomputer | jeté | remplacé par linkers et ABIs | 301 |
-| DSL de trim | Laser Trim | survécu comme idée | un langage métier vaut mieux que l'assembleur | 303-304 |
-| `SPI` assimilé à `Thread.yield()` | Aluminum | survécu comme équivalent | primitive de scheduling réutilisée | 305 |
-| Séparation COLT/SAC | 4-Tel | survécu | frontière de déploiement et d'économie | 306 |
-| Tables de vecteurs en RAM | 4-Tel Micro | survécu | dispatch polymorphe et late binding | 308 |
-| Chips plugins et patch dial-up | 4-Tel Micro | survécu | déploiement indépendant des fonctionnalités | 308-309 |
-| Code de dispatch verrouillé | SAC | jeté | incompréhensible, donc non modifiable | 310 |
-| Hack de traduction modem | SAC | jeté | la leçon d'abstraction du matériel demeure | 311 |
-| Monolithe de 60 000 lignes | SAC | jeté | aucune isolation du matériel ni de l'UI | 309-311 |
-| Tiger Team et « Deep Thought » | SAC | jeté | rien livré, puis des années de retard | 312 |
-| Fork britannique | SAC | jeté | réunification échouée trois fois | 313 |
-| SQL embarqué UNIFY | VRS | jeté | couplage au fournisseur et à son API | 321-322 |
-| Services par fichiers disque | ER | remplacé | trop lents pour des transitions rapides | 323-325 |
-| 3DBB | CDS | jeté | partitions sans pointeurs, chaînes seulement | 325 |
-| FLD | CDS | survécu | équivalent d'XML ou JSON avant l'heure | 326 |
-| Couches de ROSE | ROSE | jeté | dépendances vers la base, sur-architecture | 330-331 |
-| Framework des 36 vignettes | Architects Registry | survécu après réécriture | réutilisable à partir de quatre applications | 332-333 |
+| Overlay and preemptive swap | Minicomputer | thrown away | memory ceases to be the constraint | 299-300 |
+| Character output boundary | Minicomputer | survived | the principle, not the mechanism | 300 |
+| Startup by fixed address | Minicomputer | thrown away | replaced by linkers and ABIs | 301 |
+| Trim DSL | Laser Trim | survived as an idea | a business language is better than assembly | 303-304 |
+| `SPI` assimilated to `Thread.yield()` | Aluminum | survived as an equivalent | reusable scheduling primitive | 305 |
+| COLT/SAC separation | 4-Tel | survived | boundary of deployment and economics | 306 |
+| Vector tables in RAM | 4-Tel Micro | survived | polymorphic dispatch and late binding | 308 |
+| Plugin chips and dial-up patching | 4-Tel Micro | survived | independent deployment of features | 308-309 |
+| Locked dispatch code | SAC | thrown away | incomprehensible, hence unmodifiable | 310 |
+| Modem translation hack | SAC | thrown away | the lesson of hardware abstraction remains | 311 |
+| 60,000-line monolith | SAC | thrown away | no isolation of hardware or UI | 309-311 |
+| Tiger Team and "Deep Thought" | SAC | thrown away | nothing delivered, then years of delay | 312 |
+| British fork | SAC | thrown away | reunification failed three times | 313 |
+| Embedded UNIFY SQL | VRS | thrown away | coupling to vendor and its API | 321-322 |
+| Services through disk files | ER | replaced | too slow for fast transitions | 323-325 |
+| 3DBB | CDS | thrown away | partitions without pointers, strings only | 325 |
+| FLD | CDS | survived | equivalent of XML or JSON before its time | 326 |
+| ROSE layers | ROSE | thrown away | dependencies toward the database, over-architecture | 330-331 |
+| Framework for the 36 vignettes | Architects Registry | survived after rewrite | reusable from four applications | 332-333 |
 
-Le partage n'est pas entre le bon et le mauvais matériel. Ce qui survit est toujours une **direction** ou une **contrainte de conception** ; ce qui est jeté est toujours un **mécanisme lié à une machine, à un fournisseur ou à une mode**. Les lignes « survécu » et « jeté » ne disent pas la même chose : l'une conserve une direction, l'autre abandonne un mécanisme.
+The divide is not between good and bad hardware. What survives is always a **direction** or a **design constraint**; what is thrown away is always a **mechanism tied to a machine, a vendor or a fad**. The "survived" and "thrown away" rows do not say the same thing: one keeps a direction, the other abandons a mechanism.
 
 ---
 
-## 5. Tableau de décision
+## 5. Decision table
 
-| Décision d'époque | Contrainte | Ce qui la rendait juste | Ce qui l'a rendue obsolète | Page |
+| Decision of the time | Constraint | What made it right | What made it obsolete | Page |
 |---|---|---|---|---|
-| Tout écrire : superviseur, pilotes, applications | ni OS ni système de fichiers | contrôle total, système livré en 8 ou 9 mois | OS, bibliothèques et frameworks standard | 299-300 |
-| Overlay et swap préemptif | 32K de mémoire | faire tourner plusieurs terminaux dans 32K | mémoire devenue abondante | 300 |
-| Saut à une adresse fixe | pas de linker ni d'ABI | inversion de dépendance sans type | linkers, ABIs, chargeurs dynamiques | 301 |
-| Séparer dialing/mesure de l'analyse/rapports | 300 bauds, mémoire chère | écrans rapides, COLT allégé | CPU et réseaux locaux rapides | 306 |
-| 32 chips de moins de 1K et vecteurs RAM | 30 EPROM à remplacer | correction d'un ou deux chips seulement | flash, mise à jour OTA | 307-308 |
-| Verrouiller le code de dispatch | revenu critique, code incompréhensible | protéger la fonction existante | le produit ne peut plus évoluer | 310 |
-| Traduire les bits de l'ancien modem | deux modems coexistent | éviter des centaines de flags | une vraie abstraction du matériel | 311 |
-| Forker le code pour l'Europe | pas de réseau transatlantique | livrer vite sur un marché nouveau | ligne haut débit et configuration | 312-313 |
-| Services communicant par fichiers disque | MP/M, pas de mémoire partagée | simplicité et découplage | latence des transitions d'état | 323 |
-| 3DBB indexé par nom | partitions MP/M sans pointeurs | échange rapide de chaînes entre processus | mémoire partagée réelle, objets | 325 |
-| FLD sérialisé | la 3DBB ne stocke que des chaînes | structures riches transportables | JSON et XML natifs | 326 |
-| Base de données orientée objet | l'idéal objet de l'époque | persistance transparente des objets | lenteur, coût, intrusion | 330-331 |
-| Un framework pour 36 applications | 36 applications très similaires | factoriser gestes et mathématiques | il faut quatre applications pour le rendre réutilisable | 332-333 |
+| Write everything: supervisor, drivers, applications | neither OS nor file system | total control, system delivered in 8 or 9 months | standard OS, libraries and frameworks | 299-300 |
+| Overlay and preemptive swap | 32K of memory | run several terminals in 32K | memory became abundant | 300 |
+| Jump to a fixed address | no linker or ABI | dependency inversion without types | linkers, ABIs, dynamic loaders | 301 |
+| Separate dialing/measurement from analysis/reports | 300 baud, expensive memory | fast screens, lighter COLT | fast CPUs and local networks | 306 |
+| 32 chips under 1K and RAM vectors | 30 EPROMs to replace | fixing only one or two chips | flash, OTA updates | 307-308 |
+| Lock the dispatch code | critical revenue, incomprehensible code | protect the existing function | the product can no longer evolve | 310 |
+| Translate bits from the old modem | two modems coexist | avoid hundreds of flags | real hardware abstraction | 311 |
+| Fork the code for Europe | no transatlantic network | deliver quickly to a new market | high-speed line and configuration | 312-313 |
+| Services communicating through disk files | MP/M, no shared memory | simplicity and decoupling | latency of state transitions | 323 |
+| 3DBB indexed by name | MP/M partitions without pointers | fast exchange of strings between processes | real shared memory, objects | 325 |
+| Serialized FLD | 3DBB stores only strings | rich transportable structures | native JSON and XML | 326 |
+| Object-oriented database | the object ideal of the time | transparent object persistence | slowness, cost, intrusion | 330-331 |
+| One framework for 36 applications | 36 very similar applications | factor out gestures and mathematics | four applications are needed to make it reusable | 332-333 |
 
-Chaque ligne est juste dans son contexte et fausse hors de lui. La décision n'est pas condamnée parce qu'elle a vieilli ; elle est condamnée quand elle survit à la contrainte qui la justifiait. C'est pourquoi la question utile n'est pas « quelle est la bonne architecture ? » mais « quelle contrainte cette décision sert-elle encore ? ».
+Each row is right in its context and wrong outside it. A decision is not condemned because it has aged; it is condemned when it outlives the constraint that justified it. That is why the useful question is not "what is the right architecture?" but "which constraint does this decision still serve?".
 
 ---
 
-## Signaux d'alerte
+## Warning signs
 
-- La frontière recopie le matériel, le service ou l'organigramme au lieu de séparer les politiques (p. 300-301, 316).
-- Un module est « verrouillé » parce que plus personne ne le comprend (p. 310).
-- Le contrôle d'un périphérique est répété à des centaines d'endroits, au niveau du bit (p. 310-311).
-- Le SQL et les appels propriétaires sont répandus dans le corps du code (p. 321).
-- Deux bases de code ont divergé et l'on croit qu'elles sont réunissables parce qu'elles se ressemblent (p. 313).
-- Un redesign total commence par échouer entièrement, puis dure des années (p. 312).
-- Il y a plus de couches que le problème n'en demande, chacune avec son coût de communication (p. 331).
-- Un framework est déclaré réutilisable avant d'avoir servi à plusieurs applications (p. 332).
-- Une frontière est découverte trop tard, quand la topologie du produit change (p. 316).
-- Une technologie est choisie parce qu'elle est « cool » — SQL, base objet — et non parce qu'elle sert la politique (p. 321, 330).
+- The boundary copies hardware, the service or the organization chart instead of separating policies (p. 300-301, 316).
+- A module is "locked" because nobody understands it anymore (p. 310).
+- Control of a device is repeated in hundreds of places, down to the bit level (p. 310-311).
+- SQL and proprietary calls are spread through the body of the code (p. 321).
+- Two codebases have diverged and one believes they can be reunified because they look alike (p. 313).
+- A total redesign begins by failing completely, then lasts for years (p. 312).
+- There are more layers than the problem requires, each with its communication cost (p. 331).
+- A framework is declared reusable before having served several applications (p. 332).
+- A boundary is discovered too late, when the topology of the product changes (p. 316).
+- A technology is chosen because it is "cool" — SQL, object database — and not because it serves policy (p. 321, 330).
 
-## Ce que l'annexe interdit
+## What the appendix forbids
 
-- Appeler « frontière » une simple séparation de machines ou de technologies.
-- Laisser le matériel, la base ou un fournisseur dicter la politique métier.
-- Accepter qu'un module reste incompréhensible : le verrouillage est un échec, pas une gestion du risque.
-- Lancer une réécriture totale pour fuir un legacy qui continue de bouger.
-- Sur-architecturer un problème dont la taille ne demande qu'un outil de bureau.
-- Promettre la réutilisabilité d'un framework avant de l'avoir éprouvé sur plusieurs applications.
-- Croire qu'une frontière dessinée pour la topologie d'aujourd'hui restera juste quand la topologie changera.
+- Calling a simple separation of machines or technologies a "boundary".
+- Letting hardware, the database or a vendor dictate business policy.
+- Accepting that a module remains incomprehensible: locking it is a failure, not risk management.
+- Launching a total rewrite to escape a legacy that keeps moving.
+- Over-architecting a problem whose size only calls for a desktop tool.
+- Promising the reusability of a framework before having tested it on several applications.
+- Believing that a boundary drawn for today's topology will remain right when the topology changes.
 
-## Ce que l'annexe enseigne
+## What the appendix teaches
 
-1. **Une frontière est une décision politique.** (p. 300-301) Les deux frontières du Minicomputer ne suivent pas le matériel : l'une suit le flux de contrôle, l'autre l'inverse. Ce sont des décisions sur ce que chaque partie a le droit de savoir.
+1. **A boundary is a policy decision.** (p. 300-301) The two Minicomputer boundaries do not follow hardware: one follows the flow of control, the other goes against it. They are decisions about what each party is allowed to know.
 
-2. **Une frontière manquée se paie en années.** (p. 316) Le COLT mêlait dialing et mesure dès 1976 ; la séparation devient évidente quand le cuivre se raccourcit. Le coût n'est pas le redesign, c'est le temps pendant lequel la mauvaise frontière a été exploitée.
+2. **A missed boundary is paid for in years.** (p. 316) COLT mixed dialing and measurement as early as 1976; the separation becomes obvious when copper shortens. The cost is not the redesign, it is the time during which the wrong boundary was exploited.
 
-3. **La direction des dépendances survit au mécanisme.** (p. 301, 308) L'adresse fixe et les vecteurs RAM sont morts ; l'inversion et le late binding restent. Le mécanisme est un détail d'époque, la direction est l'architecture.
+3. **The direction of dependencies survives the mechanism.** (p. 301, 308) The fixed address and the RAM vectors are dead; inversion and late binding remain. The mechanism is a detail of its era, the direction is the architecture.
 
-4. **Le matériel et la base sont des détails.** (p. 311, 322) Le hack modem et le SQL embarqué d'UNIFY montrent la même chose : coupler le métier à un détail finit par donner au détail le rôle de politique. La facture arrive quand le détail change.
+4. **Hardware and the database are details.** (p. 311, 322) The modem hack and UNIFY's embedded SQL show the same thing: coupling the business to a detail ends up giving the detail the role of policy. The bill arrives when the detail changes.
 
-5. **Le code incompréhensible devient rigide.** (p. 310) Le verrouillage du dispatch n'est pas une mesure de sécurité ; c'est la reconnaissance que le code a cessé d'être modifiable. La propreté du code est une propriété économique.
+5. **Incomprehensible code become rigid.** (p. 310) Locking dispatch is not a security measure; it is the acknowledgment that the code has ceased to be modifiable. Code cleanliness is an economic property.
 
-6. **Un redesign total perd contre la maintenance.** (p. 312) L'ancien système continue d'avancer avec une équipe nombreuse ; le nouveau doit rattraper une cible mobile. La réécriture n'est pas interdite, mais elle doit être plus rapide que la dérive du legacy.
+6. **A total redesign loses against maintenance.** (p. 312) The old system keeps moving forward with a large team; the new one must catch a moving target. Rewriting is not forbidden, but it must be faster than the drift of legacy.
 
-7. **La sur-architecture est un échec de dimensionnement.** (p. 331) ROSE avait de vraies couches, mais des dépendances tournées vers la base et trop de niveaux. Une architecture doit être assez souple pour la taille du problème, pas pour l'entreprise rêvée.
+7. **Over-architecture is a sizing failure.** (p. 331) ROSE had real layers, but dependencies turned toward the database and too many levels. An architecture must be flexible enough for the size of the problem, not for the dreamed-of enterprise.
 
-8. **Réutilisable se constate après usage.** (p. 333) Deux frameworks de 45 000 lignes, la seconde fois avec quatre applications écrites ensemble. On ne conçoit pas la réutilisation dans l'abstrait ; on la découvre en réutilisant.
-
+8. **Reusable is observed after use.** (p. 333) Two frameworks of 45,000 lines, the second time with four applications written together. Reuse is not designed in the abstract; it is discovered by reusing.

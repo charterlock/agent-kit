@@ -1,28 +1,28 @@
-# Gabarit du juge
+# Judge template
 
-Ce gabarit est celui que `score.py` remplit et imprime avec `--task … --completion …` (sans `--judge`). Le juge peut être un modèle ou un humain : il répond `oui`/`non` par item, sans inventer de règle.
+This template is the one `score.py` fills and prints with `--task … --completion …` (without `--judge`). The judge may be a model or a human: it answers `yes`/`no` per item, without inventing any rule.
 
-Un item est vrai **seulement si la complétion le satisfait entièrement**. Une complétion qui « fait presque » la chose ne coche pas l'item : la rubrique est binaire par construction, pour que deux juges donnent le même verdict.
+An item is true **only if the completion fully satisfies it**. A completion that "almost" does the thing does not tick the item: the rubric is binary by construction, so that two judges give the same verdict.
 
 ```
-Tu notes si une complétion satisfait une rubrique, item par item.
-Réponds par un objet JSON strict : {"id-item": true|false, ...}.
-Un item est vrai seulement si la complétion le satisfait entièrement.
+You score whether a completion satisfies a rubric, item by item.
+Answer with a strict JSON object: {"item-id": true|false, ...}.
+An item is true only if the completion fully satisfies it.
 
-## Tâche
-<prompt de la tâche>
+## Task
+<task prompt>
 
-## Complétion
-<texte produit par le modèle, sans skill (baseline) ou avec le skill>
+## Completion
+<text produced by the model, without the skill (baseline) or with the skill>
 
-## Rubrique
-- `id-item` — <règle tracée au skill>
+## Rubric
+- `item-id` — <rule traced to the skill>
 - …
 ```
 
-## Format des verdicts
+## Verdict format
 
-`score.py --judge` attend un JSON plat, une clé par tâche, puis un booléen par item :
+`score.py --judge` expects a flat JSON object, one key per task, then one boolean per item:
 
 ```json
 {
@@ -31,12 +31,12 @@ Un item est vrai seulement si la complétion le satisfait entièrement.
 }
 ```
 
-Un item absent du verdict est compté « non jugé », jamais comme un échec.
+An item missing from the verdict is counted as "not judged", never as a failure.
 
-Pour une comparaison A/B, **chaque condition a son propre fichier de verdicts** (`--judge-baseline` et `--judge-skill` dans `score.py`) : le juge note la complétion baseline et la complétion skill séparément, sans savoir laquelle est laquelle.
+For an A/B comparison, **each condition has its own verdicts file** (`--judge-baseline` and `--judge-skill` in `score.py`): the judge scores the baseline completion and the skill completion separately, without knowing which is which.
 
-## Qui juge, et comment éviter le biais
+## Who judges, and how to avoid bias
 
-- **Juge ≠ complété.** Le modèle qui produit la complétion ne note pas sa propre sortie. Deux juges (ou deux modèles) réduisent l'arbitraire d'un seul.
-- **Aveugle sur la condition.** Le juge ne sait pas si la complétion vient du baseline ou du skill ; l'étiquette `sans`/`avec` n'apparaît pas dans le prompt du juge.
-- **Une règle tracée, pas une impression.** Chaque item pointe une règle du skill (`source`). Un juge qui ne peut pas trancher sur la règle écrite dit « non jugé » plutôt que « non ».
+- **Judge ≠ completer.** The model that produces the completion does not score its own output. Two judges (or two models) reduce the arbitrariness of a single one.
+- **Blind to the condition.** The judge does not know whether the completion comes from the baseline or the skill; the `without`/`with` label does not appear in the judge prompt.
+- **A traced rule, not an impression.** Each item points to a skill rule (`source`). A judge that cannot decide on the written rule says "not judged" rather than "no".

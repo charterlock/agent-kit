@@ -1,29 +1,29 @@
-# Patterns 4-5 — Raffiner et automatiser (ch. 8-9)
+# Patterns 4-5 — Refining and automating (ch. 8-9)
 
-## Raffiner la spécification
+## Refining the specification
 
-La discussion ouverte produit des exemples plus détaillés que nécessaire. Les business users pensent en termes d'UI (clics, champs) ; ces descriptions verbeuses contraignent le système en détaillant *comment* faire plutôt que *quoi* faire (p. 20). Les exemples doivent être **concis** pour être utiles.
+Open discussion produces examples more detailed than necessary. Business users think in terms of UI (clicks, fields); these wordy descriptions constrain the system by detailing *how* to do things rather than *what* to do (p. 20). Examples must be **concise** to be useful.
 
-Une bonne spec (p. 116) ressemble au tableau « free delivery » : un titre, une phrase d'objectif, un tableau *type de client × contenu du panier → livraison*. Une mauvaise spec (p. 117) décrit le parcours de clics au lieu du comportement.
+A good spec (p. 116) looks like the "free delivery" table: a title, a goal sentence, a table *customer type × basket content → delivery*. A bad spec (p. 117) describes the click path instead of the behavior.
 
-Les règles (p. 119-135) :
+The rules (p. 119-135):
 
-- **Les exemples précis et testables** ; **les scripts ne sont pas des specs** (p. 119).
-- **Pas de descriptions en flux** (« puis cliquez, puis… ») — décrire le comportement, pas le chemin (p. 120).
-- **La spec parle de fonctionnalité business, pas de design logiciel** (p. 121). Éviter les specs étroitement couplées au code (p. 121) ; sur du legacy, décrire le comportement attendu, pas l'implémentation (p. 122).
-- **Self-explanatory** : une spec doit s'expliquer seule. Commencer par des exemples de base puis étendre ; utiliser le langage **Given-When-Then** ; ne pas déclarer toutes les dépendances ; ne pas se reposer toujours sur des défauts ; donner un titre descriptif et une phrase d'objectif (p. 124-125).
-- **Ne pas sur-spécifier** les exemples (p. 126) ; décrire les règles à nombreuses combinaisons de paramètres par le concept, pas par l'énumération (p. 128).
-- **Appliquer les défauts dans la couche d'automatisation**, pas dans la spec (p. 131).
-- **La spec en langage de domaine** (p. 132) : le vocabulaire du métier, pas le jargon technique.
+- **Precise and testable examples**; **scripts are not specs** (p. 119).
+- **No flow descriptions** ("then click, then…") — describe behavior, not the path (p. 120).
+- **The spec talks about business functionality, not software design** (p. 121). Avoid specs tightly coupled to code (p. 121); on legacy systems, describe expected behavior, not implementation (p. 122).
+- **Self-explanatory**: a spec must explain itself. Start with basic examples then extend; use **Given-When-Then** language; do not declare all dependencies; do not always rely on defaults; give a descriptive title and a goal sentence (p. 124-125).
+- **Do not over-specify** examples (p. 126); describe rules with many parameter combinations through the concept, not by enumeration (p. 128).
+- **Apply defaults in the automation layer**, not in the spec (p. 131).
+- **The spec in domain language** (p. 132): business vocabulary, not technical jargon.
 
-## Automatiser sans changer la spécification
+## Automating without changing the specification
 
-La validation sera répétée des dizaines de fois ; la faire à la main introduit des délais et un feedback lent. L'automatisation est la solution, mais elle diffère de l'automatisation classique (p. 21) : **automatiser en gardant l'information littéralement identique**, sans traduction. Pas de « deuxième version de la vérité » (Word + tests) qui se désynchronise.
+Validation will be repeated dozens of times; doing it by hand introduces delays and slow feedback. Automation is the solution, but it differs from classic automation (p. 21): **automate while keeping the information literally identical**, without translation. No "second version of the truth" (Word + tests) that drifts out of sync.
 
-- **L'automatisation est-elle requise ?** Commencer par un projet simple pour apprendre les outils ; gagner la confiance avec des tests UI ; automatiser **le long des frontières du système** et **sous la peau** de l'application (p. 137-139). Ne vérifier que la fonctionnalité UI avec des specs UI (p. 139) ; éviter les données pré-remplies (p. 139).
-- **Commencer** : planifier l'automatisation d'emblée (p. 140) ; ne pas la **postposer ni la déléguer** (p. 141) ; ne pas automatiser des scripts de test manuels existants (p. 142).
-- **Gérer la couche d'automatisation** : ne pas la traiter comme du code de second ordre (p. 145) ; décrire les processus de validation dans la couche d'automatisation (p. 146) ; **ne pas répliquer la logique métier** dans la couche de test (p. 147) ; sur les intégrations complexes, isoler (p. 148) ; **ne pas vérifier la logique métier à travers l'UI** (p. 149).
-- **Automatiser l'UI** à un plus haut niveau d'abstraction (p. 152-153) ; quand l'UI contient de la logique complexe, la traiter à part (p. 154) ; éviter les tests UI enregistrés (p. 155) ; monter le contexte en base (p. 157).
-- **Gestion des données de test** (p. 157-160) : pour la logique non data-driven, utiliser des données de référence pré-remplies ; pour les systèmes data-driven, tirer des prototypes de la base.
+- **Is automation required?** Start with a simple project to learn the tools; build confidence with UI tests; automate **along system boundaries** and **under the skin** of the application (p. 137-139). Only verify UI functionality with UI specs (p. 139); avoid pre-filled data (p. 139).
+- **Getting started**: plan automation from the outset (p. 140); do not **postpone or delegate** it (p. 141); do not automate existing manual test scripts (p. 142).
+- **Managing the automation layer**: do not treat it as second-class code (p. 145); describe validation processes in the automation layer (p. 146); **do not replicate business logic** in the test layer (p. 147); on complex integrations, isolate (p. 148); **do not verify business logic through the UI** (p. 149).
+- **Automate the UI** at a higher level of abstraction (p. 152-153); when the UI contains complex logic, handle it separately (p. 154); avoid recorded UI tests (p. 155); raise the context in the database (p. 157).
+- **Test data management** (p. 157-160): for non-data-driven logic, use pre-filled reference data; for data-driven systems, draw prototypes from the database.
 
-Le résultat : la **spécification exécutable** — compréhensible par tous, cible du dev, critère de validation, et document de clarification. Une seule place à changer (p. 21).
+The result: the **executable specification** — understandable by all, target for development, validation criterion, and clarification document. A single place to change (p. 21).

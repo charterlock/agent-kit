@@ -1,298 +1,298 @@
-# Annexes A à C et épilogue — Concurrence, code source, renvois (p. 317-412)
+# Appendices A to C and epilogue — Concurrency, source code, cross-references (p. 317-412)
 
-Les annexes ne sont pas des restes : l'annexe A est un traité autonome de concurrence qui prolonge le chapitre 13 et le dépasse en précision technique ; l'annexe B est le dossier source complet de `SerialDate`, matière première du refactoring du chapitre 16 ; l'annexe C est un index de renvois vers les smells et heuristics ; l'épilogue déplace enfin le propos de la technique vers l'éthique professionnelle. Ce fichier documente les quatre ensembles dans l'ordre du volume, en restituant les raisonnements et les chiffres, en signalant les figures absentes et les défauts d'impression, et sans recopier les listings. L'annexe A, la plus technique, est traitée par tableaux (modèle / problème / remède / page) et par explications ciblées ; les annexes B et C sont décrites dans leur usage plutôt que ligne à ligne.
+The appendices are not leftovers: appendix A is a self-contained treatise on concurrency that extends chapter 13 and surpasses it in technical precision; appendix B is the complete source file of `SerialDate`, raw material for the refactoring of chapter 16; appendix C is an index of cross-references to the smells and heuristics; the epilogue finally shifts the subject from technique to professional ethics. This file documents the four sets in the order of the volume, restating the reasoning and figures, pointing out missing figures and printing defects, and without copying the listings. Appendix A, the most technical, is treated through tables (model / problem / remedy / page) and targeted explanations; appendices B and C are described in their use rather than line by line.
 
-## Repères
+## Landmarks
 
-| Ensemble | Contenu | Pages |
+| Set | Content | Pages |
 |---|---|---|
-| Annexe A | *Concurrency II*, par Brett L. Schuchert | 317-348 |
-| Annexe B | `org.jfree.date.SerialDate`, listings B-1 à B-16 | 349-408 |
-| Annexe C | *Cross References of Heuristics* | 409-410 |
-| Épilogue | le bracelet « Test Obsessed » | 411-412 |
+| Appendix A | *Concurrency II*, by Brett L. Schuchert | 317-348 |
+| Appendix B | `org.jfree.date.SerialDate`, listings B-1 to B-16 | 349-408 |
+| Appendix C | *Cross References of Heuristics* | 409-410 |
+| Epilogue | the "Test Obsessed" wristband | 411-412 |
 
-Les pages 348, 408 et 412 sont blanches, avec la mention habituelle d'une page laissée vide. L'annexe A ne comporte que trois figures (A-1, A-2, A-3), dont la source textuelle ne restitue que les légendes ; l'annexe B ne comporte aucun commentaire éditorial, seulement des listings ; l'annexe C tient en deux pages de tableaux.
+Pages 348, 408 and 412 are blank, with the usual mention of a page left empty. Appendix A contains only three figures (A-1, A-2, A-3), of which the textual source restores only the captions; appendix B contains no editorial commentary, only listings; appendix C fits in two pages of tables.
 
-## Annexe A — Concurrency II (p. 317-348)
+## Appendix A — Concurrency II (p. 317-348)
 
-L'annexe est signée Brett L. Schuchert et se présente comme un complément au chapitre 13 : « This appendix supports and amplifies the Concurrency chapter on page 177. » (p. 317). Elle est écrite comme une série de sujets indépendants (p. 317), avec des redites assumées entre sections pour permettre une lecture dans n'importe quel ordre. Cette autonomie a un coût : les mêmes exemples de verrouillage reviennent plusieurs fois, et le fil argumentatif global doit être reconstitué par le lecteur.
+The appendix is signed Brett L. Schuchert and presents itself as a complement to chapter 13: "This appendix supports and amplifies the Concurrency chapter on page 177." (p. 317). It is written as a series of independent topics (p. 317), with accepted repetitions between sections to allow reading in any order. This autonomy has a cost: the same locking examples return several times, and the overall argumentative thread must be reconstructed by the reader.
 
-### A.1 Client/serveur : mesurer avant de paralléliser (p. 317-321)
+### A.1 Client/server: measure before parallelizing (p. 317-321)
 
-**The Server.** Le serveur initial ouvre un `ServerSocket(8009)`, boucle sur `accept()`, puis appelle `process(socket)` de façon séquentielle. Le client se connecte, envoie un message, lit la réponse, ferme. La performance est validée par un test JUnit `@Test(timeout = 10000)` qui lance un lot de threads clients et attend leur fin ; le montage est renvoyé au `ClientTest.java` (p. 344). Le test mesure donc un **débit** — une série de requêtes doit tenir en dix secondes — et non la latence d'une requête isolée.
+**The Server.** The initial server opens a `ServerSocket(8009)`, loops on `accept()`, then calls `process(socket)` sequentially. The client connects, sends a message, reads the response, closes. Performance is validated by a JUnit test `@Test(timeout = 10000)` that launches a batch of client threads and waits for their end; the setup is referred to `ClientTest.java` (p. 344). The test therefore measures a **throughput** — a series of requests must fit in ten seconds — and not the latency of an isolated request.
 
-Le diagnostic préalable est la distinction entre deux goulots :
+The preliminary diagnosis is the distinction between two bottlenecks:
 
-| Origine | Exemples | Effet des threads | Page |
+| Origin | Examples | Effect of threads | Page |
 |---|---|---|---|
-| I/O bound | socket, base de données, swapping | un thread attend pendant qu'un autre calcule : gain réel | 318 |
-| Processor bound | calcul numérique, regex, GC | les cycles CPU sont finis : pas de gain, voire dégradation | 318 |
+| I/O bound | socket, database, swapping | one thread waits while another computes: real gain | 318 |
+| Processor bound | numerical computation, regex, GC | CPU cycles are finite: no gain, even degradation | 318 |
 
-D'où la formule à retenir : « adding threads to a processor-bound problem will not make it go faster » (p. 318). Le texte ne donne aucune méthode de mesure pour trancher entre les deux : il faut profiler ou estimer, et l'annexe ne fournit ni seuil ni outil.
+Hence the formula to remember: "adding threads to a processor-bound problem will not make it go faster" (p. 318). The text gives no measurement method to decide between the two: one must profile or estimate, and the appendix provides neither threshold nor tool.
 
-**Adding Threading.** La version threadée consiste à envelopper le traitement dans un `Runnable` et à démarrer un `new Thread` par connexion. Le test passe alors en un peu plus d'une seconde (p. 319).
+**Adding Threading.** The threaded version consists in wrapping the processing in a `Runnable` and starting a `new Thread` per connection. The test then passes in a little over a second (p. 319).
 
-**Server Observations.** Le remède crée des problèmes : nombre de threads non borné (risque d'atteindre la limite JVM), et `process` cumule quatre responsabilités — gestion des connexions, traitement du client, politique de threading, politique d'arrêt — avec des niveaux d'abstraction mêlés. Le diagnostic est un verdict SRP : la fonction a plusieurs raisons de changer.
+**Server Observations.** The remedy creates problems: unbounded number of threads (risk of reaching the JVM limit), and `process` accumulates four responsibilities — connection management, client processing, threading policy, shutdown policy — with mixed levels of abstraction. The diagnosis is an SRP verdict: the function has several reasons to change.
 
-La restructuration isole chaque responsabilité : `connectionManager.awaitClient()`, `ClientRequestProcessor`, `clientScheduler.schedule(...)`. L'interface `ClientScheduler` ne contient qu'une méthode ; `ThreadPerRequestScheduler` en est l'implémentation immédiate ; `ExecutorClientScheduler` (Listing A-1, p. 321) la remplace par un pool fixe. Le principe énoncé vaut comme règle de revue : « any code that manages threads should do nothing other than thread management » (p. 320).
+The restructuring isolates each responsibility: `connectionManager.awaitClient()`, `ClientRequestProcessor`, `clientScheduler.schedule(...)`. The `ClientScheduler` interface contains only one method; `ThreadPerRequestScheduler` is its immediate implementation; `ExecutorClientScheduler` (Listing A-1, p. 321) replaces it with a fixed pool. The principle stated holds as a review rule: "any code that manages threads should do nothing other than thread management" (p. 320).
 
-| Modèle | Problème | Remède | Page |
+| Model | Problem | Remedy | Page |
 |---|---|---|---|
-| Serveur séquentiel | une requête bloque les suivantes | thread par requête | 317-319 |
-| Thread par requête | threads non bornés ; quatre responsabilités dans `process` | extraire `ClientScheduler` ; pool via Executor | 319-321 |
-| `ThreadPerRequestScheduler` | politique codée en dur, difficile à substituer | interface + implémentation interchangeable | 320-321 |
+| Sequential server | one request blocks the following ones | thread per request | 317-319 |
+| Thread per request | unbounded threads; four responsibilities in `process` | extract `ClientScheduler`; pool via Executor | 319-321 |
+| `ThreadPerRequestScheduler` | hard-coded policy, hard to substitute | interface + interchangeable implementation | 320-321 |
 
-La conclusion de la section (p. 321) ne revendique que deux acquis : un meilleur débit, validé par le test, et un code de concurrence concentré en peu de classes, au nom du SRP.
+The conclusion of the section (p. 321) claims only two gains: better throughput, validated by the test, and concurrency code concentrated in few classes, in the name of SRP.
 
-### A.2 Deux threads, combien de chemins ? (p. 321-326)
+### A.2 Two threads, how many paths? (p. 321-326)
 
-`IdGenerator.incrementValue()` tient en `return ++lastIdUsed;`. Avec un seul thread, un seul chemin et un seul résultat. Avec deux threads qui appellent une fois chacun, en partant de 93, trois issues sont possibles :
+`IdGenerator.incrementValue()` comes down to `return ++lastIdUsed;`. With a single thread, one path and one result. With two threads that each call once, starting from 93, three outcomes are possible:
 
-| Thread 1 reçoit | Thread 2 reçoit | `lastIdUsed` final |
+| Thread 1 receives | Thread 2 receives | Final `lastIdUsed` |
 |---|---|---|
 | 94 | 95 | 95 |
 | 95 | 94 | 95 |
 | 94 | 94 | 94 |
 
-La troisième issue est la perte d'un incrément. Pour l'expliquer, l'annexe passe par le byte-code : la ligne Java devient huit instructions, et deux threads peuvent les entrelacer comme un donneur mélange deux jeux de cartes.
+The third outcome is the loss of an increment. To explain it, the appendix goes through bytecode: the Java line becomes eight instructions, and two threads can interleave them as a dealer shuffles two decks of cards.
 
-**Number of Paths.** Le nombre de chemins pour `N` instructions et `T` threads est :
+**Number of Paths.** The number of paths for `N` instructions and `T` threads is:
 
 ```
 (N × T)! / (N!)^T
 ```
 
-La formule est typographiée de façon corrompue dans la source (p. 322), mais la dérivation du sidebar *Calculating the Possible Orderings* (p. 322-323) est cohérente : `(N*T)!` permutations totales, divisées par les `N!` permutations internes de chacun des `T` threads. Le sidebar est un courriel de « Uncle Bob » à Brett, et non du corps de texte.
+The formula is corrupted in the source (p. 322), but the derivation in the sidebar *Calculating the Possible Orderings* (p. 322-323) is coherent: `(N*T)!` total permutations, divided by the `N!` internal permutations of each of the `T` threads. The sidebar is an email from "Uncle Bob" to Brett, not part of the body text.
 
-| Cas | N (instructions) | T (threads) | Chemins |
+| Case | N (instructions) | T (threads) | Paths |
 |---|---|---|---|
-| Deux threads, deux étapes | 2 | 2 | 6 |
-| Deux étapes, trois threads | 2 | 3 | 90 |
-| Trois étapes, trois threads | 3 | 3 | 1 680 |
-| `incrementValue`, byte-code | 8 | 2 | 12 870 |
-| Idem avec `long` | 8, accès 64 bits doublés | 2 | 2 704 156 (imprimé) |
-| Trois instructions, dix threads | 3 | 10 | 4,38679733629e+24 |
+| Two threads, two steps | 2 | 2 | 6 |
+| Two steps, three threads | 2 | 3 | 90 |
+| Three steps, three threads | 3 | 3 | 1,680 |
+| `incrementValue`, bytecode | 8 | 2 | 12,870 |
+| Same with `long` | 8, 64-bit accesses doubled | 2 | 2,704,156 (printed) |
+| Three instructions, ten threads | 3 | 10 | 4.38679733629e+24 |
 
-Le chiffre de 2 704 156 correspond, dans la formule, à 12 instructions par thread : `C(24,12) = 2 704 156`. L'annexe ne détaille pas comment les huit instructions initiales deviennent douze avec les accès 64 bits ; elle donne le résultat sans le calcul. C'est une raison de plus pour lire ces nombres comme des ordres de grandeur, pas comme un attendu de test de non-régression.
+The figure of 2,704,156 corresponds, in the formula, to 12 instructions per thread: `C(24,12) = 2 704 156`. The appendix does not detail how the initial eight instructions become twelve with 64-bit accesses; it gives the result without the calculation. This is one more reason to read these numbers as orders of magnitude, not as a regression test expectation.
 
-**Digging Deeper.** Le passage à `long` est décisif : l'affectation d'une valeur 32 bits est atomique selon le Java Memory Model, mais une valeur 64 bits exige deux affectations 32 bits, entre lesquelles un autre thread peut s'insérer (p. 324). Le texte sépare trois notions utiles : la **frame** (adresse de retour, paramètres, variables locales), la **variable locale** (dont `this` pour toute méthode d'instance) et l'**operand stack** (pile LIFO des paramètres d'instruction).
+**Digging Deeper.** Moving to `long` is decisive: assigning a 32-bit value is atomic according to the Java Memory Model, but a 64-bit value requires two 32-bit assignments, between which another thread can interpose (p. 324). The text separates three useful notions: the **frame** (return address, parameters, local variables), the **local variable** (including `this` for any instance method) and the **operand stack** (LIFO stack of instruction parameters).
 
-La leçon de ce calcul est moins le chiffre que sa croissance. Deux threads sur trois instructions donnent 90 chemins ; dix threads sur les mêmes trois instructions donnent 4,38 × 10²⁴. L'explosion combinatoire rend le test exhaustif impossible et déplace l'effort vers trois disciplines : réduire l'état partagé, rendre atomiques les opérations qui le modifient, et ordonner explicitement les accès. C'est le programme des sections suivantes.
+The lesson of this calculation is less the figure than its growth. Two threads on three instructions give 90 paths; ten threads on the same three instructions give 4.38 × 10²⁴. The combinatorial explosion makes exhaustive testing impossible and shifts effort toward three disciplines: reduce shared state, make operations that modify it atomic, and order accesses explicitly. It is the program of the following sections.
 
-`resetId()` se compile en `ALOAD 0`, `ICONST_0`, `PUTFIELD` : trois instructions interruptibles, mais dont les opérandes sont locales à la frame, donc sans interférence ; dix threads produisent malgré tout un seul résultat. `getNextId()` se compile en `ALOAD 0`, `DUP`, `GETFIELD`, `ICONST_1`, `IADD`, `DUP_X1`, `PUTFIELD`, `IRETURN` : la valeur lue peut vieillir entre `GETFIELD` et `PUTFIELD`.
+`resetId()` compiles to `ALOAD 0`, `ICONST_0`, `PUTFIELD`: three interruptible instructions, but whose operands are local to the frame, hence without interference; ten threads still produce a single result. `getNextId()` compiles to `ALOAD 0`, `DUP`, `GETFIELD`, `ICONST_1`, `IADD`, `DUP_X1`, `PUTFIELD`, `IRETURN`: the value read can age between `GETFIELD` and `PUTFIELD`.
 
-Le scénario de perte est précis : le thread 1 lit 42 puis est préempté ; le thread 2 exécute tout et écrit 43 ; le thread 1 reprend avec 42 sur sa pile, ajoute 1 et écrit 43. Les deux appels rendent 43 et un incrément disparaît. `synchronized` corrige le problème ; le texte annonce alors deux chemins pour deux threads et le factoriel du nombre de threads dans le cas général (p. 323), la notation `N` étant réutilisée de façon relâchée pour désigner les threads.
+The loss scenario is precise: thread 1 reads 42 then is preempted; thread 2 executes everything and writes 43; thread 1 resumes with 42 on its stack, adds 1 and writes 43. Both calls return 43 and one increment disappears. `synchronized` fixes the problem; the text then announces two paths for two threads and the factorial of the number of threads in the general case (p. 323), the notation `N` being reused loosely to designate threads.
 
-**Conclusion.** La conclusion relativise l'expertise byte-code : une compréhension intime n'est pas nécessaire (p. 326) ; l'essentiel est de savoir repérer les lectures-écritures partagées et de savoir les garder.
+**Conclusion.** The conclusion relativizes bytecode expertise: an intimate understanding is not necessary (p. 326); the essential point is to know how to spot shared reads-writes and how to guard them.
 
-Deux réserves de fidélité. D'abord, le tableau de byte-code de la p. 325 est imprimé en vrac : les mnémoriques `ICONST_1 IADD DUP_X1 PUTFIELD value IRETURN` sont regroupés dans une seule cellule, alors que la séquence réelle est celle ci-dessus. Ensuite, le listing `Example` (p. 323-324) déclare `int lastId` mais ses méthodes utilisent `value` ; c'est une incohérence de l'exemplier, pas un point de langage.
+Two fidelity caveats. First, the bytecode table of p. 325 is printed jumbled: the mnemonics `ICONST_1 IADD DUP_X1 PUTFIELD value IRETURN` are grouped in a single cell, whereas the actual sequence is the one above. Second, the `Example` listing (p. 323-324) declares `int lastId` but its methods use `value`; it is an inconsistency in the example, not a language point.
 
-### A.3 Connaître sa bibliothèque (p. 326-329)
+### A.3 Know your library (p. 326-329)
 
-**Executor Framework.** Le framework `java.util.concurrent`, introduit avec Java 5, gère un pool de threads, le redimensionne et recrée les threads si nécessaire. Il accepte des `Runnable` et des `Callable` ; un `Callable` peut retourner un résultat. L'exemple `processRequest` soumet un appel externe, effectue un calcul local, puis appelle `result.get()`, qui bloque jusqu'à la fin du future. Le conseil est net : si l'on crée des threads sans pool, utiliser l'Executor rend le code plus propre, plus lisible et plus court (p. 326). Aucune formule de dimensionnement du pool n'est donnée.
+**Executor Framework.** The `java.util.concurrent` framework, introduced with Java 5, manages a thread pool, resizes it and recreates threads if necessary. It accepts `Runnable`s and `Callable`s; a `Callable` can return a result. The `processRequest` example submits an external call, performs a local calculation, then calls `result.get()`, which blocks until the future completes. The advice is clear: if threads are created without a pool, using the Executor makes the code cleaner, more readable and shorter (p. 326). No pool sizing formula is given.
 
-**Nonblocking Solutions.** Le verrou `synchronized` est pessimiste : il acquiert toujours le lock, même sans contention. Les classes `AtomicBoolean`, `AtomicInteger`, `AtomicReference` reposent sur une opération **Compare and Swap** (CAS), atomique, analogue à un verrouillage optimiste de base de données : on vérifie que la valeur n'a pas changé, sinon on réessaie. Le pseudo-code de `simulateNonBlockingSet` (p. 328) montre la boucle `do / while` ; le CAS lui-même est présenté comme `synchronized`. Le gain est présenté comme quasi systématique, sans benchmark : la performance dépasse presque toujours la version synchronisée (p. 327), avec des cas seulement légèrement meilleurs et des cas plus lents pratiquement inexistants.
+**Nonblocking Solutions.** The `synchronized` lock is pessimistic: it always acquires the lock, even without contention. The classes `AtomicBoolean`, `AtomicInteger`, `AtomicReference` rely on an atomic **Compare and Swap** (CAS) operation, analogous to optimistic database locking: one checks that the value has not changed, otherwise one retries. The pseudo-code of `simulateNonBlockingSet` (p. 328) shows the `do / while` loop; the CAS itself is presented as `synchronized`. The gain is presented as almost systematic, without a benchmark: performance almost always exceeds the synchronized version (p. 327), with only slightly better cases and practically nonexistent slower cases.
 
-**Nonthread-Safe Classes.** La liste est courte et hétérogène :
+**Nonthread-Safe Classes.** The list is short and heterogeneous:
 
-| Classe / famille | Nature du danger | Remède |
+| Class / family | Nature of the danger | Remedy |
 |---|---|---|
-| `SimpleDateFormat` | état interne mutable pendant le formatage | instance par thread ou synchronisation |
-| Connexions à la base | session et transactions partagées | pool, une connexion par unité de travail |
-| Conteneurs `java.util` | méthodes atomiques, séquences non atomiques | `ConcurrentHashMap`, copie, verrou |
-| Servlets | instance partagée entre requêtes | pas d'état d'instance mutable |
+| `SimpleDateFormat` | mutable internal state during formatting | instance per thread or synchronization |
+| Database connections | shared session and transactions | pool, one connection per unit of work |
+| `java.util` containers | atomic methods, non-atomic sequences | `ConcurrentHashMap`, copy, lock |
+| Servlets | instance shared between requests | no mutable instance state |
 
-Le cas des conteneurs est le plus instructif : `containsKey` puis `put` sont chacun thread-safe, mais la paire ne l'est pas ; un thread peut insérer entre les deux. Le texte propose trois remèdes : verrou client, *adapter* avec verrou serveur, ou collections concurrentes avec `putIfAbsent`. Attention : le listing `WrappedHashtable` (p. 329) imprime `if (map.containsKey(key)) map.put(...)`, condition inversée par rapport à l'intention ; le code correct utilise `!containsKey`. Le même passage contient la coquille `conainsKey`. Ce sont des défauts d'impression, pas des choix pédagogiques.
+The container case is the most instructive: `containsKey` then `put` are each thread-safe, but the pair is not; a thread can insert between the two. The text proposes three remedies: client lock, *adapter* with server lock, or concurrent collections with `putIfAbsent`. Careful: the `WrappedHashtable` listing (p. 329) prints `if (map.containsKey(key)) map.put(...)`, a condition inverted relative to the intention; the correct code uses `!containsKey`. The same passage contains the typo `conainsKey`. These are printing defects, not pedagogical choices.
 
-### A.4 Dépendances entre méthodes et verrouillage (p. 329-333)
+### A.4 Dependencies between methods and locking (p. 329-333)
 
-`IntegerIterator` synchronise `hasNext()`, `next()` et `getNextValue()`. Un client fait `while (iterator.hasNext()) { int v = iterator.next(); ... }`. Avec deux threads, le bug n'apparaît qu'à la dernière itération : T1 voit `hasNext() == true`, est préempté ; T2 consomme le dernier élément, ce qui rend `hasNext()` faux ; T1 reprend et appelle `next()`, qui lève `IteratorPastEndException`. Chaque méthode est correcte ; c'est la **composition** qui ne l'est pas. Le défaut est d'autant plus vicieux qu'il est rare et qu'il se manifeste bien après la mise en production (p. 330).
+`IntegerIterator` synchronizes `hasNext()`, `next()` and `getNextValue()`. A client does `while (iterator.hasNext()) { int v = iterator.next(); ... }`. With two threads, the bug appears only at the last iteration: T1 sees `hasNext() == true`, is preempted; T2 consumes the last element, which makes `hasNext()` false; T1 resumes and calls `next()`, which throws `IteratorPastEndException`. Each method is correct; it is the **composition** that is not. The defect is all the more vicious because it is rare and appears well after production deployment (p. 330).
 
-| Option | Principe | Coût | Page |
+| Option | Principle | Cost | Page |
 |---|---|---|---|
-| Tolerate the failure | attraper l'exception et nettoyer | jugé un peu négligé, comparé à un reboot nocturne | 330 |
-| Client-based locking | chaque client entoure `hasNext`/`next` d'un `synchronized` | duplication, DRY violé, un oubli suffit | 330-332 |
-| Server-based locking | le serveur expose une opération atomique `getNextOrNull()` | change l'API et le client | 332-333 |
+| Tolerate the failure | catch the exception and clean up | judged a bit negligent, compared to a nightly reboot | 330 |
+| Client-based locking | each client surrounds `hasNext`/`next` with a `synchronized` | duplication, DRY violated, one omission is enough | 330-332 |
+| Server-based locking | the server exposes an atomic operation `getNextOrNull()` | changes the API and the client | 332-333 |
 
-**Tolerate the Failure.** L'option consistant à attraper l'exception est écartée comme un pansement : elle ne corrige pas la course, elle en masque l'effet.
+**Tolerate the Failure.** The option of catching the exception is set aside as a bandage: it does not fix the race, it masks its effect.
 
-**Client-Based Locking.** Le verrouillage client est illustré par `synchronized (iterator) { if (!iterator.hasNext()) break; nextValue = iterator.next(); }`. Le récit de la p. 331-332 est un argument d'expérience : système de comptabilité multi-terminaux pour la Local 705, lignes téléphoniques dédiées et modems 600 bps half-duplex, un terminal qui se bloque environ une fois par jour, un compteur de ring buffer désynchronisé de son pointeur, des redémarrages difficiles à coordonner puis un *trap* sur les boutons frontaux, enfin des semaines de lecture d'assembleur pour trouver l'unique usage non protégé. La conclusion est une sentence : « Client-based locking really blows. » (p. 332). C'est une anecdote datée (hiver 1971 à Chicago), pas une mesure.
+**Client-Based Locking.** Client locking is illustrated by `synchronized (iterator) { if (!iterator.hasNext()) break; nextValue = iterator.next(); }`. The account of p. 331-332 is an argument from experience: a multi-terminal accounting system for Local 705, dedicated telephone lines and 600 bps half-duplex modems, a terminal that hangs about once a day, a ring buffer counter out of sync with its pointer, restarts hard to coordinate then a *trap* on the front buttons, finally weeks of reading assembly to find the single unprotected use. The conclusion is a sentence: "Client-based locking really blows." (p. 332). It is a dated anecdote (winter 1971 in Chicago), not a measurement.
 
-**Server-Based Locking.** Le verrouillage serveur remplace l'interface par `getNextOrNull()` et déplace la logique de fin dans le serveur ; le client teste `null`. Cinq raisons sont alignées (p. 332-333) : moins de code répété, meilleure performance (on peut substituer une version non thread-safe en déploiement mono-thread), moins d'erreurs possibles, politique unique, portée réduite des variables partagées. Si l'on ne possède pas le serveur, un **ADAPTER** (`ThreadSafeIntegerIterator`) ajoute le verrou ; les collections de `java.util.concurrent` avec `putIfAbsent` sont présentées comme meilleures encore.
+**Server-Based Locking.** Server locking replaces the interface with `getNextOrNull()` and moves the end logic into the server; the client tests for `null`. Five reasons are lined up (p. 332-333): less repeated code, better performance (a non-thread-safe version can be substituted in single-thread deployment), fewer possible errors, a single policy, reduced scope of shared variables. If one does not own the server, an **ADAPTER** (`ThreadSafeIntegerIterator`) adds the lock; the `java.util.concurrent` collections with `putIfAbsent` are presented as even better.
 
-### A.5 Augmenter le débit (p. 333-335)
+### A.5 Increasing throughput (p. 333-335)
 
-Le cas d'école est un lecteur de pages web : `PageReader.getPageFor(url)` fait un `GetMethod`, lit la réponse, libère la connexion ; `PageIterator` distribue les URL et ne synchronise qu'une petite section critique. La règle est explicite : « It is always better to synchronize as little as possible as opposed to synchronizing as much as possible. » (p. 334). Le verrou protège l'avancement de l'itérateur, pas le parsing, qui est local à chaque thread.
+The textbook case is a web page reader: `PageReader.getPageFor(url)` does a `GetMethod`, reads the response, releases the connection; `PageIterator` distributes URLs and synchronizes only a small critical section. The rule is explicit: "It is always better to synchronize as little as possible as opposed to synchronizing as much as possible." (p. 334). The lock protects the iterator's advancement, not parsing, which is local to each thread.
 
-**Single-Thread Calculation.** Les hypothèses de calcul sont posées : 1 seconde d'I/O par page, 0,5 seconde de parsing, I/O à 0 % du CPU, parsing à 100 %.
+**Single-Thread Calculation.** The calculation assumptions are stated: 1 second of I/O per page, 0.5 second of parsing, I/O at 0% CPU, parsing at 100%.
 
-| Configuration | Coût par page | Débit | 13 pages |
+| Configuration | Cost per page | Throughput | 13 pages |
 |---|---|---|---|
-| Un seul thread | 1,5 s (1 s + 0,5 s) | 0,67 page/s | 19,5 s |
+| Single thread | 1.5 s (1 s + 0.5 s) | 0.67 page/s | 19.5 s |
 
-**Multithread Calculation.** Avec trois threads, l'I/O d'une page (1 s) recouvre deux parsings (2 × 0,5 s), soit deux pages par seconde.
+**Multithread Calculation.** With three threads, the I/O of one page (1 s) overlaps two parsings (2 × 0.5 s), that is two pages per second.
 
-| Configuration | Coût par page | Débit | 13 pages |
+| Configuration | Cost per page | Throughput | 13 pages |
 |---|---|---|---|
-| Trois threads | 1 s d'I/O recouvre 2 × 0,5 s de parsing | 2 pages/s | 6,5 s (calculé) |
+| Three threads | 1 s of I/O overlaps 2 × 0.5 s of parsing | 2 pages/s | 6.5 s (calculated) |
 | Gain | — | ×3 | — |
 
-Le raisonnement est un recouvrement parfait : pendant qu'un thread attend le réseau, les deux autres parsent. Il suppose que les pages sont indépendantes, que l'ordre n'importe pas et que le CPU n'est pas déjà saturé. L'annexe parle d'un monde idéal (p. 335) et ne donne aucune mesure réelle. Les figures A-1 (« Single thread », p. 334) et A-2 (« Three concurrent threads », p. 335) sont des figures de timing ; dans la source textuelle il ne reste que les légendes, donc la répartition exacte des barres et les temps visuels ne sont pas restituables. Les valeurs ci-dessus viennent uniquement de la prose.
+The reasoning is a perfect overlap: while one thread waits for the network, the other two parse. It assumes pages are independent, order does not matter and the CPU is not already saturated. The appendix speaks of an ideal world (p. 335) and gives no real measurement. Figures A-1 ("Single thread", p. 334) and A-2 ("Three concurrent threads", p. 335) are timing figures; in the textual source only the captions remain, so the exact distribution of bars and visual times cannot be restored. The values above come only from the prose.
 
 ### A.6 Deadlock (p. 335-339)
 
-Le scénario oppose deux pools de taille 10 : connexions à la base pour le travail local, connexions MQ vers le dépôt maître. Le récit du blocage fait prendre la base puis le maître à `create`, et le maître puis la base à `update`. Si dix `create` prennent toutes les bases et dix `update` tous les maîtres, chaque camp attend une ressource détenue par l'autre : le système ne se débloque jamais. Le texte souligne l'aspect non reproductible et le faux remède du debug : les traces changent le timing, le deadlock disparaît, et le code de debug reste en place (note 4, p. 336).
+The scenario opposes two pools of size 10: database connections for local work, MQ connections to the master repository. The blocking account has `create` take the database then the master, and `update` take the master then the database. If ten `create`s take all the databases and ten `update`s all the masters, each camp waits for a resource held by the other: the system never unblocks. The text highlights the non-reproducible aspect and the false remedy of the debugger: traces change the timing, the deadlock disappears, and the debug code stays in place (note 4, p. 336).
 
-L'ordre exact est d'ailleurs flottant dans la source : la puce de présentation de `update` donne l'ordre base puis maître (p. 336), alors que le scénario le décrit prenant le maître avant la base ; la puce de `create` est, elle, muette sur l'ordre. Seule l'opposition des deux ordres compte pour produire le cycle, mais la contradiction typographique mérite d'être signalée : elle montre combien un énoncé de deadlock dépend du détail d'ordonnancement.
+The exact order is moreover floating in the source: the presentation bullet of `update` gives the database-then-master order (p. 336), whereas the scenario describes it taking the master before the database; the `create` bullet is silent on the order. Only the opposition of the two orders matters to produce the cycle, but the typographic contradiction deserves to be pointed out: it shows how much a deadlock statement depends on scheduling detail.
 
-Les quatre conditions nécessaires :
+The four necessary conditions:
 
-| Condition | Définition | Dans le scénario |
+| Condition | Definition | In the scenario |
 |---|---|---|
-| **Mutual exclusion** | la ressource ne peut être utilisée par plusieurs threads et son nombre est limité | une connexion base ou MQ est exclusive |
-| **Lock & wait** | un thread conserve ce qu'il tient jusqu'à avoir tout obtenu et terminé | `create` garde la base en attendant le maître |
-| **No preemption** | aucun thread ne peut reprendre une ressource à un autre | seul le détenteur peut libérer |
-| **Circular wait** | cycle d'attente entre threads et ressources | `create` attend le maître détenu par `update`, qui attend la base détenue par `create` |
+| **Mutual exclusion** | the resource cannot be used by several threads and its number is limited | a database or MQ connection is exclusive |
+| **Lock & wait** | a thread keeps what it holds until it has obtained everything and finished | `create` keeps the database while waiting for the master |
+| **No preemption** | no thread can take a resource back from another | only the holder can release |
+| **Circular wait** | cycle of waiting between threads and resources | `create` waits for the master held by `update`, which waits for the database held by `create` |
 
-Le théorème pratique est énoncé sans démonstration formelle : « Break any one of these conditions and deadlock is not possible. » (p. 337). Quatre familles de remèdes en découlent :
+The practical theorem is stated without formal proof: "Break any one of these conditions and deadlock is not possible." (p. 337). Four families of remedies follow:
 
-| Condition brisée | Stratégie | Risque / limite | Page |
+| Condition broken | Strategy | Risk / limitation | Page |
 |---|---|---|---|
-| Mutual exclusion | ressources partageables (`AtomicInteger`), pool ≥ nombre de threads, vérifier que tout est libre avant de saisir | peu applicable : ressources rares, identité de la seconde souvent dépendante de la première | 337 |
-| Lock & wait | essayer, tout relâcher et recommencer si une ressource est occupée | **starvation** (combinaison rare), **livelock** (les threads se synchronisent dans un cycle de prise/release), débit faible ou CPU gaspillé | 338 |
-| No preemption | demander au détenteur de libérer ; s'il attend aussi, il relâche tout et recommence | gestion des requêtes complexe ; le thread peut attendre, ce qui réduit les redémarrages | 338-339 |
-| Circular wait | ordre global d'acquisition identique pour tous | l'ordre d'acquisition ne suit pas l'ordre d'usage ; ressources tenues plus longtemps ; impossible si l'ordre dépend du résultat d'une opération | 338-339 |
+| Mutual exclusion | shareable resources (`AtomicInteger`), pool ≥ number of threads, check that everything is free before taking | little applicable: rare resources, identity of the second often dependent on the first | 337 |
+| Lock & wait | try, release everything and start again if a resource is busy | **starvation** (rare combination), **livelock** (threads synchronize in a take/release cycle), low throughput or wasted CPU | 338 |
+| No preemption | ask the holder to release; if it is also waiting, it releases everything and starts again | complex request management; the thread may wait, which reduces restarts | 338-339 |
+| Circular wait | global acquisition order identical for all | acquisition order does not follow usage order; resources held longer; impossible if the order depends on the result of an operation | 338-339 |
 
-L'ordre global est présenté comme l'approche la plus répandue (p. 338) et la plus simple à mettre en œuvre : une convention suffit souvent. Mais l'annexe prévient que tout remède a un prix : starvation d'un côté, CPU gaspillé de l'autre, et conclut qu'il n'y a pas de repas gratuit (p. 339). La recommandation organisationnelle finale est d'isoler la partie thread pour pouvoir expérimenter et régler.
+The global order is presented as the most widespread approach (p. 338) and the simplest to implement: a convention often suffices. But the appendix warns that every remedy has a price: starvation on one side, wasted CPU on the other, and concludes that there is no free lunch (p. 339). The final organizational recommendation is to isolate the threaded part to be able to experiment and tune.
 
-### A.7 Tester du code multithread (p. 339-342)
+### A.7 Testing multithreaded code (p. 339-342)
 
-Le cobaye est `ClassWithThreadingProblem.takeNextId()`, qui fait `return nextId++`. Le test (Listing A-2, p. 339-341) mémorise la valeur de départ, lance deux threads qui appellent la méthode, attend `join()`, puis vérifie que la valeur finale a augmenté de deux. S'il observe un écart, il `return` : le test **passe** parce qu'il a prouvé le bug. S'il boucle 50 000 fois sans jamais voir l'écart, il appelle `fail(...)`. La sémantique est donc inversée par rapport à un test ordinaire : un échec signifie « je n'ai pas réussi à démontrer le défaut », pas « le code est correct ».
+The guinea pig is `ClassWithThreadingProblem.takeNextId()`, which does `return nextId++`. The test (Listing A-2, p. 339-341) records the starting value, launches two threads that call the method, waits for `join()`, then checks that the final value has increased by two. If it observes a gap, it `return`s: the test **passes** because it has proved the bug. If it loops 50,000 times without ever seeing the gap, it calls `fail(...)`. The semantics are therefore inverted relative to an ordinary test: a failure means "I did not manage to demonstrate the defect", not "the code is correct".
 
-Le résultat empirique est le cœur de la section : 50 000 itérations ne suffisent presque jamais ; il faut plus d'un million pour espérer une occurrence, et sur dix exécutions à un million de tours le problème n'est apparu qu'une fois (p. 341). Pour une fiabilité raisonnable, il faudrait bien plus de cent millions d'itérations. Le nombre dépend de la machine, de l'OS et de la version de la JVM : un test calibré ici ne l'est pas ailleurs. D'où la formule : « the vast majority of times this test won’t detect it » (p. 341).
+The empirical result is the heart of the section: 50,000 iterations almost never suffice; more than a million are needed to hope for an occurrence, and over ten runs of a million turns the problem appeared only once (p. 341). For reasonable reliability, well over a hundred million iterations would be needed. The number depends on the machine, the OS and the JVM version: a test calibrated here is not elsewhere. Hence the formula: "the vast majority of times this test won’t detect it" (p. 341).
 
-Trois stratégies d'atténuation sont proposées, auxquelles s'ajoute l'instrumentation :
+Three mitigation strategies are proposed, to which instrumentation is added:
 
-| Stratégie | Ce qu'elle fait | Ce qu'elle ne prouve pas |
+| Strategy | What it does | What it does not prove |
 |---|---|---|
-| **Monte Carlo testing** | paramètres variables, exécution en boucle, journalisation des conditions d'échec | l'absence de bug |
-| Multi-plateforme | rejoue le test sur chaque OS/JVM cible | la couverture de tous les environnements |
-| Charge variable | approche les conditions de production | la reproductibilité |
-| **ConTest** | instrumente les classes pour favoriser les entrelacements défavorables | la correction du code |
+| **Monte Carlo testing** | variable parameters, loop execution, logging of failure conditions | the absence of bugs |
+| Multi-platform | replays the test on each target OS/JVM | coverage of all environments |
+| Variable load | approaches production conditions | reproducibility |
+| **ConTest** | instruments classes to favor unfavorable interleavings | correctness of the code |
 
-Aucune ne prouve l'absence de bug ; elles augmentent seulement la probabilité de rencontre. Le texte le dit sans détour : « Such problems are the terror of complex systems. » (p. 342).
+None proves the absence of bugs; they only increase the probability of encounter. The text says it plainly: "Such problems are the terror of complex systems." (p. 342).
 
-**Tool Support for Testing Thread-Based Code.** ConTest (IBM) instrumente les classes pour rendre les entrelacements défavorables plus probables. Le mode d'emploi tient en trois étapes : écrire des tests simulant plusieurs utilisateurs sous charge, instrumenter tests et code de production, exécuter. Le gain rapporté est spectaculaire : d'environ un échec pour dix millions d'itérations à environ un échec pour trente. Les valeurs de boucle des runs instrumentés sont imprimées telles quelles : `13, 23, 0, 54, 16, 14, 6, 69, 107, 49, 2` (p. 342) ; le `0` suggère un échec immédiat. L'annexe précise n'avoir aucun lien avec IBM : l'outil lui a été signalé par un collègue.
+**Tool Support for Testing Thread-Based Code.** ConTest (IBM) instruments classes to make unfavorable interleavings more likely. The procedure has three steps: write tests simulating several users under load, instrument tests and production code, run. The reported gain is spectacular: from about one failure per ten million iterations to about one failure per thirty. The loop values of the instrumented runs are printed as is: `13, 23, 0, 54, 16, 14, 6, 69, 107, 49, 2` (p. 342); the `0` suggests an immediate failure. The appendix specifies that it has no link with IBM: the tool was pointed out to him by a colleague.
 
-### A.8 Conclusion et code complet (p. 342-347)
+### A.8 Conclusion and complete code (p. 342-347)
 
-La conclusion revendique quatre apports : les disciplines de synchronisation et de verrouillage contre la mise à jour concurrente, le recouvrement I/O/CPU pour le débit, les disciplines anti-deadlock, et les stratégies d'exposition des défauts par instrumentation. Elle reconnaît la limite : « We barely scratched the surface. » (p. 342), et renvoie à Doug Lea, *Concurrent Programming in Java: Design Principles and Patterns* (note 7).
+The conclusion claims four contributions: synchronization and locking disciplines against concurrent update, I/O/CPU overlap for throughput, anti-deadlock disciplines, and strategies for exposing defects through instrumentation. It acknowledges the limit: "We barely scratched the surface." (p. 342), and refers to Doug Lea, *Concurrent Programming in Java: Design Principles and Patterns* (note 7).
 
-Le tutoriel final (p. 343-347) donne le code complet ; le tableau recense les cinq listings numérotés A-1 à A-5, dont A-1 et A-2 sont antérieurs au tutoriel :
+The final tutorial (p. 343-347) gives the complete code; the table lists the five numbered listings A-1 to A-5, of which A-1 and A-2 predate the tutorial:
 
-| Listing | Fichier | Pages | État dans la source |
+| Listing | File | Pages | State in the source |
 |---|---|---|---|
-| A-1 | `ExecutorClientScheduler.java` | 321 | présent |
-| A-2 | `ClassWithThreadingProblemTest.java` | 339-341 | présent ; numérotation 18 → 20 dans la source ; le test utilise `lastId` alors que la classe déclare `nextId` |
-| A-3 | `Server.java` | 343-344 | présent |
-| A-4 | `ClientTest.java` | 344-346 | **anomalie** : le corps présenté est celui de `Server.java`, dupliqué ; le vrai test client est absent de la source |
-| A-5 | `MessageUtils.java` | 346 | présent |
-| — | serveur threadé (`process` avec `Runnable`) | 346-347 | présent, sans numéro de listing |
+| A-1 | `ExecutorClientScheduler.java` | 321 | present |
+| A-2 | `ClassWithThreadingProblemTest.java` | 339-341 | present; numbering 18 → 20 in the source; the test uses `lastId` whereas the class declares `nextId` |
+| A-3 | `Server.java` | 343-344 | present |
+| A-4 | `ClientTest.java` | 344-346 | **anomaly**: the body presented is that of `Server.java`, duplicated; the real client test is absent from the source |
+| A-5 | `MessageUtils.java` | 346 | present |
+| — | threaded server (`process` with `Runnable`) | 346-347 | present, without listing number |
 
-Le code threadé ne diffère du code séquentiel que par `process` : création d'un `Runnable` anonyme, `new Thread(clientHandler)`, `start()`. Le `Thread.sleep(1000)` du serveur introduit une attente d'une seconde qui rend le recouvrement observable. Le fait que le Listing A-4 soit annoncé comme `ClientTest.java` mais présente `Server.java` est un défaut d'édition à signaler : on ne peut pas reconstituer le test client à partir de l'annexe seule.
+The threaded code differs from the sequential code only in `process`: creation of an anonymous `Runnable`, `new Thread(clientHandler)`, `start()`. The server's `Thread.sleep(1000)` introduces a one-second wait that makes the overlap observable. The fact that Listing A-4 is announced as `ClientTest.java` but presents `Server.java` is an editing defect to point out: one cannot reconstruct the client test from the appendix alone.
 
-### A.9 Synthèse transversale
+### A.9 Cross-cutting synthesis
 
-| Modèle | Problème | Remède | Page |
+| Model | Problem | Remedy | Page |
 |---|---|---|---|
-| Serveur séquentiel | débit plafonné par le traitement d'une requête | thread par requête | 317-319 |
-| Thread par requête | threads non bornés, quatre responsabilités mêlées | SRP, `ClientScheduler`, pool Executor | 319-321 |
-| `++lastIdUsed` | lecture-modification-écriture non atomique | `synchronized`, `AtomicInteger`, CAS | 321-328 |
-| `containsKey` + `put` | action composée non atomique | verrou, adapter, `ConcurrentHashMap` | 328-329 |
-| `hasNext` + `next` | dépendance entre deux méthodes synchronisées | verrouillage client ou serveur | 329-333 |
-| `PageIterator` | tentation de synchroniser aussi le parsing | garder le verrou sur l'avancement de l'itérateur | 333-334 |
-| Pools `create` / `update` | attente circulaire | ordre global d'acquisition | 335-339 |
-| Test à 50 000 itérations | bug trop rare pour être observé | instrumentation ConTest, tests répétés | 339-342 |
+| Sequential server | throughput capped by processing one request | thread per request | 317-319 |
+| Thread per request | unbounded threads, four mixed responsibilities | SRP, `ClientScheduler`, Executor pool | 319-321 |
+| `++lastIdUsed` | non-atomic read-modify-write | `synchronized`, `AtomicInteger`, CAS | 321-328 |
+| `containsKey` + `put` | non-atomic compound action | lock, adapter, `ConcurrentHashMap` | 328-329 |
+| `hasNext` + `next` | dependency between two synchronized methods | client or server locking | 329-333 |
+| `PageIterator` | temptation to synchronize parsing too | keep the lock on iterator advancement | 333-334 |
+| `create` / `update` pools | circular wait | global acquisition order | 335-339 |
+| Test at 50,000 iterations | bug too rare to be observed | ConTest instrumentation, repeated tests | 339-342 |
 
-## Annexe B — `org.jfree.date.SerialDate` (p. 349-408)
+## Appendix B — `org.jfree.date.SerialDate` (p. 349-408)
 
-L'annexe B est un **fac-similé de code** : soixante pages de listings Java, sans une ligne de prose éditoriale. Elle s'ouvre directement par le titre de l'annexe, le nom du paquet et le Listing B-1 (p. 349), et se termine sur la dernière ligne de `SpreadsheetDate.java` (p. 407), suivie d'une page blanche. Elle ne s'explique pas elle-même : son mode d'emploi est dans le chapitre 16, *Refactoring SerialDate*, dont elle fournit le dossier source.
+Appendix B is a **code facsimile**: sixty pages of Java listings, without a line of editorial prose. It opens directly with the appendix title, the package name and Listing B-1 (p. 349), and ends with the last line of `SpreadsheetDate.java` (p. 407), followed by a blank page. It does not explain itself: its instructions for use are in chapter 16, *Refactoring SerialDate*, for which it provides the source file.
 
-### B.1 Nature et structure
+### B.1 Nature and structure
 
-Le corpus est double. Les six premiers listings donnent le matériau d'origine ; les dix derniers donnent les versions **finales**, marquées `(Final)` dans leur titre, issues du refactoring.
+The corpus is twofold. The first six listings give the original material; the last ten give the **final** versions, marked `(Final)` in their title, resulting from the refactoring.
 
-| Listing | Fichier | Pages | Rôle |
+| Listing | File | Pages | Role |
 |---|---|---|---|
-| B-1 | `SerialDate.java` | 349-365 | classe abstraite d'origine, 1 034 lignes |
-| B-2 | `SerialDateTest.java` | 366-371 | tests JUnit 3 d'origine |
-| B-3 | `MonthConstants.java` | 372-373 | interface de constantes de mois |
-| B-4 | `BobsSerialDateTest.java` | 374-381 | tests de caractérisation de Bob, nombreuses assertions commentées |
-| B-5 | `SpreadsheetDate.java` | 382-389 | implémentation d'origine par numéro de série |
-| B-6 | `RelativeDayOfWeekRule.java` | 390-393 | règle de calcul du jour relatif |
-| B-7 | `DayDate.java (Final)` | 394-396 | classe abstraite cible |
-| B-8 | `Month.java (Final)` | 397 | `enum` des mois |
-| B-9 | `Day.java (Final)` | 398 | `enum` des jours |
-| B-10 | `DateInterval.java (Final)` | 399 | `enum` des intervalles (ouvert, fermé, etc.) |
-| B-11 | `WeekInMonth.java (Final)` | 400 | `enum` des semaines du mois |
+| B-1 | `SerialDate.java` | 349-365 | original abstract class, 1,034 lines |
+| B-2 | `SerialDateTest.java` | 366-371 | original JUnit 3 tests |
+| B-3 | `MonthConstants.java` | 372-373 | month constants interface |
+| B-4 | `BobsSerialDateTest.java` | 374-381 | Bob's characterization tests, many commented assertions |
+| B-5 | `SpreadsheetDate.java` | 382-389 | original serial-number implementation |
+| B-6 | `RelativeDayOfWeekRule.java` | 390-393 | relative day calculation rule |
+| B-7 | `DayDate.java (Final)` | 394-396 | target abstract class |
+| B-8 | `Month.java (Final)` | 397 | `enum` of months |
+| B-9 | `Day.java (Final)` | 398 | `enum` of days |
+| B-10 | `DateInterval.java (Final)` | 399 | `enum` of intervals (open, closed, etc.) |
+| B-11 | `WeekInMonth.java (Final)` | 400 | `enum` of weeks in the month |
 | B-12 | `WeekdayRange.java (Final)` | 401 | `enum` `LAST`, `NEAREST`, `NEXT` |
-| B-13 | `DateUtil.java (Final)` | 402 | utilitaires (année bissextile, dernier jour, compte) |
-| B-14 | `DayDateFactory.java (Final)` | 403 | fabrique abstraite |
-| B-15 | `SpreadsheetDateFactory.java (Final)` | 404 | fabrique concrète |
-| B-16 | `SpreadsheetDate.java (Final)` | 405-407 | implémentation cible |
+| B-13 | `DateUtil.java (Final)` | 402 | utilities (leap year, last day, count) |
+| B-14 | `DayDateFactory.java (Final)` | 403 | abstract factory |
+| B-15 | `SpreadsheetDateFactory.java (Final)` | 404 | concrete factory |
+| B-16 | `SpreadsheetDate.java (Final)` | 405-407 | target implementation |
 
-La classe d'origine `SerialDate` implémente `Comparable`, `Serializable` et `MonthConstants`. Elle concentre des dizaines de constantes `public static final int` : jours de la semaine recopiés de `Calendar`, mois, semaines du mois, codes d'inclusion de bornes, codes relatifs (`PRECEDING`, `NEAREST`, `FOLLOWING`), bornes de dates. Suivent un constructeur protégé, des fabriques `createInstance`, des accesseurs abstraits (`toSerial`, `toDate`, `getYYYY`, `getMonth`, `getDayOfMonth`, `getDayOfWeek`), des comparaisons (`compare`, `isOn`, `isBefore`, `isAfter`, `isInRange`), des calculs de dates (`addDays`, `addMonths`, `addYears`, `getPreviousDayOfWeek`, `getFollowingDayOfWeek`, `getNearestDayOfWeek`, `getEndOfCurrentMonth`) et des conversions de chaînes (`stringToWeekdayCode`, `weekdayCodeToString`, `monthCodeToString`, `stringToMonthCode`). Le Javadoc est abondant, parfois plus long que le code qu'il décrit.
+The original class `SerialDate` implements `Comparable`, `Serializable` and `MonthConstants`. It concentrates dozens of `public static final int` constants: days of the week copied from `Calendar`, months, weeks of the month, bound inclusion codes, relative codes (`PRECEDING`, `NEAREST`, `FOLLOWING`), date bounds. Then come a protected constructor, `createInstance` factories, abstract accessors (`toSerial`, `toDate`, `getYYYY`, `getMonth`, `getDayOfMonth`, `getDayOfWeek`), comparisons (`compare`, `isOn`, `isBefore`, `isAfter`, `isInRange`), date calculations (`addDays`, `addMonths`, `addYears`, `getPreviousDayOfWeek`, `getFollowingDayOfWeek`, `getNearestDayOfWeek`, `getEndOfCurrentMonth`) and string conversions (`stringToWeekdayCode`, `weekdayCodeToString`, `monthCodeToString`, `stringToMonthCode`). The Javadoc is abundant, sometimes longer than the code it describes.
 
-### B.2 Pourquoi ce listing est fourni
+### B.2 Why this listing is provided
 
-Le chapitre 16 ne peut pas expliquer un refactoring de plusieurs centaines de lignes sans montrer le patient. L'annexe B fournit ce patient en entier, et permet trois lectures que le chapitre seul ne permet pas :
+Chapter 16 cannot explain a refactoring of several hundred lines without showing the patient. Appendix B provides that patient in full, and allows three readings that the chapter alone does not allow:
 
-1. **Vérifier les transformations.** Les versions `(Final)` montrent l'état d'arrivée : constantes remplacées par des `enum`, primitives remplacées par des types, méthodes déplacées vers `DateUtil`, fabrication déléguée à une fabrique, `SerialDate` devenue `DayDate`. Le lecteur peut comparer B-1/B-5 à B-7/B-16 et reconstituer les étapes.
-2. **Voir les tests de caractérisation.** `BobsSerialDateTest` (B-4) est une suite écrite contre l'API d'origine, avec de très nombreuses assertions commentées (`// assertEquals(...)`) : c'est probablement la trace d'un travail progressif, où les cas ne passent pas encore ou documentent un comportement à préserver. Le listing ne dit pas lesquels échouent, ni pourquoi ; il faut le déduire.
-3. **Juger sur pièces.** Le code d'origine viole de nombreux principes défendus ailleurs dans le livre : constantes dupliquées, `int` nus pour les mois et les jours, classe abstraite surchargée, méthodes longues, Javadoc envahissant, API à base de codes numériques. C'est précisément l'intérêt : l'annexe B est le « avant », pas un modèle de propreté.
+1. **Verify the transformations.** The `(Final)` versions show the arrival state: constants replaced by `enum`s, primitives replaced by types, methods moved to `DateUtil`, construction delegated to a factory, `SerialDate` become `DayDate`. The reader can compare B-1/B-5 to B-7/B-16 and reconstruct the steps.
+2. **See the characterization tests.** `BobsSerialDateTest` (B-4) is a suite written against the original API, with very many commented assertions (`// assertEquals(...)`): it is probably the trace of progressive work, where cases do not yet pass or document a behavior to preserve. The listing does not say which fail, nor why; one must deduce it.
+3. **Judge on the evidence.** The original code violates many principles defended elsewhere in the book: duplicated constants, bare `int`s for months and days, overloaded abstract class, long methods, invasive Javadoc, an API based on numeric codes. That is precisely the interest: appendix B is the "before", not a model of cleanliness.
 
-Le lien avec le chapitre 16 est donc structurel, pas décoratif. Le chapitre raconte les décisions ; l'annexe donne le texte intégral pour que ces décisions soient vérifiables. Elle ne contient ni diff, ni historique de commits, ni explication des étapes : elle ne remplace pas le chapitre, elle l'archive.
+The link with chapter 16 is therefore structural, not decorative. The chapter tells the decisions; the appendix gives the full text so that these decisions can be verified. It contains neither diff, nor commit history, nor explanation of the steps: it does not replace the chapter, it archives it.
 
-Les fichiers `(Final)` permettent de reconstituer la carte des transformations :
+The `(Final)` files make it possible to reconstruct the transformation map:
 
-| Avant (B-1, B-3, B-5) | Après (B-7 à B-16) |
+| Before (B-1, B-3, B-5) | After (B-7 to B-16) |
 |---|---|
-| `SerialDate` abstraite, codes `int` | `DayDate` abstraite, types dédiés |
-| constantes `MONDAY`…`SUNDAY` | `enum Day` |
-| constantes `JANUARY`…`DECEMBER` + `MonthConstants` | `enum Month` |
+| abstract `SerialDate`, `int` codes | abstract `DayDate`, dedicated types |
+| constants `MONDAY`…`SUNDAY` | `enum Day` |
+| constants `JANUARY`…`DECEMBER` + `MonthConstants` | `enum Month` |
 | `FIRST_WEEK_IN_MONTH`…`LAST_WEEK_IN_MONTH` | `enum WeekInMonth` |
 | `INCLUDE_NONE`, `INCLUDE_FIRST`, `INCLUDE_SECOND`, `INCLUDE_BOTH` | `enum DateInterval` |
 | `PRECEDING`, `NEAREST`, `FOLLOWING` | `enum WeekdayRange` |
-| méthodes statiques de calcul de dates | `DateUtil` |
+| static date calculation methods | `DateUtil` |
 | `createInstance(...)` | `DayDateFactory` / `SpreadsheetDateFactory` |
 
-Cette carte est une lecture des titres et des déclarations, pas une revendication d'exhaustivité : certaines méthodes ont pu être déplacées, renommées ou supprimées sans laisser de trace dans les seuls listings.
+This map is a reading of the titles and declarations, not a claim of exhaustiveness: some methods may have been moved, renamed or deleted without leaving a trace in the listings alone.
 
-### B.3 Réserves de fidélité
+### B.3 Fidelity caveats
 
-- Aucun texte d'accompagnement : il n'y a pas de légende expliquant que B-1 à B-6 sont l'original et B-7 à B-16 le résultat. Cette partition se déduit des titres `(Final)` et du chapitre 16.
-- Les listings sont imprimés avec leurs numéros de ligne d'origine ; certains en-têtes de continuation sont collés au code (par exemple `SerialDateTest.java125 */`, p. 368), ce qui rend la lecture mécanique difficile.
-- B-4 contient des blocs entiers d'assertions commentées, sans explication ; on ne peut pas savoir si elles ont été désactivées pour cause d'échec, de changement d'API ou de choix de Bob.
-- Les tests sont en JUnit 3 (`extends TestCase`), pas en JUnit 4 : ils ne se compilent pas tels quels avec les annotations du Listing A-2.
-- Le listing B-1 fait 1 034 lignes ; le résumer ne dispense pas de le consulter pour un audit précis, mais le documenter ligne à ligne n'aurait pas de sens ici.
+- No accompanying text: there is no caption explaining that B-1 to B-6 are the original and B-7 to B-16 the result. This partition is deduced from the `(Final)` titles and from chapter 16.
+- The listings are printed with their original line numbers; some continuation headers are glued to the code (for example `SerialDateTest.java125 */`, p. 368), which makes mechanical reading difficult.
+- B-4 contains whole blocks of commented assertions, without explanation; one cannot know whether they were disabled due to failure, API change or Bob's choice.
+- The tests are in JUnit 3 (`extends TestCase`), not JUnit 4: they do not compile as is with the annotations of Listing A-2.
+- Listing B-1 is 1,034 lines long; summarizing it does not dispense with consulting it for a precise audit, but documenting it line by line would not make sense here.
 
-## Annexe C — Cross References of Heuristics (p. 409-410)
+## Appendix C — Cross References of Heuristics (p. 409-410)
 
-L'annexe C est une **concordance**, pas un chapitre. Elle tient en deux pages et répond à une seule question : pour chaque smell ou heuristic identifié par un code, dans quels chapitres et à quels repères le livre en parle-t-il ? Son sous-titre, *Cross references of Smells and Heuristics* (p. 409), le dit assez. La phrase qui suit, « All other cross references can be deleted. » (p. 409), est une consigne éditoriale restée dans le fichier ; elle n'a pas de valeur pour le lecteur.
+Appendix C is a **concordance**, not a chapter. It fits in two pages and answers a single question: for each smell or heuristic identified by a code, in which chapters and at which landmarks does the book speak of it? Its subtitle, *Cross references of Smells and Heuristics* (p. 409), says enough. The sentence that follows, "All other cross references can be deleted." (p. 409), is an editorial instruction left in the file; it has no value for the reader.
 
-### C.1 Format et couverture
+### C.1 Format and coverage
 
-Chaque entrée commence par un code, puis une liste de références au format `chapitre-page` :
+Each entry starts with a code, then a list of references in the `chapitre-page` format:
 
 ```
 G4 ................................ 9-31, 16-279, 16-286, 16-291, 17-297
 ```
 
-Le premier nombre est le chapitre, le second une page de ce chapitre. La convention se vérifie sur la majorité des entrées : `5-86` renvoie au chapitre 5, p. 86 ; `16-279` au chapitre 16, p. 279 ; `17-297` au chapitre 17, p. 297. Aucune légende ne l'explicite, et quelques couples sont faux ou renvoient à une pagination différente : `1-40` (le chapitre 1 s'arrête p. 16), `9-31` (le chapitre 9 commence p. 121), `17-322`, `17-328` et `17-336` (le chapitre 17 s'arrête p. 316). Il faut donc vérifier chaque renvoi avant de l'utiliser ; le couple indique une piste, pas une adresse garantie.
+The first number is the chapter, the second a page of that chapter. The convention is verified on most entries: `5-86` refers to chapter 5, p. 86; `16-279` to chapter 16, p. 279; `17-297` to chapter 17, p. 297. No caption makes it explicit, and a few pairs are wrong or refer to a different pagination: `1-40` (chapter 1 ends on p. 16), `9-31` (chapter 9 begins on p. 121), `17-322`, `17-328` and `17-336` (chapter 17 ends on p. 316). Each reference must therefore be checked before use; the pair indicates a lead, not a guaranteed address.
 
-Les codes se répartissent en sept familles, qui correspondent aux sections du chapitre 17 :
+The codes are distributed in seven families, which correspond to the sections of chapter 17:
 
-| Préfixe | Famille | Codes | Nombre |
+| Prefix | Family | Codes | Number |
 |---|---|---|---|
 | C | Comments | C1-C5 | 5 |
 | E | Environment | E1-E2 | 2 |
@@ -302,46 +302,46 @@ Les codes se répartissent en sept familles, qui correspondent aux sections du c
 | N | Names | N1-N7 | 7 |
 | T | Tests | T1-T9 | 9 |
 
-Soit 66 entrées. Les renvois pointent massivement vers les chapitres 16 et 17, mais aussi vers les chapitres 1, 2, 5, 6, 9, 14 et 15. Le tableau sert donc à relier un symptôme repéré dans du code à ses occurrences dans le livre, et non à définir le symptôme : la définition est dans le chapitre 17, l'exemple dans le chapitre indiqué.
+That is 66 entries. The references point massively to chapters 16 and 17, but also to chapters 1, 2, 5, 6, 9, 14 and 15. The table therefore serves to link a symptom spotted in code to its occurrences in the book, and not to define the symptom: the definition is in chapter 17, the example in the indicated chapter.
 
-### C.2 Usage et limites
+### C.2 Use and limits
 
-L'usage naturel est descendant : on identifie un problème, on cherche son code (par exemple `G30`), puis on ouvre les pages citées pour retrouver le raisonnement et les exemples. L'usage inverse — partir d'un chapitre pour lister tous les heuristiques qu'il illustre — n'est pas outillé : il faudrait parcourir les 66 entrées. Aucune légende n'explique le format, aucune introduction ne dit ce qu'est un « heuristic » ; il faut avoir lu le chapitre 17.
+The natural use is top-down: one identifies a problem, looks up its code (for example `G30`), then opens the cited pages to find the reasoning and examples. The reverse use — starting from a chapter to list all the heuristics it illustrates — is not tooled: one would have to go through all 66 entries. No caption explains the format, no introduction says what a "heuristic" is; one must have read chapter 17.
 
-Deux anomalies doivent être signalées. D'abord, l'entrée `G23` renvoie à `??-44`, référence non résolue (p. 410). Ensuite, plusieurs pages dépassent la fin de leur chapitre (`1-40`, `9-31`, `17-322`, `17-328`, `17-336`) : ce sont probablement des coquilles d'édition ou des renvois à un manuscrit, pas des localisations de cette impression. Il ne faut donc pas traiter ces numéros comme une vérité vérifiable ; ils indiquent une proximité, pas une adresse.
+Two anomalies should be pointed out. First, the `G23` entry refers to `??-44`, an unresolved reference (p. 410). Second, several pages exceed the end of their chapter (`1-40`, `9-31`, `17-322`, `17-328`, `17-336`): they are probably editing typos or references to a manuscript, not locations in this printing. These numbers must therefore not be treated as a verifiable truth; they indicate a proximity, not an address.
 
-## Épilogue (p. 411-412)
+## Epilogue (p. 411-412)
 
-L'épilogue est un récit d'une page. En 2005, à la conférence Agile de Denver, Elisabeth Hedrickson offre à Martin un bracelet vert du type de ceux popularisés par Lance Armstrong ; celui-ci porte l'inscription « Test Obsessed ». Il l'enfile et le porte fièrement : depuis qu'il a appris le TDD avec Kent Beck en 1999, il est effectivement obsédé par le développement piloté par les tests. Puis il découvre qu'il ne peut plus le retirer — non parce qu'il est physiquement coincé, mais parce qu'il l'est moralement. Le bracelet est une déclaration publique : « The band made an overt statement about my professional ethics. » (p. 411). Il est la preuve visible d'un engagement à écrire le meilleur code possible ; l'enlever serait une trahison. Il le porte encore, le voit dans sa vision périphérique quand il code, et y voit « a constant reminder of the promise I made to myself to write clean code » (p. 411).
+The epilogue is a one-page narrative. In 2005, at the Agile conference in Denver, Elisabeth Hedrickson gives Martin a green wristband of the kind popularized by Lance Armstrong; it bears the inscription "Test Obsessed". He puts it on and wears it proudly: since he learned TDD with Kent Beck in 1999, he has indeed been obsessed with test-driven development. Then he discovers that he can no longer take it off — not because it is physically stuck, but because he is morally stuck. The wristband is a public statement: "The band made an overt statement about my professional ethics." (p. 411). It is the visible proof of a commitment to writing the best possible code; taking it off would be a betrayal. He still wears it, sees it in his peripheral vision when coding, and sees in it "a constant reminder of the promise I made to myself to write clean code" (p. 411).
 
-Ce que l'épilogue ajoute au livre est un changement de registre, pas une idée technique. Après dix-sept chapitres de règles, de cas et de listes, il affirme que la propreté n'est pas une préférence esthétique ni un ensemble de techniques : c'est une **obligation personnelle**, visible et assumée. Le bracelet ne dit pas « Clean Code » mais « Test Obsessed » ; le choix est significatif : c'est le test qui rend le changement possible, et donc la propreté tenable. Martin ne donne aucune méthode pour tenir la promesse, aucun indicateur, aucun audit : il montre un objet et une posture. C'est à la fois la force et la limite de la page — une profession se reconnaît à des engagements, mais l'épilogue ne dit pas comment les transmettre à une équipe.
+What the epilogue adds to the book is a change of register, not a technical idea. After seventeen chapters of rules, cases and lists, it asserts that cleanliness is not an aesthetic preference nor a set of techniques: it is a **personal obligation**, visible and acknowledged. The wristband does not say "Clean Code" but "Test Obsessed"; the choice is significant: it is testing that makes change possible, and hence cleanliness tenable. Martin gives no method for keeping the promise, no indicator, no audit: he shows an object and a posture. It is both the strength and the limit of the page — a profession is recognized by commitments, but the epilogue does not say how to transmit them to a team.
 
-Le contraste avec l'annexe A est net : Schuchert écrit un manuel d'ingénierie, avec des chiffres et des remèdes ; Martin termine par une vignette biographique. Le livre ne choisit pas entre les deux : il fait de la rigueur technique la matière de l'éthique, et de l'éthique la raison de tenir la rigueur.
+The contrast with appendix A is clear: Schuchert writes an engineering manual, with figures and remedies; Martin ends with a biographical vignette. The book does not choose between the two: it makes technical rigor the material of ethics, and ethics the reason to maintain rigor.
 
-## Ce que les annexes ne donnent pas
+## What the appendices do not give
 
-**Annexe A.** Aucune preuve formelle, aucun model checking, aucun traitement systématique du Java Memory Model au-delà de l'atomicité 32/64 bits : `volatile`, `happens-before` et la publication sûre ne sont pas développés. Aucun benchmark : les chiffres de débit et de probabilité de bug sont des ordres de grandeur, dépendants de la machine et de la JVM. Aucune formule de dimensionnement de pool, aucun seuil de contention, aucun critère pour choisir entre `synchronized`, CAS et verrou explicite. Aucun traitement des modèles alternatifs (actors, STM, async/await, file de messages). Aucun outil de détection de deadlock : l'annexe explique les conditions, pas comment les instrumenter. Les figures A-1 à A-3 ne sont pas restituées dans la source textuelle et ne donnent ni les temps exacts ni le cycle des ressources. Le test de concurrence ne prouve jamais l'absence de bug : il ne fait qu'augmenter la probabilité d'en observer un. Enfin, le code est daté Java 5 (Executor, ConTest, `HttpClient` de Commons), et certains listings sont incomplets ou fautifs (A-4 dupliqué, `lastId`/`nextId`, `putIfAbsent` inversé).
+**Appendix A.** No formal proof, no model checking, no systematic treatment of the Java Memory Model beyond 32/64-bit atomicity: `volatile`, `happens-before` and safe publication are not developed. No benchmark: the throughput and bug probability figures are orders of magnitude, dependent on the machine and the JVM. No pool sizing formula, no contention threshold, no criterion for choosing between `synchronized`, CAS and explicit lock. No treatment of alternative models (actors, STM, async/await, message queue). No deadlock detection tool: the appendix explains the conditions, not how to instrument them. Figures A-1 to A-3 are not restored in the textual source and give neither exact times nor the resource cycle. The concurrency test never proves the absence of bugs: it only increases the probability of observing one. Finally, the code is dated Java 5 (Executor, ConTest, Commons `HttpClient`), and some listings are incomplete or faulty (A-4 duplicated, `lastId`/`nextId`, inverted `putIfAbsent`).
 
-**Annexe B.** Aucun commentaire, aucun diff, aucune explication de la partition original/final, aucun script de build, aucune exécution de tests. Les listings ne sont pas nécessairement compilables tels quels (JUnit 3, numéros de ligne collés, coupures d'impression). Les assertions commentées de B-4 ne sont pas expliquées. L'annexe ne permet donc pas de rejouer le refactoring à l'identique : elle donne le texte, pas le geste. Le lien avec le chapitre 16 doit être reconstitué par le lecteur.
+**Appendix B.** No commentary, no diff, no explanation of the original/final partition, no build script, no test execution. The listings are not necessarily compilable as is (JUnit 3, glued line numbers, printing cuts). The commented assertions of B-4 are not explained. The appendix therefore does not make it possible to replay the refactoring identically: it gives the text, not the gesture. The link with chapter 16 must be reconstructed by the reader.
 
-**Annexe C.** Aucune définition des heuristiques, aucune légende du format, aucun index inverse, et au moins une référence cassée (`??-44`) ainsi que des cibles de pagination qui ne coïncident pas avec ce volume. C'est un index d'édition, pas une documentation autonome.
+**Appendix C.** No definition of the heuristics, no caption of the format, no reverse index, and at least one broken reference (`??-44`) as well as pagination targets that do not coincide with this volume. It is an editorial index, not autonomous documentation.
 
-**Épilogue.** Aucune méthode de transmission, aucun critère d'évaluation, aucune discussion du coût de l'engagement ni des désaccords d'équipe. Il ne faut pas y chercher un argument : c'est un témoignage.
+**Epilogue.** No method of transmission, no evaluation criterion, no discussion of the cost of commitment nor of team disagreements. One must not look there for an argument: it is a testimony.
 
-## Lecture d'agent
+## Agent reading
 
-**Utiliser l'annexe A comme grille de revue, pas comme cours.** Face à du code concurrent, l'ordre de vérification est celui des sections : (1) le besoin est-il I/O bound ou CPU bound ? (2) combien de threads peuvent être créés, et où est la politique de pool ? (3) quelles lectures-écritures partagées ne sont pas atomiques ? (4) quelles séquences de méthodes forment une action composée ? (5) quelle est la portée du verrou, et les ressources sont-elles acquises dans un ordre global ? (6) comment le défaut est-il testé, et avec quel outil ? Une réponse « le test passe » aux questions 3 à 6 n'est pas une preuve.
+**Use appendix A as a review grid, not as a course.** Faced with concurrent code, the order of verification is that of the sections: (1) is the need I/O bound or CPU bound? (2) how many threads can be created, and where is the pool policy? (3) which shared reads-writes are not atomic? (4) which sequences of methods form a compound action? (5) what is the scope of the lock, and are resources acquired in a global order? (6) how is the defect tested, and with which tool? An answer "the test passes" to questions 3 to 6 is not proof.
 
-**Le remède le moins coûteux est souvent l'ordre d'acquisition.** Avant de toucher aux verrous, vérifier si un ordre global des ressources est possible. C'est la stratégie que l'annexe recommande comme la plus commune, et celle qui demande le moins de code. Si l'ordre dépend d'une valeur calculée sur la première ressource, elle est inapplicable : passer alors à la préemption avec redémarrage, en acceptant starvation ou livelock.
+**The least costly remedy is often the acquisition order.** Before touching locks, check whether a global resource order is possible. It is the strategy the appendix recommends as the most common, and the one that requires the least code. If the order depends on a value calculated on the first resource, it is inapplicable: then move to preemption with restart, accepting starvation or livelock.
 
-**Préférer le verrouillage serveur, sauf si le serveur n'est pas à soi.** Les cinq raisons de la p. 332-333 sont un bon test de conception : si chaque client doit se souvenir d'entourer deux appels, l'API est piégée. Si le serveur est tiers, un ADAPTER qui expose une opération atomique vaut mieux qu'un verrou client dispersé. Et si une collection concurrente offre déjà l'opération composée, l'utiliser plutôt que la réimplémenter.
+**Prefer server locking, unless you do not own the server.** The five reasons of p. 332-333 are a good design test: if each client has to remember to surround two calls, the API is a trap. If the server is third-party, an ADAPTER exposing an atomic operation is worth more than scattered client locking. And if a concurrent collection already offers the compound operation, use it rather than reimplementing it.
 
-**Ne pas confondre « thread-safe » et « composition-safe ».** `hasNext`/`next`, `containsKey`/`put`, `get`/`set` : chaque méthode peut être correcte et la paire ne pas l'être. C'est le point de revue le plus rentable de l'annexe, et celui qui échappe le plus souvent aux tests unitaires mono-thread.
+**Do not confuse "thread-safe" and "composition-safe".** `hasNext`/`next`, `containsKey`/`put`, `get`/`set`: each method can be correct and the pair not. It is the most profitable review point of the appendix, and the one that most often escapes single-thread unit tests.
 
-**Traiter un test de concurrence vert comme une absence d'observation, pas comme une preuve.** Le test A-2 est explicitement probabiliste : il passe quand il a trouvé le bug, il échoue quand il ne l'a pas trouvé. Un agent qui rapporte « pas de problème détecté » doit préciser le nombre d'itérations, la machine, la charge et l'outil. Sans instrumentation, un taux d'échec d'un pour dix millions rend le test presque inutile.
+**Treat a green concurrency test as an absence of observation, not as proof.** Test A-2 is explicitly probabilistic: it passes when it has found the bug, it fails when it has not found it. An agent reporting "no problem detected" must specify the number of iterations, the machine, the load and the tool. Without instrumentation, a failure rate of one in ten million makes the test almost useless.
 
-**Lire l'annexe B comme un dossier d'archive.** Elle sert à vérifier un refactoring, à retrouver l'API d'origine, à comprendre les tests de caractérisation. Elle ne sert pas de modèle : le code d'origine est précisément celui que le chapitre 16 critique. Pour apprendre le style, lire les fichiers `(Final)` ; pour comprendre le travail, comparer les deux. Ne pas citer B-1 comme exemple de « clean code » sans préciser qu'il est le point de départ.
+**Read appendix B as an archive file.** It serves to verify a refactoring, to find the original API again, to understand the characterization tests. It does not serve as a model: the original code is precisely the one chapter 16 criticizes. To learn style, read the `(Final)` files; to understand the work, compare the two. Do not cite B-1 as an example of "clean code" without specifying that it is the starting point.
 
-**Utiliser l'annexe C pour naviguer, pas pour conclure.** Un code de smell renvoie à des pages, pas à une définition ; il faut ouvrir le chapitre 17. Et vérifier la référence avant de l'affirmer : `G23` et les renvois `17-3xx` sont douteux. Dans un rapport, citer le chapitre et la page du livre, pas seulement le code.
+**Use appendix C to navigate, not to conclude.** A smell code refers to pages, not to a definition; one must open chapter 17. And check the reference before asserting it: `G23` and the `17-3xx` references are doubtful. In a report, cite the chapter and page of the book, not only the code.
 
-**L'épilogue se lit comme un critère de sortie.** La question n'est pas « le code respecte-t-il les règles ? » mais « suis-je prêt à signer ce code ? ». Un agent peut utiliser cette question comme test final de revue : si la réponse demande une justification, le code n'est pas prêt. C'est une posture, pas une métrique — et le livre ne prétend pas la mesurer.
+**The epilogue reads like an exit criterion.** The question is not "does the code comply with the rules?" but "am I ready to sign this code?". An agent can use this question as a final review test: if the answer requires a justification, the code is not ready. It is a posture, not a metric — and the book does not claim to measure it.

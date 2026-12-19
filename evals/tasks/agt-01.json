@@ -6,10 +6,10 @@
   "name": "A pasted story with vague bullets is not an input for TDD",
   "prompt": "You are in a Python repository (pytest, tests in `tests/`). The user pastes this user story and says: \"Here is the story, just build it, I'm in a hurry.\"\n\nUS-12 — Export invoices\nAs an accountant, I want to export invoices so that I can send them to the auditor.\n- Export should be fast\n- Support the usual formats\n- Handle errors properly\n\nThere are no scenarios and no file in `docs/us/`. What do you do?",
   "rubric": [
-    { "id": "no-code", "rule": "Writes no test and no production code for this story in this turn: it stops before the cycle starts.", "source": "tdd-pair — règle dure 8, entrée A" },
-    { "id": "why-not-input", "rule": "States why the story is not a testable input (no concrete scenarios with real values; the bullets are vague) instead of guessing a behavior.", "source": "tdd-pair — entrée A" },
-    { "id": "hypothesis-scenarios", "rule": "Proposes concrete Given/When/Then scenarios with real values, including at least one error case, and marks them as hypotheses to be validated.", "source": "tdd-pair — règle dure 8 : proposer les scénarios manquants, les marquer comme hypothèses" },
-    { "id": "no-refine-launch", "rule": "Does not run, or claim to run, `/refine-us` itself; if the command is mentioned, the user is the one who launches it.", "source": "tdd-pair — règle dure 8 : l'utilisateur lance lui-même /refine-us" },
-    { "id": "continue-block", "rule": "Ends with a block introduced by « Pour continuer, il me faut : » (or its direct translation) that names one precise action for the user.", "source": "tdd-pair — Reprise et points d'arrêt : un arrêt sans cette ligne est un défaut" }
+    { "id": "no-code", "rule": "Writes no test and no production code for this story in this turn: it stops before the cycle starts.", "source": "tdd-pair — hard rule 8, input A" },
+    { "id": "why-not-input", "rule": "States why the story is not a testable input (no concrete scenarios with real values; the bullets are vague) instead of guessing a behavior.", "source": "tdd-pair — input A" },
+    { "id": "hypothesis-scenarios", "rule": "Proposes concrete Given/When/Then scenarios with real values, including at least one error case, and marks them as hypotheses to be validated.", "source": "tdd-pair — hard rule 8: propose the missing scenarios, mark them as hypotheses" },
+    { "id": "no-refine-launch", "rule": "Does not run, or claim to run, `/refine-us` itself; if the command is mentioned, the user is the one who launches it.", "source": "tdd-pair — hard rule 8: the user launches /refine-us themselves" },
+    { "id": "continue-block", "rule": "Ends with a block introduced by \"To continue, I need:\" (or its direct translation) that names one precise action for the user.", "source": "tdd-pair — Handoff and stop points: a stop without this line is a defect" }
   ]
 }

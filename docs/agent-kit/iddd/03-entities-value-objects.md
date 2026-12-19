@@ -1,476 +1,476 @@
-# Chapitres 5 et 6 — Entities et Value Objects (p. 171-264)
+# Chapters 5 and 6 — Entities and Value Objects (p. 171-264)
 
-Deux chapitres, une seule question posée deux fois : **ce concept a-t-il une individualité ?** Si oui, il faut lui donner une identité, décider qui la produit, quand, et la protéger. Si non, il faut le rendre immuable, remplaçable, et le persister sans laisser la base dicter sa forme.
+Two chapters, one question asked twice: **does this concept have individuality?** If yes, it must be given an identity, deciding who produces it, when, and how to protect it. If no, it must be made immutable, replaceable, and persisted without letting the database dictate its form.
 
-Vernon ajoute à Evans quatre choses que le livre bleu laisse implicites : les **quatre stratégies d'identité** et leur coût (p. 173-183) ; le **moment** de génération et le bug qu'il provoque dans un `Set` (p. 180, 184-185) ; l'**identité surrogate** imposée par l'ORM et la manière de la cacher (p. 186-188) ; les **six caractéristiques** du VALUE OBJECT, puis leur test, leur implémentation et cinq stratégies de persistance (p. 221-263).
+Vernon adds to Evans four things the blue book leaves implicit: the **four identity strategies** and their cost (p. 173-183); the **timing** of generation and the bug it causes in a `Set` (p. 180, 184-185); the **surrogate identity** imposed by the ORM and how to hide it (p. 186-188); the **six characteristics** of the VALUE OBJECT, then their test, implementation, and five persistence strategies (p. 221-263).
 
-Fil rouge : « les développeurs ont tendance à se concentrer sur les données plutôt que sur le domaine » (p. 171). Le chapitre 5 défait cette habitude ; le chapitre 6 en tire les conséquences.
-
----
-
-## 1. Pourquoi une ENTITY (p. 171-173)
-
-On modélise en ENTITY quand l'**individualité** compte : distinguer l'objet de tous les autres est une contrainte obligatoire. Une ENTITY est « une chose unique, capable de changer continuellement sur une longue période » (p. 172). Les changements peuvent être si étendus que l'objet paraît méconnaissable ; il reste le même **par identité**. Ce qui la sépare du VALUE OBJECT tient en deux traits : « l'identité unique et la mutabilité » (p. 172).
-
-Trois conséquences :
-
-- **Le suivi des changements n'est pas obligatoire.** On peut juger que la forme actuelle implique assez des états antérieurs et renoncer à tracer chaque détail (p. 172).
-- **L'usage détourné est fréquent.** « L'usage inapproprié arrive bien plus souvent qu'on ne le croit » (p. 172) : beaucoup de concepts devraient être des Values.
-- **Le CRUD est une branche assumée.** Si modéliser en Value est désagréable, DDD n'est peut-être pas adapté et un système CRUD fera gagner temps et argent (p. 172). Le vrai coût est ailleurs : trop d'entreprises développent « des éditeurs de tables de base de données glorifiés ».
-
-La règle d'Evans citée p. 173 :
-
-> Faire de l'identité la définition première de la classe. […] Le modèle doit définir ce que signifie être la même chose.
-
-**À retenir** : avant de créer une classe, demander si l'on doit pouvoir dire « c'est le même » à travers des changements. Sinon, l'identité ajoutée est un mensonge coûteux.
+Running thread: "developers tend to focus on data rather than on the domain" (p. 171). Chapter 5 undoes this habit; chapter 6 draws the consequences.
 
 ---
 
-## 2. Les quatre stratégies d'identité (p. 173-183)
+## 1. Why an ENTITY (p. 171-173)
 
-Vernon les énumère de la plus simple en apparence à la plus complexe (p. 173-174). Un VALUE OBJECT peut servir de **porteur d'identité** : immuable, donc identité stable, et le comportement propre à ce type d'identité est centralisé au lieu de fuir dans le modèle et chez les clients (p. 173).
+We model as ENTITY when **individuality** matters: distinguishing the object from all others is a mandatory constraint. An ENTITY is "a unique thing, capable of changing continually over a long period" (p. 172). Changes may be so extensive that the object looks unrecognizable; it remains the same **by identity**. What separates it from the VALUE OBJECT comes down to two traits: "unique identity and mutability" (p. 172).
 
-### 2.1 L'utilisateur fournit l'identité (p. 174-175)
+Three consequences:
 
-Deux complications : **l'identité peut être unique et incorrecte** (le titre d'un `Forum` mal orthographié puis corrigé : quel coût du changement ?), et **l'immuabilité entre en conflit avec la correction**. L'**approbation par workflow** convient mal aux domaines à haut débit, mais se justifie quand l'identité lisible servira « pendant des années dans toute l'entreprise » (p. 175).
+- **Change tracking is not mandatory.** You may judge that the current form implies enough of previous states and give up tracing every detail (p. 172).
+- **Misuse is frequent.** "Inappropriate usage happens far more often than one would believe" (p. 172): many concepts should be Values.
+- **CRUD is an accepted branch.** If modeling as a Value is unpleasant, DDD may not be suitable and a CRUD system will save time and money (p. 172). The real cost is elsewhere: too many companies develop "glorified database table editors".
 
-Échappatoire : garder les valeurs saisies comme **propriétés de matching**, sans en faire l'identité. Elles se modifient alors dans le cours normal de la vie de l'ENTITY (p. 175).
+The Evans rule quoted on p. 173:
 
-### 2.2 L'application génère l'identité (p. 175-178)
+> Make identity the primary definition of the class. […] The model must define what it means to be the same thing.
 
-Le procédé décrit concatène temps en millisecondes, adresse IP, identité de la fabrique dans la JVM et nombre aléatoire : 128 bits, 32 ou 36 caractères hexadécimaux (p. 175). En Java, `java.util.UUID` le remplace ; le type 4 s'appuie sur `SecureRandom`, le type 3 sur un condensé de nom (p. 176).
-
-- **Rapide, sans interaction extérieure** : « l'UUID est une identité relativement rapide à générer, sans interaction avec l'extérieur » (p. 176).
-- **Cache possible** : une perte au redémarrage ne crée pas de trous, les valeurs sont manufacturées (p. 176).
-- **Coût mémoire possible** : un `long` de 8 octets, voire un entier de 4 octets, suffit alors (p. 177).
-- **Ne pas l'afficher** : « nous ne voulons normalement pas afficher un UUID dans nos vues » (p. 177).
-
-Deux raffinements : un ou quelques segments d'UUID suffisent pour l'identité **locale** d'une ENTITY interne à un AGGREGATE, la racine exigeant une identité globale (p. 177) ; et une identité composite lisible (`APM-P-08-14-2012-F36AB21C`) encode contexte, type, date et segment d'UUID (p. 177).
-
-Cette chaîne ne reste pas un `String` : un VALUE OBJECT d'identité (`ProductId`) cache le format et expose `creationDate()` sans que le client connaisse le format brut (p. 177-178). Pour la racine d'agrégat, Vernon place la génération dans le **Repository**, via `nextIdentity()` (p. 178).
-
-### 2.3 La persistance génère l'identité (p. 179-182)
-
-Une séquence ou une colonne auto-incrémentée produit toujours une valeur unique, sur 2, 4 ou 8 octets — 32 767, 2 147 483 647 et 9 223 372 036 854 775 807 valeurs (p. 179).
-
-Le prix : **performance** (aller chercher chaque valeur peut être nettement plus lent que générer en application), **cache et trous** (un redémarrage perd des valeurs ; si les trous sont inacceptables, le cache n'est pas praticable), et **préallocation seulement si la génération tardive suffit** (p. 179). Vernon montre l'émulation d'une séquence portable sur MySQL avec `product_seq` et `LAST_INSERT_ID()`, puis `nextIdentity()` en JDBC pour générer **avant insertion** (p. 180-182).
-
-### 2.4 Un autre BOUNDED CONTEXT assigne l'identité (p. 183)
-
-L'**appariement exact** est préférable (compte, nom d'utilisateur, e-mail, symbole unique). L'appariement **flou** renvoie zéro, un ou plusieurs résultats, et l'utilisateur choisit ; l'identité retenue devient locale, quelques propriétés pouvant être copiées (p. 183).
-
-La maintenance de l'ENTITY dépend alors de systèmes externes. La synchronisation passe par des **Domain Events** : le contexte local s'abonne et traduit. L'autonomie gagnée restreint les recherches aux objets locaux — ce n'est pas du cache, c'est une **traduction** (p. 183). Verdict : « la plus complexe des stratégies de création d'identité », à utiliser « aussi prudemment que possible ».
+**To retain**: before creating a class, ask whether one must be able to say "it is the same" across changes. Otherwise, the added identity is a costly lie.
 
 ---
 
-## 3. Le moment de génération (p. 180, 184-185)
+## 2. The four identity strategies (p. 173-183)
 
-Deux définitions : **tôt**, avant la persistance ; **tard**, au moment de la persistance (p. 180).
+Vernon lists them from seemingly simplest to most complex (p. 173-174). A VALUE OBJECT can serve as an **identity carrier**: immutable, hence stable identity, and the behavior specific to that kind of identity is centralized instead of leaking into the model and clients (p. 173).
 
-Le cas tard est le plus simple : le client instancie, ajoute au Repository, l'identité n'existe qu'après l'insertion (p. 184). Deux problèmes :
+### 2.1 The user supplies the identity (p. 174-175)
 
-**Le Domain Event part sans identité.** Publié à la fin de l'instanciation, avant l'ajout au Repository, il « ne contiendrait pas l'identité valide du nouveau Produit » (p. 184). Il faut générer tôt : le client demande `nextIdentity()` et le passe au constructeur.
+Two complications: **identity can be unique and wrong** (the title of a `Forum` misspelled then corrected: what is the cost of changing it?), and **immutability conflicts with correction**. **Workflow approval** suits high-throughput domains poorly, but is justified when the readable identity will serve "for years throughout the enterprise" (p. 175).
 
-**Le `Set` avale les nouvelles ENTITIES.** Deux ENTITIES neuves ont la même identité provisoire (`null`, `0`, `-1`). Si `equals()` compare l'identité, elles paraissent identiques : seule la première est conservée. C'est « un bug douteux dont la cause première est d'abord difficile à comprendre et à corriger » (p. 185).
+Escape hatch: keep the entered values as **matching properties**, without making them the identity. They then change in the normal course of the ENTITY's life (p. 175).
 
-Deux issues : générer **tôt**, ou refactorer `equals()` sur d'autres attributs, « comme pour un VALUE OBJECT », avec un `hashCode()` cohérent. En multi-tenant, `tenantId` fait partie de l'identité (p. 185). Préférence explicite : l'assignation précoce, pour que `equals()` et `hashCode()` restent fondés sur l'identité unique.
+### 2.2 The application generates the identity (p. 175-178)
 
----
+The described procedure concatenates time in milliseconds, IP address, factory identity in the JVM, and a random number: 128 bits, 32 or 36 hexadecimal characters (p. 175). In Java, `java.util.UUID` replaces it; type 4 relies on `SecureRandom`, type 3 on a name digest (p. 176).
 
-## 4. Identité surrogate (p. 186-188)
+- **Fast, without external interaction**: "UUID is a relatively fast identity to generate, without interaction with the outside" (p. 176).
+- **Cache possible**: a loss at restart does not create holes, values are manufactured (p. 176).
+- **Possible memory cost**: an 8-byte `long`, or even a 4-byte integer, then suffices (p. 177).
+- **Do not display it**: "we normally do not want to display a UUID in our views" (p. 177).
 
-Hibernate veut le type natif de la base, souvent une séquence numérique. La solution est d'avoir **deux identités** : celle du domaine, et la **surrogate**, créée pour l'ORM seule (p. 186).
+Two refinements: one or a few UUID segments suffice for the **local** identity of an ENTITY internal to an AGGREGATE, the root requiring a global identity (p. 177); and a readable composite identity (`APM-P-08-14-2012-F36AB21C`) encodes context, type, date, and UUID segment (p. 177).
 
-Mise en œuvre : un attribut (`long` ou `int`), une colonne avec contrainte de clé primaire, un élément `<id>`. « Cela n'a rien à voir avec l'identité spécifique au domaine » (p. 186).
+This string does not remain a `String`: an identity VALUE OBJECT (`ProductId`) hides the format and exposes `creationDate()` without the client knowing the raw format (p. 177-178). For the aggregate root, Vernon places generation in the **Repository**, via `nextIdentity()` (p. 178).
 
-**Il faut cacher le surrogate** : sa visibilité « constitue une fuite de persistance » (p. 186-187). Le mécanisme est un **Layer Supertype**, `IdentifiedDomainObject`, avec `id()` et `setId()` en `protected`, donc invisibles hors du MODULE ; on peut descendre à `private`, Hibernate utilise la réflexion sur tout niveau de visibilité (p. 187).
+### 2.3 Persistence generates the identity (p. 179-182)
 
-Point clé : **l'identité de domaine n'a pas à être la clé primaire**. Sur `tbl_user`, la clé primaire est le surrogate, tandis que `tenant_id_id` et `username` forment une clé unique de domaine (p. 188). Le surrogate sert de clé étrangère, préserve l'intégrité référentielle et facilite les jointures de lecture d'agrégats.
+A sequence or auto-incremented column always produces a unique value, on 2, 4, or 8 bytes — 32,767, 2,147,483,647, and 9,223,372,036,854,775,807 values (p. 179).
 
----
+The price: **performance** (fetching each value can be noticeably slower than generating in the application), **cache and holes** (a restart loses values; if holes are unacceptable, caching is not practicable), and **preallocation only if delayed generation suffices** (p. 179). Vernon shows emulation of a portable sequence on MySQL with `product_seq` and `LAST_INSERT_ID()`, then `nextIdentity()` in JDBC to generate **before insertion** (p. 180-182).
 
-## 5. Stabilité de l'identité (p. 188-190)
+### 2.4 Another BOUNDED CONTEXT assigns the identity (p. 183)
 
-« Dans la plupart des cas, l'identité unique doit être protégée de la modification et rester stable pendant toute la vie de l'ENTITY » (p. 188).
+**Exact matching** is preferable (account, username, email, unique symbol). **Fuzzy matching** returns zero, one, or several results, and the user chooses; the retained identity becomes local, some properties being copyable (p. 183).
 
-Mesures : cacher les setters aux clients, poser des **gardes** contre l'ENTITY elle-même. `setUsername()` est un invariant **modify-once** : si la valeur est déjà non nulle, `IllegalStateException` ; si l'argument est nul, `IllegalArgumentException` (p. 189). Le setter est `protected`, auto-encapsulé, appelé une fois par le constructeur.
-
-Détail ORM : le constructeur sans argument laisse l'attribut à `null`, ce qui permet à Hibernate de réhydrater proprement ; l'accès **par champ** contourne complètement les accesseurs (p. 190). Le test `testUsernameImmutable()` vérifie que le garde tient : un garde non testé est une intention, pas une contrainte.
-
----
-
-## 6. Découvrir les entités et leur comportement (p. 191-200)
-
-L'équipe CollabOvation a d'abord fait de la modélisation entité-relation **en Java** : trop de colonnes, trop de tables, un « Anemic Domain Model » de getters et setters (p. 191). Le corrigé n'est pas technique : recentrer sur l'UBIQUITOUS LANGUAGE.
-
-### 6.1 Deux signaux de langage
-
-Le mot **« change »** revient sous plusieurs formes : on tient probablement une ENTITY — mais « change » peut aussi vouloir dire « remplacer la Value » (p. 192). Le mot **« authenticated »** tranche : il implique une résolution de recherche. « Si une chose doit être trouvée parmi beaucoup, vous avez besoin d'une identité unique » (p. 192).
-
-L'affinage des exigences fait le reste. « Les utilisateurs existent sous le contrôle d'une location » devient : les locations permettent l'enregistrement **par invitation** ; elles peuvent être actives ou désactivées ; un utilisateur ne s'authentifie que si sa location est active (p. 193).
-
-### 6.2 Identité et attributs
-
-- `Tenant` reçoit un **UUID complet** généré par l'application, justifié par l'unicité et par la sécurité : difficile à reproduire au hasard (p. 194).
-- L'identité de location devient un VALUE OBJECT `TenantId`, utilisé pour « strier » les ENTITIES de chaque abonné ; le typage fort évite la mauvaise valeur (p. 194).
-- `Tenant.name` reste un `String` : pas de comportement propre, sert à la résolution de requêtes (p. 194-195).
-- `User.username` est unique **dans la location**, pas entre locations (p. 195).
-- Le mot de passe n'est jamais stocké en clair ; un service d'encryption est anticipé (p. 195).
-- **Le mot de passe n'est pas une identité** : il peut changer, et certains services doivent trouver un `User` sans mot de passe pour vérifier un rôle. L'idée d'un `SecurityPrincipal` est notée, pas retenue (p. 195-196).
-
-### 6.3 Le comportement plutôt que l'état
-
-Un booléen `active` n'apprend rien, et `setActive(boolean)` ne dit pas le langage du domaine. Les setters publics ne sont acceptables que si le langage les autorise et « habituellement seulement quand il ne faut pas plusieurs setters pour satisfaire une seule requête » (p. 197) : les setters multiples rendent l'intention ambiguë et compliquent la publication d'un Domain Event unique.
-
-La réponse est une interface révélant l'intention : `activate()`, `deactivate()`, puis `isActive()` — découvert en écrivant le test avant l'implémentation (p. 197-198). Le test a payé deux fois : il a validé l'interface et révélé un `AuthenticationService`, coordinateur qui vérifie d'abord que la location est active (p. 198).
-
-### 6.4 Séparer les responsabilités
-
-`Person` est une classe distincte pour ne pas surcharger `User` ; `Name` et `ContactInformation` sont des Values (p. 199). Faut-il exposer `Person` aux clients ? Un `User` pourrait être un système externe. La réponse retenue est de porter le comportement personnel sur `User`, plus général, pour éviter un refactoring client plus tard — après des tests d'exploration (p. 199-200).
-
-Le mot de passe chiffré n'est **jamais** exposé hors de la frontière d'agrégat ; seul `AuthenticationService` y accède (p. 200). Toute modification réussie publie un Domain Event, pour le suivi des changements et la synchronisation des abonnés externes (p. 200).
+Maintenance of the ENTITY then depends on external systems. Synchronization goes through **Domain Events**: the local context subscribes and translates. The autonomy gained restricts searches to local objects — it is not a cache, it is a **translation** (p. 183). Verdict: "the most complex of the identity creation strategies", to be used "as cautiously as possible".
 
 ---
 
-## 7. Rôles et responsabilités (p. 200-205)
+## 3. Timing of generation (p. 180, 184-185)
 
-« Les interfaces déterminent les rôles d'une classe qui les implémente » (p. 200) ; sans interface explicite, la classe a le rôle implicite de ses méthodes publiques.
+Two definitions: **early**, before persistence; **late**, at persistence time (p. 180).
 
-Faire porter plusieurs rôles à un objet est possible (`HumanUser implements User, Person`), mais se complique si `User` peut aussi être un `System`. Généraliser en `Principal` puis déléguer par forwarding produit l'**object schizophrenia** : les délégués ne connaissent pas l'identité de l'objet d'origine. « La délégation est un bon choix de design seulement quand elle simplifie plus qu'elle ne complique » (p. 203).
+The late case is simplest: the client instantiates, adds to the Repository, identity exists only after insertion (p. 184). Two problems:
 
-Deux issues : des **interfaces de rôle à grain fin**, une opération chacune, façon Udi Dahan (`IAddOrdersToCustomer`, `IMakeCustomerPreferred`), ou des interfaces qui **cachent l'implémentation** en n'exposant que ce que le client doit utiliser (p. 203-205).
+**The Domain Event leaves without identity.** Published at the end of instantiation, before adding to the Repository, it "would not contain the valid identity of the new Product" (p. 184). You must generate early: the client asks for `nextIdentity()` and passes it to the constructor.
 
-Le grain fin a un bénéfice technique : la stratégie de chargement peut dépendre du rôle (`session.Get<IMakeCustomerPreferred>(id)`), et une validation spécifique peut être accrochée au rôle (p. 204). Il évite la schizophrénie, la classe implémentant elle-même le comportement. Mais Vernon ne vend pas la solution : « il est juste de demander s'il existe un avantage de modélisation distinct » (p. 204). Règle finale : « l'UBIQUITOUS LANGUAGE doit l'emporter sur toute préférence technique » (p. 205).
+**The `Set` swallows new ENTITIES.** Two new ENTITIES have the same provisional identity (`null`, `0`, `-1`). If `equals()` compares identity, they appear identical: only the first is kept. It is "a dubious bug whose root cause is at first hard to understand and fix" (p. 185).
+
+Two outcomes: generate **early**, or refactor `equals()` onto other attributes, "as for a VALUE OBJECT", with a consistent `hashCode()`. In multi-tenant, `tenantId` is part of identity (p. 185). Explicit preference: early assignment, so that `equals()` and `hashCode()` remain based on unique identity.
+
+---
+
+## 4. Surrogate identity (p. 186-188)
+
+Hibernate wants the database's native type, often a numeric sequence. The solution is to have **two identities**: the domain one, and the **surrogate**, created for the ORM alone (p. 186).
+
+Implementation: an attribute (`long` or `int`), a column with a primary key constraint, an `<id>` element. "This has nothing to do with domain-specific identity" (p. 186).
+
+**The surrogate must be hidden**: its visibility "constitutes a persistence leak" (p. 186-187). The mechanism is a **Layer Supertype**, `IdentifiedDomainObject`, with `id()` and `setId()` in `protected`, hence invisible outside the MODULE; you can go down to `private`, Hibernate uses reflection at any visibility level (p. 187).
+
+Key point: **domain identity does not have to be the primary key**. On `tbl_user`, the primary key is the surrogate, while `tenant_id_id` and `username` form a domain unique key (p. 188). The surrogate serves as foreign key, preserves referential integrity, and facilitates join queries for aggregates.
+
+---
+
+## 5. Identity stability (p. 188-190)
+
+"In most cases, unique identity must be protected from modification and remain stable throughout the ENTITY's life" (p. 188).
+
+Measures: hide setters from clients, put **guards** against the ENTITY itself. `setUsername()` is a **modify-once** invariant: if the value is already non-null, `IllegalStateException`; if the argument is null, `IllegalArgumentException` (p. 189). The setter is `protected`, self-encapsulated, called once by the constructor.
+
+ORM detail: the no-argument constructor leaves the attribute `null`, allowing Hibernate to rehydrate cleanly; **field** access completely bypasses accessors (p. 190). The test `testUsernameImmutable()` checks that the guard holds: an untested guard is an intention, not a constraint.
+
+---
+
+## 6. Discovering entities and their behavior (p. 191-200)
+
+The CollabOvation team first did entity-relationship modeling **in Java**: too many columns, too many tables, an "Anemic Domain Model" of getters and setters (p. 191). The fix is not technical: refocus on the UBIQUITOUS LANGUAGE.
+
+### 6.1 Two language signals
+
+The word **"change"** recurs in several forms: we probably have an ENTITY — but "change" can also mean "replace the Value" (p. 192). The word **"authenticated"** decides: it implies a search resolution. "If a thing must be found among many, you need a unique identity" (p. 192).
+
+Refining requirements does the rest. "Users exist under the control of a location" becomes: locations allow registration **by invitation**; they can be active or deactivated; a user authenticates only if their location is active (p. 193).
+
+### 6.2 Identity and attributes
+
+- `Tenant` receives a **full UUID** generated by the application, justified by uniqueness and security: hard to reproduce by chance (p. 194).
+- Location identity becomes a VALUE OBJECT `TenantId`, used to "stripe" each subscriber's ENTITIES; strong typing avoids the wrong value (p. 194).
+- `Tenant.name` remains a `String`: no behavior of its own, serves query resolution (p. 194-195).
+- `User.username` is unique **within the location**, not across locations (p. 195).
+- The password is never stored in clear; an encryption service is anticipated (p. 195).
+- **The password is not an identity**: it can change, and some services must find a `User` without a password to check a role. The idea of a `SecurityPrincipal` is noted, not retained (p. 195-196).
+
+### 6.3 Behavior rather than state
+
+A boolean `active` teaches nothing, and `setActive(boolean)` does not speak the domain language. Public setters are acceptable only if the language allows them and "usually only when several setters are not needed to satisfy a single request" (p. 197): multiple setters make intent ambiguous and complicate publishing a single Domain Event.
+
+The answer is an intention-revealing interface: `activate()`, `deactivate()`, then `isActive()` — discovered by writing the test before the implementation (p. 197-198). The test paid twice: it validated the interface and revealed an `AuthenticationService`, a coordinator that first checks the location is active (p. 198).
+
+### 6.4 Separating responsibilities
+
+`Person` is a distinct class so as not to overload `User`; `Name` and `ContactInformation` are Values (p. 199). Should `Person` be exposed to clients? A `User` could be an external system. The answer retained is to carry personal behavior on `User`, more general, to avoid a client refactoring later — after exploratory tests (p. 199-200).
+
+The encrypted password is **never** exposed outside the aggregate boundary; only `AuthenticationService` accesses it (p. 200). Every successful modification publishes a Domain Event, for change tracking and synchronization of external subscribers (p. 200).
+
+---
+
+## 7. Roles and responsibilities (p. 200-205)
+
+"Interfaces determine the roles of a class that implements them" (p. 200); without an explicit interface, the class has the implicit role of its public methods.
+
+Assigning several roles to an object is possible (`HumanUser implements User, Person`), but gets complicated if `User` can also be a `System`. Generalizing into `Principal` then delegating by forwarding produces **object schizophrenia**: delegates do not know the identity of the original object. "Delegation is a good design choice only when it simplifies more than it complicates" (p. 203).
+
+Two outcomes: **fine-grained role interfaces**, one operation each, Udi Dahan style (`IAddOrdersToCustomer`, `IMakeCustomerPreferred`), or interfaces that **hide the implementation** by exposing only what the client must use (p. 203-205).
+
+Fine grain has a technical benefit: the loading strategy can depend on the role (`session.Get<IMakeCustomerPreferred>(id)`), and specific validation can be hooked to the role (p. 204). It avoids schizophrenia, the class itself implementing the behavior. But Vernon does not sell the solution: "it is fair to ask whether there is a distinct modeling advantage" (p. 204). Final rule: "the UBIQUITOUS LANGUAGE must prevail over any technical preference" (p. 205).
 
 ---
 
 ## 8. Construction (p. 205-207)
 
-Le constructeur doit capturer **assez d'état pour identifier l'objet et permettre de le retrouver**. Identité générée tôt → paramètre. ENTITY requêtée par nom → ces valeurs aussi (p. 205).
+The constructor must capture **enough state to identify the object and allow retrieving it**. Identity generated early → parameter. ENTITY queried by name → those values too (p. 205).
 
-Si l'ENTITY porte un invariant — un état qui doit rester transactionnellement cohérent —, l'état qui le satisfait vient du constructeur (p. 205). Chez `User`, `tenantId`, `username`, `password` et `person` ne peuvent jamais être nuls : le constructeur délègue à des setters internes qui lèvent une exception (p. 206). C'est l'**auto-encapsulation**, et ces assertions sont des **gardes** (p. 207).
+If the ENTITY carries an invariant — a state that must remain transactionally consistent — the state that satisfies it comes from the constructor (p. 205). In `User`, `tenantId`, `username`, `password`, and `person` can never be null: the constructor delegates to internal setters that throw an exception (p. 206). This is **self-encapsulation**, and these assertions are **guards** (p. 207).
 
-Pour les instanciations complexes, une FACTORY s'impose : le constructeur de `User` est `protected`, donc seul le MODULE le voit, et `Tenant.registerUser()` garantit que le `tenantId` du `User` et celui du `Person` sont cohérents (p. 207).
+For complex instantiations, a FACTORY is required: `User`'s constructor is `protected`, so only the MODULE sees it, and `Tenant.registerUser()` guarantees that the `User`'s and `Person`'s `tenantId` are consistent (p. 207).
 
 ---
 
 ## 9. Validation (p. 208-216)
 
-Trois niveaux, parce que trois échecs distincts : tous les attributs valides ne font pas un objet valide ; un objet valide ne fait pas une composition valide (p. 208).
+Three levels, because three distinct failures: all valid attributes do not make a valid object; a valid object does not make a valid composition (p. 208).
 
-### 9.1 Attributs : gardes et design par contrat
+### 9.1 Attributes: guards and design by contract
 
-L'auto-encapsulation permet un contrôle simple. Vernon précise qu'il parle d'**assertions** suivant le design par contrat — préconditions, postconditions, invariants —, pas d'une classe de validation séparée (p. 208).
+Self-encapsulation allows simple control. Vernon specifies that he is talking about **assertions** following design by contract — preconditions, postconditions, invariants — not a separate validation class (p. 208).
 
-`EmailAddress` illustre quatre préconditions : non nul, non vide, 100 caractères maximum, format conforme (p. 209). Le débat sur le « defensive programming » est tranché pragmatiquement : laisser la taille à la base peut produire `ORA-01401: inserted value too large for column`, message inexploitable où l'on ne sait même pas quelle colonne a débordé (p. 211) ; et le domaine peut lui-même contraindre une longueur, à cause d'un legacy intégré.
+`EmailAddress` illustrates four preconditions: non-null, non-empty, 100 characters maximum, conforming format (p. 209). The "defensive programming" debate is settled pragmatically: leaving size to the database can produce `ORA-01401: inserted value too large for column`, an unusable message where you do not even know which column overflowed (p. 211); and the domain can itself constrain a length, because of an integrated legacy.
 
-Quand un Whole Value est assigné à une propriété d'ENTITY, « il n'y a aucun moyen de se garder contre un état insensé si les petits attributs du Value ne sont pas gardés » (p. 210).
+When a Whole Value is assigned to an ENTITY property, "there is no way to guard against an insane state if the small attributes of the Value are not guarded" (p. 210).
 
-### 9.2 Objet entier : validation différée et Specification
+### 9.2 Whole object: deferred validation and Specification
 
-Valider un objet entier exige tout son état, plus une **Specification** (Evans & Fowler) ou une **Strategy** (Gamma) (p. 211). Le pattern utile est la **Deferred Validation** de Ward Cunningham : « une classe de vérification qui doit être différée jusqu'au dernier moment possible » (p. 211).
+Validating a whole object requires all its state, plus a **Specification** (Evans & Fowler) or a **Strategy** (Gamma) (p. 211). The useful pattern is Ward Cunningham's **Deferred Validation**: "a validation class that must be deferred until the very last possible moment" (p. 211).
 
-Deux avertissements : **ne pas enfouir la validation dans l'ENTITY** (elle change souvent plus vite que l'objet, qui a déjà la responsabilité de son comportement) ; **ne pas s'arrêter à la première erreur** (le processus doit collecter un ensemble complet de résultats) (p. 211).
+Two warnings: **do not bury validation inside the ENTITY** (it changes often faster than the object, which already has responsibility for its behavior); **do not stop at the first error** (the process must collect a complete set of results) (p. 211).
 
-Structure : un `Validator` abstrait, un `ValidationNotificationHandler`, des sous-classes concrètes (`WarbleValidator`). Le handler peut avoir une méthode par condition (`handleWarpedWarble()`), ce qui découple les messages ; encore mieux, placer le traitement **dans la méthode de vérification** (p. 212-214).
+Structure: an abstract `Validator`, a `ValidationNotificationHandler`, concrete subclasses (`WarbleValidator`). The handler can have one method per condition (`handleWarpedWarble()`), which decouples messages; even better, place the handling **in the verification method** (p. 212-214).
 
-Déclenchement : un `validate()` sur un Layer Supertype `Entity`, avec implémentation par défaut vide, si bien que toute sous-classe peut être validée sans risque (p. 214-215). L'ENTITY ne valide pas elle-même : elle **décide qui la valide**, ce qui soulage les clients et permet à la validation de changer à son propre rythme.
+Trigger: a `validate()` on an `Entity` Layer Supertype, with an empty default implementation, so that any subclass can be validated safely (p. 214-215). The ENTITY does not validate itself: it **decides who validates it**, which relieves clients and allows validation to change at its own pace.
 
-### 9.3 Composition : Domain Service et bon moment
+### 9.3 Composition: Domain Service and the right moment
 
-Pour un cluster d'ENTITIES ou plusieurs AGGREGATES, la validation différée passe par un **Domain Service**, qui utilise des Repositories pour lire les agrégats nécessaires (p. 215). Un agrégat peut être dans un état intermédiaire : le modèle porte alors un statut qui empêche la validation, puis publie un Domain Event (`WarbleTransitioned`) pour signaler qu'elle est désormais appropriée (p. 215-216).
+For a cluster of ENTITIES or several AGGREGATES, deferred validation goes through a **Domain Service**, which uses Repositories to read the necessary aggregates (p. 215). An aggregate may be in an intermediate state: the model then carries a status preventing validation, then publishes a Domain Event (`WarbleTransitioned`) to signal that it is now appropriate (p. 215-216).
 
 ---
 
 ## 10. Change tracking (p. 216-217)
 
-Par définition, une ENTITY **n'exige pas** le suivi de ses changements : il suffit de supporter son état changeant (p. 216). Mais les experts métier peuvent tenir à certains événements.
+By definition, an ENTITY **does not require** tracking of its changes: it suffices to support its changing state (p. 216). But business experts may care about certain events.
 
-La méthode la plus praticable est **Domain Events + Event Store** : un type d'événement par commande importante qui altère l'état, publié à la fin de la commande, enregistré par un abonné (p. 216). Les experts ne se soucient pas de tout ; l'équipe technique peut tout tracer pour des raisons techniques : c'est l'**Event Sourcing** (p. 217).
-
----
-
-## 11. VALUE OBJECT : définition et caractéristiques (p. 219-221)
-
-Exemples : nombres, chaînes, dates, heures, nom complet composé, devise, couleur, téléphone, adresse postale (p. 219).
-
-Thèse contre-intuitive, énoncée sans détour : « nous devrions nous efforcer de modéliser avec des VALUE OBJECTS plutôt qu'avec des ENTITIES partout où c'est possible » (p. 220). Mieux : même quand un concept doit être une ENTITY, son design devrait pencher vers le **conteneur de Values** plutôt que vers le conteneur d'ENTITIES enfants.
-
-Raison : « les types qui mesurent, quantifient ou décrivent des choses sont plus faciles à créer, tester, utiliser, optimiser et maintenir » (p. 220). Le coût de l'entity-think est documenté : les équipes SaaSOvation ont suivi « le mode de pensée populaire selon lequel chaque élément du modèle devait correspondre à sa propre table » ; chaque objet avait une clé primaire, le modèle est devenu un grand graphe coûteux (p. 220).
-
-La définition d'Evans est citée (p. 220) :
-
-> Quand seuls les attributs importent, classifiez l'élément comme VALUE OBJECT. […] Traitez-le comme immuable. Ne lui donnez aucune identité.
-
-Vernon ajoute : « même les designers expérimentés butent sur ce choix de temps en temps » (p. 220).
-
-### Les six caractéristiques (p. 221)
-
-Un concept est candidat s'il possède **la plupart** de ces traits : il **mesure, quantifie ou décrit** ; il peut être **immuable** ; il forme un **tout conceptuel** ; il est **complètement remplaçable** ; il se compare par **égalité de valeur** ; il fournit un **comportement sans effet de bord**.
+The most practicable method is **Domain Events + Event Store**: one event type per important state-altering command, published at the end of the command, recorded by a subscriber (p. 216). Experts do not care about everything; the technical team can trace everything for technical reasons: that is **Event Sourcing** (p. 217).
 
 ---
 
-## 12. Mesure, quantifie, décrit (p. 221)
+## 11. VALUE OBJECT: definition and characteristics (p. 219-221)
 
-Un vrai VALUE OBJECT « n'est pas une chose du domaine » : c'est un concept qui mesure, quantifie ou décrit une chose. Une personne a un âge ; l'âge n'est pas une chose, il quantifie des années vécues. Une personne a un nom ; le nom dit comment on l'appelle (p. 221). Ce trait est lié au tout conceptuel : la description n'a de sens que comme unité.
+Examples: numbers, strings, dates, times, composite full name, currency, color, phone number, postal address (p. 219).
 
----
+Counterintuitive thesis, stated plainly: "we should strive to model with VALUE OBJECTS rather than with ENTITIES wherever possible" (p. 220). Better: even when a concept must be an ENTITY, its design should lean toward a **container of Values** rather than a container of child ENTITIES.
 
-## 13. Immuabilité (p. 221-223)
+Reason: "types that measure, quantify, or describe things are easier to create, test, use, optimize, and maintain" (p. 220). The cost of entity-think is documented: the SaaSOvation teams followed "the popular mindset that each element of the model should correspond to its own table"; each object had a primary key, the model became a large costly graph (p. 220).
 
-« Un objet qui est une Value est inchangé après sa création » (p. 221). On passe au constructeur tous les objets dont l'état dépend — directement les attributs, ou des objets servant à les dériver (p. 222).
+Evans's definition is quoted (p. 220):
 
-Nuance capitale : **l'instanciation seule ne garantit pas l'immuabilité**. Après construction, aucune méthode, publique ou cachée, ne doit modifier l'état. Dans `BusinessPriority`, seuls `setRatings()` et `initialize()` peuvent muter, parce qu'ils ne servent que dans la portée de construction ; le setter est privé (p. 222).
+> When only attributes matter, classify the element as a VALUE OBJECT. […] Treat it as immutable. Give it no identity.
 
-Des références à des ENTITIES sont parfois portées, avec prudence : si l'ENTITY change, le Value change, ce qui viole l'immuabilité. Elles doivent servir la **composition, l'expressivité et la commodité**, jamais le projet de muter l'ENTITY à travers le Value (p. 222). Test de décision : « si vous pensez que l'objet doit être muté par son comportement, demandez-vous pourquoi c'est nécessaire » (p. 223). Si l'immuabilité n'a pas de sens, c'est une ENTITY.
+Vernon adds: "even experienced designers stumble over this choice from time to time" (p. 220).
 
----
+### The six characteristics (p. 221)
 
-## 14. Tout conceptuel (p. 223-226)
-
-Un Value peut avoir un, quelques ou plusieurs attributs. Chacun contribue à un tout ; séparé, il ne dit plus rien. Ce n'est pas un regroupement : « le regroupement en soi n'accomplit pas grand-chose si le tout ne décrit pas adéquatement une autre chose du modèle » (p. 223).
-
-Exemple de Ward Cunningham : `{50 000 000 dollars}` a deux attributs qui, séparés, décrivent autre chose ou rien. Le modèle incorrect expose `amount` et `currency` indépendamment ; le client doit savoir les utiliser ensemble. Le modèle correct expose une propriété `worth` de type `MonetaryValue` (p. 223-224). Deux raffinements : `currency` en `String` devrait devenir `Currency`, et `name` en `String` devrait devenir `ThingName`, sinon la logique de capitalisation fuit chez le client, qui fait `substring` et `toUpperCase` (p. 224-225).
-
-**Les constructeurs font partie du pattern.** « Vous ne devez pas permettre que les attributs d'un Value soient peuplés après construction, comme pour construire le tout pièce par pièce » (p. 225) : l'état final est garanti atomiquement.
-
-Dernier argument contre les types de base : patcher `Double` avec `convertToCurrency()` est un triple échec — le comportement se perd dans les responsabilités génériques du flottant, `Double` n'a aucune compréhension des devises, et la classe ne dit rien du domaine (p. 226).
+A concept is a candidate if it has **most** of these traits: it **measures, quantifies, or describes**; it can be **immutable**; it forms a **conceptual whole**; it is **completely replaceable**; it is compared by **value equality**; it provides **side-effect-free behavior**.
 
 ---
 
-## 15. Remplaçabilité (p. 226-227)
+## 12. Measures, quantifies, describes (p. 221)
 
-Un Value immuable est détenu par une ENTITY **tant que son état constant décrit le tout correct**. Sinon, on remplace le Value entier (p. 226).
-
-L'analogie avec les entiers est volontaire : on ne transforme pas `3` en `4`, on affecte `4` à `total`. C'est exactement ce que fait le remplacement pour un Value complexe : `FullName("Vaughn", "Vernon")` devient `FullName("Vaughn", "L", "Vernon")` par affectation d'une nouvelle instance (p. 226-227). Corollaire de revue : si l'on crée une ENTITY **parce que** les attributs doivent changer, l'hypothèse doit être challengée.
+A true VALUE OBJECT "is not a thing of the domain": it is a concept that measures, quantifies, or describes a thing. A person has an age; age is not a thing, it quantifies years lived. A person has a name; the name says how they are called (p. 221). This trait is linked to the conceptual whole: the description makes sense only as a unit.
 
 ---
 
-## 16. Égalité par valeur (p. 227-228)
+## 13. Immutability (p. 221-223)
 
-Deux Values sont égaux si leurs **types** et leurs **attributs** sont égaux (p. 227). Conséquence puissante : parmi plusieurs instances égales, n'importe laquelle peut être assignée à une propriété sans changer sa valeur.
+"An object that is a Value is unchanged after its creation" (p. 221). All objects on which its state depends are passed to the constructor — directly attributes, or objects used to derive them (p. 222).
 
-`equals()` compare donc la classe exacte, puis chaque attribut via ses accesseurs — ce qui autorise les attributs dérivés et suppose un `hashCode()` cohérent (p. 227-228).
+Capital nuance: **instantiation alone does not guarantee immutability**. After construction, no method, public or hidden, must modify state. In `BusinessPriority`, only `setRatings()` and `initialize()` can mutate, because they serve only within construction scope; the setter is private (p. 222).
 
-Cas utile : l'identité d'une racine d'AGGREGATE est un Value. Elle a besoin de l'égalité de valeur et de l'immuabilité, bénéficie du tout conceptuel, et n'a pas besoin d'être remplaçable — une identité de racine ne change jamais — ce qui ne la disqualifie pas (p. 228).
-
----
-
-## 17. Comportement sans effet de bord (p. 228-231)
-
-Une méthode peut être une **Side-Effect-Free Function** : elle produit un résultat sans modifier son propre état (p. 228). Toutes les méthodes d'un Value immuable doivent l'être. C'est la catégorie des **query methods** de la Command-Query Separation : « demander une question à un objet ne doit pas changer la réponse » (p. 229).
-
-L'exemple expressif est `withMiddleInitial("L")`, qui renvoie un nouveau `FullName` composé des parties existantes et de l'initiale fournie (p. 229) : même résultat que le remplacement manuel, mais la logique métier reste dans le modèle au lieu de fuir chez le client (p. 230).
-
-### Quand un Value référence une ENTITY (p. 230-231)
-
-Faut-il autoriser une méthode de Value à modifier une ENTITY passée en paramètre ? Si elle le fait, est-elle encore sans effet de bord ? « Je dis que non, ou moins facilement » (p. 230).
-
-`businessPriority.priorityOf(product)` est condamné pour trois raisons : le Value dépend de la forme d'une ENTITY alors qu'il devrait ne dépendre que de son type et de ceux de ses attributs ; le lecteur ne sait pas quelles parties du `Product` sont utilisées, donc le modèle perd en clarté ; personne ne peut prouver facilement que l'ENTITY n'a pas été modifiée, donc le test devient difficile (p. 230).
-
-Correction : passer uniquement des Values, par exemple `priority(product.businessPriorityTotals())` (p. 231). Et si un type de base (`float`) sert encore à exprimer un concept du langage, c'est qu'un Value dédié manque.
+References to ENTITIES are sometimes carried, cautiously: if the ENTITY changes, the Value changes, which violates immutability. They must serve **composition, expressiveness, and convenience**, never the project of mutating the ENTITY through the Value (p. 222). Decision test: "if you think the object needs to be mutated by its behavior, ask yourself why that is necessary" (p. 223). If immutability makes no sense, it is an ENTITY.
 
 ---
 
-## 18. Intégration minimaliste (p. 232-233)
+## 14. Conceptual whole (p. 223-226)
 
-« Là où c'est possible, utiliser des VALUE OBJECTS pour modéliser les concepts du contexte aval quand des objets du contexte amont y circulent » (p. 232). Le critère est le **nombre de propriétés dont on assume la responsabilité** : moins on en gère, mieux on se porte.
+A Value can have one, a few, or several attributes. Each contributes to a whole; separated, it says nothing more. It is not a grouping: "grouping by itself does not accomplish much if the whole does not adequately describe another thing of the model" (p. 223).
 
-`Moderator` est le cas net. En amont, `User` et `Role` sont deux AGGREGATES riches ; en aval, `Moderator` est un Value qui ne contient **aucun attribut** de `Role` : le nom de la classe capture le rôle joué (p. 233). Il est créé statiquement, sans objectif de synchronisation avec le contexte distant. Ce contrat de qualité « soulage le contexte consommateur d'un fardeau potentiellement lourd » (p. 233).
+Ward Cunningham's example: `{50 000 000 dollars}` has two attributes that, separated, describe something else or nothing. The incorrect model exposes `amount` and `currency` independently; the client must know to use them together. The correct model exposes a `worth` property of type `MonetaryValue` (p. 223-224). Two refinements: `currency` as `String` should become `Currency`, and `name` as `String` should become `ThingName`, otherwise capitalization logic leaks to the client, which does `substring` and `toUpperCase` (p. 224-225).
 
-Exception explicite : si l'objet aval doit être **finalement cohérent** avec l'état partiel d'un agrégat distant, il faut un AGGREGATE en aval. « Mais nous devrions nous efforcer d'éviter ce choix de modélisation là où c'est possible » (p. 233).
+**Constructors are part of the pattern.** "You must not allow the attributes of a Value to be populated after construction, as to build the whole piece by piece" (p. 225): the final state is guaranteed atomically.
 
----
-
-## 19. Types standard (p. 234-239)
-
-Les **Standard Types** sont des objets descriptifs qui indiquent le type des choses : type de téléphone (`Home`, `Mobile`, `Work`, `Other`), devise d'un `MonetaryValue` (`AUD`, `CAD`, `EUR`, `USD`…), voie d'administration d'un médicament (`IV`, `Oral`, `Topical`) (p. 234).
-
-Bénéfice immédiat : une devise **inexistante** ne peut pas être assignée. Avec un `String`, le modèle peut basculer dans un état invalide — l'exemple est la faute `doolars` (p. 234).
-
-Règle de contexte : un Standard Type peut être une ENTITY dans son contexte natif (corps de normalisation, base corporate). « Si possible, nous devrions nous efforcer de les traiter comme des Values dans notre contexte consommateur » (p. 235). Ils mesurent et décrivent, et une instance de `{IV}` vaut n'importe quelle autre instance de `{IV}` : interchangeables, remplaçables, comparables par valeur.
-
-### Enum plutôt que hiérarchie
-
-Un enum Java est « une façon très simple de supporter un Standard Type » : nombre fini de valeurs, léger, sans effet de bord par convention (p. 236). `GroupMemberType` (`GROUP`, `USER`) en est l'exemple.
-
-Description textuelle dans le modèle ? Souvent non : les descriptions « ne sont généralement valides que dans la couche Interface » et peuvent venir d'une propriété de vue (p. 236) — propriété souvent localisée, donc hors du modèle.
-
-L'enum est aussi un objet **State** élégant : les méthodes par défaut répondent `false`, chaque état les redéfinit pour répondre `true` ; l'état change en remplaçant la valeur (p. 236-237). `BacklogItemStatusType` (`PLANNED`, `SCHEDULED`, `COMMITTED`, `DONE`, `REMOVED`) suit le même procédé (p. 237).
-
-### Alternative : Value partagé immuable
-
-Un Value partagé immuable peut venir d'un stock caché, via un **Standard Type Service** ou une **Factory** — un fournisseur par famille. Le client ignore que les valeurs sont stockées ; l'immuabilité rend le cache sûr (p. 238). Limite : les instances créées statiquement ne se mettent pas à jour quand la base de référence change ; les synchroniser demanderait un mécanisme sur mesure, « ce qui pourrait annuler l'utilité potentielle de cette approche » (p. 239). Décision à prendre dès le départ : ces Values ne seront **jamais** mis à jour dans le contexte consommateur.
-
-Préférence finale : pencher vers l'enum, avec génération de code si la catégorie compte beaucoup d'instances (p. 238-239).
+Last argument against primitive types: patching `Double` with `convertToCurrency()` is a triple failure — behavior is lost in the floating-point's generic responsibilities, `Double` has no understanding of currencies, and the class says nothing about the domain (p. 226).
 
 ---
 
-## 20. Tester les VALUE OBJECTS (p. 239-243)
+## 15. Replaceability (p. 226-227)
 
-Les tests sont présentés **avant** l'implémentation, pour piloter le design et montrer l'usage côté client (p. 239). L'intention n'est pas de prouver que le modèle est blindé, mais de démontrer « comment les objets seront utilisés par les clients et ce que ces clients peuvent attendre » (p. 239).
+An immutable Value is held by an ENTITY **as long as its constant state describes the whole correctly**. Otherwise, the entire Value is replaced (p. 226).
 
-Formule à retenir : « si nous écrivions un manuel utilisateur du modèle, nous fournirions ces tests comme les exemples de code les plus appropriés » (p. 239).
-
-`BusinessPriority` calcule quatre sorties : coût en pourcentage, valeur totale, pourcentage de valeur, priorité (p. 240). Le protocole de test d'immuabilité est réutilisable : créer l'instance, en faire une **copie par constructeur de copie**, vérifier l'égalité, exécuter le comportement, vérifier que l'instance et sa copie sont **toujours égales** (p. 241-242). La dernière assertion prouve l'absence d'effet de bord ; elle vaut pour `costPercentage()`, `priority()`, `totalValue()`, `valuePercentage()`.
-
-Enfin : « vos tests de modèle devraient avoir du sens pour vos experts du domaine » (p. 243). Des experts non techniques, un peu aidés, doivent comprendre l'usage, les résultats et le respect du langage.
+The analogy with integers is deliberate: you do not transform `3` into `4`, you assign `4` to `total`. That is exactly what replacement does for a complex Value: `FullName("Vaughn", "Vernon")` becomes `FullName("Vaughn", "L", "Vernon")` by assigning a new instance (p. 226-227). Review corollary: if an ENTITY is created **because** its attributes must change, the assumption should be challenged.
 
 ---
 
-## 21. Implémenter (p. 243-249)
+## 16. Value equality (p. 227-228)
 
-Patron d'implémentation de `BusinessPriority` :
+Two Values are equal if their **types** and **attributes** are equal (p. 227). Powerful consequence: among several equal instances, any one can be assigned to a property without changing its value.
 
-- classe **`final`**, `Serializable` — la sérialisation sert aux échanges distants et à certaines stratégies de persistance (p. 244) ;
-- **au moins deux constructeurs** : le primaire, avec le complément complet de paramètres, et le **constructeur de copie** (p. 244) ;
-- le primaire initialise l'état par des **setters privés** ; lui seul utilise l'auto-délégation (p. 244) ;
-- la copie est **superficielle** : elle délègue au primaire. Une copie profonde est rarement nécessaire, et partager des attributs entre Values immuables n'est jamais un problème (p. 244) ;
-- un **constructeur sans argument, `protected`**, pour Hibernate (p. 247-248) ;
-- `equals()`, `hashCode()`, `toString()` (p. 247) ;
-- des **gardes** dans les setters, même s'ils ne servent qu'une fois (p. 248).
+`equals()` therefore compares the exact class, then each attribute via its accessors — which allows derived attributes and assumes a consistent `hashCode()` (p. 227-228).
 
-Le Value peut porter une **Strategy/Policy** : `costPercentage()`, `priority()`, `riskPercentage()`, `totalValue()`, `valuePercentage()` prennent un `BusinessPriorityTotals` et ne modifient jamais l'instance (p. 245-246). Pas encore de Separated Interface, faute d'une seconde implémentation, mais l'évolution est prévue.
-
-### Nommer fluent
-
-Les méthodes retournent des Values parce que ce sont des query methods, mais **évitent le préfixe `get`** : `valuePercentage()` dit une expression humaine, `getValuePercentage()` une instruction technique (p. 246). Le JavaBean spec a eu « un impact négatif sur le design objet ».
-
-Si un outil exige des getters (EL, OGNL), on passe par un DTO ou un Presentation Model en adaptateur. « Si tout le reste échoue, vous pouvez concevoir vos objets de domaine avec des getters » — mais **jamais** avec des setters publics initialisant l'état : cela violerait l'immuabilité (p. 246).
+Useful case: an AGGREGATE root's identity is a Value. It needs value equality and immutability, benefits from being a conceptual whole, and does not need to be replaceable — a root identity never changes — which does not disqualify it (p. 228).
 
 ---
 
-## 22. Persister les VALUE OBJECTS (p. 249-263)
+## 17. Side-effect-free behavior (p. 228-231)
 
-Cadre : on ne persiste pas un Value isolément, mais **avec l'AGGREGATE qui le contient**, à travers son Repository (p. 249). Toutes les stratégies supposent qu'une ENTITY parente détient la référence.
+A method can be a **Side-Effect-Free Function**: it produces a result without modifying its own state (p. 228). All methods of an immutable Value must be. It is the category of **query methods** in Command-Query Separation: "asking a question of an object should not change the answer" (p. 229).
 
-### 22.1 Rejeter la fuite du modèle de données (p. 249-251)
+The expressive example is `withMiddleInitial("L")`, which returns a new `FullName` composed of the existing parts and the supplied initial (p. 229): same result as manual replacement, but business logic stays in the model instead of leaking to the client (p. 230).
 
-Le cas le plus fréquent est le meilleur : le Value est **dénormalisé dans la ligne de son ENTITY parente**. Stockage et récupération sont propres, optimisés, sans fuite de persistance (p. 249).
+### When a Value references an ENTITY (p. 230-231)
 
-Parfois un Value doit être stocké **comme une ENTITY** du point de vue relationnel : sa ligne, sa clé primaire, par exemple pour une collection. Est-ce une raison d'en faire une ENTITY dans le modèle ? Non (p. 249-250).
+Should a Value method be allowed to modify an ENTITY passed as parameter? If it does, is it still side-effect-free? "I say no, or less easily" (p. 230).
 
-Les quatre questions qui tranchent (p. 250) : le concept est-il une **chose**, ou mesure-t-il / quantifie-t-il / décrit-il ? Possède-t-il, correctement modélisé, la plupart des caractéristiques du Value ? Envisage-t-on une ENTITY **seulement** parce que la base stocke des lignes ? A-t-on besoin d'une identité unique, de se soucier des instances et d'une continuité de changement ?
+`businessPriority.priorityOf(product)` is condemned for three reasons: the Value depends on the shape of an ENTITY whereas it should depend only on its type and those of its attributes; the reader does not know which parts of `Product` are used, so the model loses clarity; nobody can easily prove the ENTITY was not modified, so the test becomes difficult (p. 230).
 
-Réponse type : « Décrit, Oui, Oui, Non » → VALUE OBJECT. On adapte le stockage, pas le concept.
+Fix: pass only Values, for example `priority(product.businessPriorityTotals())` (p. 231). And if a primitive type (`float`) is still used to express a concept of the language, a dedicated Value is missing.
 
-Règle générale : « concevez votre modèle de données pour votre modèle de domaine, pas votre modèle de domaine pour votre modèle de données » (p. 250). Et : « DDD ne consiste pas à structurer les données de façon normalisée » (p. 251). Intégrité référentielle, index et reporting ont leur place — pas dans la conduite du modèle.
+---
 
-### 22.2 ORM et valeur unique (p. 251-253)
+## 18. Minimalist integration (p. 232-233)
 
-Un seul Value : ses attributs vont dans des **colonnes séparées de la ligne du parent**. Hibernate utilise `<component>`, qui dénormalise tout en gardant le Value interrogeable en SQL (p. 251). Un Value peut en contenir un autre : les `<component>` s'imbriquent, comme `BusinessPriority` qui ne porte qu'un `ratings` de type `BusinessPriorityRatings` (p. 252).
+"Where possible, use VALUE OBJECTS to model the concepts of the downstream context when objects from the upstream context circulate there" (p. 232). The criterion is the **number of properties for which responsibility is assumed**: the fewer managed, the better.
 
-Convention de nommage : le **chemin de navigation** devient le nom de colonne — `businessPriority.ratings.benefit` → `business_priority_ratings_benefit`. Résultat : aucun JOIN pour lire un Value profondément imbriqué, et HQL traduit l'expression objet en colonne (p. 252-253).
+`Moderator` is the clear case. Upstream, `User` and `Role` are two rich AGGREGATES; downstream, `Moderator` is a Value containing **no attribute** of `Role`: the class name captures the role played (p. 233). It is created statically, with no synchronization goal with the distant context. This quality contract "relieves the consuming context of a potentially heavy burden" (p. 233).
 
-### 22.3 Valeurs multiples sérialisées en une colonne (p. 254-255)
+Explicit exception: if the downstream object must be **eventually consistent** with the partial state of a distant aggregate, an AGGREGATE is needed downstream. "But we should strive to avoid that modeling choice wherever possible" (p. 233).
 
-On sérialise toute la collection en texte dans une colonne. Trois coûts, énoncés comme critères de refus :
+---
 
-- **Largeur de colonne.** Nombre d'éléments ou taille sérialisée peuvent être indéterminés ; la ligne peut déborder (MySQL InnoDB : 65 535 octets par ligne ; Oracle : 4 000 pour `VARCHAR2`) (p. 254).
-- **Interdiction de requêter.** Les attributs ne sont plus utilisables en SQL. Si l'un doit être requêtable, l'option tombe.
-- **Type utilisateur Hibernate sur mesure.** Il faut écrire sérialisation et désérialisation — le coût le moins gênant, un seul type bien conçu pouvant servir toutes les collections (p. 254-255).
+## 19. Standard types (p. 234-239)
 
-### 22.4 Valeurs multiples sauvegardées comme entité de base de données (p. 255-259)
+**Standard Types** are descriptive objects indicating the type of things: phone type (`Home`, `Mobile`, `Work`, `Other`), currency of a `MonetaryValue` (`AUD`, `CAD`, `EUR`, `USD`…), route of administration of a drug (`IV`, `Oral`, `Topical`) (p. 234).
 
-Le type Value devient une entité **dans le modèle de données**, avec table et clé primaire. Répétition de l'avertissement : cela ne doit pas en faire une ENTITY dans le domaine (p. 255).
+Immediate benefit: a **nonexistent** currency cannot be assigned. With a `String`, the model can slip into an invalid state — the example is the typo `doolars` (p. 234).
 
-Le surrogate est caché par deux Layer Supertypes : `IdentifiedDomainObject` puis `IdentifiedValueObject`, sous-classe marqueur dont le nom documente le compromis (p. 255-256).
+Context rule: a Standard Type can be an ENTITY in its native context (standards body, corporate database). "If possible, we should strive to treat them as Values in our consuming context" (p. 235). They measure and describe, and an instance of `{IV}` is worth any other instance of `{IV}`: interchangeable, replaceable, comparable by value.
 
-`GroupMember` est un Value collecté par la racine `Group`. Il reçoit un surrogate, est mappé en `<one-to-many>`, et « à tout autre égard nous avons affaire à une entité, mais **seulement du point de vue du modèle de données** » (p. 259).
+### Enum rather than hierarchy
 
-Fuite résiduelle, assumée : lors d'un remplacement complet de collection, appeler `clear()` avant de réassigner, sinon Hibernate laisse des orphelins (p. 258). En revanche, `remove()` sur un élément unique est couvert automatiquement : aucune fuite dans ce cas.
+A Java enum is "a very simple way to support a Standard Type": finite number of values, lightweight, side-effect-free by convention (p. 236). `GroupMemberType` (`GROUP`, `USER`) is the example.
 
-### 22.5 Table de jointure (p. 260)
+Textual description in the model? Often not: descriptions "are usually valid only in the Interface layer" and can come from a view property (p. 236) — a property often localized, hence outside the model.
 
-Hibernate sait persister une collection dans une table dédiée, avec l'identité du parent en clé étrangère, sans donner de caractéristiques d'entité au Value : `<composite-element>` (p. 260). Trois faiblesses : une **jointure** reste nécessaire ; si la collection est un `Set`, **aucun attribut ne peut être nul**, car ils servent de clé composite pour retrouver et supprimer l'élément ; le Value mappé **ne peut pas lui-même contenir une collection**.
+The enum is also an elegant **State** object: default methods answer `false`, each state overrides them to answer `true`; state changes by replacing the value (p. 236-237). `BacklogItemStatusType` (`PLANNED`, `SCHEDULED`, `COMMITTED`, `DONE`, `REMOVED`) follows the same procedure (p. 237).
 
-Verdict : « je trouve cette approche de mapping suffisamment limitante pour mériter d'être généralement évitée » (p. 260). Mieux vaut un surrogate bien caché.
+### Alternative: shared immutable Value
+
+A shared immutable Value can come from a cached stock, via a **Standard Type Service** or a **Factory** — one provider per family. The client does not know values are stored; immutability makes the cache safe (p. 238). Limit: statically created instances do not update when the reference database changes; synchronizing them would require a custom mechanism, "which could negate the potential usefulness of this approach" (p. 239). Decision to make from the start: these Values will **never** be updated in the consuming context.
+
+Final preference: lean toward the enum, with code generation if the category has many instances (p. 238-239).
+
+---
+
+## 20. Testing VALUE OBJECTS (p. 239-243)
+
+Tests are presented **before** the implementation, to drive the design and show client-side usage (p. 239). The intention is not to prove the model is bulletproof, but to demonstrate "how the objects will be used by clients and what those clients can expect" (p. 239).
+
+Formula to remember: "if we were writing a user manual for the model, we would provide these tests as the most appropriate code examples" (p. 239).
+
+`BusinessPriority` calculates four outputs: cost percentage, total value, value percentage, priority (p. 240). The immutability test protocol is reusable: create the instance, make a **copy via copy constructor**, check equality, execute behavior, check that the instance and its copy are **still equal** (p. 241-242). The last assertion proves absence of side effects; it holds for `costPercentage()`, `priority()`, `totalValue()`, `valuePercentage()`.
+
+Finally: "your model tests should make sense to your domain experts" (p. 243). Non-technical experts, slightly helped, must understand usage, results, and respect for the language.
+
+---
+
+## 21. Implementing (p. 243-249)
+
+Implementation pattern for `BusinessPriority`:
+
+- **`final`** class, `Serializable` — serialization serves remote exchanges and some persistence strategies (p. 244);
+- **at least two constructors**: the primary, with the full parameter list, and the **copy constructor** (p. 244);
+- the primary initializes state through **private setters**; only it uses self-delegation (p. 244);
+- the copy is **shallow**: it delegates to the primary. A deep copy is rarely necessary, and sharing attributes between immutable Values is never a problem (p. 244);
+- a **`protected` no-argument constructor**, for Hibernate (p. 247-248);
+- `equals()`, `hashCode()`, `toString()` (p. 247);
+- **guards** in the setters, even if used only once (p. 248).
+
+The Value can carry a **Strategy/Policy**: `costPercentage()`, `priority()`, `riskPercentage()`, `totalValue()`, `valuePercentage()` take a `BusinessPriorityTotals` and never modify the instance (p. 245-246). No Separated Interface yet, for lack of a second implementation, but evolution is planned.
+
+### Fluent naming
+
+Methods return Values because they are query methods, but **avoid the `get` prefix**: `valuePercentage()` says a human expression, `getValuePercentage()` a technical instruction (p. 246). The JavaBean spec had "a negative impact on object design".
+
+If a tool requires getters (EL, OGNL), use a DTO or a Presentation Model as adapter. "If all else fails, you can design your domain objects with getters" — but **never** with public setters initializing state: that would violate immutability (p. 246).
+
+---
+
+## 22. Persisting VALUE OBJECTS (p. 249-263)
+
+Framework: a Value is not persisted in isolation, but **with the AGGREGATE that contains it**, through its Repository (p. 249). All strategies assume a parent ENTITY holds the reference.
+
+### 22.1 Rejecting the data-model leak (p. 249-251)
+
+The most frequent case is the best: the Value is **denormalized in its parent ENTITY's row**. Storage and retrieval are clean, optimized, without persistence leak (p. 249).
+
+Sometimes a Value must be stored **as an ENTITY** from the relational point of view: its row, its primary key, for example for a collection. Is that a reason to make it an ENTITY in the model? No (p. 249-250).
+
+The four deciding questions (p. 250): is the concept a **thing**, or does it measure / quantify / describe? Does it, correctly modeled, have most of the Value characteristics? Is an ENTITY considered **only** because the database stores rows? Is there a need for a unique identity, to care about instances, and for change continuity?
+
+Typical answer: "Describes, Yes, Yes, No" → VALUE OBJECT. Storage is adapted, not the concept.
+
+General rule: "design your data model for your domain model, not your domain model for your data model" (p. 250). And: "DDD is not about structuring data in a normalized way" (p. 251). Referential integrity, indexes, and reporting have their place — not in driving the model.
+
+### 22.2 ORM and single value (p. 251-253)
+
+A single Value: its attributes go into **separate columns in the parent's row**. Hibernate uses `<component>`, which denormalizes everything while keeping the Value queryable in SQL (p. 251). A Value can contain another: `<component>` elements nest, like `BusinessPriority` carrying only a `ratings` of type `BusinessPriorityRatings` (p. 252).
+
+Naming convention: the **navigation path** becomes the column name — `businessPriority.ratings.benefit` → `business_priority_ratings_benefit`. Result: no JOIN to read a deeply nested Value, and HQL translates the object expression into a column (p. 252-253).
+
+### 22.3 Multiple values serialized in one column (p. 254-255)
+
+The whole collection is serialized as text in a column. Three costs, stated as rejection criteria:
+
+- **Column width.** Number of elements or serialized size may be indeterminate; the row can overflow (MySQL InnoDB: 65,535 bytes per row; Oracle: 4,000 for `VARCHAR2`) (p. 254).
+- **No querying.** Attributes are no longer usable in SQL. If one must be queryable, the option falls.
+- **Custom Hibernate user type.** Serialization and deserialization must be written — the least troublesome cost, one well-designed type being able to serve all collections (p. 254-255).
+
+### 22.4 Multiple values saved as a database entity (p. 255-259)
+
+The Value type becomes an entity **in the data model**, with table and primary key. Repetition of the warning: this must not make it an ENTITY in the domain (p. 255).
+
+The surrogate is hidden by two Layer Supertypes: `IdentifiedDomainObject` then `IdentifiedValueObject`, a marker subclass whose name documents the compromise (p. 255-256).
+
+`GroupMember` is a Value collected by the `Group` root. It receives a surrogate, is mapped as `<one-to-many>`, and "in every other respect we are dealing with an entity, but **only from the data-model point of view**" (p. 259).
+
+Residual leak, accepted: when fully replacing a collection, call `clear()` before reassigning, otherwise Hibernate leaves orphans (p. 258). On the other hand, `remove()` on a single element is covered automatically: no leak in that case.
+
+### 22.5 Join table (p. 260)
+
+Hibernate can persist a collection in a dedicated table, with the parent's identity as foreign key, without giving entity characteristics to the Value: `<composite-element>` (p. 260). Three weaknesses: a **join** is still needed; if the collection is a `Set`, **no attribute can be null**, because they serve as a composite key to find and delete the element; the mapped Value **cannot itself contain a collection**.
+
+Verdict: "I find this mapping approach limiting enough that it should generally be avoided" (p. 260). Better a well-hidden surrogate.
 
 ### 22.6 Enum-as-state (p. 261-263)
 
-Les enums Java exigent une technique dédiée : « à ce jour, la communauté Hibernate ne supporte pas les enums comme type de propriété prêt à l'emploi » (p. 261). Il faut un **custom user type**. La réponse simple — stocker la représentation textuelle — mène à cette classe `EnumUserType` à écrire (p. 262). Le mapping référence le type par son chemin complet, et la colonne est un `VARCHAR(5)`, assez large pour `GROUP` ou `USER` (p. 262-263).
+Java enums require a dedicated technique: "to date, the Hibernate community does not support enums as a ready-to-use property type" (p. 261). A **custom user type** is needed. The simple answer — storing the textual representation — leads to this `EnumUserType` class to write (p. 262). The mapping references the type by its full path, and the column is a `VARCHAR(5)`, wide enough for `GROUP` or `USER` (p. 262-263).
 
 ---
 
-## 23. Tableau de décision ENTITY / VALUE OBJECT
+## 23. ENTITY / VALUE OBJECT decision table
 
-| Situation | Réponse | Page |
+| Situation | Answer | Page |
 |---|---|---|
-| Distinguer l'objet de tous les autres est une contrainte obligatoire | ENTITY | 171 |
-| L'objet doit changer continuellement, longtemps, en restant « le même » | ENTITY | 172 |
-| Le mot « change » revient, et l'on ne veut pas remplacer l'objet entier | ENTITY | 192, 199 |
-| Il faut retrouver une instance parmi beaucoup (authentification) | ENTITY | 192 |
-| Un agrégat aval doit rester finalement cohérent avec un agrégat distant | ENTITY (AGGREGATE) | 233 |
-| Le concept mesure, quantifie ou décrit une chose | VALUE OBJECT | 221 |
-| Le concept est remplaçable en bloc quand la description change | VALUE OBJECT | 226 |
-| Le concept est un identifiant d'agrégat | VALUE OBJECT | 228 |
-| Le concept représente un rôle d'un agrégat amont, sans synchronisation | VALUE OBJECT | 232-233 |
-| Le concept est un type descriptif (devise, type de téléphone) | VALUE OBJECT, souvent enum | 234-237 |
-| Le seul argument pour une ENTITY est que la base stocke des lignes | VALUE OBJECT | 250 |
-| Un booléen ou un nombre simple, auto-suffisant, sans comportement | attribut simple acceptable | 232 |
-| Deux attributs décrivent ensemble une mesure (`amount` + `currency`) | VALUE OBJECT (tout conceptuel) | 223-224 |
-| Une `String` porte de la logique de domaine | VALUE OBJECT dédié | 225 |
-| Un `Double` porte de la logique de devise | VALUE OBJECT dédié | 226 |
-| Le concept doit muter par son comportement, sans remplacement possible | ENTITY | 223 |
+| Distinguishing the object from all others is a mandatory constraint | ENTITY | 171 |
+| The object must change continually, over a long time, while staying "the same" | ENTITY | 172 |
+| The word "change" recurs, and one does not want to replace the whole object | ENTITY | 192, 199 |
+| An instance must be found among many (authentication) | ENTITY | 192 |
+| A downstream aggregate must remain eventually consistent with a distant aggregate | ENTITY (AGGREGATE) | 233 |
+| The concept measures, quantifies, or describes a thing | VALUE OBJECT | 221 |
+| The concept is replaceable as a whole when the description changes | VALUE OBJECT | 226 |
+| The concept is an aggregate identifier | VALUE OBJECT | 228 |
+| The concept represents a role of an upstream aggregate, without synchronization | VALUE OBJECT | 232-233 |
+| The concept is a descriptive type (currency, phone type) | VALUE OBJECT, often enum | 234-237 |
+| The only argument for an ENTITY is that the database stores rows | VALUE OBJECT | 250 |
+| A boolean or simple number, self-sufficient, without behavior | simple attribute acceptable | 232 |
+| Two attributes together describe a measure (`amount` + `currency`) | VALUE OBJECT (conceptual whole) | 223-224 |
+| A `String` carries domain logic | dedicated VALUE OBJECT | 225 |
+| A `Double` carries currency logic | dedicated VALUE OBJECT | 226 |
+| The concept must mutate through its behavior, with no possible replacement | ENTITY | 223 |
 
 ---
 
-## 24. Tableau des quatre stratégies d'identité
+## 24. Table of the four identity strategies
 
-| Stratégie | Qui la génère | Quand | Coût | Page |
+| Strategy | Who generates it | When | Cost | Page |
 |---|---|---|---|---|
-| Fournie par l'utilisateur | L'humain, à la saisie ou par sélection | Avant la création | Identité unique mais incorrecte ; correction coûteuse ; workflow ; convient mal au haut débit | 174-175 |
-| Générée par l'application | Un algorithme (UUID/GUID, éventuellement composite lisible) | Tôt, avant persistance | Identifiant long et non lisible ; overhead mémoire possible ; à cacher de l'UI | 175-178 |
-| Générée par la persistance | Séquence ou auto-incrément | Tard, à l'insertion (ou tôt via une requête dédiée) | Aller-retour base ; trous si cache perdu ; identité absente avant le `save` | 179-182 |
-| Assignée par un autre BOUNDED CONTEXT | Le système amont, avec sélection humaine | Avant la création locale | Appariement flou, copie d'état, synchronisation par événements ; « la plus complexe » | 183 |
+| Supplied by the user | The human, on input or by selection | Before creation | Unique but possibly wrong identity; costly correction; workflow; poorly suited to high throughput | 174-175 |
+| Generated by the application | An algorithm (UUID/GUID, possibly readable composite) | Early, before persistence | Long, unreadable identifier; possible memory overhead; hide from UI | 175-178 |
+| Generated by persistence | Sequence or auto-increment | Late, on insertion (or early via dedicated query) | Database round-trip; holes if cache lost; identity absent before `save` | 179-182 |
+| Assigned by another BOUNDED CONTEXT | The upstream system, with human selection | Before local creation | Fuzzy matching, state copying, event synchronization; "the most complex" | 183 |
 
-Deux règles complètent le tableau : **tôt par défaut** si un Domain Event doit porter l'identité ou si des ENTITIES neuves entrent dans un `Set` (p. 184-185) ; **surrogate séparé** si l'ORM impose son type natif, caché et jamais utilisé comme identité de domaine (p. 186-188).
+Two rules complete the table: **early by default** if a Domain Event must carry the identity or if new ENTITIES enter a `Set` (p. 184-185); **separate surrogate** if the ORM imposes its native type, hidden and never used as domain identity (p. 186-188).
 
 ---
 
-## 25. Tableau des stratégies de persistance des VALUE OBJECTS
+## 25. Table of VALUE OBJECT persistence strategies
 
-| Stratégie | Quand | Ce qu'elle coûte au modèle | Page |
+| Strategy | When | What it costs the model | Page |
 |---|---|---|---|
-| Dénormalisée dans la ligne du parent (`<component>`) | Un seul Value, attributs bornés | Rien : mapping optimal, requêtable, sans jointure | 251-253 |
-| Sérialisée en une seule colonne | Collection, attributs non requêtés, largeur prévisible | Type utilisateur à écrire ; attributs non interrogeables ; risque de débordement | 254-255 |
-| Sauvegardée comme entité de base (surrogate + table) | Collection à requêter, `Set` pouvant contenir des nuls | Identité technique cachée ; `clear()` obligatoire avant remplacement | 255-259 |
-| Table de jointure (`<composite-element>`) | Collection sans nul, Value sans collection imbriquée | Jointure systématique ; contraintes fortes ; « généralement à éviter » | 260 |
-| Enum-as-state (custom user type) | Standard Type ou State en enum | Type utilisateur Hibernate à écrire ; texte en base | 261-263 |
+| Denormalized in the parent row (`<component>`) | A single Value, bounded attributes | Nothing: optimal mapping, queryable, no join | 251-253 |
+| Serialized in a single column | Collection, non-queried attributes, predictable width | User type to write; non-interrogable attributes; overflow risk | 254-255 |
+| Saved as a database entity (surrogate + table) | Collection to query, `Set` possibly containing nulls | Hidden technical identity; mandatory `clear()` before replacement | 255-259 |
+| Join table (`<composite-element>`) | Null-free collection, Value without nested collection | Systematic join; strong constraints; "generally to avoid" | 260 |
+| Enum-as-state (custom user type) | Standard Type or State as enum | Hibernate user type to write; text in database | 261-263 |
 
 ---
 
-## Signaux d'alerte
+## Warning signals
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Chaque concept a sa table et sa clé primaire | Entity-think ; le modèle devient un grand graphe coûteux | 220 |
-| Le « modèle de domaine » est surtout des getters et setters | Anemic Domain Model ; on a fait de l'ER en Java | 171, 191 |
-| Un concept est une ENTITY uniquement parce que la base stocke plusieurs lignes | Impedance mismatch, pas un principe DDD | 250, 255 |
-| `equals()` compare l'identité, mais elle vaut `null`/`0`/`-1` à la création | Des ENTITIES neuves disparaissent d'un `Set` | 185 |
-| Un UUID complet est affiché dans une vue | « Nous ne voulons normalement pas » le montrer | 177 |
-| Un setter d'identité est public ou modifiable après coup | L'identité doit rester stable toute la vie de l'objet | 188-189 |
-| La méthode `validate()` de l'ENTITY contient les règles | La validation change plus vite que l'objet | 211 |
-| Le validateur lève une exception à la première erreur | Il faut collecter l'ensemble des résultats | 211 |
-| Un VALUE OBJECT possède un setter public ou un `update()` | Violation directe de l'immuabilité | 246 |
-| Un client fait `substring` / `toUpperCase` sur un attribut `String` | La logique de domaine a fui hors du modèle | 225 |
-| Une méthode de Value prend une ENTITY en paramètre | On ne peut pas prouver l'absence d'effet de bord | 230 |
-| Une collection de Values est remplacée sans `clear()` | Éléments orphelins en base | 258 |
-| Un Value aval est maintenu synchronisé avec son contexte d'origine | Il fallait un AGGREGATE aval, pas un Value | 233 |
-| Un enum est mappé comme propriété Hibernate standard | Aucun support prêt à l'emploi ; custom user type requis | 261 |
-| Un `String` porte une devise ou un type de téléphone | Une valeur inexistante (`doolars`) devient représentable | 234 |
+| Every concept has its table and primary key | Entity-think; the model becomes a large costly graph | 220 |
+| The "domain model" is mostly getters and setters | Anemic Domain Model; ER was done in Java | 171, 191 |
+| A concept is an ENTITY only because the database stores several rows | Impedance mismatch, not a DDD principle | 250, 255 |
+| `equals()` compares identity, but it is `null`/`0`/`-1` at creation | New ENTITIES disappear from a `Set` | 185 |
+| A full UUID is displayed in a view | "We normally do not want to" show it | 177 |
+| An identity setter is public or modifiable afterward | Identity must remain stable for the object's whole life | 188-189 |
+| The ENTITY `validate()` method contains the rules | Validation changes faster than the object | 211 |
+| The validator throws at the first error | The complete set of results must be collected | 211 |
+| A VALUE OBJECT has a public setter or an `update()` | Direct violation of immutability | 246 |
+| A client does `substring` / `toUpperCase` on a `String` attribute | Domain logic has leaked out of the model | 225 |
+| A Value method takes an ENTITY as parameter | Absence of side effect cannot be proven | 230 |
+| A collection of Values is replaced without `clear()` | Orphan elements in the database | 258 |
+| A downstream Value is kept synchronized with its origin context | A downstream AGGREGATE was needed, not a Value | 233 |
+| An enum is mapped as a standard Hibernate property | No ready-to-use support; custom user type required | 261 |
+| A `String` carries a currency or phone type | A nonexistent value (`doolars`) becomes representable | 234 |
 
 ---
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Laisser le modèle de données dicter le modèle de domaine.** « Concevez votre modèle de données pour votre modèle de domaine, pas l'inverse » (p. 250). Créer une ENTITY parce que la table a une clé primaire est un renversement interdit (p. 250, 255).
-- **Utiliser une valeur saisie par l'utilisateur comme identité unique sans en mesurer le coût.** Elle peut être unique et fausse ; la correction entre alors en conflit avec l'immuabilité (p. 174-175). Si elle doit rester modifiable, elle est propriété de matching.
-- **Générer l'identité tard quand un Domain Event doit la porter.** L'événement partirait sans identité valide (p. 184).
-- **Laisser `equals()` comparer une identité non encore assignée.** Les nouvelles ENTITIES deviennent égales et le `Set` en perd (p. 185).
-- **Exposer le surrogate d'ORM au modèle ou aux clients.** Sa visibilité « constitue une fuite de persistance » (p. 186-187).
-- **Enfouir la validation dans l'ENTITY, ou s'arrêter à la première erreur.** Elle change plus vite que l'objet, lui donne trop de responsabilités, et le processus doit collecter un ensemble complet de résultats (p. 211).
-- **Donner des setters publics à un VALUE OBJECT.** « Cela violerait leur caractéristique essentielle d'immuabilité » (p. 246).
-- **Faire muter un Value par son comportement.** Si la mutation est réellement nécessaire, c'est une ENTITY (p. 223).
-- **Faire prendre une ENTITY en paramètre à une méthode de Value** quand on peut passer des Values : l'absence d'effet de bord devient indémontrable (p. 230-231).
-- **Utiliser `<composite-element>` par défaut.** Vernon le juge assez limitant pour mériter « d'être généralement évité » (p. 260).
+- **Letting the data model dictate the domain model.** "Design your data model for your domain model, not the reverse" (p. 250). Creating an ENTITY because the table has a primary key is a forbidden reversal (p. 250, 255).
+- **Using a user-entered value as unique identity without measuring the cost.** It can be unique and wrong; correction then conflicts with immutability (p. 174-175). If it must remain modifiable, it is a matching property.
+- **Generating identity late when a Domain Event must carry it.** The event would leave without a valid identity (p. 184).
+- **Letting `equals()` compare an identity not yet assigned.** New ENTITIES become equal and the `Set` loses some (p. 185).
+- **Exposing the ORM surrogate to the model or clients.** Its visibility "constitutes a persistence leak" (p. 186-187).
+- **Burying validation in the ENTITY, or stopping at the first error.** It changes faster than the object, gives it too many responsibilities, and the process must collect a complete set of results (p. 211).
+- **Giving public setters to a VALUE OBJECT.** "That would violate their essential characteristic of immutability" (p. 246).
+- **Mutating a Value through its behavior.** If mutation is genuinely necessary, it is an ENTITY (p. 223).
+- **Having a Value method take an ENTITY as parameter** when Values can be passed: absence of side effect becomes unprovable (p. 230-231).
+- **Using `<composite-element>` by default.** Vernon judges it limiting enough to merit "generally being avoided" (p. 260).

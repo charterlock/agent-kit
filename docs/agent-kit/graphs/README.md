@@ -1,23 +1,23 @@
-# Registre des sous-graphes
+# Subgraph registry
 
-Un sous-graphe réutilisable est un **contrat versionné**, pas un exemple à recopier. Le registre vit ici : un fichier `.graph` par sous-graphe, résolu par `uses: nom@version`. La note de design — état de l'art, options écartées, limites — est dans [`design.md`](design.md).
+A reusable subgraph is a **versioned contract**, not an example to copy. The registry lives here: one `.graph` file per subgraph, resolved by `uses: name@version`. The design note — state of the art, discarded options, limits — is in [`design.md`](design.md).
 
-## Pourquoi un registre
+## Why a registry
 
-Un graphe plat oblige à recopier une méthode dans chaque parcours. La copie dérive : une porte corrigée dans un endroit reste fausse dans l'autre. Le registre donne une seule définition, une version, et un contrat d'entrée/sortie.
+A flat graph forces a method to be copied into every path. The copy drifts: a gate fixed in one place remains wrong in the other. The registry provides a single definition, a version, and an input/output contract.
 
-La distinction est celle de BPMN :
+The distinction is BPMN's:
 
-- **embedded subprocess** : même identité, même portée, pas de résultat propre. Utile pour grouper.
-- **call activity** : instance séparée, état propre, version, portes propres. Utile pour réutiliser.
+- **embedded subprocess**: same identity, same scope, no result of its own. Useful for grouping.
+- **call activity**: separate instance, own state, version, own gates. Useful for reuse.
 
-Un sous-graphe qui a son propre cycle de vie, sa propre suspension et ses propres portes est un **call**.
+A subgraph that has its own lifecycle, its own suspension and its own gates is a **call**.
 
-## Le contrat
+## The contract
 
 ```text
 node s3
-  does: faire exécuter S3 par tdd-worker
+  does: have tdd-worker execute S3
   uses: tdd-microcycle@1
   with: scenario=S3, test-command=`pytest -q -k S3`, test-path=tests/, src-path=src/
   out: s3-proof
@@ -27,33 +27,33 @@ node s3
   fail: suspend:dev-stuck
 ```
 
-| Champ | Rôle | Refusé si |
+| Field | Role | Rejected if |
 |---|---|---|
-| `uses` | `nom@version` du sous-graphe | version absente, sous-graphe introuvable |
-| `with` | les entrées déclarées par le sous-graphe | entrée manquante ou inconnue |
-| `out` | lie les sorties du sous-graphe | sortie non liée |
-| `max` | borne les réessais de l'appel | boucle sans borne |
-| `max-depth` | borne la profondeur d'appel | hors 1..8, ou plus petit que la profondeur réelle |
-| `pass` / `fail` | les arêtes après succès ou échec | cible inexistante |
+| `uses` | `name@version` of the subgraph | version missing, subgraph not found |
+| `with` | the inputs declared by the subgraph | missing or unknown input |
+| `out` | binds the subgraph outputs | unbound output |
+| `max` | bounds retries of the call | unbounded loop |
+| `max-depth` | bounds call depth | outside 1..8, or smaller than the actual depth |
+| `pass` / `fail` | the edges after success or failure | non-existent target |
 
-Un nœud d'appel **ne porte ni `check`, ni `gate`, ni `sees`** : la porte est celle du sous-graphe. Une seconde porte sur le nœud d'appel peut contredire la première.
+A call node **carries neither `check`, nor `gate`, nor `sees`**: the gate is the subgraph's. A second gate on the call node can contradict the first.
 
-Un sous-graphe appelé :
+A called subgraph:
 
-- déclare une `version` entière ;
-- déclare ses `inputs` et `outputs` ;
-- a **exactement un `stop`** ;
-- a **au moins une porte exécutable** ;
-- ne se rappelle pas lui-même : les cycles d'appels sont refusés.
+- declares an integer `version`;
+- declares its `inputs` and `outputs`;
+- has **exactly one `stop`**;
+- has **at least one executable gate**;
+- does not call itself: call cycles are rejected.
 
-L'hôte qui exécute le call préfixe les suspensions de l'enfant (`s3.test-design`), mappe son échec sur l'arête `fail` du parent, et conserve son histoire comme preuve. Le kit livre le contrat ; il ne livre pas l'exécuteur.
+The host executing the call prefixes the child's suspensions (`s3.test-design`), maps its failure to the parent's `fail` edge, and keeps its history as evidence. The kit ships the contract; it does not ship the executor.
 
-Pour une implémentation en TDD, un appel = un scénario ou finding ; pas de nœud `red` fourre-tout qui écrit tous les tests avant un `implement` global (test-first par lot).
+For a TDD implementation, one call = one scenario or finding; no catch-all `red` node that writes all tests before a global `implement` (batch test-first).
 
-## Le sous-graphe livré
+## The shipped subgraph
 
-[`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1` : trois phases (`red`, `green`, `refactor`), une porte et une frontière d'écriture par phase, une seule sortie, une suspension `test-design`. Les trois phases sont exécutées par un agent (`agent: true`) ; `red` écrit l'empreinte des fichiers de `${test-path}` dans `.agentkit/tdd/${scenario}.sha256`, et `green` comme `refactor` vérifient que cette empreinte est inchangée en plus de leur frontière d'écriture (`git status --porcelain`) ; `red` vérifie aussi que `${src-path}` n'a pas bougé depuis le dernier `green`/`refactor` (`.agentkit/tdd/src.sha256`), que `green` et `refactor` réécrivent après leur porte. Le test rouge ne peut donc être ni réécrit ni affaibli, et les cycles suivants peuvent repartir d'un `${src-path}` déjà modifié. Le nœud d'appel du graphe `feature-to-docs` l'utilise ; un graphe de correction de revue l'appelle une fois par finding.
+[`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1`: three phases (`red`, `green`, `refactor`), one gate and one write boundary per phase, a single exit, a `test-design` suspension. The three phases are executed by an agent (`agent: true`); `red` writes the fingerprint of the files in `${test-path}` in `.agentkit/tdd/${scenario}.sha256`, and `green` as well as `refactor` check that this fingerprint is unchanged in addition to their write boundary (`git status --porcelain`); `red` also checks that `${src-path}` has not moved since the last `green`/`refactor` (`.agentkit/tdd/src.sha256`), which `green` and `refactor` rewrite after their gate. The red test can therefore be neither rewritten nor weakened, and subsequent cycles can restart from an already modified `${src-path}`. The call node of the `feature-to-docs` graph uses it; a review-fix graph calls it once per finding.
 
-## Ce que le contrat ne prouve pas
+## What the contract does not prove
 
-Le call ne rend pas le sous-graphe plus honnête. Si la porte `red` est faible, l'appel hérite de la faiblesse. La preuve externe reste le rejeu du test sur le code d'avant le correctif — une commande de CI, pas une propriété du format.
+The call does not make the subgraph more honest. If the `red` gate is weak, the call inherits the weakness. The external proof remains replaying the test on the code from before the fix — a CI command, not a property of the format.

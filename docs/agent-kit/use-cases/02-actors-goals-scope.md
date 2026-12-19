@@ -1,112 +1,112 @@
-# Acteurs, buts et portée
+# Actors, goals and scope
 
-## Acteur
+## Actor
 
 > An actor is anything having behavior. (p. 28)
 
-Un acteur peut être une personne, un groupe, une organisation, un logiciel, un matériel. Le mot exact serait **rôle** : « le rôle qu'une personne joue au moment où elle utilise le système » (p. 28). Le livre garde « acteur » parce que l'industrie l'a adopté.
+An actor can be a person, a group, an organization, software, hardware. The exact word would be **role**: "the role that a person plays at the moment they use the system" (p. 28). The book keeps "actor" because the industry has adopted it.
 
-### Quatre sortes d'acteurs
+### Four kinds of actors
 
-| Sorte | Rôle |
+| Kind | Role |
 |---|---|
-| le système étudié (SuD) | acteur spécial, jamais primaire ni secondaire |
-| ses sous-systèmes | acteurs internes, uniquement en boîte blanche |
-| l'acteur primaire | celui dont le but définit le cas d'usage |
-| l'acteur secondaire | celui qui rend un service au SuD |
+| the system under discussion (SuD) | special actor, never primary nor secondary |
+| its subsystems | internal actors, only in white-box mode |
+| the primary actor | the one whose goal defines the use case |
+| the secondary actor | the one that provides a service to the SuD |
 
-**Acteur primaire.** « The one and only primary actor of a use case is the external actor whose goal the use case is trying to satisfy » (p. 28). Quand celui qui déclenche n'est pas celui qui gagne, le livre préfère **celui à qui le cas d'usage apporte de la valeur**. Exemple : le service marketing exige un cas d'usage déclenché par un employé ; l'acteur primaire est le marketing, pas l'employé (p. 29).
+**Primary actor.** "The one and only primary actor of a use case is the external actor whose goal the use case is trying to satisfy" (p. 28). When the one who triggers is not the one who gains, the book prefers **the one to whom the use case brings value**. Example: the marketing department requires a use case triggered by an employee; the primary actor is marketing, not the employee (p. 29).
 
-Un déclencheur peut être **le temps** : minuit, fin de mois. Il n'y a alors pas d'opérateur ; l'acteur primaire est celui qui se soucie que le cas d'usage s'exécute (p. 29).
+A trigger can be **time**: midnight, end of month. Then there is no operator; the primary actor is the one who cares that the use case runs (p. 29).
 
-**Acteur secondaire.** Il fournit un service au SuD : imprimante, service web, bureau du coroner. « Secondary » ne veut pas dire « secondaire en importance » (p. 29).
+**Secondary actor.** It provides a service to the SuD: printer, web service, coroner's office. "Secondary" does not mean "secondary in importance" (p. 29).
 
-### Les acteurs sont importants, puis ne le sont plus, puis le redeviennent
+### Actors matter, then do not, then matter again
 
-| Moment | Utilité des acteurs |
+| Moment | Usefulness of actors |
 |---|---|
-| début du recueil | brainstormer les acteurs pour trouver les buts ; caractériser les compétences des utilisateurs ; produire la liste acteur-but (p. 29-30) |
-| pendant l'écriture | presque nulle : un cas d'usage sert plusieurs rôles, le nom de l'acteur primaire se dégrade en « order taker » (p. 30) |
-| avant la livraison | décisive : découpage en lots, niveaux de sécurité, plan de formation (p. 30) |
+| start of elicitation | brainstorm actors to find goals; characterize user skills; produce the actor-goal list (p. 29-30) |
+| while writing | almost none: a use case serves several roles, the primary actor's name degrades to "order taker" (p. 30) |
+| before delivery | decisive: splitting into batches, security levels, training plan (p. 30) |
 
-Conséquence pratique : **ne pas se battre sur le nom exact de l'acteur primaire**. Se tromper coûte peu ; oublier un acteur au début coûte une partie des exigences (p. 30).
+Practical consequence: **do not fight over the exact name of the primary actor**. Getting it wrong costs little; forgetting an actor at the start costs part of the requirements (p. 30).
 
-### Liste des acteurs
+### Actor list
 
-Deux colonnes : nom du rôle, caractérisation des compétences (p. 32). Exemple du livre : « Customer — personne entrant de la rue, capable d'utiliser un écran tactile, mais pas un GUI subtil ; peut avoir des difficultés de lecture, être myope ou daltonienne ». Le livre le classe « relativement utile, mais pas crucial » (p. 32).
+Two columns: role name, characterization of skills (p. 32). Book example: "Customer — person walking in off the street, able to use a touch screen, but not a subtle GUI; may have reading difficulties, be nearsighted or colorblind". The book rates it "relatively useful, but not crucial" (p. 32).
 
-## Partie prenante
+## Stakeholder
 
 > A stakeholder is someone with a vested interest in the behavior of the use case, even if they never interact directly with the system. (p. 31)
 
-Le conseil d'administration d'une banque, le fisc, un organisme de régulation : ils ne tapent rien dans le système mais ont des intérêts à protéger. Ils **n'apparaissent pas** dans le texte du cas d'usage ; leurs intérêts se traduisent en validations, journaux et actions (p. 31).
+A bank's board of directors, the tax authority, a regulatory body: they type nothing into the system but have interests to protect. They **do not appear** in the use case text; their interests translate into validations, logs and actions (p. 31).
 
-Deux confusions à éviter :
+Two confusions to avoid:
 
-- une partie prenante n'est pas un acteur primaire, sauf si elle interagit réellement ;
-- une partie prenante n'est pas un acteur secondaire parce qu'elle « est importante » (p. 31).
+- a stakeholder is not a primary actor, unless they actually interact;
+- a stakeholder is not a secondary actor because they "are important" (p. 31).
 
-## Portée fonctionnelle et portée de conception
+## Functional scope and design scope
 
-| Portée | Question | Outil |
+| Scope | Question | Tool |
 |---|---|---|
-| fonctionnelle | quelles fonctions livre-t-on ? | liste de buts marqués *in* / *out* (p. 33) |
-| de conception | quelle est l'étendue du système à concevoir ? | étiquette de portée sur chaque cas d'usage (p. 33-34) |
+| functional | which functions are delivered? | list of goals marked *in* / *out* (p. 33) |
+| design | what is the extent of the system to design? | scope label on each use case (p. 33-34) |
 
-La liste *in/out* est une technique de discussion : on liste les sujets, chacun coche *in* ou *out*, et l'on découvre que le désaccord est souvent total sur un point précis (p. 33).
+The *in/out* list is a discussion technique: list the topics, each person marks *in* or *out*, and you discover that disagreement is often total on one specific point (p. 33).
 
-### Trois portées nommées
+### Three named scopes
 
-| Portée | Signification |
+| Scope | Meaning |
 |---|---|
-| *Corporate* / organisation | l'entreprise entière, boîte noire, face à un acteur externe (p. 35) |
-| *System* | le matériel/logiciel à concevoir ; tout le reste est dehors (p. 35) |
-| *Subsystem* | l'intérieur du système, ouvert volontairement (p. 35) |
+| *Corporate* / organization | the entire company, black box, facing an external actor (p. 35) |
+| *System* | the hardware/software to design; everything else is outside (p. 35) |
+| *Subsystem* | the inside of the system, deliberately opened (p. 35) |
 
-Le livre raconte l'erreur classique : une soumission chiffrée où l'imprimante avait été supposée dans le périmètre. Elle était hors portée, et l'interface réelle — bandes magnétiques, deux jours de traitement par lots — changeait l'estimation d'un facteur 2 (p. 34).
+The book tells the classic mistake: a priced proposal where the printer had been assumed in scope. It was out of scope, and the real interface — magnetic tapes, two days of batch processing — changed the estimate by a factor of 2 (p. 34).
 
-**Règle** : étiqueter chaque cas d'usage avec sa portée. Sans étiquette, un auteur pense à l'entreprise, l'autre au client, un troisième au serveur (p. 34).
+**Rule**: label each use case with its scope. Without a label, one author thinks of the company, another of the customer, a third of the server (p. 34).
 
-Le livre recommande d'écrire **au moins un cas d'usage de portée entreprise** : il montre la valeur pour un acteur externe et relie les cas d'usage système (p. 35).
+The book recommends writing **at least one corporate-scope use case**: it shows the value for an external actor and links the system use cases (p. 35).
 
-## Niveaux de but
+## Goal levels
 
-Les buts s'emboîtent : obtenir un contrat → déjeuner → retirer de l'argent → faire lire sa carte → trouver la fente (p. 46). Il faut choisir un niveau, et le dire.
+Goals nest: get a contract → have lunch → withdraw money → insert card → find the slot (p. 46). You must choose a level, and say so.
 
-### Trois niveaux suffisent
+### Three levels are enough
 
-| Niveau | Couleur | Définition | Test |
+| Level | Color | Definition | Test |
 |---|---|---|---|
-| **but utilisateur** | bleu, *sea level* | le but du travail de l'acteur primaire | une personne, un lieu, un moment (2 à 20 min) ; « puis-je aller déjeuner ? » ; « puis-je demander une augmentation si j'en fais beaucoup ? » (p. 47) |
-| **stratégique** | blanc | plusieurs buts utilisateur | heures, jours, mois, années ; contexte, séquence de vie, table des matières (p. 48) |
-| **sous-fonction** | indigo | nécessaire pour accomplir un but utilisateur | inclus seulement au besoin (p. 49) |
+| **user goal** | blue, *sea level* | the primary actor's work goal | one person, one place, one moment (2 to 20 min); "can I go to lunch?"; "can I ask for a raise if I do a lot of this?" (p. 47) |
+| **strategic** | white | several user goals | hours, days, months, years; context, life sequence, table of contents (p. 48) |
+| **subfunction** | indigo | needed to accomplish a user goal | included only as needed (p. 49) |
 
-« Noir » désigne ce qui est si bas niveau qu'il ne faut pas l'écrire comme cas d'usage (p. 49).
+"Black" designates what is at such a low level that it should not be written as a use case (p. 49).
 
-### Le niveau bleu est le niveau décisif
+### The blue level is the decisive level
 
-« Log on » n'est pas un but utilisateur : le faire 43 fois de suite ne satisfait pas la responsabilité du poste. « Register a new customer » en est un (p. 47).
+"Log on" is not a user goal: doing it 43 times in a row does not satisfy the job responsibility. "Register a new customer" is one (p. 47).
 
-La liste des buts bleus est **la** description courte du système : elle sert à prioriser, livrer, répartir les équipes, estimer (p. 47). Le livre cite Jacobson : « un très grand système peut avoir sept cas d'usage » — il parle des cas stratégiques (p. 49).
+The list of blue goals is **the** short description of the system: it serves to prioritize, deliver, allocate teams, estimate (p. 47). The book cites Jacobson: "a very large system can have seven use cases" — he is talking about strategic use cases (p. 49).
 
-### Le dégradé
+### The gradient
 
-| Cas d'usage | Ses étapes |
+| Use case | Its steps |
 |---|---|
-| blanc | blanc ou bleu |
-| bleu | indigo |
-| indigo | indigo ou noir |
+| white | white or blue |
+| blue | indigo |
+| indigo | indigo or black |
 
-La frontière est *sea level* (p. 50). Exception : un cas bleu peut en appeler un autre — « Rent a Video » contient « Set up a Membership » quand l'adhésion se fait en passant (p. 50).
+The boundary is *sea level* (p. 50). Exception: a blue use case can call another — "Rent a Video" contains "Set up a Membership" when membership is created on the fly (p. 50).
 
-### Formuler un but
+### Stating a goal
 
-Forme active : **verbe + objet direct**. « Get a quote », « Buy a policy ». Le gérondif (« Getting a quote ») est équivalent ; choisir une forme pour le projet et ne plus y revenir (p. 51).
+Active form: **verb + direct object**. "Get a quote", "Buy a policy". The gerund ("Getting a quote") is equivalent; choose one form for the project and do not revisit it (p. 51).
 
-## Liste acteur-but
+## Actor-goal list
 
-Deux colonnes, parfois trois : acteur, but de niveau bleu, priorité. Parfois : déclencheur, complexité (p. 53).
+Two columns, sometimes three: actor, blue-level goal, priority. Sometimes: trigger, complexity (p. 53).
 
 > I cannot overstate the importance of producing this list. (p. 54)
 
-C'est le point de négociation entre le représentant des utilisateurs, le sponsor financier et l'équipe de développement : court, lisible, porteur des arbitrages. Les buts doivent être **de niveau bleu** (p. 54).
+It is the negotiation point between the user representative, the financial sponsor and the development team: short, readable, carrying the trade-offs. Goals must be **blue-level** (p. 54).

@@ -1,30 +1,30 @@
-# Erreurs corrigées et échantillons
+# Corrected mistakes and samples
 
-## Quatre erreurs, quatre corrections
+## Four mistakes, four corrections
 
-Le chapitre « Mistakes Fixed » montre des cas d'usage réels avant et après correction (p. 143-154).
+The "Mistakes Fixed" chapter shows real use cases before and after correction (p. 143-154).
 
-### 1. Sortir l'interface graphique
+### 1. Take out the graphical interface
 
-Cas réel : « Research a solution » chez FirePond. Version initiale : **8 pages**, dont 6 pour le scénario nominal et les alternatives, en deux colonnes, décrivant une séquence question/réponse (p. 143-148).
+Real case: "Research a solution" at FirePond. Initial version: **8 pages**, of which 6 for the main success scenario and alternatives, in two columns, describing a question/answer sequence (p. 143-148).
 
-Correction : réécriture en une colonne, en se concentrant sur **l'intention** de l'utilisateur à chaque étape. L'auteur imagine une interface totalement différente — des clics sur des images, sans saisie — ce qui lui permet d'extraire le besoin réel (p. 148).
+Correction: rewrite in one column, focusing on the user's **intent** at each step. The author imagines a totally different interface — clicking on images, with no typing — which lets him extract the real need (p. 148).
 
-Résultat : un texte **quatre fois plus court**, avec la même information, sans contrainte d'interface (p. 143, 149).
+Result: a text **four times shorter**, with the same information, without interface constraints (p. 143, 149).
 
-### 2. Remonter le niveau de but
+### 2. Raise the goal level
 
-Cas : une commande dont chaque champ était une étape (p. 152).
+Case: an order where each field was a step (p. 152).
 
-Corrections (p. 152-153) :
+Corrections (p. 152-153):
 
-- fusionner les données en un seul « surnom » : « personal information » au lieu de nom, adresse, téléphone séparés ;
-- fusionner les informations allant dans le même sens en une étape ;
-- chercher le but légèrement supérieur : « valider avec l'entrepôt que la quantité est disponible » au lieu de quatre étapes techniques.
+- merge data into a single "nickname": "personal information" instead of separate name, address, phone;
+- merge pieces of information going in the same direction into one step;
+- look for the slightly higher goal: "validate with the warehouse that the quantity is available" instead of four technical steps.
 
-### 3. Remettre l'acteur
+### 3. Put the actor back
 
-Cas : un retrait au distributeur écrit du point de vue de la machine (p. 153).
+Case: an ATM withdrawal written from the machine's point of view (p. 153).
 
 ```
 1. Collects ATM card, PIN.
@@ -35,39 +35,39 @@ Cas : un retrait au distributeur écrit du point de vue de la machine (p. 153).
 6. Resets
 ```
 
-Le texte décrit tout ce que fait la machine, jamais ce que fait l'acteur. Il est plus difficile à comprendre, à vérifier et à corriger, et il omet des informations critiques, souvent de séquencement (p. 153).
+The text describes everything the machine does, never what the actor does. It is harder to understand, verify and correct, and it omits critical information, often about sequencing (p. 153).
 
-### 4. Le motif des trois ours
+### 4. The three bears pattern
 
-Emprunté à Kent Beck (p. 153-154) : pour apprendre un dégradé, écrire délibérément **trop** d'un côté, puis **trop** de l'autre, puis choisir le juste milieu. Le livre l'applique aux dégradés de portée, de niveau de but et de taille de pas.
+Borrowed from Kent Beck (p. 153-154): to learn a gradient, deliberately write **too much** on one side, then **too much** on the other, then choose the middle ground. The book applies it to gradients of scope, goal level and step size.
 
-Exercice : trois versions du distributeur — papa ours (trop détaillé), maman ours (trop peu), bébé ours (juste) (p. 154).
+Exercise: three versions of the ATM — papa bear (too detailed), mama bear (too little), baby bear (just right) (p. 154).
 
-## Échantillons d'écriture
+## Writing samples
 
-Les pages 161-184 contiennent des cas d'usage complets, réels, anonymisés. Ils servent d'étalons de style.
+Pages 161-184 contain complete, real, anonymized use cases. They serve as style yardsticks.
 
-| Échantillon | Ce qu'il montre |
+| Sample | What it shows |
 |---|---|
-| Handle Claim, business puis system | le même but à deux portées, et le passage de l'un à l'autre (p. 161-165) |
-| Register Loss | un cas d'usage plein d'activités parallèles, asynchrones, exceptionnelles (p. 165-170, 70) |
-| Buy Goods | un cas d'usage métier avec interaction entre acteurs externes (p. 170) |
-| Nighttime bank deposit | le contexte métier autour d'un cas système (p. 172-173) |
-| Manage Reports | un cas d'usage CRUD, en style RUP, sans numéros (p. 174-179) |
-| Looping inside an extension | une boucle dans une branche d'extension (p. 179) |
-| Documenting a framework | des cas d'usage pour documenter une conception interne (p. 180-184) |
+| Handle Claim, business then system | the same goal at two scopes, and the transition from one to the other (p. 161-165) |
+| Register Loss | a use case full of parallel, asynchronous, exceptional activities (p. 165-170, 70) |
+| Buy Goods | a business use case with interaction between external actors (p. 170) |
+| Nighttime bank deposit | the business context around a system use case (p. 172-173) |
+| Manage Reports | a CRUD use case, in RUP style, without numbers (p. 174-179) |
+| Looping inside an extension | a loop in an extension branch (p. 179) |
+| Documenting a framework | use cases to document an internal design (p. 180-184) |
 
-### Le cas CRUD
+### The CRUD case
 
-« Manage Reports » est l'exemple du livre pour un cas d'usage CRUD écrit en style RUP : paragraphes, flux alternatifs en sections, pas de numérotation (p. 174-177). Le livre le donne comme une variante acceptable, pas comme un modèle à imiter (p. 67-68).
+"Manage Reports" is the book's example of a CRUD use case written in RUP style: paragraphs, alternate flows in sections, no numbering (p. 174-177). The book gives it as an acceptable variant, not as a model to imitate (p. 67-68).
 
-### Documenter un framework
+### Documenting a framework
 
-Six cas d'usage courts (p. 181-184) décrivent des politiques internes de gestion de verrous. C'est l'usage « boîte blanche » : documenter une conception, pas spécifier un besoin.
+Six short use cases (p. 181-184) describe internal lock-management policies. This is the "white box" use: documenting a design, not specifying a need.
 
-## Ce que ces échantillons enseignent
+## What these samples teach
 
-1. **Un cas d'usage métier et un cas système peuvent décrire le même but** : les deux sont utiles, à des lecteurs différents (p. 161-165).
-2. **Le style varie avec le lecteur** : paragraphes pour un sponsor, étapes numérotées pour une équipe qui doit tester (p. 174).
-3. **Les cas d'usage internes existent**, mais ils documentent une conception et ne remplacent pas les exigences (p. 180).
-4. **La longueur n'est pas la qualité** : l'exemple corrigé le plus spectaculaire passe de 8 pages à un quart de cette longueur (p. 143).
+1. **A business use case and a system use case can describe the same goal**: both are useful, to different readers (p. 161-165).
+2. **Style varies with the reader**: paragraphs for a sponsor, numbered steps for a team that must test (p. 174).
+3. **Internal use cases exist**, but they document a design and do not replace requirements (p. 180).
+4. **Length is not quality**: the most spectacular corrected example goes from 8 pages to a quarter of that length (p. 143).

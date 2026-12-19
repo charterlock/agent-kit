@@ -1,12 +1,12 @@
-# Contrat des findings de revue — schéma JSON v1
+# Review findings contract — JSON schema v1
 
-Le rapport du `code-reviewer` reste lisible par un humain. Quand il doit être exploité par le runner — notamment pour qu'un nœud `foreach` corrige les findings un par un par `tdd-microcycle@1` — il porte en plus un **bloc `findings`** structuré.
+The `code-reviewer` report remains readable by a human. When it must be consumed by the runner — in particular so that a `foreach` node fixes findings one by one through `tdd-microcycle@1` — it also carries a structured **`findings` block**.
 
-Le contrat est stable et versionné : `schema_version: 1`. Le format Markdown seul ne change pas ; le bloc est ajouté en fin de rapport.
+The contract is stable and versioned: `schema_version: 1`. The Markdown format alone does not change; the block is added at the end of the report.
 
-## Forme du bloc
+## Shape of the block
 
-Un rapport structuré contient **exactement un** bloc de code clôturé, balisé `findings`, placé **à la fin du rapport**. Le contenu du bloc est un objet JSON unique, sans commentaire ni texte hors JSON.
+A structured report contains **exactly one** fenced code block, tagged `findings`, placed **at the end of the report**. The block content is a single JSON object, with no comment or text outside the JSON.
 
 ````text
 ```findings
@@ -19,52 +19,52 @@ Un rapport structuré contient **exactement un** bloc de code clôturé, balisé
 ```
 ````
 
-Le bloc est obligatoire pour l'agent `code-reviewer` en fin de rapport ; côté runner, son absence est tolérée comme rapport non structuré, alors qu'un bloc présent et invalide est une erreur explicite. Trois états sont distingués par le runner :
+The block is mandatory for the `code-reviewer` agent at the end of the report; on the runner side, its absence is tolerated as an unstructured report, while a present and invalid block is an explicit error. Three states are distinguished by the runner:
 
-| État du rapport | Effet |
+| Report state | Effect |
 |---|---|
-| **Bloc absent** | Findings **non structurés** : le rapport Markdown reste une revue lisible, mais aucun finding n'est indexé ni itéré par `foreach`. |
-| **Bloc présent et invalide** | **Erreur explicite** : JSON illisible, schéma non conforme, doublon d'`id`, valeur hors enum, `line` invalide, etc. Le runner nomme le rapport, l'essai et la raison ; il n'ignore pas le bloc et ne le tronque pas en silence. |
-| **Bloc présent et valide** | Le runner range les findings dans `evidence/<revue>.<essai>.findings.json`. |
+| **Absent block** | Findings **unstructured**: the Markdown report remains a readable review, but no finding is indexed or iterated over by `foreach`. |
+| **Block present and invalid** | **Explicit error**: unreadable JSON, non-conforming schema, duplicate `id`, value outside enum, invalid `line`, etc. The runner names the report, the attempt and the reason; it does not ignore the block and does not silently truncate it. |
+| **Block present and valid** | The runner files the findings in `evidence/<review>.<attempt>.findings.json`. |
 
-`<revue>` est le nom du nœud de revue dans le graphe, `<essai>` le numéro d'essai du runner. Le fichier contient l'objet validé, conservé comme preuve.
+`<review>` is the name of the review node in the graph, `<attempt>` the runner's attempt number. The file contains the validated object, kept as evidence.
 
-## Objet racine
+## Root object
 
-| Champ | Type | Obligatoire | Contrainte |
+| Field | Type | Required | Constraint |
 |---|---|---|---|
-| `schema_version` | entier | oui | vaut exactement `1` |
-| `artifact` | chaîne | oui | ce qui a été relu : diff, fichiers ou dépôt (non vide) |
-| `grid` | chaîne | oui | slug de la grille utilisée (`clean-code`, `refactoring`, …) |
-| `findings` | tableau | oui | liste d'objets finding, éventuellement vide |
+| `schema_version` | integer | yes | exactly `1` |
+| `artifact` | string | yes | what was reviewed: diff, files or repository (non-empty) |
+| `grid` | string | yes | slug of the grid used (`clean-code`, `refactoring`, …) |
+| `findings` | array | yes | list of finding objects, possibly empty |
 
-## Objets finding
+## Finding objects
 
-Champs **obligatoires** :
+**Required** fields:
 
-| Champ | Type | Contrainte |
+| Field | Type | Constraint |
 |---|---|---|
-| `id` | chaîne | non vide et **unique** dans le tableau `findings` |
-| `severity` | chaîne | `blocking`, `major`, `minor` ou `nit` |
-| `kind` | chaîne | `behavior`, `structure` ou `nit` |
-| `title` | chaîne | titre court et non vide |
-| `file` | chaîne | chemin du fichier concerné, non vide |
-| `line` | entier ou `null` | entier `>= 1`, ou `null` pour un finding au niveau du fichier |
-| `symptom` | chaîne | ce qu'on observe concrètement |
-| `fix` | chaîne | changement minimal proposé |
+| `id` | string | non-empty and **unique** in the `findings` array |
+| `severity` | string | `blocking`, `major`, `minor` or `nit` |
+| `kind` | string | `behavior`, `structure` or `nit` |
+| `title` | string | short, non-empty title |
+| `file` | string | path of the file concerned, non-empty |
+| `line` | integer or `null` | integer `>= 1`, or `null` for a file-level finding |
+| `symptom` | string | what is concretely observed |
+| `fix` | string | proposed minimal change |
 
-Champs **optionnels** :
+**Optional** fields:
 
-| Champ | Type | Rôle |
+| Field | Type | Role |
 |---|---|---|
-| `rule` | chaîne | règle ou smell du catalogue choisi, avec son identifiant |
-| `impact` | chaîne | conséquence concrète si le finding reste |
-| `test` | chaîne | test à écrire, formulé en Given-When-Then (Given contexte, When action, Then résultat observable), qui doit échouer avant le correctif |
-| `skill` | chaîne | skill qui possède la décision |
+| `rule` | string | rule or smell from the chosen catalogue, with its identifier |
+| `impact` | string | concrete consequence if the finding remains |
+| `test` | string | test to write, phrased in Given-When-Then (Given context, When action, Then observable result), which must fail before the fix |
+| `skill` | string | skill that owns the decision |
 
-Les valeurs de sévérité et de classe reprennent le vocabulaire du rapport humain : `blocking` = bloquant, `major` = majeur, `minor` = mineur, `nit` = préférence ; `kind` sépare le comportement, la structure et le nit.
+Severity and class values use the human report's vocabulary: `blocking` = blocking, `major` = major, `minor` = minor, `nit` = preference; `kind` separates behavior, structure and nit.
 
-## Exemple concret
+## Concrete example
 
 ```findings
 {
@@ -76,43 +76,43 @@ Les valeurs de sévérité et de classe reprennent le vocabulaire du rapport hum
       "id": "F1",
       "severity": "major",
       "kind": "behavior",
-      "title": "Un refus silencieux est traité comme une approbation",
+      "title": "A silent refusal is treated as an approval",
       "file": "src/approval.py",
       "line": 42,
-      "symptom": "Une réponse vide ou un timeout retombe sur le chemin d'approbation.",
-      "fix": "Rendre le résultat explicite et refuser quand la réponse est absente.",
-      "rule": "clean-code — ne pas masquer un cas d'erreur",
-      "impact": "Une demande non validée peut être exécutée.",
-      "test": "Given une réponse vide, When le service traite la réponse, Then le refus est explicite",
+      "symptom": "An empty response or a timeout falls back to the approval path.",
+      "fix": "Make the result explicit and refuse when the response is absent.",
+      "rule": "clean-code — do not hide an error case",
+      "impact": "An unvalidated request may be executed.",
+      "test": "Given an empty response, When the service processes the response, Then the refusal is explicit",
       "skill": "clean-code"
     },
     {
       "id": "F2",
       "severity": "nit",
       "kind": "nit",
-      "title": "Nom de variable abrégé",
+      "title": "Abbreviated variable name",
       "file": "src/approval.py",
       "line": null,
-      "symptom": "Le paramètre `resp` ne dit pas ce qu'il contient.",
-      "fix": "Le renommer `approval_response`.",
+      "symptom": "The parameter `resp` does not say what it contains.",
+      "fix": "Rename it `approval_response`.",
       "skill": "clean-code"
     }
   ]
 }
 ```
 
-## Consommation par `foreach`
+## Consumption by `foreach`
 
-Un nœud d'appel `foreach: <revue>` itère sur les findings validés du nœud de revue désigné. Dans son champ `with`, il expose :
+A call node `foreach: <review>` iterates over the validated findings of the designated review node. In its `with` field, it exposes:
 
-- `${finding.<champ>}` pour chaque champ du finding (`id`, `severity`, `kind`, `title`, `file`, `line`, `symptom`, `fix`, et les optionnels `rule`, `impact`, `test`, `skill`) ;
-- `${finding.location}`, dérivé de `file` et `line` : `file:line` quand `line` est un entier, `file` seul quand `line` vaut `null`.
+- `${finding.<field>}` for each finding field (`id`, `severity`, `kind`, `title`, `file`, `line`, `symptom`, `fix`, and the optional `rule`, `impact`, `test`, `skill`);
+- `${finding.location}`, derived from `file` and `line`: `file:line` when `line` is an integer, `file` alone when `line` is `null`.
 
-Exemple :
+Example:
 
 ```text
 node fix
-  does: corriger chaque finding par un cycle TDD borné
+  does: fix each finding through a bounded TDD cycle
   uses: tdd-microcycle@1
   foreach: review
   with: scenario=${finding.id}, test-command=`pytest -q`, test-path=tests/, src-path=src/
@@ -123,4 +123,4 @@ node fix
   fail: suspend:review-stuck
 ```
 
-`graph_check` refuse un placeholder `${finding.X}` inconnu. Un bloc absent laisse le rapport non structuré : `foreach` n'a alors aucun finding à parcourir. Le bornage (`max`, `max-depth`) et la reprise d'une boucle revue → corrections sont décrits dans [les graphes réutilisables](graphs.md).
+`graph_check` rejects an unknown `${finding.X}` placeholder. An absent block leaves the report unstructured: `foreach` then has no finding to iterate over. Bounding (`max`, `max-depth`) and resuming a review → fixes loop are described in [the reusable graphs](graphs.md).

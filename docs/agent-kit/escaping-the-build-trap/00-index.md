@@ -1,40 +1,40 @@
-# Escaping the Build Trap — carte de lecture
+# Escaping the Build Trap — reading map
 
-Référence de travail pour les agents qui **distinguent livrer des features de produire de la valeur** : build trap, output contre outcome, organisation product-led, cadre stratégique (vision → intention → initiative → option), product kata.
+Working reference for agents that **distinguish shipping features from producing value**: build trap, output versus outcome, product-led organization, strategic framework (vision → intent → initiative → option), product kata.
 
-**Source** : Melissa Perri, *Escaping the Build Trap: How Effective Product Management Creates Real Value*, O'Reilly Media, 2018 (ISBN 978-1-491-97379-0), première édition, novembre 2018. PDF vdoc.pub de **199 pages** : **page imprimée = page du PDF − 17** (folio vérifié sur plusieurs pages). Couche texte présente, mais artefacts OCR sur les pages décoratives (titre en lettres espacées, « Build T *rap* ») ; le corps du texte est propre.
+**Source**: Melissa Perri, *Escaping the Build Trap: How Effective Product Management Creates Real Value*, O'Reilly Media, 2018 (ISBN 978-1-491-97379-0), first edition, November 2018. vdoc.pub PDF of **199 pages**: **printed page = PDF page − 17** (folio verified on several pages). Text layer present, but OCR artifacts on decorative pages (spaced-out lettering, "Build T *rap*"); body text is clean.
 
-**Couverture** : le livre est digéré **en entier** — les cinq parties (ch. 1-25) plus l'après-propos et l'annexe des six questions. C'est la priorité 1 du kit : il ouvre le volet PM (stratégie et organisation), que les sources discovery du kit (Torres, Ulwick, Adzic) ne couvrent pas.
+**Coverage**: the book is digested **in full** — all five parts (ch. 1-25) plus the afterword and the six-questions appendix. It is priority 1 of the kit: it opens the PM track (strategy and organization), which the kit's discovery sources (Torres, Ulwick, Adzic) do not cover.
 
-## Carte des fichiers
+## File map
 
-| Fichier | Contenu | Pages imprimées |
+| File | Content | Printed pages |
 |---|---|---|
-| `01-build-trap.md` | Le build trap, le système d'échange de valeur, contraintes, projets/produits/services, les quatre modes d'organisation, connus/inconnus | 1-20 |
-| `02-product-manager.md` | Archétypes de mauvais PM, le bon PM, product owner contre PM, carrière (APM→CPO), organiser les équipes | 21-54 |
-| `03-strategy.md` | La stratégie comme cadre (pas un plan), les trois écarts, équipes autonomes, les quatre niveaux de déploiement, vision/intentions/portefeuille | 55-90 |
-| `04-product-process.md` | Le product kata, métriques produit, exploration de problème, exploration de solution, construire et optimiser | 91-140 |
-| `05-product-led-org.md` | Communication orientée outcome, récompenses, sécurité et apprentissage, budgeting, centricité client, les six questions | 141-174 |
+| `01-build-trap.md` | The build trap, the value exchange system, constraints, projects/products/services, the four organizational modes, knowns/unknowns | 1-20 |
+| `02-product-manager.md` | Bad PM archetypes, the good PM, product owner versus PM, career path (APM→CPO), organizing teams | 21-54 |
+| `03-strategy.md` | Strategy as a framework (not a plan), the three gaps, autonomous teams, the four levels of deployment, vision/strategic intents/portfolio | 55-90 |
+| `04-product-process.md` | The product kata, product metrics, problem exploration, solution exploration, build and optimize | 91-140 |
+| `05-product-led-org.md` | Outcome-oriented communication, rewards, safety and learning, budgeting, customer centricity, the six questions | 141-174 |
 
-## Ce que le livre donne
+## What the book provides
 
-- Le **build trap**, nommé et diagnostiqué : une organisation mesure son succès par ses outputs (features livrées) plutôt que par ses outcomes (valeur créée). Le remède est organisationnel, pas individuel (p. 1, 6).
-- Le **système d'échange de valeur** : la valeur n'existe que quand un problème client est résolu et qu'un retour revient à l'entreprise (p. 7-9). Le proxy « nombre de features » naît quand on ne connaît pas ce problème.
-- Un **cadre stratégique déployable** en quatre niveaux — vision → intention stratégique → initiative produit → option (p. 75) — qui relie une feature à un outcome business, avec les trois écarts de Bungay (connaissance, alignement, effets) comme cause des plans qui échouent (p. 65-69).
-- Le **product kata**, boucle d'amélioration continue adaptée de Toyota : comprendre la direction, explorer le problème, explorer la solution, optimiser (p. 76-77, 97-99).
-- Une **taxonomie d'expériences** (concierge, Wizard of Oz, concept testing, prototype) et une critique de l'usage abusif du MVP (« le minimum d'effort pour apprendre », p. 121).
-- Les **six questions** qui déterminent si une entreprise est product-led (p. 171-174).
+- The **build trap**, named and diagnosed: an organization measures its success by its outputs (features shipped) rather than its outcomes (value created). The remedy is organizational, not individual (p. 1, 6).
+- The **value exchange system**: value exists only when a customer problem is solved and a return flows back to the company (p. 7-9). The "number of features" proxy arises when you do not know that problem.
+- A **deployable strategic framework** in four levels — vision → strategic intent → product initiative → option (p. 75) — that links a feature to a business outcome, with Bungay's three gaps (knowledge, alignment, effects) as the cause of failing plans (p. 65-69).
+- The **product kata**, a continuous-improvement loop adapted from Toyota: understand the direction, explore the problem, explore the solution, optimize (p. 76-77, 97-99).
+- A **taxonomy of experiments** (concierge, Wizard of Oz, concept testing, prototype) and a critique of abusive MVP usage ("the minimum effort to learn", p. 121).
+- The **six questions** that determine whether a company is product-led (p. 171-174).
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucun outil de mesure opérationnel.** Pirate Metrics et HEART sont présentés (p. 105-106), mais sans configuration, seuil ni plateforme ; le livre renvoie à Amplitude, Mixpanel, Pendo. Un agent qui veut instrumenter doit nommer l'outil.
-- **Aucune recette de roadmap.** Le livre pose les principes (Living Roadmap, phases experiment/alpha/beta/GA, p. 150-151) et renvoie à *Product Roadmaps Relaunched* (Lombardo & McCarthy) pour le détail.
-- **Pas de méthode de priorisation complète.** Cost of Delay est recommandé (p. 137-139) mais renvoyé à Reinertsen et Black Swan Farming ; Kano et benefits mapping ne sont que cités.
-- **Pas de catalogue d'entretiens client.** Le livre insiste sur la recherche générative (p. 111) et renvoie à *Talking to Humans* (Giff Constable) pour la mécanique.
-- **Le budget en continu est esquissé**, pas outillé : le modèle « venture capitalist » (p. 163-164) donne le principe, pas un processus comptable.
+- **No operational measurement tool.** Pirate Metrics and HEART are presented (p. 105-106), but without configuration, threshold, or platform; the book refers to Amplitude, Mixpanel, Pendo. An agent that wants to instrument must name the tool.
+- **No roadmap recipe.** The book sets out the principles (Living Roadmap, experiment/alpha/beta/GA phases, p. 150-151) and refers to *Product Roadmaps Relaunched* (Lombardo & McCarthy) for details.
+- **No complete prioritization method.** Cost of Delay is recommended (p. 137-139) but referred to Reinertsen and Black Swan Farming; Kano and benefits mapping are only mentioned.
+- **No catalog of customer interviews.** The book insists on generative research (p. 111) and refers to *Talking to Humans* (Giff Constable) for the mechanics.
+- **Continuous budgeting is sketched**, not tooled: the "venture capitalist" model (p. 163-164) gives the principle, not an accounting process.
 
-## Ce que le livre contredit explicitement
+## What the book explicitly contradicts
 
-- **Agile n'est pas du product management.** Agile optimise la production de logiciel ; il suppose que quelqu'un fait le travail amont de génération et de validation d'idées — pièce perdue en route (p. 26). Le product owner est un rôle Scrum, le product manager est un métier (p. 37).
-- **SAFe sépare à tort PM et PO**, déconnecte les PO des utilisateurs et « waterfallise » les exigences (p. 39).
-- **« Version 2 » est le plus gros mensonge du développement logiciel** (Jeff Gothelf, cité p. 139) : on n'a pas fini tant que l'outcome n'est pas atteint, pas quand on a livré.
+- **Agile is not product management.** Agile optimizes software production; it assumes someone does the upstream work of generating and validating ideas — the missing piece along the way (p. 26). The product owner is a Scrum role, the product manager is a profession (p. 37).
+- **SAFe wrongly separates PM and PO**, disconnects POs from users, and "waterfalls" requirements (p. 39).
+- **"Version 2" is the biggest lie in software development** (Jeff Gothelf, quoted p. 139): you are not done when you ship, but when the outcome is achieved.

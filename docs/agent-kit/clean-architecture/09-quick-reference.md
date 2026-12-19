@@ -1,133 +1,133 @@
-# Clean Architecture — référence rapide
+# Clean Architecture — quick reference
 
-Synthèse écrite par le kit à partir des parties III à VI du livre. **Ce n'est pas un chapitre du livre** : les pages citées (`p. 197`) renvoient à la **page du PDF**, comme dans les autres fichiers de ce dossier (voir `00-index.md`).
+Summary written by the kit from parts III to VI of the book. **This is not a chapter of the book**: the cited pages (`p. 197`) refer to the **PDF page**, as in the other files of this folder (see `00-index.md`).
 
-Le skill `clean-architecture` charge ce fichier à la demande : il porte le détail (anatomie et coût d'une frontière, principes de composants, SOLID, Screaming Architecture, Humble Object, détails, signaux d'alerte, checklist, refus complets). La numérotation des sections est celle de l'ancien `SKILL.md`, pour que les renvois `clean-architecture` § N restent valables ; les sections 1, 2, 10 et 12 restent dans le skill.
+The `clean-architecture` skill loads this file on demand: it carries the detail (anatomy and cost of a boundary, component principles, SOLID, Screaming Architecture, Humble Object, details, warning signs, checklist, full refusals). The section numbering is that of the old `SKILL.md`, so that the `clean-architecture` § N references remain valid; sections 1, 2, 10 and 12 remain in the skill.
 
-## 3. Anatomie — ce que coûte une frontière
+## 3. Anatomy — what a boundary costs
 
-| Forme | Coût | Ce qu'elle préserve | Page |
+| Form | Cost | What it preserves | Page |
 |---|---|---|---|
-| Frontière de code source | nul à l'exécution, un `import` | substitution à la compilation, tests isolés | 174-176 |
-| Composant de déploiement | build, versionnage, déploiement | remplacement indépendant, déploiement séparé | 176 |
-| Thread | concurrence, ordonnancement, débogage | parallélisme, isolation des pannes | 177 |
-| Processus local | IPC, sérialisation, latence | isolation mémoire, redémarrage indépendant | 178 |
-| Service | réseau, découverte, supervision, cohérence éventuelle | déploiement et mise à l'échelle indépendants | 179 |
+| Source code boundary | none at runtime, one `import` | substitution at compile time, isolated tests | 174-176 |
+| Deployment component | build, versioning, deployment | independent replacement, separate deployment | 176 |
+| Thread | concurrency, scheduling, debugging | parallelism, fault isolation | 177 |
+| Local process | IPC, serialization, latency | memory isolation, independent restart | 178 |
+| Service | network, discovery, supervision, eventual consistency | independent deployment and scaling | 179 |
 
-**Règle** : ne jamais payer une frontière plus chère que l'option qu'elle protège. Un service pour un axe de changement qui tient dans une interface est un surcoût permanent (p. 174-179).
+**Rule**: never pay for a boundary more dearly than the option it protects. A service for an axis of change that fits in an interface is a permanent overhead (p. 174-179).
 
-## 4. Composants — trois tensions, jamais trois règles
+## 4. Components — three tensions, never three rules
 
-**Cohésion** (p. 112-118) :
+**Cohesion** (p. 112-118):
 
-| Principe | Ce qu'il protège | Ce qu'il coûte |
+| Principle | What it protects | What it costs |
 |---|---|---|
-| **REP** — l'unité de réutilisation est l'unité de release | versionnage indépendant | composants plus gros |
-| **CCP** — regrouper ce qui change ensemble, pour les mêmes acteurs | stabilité des releases | moins de réutilisation |
-| **CRP** — ne pas dépendre de ce qu'on n'utilise pas | découplage, temps de build | releases plus nombreuses |
+| **REP** — the unit of reuse is the unit of release | independent versioning | larger components |
+| **CCP** — gather what changes together, for the same actors | release stability | less reuse |
+| **CRP** — do not depend on what you do not use | decoupling, build time | more releases |
 
-Le triangle est une **tension** : on en privilégie deux selon la maturité du projet (début : CCP ; produit mûr : REP et CRP) (p. 116-117).
+The triangle is a **tension**: two sides are favored according to the project's maturity (start: CCP; mature product: REP and CRP) (p. 116-117).
 
-**Couplage** (p. 119-136) :
+**Coupling** (p. 119-136):
 
-- **ADP** : pas de cycle dans le graphe de dépendances (p. 119). Un cycle se casse par une interface possédée par le côté stable, ou par un nouveau composant.
-- **SDP** : dépendre dans la direction de la stabilité (p. 126). `I = Fan-out ÷ (Fan-in + Fan-out)` ; `I = 0` = très stable, `I = 1` = très instable. Les dépendances doivent aller vers les `I` décroissants (p. 129).
-- **SAP** : un composant doit être aussi abstrait qu'il est stable (p. 132). `A = classes abstraites ÷ classes totales`.
-- **Zones** : stable et concret = *Zone of Pain* (p. 135) ; abstrait sans dépendant = *Zone of Uselessness* (p. 136).
+- **ADP**: no cycle in the dependency graph (p. 119). A cycle is broken by an interface owned by the stable side, or by a new component.
+- **SDP**: depend in the direction of stability (p. 126). `I = Fan-out ÷ (Fan-in + Fan-out)`; `I = 0` = very stable, `I = 1` = very unstable. Dependencies must go toward decreasing `I` (p. 129).
+- **SAP**: a component must be as abstract as it is stable (p. 132). `A = classes abstraites ÷ classes totales`.
+- **Zones**: stable and concrete = *Zone of Pain* (p. 135); abstract with no dependent = *Zone of Uselessness* (p. 136).
 
-## 5. SOLID — les questions de revue
+## 5. SOLID — the review questions
 
-**Niveau de lecture** : ici, SOLID sert à juger des **composants et des directions de dépendance**. Le SRP de classe — une classe, un acteur, une raison de changer — est dans `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`). Les deux versions ne se contredisent pas : la classe peut être petite et le composant mal découpé, ou l'inverse.
+**Level of reading**: here, SOLID serves to judge **components and dependency directions**. Class-level SRP — one class, one actor, one reason to change — is in `clean-code` § 9 (`docs/agent-kit/clean-code/10-quick-reference.md`). The two versions do not contradict each other: the class can be small and the component poorly split, or the reverse.
 
-| Principe | Question à poser au code | Violation typique | Page |
+| Principle | Question to ask the code | Typical violation | Page |
 |---|---|---|---|
-| **SRP** | Combien d'**acteurs** différents demandent des changements sur cette classe ? | une classe modifiée par la compta, le RH et l'IT | 75-81 |
-| **OCP** | Peut-on ajouter un cas sans modifier l'existant ? | `switch` sur un type qui s'allonge | 82-88 |
-| **LSP** | Ce sous-type respecte-t-il le contrat du parent, y compris ses invariants ? | `Carre` héritant de `Rectangle` | 89-94 |
-| **ISP** | Ce client dépend-il de méthodes qu'il n'appelle jamais ? | interface de 20 méthodes pour un besoin de 2 | 95-98 |
-| **DIP** | L'abstraction appartient-elle au côté stable ? | l'entité importe le repository concret | 99-104 |
+| **SRP** | How many different **actors** request changes to this class? | a class modified by accounting, HR and IT | 75-81 |
+| **OCP** | Can a case be added without modifying what exists? | a `switch` on a type that keeps growing | 82-88 |
+| **LSP** | Does this subtype respect the parent's contract, including its invariants? | `Carre` inheriting from `Rectangle` | 89-94 |
+| **ISP** | Does this client depend on methods it never calls? | a 20-method interface for a 2-method need | 95-98 |
+| **DIP** | Does the abstraction belong to the stable side? | the entity imports the concrete repository | 99-104 |
 
-**Nuance de Martin sur le DIP** : le problème n'est pas « dépendre d'une interface », c'est **qui possède l'interface**. Le côté haut niveau possède l'abstraction ; l'implémentation la réalise (p. 99-104).
+**Martin's nuance on DIP**: the problem is not "depending on an interface", it is **who owns the interface**. The high-level side owns the abstraction; the implementation realizes it (p. 99-104).
 
-## 6. Screaming Architecture — le test en dix secondes
+## 6. Screaming Architecture — the ten-second test
 
-Regarder l'arborescence et se demander : **que crie-t-elle ?**
+Look at the directory tree and ask: **what does it scream?**
 
-| Ce qu'on voit | Ce qu'elle crie | Verdict |
+| What is seen | What it screams | Verdict |
 |---|---|---|
-| `controllers/`, `models/`, `repositories/` | Rails, Spring, un framework | échec : le framework crie plus fort que le métier (p. 191-194) |
-| `facturation/`, `abonnements/`, `livraison/` | le métier | réussi |
-| `web/`, `db/` au premier niveau | des détails | à déplacer en périphérie (p. 261-268) |
+| `controllers/`, `models/`, `repositories/` | Rails, Spring, a framework | fail: the framework screams louder than the business (p. 191-194) |
+| `facturation/`, `abonnements/`, `livraison/` | the business | pass |
+| `web/`, `db/` at the top level | details | move to the periphery (p. 261-268) |
 
-**Test complémentaire** : supprimer le framework du diagramme. S'il ne reste rien à décrire, l'architecture n'existe pas (p. 193-194).
+**Complementary test**: remove the framework from the diagram. If nothing remains to describe, the architecture does not exist (p. 193-194).
 
-## 7. Humble Object — rendre testable ce qui ne l'est pas
+## 7. Humble Object — making testable what is not
 
-À chaque frontière dure (UI, base, matériel), couper en deux :
+At every hard boundary (UI, database, hardware), split in two:
 
-1. une partie **humble** : le minimum de logique, collée à la technologie, non testée unitairement ;
-2. une partie **testable** : tout ce qui a été retiré, exprimé en données simples.
+1. a **humble** part: the minimum of logic, glued to the technology, not unit-tested;
+2. a **testable** part: everything removed, expressed in simple data.
 
-| Frontière | Partie humble | Partie testable | Page |
+| Boundary | Humble part | Testable part | Page |
 |---|---|---|---|
-| Vue | le rendu, les contrôles | le Presenter / ViewModel | 202-203 |
-| Base | la gateway qui exécute le SQL | l'interactor qui décide | 204-205 |
-| Service externe | le listener, le mapper de protocole | le cas d'usage | 205 |
+| View | rendering, controls | the Presenter / ViewModel | 202-203 |
+| Database | the gateway that executes SQL | the interactor that decides | 204-205 |
+| External service | the listener, the protocol mapper | the use case | 205 |
 
-**Bénéfice** : la séparation testable/non-testable **est** souvent la frontière architecturale (p. 204). Si un test unitaire exige une base ou un navigateur, c'est un signal de frontière manquante.
+**Benefit**: the testable/non-testable separation **is** often the architectural boundary (p. 204). If a unit test requires a database or a browser, it is a sign of a missing boundary.
 
-## 8. Les détails — ce qu'il faut refuser de laisser entrer
+## 8. Details — what must be refused entry
 
-| Détail | Ce qu'il ne faut pas faire | Ce qu'il faut faire | Page |
+| Detail | What not to do | What to do | Page |
 |---|---|---|---|
-| Base de données | un modèle de domaine dérivé des tables | un modèle métier ; la persistance est un plugin | 255-260 |
-| Web | des contrôleurs qui contiennent les cas d'usage | le web comme mécanisme de livraison | 261-264 |
-| Framework | hériter des classes du framework dans le domaine | le framework en périphérie, derrière une frontière | 265-268 |
-| `Main` | de la logique dans `main()` | la composition uniquement : instancier, câbler, lancer | 219-223 |
-| Tests | des tests couplés à la structure interne | des tests par frontière stable (API de test) | 233-236 |
+| Database | a domain model derived from tables | a business model; persistence is a plugin | 255-260 |
+| Web | controllers that contain use cases | the web as a delivery mechanism | 261-264 |
+| Framework | inheriting framework classes in the domain | the framework at the periphery, behind a boundary | 265-268 |
+| `Main` | logic in `main()` | composition only: instantiate, wire, launch | 219-223 |
+| Tests | tests coupled to the internal structure | tests per stable boundary (testing API) | 233-236 |
 
-**Sur les frameworks** : le coût n'est pas la licence, c'est le **mariage** — une fois le framework dans le domaine, en sortir coûte plus que le bénéfice (p. 265-268).
+**On frameworks**: the cost is not the license, it is the **marriage** — once the framework is in the domain, getting out costs more than the benefit (p. 265-268).
 
-## 9. Signaux d'alerte
+## 9. Warning signs
 
-| Signal observé | Ce qui est probablement cassé | Page |
+| Observed signal | What is probably broken | Page |
 |---|---|---|
-| Une entité importe un framework, un ORM ou une annotation d'infrastructure | Dependency Rule inversée | 197 |
-| L'arborescence commence par la technologie | Screaming Architecture | 191-194 |
-| Un test unitaire a besoin d'une base ou d'un serveur | frontière manquante, pas de Humble Object | 202-205 |
-| Deux composants se référencent mutuellement | cycle ADP | 119 |
-| Un composant stable dépend d'un composant instable | SDP violé | 126-132 |
-| Un composant stable et concret concentre les changements | *Zone of Pain* | 135 |
-| Une interface existe sans second implémenteur ni test | abstraction morte, ou frontière partielle non assumée | 206-209 |
-| Le découpage en services est présenté comme l'architecture | « the architecture of a service is not an architecture » | 224-232 |
-| La logique métier est dans le contrôleur ou la vue | Humble Object inversé | 202-205 |
+| An entity imports a framework, an ORM or an infrastructure annotation | Dependency Rule inverted | 197 |
+| The directory tree starts with technology | Screaming Architecture | 191-194 |
+| A unit test needs a database or a server | missing boundary, no Humble Object | 202-205 |
+| Two components reference each other | ADP cycle | 119 |
+| A stable component depends on an unstable component | SDP violated | 126-132 |
+| A stable and concrete component concentrates changes | *Zone of Pain* | 135 |
+| An interface exists without a second implementer or test | dead abstraction, or unacknowledged partial boundary | 206-209 |
+| Splitting into services is presented as the architecture | "the architecture of a service is not an architecture" | 224-232 |
+| Business logic is in the controller or the view | inverted Humble Object | 202-205 |
 
-## 11. Checklist de revue
+## 11. Review checklist
 
-- [ ] Chaque dépendance de code source pointe-t-elle vers une politique de plus haut niveau (p. 197) ?
-- [ ] L'axe de changement protégé par chaque frontière est-il nommé ?
-- [ ] La forme de la frontière est-elle la moins chère possible (code source avant service) (p. 174-179) ?
-- [ ] Le domaine compile-t-il sans l'infrastructure ?
-- [ ] Chaque port est-il déclaré dans la couche qui l'utilise, et implémenté par l'adaptateur (pas l'inverse) (p. 99-104) ?
-- [ ] Le cœur compile-t-il et teste-t-il sans les adaptateurs, et pas seulement sans réseau ?
-- [ ] La porte de frontière (`design-gate`) a-t-elle été exécutée sur le diff, avec sa baseline ?
-- [ ] Aucun cycle entre composants (p. 119) ?
-- [ ] Les composants stables sont-ils abstraits, les instables concrets (p. 132-136) ?
-- [ ] La structure crie-t-elle le métier, et non le framework (p. 191-194) ?
-- [ ] Chaque test unitaire s'exécute-t-il sans base, sans réseau, sans navigateur (p. 202-205) ?
-- [ ] La base, le web et les frameworks sont-ils en périphérie (p. 255-268) ?
+- [ ] Does every source code dependency point toward a higher-level policy (p. 197)?
+- [ ] Is the axis of change protected by each boundary named?
+- [ ] Is the form of the boundary the cheapest possible (source code before service) (p. 174-179)?
+- [ ] Does the domain compile without the infrastructure?
+- [ ] Is each port declared in the layer that uses it, and implemented by the adapter (not the reverse) (p. 99-104)?
+- [ ] Does the core compile and test without the adapters, and not only without the network?
+- [ ] Has the boundary gate (`design-gate`) been run on the diff, with its baseline?
+- [ ] No cycle between components (p. 119)?
+- [ ] Are stable components abstract, unstable ones concrete (p. 132-136)?
+- [ ] Does the structure scream the business, not the framework (p. 191-194)?
+- [ ] Does every unit test run without a database, without a network, without a browser (p. 202-205)?
+- [ ] Are the database, the web and frameworks at the periphery (p. 255-268)?
 
-## 13. Refus explicites
+## 13. Explicit refusals
 
-| Demande | Réponse |
+| Request | Answer |
 |---|---|
-| « Mets les annotations ORM sur les entités du domaine » | Fuite d'un détail dans la politique (p. 255-260) |
-| « Mets l'interface dans l'adaptateur, c'est plus simple » | Le port appartient au côté stable (p. 99-104) ; l'adaptateur l'importe, jamais l'inverse |
-| « Le test passe, donc la frontière est respectée » | Un test vert ne prouve pas le sens d'un import ; exécuter `design-gate` sur le diff |
-| « La frontière est propre, le diagramme le montre » | Un diagramme n'est pas une preuve ; la preuve est une commande qui échoue sur une arête inversée |
-| « Commence par découper en microservices » | Un service n'est pas une architecture ; commencer par la frontière la moins chère (p. 174-179, 224-232) |
-| « Ajoute une interface partout, au cas où » | Une abstraction sans second implémenteur ni test est une dette (p. 206-209) |
-| « Le framework est notre architecture » | Le framework est un détail ; l'adopter dans le domaine, c'est l'épouser (p. 265-268) |
-| « On écrira les tests quand l'UI sera stable » | La testabilité est un attribut de l'architecture, pas une étape (p. 202-205) |
-| « Refactorise l'architecture de ce monolithe » | Le livre ne donne pas de méthode de migration : proposer un axe de changement et une frontière à la fois |
-| « Prouve-moi que cette architecture est meilleure » | Une architecture ne se prouve pas ; on nomme les changements qu'elle rend possibles et ceux qu'elle rend coûteux |
+| "Put ORM annotations on the domain entities" | A detail leaking into policy (p. 255-260) |
+| "Put the interface in the adapter, it's simpler" | The port belongs to the stable side (p. 99-104); the adapter imports it, never the reverse |
+| "The test passes, so the boundary is respected" | A green test does not prove the direction of an import; run `design-gate` on the diff |
+| "The boundary is clean, the diagram shows it" | A diagram is not proof; the proof is a command that fails on an inverted edge |
+| "Start by splitting into microservices" | A service is not an architecture; start with the cheapest boundary (p. 174-179, 224-232) |
+| "Add an interface everywhere, just in case" | An abstraction without a second implementer or test is debt (p. 206-209) |
+| "The framework is our architecture" | The framework is a detail; adopting it in the domain is marrying it (p. 265-268) |
+| "We'll write tests when the UI is stable" | Testability is an attribute of the architecture, not a step (p. 202-205) |
+| "Refactor the architecture of this monolith" | The book gives no migration method: propose one axis of change and one boundary at a time |
+| "Prove to me that this architecture is better" | An architecture is not proved; one names the changes it makes possible and those it makes costly |

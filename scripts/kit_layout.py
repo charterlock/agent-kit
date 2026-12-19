@@ -1,10 +1,10 @@
-"""Arborescence partagée par `build.py` et `verify-kit.py`.
+"""Layout shared by `build.py` and `verify-kit.py`.
 
-Les deux scripts lisent la même source au même endroit. Deux définitions
-indépendantes finiraient par diverger, et le garde-fou validerait alors une
-arborescence que le build ne produit plus.
+Both scripts read the same source in the same place. Two independent
+definitions would eventually diverge, and the guard would then validate a
+layout the build no longer produces.
 
-Aucune dépendance : des constantes, rien d'autre.
+No dependencies: constants only.
 """
 
 SKILLS_ROOT = "skills"
@@ -12,6 +12,6 @@ AGENTS_ROOT = "agents"
 COMMANDS_ROOT = "commands"
 TARGETS_ROOT = "targets"
 
-# Chemin identique dans le kit et chez l'hôte : les skills citent `docs/agent-kit/…`
-# relativement à la racine du projet, donc aucune référence ne change à l'installation.
+# Same path in the kit and on the host: skills cite `docs/agent-kit/…`
+# relative to the project root, so no reference changes on installation.
 DOCS_ROOT = "docs/agent-kit"

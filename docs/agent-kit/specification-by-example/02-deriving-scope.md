@@ -1,39 +1,39 @@
-# Pattern 1 — Dériver le scope des objectifs (ch. 5)
+# Pattern 1 — Deriving scope from goals (ch. 5)
 
-## L'idée
+## The idea
 
-Le F-16 a été demandé pour atteindre Mach 2-2,5 ; quand on a demandé *pourquoi*, l'armée a répondu « pour pouvoir s'échapper du combat ». Le design retenu n'a jamais dépassé Mach 2, mais il a gagné par l'agilité — une solution meilleure et moins chère que ce qui était demandé (p. 65-66).
+The F-16 was requested to reach Mach 2-2.5; when asked *why*, the army answered "to be able to escape combat". The design that was retained never exceeded Mach 2, but it won through agility — a better and cheaper solution than what was requested (p. 65-66).
 
-La plupart des business users présentent leurs **exigences comme des solutions**, rarement comme des objectifs ou des problèmes. Le piège dangereux : croire que « le client a toujours raison » et que sa demande est gravée dans le marbre (p. 66).
+Most business users present their **requirements as solutions**, rarely as goals or problems. The dangerous trap: believing that "the customer is always right" and that their request is set in stone (p. 66).
 
 > If you get the scope wrong, the rest is just painting the corpse. (p. 66)
 
-Un scope est déjà une solution. Les équipes qui réussissent **remontent au problème réel**, puis collaborent pour concevoir la solution — y compris le scope. « C'est la partie la plus difficile de la construction d'un système logiciel : décider précisément quoi construire » (Fred Brooks, cité p. 67).
+A scope is already a solution. Successful teams **go back up to the real problem**, then collaborate to design the solution — including the scope. "The hardest single part of building a software system is deciding precisely what to build" (Fred Brooks, cited p. 67).
 
-## Comprendre le « why » et le « who »
+## Understanding the "why" and the "who"
 
-Une user story a trois parties : « en tant que __ je veux __ afin de __ ». Comprendre **pourquoi** quelque chose est nécessaire et **pour qui** est la clé pour évaluer une solution proposée (p. 68).
+A user story has three parts: "as a __ I want __ so that __". Understanding **why** something is needed and **for whom** is the key to evaluating a proposed solution (p. 68).
 
-Le cas des panneaux de signalisation (Peter Janssens, p. 68-69) : une base Access locale par pays, des fusions manuelles, un appel d'offres de **100 000 €** pour une application web, quatre mois de sélection de fournisseur. La veille du go/no-go, un ingénieur demande le *problème* : « votre problème, c'est que vous perdez du temps à fusionner, pour dix utilisateurs, sur des données qui changent une fois par an ». Solution : ajouter la base au serveur Citrix. Coût : zéro.
+The road sign case (Peter Janssens, p. 68-69): a local Access database per country, manual merges, a call for bids of **€100,000** for a web application, four months selecting a vendor. On the eve of the go/no-go, an engineer asks the *problem*: "your problem is that you waste time merging, for ten users, on data that changes once a year". Solution: add the database to the Citrix server. Cost: zero.
 
-## D'où vient la valeur ?
+## Where does value come from?
 
-Comprendre d'où vient la valeur aide la priorisation. L'équipe de Rob Park (assureur US) monte la discussion au niveau des features et demande « combien ça vaut, mettez une valeur en dollars derrière » : 25 % des appels portaient sur l'attestation d'assurance, donc générer le PDF économisait mesurablement (p. 69). Monter au niveau des objectifs permet aussi d'abandonner l'estimation des stories au profit de la mesure du cycle time (p. 70).
+Understanding where value comes from helps prioritization. Rob Park's team (US insurer) raises the discussion to the feature level and asks "how much is that worth, put a dollar value behind it": 25% of calls were about proof of insurance, so generating the PDF saved measurably (p. 69). Raising to the goal level also makes it possible to abandon story estimation in favor of measuring cycle time (p. 70).
 
-## Commencer par les outputs attendus
+## Starting from expected outputs
 
-Quand les objectifs sont flous, partir des **outputs** du système : pourquoi sont-ils nécessaires, et comment le logiciel peut-il les fournir (p. 70). Sabre a écrit des tests d'acceptation contre la couche domaine avant que le client voie l'UI ; quatre mois plus tard, quand l'UI est arrivée, le client pensait différemment et le domaine a dû changer — le « report-first » évite ce rework (p. 70-71).
+When goals are vague, start from the system's **outputs**: why are they needed, and how can the software provide them (p. 70). Sabre wrote acceptance tests against the domain layer before the customer saw the UI; four months later, when the UI arrived, the customer thought differently and the domain had to change — "report-first" avoids this rework (p. 70-71).
 
-## Influencer le scope sans le contrôler
+## Influencing scope without controlling it
 
-Même sans contrôle du scope, on peut influencer ce qui se construit (p. 72-74) :
+Even without controlling scope, you can influence what gets built (p. 72-74):
 
-- **Faire fournir aux développeurs le « I want »** de la story (le *quand* : quand les business users font confiance à l'équipe). Les business users donnent le « en tant que » et le « afin de », l'équipe fournit la solution (p. 71-72).
-- **Demander comment ce serait utile** — plutôt que « pourquoi », qui peut sonner comme un défi et mettre l'autre sur la défensive. Le cas Stuart Ervine : une demande d'amélioration de performance s'est révélée être un calcul manuel pénible ; l'équipe a automatisé le calcul, moins cher que la demande (p. 73).
-- **Demander une solution alternative** : « que feriez-vous différemment si le système ne fournissait pas cette feature ? » (Christian Hassa, p. 73-74).
-- **Ne pas regarder que le niveau le plus bas** : découper en stories fines sans garder une vue de plus haut niveau fait perdre la vision de quand on a fini. Il faut un backlog **hiérarchique** : les specs fines prouvent la logique en morceaux, un test d'acceptation de plus haut niveau prouve que tout fonctionne ensemble (p. 74).
-- **Réorganiser en feature teams** qui livrent des features complètes de bout en bout, pour pouvoir discuter des outputs attendus (p. 75).
+- **Have developers supply the story's "I want"** (the *when*: when business users trust the team). Business users give the "as a" and the "so that", the team provides the solution (p. 71-72).
+- **Ask how it would be useful** — rather than "why", which can sound like a challenge and put the other person on the defensive. The Stuart Ervine case: a performance improvement request turned out to be a painful manual calculation; the team automated the calculation, cheaper than the request (p. 73).
+- **Ask for an alternative solution**: "what would you do differently if the system didn't provide this feature?" (Christian Hassa, p. 73-74).
+- **Do not look only at the lowest level**: splitting into fine-grained stories without keeping a higher-level view loses sight of when you are done. You need a **hierarchical** backlog: fine specs prove the logic in pieces, a higher-level acceptance test proves everything works together (p. 74).
+- **Reorganize into feature teams** that deliver complete features end to end, so you can discuss expected outputs (p. 75).
 
-## Ce que le livre ne couvre pas
+## What the book does not cover
 
-Les techniques émergentes — **feature injection**, **effect mapping**, **user story mapping** — sont citées comme pistes à explorer, pas décrites (p. 76). Le kit les couvre ailleurs (`impact-mapping` pour l'effect mapping, `story-slicing` pour le story mapping).
+Emerging techniques — **feature injection**, **effect mapping**, **user story mapping** — are mentioned as leads to explore, not described (p. 76). The kit covers them elsewhere (`impact-mapping` for effect mapping, `story-slicing` for story mapping).

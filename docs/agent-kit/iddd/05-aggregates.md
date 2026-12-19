@@ -1,337 +1,337 @@
-# Chapitre 10 — Aggregates (p. 347-388)
+# Chapter 10 — Aggregates (p. 347-388)
 
-Un agrégat n'est pas un graphe d'objets réunis sous un parent commun. C'est une **frontière de consistance transactionnelle** : tout ce qu'elle contient doit être cohérent au commit, rien au-dehors ne l'est. Evans avait posé la frontière et l'unité de transaction ; Vernon en tire quatre règles de pouce, un critère d'arbitrage — « à qui revient la cohérence ? » —, quatre raisons documentées d'y déroger et une méthode pour chiffrer le coût d'un agrégat. Le chapitre est un cas d'école : une équipe se trompe, paie l'erreur en échecs de commit, puis refait le modèle. « Parmi tous les conseils tactiques du DDD, ce pattern est l'un des moins bien compris » (p. 347).
+An aggregate is not a graph of objects gathered under a common parent. It is a **transactional consistency boundary**: everything it contains must be consistent at commit, nothing outside is. Evans set the boundary and the unit of transaction; Vernon draws four rules of thumb from it, a deciding criterion — "whose job is consistency?" — four documented reasons to depart from them, and a method to quantify the cost of an aggregate. The chapter is a textbook case: a team gets it wrong, pays for the error in commit failures, then redoes the model. "Of all the tactical advice in DDD, this pattern is one of the least understood" (p. 347).
 
-> Note d'extraction : la page 388 (*Wrap-Up*) est présente dans le fichier de référence et résumée en fin de fichier ; rien ne manque.
+> Extraction note: page 388 (*Wrap-Up*) is present in the reference file and summarized at the end of the file; nothing is missing.
 
 ---
 
-## 1. L'échec du large-cluster aggregate (p. 348-351)
+## 1. The failure of the large-cluster aggregate (p. 348-351)
 
-**Contexte.** ProjectOvation, contexte Agile Project Management, modèle Scrum, application SaaS multi-tenant (p. 348). L'équipe connaît Scrum, pas le DDD. Le chapitre annonce d'emblée les deux erreurs symétriques : concevoir pour la **commodité de composition** et faire des agrégats trop gros, ou les dépouiller au point de **ne plus protéger les vrais invariants** (p. 348).
+**Context.** ProjectOvation, Agile Project Management context, Scrum model, multi-tenant SaaS application (p. 348). The team knows Scrum, not DDD. The chapter immediately announces the two symmetrical errors: designing for **composition convenience** and making aggregates too big, or stripping them down to the point of **no longer protecting the real invariants** (p. 348).
 
-**Le raisonnement fautif.** Cinq phrases du langage commun décrivent le domaine (p. 348-349). La première — « Products have backlog items, releases, and sprints » — est lue comme une composition. Le verbe « have » devient une frontière de transaction. Quatre règles de cohérence sont ajoutées à la spécification (p. 349) :
+**The faulty reasoning.** Five sentences of the common language describe the domain (p. 348-349). The first — "Products have backlog items, releases, and sprints" — is read as a composition. The verb "have" becomes a transaction boundary. Four consistency rules are added to the specification (p. 349):
 
-- un backlog item engagé dans un sprint ne peut plus être supprimé ;
-- un sprint qui porte des backlog items engagés ne peut plus être supprimé ;
-- une release qui porte des backlog items planifiés ne peut plus être supprimée ;
-- un backlog item planifié pour une release ne peut plus être supprimé.
+- a backlog item committed to a sprint can no longer be deleted;
+- a sprint carrying committed backlog items can no longer be deleted;
+- a release carrying scheduled backlog items can no longer be deleted;
+- a backlog item scheduled for a release can no longer be deleted.
 
-**Le modèle produit.** `Product` devient une racine à trois collections : `BacklogItem`, `Release`, `Sprint` (p. 349-350). L'interface protège toutes les parties contre la suppression accidentelle. L'intention est bonne ; le mécanisme est faux.
+**The model produced.** `Product` becomes a root with three collections: `BacklogItem`, `Release`, `Sprint` (p. 349-350). The interface protects all parts from accidental deletion. The intention is good; the mechanism is wrong.
 
-**La panne.** La concurrence optimiste fait échouer les commits (p. 350) :
+**The failure.** Optimistic concurrency makes commits fail (p. 350):
 
-1. Bill et Joe lisent le même `Product` en version 1.
-2. Bill planifie un `BacklogItem` ; la version passe à 2.
-3. Joe planifie une `Release` et son commit échoue : il travaillait sur la version 1.
+1. Bill and Joe read the same `Product` at version 1.
+2. Bill schedules a `BacklogItem`; the version goes to 2.
+3. Joe schedules a `Release` and his commit fails: he was working on version 1.
 
-**Diagnostic.** « Rien dans la planification d'un backlog item ne devrait logiquement interférer avec la planification d'une release » (p. 351). La frontière a été construite sur des **faux invariants**, « des contraintes artificielles imposées par les développeurs », et non sur des règles métier (p. 351). Il existe d'autres moyens d'empêcher une suppression abusive sans être arbitrairement restrictif (p. 351).
+**Diagnosis.** "Nothing in scheduling a backlog item should logically interfere with scheduling a release" (p. 351). The boundary was built on **false invariants**, "artificial constraints imposed by developers", and not on business rules (p. 351). There are other ways to prevent abusive deletion without being arbitrarily restrictive (p. 351).
 
-| Croyance de l'équipe | Ce que le livre répond | Page |
+| Team belief | What the book answers | Page |
 |---|---|---|
-| « Products have » implique une composition | un mot du langage ne fonde pas une frontière de transaction | 349 |
-| Interdire la suppression impose de tout mettre dans un agrégat | d'autres mécanismes existent, sans restriction arbitraire | 351 |
-| Le mécanisme de persistance gère les commits atomiques, donc la consistance | c'est le malentendu central qui a fait régresser l'équipe | 348 |
+| "Products have" implies a composition | a word of the language does not found a transaction boundary | 349 |
+| Forbidding deletion requires putting everything in an aggregate | other mechanisms exist, without arbitrary restriction | 351 |
+| The persistence mechanism handles atomic commits, hence consistency | it is the central misunderstanding that made the team regress | 348 |
 
 ---
 
-## 2. La découpe en agrégats multiples (p. 351-353)
+## 2. Splitting into multiple aggregates (p. 351-353)
 
-Quatre agrégats distincts remplacent le cluster : `Product`, `BacklogItem`, `Release`, `Sprint`. Les dépendances sont **inférées** par un `ProductId` commun, identité du parent supposé des trois autres (p. 351).
+Four distinct aggregates replace the cluster: `Product`, `BacklogItem`, `Release`, `Sprint`. Dependencies are **inferred** through a common `ProductId`, identity of the parent assumed for the other three (p. 351).
 
-**Le contrat change.** Avec le gros agrégat, `planBacklogItem`, `scheduleRelease` et `scheduleSprint` étaient des commandes CQS : elles modifiaient la collection interne et renvoyaient `void`. Avec quatre agrégats, elles respectent un contrat de requête CQS et **agissent comme des FACTORIES** : chacune crée un agrégat et renvoie sa référence (p. 352).
+**The contract changes.** With the big aggregate, `planBacklogItem`, `scheduleRelease`, and `scheduleSprint` were CQS commands: they modified the internal collection and returned `void`. With four aggregates, they honor a CQS query contract and **act as FACTORIES**: each creates an aggregate and returns its reference (p. 352).
 
-**La transaction change.** Le service applicatif transactionnel charge le `Product`, appelle la commande, puis ajoute le nouvel agrégat à son propre repository (p. 353). « Nous avons résolu le problème de transaction en le faisant disparaître par le modèle » (p. 353).
+**The transaction changes.** The transactional application service loads `Product`, calls the command, then adds the new aggregate to its own repository (p. 353). "We solved the transaction problem by making it disappear through the model" (p. 353).
 
-| Aspect | Agrégat unique | Quatre agrégats | Page |
+| Aspect | Single aggregate | Four aggregates | Page |
 |---|---|---|---|
-| Contrat de `planBacklogItem` | commande, retour `void` | requête, retour du nouvel agrégat | 352 |
-| Écriture | la racine ajoute à sa collection | le service ajoute au repository | 353 |
-| Concurrence | une seule version de `Product` pour tous | versions indépendantes | 350, 353 |
-| Confort du client | traversée directe | deux objets à manipuler, une écriture explicite | 353 |
+| `planBacklogItem` contract | command, `void` return | query, return of the new aggregate | 352 |
+| Write | the root adds to its collection | the service adds to the repository | 353 |
+| Concurrency | a single `Product` version for all | independent versions | 350, 353 |
+| Client convenience | direct traversal | two objects to handle, an explicit write | 353 |
 
-**Le prix.** La découpe est moins commode pour le client (p. 353). La tentation est alors de désactiver le verrou optimiste Hibernate (`optimistic-lock = false`) pour supprimer l'effet domino. Elle ne règle rien : les collections grossissent sans borne et l'agrégat « pourrait sortir de contrôle » (p. 353).
-
----
-
-## 3. Les quatre règles
-
-Vernon les énonce dans l'ordre où elles se corrigent : le vrai invariant, la petite taille, la référence par identité, la cohérence éventuelle hors frontière.
-
-### 3.1 Règle 1 — Model True Invariants in Consistency Boundaries (p. 353-355)
-
-- **Invariant** : « une règle métier qui doit toujours être cohérente » (p. 353).
-- **Deux consistances** : transactionnelle (immédiate, atomique) et éventuelle. Quand le livre parle d'invariant, il parle de la première (p. 353-354).
-- **Test minimal** : si `c = a + b`, alors avec `a = 2` et `b = 3`, `c` doit valoir 5. La frontière entoure `a`, `b` et `c` (p. 354).
-- **Définition opératoire** : « la frontière de consistance affirme que tout ce qui est dedans adhère aux règles, quelles que soient les opérations effectuées » (p. 354). La consistance du dehors est sans rapport avec l'agrégat.
-- **Équation à retenir** : « Aggregate est synonyme de frontière de consistance transactionnelle » (p. 354).
-- **Un agrégat par transaction** : « un Bounded Context bien conçu ne modifie qu'une seule instance d'agrégat par transaction, dans tous les cas » (p. 354). C'est une règle de pouce, mais elle « va au cœur de la raison d'être des agrégats » (p. 354).
-- **Pas d'analyse sans transaction** : « on ne peut pas raisonner correctement sur le design d'agrégats sans appliquer l'analyse transactionnelle » (p. 354).
-- **Conséquence sur l'UI** : chaque requête utilisateur doit exécuter une commande sur un seul agrégat ; une requête qui veut trop faire force la modification de plusieurs instances (p. 355).
-- **Formule** : « les agrégats sont d'abord des frontières de consistance, et non le produit d'un désir de dessiner des graphes d'objets » (p. 355).
-
-**Exercice de tableau blanc (p. 355)** : lister les agrégats « large cluster » ; noter pour chacun pourquoi il est gros et quels problèmes sa taille pose ; lister les agrégats modifiés dans la même transaction que d'autres ; noter si ce sont de vrais ou de faux invariants qui ont produit ces frontières.
-
-### 3.2 Règle 2 — Design Small Aggregates (p. 355-358)
-
-Même si **tous** les commits réussissaient, un gros cluster limite la performance et la scalabilité (p. 355). Le scénario canonique : ajouter un seul backlog item à un produit vieux de plusieurs années, qui en contient déjà des milliers. Avec le chargement paresseux, des milliers d'objets sont tout de même chargés en mémoire pour un ajout (p. 355-356). Sans chargement paresseux, c'est pire. Planifier un item pour une release charge en plus toutes les releases ou tous les sprints (p. 356).
-
-« Ne vous laissez pas tromper par le `0..*` » : le nombre d'associations n'est presque jamais nul et il croît (p. 356).
-
-> « Ce large-cluster aggregate ne sera jamais performant ni scalable. Il deviendra plus probablement un cauchemar menant à l'échec. » (p. 356)
-
-**Ce que « petit » veut dire.** Ni « identité + un attribut » (caricature), ni le minimum arbitraire : la racine, un nombre minimal d'attributs et de propriétés typées VALUE. « Le minimum correct est tout ce qui est nécessaire, et rien de plus » (p. 357).
-
-**Ce qui est nécessaire.** Ce qui doit rester cohérent avec le reste, **même si les experts métier ne l'énoncent pas comme une règle**. Exemple : `name` et `description` de `Product` ne peuvent pas être incohérents ; c'est un invariant implicite (p. 357).
-
-**VALUE plutôt qu'ENTITY à l'intérieur.** Poser la question : la partie doit-elle changer dans le temps, ou peut-elle être entièrement remplacée ? Si elle est remplaçable, c'est une VALUE (p. 357). Avantages : sérialisée avec la racine, pas de stockage séparé ni de jointure, objets plus petits, plus sûrs, plus faciles à tester ; l'immuabilité facilite la preuve de correction (p. 357). Une VALUE interne ne rend pas l'agrégat immuable : la racine mute quand elle remplace la valeur (p. 357).
-
-**Ordre de grandeur.** Niclas Hedhman rapporte environ **70 %** d'agrégats réduits à une racine avec des propriétés VALUE ; les 30 % restants tenaient en deux ou trois entités au total (p. 357). Ce n'est pas une loi de répartition, seulement l'indication qu'une forte proportion d'agrégats peut se limiter à la racine (p. 357).
-
-**L'exception d'Evans.** Le bon de commande avec plafond et lignes est cité comme cas où plusieurs entités se justifient (p. 358). « La plupart du temps, les invariants des modèles métier sont plus simples à gérer que cet exemple » (p. 358). Il faut ajouter des entités ou une collection seulement quand une vraie règle de consistance l'exige, et continuer à pousser la taille vers le bas (p. 358).
-
-**Bénéfice transactionnel.** Les petits agrégats sont « biaisés vers le succès transactionnel » : les conflits qui empêchent un commit sont rares, donc le système est plus utilisable (p. 358).
-
-| Coût d'un gros agrégat | Mécanisme | Page |
-|---|---|---|
-| Chargement | ajouter un élément charge des milliers d'objets | 355-356 |
-| Mémoire | plusieurs collections chargées pour une opération | 356 |
-| Contention | chaque écriture concurrence toutes les autres sur la même version | 350-351 |
-| Croissance | `0..*` ne veut pas dire « rarement vide » | 356 |
-
-### 3.3 Règle 3 — Reference Other Aggregates by Identity (p. 359-364)
-
-La motivation du pattern n'est pas de permettre une traversée profonde du graphe (p. 359). Evans autorise un agrégat à détenir une référence vers la **racine** d'un autre ; cela ne place pas l'agrégat référencé dans la frontière du référençant. « La référence ne forme pas un seul agrégat entier. Il y en a toujours deux (ou plus) » (p. 360).
-
-**Trois implications** (p. 360-361) :
-
-1. Le référençant et le référencé ne doivent pas être modifiés dans la même transaction ; un seul ou l'autre.
-2. Modifier plusieurs instances dans une transaction est un « signe fort » que les frontières sont fausses — souvent un concept manquant du langage commun, « qui agite les mains et crie ».
-3. Si l'application de ce point 2 mène à un large-cluster aggregate, c'est probablement qu'il faut de la cohérence éventuelle.
-
-**La règle.** « Préférer les références aux agrégats externes uniquement par leur identité globale, jamais par une référence objet directe (ou “pointeur”) » (p. 361). Dans le code, `private Product product` devient `private ProductId productId` (p. 362).
-
-**Effet mécanique.** Les références inférées ne sont jamais chargées avec impatience : l'agrégat est plus petit, se charge plus vite, consomme moins de mémoire, et pèse moins sur l'allocation et le ramasse-miettes (p. 362).
-
-**Navigation.** Trois voies, dans cet ordre de préférence (p. 362-363) :
-
-| Voie | Description | Verdict |
-|---|---|---|
-| Disconnected Domain Model | un Repository appelé depuis l'intérieur de l'agrégat | chargement paresseux déguisé, « généralement moins favorable » (p. 362, 387) |
-| Résolution avant l'appel | le service applicatif charge les dépendances puis les passe à la commande | recommandé (p. 362) |
-| Domain Service passé à la commande | double dispatch pour les résolutions très complexes | possible, mais à distinguer d'une injection permanente (p. 363, 387) |
-
-« Référencer plusieurs agrégats dans une requête ne donne pas le droit d'en modifier deux ou plus » (p. 363).
-
-**Prix côté lecture.** Les vues UI peuvent exiger plusieurs repositories, des theta joins ou du CQRS ; si ce n'est pas possible, il faut trouver un équilibre entre référence inférée et référence directe (p. 363).
-
-**Scalabilité.** Parce que l'état est référencé par identité, il peut être repartitionné en continu — la « scalabilité presque infinie » décrite par Pat Helland (p. 363-364). Les contextes distribués s'associent « de loin » par des Domain Events portant des identités ; les transactions distribuées ne sont pas atomiques (p. 364).
-
-### 3.4 Règle 4 — Use Eventual Consistency Outside the Boundary (p. 364-366)
-
-Vernon cite la phrase d'Evans qu'il juge la plus négligée : « toute règle qui traverse des AGGREGATES ne sera pas nécessairement à jour à tout moment » ; le traitement d'événements, le batch ou d'autres mécanismes résolvent les dépendances dans un délai donné (p. 364, citant Evans p. 128).
-
-**Quand l'appliquer.** Dès qu'une commande sur un agrégat exige l'exécution de règles sur un ou plusieurs autres agrégats (p. 364).
-
-**L'argument à opposer aux développeurs.** Les experts métier sont souvent plus à l'aise avec le délai que les développeurs, « imprégnés d'une mentalité de changement atomique ». Ils acceptent des délais de quelques secondes, minutes, heures ou jours (p. 364-365).
-
-**Le mécanisme.** La méthode de commande publie un Domain Event ; un ou plusieurs abonnés asynchrones le reçoivent, chargent chacun l'agrégat correspondant et exécutent leur comportement, **chacun dans sa propre transaction**, un seul agrégat modifié (p. 365).
-
-**En cas d'échec.** Sans acquittement, le message est redélivré : nouvelle transaction, nouvelle tentative, jusqu'à consistance ou jusqu'à une limite. En cas d'échec complet, il faut compenser ou signaler pour intervention (p. 365). Le livre suggère un back-off exponentiel plafonné (départ à 1 s, doublement jusqu'à un plafond de 32 s) (p. 365, note 6).
-
-**Exemple.** `BacklogItemCommitted` permet de créer plus tard un `CommittedBacklogItem` côté `Sprint`, avec un ordre propre au sprint, distinct de celui du `Product` et de la `Release` (p. 366).
+**The price.** The split is less convenient for the client (p. 353). The temptation is then to disable Hibernate's optimistic lock (`optimistic-lock = false`) to remove the domino effect. It solves nothing: collections grow without bound and the aggregate "could get out of hand" (p. 353).
 
 ---
 
-## 4. Tableau des quatre règles
+## 3. The four rules
 
-| # | Règle | Ce qu'elle interdit | Ce qu'elle permet | Page |
+Vernon states them in the order in which they are corrected: the true invariant, small size, reference by identity, eventual consistency outside the boundary.
+
+### 3.1 Rule 1 — Model True Invariants in Consistency Boundaries (p. 353-355)
+
+- **Invariant**: "a business rule that must always be consistent" (p. 353).
+- **Two consistencies**: transactional (immediate, atomic) and eventual. When the book speaks of an invariant, it speaks of the first (p. 353-354).
+- **Minimal test**: if `c = a + b`, then with `a = 2` and `b = 3`, `c` must equal 5. The boundary surrounds `a`, `b`, and `c` (p. 354).
+- **Operational definition**: "the consistency boundary asserts that everything inside adheres to the rules, whatever operations are performed" (p. 354). Consistency outside is unrelated to the aggregate.
+- **Equation to remember**: "Aggregate is synonymous with transactional consistency boundary" (p. 354).
+- **One aggregate per transaction**: "a well-designed Bounded Context modifies only a single aggregate instance per transaction, in all cases" (p. 354). It is a rule of thumb, but it "goes to the heart of why aggregates exist" (p. 354).
+- **No analysis without transaction**: "one cannot reason correctly about aggregate design without applying transactional analysis" (p. 354).
+- **Consequence on the UI**: each user request must execute a command on a single aggregate; a request that wants to do too much forces modification of several instances (p. 355).
+- **Formula**: "aggregates are first consistency boundaries, not the product of a desire to draw object graphs" (p. 355).
+
+**Whiteboard exercise (p. 355)**: list the "large cluster" aggregates; note for each why it is large and which problems its size poses; list the aggregates modified in the same transaction as others; note whether true or false invariants produced those boundaries.
+
+### 3.2 Rule 2 — Design Small Aggregates (p. 355-358)
+
+Even if **all** commits succeeded, a large cluster limits performance and scalability (p. 355). The canonical scenario: adding a single backlog item to a product several years old, already containing thousands. With lazy loading, thousands of objects are still loaded into memory for one addition (p. 355-356). Without lazy loading, it is worse. Scheduling an item for a release additionally loads all releases or all sprints (p. 356).
+
+"Do not be fooled by `0..*`": the number of associations is almost never zero and it grows (p. 356).
+
+> "This large-cluster aggregate will never be performant or scalable. It will more likely become a nightmare leading to failure." (p. 356)
+
+**What "small" means.** Neither "identity + one attribute" (caricature), nor an arbitrary minimum: the root, a minimal number of attributes and VALUE-typed properties. "The right minimum is everything necessary, and nothing more" (p. 357).
+
+**What is necessary.** What must stay consistent with the rest, **even if business experts do not state it as a rule**. Example: `name` and `description` of `Product` cannot be inconsistent; it is an implicit invariant (p. 357).
+
+**VALUE rather than ENTITY inside.** Ask the question: must the part change over time, or can it be entirely replaced? If it is replaceable, it is a VALUE (p. 357). Advantages: serialized with the root, no separate storage or join, smaller objects, safer, easier to test; immutability facilitates proof of correctness (p. 357). An internal VALUE does not make the aggregate immutable: the root mutates when it replaces the value (p. 357).
+
+**Order of magnitude.** Niclas Hedhman reports about **70%** of aggregates reduced to a root with VALUE properties; the remaining 30% fit into two or three entities in total (p. 357). It is not a distribution law, only an indication that a high proportion of aggregates can be limited to the root (p. 357).
+
+**Evans's exception.** The purchase order with an approval limit and lines is cited as a case where several entities are justified (p. 358). "Most of the time, business model invariants are simpler to manage than that example" (p. 358). Entities or a collection should be added only when a real consistency rule requires it, and size should continue to be pushed down (p. 358).
+
+**Transactional benefit.** Small aggregates are "biased toward transactional success": conflicts that prevent a commit are rare, so the system is more usable (p. 358).
+
+| Cost of a large aggregate | Mechanism | Page |
+|---|---|---|
+| Loading | adding an element loads thousands of objects | 355-356 |
+| Memory | several collections loaded for one operation | 356 |
+| Contention | each write conflicts with all others on the same version | 350-351 |
+| Growth | `0..*` does not mean "rarely populated" | 356 |
+
+### 3.3 Rule 3 — Reference Other Aggregates by Identity (p. 359-364)
+
+The pattern's motivation is not to allow deep traversal of the graph (p. 359). Evans allows an aggregate to hold a reference to the **root** of another; this does not place the referenced aggregate inside the referrer's boundary. "The reference does not form a single aggregate whole. There are always two (or more)" (p. 360).
+
+**Three implications** (p. 360-361):
+
+1. The referrer and the referenced must not be modified in the same transaction; only one or the other.
+2. Modifying several instances in one transaction is a "strong sign" that boundaries are wrong — often a missing concept of the common language, "waving its hands and shouting".
+3. If applying point 2 leads to a large-cluster aggregate, it is probably because eventual consistency is needed.
+
+**The rule.** "Prefer references to external aggregates only by their global identity, never by a direct object reference (or 'pointer')" (p. 361). In code, `private Product product` becomes `private ProductId productId` (p. 362).
+
+**Mechanical effect.** Inferred references are never eagerly loaded: the aggregate is smaller, loads faster, consumes less memory, and weighs less on allocation and garbage collection (p. 362).
+
+**Navigation.** Three ways, in this order of preference (p. 362-363):
+
+| Way | Description | Verdict |
+|---|---|---|
+| Disconnected Domain Model | a Repository called from inside the aggregate | disguised lazy loading, "generally less favorable" (p. 362, 387) |
+| Resolution before the call | the application service loads dependencies then passes them to the command | recommended (p. 362) |
+| Domain Service passed to the command | double dispatch for very complex resolutions | possible, but to be distinguished from permanent injection (p. 363, 387) |
+
+"Referencing several aggregates in a query does not give the right to modify two or more" (p. 363).
+
+**Read-side price.** UI views may require several repositories, theta joins, or CQRS; if that is not possible, a balance must be found between inferred reference and direct reference (p. 363).
+
+**Scalability.** Because state is referenced by identity, it can be continuously repartitioned — the "almost infinite scalability" described by Pat Helland (p. 363-364). Distributed contexts associate "from afar" through Domain Events carrying identities; distributed transactions are not atomic (p. 364).
+
+### 3.4 Rule 4 — Use Eventual Consistency Outside the Boundary (p. 364-366)
+
+Vernon quotes the Evans sentence he considers most neglected: "any rule that crosses AGGREGATES will not necessarily be up to date at all times"; event processing, batch, or other mechanisms resolve dependencies within a given delay (p. 364, citing Evans p. 128).
+
+**When to apply it.** As soon as a command on an aggregate requires rules to be executed on one or more other aggregates (p. 364).
+
+**The argument to make to developers.** Business experts are often more comfortable with delay than developers, "steeped in an atomic-change mindset". They accept delays of a few seconds, minutes, hours, or days (p. 364-365).
+
+**The mechanism.** The command method publishes a Domain Event; one or more asynchronous subscribers receive it, each loads the corresponding aggregate and executes behavior, **each in its own transaction**, only one aggregate modified (p. 365).
+
+**On failure.** Without acknowledgment, the message is redelivered: new transaction, new attempt, until consistency or a limit. On complete failure, compensation or notification for intervention is needed (p. 365). The book suggests capped exponential back-off (starting at 1 s, doubling up to a 32 s cap) (p. 365, note 6).
+
+**Example.** `BacklogItemCommitted` makes it possible to create later a `CommittedBacklogItem` on the `Sprint` side, with an order of its own within the sprint, distinct from that of `Product` and `Release` (p. 366).
+
+---
+
+## 4. Table of the four rules
+
+| # | Rule | What it forbids | What it allows | Page |
 |---|---|---|---|---|
-| R1 | **Model True Invariants in Consistency Boundaries** | Grouper selon la composition ou selon un mot du langage ; faire cohabiter plusieurs agrégats dans une transaction | Garantir tous les invariants dans une transaction unique ; nommer la frontière par la règle métier | 353-354 |
-| R2 | **Design Small Aggregates** | Faire porter à la racine des collections non bornées ; confondre « petit » avec « identité + un attribut » | Racine + attributs minimaux + propriétés VALUE ; ajouter des entités seulement sur invariant vrai | 355-357 |
-| R3 | **Reference Other Aggregates by Identity** | Détenir un pointeur objet vers un autre agrégat ; croire que la référence fusionne les frontières ; modifier les deux dans une transaction | Référence par identité globale ; résolution des dépendances avant l'appel ; distribution et repartitionnement | 359-362 |
-| R4 | **Use Eventual Consistency Outside the Boundary** | Exiger la cohérence immédiate d'une règle qui traverse plusieurs agrégats | Domain Events, abonnés asynchrones, reprise sur échec, délai accepté par les experts | 364-365 |
+| R1 | **Model True Invariants in Consistency Boundaries** | Grouping by composition or by a word of the language; placing several aggregates in one transaction | Guaranteeing all invariants in a single transaction; naming the boundary by the business rule | 353-354 |
+| R2 | **Design Small Aggregates** | Making the root carry unbounded collections; confusing "small" with "identity + one attribute" | Root + minimal attributes + VALUE properties; adding entities only on a true invariant | 355-357 |
+| R3 | **Reference Other Aggregates by Identity** | Holding an object pointer to another aggregate; believing the reference merges boundaries; modifying both in one transaction | Reference by global identity; resolving dependencies before the call; distribution and repartitioning | 359-362 |
+| R4 | **Use Eventual Consistency Outside the Boundary** | Requiring immediate consistency for a rule crossing several aggregates | Domain Events, asynchronous subscribers, recovery on failure, delay accepted by experts | 364-365 |
 
 ---
 
-## 5. À qui revient la cohérence ? (p. 366-367)
+## 5. Whose job is consistency? (p. 366-367)
 
-Le débat « transactionnel ou éventuel » se tranche souvent par préférence technique : les classiques penchent transactionnel, les praticiens CQRS penchent éventuel. « Ni l'une ni l'autre de ces tendances ne donne une réponse propre au domaine, seulement une préférence technique » (p. 366).
+The "transactional or eventual" debate is often decided by technical preference: classicists lean transactional, CQRS practitioners lean eventual. "Neither of these tendencies gives a domain-clean answer, only a technical preference" (p. 366).
 
-**Le critère d'Evans, rapporté par Vernon** : demander si c'est le travail de l'utilisateur qui exécute le cas d'usage de rendre les données cohérentes.
+**Evans's criterion, reported by Vernon**: ask whether it is the work of the user executing the use case to make the data consistent.
 
-- Si oui → transactionnel, « mais seulement en respectant les autres règles des agrégats » (p. 367).
-- Si c'est le travail d'un autre utilisateur ou du système → éventuel (p. 367).
+- If yes → transactional, "but only while respecting the other aggregate rules" (p. 367).
+- If it is the work of another user or of the system → eventual (p. 367).
 
-Ce critère « expose les vrais invariants du système : ceux qui doivent être maintenus transactionnellement » (p. 367). C'est un raisonnement de modèle, pas d'infrastructure.
+This criterion "exposes the true invariants of the system: those that must be maintained transactionally" (p. 367). It is a model reasoning, not an infrastructure one.
 
-**Corollaire sur les cas d'usage.** Un cas d'usage qui modifie plusieurs agrégats dans une transaction doit être reçu avec scepticisme (p. 358). Il peut révéler un invariant manqué, au point de faire naître un nouveau concept — mais si ce concept mène à un large cluster, il faut revenir à la cohérence éventuelle (p. 359). Le cas d'usage peut devoir être réécrit pour spécifier « la cohérence éventuelle et le délai de mise à jour acceptable » (p. 359). Un objectif utilisateur n'est pas synonyme d'une transaction (p. 358, note 5).
+**Corollary on use cases.** A use case that modifies several aggregates in one transaction must be received with skepticism (p. 358). It may reveal a missed invariant, to the point of giving birth to a new concept — but if that concept leads to a large cluster, one must return to eventual consistency (p. 359). The use case may need to be rewritten to specify "eventual consistency and the acceptable update delay" (p. 359). A user goal is not synonymous with a transaction (p. 358, note 5).
 
 ---
 
-## 6. Les quatre raisons de casser une règle (p. 367-370)
+## 6. The four reasons to break a rule (p. 367-370)
 
-« Un praticien DDD expérimenté peut décider de persister les changements de plusieurs agrégats dans une transaction, mais seulement avec une bonne raison » (p. 367). Quatre raisons sont documentées.
+"An experienced DDD practitioner may decide to persist changes to several aggregates in one transaction, but only with a good reason" (p. 367). Four reasons are documented.
 
-| Raison | Quand c'est légitime | Ce qui se dégrade | Page |
+| Reason | When it is legitimate | What degrades | Page |
 |---|---|---|---|
-| **1. Confort de l'interface** | Créer un lot d'agrégats dont la création en lot est sémantiquement identique à des créations successives ; chaque agrégat garde ses invariants | Rien sur les invariants ; la transaction s'allonge et les créations sont couplées dans le temps | 367-368 |
-| **2. Absence de mécanisme technique** | Pas de messagerie, pas de timer, pas de thread d'arrière-plan, et aucun moyen de changer le modèle | Performance et scalabilité ; risque de retomber sur un large cluster ; contention possible, atténuée par l'affinité utilisateur-agrégat | 368-369 |
-| **3. Transactions globales** | Politique d'entreprise ou héritage imposant le two-phase commit, impossible à contester à court terme | La scalabilité : le système « ne passera probablement jamais à l'échelle » comme il le pourrait | 369 |
-| **4. Performance des requêtes** | Le repository est trop lent et une référence objet directe facilite la lecture ; le compromis taille/performance est pesé | La taille de l'agrégat et la performance globale ; c'est un équilibre, pas un acquis | 369-370 |
+| **1. Interface convenience** | Creating a batch of aggregates whose batch creation is semantically identical to successive creations; each aggregate keeps its invariants | Nothing on invariants; the transaction lengthens and creations are coupled in time | 367-368 |
+| **2. No technical mechanism** | No messaging, no timer, no background thread, and no way to change the model | Performance and scalability; risk of falling back to a large cluster; possible contention, mitigated by user-aggregate affinity | 368-369 |
+| **3. Global transactions** | Enterprise policy or legacy imposing two-phase commit, impossible to challenge in the short term | Scalability: the system "will probably never scale" as it could | 369 |
+| **4. Query performance** | The repository is too slow and a direct object reference facilitates reading; size/performance trade-off is weighed | Aggregate size and overall performance; it is a balance, not an acquired right | 369-370 |
 
-**Nuance sur la raison 2 — l'affinité utilisateur-agrégat.** Si les flux de travail font qu'un seul utilisateur se concentre sur un ensemble d'agrégats à un moment donné, modifier plusieurs agrégats dans une transaction est plus défendable : cela réduit les collisions et les violations d'invariants (p. 369). Chaque agrégat reste protégé par sa concurrence optimiste, et un conflit rare se récupère facilement (p. 369).
+**Nuance on reason 2 — user-aggregate affinity.** If workflows mean a single user concentrates on a set of aggregates at a given moment, modifying several aggregates in one transaction is more defensible: it reduces collisions and invariant violations (p. 369). Each aggregate remains protected by its optimistic concurrency, and a rare conflict is easily recovered (p. 369).
 
-**Nuance sur la raison 3.** Même sous transaction globale, rien n'oblige à modifier plusieurs agrégats **dans le contexte local** : on peut éviter la contention dans le Core Domain et obéir aux règles « autant que possible » (p. 369).
+**Nuance on reason 3.** Even under global transactions, nothing requires modifying several aggregates **in the local context**: contention can be avoided in the Core Domain and rules obeyed "as much as possible" (p. 369).
 
-**Rappel de cadre.** « Nous ne cherchons certainement pas des excuses pour casser les règles de pouce. À long terme, les respecter bénéficiera aux projets » (p. 370).
+**Framework reminder.** "We are certainly not looking for excuses to break the rules of thumb. In the long term, respecting them benefits projects" (p. 370).
 
 ---
 
-## 7. Étude de cas : le vrai invariant `BacklogItem` / `Task` (p. 370-380)
+## 7. Case study: the true `BacklogItem` / `Task` invariant (p. 370-380)
 
-### 7.1 Le retour au modèle profond (p. 370-372)
+### 7.1 Returning to the deep model (p. 370-372)
 
-Après la découpe, `BacklogItem` est seul, avec une collection de `Task` à l'intérieur. Toutes les associations externes sont inférées : `ProductId`, `ReleaseId`, `SprintId` (p. 370). Une inquiétude subsiste : l'attribut `story` peut peser des milliers d'octets (p. 370).
+After the split, `BacklogItem` stands alone, with a collection of `Task`s inside. All external associations are inferred: `ProductId`, `ReleaseId`, `SprintId` (p. 370). A concern remains: the `story` attribute can weigh thousands of bytes (p. 370).
 
-Le langage commun énonce alors l'invariant (p. 371) :
+The common language then states the invariant (p. 371):
 
-- quand du progrès est fait sur une tâche, le membre estime les heures restantes ;
-- quand l'estimation d'une tâche atteint zéro, le backlog item vérifie toutes ses tâches ; si aucune heure ne reste, son statut passe automatiquement à *done* ;
-- si une heure ou plus reste et que le statut est déjà *done*, le statut régresse automatiquement.
+- when progress is made on a task, the member estimates the remaining hours;
+- when a task's estimate reaches zero, the backlog item checks all its tasks; if no hours remain, its status automatically changes to *done*;
+- if an hour or more remains and the status is already *done*, the status automatically regresses.
 
-Le statut du backlog item dépend donc entièrement du total des heures restantes de ses tâches. « Il semble que la figure 10.7 stipule bien la bonne frontière de consistance » (p. 372).
+The backlog item's status therefore depends entirely on the total remaining hours of its tasks. "It seems that figure 10.7 does state the right consistency boundary" (p. 372).
 
-### 7.2 Estimer le coût avant de trancher (p. 372-375)
+### 7.2 Estimating cost before deciding (p. 372-375)
 
-Le livre chiffre l'agrégat par un calcul « au dos de l'enveloppe » (BOTE), avant toute décision (p. 372).
+The book quantifies the aggregate with a "back of the envelope" (BOTE) calculation, before any decision (p. 372).
 
-| Hypothèse | Valeur retenue | Page |
+| Assumption | Value retained | Page |
 |---|---|---|
-| Durée du sprint | 12 jours (fourchette 10-15) | 372 |
-| Heures par tâche | 12 | 372 |
-| Réestimations par tâche | 12, une par jour | 372 |
-| Tâches par backlog item | 12 | 373 |
-| Objets collectés au total | 144 (12 × 12) | 373 |
-| Objets chargés au pire, avec lazy loading | 25 (1 backlog item + 12 tâches + 12 logs) | 375 |
+| Sprint duration | 12 days (range 10-15) | 372 |
+| Hours per task | 12 | 372 |
+| Re-estimations per task | 12, one per day | 372 |
+| Tasks per backlog item | 12 | 373 |
+| Objects collected in total | 144 (12 × 12) | 373 |
+| Objects loaded in the worst case, with lazy loading | 25 (1 backlog item + 12 tasks + 12 logs) | 375 |
 
-**Le calcul ne suffit pas : il faut les scénarios d'usage** (p. 373-374) :
+**The calculation is not enough: usage scenarios are needed** (p. 373-374):
 
-| Scénario | Contention ? | Modification de la racine ? | Page |
+| Scenario | Contention? | Root modification? | Page |
 |---|---|---|---|
-| Création des tâches en sprint planning | oui si deux membres ajoutent en même temps | oui | 373 |
-| Réestimation quotidienne | non : un seul membre par tâche | non | 374 |
-| Dernière estimation à zéro | non | oui : transition de statut | 374 |
+| Task creation in sprint planning | yes if two members add at the same time | yes | 373 |
+| Daily re-estimation | no: a single member per task | no | 374 |
+| Last estimate at zero | no | yes: status transition | 374 |
 
-Chaque type d'entité porte sa propre version de concurrence optimiste ; l'invariant de statut est géré sur la racine, dont la version n'est incrémentée que lors d'un changement de statut (p. 373). Les changements de tâches sont donc indépendants. Le livre signale que l'analyse serait à refaire avec un stockage documentaire, où la racine est modifiée à chaque changement de partie (p. 373).
+Each entity type carries its own optimistic concurrency version; the status invariant is managed on the root, whose version is incremented only on a status change (p. 373). Task changes are therefore independent. The book notes that the analysis would need redoing with document storage, where the root is modified on each part change (p. 373).
 
-**Mémoire.** Les estimations sont journalisées par date en VALUE OBJECTS ; une réestimation le même jour remplace la précédente (p. 374). Avec le chargement paresseux, un maximum de 25 objets tient en mémoire, et ce maximum n'est atteint qu'au dernier jour du sprint. « Ce n'est pas beaucoup ; c'est un petit agrégat » (p. 375). Coût restant : deux chargements paresseux (tâches, puis logs), à mesurer (p. 375). Le passage aux story points réduit les logs à un seul par tâche et supprime presque la surcharge mémoire (p. 375).
+**Memory.** Estimates are logged by date as VALUE OBJECTS; a re-estimation the same day replaces the previous one (p. 374). With lazy loading, a maximum of 25 objects fits in memory, and this maximum is reached only on the last day of the sprint. "That is not much; it is a small aggregate" (p. 375). Remaining cost: two lazy loads (tasks, then logs), to be measured (p. 375). Moving to story points reduces logs to one per task and almost removes the memory overhead (p. 375).
 
-**Verdict.** Les tests de performance sont « peu concluants » : trop de variables pour trancher (p. 375).
+**Verdict.** Performance tests are "inconclusive": too many variables to decide (p. 375).
 
-### 7.3 L'alternative : `Task` comme agrégat séparé (p. 376-378)
+### 7.3 The alternative: `Task` as a separate aggregate (p. 376-378)
 
-La découpe retire 12 objets de composition et supprime une partie du chargement paresseux ; elle permet même de charger les logs avec impatience (p. 376). En contrepartie, l'invariant de statut ne peut plus être transactionnel : les développeurs acceptent de ne jamais modifier `Task` et `BacklogItem` dans la même transaction, puis interrogent les experts métier. Ceux-ci acceptent un délai entre la dernière estimation à zéro et le passage à *done* (p. 376).
+The split removes 12 composition objects and eliminates part of the lazy loading; it even allows eagerly loading logs (p. 376). In return, the status invariant can no longer be transactional: the developers agree never to modify `Task` and `BacklogItem` in the same transaction, then ask the business experts. They accept a delay between the last estimate at zero and the transition to *done* (p. 376).
 
-**Mise en œuvre.** `Task` publie un événement `TaskHoursRemainingEstimated` (date, tenant, backlog item, tâche, heures restantes). Un abonné délègue à un Domain Service qui recharge le `BacklogItem`, récupère les `Task` et exécute `estimateTaskHoursRemaining()` (p. 376-377). Optimisation : demander au repository la **somme** des heures en base plutôt que de charger toutes les tâches — 143 fois sur 144, le chargement complet est inutile (p. 377).
+**Implementation.** `Task` publishes a `TaskHoursRemainingEstimated` event (date, tenant, backlog item, task, remaining hours). A subscriber delegates to a Domain Service that reloads `BacklogItem`, retrieves `Task`s, and executes `estimateTaskHoursRemaining()` (p. 376-377). Optimization: ask the repository for the **sum** of hours in the database rather than loading all tasks — 143 times out of 144, full loading is unnecessary (p. 377).
 
-**Le prix côté UI.** Le statut peut être périmé. Mettre la logique dans la vue serait un SMART UI anti-pattern. Le polling Ajax est massivement redondant (143 requêtes sur 144 sans changement). Comet est une technologie nouvelle pour l'équipe. La solution la plus simple : un repère visuel « statut incertain », ou l'affichage du statut au prochain rendu (p. 377-378).
+**The UI price.** The status may be outdated. Putting logic in the view would be a SMART UI anti-pattern. Ajax polling is massively redundant (143 unchanged requests out of 144). Comet is a new technology for the team. The simplest solution: a visual marker "status uncertain", or displaying status on the next render (p. 377-378).
 
-### 7.4 La question qui tranche et la décision (p. 378-380)
+### 7.4 The deciding question and the decision (p. 378-380)
 
-« À qui revient-il de rendre le statut cohérent avec les heures restantes ? » (p. 378). Si un autre acteur — product owner, intégration continue — valide la complétion, alors ni transactionnel ni éventuel ne sont nécessaires : `Task` peut être détaché. Si ce sont les membres de l'équipe qui provoquent la transition, les tâches doivent rester composées dans le backlog item. « Il n'y a pas de réponse claire ici non plus, ce qui indique probablement que cela devrait être une préférence applicative » (p. 378).
+"Whose job is it to make status consistent with remaining hours?" (p. 378). If another actor — product owner, continuous integration — validates completion, then neither transactional nor eventual is needed: `Task` can be detached. If the team members cause the transition, tasks must remain composed in the backlog item. "There is no clear answer here either, which probably indicates that it should be an application preference" (p. 378).
 
-**Conséquence de modélisation.** Garder les tâches dans le backlog item résout le problème de consistance et supporte les deux modes, automatique et manuel (p. 379). L'exercice fait émerger un concept absent : une **préférence de workflow** configurable par équipe (p. 379).
+**Modeling consequence.** Keeping tasks in the backlog item solves the consistency problem and supports both modes, automatic and manual (p. 379). The exercise brings out a missing concept: a **workflow preference** configurable per team (p. 379).
 
-**Décision.** L'équipe ne détache pas `Task` : l'agrégat reste petit (25 objets, 50 au pire), le risque de laisser l'invariant sans protection est réel, et la découpe reste « dans la poche arrière » (p. 379-380). Une séance de découverte de ce type coûte 30 à 60 minutes (p. 380).
+**Decision.** The team does not detach `Task`: the aggregate remains small (25 objects, 50 at worst), the risk of leaving the invariant unprotected is real, and the split remains "in the back pocket" (p. 379-380). A discovery session of this kind costs 30 to 60 minutes (p. 380).
 
 ---
 
-## 8. Mise en œuvre (p. 380-387)
+## 8. Implementation (p. 380-387)
 
-### 8.1 Une racine avec une identité unique (p. 380-382)
+### 8.1 A root with a unique identity (p. 380-382)
 
-Une seule entité est racine. `Product` étend `ConcurrencySafeEntity`, une *Layer Supertype* qui gère l'identité de substitution et la version de concurrence optimiste (p. 380). La racine porte une identité **globale** modélisée en VALUE : `ProductId`, distincte de l'identité de substitution (p. 381). `ProductRepository.nextIdentity()` génère un UUID ; le service applicatif instancie le `Product` avec cette identité puis le persiste (p. 381-382).
+Only one entity is the root. `Product` extends `ConcurrencySafeEntity`, a *Layer Supertype* managing surrogate identity and the optimistic concurrency version (p. 380). The root carries a **global** identity modeled as a VALUE: `ProductId`, distinct from surrogate identity (p. 381). `ProductRepository.nextIdentity()` generates a UUID; the application service instantiates `Product` with that identity then persists it (p. 381-382).
 
-### 8.2 Favoriser les parties VALUE (p. 382)
+### 8.2 Favoring VALUE parts (p. 382)
 
-« Choisir de modéliser une partie d'agrégat comme VALUE OBJECT plutôt que comme ENTITY chaque fois que possible » (p. 382). Le critère : une partie **entièrement remplaçable**, si le remplacement ne coûte pas cher en modèle ou en infrastructure (p. 382).
+"Choose to model an aggregate part as a VALUE OBJECT rather than as an ENTITY whenever possible" (p. 382). Criterion: a part **entirely replaceable**, if replacement is cheap in model or infrastructure (p. 382).
 
-Le `Product` final a deux attributs simples (`name`, `description`) et trois propriétés VALUE : `productId`, `tenantId`, `productDiscussion` (p. 382). `TenantId` est une identité stable, et le `Tenant` appartient à un autre Bounded Context : référence par identité obligatoire. `ProductDiscussion` est une VALUE à cohérence éventuelle, créée dans le Collaboration Context (p. 382).
+The final `Product` has two simple attributes (`name`, `description`) and three VALUE properties: `productId`, `tenantId`, `productDiscussion` (p. 382). `TenantId` is a stable identity, and `Tenant` belongs to another Bounded Context: reference by identity mandatory. `ProductDiscussion` is a VALUE with eventual consistency, created in the Collaboration Context (p. 382).
 
-`ProductBacklogItem` reste une ENTITY pour une raison infrastructurelle : Hibernate impose de modéliser une collection de VALUES comme des entités en base, et un réordonnancement pourrait supprimer puis recréer un grand nombre d'éléments (p. 382). Avec un stockage clé-valeur, la partie pourrait devenir VALUE (p. 382).
+`ProductBacklogItem` remains an ENTITY for an infrastructural reason: Hibernate requires modeling a collection of VALUES as entities in the database, and a reordering could delete then recreate a large number of elements (p. 382). With key-value storage, the part could become a VALUE (p. 382).
 
-### 8.3 Law of Demeter et Tell, Don't Ask (p. 382-384)
+### 8.3 Law of Demeter and Tell, Don't Ask (p. 382-384)
 
-| Principe | Navigation dans les parties | Modification | Portée |
+| Principle | Navigation into parts | Modification | Scope |
 |---|---|---|---|
-| **Law of Demeter** | interdite au-delà de la racine : un client ne doit pas atteindre une partie interne pour lui commander quelque chose | portée par la surface de la racine | « beaucoup plus restrictive » (p. 384) |
-| **Tell, Don't Ask** | autorisée, mais pour interroger seulement | réservée à l'agrégat, jamais au client | « plus largement applicable » (p. 384) |
+| **Law of Demeter** | forbidden beyond the root: a client must not reach an internal part to command something of it | carried by the root's surface | "much more restrictive" (p. 384) |
+| **Tell, Don't Ask** | allowed, but for querying only | reserved for the aggregate, never the client | "more broadly applicable" (p. 384) |
 
-La Law of Demeter autorise une méthode à n'appeler que : (1) elle-même, (2) ses paramètres, (3) les objets qu'elle instancie, (4) les parties qu'elle contient directement (p. 383).
+The Law of Demeter allows a method to call only: (1) itself, (2) its parameters, (3) objects it instantiates, (4) parts it directly contains (p. 383).
 
-Application : `Product.reorderFrom()` délègue à chaque `ProductBacklogItem.reorderFrom()`, déclarée `protected`. Le client peut lire la collection via `backlogItems()`, mais ne peut pas exécuter la commande de réordonnancement : « les clients ne peuvent jamais exécuter de commandes modifiant l'état des instances de `ProductBacklogItem` » (p. 384). La racine limite la connaissance de sa structure, se teste mieux et se maintient mieux (p. 384).
+Application: `Product.reorderFrom()` delegates to each `ProductBacklogItem.reorderFrom()`, declared `protected`. The client can read the collection through `backlogItems()`, but cannot execute the reordering command: "clients can never execute commands modifying the state of `ProductBacklogItem` instances" (p. 384). The root limits knowledge of its structure, is better tested, and better maintained (p. 384).
 
-### 8.4 Concurrence optimiste : où mettre la version (p. 385-387)
+### 8.4 Optimistic concurrency: where to put the version (p. 385-387)
 
-| Emplacement | Avantage | Problème | Page |
+| Location | Advantage | Problem | Page |
 |---|---|---|---|
-| Racine seule, incrémentée à chaque commande interne | protection maximale de toute la frontière | Hibernate ne voit pas la modification d'une partie ; l'incrément manuel salit la racine même sans effet et introduit l'infrastructure dans le modèle | 385 |
-| Chaque partie ENTITY porte sa version | pas de version racine inutile ; le dernier commit échoue | ne protège pas un invariant porté par la racine | 386 |
-| Une propriété légitime de la racine modifiée par la partie | incrément automatique par le mapping | suppose un effet métier réel (ex. changement de statut) | 386 |
-| Agrégat persisté comme une seule valeur | la racine est toujours l'objet unique de détection du conflit | dépend du store (MongoDB, Riak, Coherence, GemFire) | 387 |
+| Root alone, incremented on each internal command | maximum protection of the whole boundary | Hibernate does not see part modification; manual increment dirties the root even without effect and introduces infrastructure into the model | 385 |
+| Each ENTITY part carries its version | no useless root version; the last commit fails | does not protect an invariant carried by the root | 386 |
+| A legitimate root property modified by the part | automatic increment through mapping | requires a real business effect (e.g. status change) | 386 |
+| Aggregate persisted as a single value | the root is always the single conflict-detection object | depends on the store (MongoDB, Riak, Coherence, GemFire) | 387 |
 
-Deux impasses nommées : salir la racine à la main « toujours, même quand le réordonnancement n'a aucun effet » (p. 385) ; passer par des hooks de persistance, qui exigent des associations bidirectionnelles — qu'Evans décourage, surtout lorsqu'elles n'existent que pour un souci infrastructurel (p. 386).
+Two named dead ends: dirtying the root by hand "always, even when reordering has no effect" (p. 385); going through persistence hooks, which require bidirectional associations — which Evans discourages, especially when they exist only for an infrastructural concern (p. 386).
 
-**Signal de découpe.** Quand modifier la racine devient très difficile et coûteux, « c'est peut-être une indication forte qu'il faut réduire l'agrégat à une racine ne contenant que des attributs simples et des propriétés VALUE » (p. 386). Dans ce cas, la racine est toujours modifiée quand une partie change.
+**Splitting signal.** When modifying the root becomes very difficult and costly, "that may be a strong indication that the aggregate should be reduced to a root containing only simple attributes and VALUE properties" (p. 386). In that case, the root is always modified when a part changes.
 
-### 8.5 Éviter l'injection de dépendances (p. 387)
+### 8.5 Avoiding dependency injection (p. 387)
 
-« L'injection d'un Repository ou d'un Domain Service dans un agrégat doit généralement être considérée comme nuisible » (p. 387). La motivation est de retrouver un objet dépendant depuis l'intérieur ; la bonne pratique est de le résoudre **avant** l'appel de la commande et de le passer en paramètre (p. 387).
+"Injecting a Repository or Domain Service into an aggregate should generally be considered harmful" (p. 387). The motivation is to find a dependent object from inside; the right practice is to resolve it **before** calling the command and pass it as parameter (p. 387).
 
-Deux arguments : le Disconnected Domain Model est « généralement moins favorable » (p. 387) ; dans un domaine à fort trafic, chaque référence injectée pèse sur la mémoire et le ramasse-miettes (p. 387).
+Two arguments: the Disconnected Domain Model is "generally less favorable" (p. 387); in a high-traffic domain, each injected reference weighs on memory and the garbage collector (p. 387).
 
-La portée est limitée : l'injection reste « tout à fait appropriée » ailleurs, notamment pour injecter Repository et Domain Service dans les **services applicatifs** (p. 387).
+Scope is limited: injection remains "entirely appropriate" elsewhere, notably for injecting Repository and Domain Service into **application services** (p. 387).
 
-### 8.6 Wrap-Up du chapitre (p. 388)
+### 8.6 Chapter Wrap-Up (p. 388)
 
-La conclusion est un test de cohérence du chapitre entier : si les règles sont tenues, on obtient **la consistance là où elle est nécessaire**, des systèmes **performants et scalables**, et un modèle qui capture le langage commun. Les six acquis, dans l'ordre du chapitre :
+The conclusion is a consistency test for the whole chapter: if the rules are held, you get **consistency where it is needed**, **performant and scalable** systems, and a model capturing the common language. The six takeaways, in the chapter's order:
 
-1. Les **conséquences négatives** des agrégats en gros cluster, vécues avant d'être corrigées (p. 348-351).
-2. Modéliser les **vrais invariants** dans une frontière de consistance (p. 351-353).
-3. Les **avantages des petits agrégats** (p. 355-358).
-4. Référencer les autres agrégats **par identité** (p. 359-360).
-5. La **cohérence éventuelle au-dehors** de la frontière (p. 361-363).
-6. Les techniques de mise en œuvre, dont *Tell, Don't Ask* et la Law of Demeter (p. 363-366, 380-387).
+1. The **negative consequences** of large-cluster aggregates, lived before being corrected (p. 348-351).
+2. Modeling the **true invariants** in a consistency boundary (p. 351-353).
+3. The **benefits of small aggregates** (p. 355-358).
+4. Referencing other aggregates **by identity** (p. 359-360).
+5. **Eventual consistency outside** the boundary (p. 361-363).
+6. Implementation techniques, including *Tell, Don't Ask* and the Law of Demeter (p. 363-366, 380-387).
 
 ---
 
-## Signaux d'alerte
+## Warning signals
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Deux utilisateurs modifient le même agrégat pour des raisons sans rapport et le second commit échoue | « Rien […] ne devrait logiquement interférer » : faux invariant | 351 |
-| Une commande charge des milliers d'objets pour ajouter un élément | des milliers d'objets chargés « juste pour ajouter un nouvel élément » | 355-356 |
-| Une collection `0..*` est supposée rarement peuplée | « Ne vous laissez pas tromper par le `0..*` » | 356 |
-| Un cas d'usage exige plusieurs agrégats dans une transaction | mieux vaut être sceptique ; possible invariant manqué | 358-359 |
-| Le modèle navigue de racine en racine par pointeur | « ce n'est pas la motivation du pattern » | 359 |
-| Un agrégat appelle un Repository pour trouver un dépendant | Disconnected Domain Model, « généralement moins favorable » | 362, 387 |
-| La vue calcule le statut ou l'affiche périmé sans repère | SMART UI anti-pattern ; polling redondant 143 fois sur 144 | 377-378 |
-| La racine est salie à chaque commande pour forcer la version | « salit toujours le `Product`, même quand le réordonnancement n'a aucun effet » | 385 |
-| Une association bidirectionnelle n'existe que pour la concurrence optimiste | Evans décourage les associations bidirectionnelles, surtout pour un souci infrastructurel | 386 |
-| Un Repository ou un Domain Service est injecté dans l'agrégat | « doit généralement être considérée comme nuisible » | 387 |
-| Le choix transactionnel/éventuel se fait par préférence technique | « seulement une préférence technique » | 366 |
-| Un agrégat est réduit à son identité et un attribut | ce n'est pas la recommandation ; le minimum est « tout ce qui est nécessaire » | 357 |
+| Two users modify the same aggregate for unrelated reasons and the second commit fails | "Nothing […] should logically interfere": false invariant | 351 |
+| A command loads thousands of objects to add one element | thousands of objects loaded "just to add a new element" | 355-356 |
+| A `0..*` collection is assumed rarely populated | "Do not be fooled by `0..*`" | 356 |
+| A use case requires several aggregates in one transaction | better be skeptical; possible missed invariant | 358-359 |
+| The model navigates from root to root by pointer | "that is not the motivation of the pattern" | 359 |
+| An aggregate calls a Repository to find a dependent | Disconnected Domain Model, "generally less favorable" | 362, 387 |
+| The view computes status or displays it outdated without a marker | SMART UI anti-pattern; polling redundant 143 times out of 144 | 377-378 |
+| The root is dirtied on every command to force the version | "always dirties `Product`, even when reordering has no effect" | 385 |
+| A bidirectional association exists only for optimistic concurrency | Evans discourages bidirectional associations, especially for an infrastructural concern | 386 |
+| A Repository or Domain Service is injected into the aggregate | "should generally be considered harmful" | 387 |
+| The transactional/eventual choice is made by technical preference | "only a technical preference" | 366 |
+| An aggregate is reduced to its identity and one attribute | that is not the recommendation; the minimum is "everything necessary" | 357 |
 
 ---
 
-## Ce que le chapitre interdit
+## What the chapter forbids
 
-- **Découper selon la commodité de composition** plutôt que selon l'invariant métier (p. 348, 356).
-- **Modifier plusieurs agrégats dans une transaction** sans invoquer l'une des quatre raisons documentées (p. 354, 367-370).
-- **Laisser un client détenir une partie interne et lui commander une modification d'état** ; la lecture est permise, la commande ne l'est pas (p. 384).
-- **Référencer un autre agrégat par pointeur objet** sans justification de performance de requête (p. 361, 369-370).
-- **Injecter un Repository ou un Domain Service dans un agrégat** (p. 387).
-- **Placer dans la vue la logique qui compense un statut éventuellement périmé** : c'est le SMART UI anti-pattern (p. 378).
-- **Maintenir une association bidirectionnelle pour le seul besoin du versioning** (p. 386).
-- **Incrémenter la version de la racine à la main à chaque commande**, alors qu'une partie ENTITY peut porter sa propre version (p. 385-386).
+- **Splitting according to composition convenience** rather than the business invariant (p. 348, 356).
+- **Modifying several aggregates in one transaction** without invoking one of the four documented reasons (p. 354, 367-370).
+- **Letting a client hold an internal part and command a state modification on it**; reading is allowed, commanding is not (p. 384).
+- **Referencing another aggregate by object pointer** without a query-performance justification (p. 361, 369-370).
+- **Injecting a Repository or Domain Service into an aggregate** (p. 387).
+- **Putting in the view the logic that compensates for an eventually outdated status**: it is the SMART UI anti-pattern (p. 378).
+- **Maintaining a bidirectional association for the sole need of versioning** (p. 386).
+- **Incrementing the root version by hand on every command**, when an ENTITY part can carry its own version (p. 385-386).

@@ -1,24 +1,24 @@
-# Chapitres 3 à 6 — Paradigmes (p. 43-74)
+# Chapters 3 to 6 — Paradigms (p. 43-74)
 
-Les trois paradigmes ne sont pas trois façons d'écrire du code. Ce sont trois **interdits**. La programmation structurée retire le `goto` non contraint, l'objet retire les pointeurs de fonction artisanaux, le fonctionnel retire l'affectation. Martin insiste : aucun n'ajoute de pouvoir, chacun impose une discipline « negative in its intent » (p. 45). Cette thèse commande la lecture de toute la partie : une architecture propre est faite de contraintes choisies, pas de liberté accumulée.
+The three paradigms are not three ways of writing code. They are three **prohibitions**. Structured programming removes unconstrained `goto`, object orientation removes hand-rolled function pointers, functional programming removes assignment. Martin insists: none adds power, each imposes a discipline that is "negative in its intent" (p. 45). This thesis governs the reading of the whole part: a clean architecture is made of chosen constraints, not accumulated freedom.
 
-Pagination du PDF source (l'exemplaire n'a pas de folio imprimé). Les figures (5.1 à 5.3, 6.1) ne sont pas restituées par l'extraction : elles ne sont décrites qu'à travers le texte qui les entoure.
+Pagination of the source PDF (the copy has no printed folio). The figures (5.1 to 5.3, 6.1) are not reproduced by the extraction: they are described only through the text surrounding them.
 
 ---
 
-## 1. Vue d'ensemble : trois paradigmes, un seul geste (p. 43-45)
+## 1. Overview: three paradigms, one single gesture (p. 43-45)
 
-Le chapitre 3 est un tableau de trois lignes. Il ouvre la partie II, qui commence par le code parce que « software architecture begins with the code » (p. 41). Le rappel historique est bref : Turing comprend en 1938 que les programmes sont des données, écrit de vrais programmes en 1945, et la révolution des langages suit — assembleurs à la fin des années 1940, compilateur A0 de Grace Hopper en 1951, Fortran en 1953 (p. 41).
+Chapter 3 is a table with three rows. It opens Part II, which starts with code because "software architecture begins with the code" (p. 41). The historical reminder is brief: Turing understands in 1938 that programs are data, writes real programs in 1945, and the language revolution follows — assemblers in the late 1940s, Grace Hopper's A0 compiler in 1951, Fortran in 1953 (p. 41).
 
-Puis la distinction qui porte tout le reste : les langages sont une révolution, les **paradigmes** en sont une autre, « relatively unrelated to languages » (p. 41). Un paradigme dit quelles structures employer et quand. Il y en a trois, et « there are unlikely to be any others » (p. 41-42).
+Then the distinction that carries everything else: languages are a revolution, **paradigms** are another, "relatively unrelated to languages" (p. 41). A paradigm says which structures to use and when. There are three, and "there are unlikely to be any others" (p. 41-42).
 
-| Paradigme | Découverte (selon le texte) | Discipline imposée | Page |
+| Paradigm | Discovery (according to the text) | Discipline imposed | Page |
 |---|---|---|---|
-| Structuré | Dijkstra, 1968 | Transfert **direct** de contrôle | 43-44 |
-| Orienté objet | Dahl et Nygaard, 1966 | Transfert **indirect** de contrôle | 44 |
-| Fonctionnel | Church, 1936 ; LISP 1958 | **Affectation** | 44 |
+| Structured | Dijkstra, 1968 | **Direct** transfer of control | 43-44 |
+| Object-oriented | Dahl and Nygaard, 1966 | **Indirect** transfer of control | 44 |
+| Functional | Church, 1936; LISP 1958 | **Assignment** | 44 |
 
-Les trois définitions du livre, à retenir mot pour mot :
+The book's three definitions, to remember word for word:
 
 > Structured programming imposes discipline on direct transfer of control. (p. 44)
 
@@ -26,235 +26,235 @@ Les trois définitions du livre, à retenir mot pour mot :
 
 > Functional programming imposes discipline upon assignment. (p. 44)
 
-**Le raisonnement de la page 45** est le cœur du chapitre :
+**The reasoning on page 45** is the heart of the chapter:
 
-1. Chaque paradigme **retire** des capacités ; aucun n'en ajoute.
-2. Ils sont négatifs par intention : ils disent ce qu'il ne faut **pas** faire.
-3. Ensemble, ils retirent trois choses : les `goto`, les pointeurs de fonction, l'affectation.
-4. « Is there anything left to take away? Probably not. » (p. 45).
-5. Ils ont tous été découverts dans la décennie 1958-1968 ; rien de nouveau depuis.
+1. Each paradigm **removes** capabilities; none adds any.
+2. They are negative in intent: they say what **not** to do.
+3. Together, they remove three things: `goto`, function pointers, assignment.
+4. "Is there anything left to take away? Probably not." (p. 45).
+5. They were all discovered in the decade 1958-1968; nothing new since.
 
-**Tension interne à signaler** : le même texte date le λ-calcul de 1936 et affirme que les trois paradigmes ont été découverts entre 1958 et 1968. La date de 1936 est celle de l'invention mathématique ; la décennie citée est celle de leur **adoption** comme paradigmes de programmation. Le livre ne fait pas la distinction explicitement — ne pas la lui prêter.
+**Internal tension to point out**: the same text dates λ-calculus to 1936 and asserts that the three paradigms were discovered between 1958 and 1968. The 1936 date is that of the mathematical invention; the cited decade is that of their **adoption** as programming paradigms. The book does not make the distinction explicitly — do not attribute it to the book.
 
-**Conclusion du chapitre 3** (p. 45) : le polymorphisme sert à franchir les frontières architecturales, le fonctionnel à discipliner la place et l'accès aux données, le structuré à fonder les algorithmes des modules. Les trois correspondent aux trois grands soucis de l'architecture : fonction, séparation des composants, gestion des données.
+**Conclusion of chapter 3** (p. 45): polymorphism serves to cross architectural boundaries, functional programming to discipline the place of and access to data, structured programming to found the algorithms of modules. The three correspond to the three major concerns of architecture: function, separation of components, data management.
 
 ---
 
-## 2. Programmation structurée : prouver, puis tester (p. 46-51)
+## 2. Structured programming: prove, then test (p. 46-51)
 
-### Le problème de départ
+### The initial problem
 
-Dijkstra, premier programmeur des Pays-Bas en 1952, travaille à l'époque des tubes à vide, des bandes perforées et d'un cycle édition/compilation/test de plusieurs heures ou jours (p. 47). Son constat : « programming is hard » (p. 47), et les programmeurs ne le font pas bien. Un programme un peu complexe contient trop de détails pour un cerveau ; un seul détail négligé produit un programme qui **semble** marcher et échoue étrangement.
+Dijkstra, the first programmer in the Netherlands in 1952, works at the time of vacuum tubes, punched tape and an edit/compile/test cycle of several hours or days (p. 47). His observation: "programming is hard" (p. 47), and programmers do not do it well. A somewhat complex program contains too many details for one brain; a single neglected detail produces a program that **seems** to work and fails strangely.
 
-Détail biographique que Martin utilise comme argument : en 1957, les autorités néerlandaises refusent d'inscrire « programmeur » comme profession sur l'acte de mariage, faute d'avoir jamais entendu ce mot ; Dijkstra déclare « physicien théorique » (p. 47). La profession n'avait pas encore de discipline reconnue.
+A biographical detail that Martin uses as an argument: in 1957, the Dutch authorities refuse to register "programmer" as a profession on the marriage certificate, having never heard the word; Dijkstra declares "theoretical physicist" (p. 47). The profession did not yet have a recognized discipline.
 
-### Le projet : une hiérarchie euclidienne
+### The project: a Euclidean hierarchy
 
-La solution envisagée est la **preuve** mathématique : un enchaînement de postulats, théorèmes, corollaires et lemmes, où le programmeur réutilise des structures prouvées et assemble le reste en le prouvant lui-même (p. 47).
+The envisioned solution is mathematical **proof**: a chain of postulates, theorems, corollaries and lemmas, in which the programmer reuses proven structures and assembles the rest by proving it (p. 47).
 
-En cherchant comment prouver des algorithmes simples, Dijkstra découvre que **certains** `goto` empêchent la décomposition récursive d'un module en unités plus petites — donc interdisent le diviser-pour-régner nécessaire à une preuve raisonnable (p. 47). Les autres usages du `goto` correspondent à la sélection et à l'itération (`if/then/else`, `do/while`) et, eux, se laissent subdiviser en unités prouvables (p. 48).
+While looking for how to prove simple algorithms, Dijkstra discovers that **some** `goto` statements prevent the recursive decomposition of a module into smaller units — and therefore forbid the divide-and-conquer needed for a reasonable proof (p. 47). Other uses of `goto` correspond to selection and iteration (`if/then/else`, `do/while`) and, these, can be subdivided into provable units (p. 48).
 
-### Böhm-Jacopini : la coïncidence fondatrice
+### Böhm-Jacopini: the founding coincidence
 
-Deux ans plus tôt, Böhm et Jacopini ont prouvé que tout programme se construit avec trois structures : **séquence, sélection, itération** (p. 48). Le concours est remarquable : les structures qui rendent un module prouvable sont exactement l'ensemble minimal à partir duquel tout programme se construit. « Thus structured programming was born. » (p. 48).
+Two years earlier, Böhm and Jacopini proved that every program is built with three structures: **sequence, selection, iteration** (p. 48). The coincidence is remarkable: the structures that make a module provable are exactly the minimal set from which every program is built. "Thus structured programming was born." (p. 48).
 
-Les techniques de preuve, telles que le livre les décrit :
+The proof techniques, as the book describes them:
 
-| Structure | Méthode | Page |
+| Structure | Method | Page |
 |---|---|---|
-| Séquence | Énumération : tracer les entrées vers les sorties | 48 |
-| Sélection | Énumération de chaque chemin ; les deux doivent produire un résultat correct | 48 |
-| Itération | Induction : cas 1 par énumération, puis N ⇒ N+1, plus les critères d'entrée et de sortie | 48 |
+| Sequence | Enumeration: trace inputs to outputs | 48 |
+| Selection | Enumeration of each path; both must yield a correct result | 48 |
+| Iteration | Induction: case 1 by enumeration, then N ⇒ N+1, plus entry and exit criteria | 48 |
 
-Le coût est explicite : ces preuves sont « laborious and complex » (p. 48).
+The cost is explicit: these proofs are "laborious and complex" (p. 48).
 
-### La lettre de 1968
+### The 1968 letter
 
-En mars 1968, Dijkstra publie dans *CACM* « Go To Statement Considered Harmful ». La bataille dure environ dix ans, par courrier interposé (p. 48-49). Elle s'arrête parce que Dijkstra a gagné : le `goto` recule à mesure que les langages évoluent, jusqu'à disparaître. LISP, lui, ne l'a jamais eu (p. 49).
+In March 1968, Dijkstra publishes "Go To Statement Considered Harmful" in *CACM*. The battle lasts about ten years, by exchanged letters (p. 48-49). It ends because Dijkstra won: `goto` recedes as languages evolve, until it disappears. LISP never had it (p. 49).
 
-Nuance que le livre prend soin d'ajouter : les `break` nommés de Java ou les exceptions ne sont pas des équivalents du `goto` ; ce ne sont pas des transferts totalement non restreints, et les langages qui conservent le mot-clé limitent souvent la cible à la fonction courante (p. 49).
+A nuance the book takes care to add: Java's named `break` or exceptions are not equivalents of `goto`; they are not totally unrestricted transfers, and languages that keep the keyword often limit the target to the current function (p. 49).
 
-### Décomposition fonctionnelle
+### Functional decomposition
 
-La conséquence pratique est la **décomposition fonctionnelle** : un énoncé de problème se découpe en fonctions de haut niveau, elles-mêmes découpées, jusqu'à des unités prouvables, chacune exprimable avec les trois structures (p. 49). L'analyse et la conception structurées des années 1970-1980 (Yourdon, Constantine, DeMarco, Page-Jones) en dérivent (p. 49).
+The practical consequence is **functional decomposition**: a problem statement is divided into high-level functions, themselves divided, down to provable units, each expressible with the three structures (p. 49). Structured analysis and design of the 1970s-1980s (Yourdon, Constantine, DeMarco, Page-Jones) derive from it (p. 49).
 
-### L'échec des preuves, et le sauvetage par la science
+### The failure of proofs, and the rescue by science
 
-« But the proofs never came. » (p. 50). La hiérarchie euclidienne n'a jamais été construite ; les programmeurs n'ont jamais vu le bénéfice de prouver formellement chaque fonction. Le rêve s'éteint.
+"But the proofs never came." (p. 50). The Euclidean hierarchy was never built; programmers never saw the benefit of formally proving every function. The dream fades.
 
-Le remplacement est la méthode scientifique, qui ne prouve pas mais **réfute** :
+The replacement is the scientific method, which does not prove but **refutes**:
 
 > Science does not work by proving statements true, but rather by proving statements false. (p. 50)
 
-Une loi physique est falsifiable et non prouvable : on parie sa vie sur `F = ma` sans jamais la démontrer. De même, un test peut prouver qu'un programme est incorrect, jamais qu'il est correct — c'est la citation de Dijkstra que Martin reprend :
+A physical law is falsifiable and not provable: one bets one's life on `F = ma` without ever demonstrating it. Likewise, a test can prove that a program is incorrect, never that it is correct — this is Dijkstra's quote that Martin takes up:
 
 > Testing shows the presence, not the absence, of bugs. (p. 51)
 
-D'où la thèse : le développement logiciel n'est pas une activité mathématique, il est **comme une science** (p. 51). Et la restriction structurée garde tout son sens : seuls les programmes **prouvables** peuvent être déclarés corrects par échec de réfutation. Un programme non décomposable à cause de `goto` non contraints ne peut être déclaré correct, quel que soit le nombre de tests.
+Hence the thesis: software development is not a mathematical activity, it is **like a science** (p. 51). And the structured restriction keeps all its meaning: only **provable** programs can be declared correct by failure to refute them. A program that cannot be decomposed because of unconstrained `goto` cannot be declared correct, whatever the number of tests.
 
-**Conclusion du chapitre 4** (p. 51) : ce qui rend la programmation structurée précieuse aujourd'hui, c'est la capacité à produire des **unités falsifiables**. La décomposition fonctionnelle reste une bonne pratique, y compris au niveau architectural : les architectes définissent des modules, composants et services facilement testables, avec des disciplines restrictives analogues mais à un niveau supérieur.
+**Conclusion of chapter 4** (p. 51): what makes structured programming valuable today is the ability to produce **falsifiable units**. Functional decomposition remains a good practice, including at the architectural level: architects define modules, components and services that are easy to test, with analogous restrictive disciplines at a higher level.
 
 ---
 
-## 3. Programmation orientée objet : trois promesses, une seule tenue (p. 52-64)
+## 3. Object-oriented programming: three promises, only one kept (p. 52-64)
 
-Martin commence par écarter deux définitions courantes :
+Martin starts by setting aside two common definitions:
 
-- « The combination of data and function » (p. 52) : elle impliquerait que `o.f()` diffère de `f(o)`, ce qu'il juge « absurde » — on passait des structures à des fonctions bien avant 1966.
-- « A way to model the real world » (p. 52) : « an evasive answer at best » (p. 52) ; elle ne dit pas ce qu'est l'OO.
+- "The combination of data and function" (p. 52): it would imply that `o.f()` differs from `f(o)`, which he considers "absurd" — structures were passed to functions well before 1966.
+- "A way to model the real world" (p. 52): "an evasive answer at best" (p. 52); it does not say what OO is.
 
-Reste le trio magique : encapsulation, héritage, polymorphisme. Le chapitre les note un par un.
+What remains is the magic trio: encapsulation, inheritance, polymorphism. The chapter grades them one by one.
 
-### Encapsulation : zéro point
+### Encapsulation: zero points
 
-Le C faisait mieux que l'objet. Avec une déclaration anticipée dans un en-tête et l'implémentation dans un fichier séparé, l'utilisateur n'a **aucune** connaissance de la structure ni des fonctions :
+C did better than objects. With a forward declaration in a header and the implementation in a separate file, the user has **no** knowledge of the structure or the functions:
 
 > This is perfect encapsulation—in a non-OO language. (p. 54)
 
-C++ casse cela pour une raison technique : le compilateur a besoin de connaître la taille des instances de chaque classe (note 1, p. 64), donc les membres doivent figurer dans l'en-tête. Le client sait que `x` et `y` existent ; renommer un membre force la recompilation du fichier d'implémentation. « Encapsulation has been broken. » (p. 55). Les mots-clés `public`, `private`, `protected` sont décrits comme « a hack » rendu nécessaire par cette contrainte (p. 55). Java et C# suppriment la séparation en-tête/implémentation et affaiblissent encore l'encapsulation : on ne peut plus séparer déclaration et définition.
+C++ breaks this for a technical reason: the compiler needs to know the size of instances of each class (note 1, p. 64), so members must appear in the header. The client knows that `x` and `y` exist; renaming a member forces recompilation of the implementation file. "Encapsulation has been broken." (p. 55). The keywords `public`, `private`, `protected` are described as "a hack" made necessary by this constraint (p. 55). Java and C# remove the header/implementation separation and weaken encapsulation further: declaration and definition can no longer be separated.
 
-Le livre va plus loin : beaucoup de langages OO — Smalltalk, Python, JavaScript, Lua, Ruby (note 2, p. 64) — n'appliquent que peu ou pas l'encapsulation. Conclusion nuancée : l'OO dépend de la bonne conduite des programmeurs, pas d'une barrière vérifiée par la machine.
+The book goes further: many OO languages — Smalltalk, Python, JavaScript, Lua, Ruby (note 2, p. 64) — enforce little or no encapsulation. A nuanced conclusion: OO depends on programmers' good behavior, not on a barrier checked by the machine.
 
-**Point de méthode** : l'argument n'est pas « l'encapsulation est inutile ». Il est « l'encapsulation n'est pas ce que l'OO a apporté ». Un agent qui cite l'encapsulation comme bénéfice de l'objet se trompe de chapitre.
+**Methodological point**: the argument is not "encapsulation is useless". It is "encapsulation is not what OO brought". An agent that cites encapsulation as a benefit of object orientation is in the wrong chapter.
 
-### Héritage : un demi-point
+### Inheritance: half a point
 
-L'héritage est « simply the redeclaration of a group of variables and functions within an enclosing scope » (p. 56). Les programmeurs C le faisaient à la main : une structure `NamedPoint` dont les deux premiers champs reprennent l'ordre de `Point` peut se faire passer pour `Point` par conversion de pointeur. C'est exactement ainsi que C++ implémente l'héritage simple (p. 57).
+Inheritance is "simply the redeclaration of a group of variables and functions within an enclosing scope" (p. 56). C programmers did it by hand: a `NamedPoint` structure whose first two fields follow the order of `Point` can pass for `Point` through a pointer cast. That is exactly how C++ implements single inheritance (p. 57).
 
-Différences réelles : la conversion est explicite en C, implicite en objet ; l'héritage multiple est beaucoup plus difficile à contrefaire. Bilan du livre : « no point to OO for encapsulation, and perhaps a half-point for inheritance » (p. 57).
+Real differences: the cast is explicit in C, implicit in OO; multiple inheritance is much harder to counterfeit. The book's assessment: "no point to OO for encapsulation, and perhaps a half-point for inheritance" (p. 57).
 
-### Polymorphisme : le point décisif
+### Polymorphism: the decisive point
 
-Le polymorphisme existait avant l'objet. `getchar()` et `putchar()` se comportent différemment selon le périphérique derrière `STDIN` et `STDOUT` (p. 58). Le mécanisme est simple : la structure `FILE` contient cinq pointeurs de fonction — `open`, `close`, `read`, `write`, `seek` — et chaque pilote remplit cette structure avec ses adresses (p. 58-59). `getchar()` se réduit à `STDIN->read()`.
+Polymorphism existed before OO. `getchar()` and `putchar()` behave differently depending on the device behind `STDIN` and `STDOUT` (p. 58). The mechanism is simple: the `FILE` structure contains five function pointers — `open`, `close`, `read`, `write`, `seek` — and each driver fills that structure with its addresses (p. 58-59). `getchar()` reduces to `STDIN->read()`.
 
-En C++, chaque fonction virtuelle a une entrée dans une `vtable` ; les constructeurs des dérivés y chargent leurs versions (p. 59). La conclusion est nette :
+In C++, each virtual function has an entry in a `vtable`; derived class constructors load their versions there (p. 59). The conclusion is clear:
 
 > polymorphism is an application of pointers to functions (p. 59)
 
-Donc « OO has provided nothing new » (p. 59) — corrigé aussitôt : l'OO n'a pas inventé le polymorphisme, il l'a rendu **sûr et commode**. Le problème des pointeurs de fonction est qu'ils reposent sur des conventions manuelles : initialiser, appeler à travers, partout. Un oubli produit un bug très difficile à traquer (p. 60). L'OO supprime ces conventions, donc ces dangers, et permet de conclure : « OO imposes discipline on indirect transfer of control » (p. 60).
+So "OO has provided nothing new" (p. 59) — corrected at once: OO did not invent polymorphism, it made it **safe and convenient**. The problem with function pointers is that they rely on manual conventions: initialize, call through, everywhere. An oversight produces a bug that is very hard to track down (p. 60). OO removes these conventions, hence these dangers, and allows the conclusion: "OO imposes discipline on indirect transfer of control" (p. 60).
 
-### Le pouvoir du polymorphisme : le plugin
+### The power of polymorphism: the plugin
 
-Le programme `copy` n'a besoin d'**aucune** modification pour lire un nouveau périphérique, pas même d'une recompilation : son code source ne dépend pas de celui des pilotes (p. 60). Les périphériques sont devenus des plugins.
+The `copy` program needs **no** modification to read a new device, not even a recompilation: its source code does not depend on that of the drivers (p. 60). Devices have become plugins.
 
-L'histoire justifie le design : dans les années 1950, les programmes dépendaient des cartes perforées ; quand les clients sont passés aux bandes magnétiques, il fallait réécrire de grandes parties. L'architecture à plugins a été inventée pour l'indépendance vis-à-vis des périphériques et équipe presque tous les systèmes d'exploitation depuis (p. 60-61). Mais les programmeurs ne l'ont pas étendue à leurs propres programmes, parce que les pointeurs de fonction étaient dangereux.
+History justifies the design: in the 1950s, programs depended on punched cards; when customers moved to magnetic tape, large parts had to be rewritten. The plugin architecture was invented for independence from devices and equips almost every operating system since (p. 60-61). But programmers did not extend it to their own programs, because function pointers were dangerous.
 
 > OO allows the plugin architecture to be used anywhere, for anything. (p. 61)
 
-### Inversion de dépendance
+### Dependency inversion
 
-Avant le polymorphisme sûr, l'arbre d'appels imposait la structure : `main` appelait du haut niveau, qui appelait du milieu, qui appelait du bas ; les dépendances du code source suivaient le flux de contrôle (p. 61). Pour appeler, il fallait nommer le module appelé — `#include`, `import`, `using`. L'architecte n'avait presque aucune option.
+Before safe polymorphism, the call tree imposed the structure: `main` called high-level code, which called mid-level code, which called low-level code; source code dependencies followed the flow of control (p. 61). To call, one had to name the called module — `#include`, `import`, `using`. The architect had almost no option.
 
-Avec le polymorphisme, une interface s'intercale : `HL1` appelle `F()` de `ML1` **à travers** une interface. À l'exécution, l'interface n'existe pas (p. 62). Mais la dépendance de code source entre `ML1` et l'interface pointe dans le sens inverse du flux de contrôle (p. 62). C'est l'**inversion de dépendance**, et sa portée est absolue :
+With polymorphism, an interface interposes itself: `HL1` calls `F()` from `ML1` **through** an interface. At runtime, the interface does not exist (p. 62). But the source code dependency between `ML1` and the interface points in the opposite direction from the flow of control (p. 62). This is **dependency inversion**, and its scope is absolute:
 
 > any source code dependency, no matter where it is, can be inverted (p. 62)
 
-L'architecte contrôle donc la direction de **toutes** les dépendances source, sans être contraint de les aligner sur le flux d'exécution.
+The architect therefore controls the direction of **all** source dependencies, without being constrained to align them with the execution flow.
 
-**Conséquence concrète** (p. 63) : réarranger les dépendances pour que la base de données et l'interface utilisateur dépendent des règles métier, et non l'inverse. Les règles métier ne mentionnent ni l'UI ni la base ; les trois se compilent en unités de déploiement séparées (jar, DLL, Gem). D'où deux propriétés nommées :
+**Concrete consequence** (p. 63): rearrange dependencies so that the database and the user interface depend on business rules, and not the other way around. Business rules mention neither the UI nor the database; the three compile into separate deployment units (jar, DLL, Gem). Hence two named properties:
 
-- **independent deployability** : modifier un composant ne redeploie que lui ;
-- **independent developability** : des équipes différentes peuvent développer les composants séparément.
+- **independent deployability**: modifying a component redeploys only that component;
+- **independent developability**: different teams can develop components separately.
 
-**Définition finale du chapitre 5** (p. 63) : pour l'architecte, l'OO est la capacité, par le polymorphisme, d'obtenir un contrôle absolu sur chaque dépendance source du système, et donc de bâtir une architecture à plugins où les politiques de haut niveau ignorent les détails de bas niveau.
+**Final definition of chapter 5** (p. 63): for the architect, OO is the ability, through polymorphism, to obtain absolute control over every source dependency in the system, and therefore to build a plugin architecture where high-level policies ignore low-level details.
 
 ---
 
-## 4. Programmation fonctionnelle : retirer l'affectation (p. 65-71)
+## 4. Functional programming: removing assignment (p. 65-71)
 
-Le chapitre part d'un exemple, pas d'une théorie. Afficher les carrés des 25 premiers entiers :
+The chapter starts from an example, not a theory. Displaying the squares of the first 25 integers:
 
-- en Java, une boucle `for` avec un compteur `i` mutable (p. 66) ;
-- en Clojure, une composition de `range`, `map`, `take`, `println` (p. 66).
+- in Java, a `for` loop with a mutable counter `i` (p. 66);
+- in Clojure, a composition of `range`, `map`, `take`, `println` (p. 66).
 
-Le point n'est pas la concision mais l'absence de variable mutée : dans la version Clojure, `x` est initialisé et jamais modifié. Les listes infinies ne sont créées que jusqu'au 25e élément, parce que rien n'est évalué avant d'être accédé (p. 67).
+The point is not concision but the absence of a mutated variable: in the Clojure version, `x` is initialized and never modified. Infinite lists are created only up to the 25th element, because nothing is evaluated before being accessed (p. 67).
 
 > Variables in functional languages do not vary. (p. 67)
 
-### Pourquoi cela concerne l'architecte
+### Why this concerns the architect
 
-La réponse est d'une simplicité brutale : toutes les conditions de course, les interblocages et les problèmes de mise à jour concurrente viennent des variables mutables (p. 67). Sans variable mise à jour, pas de course ; sans verrou mutable, pas d'interblocage.
+The answer is brutally simple: all race conditions, deadlocks and concurrent update problems come from mutable variables (p. 67). Without an updated variable, no race; without a mutable lock, no deadlock.
 
-L'immutabilité n'est practicable qu'avec un stockage et une vitesse infinis. Sinon, il faut des compromis — et c'est là que le chapitre devient architectural.
+Immutability is practicable only with infinite storage and speed. Otherwise, compromises are needed — and this is where the chapter becomes architectural.
 
-### Ségrégation de la mutabilité
+### Mutability segregation
 
-Le compromis standard : séparer l'application, ou les services, en composants **mutables** et **immutables** (p. 68). Les composants immutables travaillent de façon purement fonctionnelle ; ils communiquent avec des composants qui autorisent la mutation. Comme la mutation expose à tous les problèmes de concurrence, on protège les variables par une **mémoire transactionnelle**, qui traite les variables comme une base traite les enregistrements sur disque (p. 68).
+The standard compromise: separate the application, or the services, into **mutable** and **immutable** components (p. 68). Immutable components work in a purely functional way; they communicate with components that allow mutation. Since mutation exposes all concurrency problems, variables are protected by **transactional memory**, which treats variables the way a database treats records on disk (p. 68).
 
-L'exemple donné est l'`atom` de Clojure et `swap!`, qui applique un algorithme *compare and swap* avec reprise en cas de conflit (p. 68-69). Limite reconnue : l'`atom` suffit aux applications simples, pas aux mises à jour concurrentes de plusieurs variables dépendantes ; il faut alors des mécanismes plus élaborés (p. 69).
+The example given is Clojure's `atom` and `swap!`, which applies a *compare and swap* algorithm with retry on conflict (p. 68-69). Acknowledged limitation: the `atom` suffices for simple applications, not for concurrent updates of several dependent variables; more elaborate mechanisms are then needed (p. 69).
 
-La règle d'architecte est un gradient, pas un dogme : pousser autant de traitement que possible dans les composants immutables, et faire sortir autant de code que possible de ceux qui doivent muter (p. 69).
+The architect's rule is a gradient, not a dogma: push as much processing as possible into immutable components, and keep as much code as possible out of those that must mutate (p. 69).
 
 ### Event sourcing
 
-Le raisonnement procède par l'absurde. Une banque stocke des soldes et les mute à chaque dépôt ou retrait. Variante : ne stocker que les transactions, et recalculer le solde en additionnant depuis l'origine (p. 69-70). Cela semble absurde — stockage et calcul croîtraient sans borne — mais seulement si l'on exige que le procédé marche **éternellement** (p. 70).
+The reasoning proceeds by reductio ad absurdum. A bank stores balances and mutates them on each deposit or withdrawal. Variant: store only transactions, and recompute the balance by adding them up from the origin (p. 69-70). This seems absurd — storage and computation would grow without bound — but only if one requires the process to work **forever** (p. 70).
 
-Or le stockage hors ligne croît au point que des téraoctets sont devenus peu de chose. On peut donc stocker les transactions, avec des raccourcis : enregistrer l'état à minuit, puis ne recalculer que depuis minuit (p. 70).
+Yet offline storage grows to the point that terabytes have become small. Transactions can therefore be stored, with shortcuts: record the state at midnight, then recompute only from midnight (p. 70).
 
-La conséquence architecturale est double :
+The architectural consequence is twofold:
 
-1. **Rien n'est supprimé ni mis à jour** dans un tel magasin : les applications ne sont plus CRUD mais **CR** (p. 70).
-2. Faute de mise à jour et de suppression, **aucun problème de mise à jour concurrente** ne peut survenir.
+1. **Nothing is deleted or updated** in such a store: applications are no longer CRUD but **CR** (p. 70).
+2. Lacking update and deletion, **no concurrent update problem** can arise.
 
-Avec assez de stockage et de puissance, une application peut être entièrement immutable, donc « entirely functional » (p. 70). L'analogie finale rend le procédé familier : c'est exactement ainsi que fonctionne un système de gestion de versions.
+With enough storage and power, an application can be entirely immutable, hence "entirely functional" (p. 70). The final analogy makes the process familiar: this is exactly how a version control system works.
 
 ---
 
-## 5. Conclusion de partie : ce qu'on a appris à ne pas faire (p. 71)
+## 5. Part conclusion: what we have learned not to do (p. 71)
 
-| Paradigme | Formulation du livre | Page |
+| Paradigm | Book's formulation | Page |
 |---|---|---|
-| Structuré | Discipline imposée au transfert direct de contrôle | 71 |
-| Orienté objet | Discipline imposée au transfert indirect de contrôle | 71 |
-| Fonctionnel | Discipline imposée à l'affectation de variable | 71 |
+| Structured | Discipline imposed on direct transfer of control | 71 |
+| Object-oriented | Discipline imposed on indirect transfer of control | 71 |
+| Functional | Discipline imposed on variable assignment | 71 |
 
-« Each of these three paradigms has taken something away from us » (p. 71). Aucun n'a accru la puissance ou les capacités. Le bilan de cinquante ans est un savoir négatif :
+"Each of these three paradigms has taken something away from us" (p. 71). None has increased power or capabilities. The assessment of fifty years is negative knowledge:
 
 > What we have learned over the last half-century is what not to do. (p. 71)
 
-D'où le constat inconfortable : le logiciel n'est pas une technologie qui progresse vite. Les règles sont les mêmes qu'en 1946, quand Turing écrivit le premier code exécuté sur un ordinateur électronique. Les outils et le matériel ont changé, l'essence non (p. 71). Et la définition finale, qui est aussi une liste de ce dont dispose un architecte :
+Hence the uncomfortable observation: software is not a technology that progresses quickly. The rules are the same as in 1946, when Turing wrote the first code executed on an electronic computer. Tools and hardware have changed, the essence has not (p. 71). And the final definition, which is also a list of what an architect has at their disposal:
 
 > sequence, selection, iteration, and indirection. Nothing more. Nothing less. (p. 71)
 
-Note de périmètre : les pages 72-74 ouvrent la partie III et résument SOLID (SRP, OCP, LSP, ISP, DIP) sans les développer. Elles ne sont pas traitées ici.
+Scope note: pages 72-74 open Part III and summarize SOLID (SRP, OCP, LSP, ISP, DIP) without developing it. They are not covered here.
 
 ---
 
-## Tableau de synthèse — paradigme | retrait | conséquence architecturale
+## Summary table — paradigm | withdrawal | architectural consequence
 
-| Paradigme | Ce qu'il retire au programmeur | Conséquence architecturale | Page |
+| Paradigm | What it takes away from the programmer | Architectural consequence | Page |
 |---|---|---|---|
-| Structuré | Le `goto` non contraint | Modules décomposables en unités falsifiables ; décomposition fonctionnelle à tous les niveaux | 44, 48, 51 |
-| Orienté objet | Les pointeurs de fonction artisanaux | Contrôle absolu de la direction des dépendances source ; architecture à plugins ; déploiement et développement indépendants | 44, 60-63 |
-| Fonctionnel | L'affectation de variable | Discipline sur la place et l'accès aux données ; composants immutables, mutabilité ségréguée, event sourcing | 44, 67-70 |
+| Structured | Unconstrained `goto` | Modules decomposable into falsifiable units; functional decomposition at all levels | 44, 48, 51 |
+| Object-oriented | Hand-rolled function pointers | Absolute control over the direction of source dependencies; plugin architecture; independent deployment and development | 44, 60-63 |
+| Functional | Variable assignment | Discipline over the place of and access to data; immutable components, segregated mutability, event sourcing | 44, 67-70 |
 
 ---
 
-## Signaux d'alerte
+## Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| L'OO est justifié par l'encapsulation | Le C l'avait parfaitement ; C++ l'a cassée | 54-55 |
-| L'héritage est présenté comme le gain principal de l'objet | Un demi-point, au mieux | 57 |
-| Un diagramme de classes tient lieu d'architecture | L'objet ne vaut que par le polymorphisme et l'inversion | 62-63 |
-| `private` est traité comme une frontière de sécurité | C'est un contournement technique, peu ou pas appliqué partout | 55 |
-| Les règles métier importent l'UI ou le schéma de base | Les dépendances source n'ont pas été inversées | 63 |
-| Le `goto` est remplacé par des exceptions ou des `break` nommés pour la même souplesse | Ce ne sont pas des transferts non restreints | 49 |
-| Une fonction géante à sauts multiples | Non décomposable, donc non falsifiable | 47-48, 51 |
-| Les tests sont censés prouver que le code est correct | Ils ne prouvent que l'incorrection | 51 |
-| Chaque état est protégé par un verrou supplémentaire | La cause est la variable mutable, pas le verrou | 67 |
-| Personne ne peut expliquer comment l'état courant a été atteint | Stocker les transactions, pas seulement l'état | 70 |
-| On attend un quatrième paradigme | Il n'y a plus rien à retirer | 45 |
+| OO is justified by encapsulation | C had it perfectly; C++ broke it | 54-55 |
+| Inheritance is presented as the main gain of objects | Half a point, at best | 57 |
+| A class diagram stands in for an architecture | Objects are worth only through polymorphism and inversion | 62-63 |
+| `private` is treated as a security boundary | It is a technical workaround, little or not enforced everywhere | 55 |
+| Business rules import the UI or the database schema | Source dependencies have not been inverted | 63 |
+| `goto` is replaced by exceptions or named `break` for the same flexibility | They are not unrestricted transfers | 49 |
+| A giant function with multiple jumps | Not decomposable, therefore not falsifiable | 47-48, 51 |
+| Tests are supposed to prove that the code is correct | They only prove incorrectness | 51 |
+| Each state is protected by an additional lock | The cause is the mutable variable, not the lock | 67 |
+| Nobody can explain how the current state was reached | Store transactions, not only the state | 70 |
+| A fourth paradigm is expected | There is nothing left to take away | 45 |
 
-## Ce que le livre interdit
+## What the book forbids
 
-- Définir l'OO par l'encapsulation ou par le « modelage du monde réel » (p. 52-55).
-- Compter l'encapsulation comme un apport de l'objet, ou l'héritage comme son apport principal (p. 54-57).
-- Écrire un `goto` non contraint, ou présenter une exception comme son équivalent (p. 48-49).
-- Affirmer qu'un test prouve l'absence de bugs (p. 51).
-- Laisser une dépendance source suivre le flux de contrôle quand elle pourrait être inversée (p. 61-62).
-- Faire dépendre les règles métier de l'interface ou de la base de données (p. 63).
-- Utiliser des pointeurs de fonction artisanaux là où le langage offre un polymorphisme sûr (p. 60).
-- Traiter la mutabilité comme inévitable : la ségrégation est le compromis, pas la permission (p. 67-69).
-- Attendre un nouveau paradigme qui ajouterait des capacités (p. 45).
-- Confondre l'adoption d'un paradigme avec son invention mathématique (p. 44-45).
+- Defining OO by encapsulation or by "modeling the real world" (p. 52-55).
+- Counting encapsulation as a contribution of objects, or inheritance as their main contribution (p. 54-57).
+- Writing an unconstrained `goto`, or presenting an exception as its equivalent (p. 48-49).
+- Claiming that a test proves the absence of bugs (p. 51).
+- Letting a source dependency follow the flow of control when it could be inverted (p. 61-62).
+- Making business rules depend on the interface or the database (p. 63).
+- Using hand-rolled function pointers where the language offers safe polymorphism (p. 60).
+- Treating mutability as inevitable: segregation is the compromise, not permission (p. 67-69).
+- Expecting a new paradigm that would add capabilities (p. 45).
+- Confusing the adoption of a paradigm with its mathematical invention (p. 44-45).

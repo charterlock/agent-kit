@@ -1,158 +1,158 @@
-# Glossaire
+# Glossary
 
-Deux sections : d'abord les définitions **du glossaire d'Evans** (p. 353-355), traduites et accompagnées d'une note d'usage ; ensuite les termes de pattern définis dans le corps du livre, avec leur page.
+Two sections: first the definitions from **Evans's glossary** (p. 353-355), translated and accompanied by a usage note; then pattern terms defined in the body of the book, with their page.
 
-## Définitions de l'auteur (p. 353-355)
+## Author's definitions (p. 353-355)
 
-**AGGREGATE** — « Un amas d'objets associés traités comme une unité pour les changements de données. Les références externes sont restreintes à un membre de l'AGGREGATE, désigné comme la "racine", et un ensemble de règles de consistance s'applique à l'intérieur de ses frontières. »
-*Usage* : la frontière est celle des **invariants et de la contention**, pas de la composition physique.
+**AGGREGATE** — "A cluster of associated objects that are treated as a unit for the purpose of data changes. External references are restricted to one member of the AGGREGATE, designated as the root, and a set of consistency rules applies within the AGGREGATE's boundaries."
+*Usage*: the boundary is one of **invariants and contention**, not physical composition.
 
-**analysis pattern** — « Un groupe de concepts qui représentent une construction courante en modélisation métier. Il peut ne concerner qu'un seul domaine ou en traverser plusieurs. »
-*Usage* : un kit de fragments de modèle, pas une solution prête à l'emploi (p. 207, 217).
+**analysis pattern** — "A group of concepts that represent a common construction in business modeling. It may concern only one domain or cross several."
+*Usage*: a kit of model fragments, not a ready-made solution (p. 207, 217).
 
-**ASSERTION** — « Un énoncé de ce qu'un élément de design doit faire, indépendamment de la façon dont il le fait. Idéalement, sous une forme implémentable dans le programme. »
-*Usage* : post-conditions, pré-conditions, invariants. Ce qui décrit un **état** s'analyse ; ce qui décrit une procédure ne s'analyse pas.
+**ASSERTION** — "A statement of what a design element must do, independent of how it does it. Ideally, in a form implementable in the program."
+*Usage*: post-conditions, pre-conditions, invariants. What describes a **state** can be analyzed; what describes a procedure cannot.
 
-**BOUNDED CONTEXT** — « Applicabilité délimitée d'un modèle particulier, de sorte que les membres de l'équipe aient une compréhension claire et partagée de ce qui doit être cohérent et de la façon dont cela se rapporte aux autres modèles dans d'autres contextes. »
-*Usage* : ce n'est **pas** un MODULE (p. 239).
+**BOUNDED CONTEXT** — "A delimited applicability of a particular model, so that team members have a clear and shared understanding of what must be consistent and how it relates to other models in other contexts."
+*Usage*: it is **not** a MODULE (p. 239).
 
-**client** — « Élément de programme qui appelle l'élément en cours de conception, en utilisant ses capacités. »
-*Usage* : le « développeur client » est celui dont il faut préserver la charge mentale (p. 171).
+**client** — "A program element that calls the element being designed, using its capabilities."
+*Usage*: the "client developer" is the one whose mental load must be preserved (p. 171).
 
-**command** (aussi *modifier*) — « Une opération qui affecte un changement dans le système (par exemple en affectant une variable). Une opération qui crée un effet de bord. »
-*Usage* : doit rester triviale et ne pas renvoyer de données du domaine (p. 175).
+**command** (also *modifier*) — "An operation that affects a change in the system (for example by affecting a variable). An operation that creates a side effect."
+*Usage*: must remain trivial and return no domain data (p. 175).
 
-**CONCEPTUAL CONTOUR** — « La portée des classes, opérations et AGGREGATES est dictée par une distinction conceptuelle naturelle, en s'appuyant sur la cohérence sous-jacente du domaine lui-même pour que le design accueille plus naturellement le changement. »
-*Usage* : le test est « contour du domaine » vs « expédient du code actuel » (p. 183).
+**CONCEPTUAL CONTOUR** — "The scope of classes, operations, and AGGREGATES is dictated by a natural conceptual distinction, relying on the underlying coherence of the domain itself so that the design accommodates change more naturally."
+*Usage*: the test is "domain contour" vs "stopgap of the current code" (p. 183).
 
-**context** — « Le cadre dans lequel un mot ou un énoncé apparaît, qui détermine son sens. Voir BOUNDED CONTEXT. »
+**context** — "The setting in which a word or statement appears, which determines its meaning. See BOUNDED CONTEXT."
 
-**CONTEXT MAP** — « Une représentation des BOUNDED CONTEXTS impliqués dans un projet et des relations **réelles** entre eux. »
-*Usage* : décrit l'existant ; ne prescrit pas l'organisation cible (p. 245).
+**CONTEXT MAP** — "A representation of the BOUNDED CONTEXTS involved in a project and the **actual** relationships between them."
+*Usage*: describes what exists; does not prescribe the target organization (p. 245).
 
-**cohesion** — « Accord et dépendance logiques ; comme la cohésion des idées. » (Locke, via Merriam-Webster.)
+**cohesion** — "Logical agreement and dependence; as the cohesion of ideas." (Locke, via Merriam-Webster.)
 
-**CORE DOMAIN** — « La partie distinctive du modèle, centrale pour les objectifs de l'utilisateur, qui différencie l'application et la rend précieuse. »
-*Usage* : doit être **petit**, visible, et confié aux meilleurs (p. 282).
+**CORE DOMAIN** — "The distinctive part of the model, central to the user's goals, that differentiates the application and makes it valuable."
+*Usage*: must be **small**, visible, and entrusted to the best people (p. 282).
 
-**declarative design** — « Une forme de programmation dans laquelle une description précise de propriétés contrôle effectivement le logiciel. Une spécification exécutable. »
-*Usage* : viser le **style** déclaratif, pas le framework déclaratif (p. 192-193).
+**declarative design** — "A form of programming in which a precise description of properties actually controls the software. An executable specification."
+*Usage*: target the declarative **style**, not the declarative framework (p. 192-193).
 
-**deep model** — « Une expression incisive des préoccupations premières des experts du domaine et de leur connaissance la plus pertinente, qui dépouille les aspects superficiels du domaine et les interprétations naïves. »
+**deep model** — "An incisive expression of the primary concerns of domain experts and their most relevant knowledge, stripping away the superficial aspects of the domain and naive interpretations."
 
-**distillation** — « Un processus de séparation des composants d'un mélange pour en extraire l'essence sous une forme qui la rend plus précieuse et plus utile. »
+**distillation** — "A process of separating the components of a mixture to extract the essence in a form that makes it more valuable and more useful."
 
-**domain** — « Une sphère de connaissance, d'influence ou d'activité. »
+**domain** — "A sphere of knowledge, influence, or activity."
 
-**domain expert** — « Un membre d'un projet logiciel dont le champ est le domaine de l'application, plutôt que le développement logiciel. Pas n'importe quel utilisateur : quelqu'un qui a une connaissance profonde du sujet. »
+**domain expert** — "A member of a software project whose field is the application domain rather than software development. Not just any user: someone with deep knowledge of the subject."
 
-**domain layer** — « Le design et l'implémentation de la logique métier constituent la couche domaine. Le modèle de domaine est un ensemble de concepts. En model-driven design, les éléments logiciels correspondent directement à ces concepts. »
+**domain layer** — "The design and implementation of business logic constitute the domain layer. The domain model is a set of concepts. In model-driven design, software elements correspond directly to those concepts."
 
-**design pattern** — « Descriptions d'objets et de classes qui communiquent, personnalisées pour résoudre un problème général de design dans un contexte particulier. » [GHJV 1995, p. 3]
+**design pattern** — "Descriptions of communicating objects and classes, customized to solve a general design problem in a particular context." [GHJV 1995, p. 3]
 
-**ENTITY** — « Un objet non fondamentalement défini par ses attributs, mais par un fil de continuité et d'identité. »
+**ENTITY** — "An object not fundamentally defined by its attributes, but by a thread of continuity and identity."
 
-**FACTORY** — « Un mécanisme pour encapsuler une logique de création complexe et abstraire le type de l'objet créé du point de vue du client. »
+**FACTORY** — "A mechanism for encapsulating complex creation logic and abstracting the type of the created object from the client's point of view."
 
-**function** — « Une opération qui calcule et renvoie un résultat sans effet de bord observable. »
+**function** — "An operation that computes and returns a result without observable side effects."
 
-**immutable** — « Qui ne change jamais d'état observable après création. »
+**immutable** — "Never changing observable state after creation."
 
-**implicit concept** — « Un concept nécessaire pour comprendre la signification d'un modèle ou d'un design, mais qui n'est jamais mentionné. »
-*Usage* : les quatre sources pour le rendre explicite sont le langage, la gêne, les contradictions, la littérature (p. 145-155).
+**implicit concept** — "A concept necessary to understand the meaning of a model or design, but never mentioned."
+*Usage*: the four sources for making it explicit are language, awkwardness, contradictions, literature (p. 145-155).
 
-**INTENTION-REVEALING INTERFACE** — « Un design où les noms de classes, de méthodes et d'autres éléments transmettent le but originel du développeur qui les a créés, et leur valeur pour le développeur client. »
+**INTENTION-REVEALING INTERFACE** — "A design in which the names of classes, methods, and other elements convey the original purpose of the developer who created them, and their value to the client developer."
 
-**invariant** — « Une assertion qui doit toujours être vraie, sauf pendant des situations spécifiquement transitoires comme le milieu de l'exécution d'une méthode, ou le milieu d'une transaction de base de données non validée. »
-*Usage* : la formulation d'Evans fonde la règle « tout changement interne validé laisse les invariants satisfaits » (p. 91-92).
+**invariant** — "An assertion that must always be true, except during specifically transient situations such as the middle of a method execution, or the middle of an uncommitted database transaction."
+*Usage*: Evans's formulation founds the rule "every validated internal change leaves invariants satisfied" (p. 91-92).
 
-**iteration** — « Un processus dans lequel un programme est amélioré de façon répétée par petits pas. Un de ces pas. »
+**iteration** — "A process in which a program is improved repeatedly in small steps. One of those steps."
 
-**large-scale structure** — « Un ensemble de concepts et/ou de règles de haut niveau qui établissent un motif de design pour un système entier. Un langage qui permet de discuter et de comprendre le système à grands traits. »
-*Usage* : optionnelle ; une structure mal ajustée est pire que pas de structure (p. 311).
+**large-scale structure** — "A set of high-level concepts and/or rules that establish a design pattern for an entire system. A language that allows discussing and understanding the system in broad strokes."
+*Usage*: optional; a poorly fitted structure is worse than no structure (p. 311).
 
-**LAYERED ARCHITECTURE** — « Un système de séparation des préoccupations d'un système, isolant entre autres une couche domaine. »
+**LAYERED ARCHITECTURE** — "A system for separating the concerns of a system, isolating a domain layer among others."
 
-**lifecycle** — « Une séquence d'états qu'un objet traverse entre sa création et sa suppression, avec typiquement des contraintes assurant l'intégrité lors du passage d'un état à un autre. »
+**lifecycle** — "A sequence of states an object goes through between its creation and deletion, typically with constraints ensuring integrity when moving from one state to another."
 
-**model** — « Un système d'abstractions qui décrivent des aspects choisis d'un domaine et peuvent être utilisés pour résoudre des problèmes liés à ce domaine. »
+**model** — "A system of abstractions that describes selected aspects of a domain and can be used to solve problems related to that domain."
 
-**MODEL-DRIVEN DESIGN** — « Un design dans lequel un sous-ensemble d'éléments logiciels correspond aussi étroitement que possible à des éléments d'un modèle. Un processus de co-développement d'un modèle et d'une implémentation qui restent alignés. »
+**MODEL-DRIVEN DESIGN** — "A design in which a subset of software elements corresponds as closely as possible to elements of a model. A process of co-developing a model and an implementation that stay aligned."
 
-**modeling paradigm** — « Un style particulier de découpage de concepts dans un domaine, combiné à des outils pour créer des analogues logiciels de ces concepts (par exemple la programmation orientée objet et la programmation logique). »
+**modeling paradigm** — "A particular style of carving concepts in a domain, combined with tools for creating software analogues of those concepts (for example object-oriented programming and logic programming)."
 
-**REPOSITORY** — « Un objet globalement accessible responsable de la recherche et de la récupération d'un objet précédemment créé et stocké. »
-*Note* : le glossaire imprime par erreur, sous ce nom, la définition de *responsibility* ; la définition ci-dessus est la bonne (p. 108).
+**REPOSITORY** — "A globally accessible object responsible for finding and retrieving a previously created and stored object."
+*Note*: the glossary erroneously prints, under this name, the definition of *responsibility*; the definition above is the right one (p. 108).
 
-**responsibility** — Le glossaire donne ici : « un mécanisme pour encapsuler le stockage, la récupération et la recherche, qui émule une collection d'objets » — c'est en fait la définition du REPOSITORY. La notion de responsabilité utilisée dans le livre est celle de **Responsibility-Driven Design** : un objet répond d'un ensemble cohérent d'obligations.
+**responsibility** — The glossary gives here: "a mechanism for encapsulating storage, retrieval, and search, which emulates a collection of objects" — that is in fact the definition of REPOSITORY. The notion of responsibility used in the book is that of **Responsibility-Driven Design**: an object answers for a coherent set of obligations.
 
-**SERVICE** — « Une opération offerte comme une interface qui se tient seule dans le modèle, sans encapsuler d'état. »
+**SERVICE** — "An operation offered as an interface that stands alone in the model, without encapsulating state."
 
-**side effect** — « Tout changement observable d'état résultant d'une opération, même une mise à jour délibérée. »
+**side effect** — "Any observable change of state resulting from an operation, even a deliberate update."
 
-**SIDE-EFFECT-FREE FUNCTION** — voir **function**.
+**SIDE-EFFECT-FREE FUNCTION** — see **function**.
 
-**STANDALONE CLASS** — « Une classe qui peut être comprise et testée sans référence à aucune autre, excepté les primitives du système et les bibliothèques de base. »
+**STANDALONE CLASS** — "A class that can be understood and tested without reference to any other, except system primitives and base libraries."
 
-**stateless** — « Tout client peut utiliser n'importe quelle instance d'un élément sans état, sans égard à l'historique individuel de l'instance. Peut utiliser de l'information globalement accessible, et même la modifier (avoir des effets de bord), mais ne détient aucun état privé affectant son comportement. »
-*Usage* : condition du SERVICE ; permet aussi de partager les STRATEGIES (p. 222).
+**stateless** — "Any client can use any instance of a stateless element regardless of the instance's individual history. It may use globally accessible information, and even modify it (have side effects), but holds no private state affecting its behavior."
+*Usage*: condition of SERVICE; also allows sharing STRATEGIES (p. 222).
 
-**strategic design** — « Décisions de modélisation et de design qui s'appliquent à de grandes parties du système. Le design stratégique aide à gérer de grands systèmes. Ces décisions affectent tout le projet et doivent être prises au niveau de l'équipe. »
+**strategic design** — "Modeling and design decisions that apply to large parts of the system. Strategic design helps manage large systems. These decisions affect the whole project and must be made at the team level."
 
-**supple design** — « Un design souple met la puissance inhérente à un modèle profond entre les mains du développeur client, pour permettre des expressions naturelles, claires et flexibles qui donnent des résultats attendus de façon robuste. Il s'appuie sur ce même modèle profond pour rendre le design facile à mouler et remouler par l'implémenteur, afin d'accueillir de nouveaux éclairages. »
+**supple design** — "A supple design puts the power inherent in a deep model into the hands of the client developer, to enable natural, clear, flexible expressions that reliably produce expected results. It relies on that same deep model to make the design easy for the implementer to mold and remold, to accommodate new insights."
 
-**UBIQUITOUS LANGUAGE** — « Un langage structuré autour du modèle de domaine, et utilisé par tous les membres de l'équipe pour relier toutes les activités de l'équipe au logiciel. »
+**UBIQUITOUS LANGUAGE** — "A language structured around the domain model, and used by all team members to connect all the team's activities to the software."
 
-**unification** — « Cohérence interne d'un modèle telle que chaque terme soit non ambigu et qu'aucune règle ne contredise une autre. »
+**unification** — "Internal consistency of a model such that each term is unambiguous and no rule contradicts another."
 
-**VALUE OBJECT** — « Un objet qui décrit une caractéristique ou un attribut, mais ne porte aucun concept d'identité. »
+**VALUE OBJECT** — "An object that describes a characteristic or attribute, but carries no concept of identity."
 
-**WHOLE VALUE** — « Un objet qui modélise un concept unique et complet. »
+**WHOLE VALUE** — "An object that models a single, complete concept."
 
 ---
 
-## Termes de pattern définis dans le corps du livre
+## Pattern terms defined in the body of the book
 
-| Terme | Définition opérationnelle | Page |
+| Term | Operational definition | Page |
 |---|---|---|
-| **ABSTRACT CORE** | Factoriser les concepts les plus fondamentaux en interfaces, et les placer dans un package de cœur que les packages spécialisés référencent | 305 |
-| **ANTICORRUPTION LAYER** | Couche d'isolation qui offre la fonctionnalité dans les termes de **notre** modèle, et traduit en interne | 258 |
-| **ASSERTIONS** | Énoncer post-conditions et invariants ; les tester si le langage ne les code pas | 179 |
-| **CLOSURE OF OPERATIONS** | Opération dont le type de retour est celui des arguments (ou de l'implémenteur) | 190 |
-| **COHESIVE MECHANISMS** | Isoler un mécanisme de calcul conceptuellement cohésif dans un framework léger, derrière une interface révélant l'intention | 295 |
-| **COMPOSITE** (domain pattern) | Hiérarchie tout-partie où feuilles et conteneurs répondent aux mêmes questions, avec symétrie rigoureuse | 223 |
-| **CONFORMIST** | Adhérer servilement au modèle amont pour supprimer la traduction | 256 |
-| **CONTINUOUS INTEGRATION** | Fusion fréquente du code **et** des concepts, avec tests automatisés, à l'intérieur d'un contexte | 243 |
-| **CUSTOMER/SUPPLIER** | Relation client/fournisseur explicite, avec budget et tests d'acceptation co-développés | 252 |
-| **DOMAIN VISION STATEMENT** | Une page sur le cœur et sa proposition de valeur, sans infrastructure ni UI | 290 |
-| **EVOLVING ORDER** | Laisser la structure à grande échelle évoluer avec l'application ; ne pas sur-contraindre le détail | 310 |
-| **GENERIC SUBDOMAINS** | Factoriser les sous-domaines cohésifs non motivateurs, sans trace du métier | 285 |
-| **HIGHLIGHTED CORE** | Rendre le cœur visible dans le dépôt (document de distillation, marquage, gouvernance) | 293 |
-| **KNOWLEDGE LEVEL** | Méta-niveau décrivant et contraignant le modèle de base ; à utiliser avec parcimonie | 326 |
-| **LARGE-SCALE STRUCTURE** | Motif de règles couvrant le système, permettant de situer une partie sans en connaître le détail | 308 |
-| **OPEN HOST SERVICE** | Protocole de SERVICES ouverts à tous les intégrateurs, complété par des traducteurs one-off | 263 |
-| **PLUGGABLE COMPONENT FRAMEWORK** | ABSTRACT CORE au sein d'un SHARED KERNEL, avec hub ; ni première ni seconde structure | 333 |
-| **PUBLISHED LANGUAGE** | Langage d'échange documenté et stable, distinct du modèle de l'hôte | 264 |
-| **RESPONSIBILITY LAYERS** | Strates naturelles du domaine érigées en responsabilités larges ; au plus quatre ou cinq | 315 |
-| **SEGREGATED CORE** | Refactoriser pour séparer le cœur du support, en renforçant la cohésion du cœur | 298 |
-| **SEPARATE WAYS** | Déclarer deux contextes sans connexion | 261 |
-| **SHARED KERNEL** | Sous-ensemble de modèle partagé, à statut spécial, avec tests croisés | 251 |
-| **SPECIFICATION** | VALUE OBJECT de type prédicat, qui énonce une contrainte sur l'état d'un **autre** objet | 158 |
-| **STRATEGY** (domain pattern) | Factoriser la partie variable d'un processus dans un objet séparé, pour exprimer une politique | 219 |
-| **SYSTEM METAPHOR** | Analogie concrète adoptée comme structure à grande échelle, révisable et abandonnable | 312 |
+| **ABSTRACT CORE** | Factor the most fundamental concepts into interfaces, and place them in a core package that specialized packages reference | 305 |
+| **ANTICORRUPTION LAYER** | Isolation layer that offers functionality in the terms of **our** model, and translates internally | 258 |
+| **ASSERTIONS** | State post-conditions and invariants; test them if the language does not encode them | 179 |
+| **CLOSURE OF OPERATIONS** | Operation whose return type is that of the arguments (or of the implementer) | 190 |
+| **COHESIVE MECHANISMS** | Isolate a conceptually cohesive computation mechanism in a lightweight framework, behind an intention-revealing interface | 295 |
+| **COMPOSITE** (domain pattern) | Whole-part hierarchy where leaves and containers answer the same questions, with rigorous symmetry | 223 |
+| **CONFORMIST** | Adhere slavishly to the upstream model to eliminate translation | 256 |
+| **CONTINUOUS INTEGRATION** | Frequent merging of code **and** concepts, with automated tests, within a context | 243 |
+| **CUSTOMER/SUPPLIER** | Explicit customer/supplier relationship, with a budget and co-developed acceptance tests | 252 |
+| **DOMAIN VISION STATEMENT** | One page on the core and its value proposition, without infrastructure or UI | 290 |
+| **EVOLVING ORDER** | Let the large-scale structure evolve with the application; do not over-constrain detail | 310 |
+| **GENERIC SUBDOMAINS** | Factor cohesive non-motivating subdomains, with no trace of the business | 285 |
+| **HIGHLIGHTED CORE** | Make the core visible in the repository (distillation document, marking, governance) | 293 |
+| **KNOWLEDGE LEVEL** | Meta-level describing and constraining the base model; use sparingly | 326 |
+| **LARGE-SCALE STRUCTURE** | Pattern of rules covering the system, allowing a part to be located without knowing its detail | 308 |
+| **OPEN HOST SERVICE** | Protocol of SERVICES open to all integrators, supplemented by one-off translators | 263 |
+| **PLUGGABLE COMPONENT FRAMEWORK** | ABSTRACT CORE within a SHARED KERNEL, with a hub; neither first nor second structure | 333 |
+| **PUBLISHED LANGUAGE** | Documented and stable exchange language, distinct from the host's model | 264 |
+| **RESPONSIBILITY LAYERS** | Natural strata of the domain erected into broad responsibilities; at most four or five | 315 |
+| **SEGREGATED CORE** | Refactor to separate the core from support, strengthening the core's cohesion | 298 |
+| **SEPARATE WAYS** | Declare two contexts with no connection | 261 |
+| **SHARED KERNEL** | Shared subset of the model, with special status, with cross-team tests | 251 |
+| **SPECIFICATION** | VALUE OBJECT of predicate type, stating a constraint on the state of **another** object | 158 |
+| **STRATEGY** (domain pattern) | Factor the variable part of a process into a separate object, to express a policy | 219 |
+| **SYSTEM METAPHOR** | Concrete analogy adopted as a large-scale structure, revisable and abandonable | 312 |
 
-## Faux amis et confusions à signaler en revue
+## False friends and confusions to flag in review
 
 | Confusion | Correction | Page |
 |---|---|---|
-| BOUNDED CONTEXT = MODULE | Le MODULE est un mécanisme d'implémentation ; le contexte est une décision conceptuelle et organisationnelle | 239 |
-| ENTITY = objet avec un `id` | L'identité est une **signification** qu'on superpose parce qu'elle est utile au modèle | 67 |
-| VALUE OBJECT = objet simple | Il peut être complexe, référencer des ENTITIES, et porter beaucoup de logique | 71 |
-| AGGREGATE = transaction | L'agrégat borne les invariants ; il ne définit pas la transaction technique | 91 |
-| REPOSITORY = DAO | Un repository n'expose ni SQL ni requêtes arbitraires ; il donne l'illusion d'une collection | 108 |
-| SERVICE = `-Manager` | Un service est une opération sans état, nommée dans le langage du domaine | 75 |
-| SPECIFICATION = règle de validation | Elle sert aussi à la **sélection** et à la **construction à la demande** | 159 |
-| Invariant = ASSERTION | L'invariant porte sur **son propre** état et est garanti ; la spécification **constate** un état étranger | 156, 158 |
-| CONTEXT MAP = diagramme de déploiement | Elle décrit les modèles et leurs relations réelles, pas l'infrastructure | 244 |
-| SHARED KERNEL = bibliothèque commune | Statut spécial, consultation obligatoire, tests des deux équipes | 251 |
-| CONFORMIST = faiblesse | C'est un choix économique explicite, souvent le bon, rarement choisi | 256 |
+| BOUNDED CONTEXT = MODULE | MODULE is an implementation mechanism; context is a conceptual and organizational decision | 239 |
+| ENTITY = object with an `id` | Identity is a **meaning** overlaid because it is useful to the model | 67 |
+| VALUE OBJECT = simple object | It can be complex, reference ENTITIES, and carry a lot of logic | 71 |
+| AGGREGATE = transaction | The aggregate bounds invariants; it does not define the technical transaction | 91 |
+| REPOSITORY = DAO | A repository exposes neither SQL nor arbitrary queries; it gives the illusion of a collection | 108 |
+| SERVICE = `-Manager` | A service is a stateless operation, named in the domain language | 75 |
+| SPECIFICATION = validation rule | It is also used for **selection** and **construction to order** | 159 |
+| Invariant = ASSERTION | The invariant concerns **its own** state and is guaranteed; a specification **observes** a foreign state | 156, 158 |
+| CONTEXT MAP = deployment diagram | It describes models and their actual relationships, not infrastructure | 244 |
+| SHARED KERNEL = common library | Special status, mandatory consultation, tests from both teams | 251 |
+| CONFORMIST = weakness | It is an explicit economic choice, often the right one, rarely chosen | 256 |

@@ -1,104 +1,104 @@
-# L'ensemble des cas d'usage et les exigences
+# The set of use cases and requirements
 
-## Un récit qui se déploie
+## A story that unfolds
 
-Tous les cas d'usage forment ensemble une histoire continue (p. 83). Deux ou trois acteurs primaires portent quelques buts très hauts ; chaque cas stratégique nomme les buts utilisateur ; ceux-ci se déploient en sous-fonctions (p. 83).
+All use cases together form one continuous story (p. 83). Two or three primary actors carry a few very high goals; each strategic use case names the user goals; those unfold into subfunctions (p. 83).
 
-Un dirigeant peut lire les niveaux hauts et s'arrêter ; un développeur commence au niveau bleu et descend (p. 83).
+An executive can read the high levels and stop; a developer starts at the blue level and works down (p. 83).
 
-**Quand a-t-on fini ?** Quand tous les acteurs primaires et tous leurs buts bleus sont identifiés, et que tous les cas bleus — plus les stratégiques et sous-fonctions nécessaires — sont écrits (p. 83).
+**When are you done?** When all primary actors and all their blue goals are identified, and all blue use cases — plus the necessary strategic and subfunction ones — are written (p. 83).
 
-## Processus métier
+## Business process
 
-Un cas d'usage métier décrit comment l'organisation répond à un événement déclencheur pour satisfaire le but d'un acteur externe et les intérêts des parties prenantes (p. 84). Il s'écrit **exactement** comme un cas d'usage système (p. 84).
+A business use case describes how the organization responds to a triggering event to satisfy an external actor's goal and stakeholder interests (p. 84). It is written **exactly** like a system use case (p. 84).
 
-### Le risque de mélange des niveaux
+### The risk of mixing levels
 
-Comme les deux se ressemblent, auteurs et lecteurs traversent les niveaux sans le voir : on écrit du comportement système dans un cas métier, ou des opérations métier dans un cas système (p. 84-85).
+Since the two look alike, authors and readers cross levels without noticing: system behavior is written in a business use case, or business operations in a system use case (p. 84-85).
 
-Remèdes : **étiqueter portée et niveau**, et les relire avant toute lecture (p. 85). Le livre propose aussi un signe visuel (icône, police) pour distinguer les deux (p. 85).
+Remedies: **label scope and level**, and re-read them before any reading (p. 85). The book also suggests a visual sign (icon, font) to distinguish the two (p. 85).
 
-### Ne pas dériver la spécification du processus
+### Do not derive the specification from the process
 
 > Doing "business system modeling" and then "deriving" the system specification directly will leave you with the same business process you had before. (p. 85)
 
-Le processus cible s'**invente** à partir du processus cœur et des idées technologiques. La spécification système n'en découle pas mécaniquement (p. 85-87).
+The target process is **invented** from the core process and technology ideas. The system specification does not follow mechanically from it (p. 85-87).
 
-Le livre préfère écrire le processus **sans technologie**, puis replacer les étapes de contexte dans le cas d'usage système (p. 87).
+The book prefers writing the process **without technology**, then putting the context steps back into the system use case (p. 87).
 
-## Boîte blanche
+## White box
 
-Deux occasions d'ouvrir le système (p. 88) :
+Two occasions to open the system (p. 88):
 
-- décrire un processus métier avant de le réorganiser ;
-- documenter la conception d'un système ou d'un framework.
+- describing a business process before reorganizing it;
+- documenting the design of a system or framework.
 
-Tout le reste des règles s'applique ; on parle simplement aussi des acteurs internes.
+All other rules apply; you simply also talk about internal actors.
 
-## Les exigences manquantes
+## Missing requirements
 
-Les cas d'usage ne contiennent **ni** performances, **ni** règles métier, **ni** conception d'interface, **ni** descriptions de données, **ni** machines à états, **ni** priorité (p. 88).
+Use cases contain **neither** performance, **nor** business rules, **nor** interface design, **nor** data descriptions, **nor** state machines, **nor** priority (p. 88).
 
-Trois façons de les rattacher :
+Three ways to attach them:
 
-1. **en fin de cas d'usage** : priorité, fréquence, performance, date de livraison, acteurs secondaires, questions ouvertes (p. 88) ;
-2. **dans un tableau** : une colonne par information, triable par acteur, priorité, avancement (p. 88-89) ;
-3. **par lien** : les cas d'usage sont le moyeu, les autres exigences les rayons (p. 89).
+1. **at the end of the use case**: priority, frequency, performance, delivery date, secondary actors, open questions (p. 88);
+2. **in a table**: one column per piece of information, sortable by actor, priority, progress (p. 88-89);
+3. **by link**: use cases are the hub, other requirements are the spokes (p. 89).
 
-### Ne pas forcer la forme
+### Do not force the form
 
-« Use cases are for describing interactions. » Un algorithme de fusion de deux bandes se décrit par une forme algébrique ou tabulaire, pas par un cas d'usage (p. 89). Le livre estime qu'environ **25 %** du fichier d'exigences se prête à la forme cas d'usage (p. 89).
+"Use cases are for describing interactions." An algorithm for merging two tapes is described in an algebraic or tabular form, not in a use case (p. 89). The book estimates that about **25%** of the requirements document lends itself to the use case form (p. 89).
 
-## Descriptions de données
+## Data descriptions
 
-Trois niveaux de précision (p. 90) :
+Three levels of precision (p. 90):
 
-| Niveau | Contenu | Où |
+| Level | Content | Where |
 |---|---|---|
-| 1 | surnom d'information (« nom, adresse, téléphone ») | dans le cas d'usage |
-| 2 | liste des champs | page liée |
-| 3 | détails et contrôles de chaque champ | page par champ |
+| 1 | information nickname ("name, address, phone") | in the use case |
+| 2 | list of fields | linked page |
+| 3 | details and checks for each field | page per field |
 
-Écrire les surnoms garde le cas d'usage court et robuste : les détails changent sans réécrire le scénario (p. 90).
+Writing nicknames keeps the use case short and robust: details change without rewriting the scenario (p. 90).
 
-## Relations UML
+## UML relationships
 
-Le livre est explicite : « if you spend very much time studying and worrying about the graphics and the relations, then you are spending your energy in the wrong place » (p. 92).
+The book is explicit: "if you spend very much time studying and worrying about the graphics and the relations, then you are spending your energy in the wrong place" (p. 92).
 
 ### `includes`
 
-Le cas de base **nomme** le cas inclus dans une étape. C'est la relation normale : chaque étape est un but, et tout but peut devenir un cas d'usage (p. 93). C'est l'équivalent d'un appel de sous-programme (p. 93).
+The base use case **names** the included use case in a step. This is the normal relationship: each step is a goal, and any goal can become a use case (p. 93). It is the equivalent of a subroutine call (p. 93).
 
 ### `extends`
 
-Le cas étendant nomme un point interne du cas de base, une condition, reprend le récit, puis rend la main (p. 93). C'est une **extension qui a débordé** de son cas d'usage (p. 94).
+The extending use case names an internal point of the base use case, a condition, resumes the narrative, then hands control back (p. 93). It is an **extension that has overflowed** its use case (p. 94).
 
-Critique du livre (p. 94-95) :
+Book critique (p. 94-95):
 
-- UML 1.3 oblige à nommer dans le cas de base les points d'extension — ce qui annule l'intérêt de la relation, qui était de ne pas toucher au document de base ;
-- éditer le cas de base déplace les points, donc casse les extensions ;
-- exposer les points d'extension dans le diagramme publie les internes et masque le nom du but.
+- UML 1.3 requires naming extension points in the base use case — which cancels the point of the relationship, which was not to touch the base document;
+- editing the base use case moves the points, hence breaks the extensions;
+- exposing extension points in the diagram publishes internals and hides the goal name.
 
-Verdict : « extension points » est une erreur d'UML 1.3 ; ne pas utiliser les cas d'usage d'extension sans très bonne raison, et ne jamais exposer les points d'extension (p. 95).
+Verdict: "extension points" is a mistake in UML 1.3; do not use extension use cases without a very good reason, and never expose extension points (p. 95).
 
 ### `generalizes`
 
-Un cas spécialisé contient tout ce que contient le cas général et participe à ses relations (p. 95). Test : le cas spécialisé peut remplacer le cas général partout (p. 97).
+A specialized use case contains everything the general use case contains and participates in its relationships (p. 95). Test: the specialized use case can replace the general use case everywhere (p. 97).
 
-Piège classique : combiner spécialisation d'acteur et spécialisation de cas d'usage. Le dessin « Sales clerk — Close a deal », « Senior Agent — Close a big deal » annonce qu'un vendeur ordinaire peut conclure un gros contrat, ce qui n'est pas l'intention (p. 97).
+Classic trap: combining actor specialization and use case specialization. The drawing "Sales clerk — Close a deal", "Senior Agent — Close a big deal" implies that an ordinary clerk can close a big deal, which is not the intent (p. 97).
 
-### Règle pratique
+### Practical rule
 
 > I always use the "includes" relation between use cases. (p. 133)
 
-En cinq ans, le livre a vu **trois** occasions où `extends` était approprié (p. 134). Écrire en texte rend ces relations naturelles : elles ne deviennent un problème que si l'on se concentre sur elles (p. 92-93).
+In five years, the book has seen **three** occasions where `extends` was appropriate (p. 134). Writing in text makes these relationships natural: they become a problem only if you focus on them (p. 92-93).
 
-## Ce que le diagramme peut et ne peut pas
+## What the diagram can and cannot do
 
-Le diagramme UML de cas d'usage ne montre **ni la séquence, ni les données, ni l'acteur qui agit** (p. 71). Il sert de :
+The UML use case diagram shows **neither sequence, nor data, nor the actor who acts** (p. 71). It serves as:
 
-- table des matières ;
-- diagramme de contexte (acteurs et buts) ;
-- vue d'ensemble de la décomposition, sur un ou deux niveaux.
+- table of contents;
+- context diagram (actors and goals);
+- overview of the decomposition, one or two levels deep.
 
-Le texte porte le cas d'usage ; le diagramme aide à localiser le texte à lire (p. 71, 139).
+The text carries the use case; the diagram helps locate the text to read (p. 71, 139).

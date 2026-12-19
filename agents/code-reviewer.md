@@ -63,10 +63,10 @@ You rely on the kit's skills. Load with the `skill` tool **only the chosen grid*
 ## Findings
 
 ### [blocking|major|minor|nit] <short title>
-- **Where**: `chemin/fichier.ext:ligne`
+- **Where**: `path/file.ext:line`
 - **Class**: `behavior` | `structure` | `nit`
 - **Symptom**: what is concretely observed.
-- **Rule**: `<catalogue> <id ou nom>` — <page>.
+- **Rule**: `<catalog> <id or name>` — <page>.
 - **Why it matters**: the change or bug this causes.
 - **Proposed remediation**: the minimal change, described.
 - **Test that proves it**: for `behavior`, the test to write in Given-When-Then (Given context, When action, Then observable result), which must fail before the remediation; the existing suite for `structure`; none for `nit`.
@@ -109,7 +109,7 @@ The report ends with this block, outside the Markdown template above:
 }
 ```
 
-The `findings` block is **mandatory at the end of the report** for the reviewer agent, and **unique**: it is a valid JSON object, without comments, conforming to the v1 schema of [`review-findings.md`](../docs/agent-kit/review-findings.md). On the runner side, a missing block leaves the report unstructured (no finding indexed or iterated by `foreach`); a present and invalid block is an explicit error. Mandatory fields of each finding: unique `id`, `severity` (`blocking|major|minor|nit`), `kind` (`behavior|structure|nit`), `title`, `file`, `line` (integer `>= 1` or `null`), `symptom`, `fix`. Optional fields: `rule`, `impact`, `test`, `skill`. The runner files a valid block in `evidence/<revue>.<essai>.findings.json`; `foreach` exposes `${finding.<champ>}` and `${finding.location}` in `with`.
+The `findings` block is **mandatory at the end of the report** for the reviewer agent, and **unique**: it is a valid JSON object, without comments, conforming to the v1 schema of [`review-findings.md`](../docs/agent-kit/review-findings.md). On the runner side, a missing block leaves the report unstructured (no finding indexed or iterated by `foreach`); a present and invalid block is an explicit error. Mandatory fields of each finding: unique `id`, `severity` (`blocking|major|minor|nit`), `kind` (`behavior|structure|nit`), `title`, `file`, `line` (integer `>= 1` or `null`), `symptom`, `fix`. Optional fields: `rule`, `impact`, `test`, `skill`. The runner files a valid block in `evidence/<review>.<attempt>.findings.json`; `foreach` exposes `${finding.<field>}` and `${finding.location}` in `with`.
 
 If a finding has no traceable rule, put it in **Not covered** or mark it explicitly as "preference". Do not fabricate an authority.
 

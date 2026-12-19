@@ -1,8 +1,8 @@
-"""Tests de `build.py` — la projection par hôte est elle-même gardée.
+"""Tests for `build.py` — the per-host projection is itself guarded.
 
     python3 -m unittest discover -s scripts -p 'test_*.py'
 
-Comme `test_verify_kit.py`, ces tests n'ont aucune dépendance : `unittest` seul.
+Like `test_verify_kit.py`, these tests have no dependencies: `unittest` only.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ _spec = importlib.util.spec_from_file_location("build_kit", SCRIPT)
 build_kit = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_kit)
 
-DESCRIPTION = "Description assez longue pour déclencher le skill correctement."
+DESCRIPTION = "Long enough description to trigger the skill correctly."
 
 V1 = {
     "name": "opencode-v1",
@@ -67,7 +67,7 @@ V2 = {
 
 
 class BuildFixture(unittest.TestCase):
-    """Un kit canonique minimal, deux cibles, aucun hôte réel."""
+    """A minimal canonical kit, two targets, no real host."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
@@ -93,18 +93,18 @@ class BuildFixture(unittest.TestCase):
 
         (self.root / "commands").mkdir()
         (self.root / "commands/refine-us.md").write_text(
-            f"---\ndescription: {DESCRIPTION}\n---\n\nUS : $ARGUMENTS\n",
+            f"---\ndescription: {DESCRIPTION}\n---\n\nStory: $ARGUMENTS\n",
             encoding="utf-8",
         )
 
         (self.root / "commands/verify-us.md").write_text(
-            f"---\ndescription: {DESCRIPTION}\nisolation: child\n---\n\nUS : $ARGUMENTS\n",
+            f"---\ndescription: {DESCRIPTION}\nisolation: child\n---\n\nStory: $ARGUMENTS\n",
             encoding="utf-8",
         )
 
         (self.root / "docs/agent-kit/tdd").mkdir(parents=True)
         (self.root / "docs/agent-kit/tdd/00-index.md").write_text("# Index\n", encoding="utf-8")
-        (self.root / "docs/agent-kit/README.md").write_text("# Kit installé\n", encoding="utf-8")
+        (self.root / "docs/agent-kit/README.md").write_text("# Installed kit\n", encoding="utf-8")
 
         (self.root / "targets").mkdir()
         for target in (V1, V2):
@@ -143,12 +143,12 @@ class TestPaths(BuildFixture):
         self.assertTrue((self.root / "dist/opencode-v2/docs/agent-kit/README.md").is_file())
 
     def test_does_not_ship_the_repository_readme(self) -> None:
-        (self.root / "README.md").write_text("# Dépôt\n", encoding="utf-8")
+        (self.root / "README.md").write_text("# Repository\n", encoding="utf-8")
 
         self.build()
 
         self.assertFalse((self.root / "dist/opencode-v2/README.md").exists())
-        self.assertEqual("# Kit installé\n", self.read("opencode-v2/docs/agent-kit/README.md"))
+        self.assertEqual("# Installed kit\n", self.read("opencode-v2/docs/agent-kit/README.md"))
 
     def test_copies_supporting_files_of_a_skill(self) -> None:
         self.build()
@@ -227,7 +227,7 @@ class TestProjection(BuildFixture):
         self.build()
 
         self.assertTrue(
-            self.read("opencode-v2/.opencode/commands/refine-us.md").endswith("US : $ARGUMENTS\n")
+            self.read("opencode-v2/.opencode/commands/refine-us.md").endswith("Story: $ARGUMENTS\n")
         )
 
     def test_the_source_is_not_modified(self) -> None:
@@ -238,10 +238,10 @@ class TestProjection(BuildFixture):
         self.assertEqual(before, (self.root / "agents/reviewer.md").read_bytes())
 
     def test_projects_the_agent_field_of_commands_to_both_targets(self) -> None:
-        """Given une commande portant agent: loop-engineer et des cibles qui
-        déclarent projeter ce champ, When build.py projette les commandes,
-        Then le frontmatter livré porte agent: loop-engineer et une commande
-        sans agent reste construite sans erreur."""
+        """Given a command carrying agent: loop-engineer and targets that
+        declare projecting that field, When build.py projects the commands,
+        Then the delivered frontmatter carries agent: loop-engineer and a
+        command without an agent is still built without error."""
         for target in (V1, V2):
             manifest = self.root / "targets" / f"{target['name']}.json"
             data = json.loads(manifest.read_text(encoding="utf-8"))
@@ -250,14 +250,14 @@ class TestProjection(BuildFixture):
 
         (self.root / "commands/brief.md").write_text(
             f"---\ndescription: {DESCRIPTION}\nagent: loop-engineer\n---\n\n"
-            "Brief : $ARGUMENTS\n",
+            "Brief: $ARGUMENTS\n",
             encoding="utf-8",
         )
 
         try:
             self.build()
         except build_kit.BuildError as error:
-            self.fail(f"une commande sans agent doit rester constructible : {error}")
+            self.fail(f"a command without an agent must remain buildable: {error}")
 
         for path in (
             "opencode-v1/.opencode/command/brief.md",
@@ -272,7 +272,7 @@ class TestErrors(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build(names=["claude"])
 
-        self.assertIn("cible(s) inconnue(s) : claude", str(caught.exception))
+        self.assertIn("unknown target(s): claude", str(caught.exception))
 
     def test_rejects_a_capability_the_target_does_not_translate(self) -> None:
         data = json.loads((self.root / "targets/opencode-v2.json").read_text())
@@ -282,7 +282,7 @@ class TestErrors(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build(names=["opencode-v2"])
 
-        self.assertIn("access « read-only » non traduit", str(caught.exception))
+        self.assertIn('access "read-only" not translated', str(caught.exception))
 
     def test_rejects_an_isolation_the_target_does_not_translate(self) -> None:
         data = json.loads((self.root / "targets/opencode-v2.json").read_text())
@@ -292,7 +292,7 @@ class TestErrors(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build(names=["opencode-v2"])
 
-        self.assertIn("isolation « child » non traduit", str(caught.exception))
+        self.assertIn('isolation "child" not translated', str(caught.exception))
 
     def test_rejects_a_missing_required_field(self) -> None:
         (self.root / "commands/refine-us.md").write_text("---\nname: refine-us\n---\n")
@@ -300,7 +300,7 @@ class TestErrors(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build(names=["opencode-v2"])
 
-        self.assertIn("champ(s) requis", str(caught.exception))
+        self.assertIn("field(s) required", str(caught.exception))
 
     def test_rejects_a_malformed_manifest(self) -> None:
         (self.root / "targets/broken.json").write_text("{", encoding="utf-8")
@@ -308,18 +308,18 @@ class TestErrors(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build()
 
-        self.assertIn("JSON invalide", str(caught.exception))
+        self.assertIn("invalid JSON", str(caught.exception))
 
     def test_rejects_a_source_field_the_target_does_not_project(self) -> None:
         (self.root / "commands/refine-us.md").write_text(
-            f"---\ndescription: {DESCRIPTION}\nlicense: MIT\n---\n\nUS : $ARGUMENTS\n",
+            f"---\ndescription: {DESCRIPTION}\nlicense: MIT\n---\n\nStory: $ARGUMENTS\n",
             encoding="utf-8",
         )
 
         with self.assertRaises(build_kit.BuildError) as caught:
             self.build(names=["opencode-v2"])
 
-        self.assertIn("non projeté(s) par « opencode-v2 »", str(caught.exception))
+        self.assertIn('not projected by "opencode-v2"', str(caught.exception))
 
 
 class TestCheck(BuildFixture):
@@ -335,13 +335,13 @@ class TestCheck(BuildFixture):
         )
 
         self.assertEqual(
-            ["[dist] opencode-v2/.opencode/skills/clean-code/SKILL.md diffère de la source"],
+            ["[dist] opencode-v2/.opencode/skills/clean-code/SKILL.md differs from source"],
             build_kit.check(root=self.root),
         )
 
     def test_reports_a_missing_dist(self) -> None:
         self.assertIn(
-            "[dist] opencode-v1/ absent ou vide : lancer le build",
+            "[dist] opencode-v1/ missing or empty: run the build",
             build_kit.check(root=self.root),
         )
 
@@ -359,7 +359,7 @@ class TestCheck(BuildFixture):
         )
 
         self.assertIn(
-            "[install] .opencode/skills/clean-code/SKILL.md diffère de dist/ : relancer --install",
+            "[install] .opencode/skills/clean-code/SKILL.md differs from dist/: rerun --install",
             build_kit.check(root=self.root),
         )
 
@@ -412,7 +412,7 @@ class TestInstall(BuildFixture):
         with self.assertRaises(build_kit.BuildError) as caught:
             build_kit.install(root=self.root, name="opencode-v2")
 
-        self.assertIn("refus d'écraser sans --force", str(caught.exception))
+        self.assertIn("refusing to overwrite without --force", str(caught.exception))
 
     def test_force_overwrites_a_non_empty_directory(self) -> None:
         self.build()
@@ -488,8 +488,8 @@ class TestRealKit(unittest.TestCase):
                 self.assertIsNone(capabilities["agent"])
 
     def test_targets_declare_the_agent_field_for_commands(self) -> None:
-        """Given les manifestes v1/v2, When on lit frontmatter.commands,
-        Then chaque cible déclare projeter le champ agent des commandes."""
+        """Given the v1/v2 manifests, When we read frontmatter.commands,
+        Then each target declares projecting the commands' agent field."""
         for name in ("opencode-v1", "opencode-v2"):
             with self.subTest(target=name):
                 target = json.loads(

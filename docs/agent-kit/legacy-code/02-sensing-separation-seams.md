@@ -1,42 +1,42 @@
-# Chapitres 3 et 4 — Sensing, separation et le modèle des seams (p. 21-44)
+# Chapters 3 and 4 — Sensing, separation and the seam model (p. 21-44)
 
-Deux chapitres qui fournissent le vocabulaire de tout le reste du livre. Le premier distingue **pourquoi** on casse une dépendance ; le second explique **où** on peut la casser sans éditer l'endroit du comportement. Sans ces deux distinctions, un agent confond « rendre le code testable » avec « réécrire le code ».
+Two chapters that provide the vocabulary for the rest of the book. The first distinguishes **why** we break a dependency; the second explains **where** we can break it without editing the place where the behavior lives. Without these two distinctions, an agent confuses "making the code testable" with "rewriting the code".
 
-## 1. Les deux raisons de casser une dépendance
+## 1. The two reasons to break a dependency
 
-« Generally, when we want to get tests in place, there are two reasons to break dependencies: sensing and separation » (p. 21).
+"Generally, when we want to get tests in place, there are two reasons to break dependencies: sensing and separation" (p. 21).
 
-| Raison | Définition | Symptôme |
+| Reason | Definition | Symptom |
 |---|---|---|
-| **Sensing** | On casse pour **observer** une valeur que le code calcule, mais qu'on ne peut pas atteindre. | Le code fait quelque chose, mais aucun retour ne permet de savoir quoi. |
-| **Separation** | On casse pour **exécuter** un morceau de code isolément. | On ne peut même pas instancier l'objet ou lancer la méthode dans un harnais. |
+| **Sensing** | We break to **observe** a value that the code computes but that we cannot reach. | The code does something, but no return value tells us what. |
+| **Separation** | We break to **execute** a piece of code in isolation. | We cannot even instantiate the object or run the method in a harness. |
 
-Aucune des deux n'est plus difficile que l'autre : « There is no clear answer » (p. 22). En pratique, on a souvent besoin des deux, et le livre les traite ensemble.
+Neither is harder than the other: "There is no clear answer" (p. 22). In practice, both are often needed, and the book treats them together.
 
-### L'exemple qui montre les deux à la fois
+### The example that shows both at once
 
-`NetworkBridge` prend un tableau d'`EndPoint` et, à la construction, ouvre des sockets et parle à du matériel réseau (p. 22). Deux problèmes simultanés :
+`NetworkBridge` takes an array of `EndPoint` and, at construction, opens sockets and talks to network hardware (p. 22). Two simultaneous problems:
 
-- **separation** : créer un `NetworkBridge` déclenche des appels au matériel, donc on ne peut pas l'isoler ;
-- **sensing** : une fois créé, rien ne dit ce que le bridge a fait aux endpoints.
+- **separation**: creating a `NetworkBridge` triggers hardware calls, so you cannot isolate it;
+- **sensing**: once created, nothing says what the bridge did to the endpoints.
 
-On pourrait monter un cluster de matériel local, sniffer le réseau, etc. « Those solutions could work, but they are an awful lot of work » (p. 22). Et surtout, la logique qu'on veut changer n'a peut-être besoin d'aucun de ces dispositifs : c'est juste qu'on n'y a pas accès.
+You could set up a local hardware cluster, sniff the network, etc. "Those solutions could work, but they are an awful lot of work" (p. 22). And above all, the logic you want to change may not need any of those devices: it is just that you do not have access to it.
 
-La leçon : **le coût de la dépendance n'est pas proportionnel à l'importance du code qu'elle cache**.
+The lesson: **the cost of the dependency is not proportional to the importance of the code it hides**.
 
-## 2. Les fake objects : la technique dominante du sensing
+## 2. Fake objects: the dominant sensing technique
 
-« A fake object is an object that impersonates some collaborator of your class when it is being tested » (p. 23).
+"A fake object is an object that impersonates some collaborator of your class when it is being tested" (p. 23).
 
-Le livre donne l'exemple d'un `Sale` dans un système de point de vente : `scan(barcode)` doit afficher le nom et le prix sur l'afficheur de la caisse (p. 23). Si l'appel à l'API de l'afficheur est enterré dans `Sale`, impossible de savoir ce qui a été affiché.
+The book gives the example of a `Sale` in a point-of-sale system: `scan(barcode)` must display the name and price on the register display (p. 23). If the call to the display API is buried in `Sale`, impossible to know what was displayed.
 
-La transformation se fait en trois temps (p. 23-24) :
+The transformation happens in three steps (p. 23-24):
 
-1. **Extraire** le code de l'afficheur dans une classe `ArtR56Display` — le système fait exactement la même chose qu'avant.
-2. **Extraire une interface** `Display` avec `showLine(String)`.
-3. **Injecter** l'afficheur par le constructeur : `Sale(Display display)`.
+1. **Extract** the display code into an `ArtR56Display` class — the system does exactly the same thing as before.
+2. **Extract an interface** `Display` with `showLine(String)`.
+3. **Inject** the display through the constructor: `Sale(Display display)`.
 
-On peut alors passer un `FakeDisplay` qui enregistre la dernière ligne, et écrire :
+You can then pass a `FakeDisplay` that records the last line, and write:
 
 ```java
 FakeDisplay display = new FakeDisplay();
@@ -45,39 +45,39 @@ sale.scan("1");
 assertEquals("Milk $3.99", display.getLastLine());
 ```
 
-Le `FakeDisplay` est volontairement minimal : un champ `lastLine`, un `showLine` qui l'assigne, un `getLastLine` qui le rend (p. 25). « This is pretty slim behavior, but it helps us a lot » (p. 25).
+`FakeDisplay` is deliberately minimal: a `lastLine` field, a `showLine` that assigns it, a `getLastLine` that returns it (p. 25). "This is pretty slim behavior, but it helps us a lot" (p. 25).
 
-### Fake ou mock ?
+### Fake or mock?
 
-Le livre mentionne les mocks (p. 28) mais ne les met pas au premier plan. Un mock **déclare ses attentes** puis les vérifie (`verify()`) ; un fake **enregistre** et se laisse interroger. Le conseil est pragmatique : « mock object frameworks are not available in all languages, and simple fake objects suffice in most situations » (p. 28).
+The book mentions mocks (p. 28) but does not put them in the foreground. A mock **declares its expectations** then verifies them (`verify()`); a fake **records** and can be queried. The advice is pragmatic: "mock object frameworks are not available in all languages, and simple fake objects suffice in most situations" (p. 28).
 
-Pour un agent, la différence est opérationnelle : un fake se relit comme du code de test ordinaire, un mock impose de connaître le framework et couple le test à la séquence exacte des appels.
+For an agent, the difference is operational: a fake reads as ordinary test code, a mock requires knowing the framework and couples the test to the exact sequence of calls.
 
-## 3. Le seam : la notion centrale
+## 3. The seam: the central notion
 
-« A seam is a place where you can alter behavior in your program without editing in that place » (p. 31).
+"A seam is a place where you can alter behavior in your program without editing in that place" (p. 31).
 
-La définition est contre-intuitive, et c'est tout son intérêt. Reprenons `CAsyncSslRec::Init()` (p. 30-31) : on veut exécuter toute la méthode **sauf** `PostReceiveError(SOCKETCALLBACK, SSL_FAILURE)`, qui parle à un autre sous-système. La solution évidente — supprimer la ligne — est interdite : le code de production doit rester le même.
+The definition is counterintuitive, and that is its whole point. Take `CAsyncSslRec::Init()` again (p. 30-31): you want to execute the whole method **except** `PostReceiveError(SOCKETCALLBACK, SSL_FAILURE)`, which talks to another subsystem. The obvious solution — deleting the line — is forbidden: production code must stay the same.
 
-Un seam, c'est donc un endroit où **le comportement peut changer sans que le texte de cet endroit change**. Dans l'exemple, on ajoute une méthode virtuelle `PostReceiveError` à la classe, et une sous-classe de test la redéfinit (p. 31-33).
+A seam is therefore a place where **behavior can change without the text of that place changing**. In the example, you add a virtual method `PostReceiveError` to the class, and a test subclass overrides it (p. 31-33).
 
-### L'enabling point
+### The enabling point
 
-« Every seam has an enabling point, a place where you can make the decision to use one behavior or another » (p. 36).
+"Every seam has an enabling point, a place where you can make the decision to use one behavior or another" (p. 36).
 
-C'est la moitié la plus utile de la notion. Un seam sans enabling point n'est pas exploitable. Dans l'exemple du préprocesseur, le seam est le `#include` ; l'enabling point est le `#define TESTING` (p. 36). Dans l'exemple Java de `FitFilter`, le seam est le `new Parse(...)` ; l'enabling point est le **classpath** (p. 38). Dans l'exemple objet, le seam est l'appel `cell.Recalculate()` ; l'enabling point est **l'argument passé à la méthode** (p. 42).
+It is the most useful half of the notion. A seam without an enabling point is not exploitable. In the preprocessor example, the seam is `#include`; the enabling point is `#define TESTING` (p. 36). In the Java `FitFilter` example, the seam is `new Parse(...)`; the enabling point is the **classpath** (p. 38). In the object example, the seam is the call `cell.Recalculate()`; the enabling point is **the argument passed to the method** (p. 42).
 
-Un agent qui dit « j'ai trouvé le seam » sans nommer l'enabling point n'a rien trouvé.
+An agent that says "I found the seam" without naming the enabling point has found nothing.
 
-## 4. Les trois familles de seams
+## 4. The three families of seams
 
-Feathers les présente dans l'ordre où le texte du programme devient du code exécutable (p. 33) : avant compilation, à l'édition de liens, à l'exécution.
+Feathers presents them in the order in which program text becomes executable code (p. 33): before compilation, at link time, at runtime.
 
-### 4.1 Seams de prétraitement
+### 4.1 Preprocessing seams
 
-**Mécanisme** : le préprocesseur remplace du texte avant que le compilateur le voie (p. 33). En C et C++, on peut donc substituer un appel de fonction par une macro.
+**Mechanism**: the preprocessor replaces text before the compiler sees it (p. 33). In C and C++, you can therefore substitute a function call with a macro.
 
-L'exemple canonique est `db_update` (p. 34-36) : une fonction qui parle directement à la base. On introduit un fichier `localdefs.h` qui, sous `#ifdef TESTING`, redéfinit `db_update` en macro qui enregistre ses arguments dans des variables globales :
+The canonical example is `db_update` (p. 34-36): a function that talks directly to the database. You introduce a `localdefs.h` file that, under `#ifdef TESTING`, redefines `db_update` as a macro that records its arguments in global variables:
 
 ```c
 #ifdef TESTING
@@ -88,47 +88,47 @@ int last_account_no = -1;
 #endif
 ```
 
-| Propriété | Valeur |
+| Property | Value |
 |---|---|
-| **Enabling point** | une définition de préprocesseur (`TESTING`) |
-| **Avantage** | puissant, ne touche pas au code appelant |
-| **Coût** | le code de test et le code de production divergent ; les macros masquent des bugs ; difficile à maintenir |
-| **Quand l'utiliser** | C/C++ uniquement, quand les dépendances sont omniprésentes et qu'il n'y a pas mieux |
+| **Enabling point** | a preprocessor definition (`TESTING`) |
+| **Advantage** | powerful, does not touch calling code |
+| **Cost** | test code and production code diverge; macros hide bugs; hard to maintain |
+| **When to use** | C/C++ only, when dependencies are pervasive and there is nothing better |
 
-Feathers est explicite sur le coût : les directives de compilation conditionnelle « pretty much force you to maintain several different programs in the same source code » (p. 34).
+Feathers is explicit about the cost: conditional compilation directives "pretty much force you to maintain several different programs in the same source code" (p. 34).
 
-### 4.2 Seams de link
+### 4.2 Link seams
 
-**Mécanisme** : le linker (ou le chargeur de classes) résout les appels vers d'autres fichiers. En substituant la bibliothèque ou le classpath, on change l'implémentation sans toucher au source (p. 36-37).
+**Mechanism**: the linker (or class loader) resolves calls to other files. By substituting the library or classpath, you change the implementation without touching the source (p. 36-37).
 
-Deux variantes :
+Two variants:
 
-- **Linkage dynamique** — en Java, on crée des classes de même nom dans un autre répertoire et on change le classpath (p. 37-38). Enabling point : le classpath.
-- **Linkage statique** — en C/C++, on crée une bibliothèque de stubs et on modifie le script de build pour lier celle-ci en test (p. 38). Enabling point : le makefile ou la configuration de l'IDE.
+- **Dynamic linkage** — in Java, you create classes of the same name in another directory and change the classpath (p. 37-38). Enabling point: the classpath.
+- **Static linkage** — in C/C++, you create a stub library and modify the build script to link it in test (p. 38). Enabling point: the makefile or the IDE configuration.
 
-L'exemple de la bibliothèque graphique est le plus parlant (p. 38-40) : `drawText`, `drawLine` et consorts sont remplacés par des stubs vides, ou par des stubs qui empilent les appels dans une file `actions` pour le sensing.
+The graphics library example is the most telling (p. 38-40): `drawText`, `drawLine` and the like are replaced by empty stubs, or by stubs that stack the calls in an `actions` queue for sensing.
 
-| Propriété | Valeur |
+| Property | Value |
 |---|---|
-| **Enabling point** | hors du texte du programme : build, classpath, script de déploiement |
-| **Avantage** | permet de remplacer une bibliothèque entière, y compris tierce |
-| **Coût** | « somewhat hard to notice » (p. 40) ; il faut maintenir un build de test ; les stubs doivent renvoyer des valeurs plausibles |
-| **Règle** | rendre la différence test/production **évidente** (p. 40) |
+| **Enabling point** | outside the program text: build, classpath, deployment script |
+| **Advantage** | makes it possible to replace an entire library, including a third-party one |
+| **Cost** | "somewhat hard to notice" (p. 40); you must maintain a test build; stubs must return plausible values |
+| **Rule** | make the test/production difference **obvious** (p. 40) |
 
-### 4.3 Seams d'objet
+### 4.3 Object seams
 
-**Mécanisme** : en objet, un appel `cell.Recalculate()` ne dit pas **quelle** implémentation s'exécute. Si on peut changer l'objet pointé sans changer l'appel, l'appel est un seam (p. 40-41).
+**Mechanism**: in object code, a call `cell.Recalculate()` does not say **which** implementation runs. If you can change the object pointed to without changing the call, the call is a seam (p. 40-41).
 
-C'est la famille la plus utile en POO, et le livre le dit sans détour : « Object seams are pretty much the most useful seams available in object-oriented programming languages » (p. 40).
+This is the most useful family in OO, and the book says so plainly: "Object seams are pretty much the most useful seams available in object-oriented programming languages" (p. 40).
 
-Mais **tous les appels de méthode ne sont pas des seams**. Le contre-exemple est net (p. 41) :
+But **not every method call is a seam**. The counterexample is clear (p. 41):
 
 ```java
 Cell cell = new FormulaCell(this, "A1", "=A2+A3");
 cell.Recalculate();
 ```
 
-L'objet est créé dans la même méthode : aucun enabling point, donc aucun seam. Le même appel devient un seam dès que `cell` arrive en paramètre (p. 42) :
+The object is created in the same method: no enabling point, hence no seam. The same call becomes a seam as soon as `cell` arrives as a parameter (p. 42):
 
 ```java
 public Spreadsheet buildMartSheet(Cell cell) {
@@ -137,52 +137,52 @@ public Spreadsheet buildMartSheet(Cell cell) {
 }
 ```
 
-L'enabling point est **la liste d'arguments**.
+The enabling point is **the argument list**.
 
-Le cas de la méthode statique privée est plus subtil (p. 42-43) : `Recalculate(cell)` statique n'est pas un seam ; mais si on retire `static` et qu'on la rend `protected`, on peut la redéfinir dans une sous-classe de test — le seam est créé par le changement de visibilité, l'enabling point est la création d'une instance de la sous-classe.
+The case of the private static method is subtler (p. 42-43): a static `Recalculate(cell)` is not a seam; but if you remove `static` and make it `protected`, you can override it in a test subclass — the seam is created by the visibility change, the enabling point is the creation of an instance of the subclass.
 
-## 5. Choisir son seam
+## 5. Choosing your seam
 
-Le livre termine par une hiérarchie de préférence (p. 44) :
+The book ends with a hierarchy of preference (p. 44):
 
-> « In general, object seams are the best choice in object-oriented languages. Preprocessing seams and link seams can be useful at times but they are not as explicit as object seams. In addition, tests that depend upon them can be hard to maintain. I like to reserve preprocessing seams and link seams for cases where dependencies are pervasive and there are no better alternatives. »
+> "In general, object seams are the best choice in object-oriented languages. Preprocessing seams and link seams can be useful at times but they are not as explicit as object seams. In addition, tests that depend upon them can be hard to maintain. I like to reserve preprocessing seams and link seams for cases where dependencies are pervasive and there are no better alternatives."
 
-| Situation | Seam à privilégier | Pourquoi |
+| Situation | Preferred seam | Why |
 |---|---|---|
-| Classe dont on contrôle le source | **objet** | explicite, local, lisible dans le test |
-| Appel à une méthode d'une classe qu'on peut modifier | **objet** (méthode `protected`, sous-classe de test) | pas de build séparé |
-| Paramètre d'une API tierce scellée | **objet** via `Adapt Parameter` (p. 326) | on ne peut pas extraire d'interface d'une classe `final` |
-| Bibliothèque entière, dépendance omniprésente | **link** | remplacer la bibliothèque coûte moins cher que wrapper chaque appel |
-| C/C++ sans objet, macro déjà présente | **prétraitement** | dernier recours, maintenable seulement si localisé |
+| Class whose source we control | **object** | explicit, local, readable in the test |
+| Call to a method of a class we can modify | **object** (`protected` method, test subclass) | no separate build |
+| Parameter of a sealed third-party API | **object** via `Adapt Parameter` (p. 326) | you cannot extract an interface from a `final` class |
+| Entire library, pervasive dependency | **link** | replacing the library costs less than wrapping every call |
+| C/C++ without objects, macro already present | **preprocessing** | last resort, maintainable only if localized |
 
-### Le test de décision
+### The decision test
 
 ```
-Je veux changer un comportement en test sans éditer cet endroit.
-├─ Puis-je passer un autre objet ?           → seam d'objet (le meilleur)
-├─ Puis-je changer une visibilité / sous-classer ? → seam d'objet
-├─ Puis-je changer le classpath ou le build ? → seam de link (coûteux)
-└─ Puis-je définir une macro ?               → seam de prétraitement (dernier recours)
+I want to change a behavior in test without editing that place.
+├─ Can I pass another object?                 → object seam (the best)
+├─ Can I change a visibility / subclass?      → object seam
+├─ Can I change the classpath or the build?   → link seam (costly)
+└─ Can I define a macro?                      → preprocessing seam (last resort)
 ```
 
-Si aucune réponse n'est oui, ce n'est pas un seam : il faut d'abord **créer** l'enabling point, ce qui est précisément le travail du catalogue (`06`).
+If no answer is yes, it is not a seam: you must first **create** the enabling point, which is precisely the catalog's job (`06`).
 
-## 6. Ce que ces chapitres interdisent
+## 6. What these chapters forbid
 
-| Erreur | Pourquoi elle est refusée | Page |
+| Mistake | Why it is rejected | Page |
 |---|---|---|
-| « Je supprime la ligne pour tester, je la remets après » | Le source doit être identique en production et en test ; sinon on ne teste pas le code livré | 31 |
-| « J'ai trouvé le seam » (sans enabling point) | Un seam sans enabling point n'est pas exploitable | 36 |
-| « Tous les appels de méthode sont des seams » | Un objet créé localement n'offre aucun enabling point | 41 |
-| « J'utilise le préprocesseur parce que c'est plus rapide » | Coût de maintenance élevé, bugs masqués ; réservé aux cas désespérés | 34, 44 |
-| « Le seam de link est invisible, donc pratique » | Justement : « somewhat hard to notice » ; il faut rendre la différence évidente | 40 |
+| "I delete the line to test, I put it back afterward" | Source must be identical in production and test; otherwise you are not testing the delivered code | 31 |
+| "I found the seam" (without an enabling point) | A seam without an enabling point is not exploitable | 36 |
+| "All method calls are seams" | An object created locally offers no enabling point | 41 |
+| "I use the preprocessor because it's faster" | High maintenance cost, hidden bugs; reserved for desperate cases | 34, 44 |
+| "The link seam is invisible, so it's convenient" | Precisely: "somewhat hard to notice"; you must make the difference obvious | 40 |
 
-## 7. Signaux d'alerte
+## 7. Warning signs
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| On ne peut pas dire si le test observe ou exécute | On n'a pas nommé sensing vs separation, donc on ne sait pas quoi casser | 21 |
-| Un fake connaît la séquence exacte des appels | C'est un mock ; plus fragile qu'un fake qui enregistre | 28 |
-| Un test dépend d'un `#define` ou d'un classpath | Seam peu explicite, à réserver aux dépendances omniprésentes | 44 |
-| Un seam est créé par un objet construit dans la méthode testée | Ce n'est pas un seam : pas d'enabling point | 41 |
-| Le code de test duplique une définition de production | C'est un `Definition Completion` ou un stub de link : dette de maintenance explicite | 38, 130 |
+| You cannot say whether the test observes or executes | You have not named sensing vs separation, so you do not know what to break | 21 |
+| A fake knows the exact sequence of calls | It is a mock; more fragile than a fake that records | 28 |
+| A test depends on a `#define` or a classpath | Unexplicit seam, to be reserved for pervasive dependencies | 44 |
+| A seam is created by an object built inside the tested method | It is not a seam: no enabling point | 41 |
+| Test code duplicates a production definition | It is a `Definition Completion` or a link stub: explicit maintenance debt | 38, 130 |

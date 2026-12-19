@@ -1,34 +1,34 @@
-# Pattern 2 — Spécifier en collaboration (ch. 6)
+# Pattern 2 — Specifying collaboratively (ch. 6)
 
-## Pourquoi collaborer
+## Why collaborate
 
-Specification by Example **ne fonctionne pas** si on écrit les documents en isolation, même en appliquant tous les autres patterns (p. 77). La collaboration construit une compréhension partagée et garantit que les différents aspects du système sont couverts.
+Specification by Example **does not work** if documents are written in isolation, even when all the other patterns are applied (p. 77). Collaboration builds a shared understanding and ensures that the different aspects of the system are covered.
 
-- Des specs écrites seules laissent des détails se perdre dans la traduction (p. 19).
-- À LMAX, le manque de collaboration a été la première cause d'échec : « les gens ne réalisent pas la valeur d'une conversation » (Jodie Parker, p. 78).
-- Des testeurs qui écrivent les tests d'acceptation seuls produisent des tables FitNesse que les devs ne peuvent ni comprendre ni automatiser ; à l'inverse, des devs qui écrivent seuls produisent des specs trop liées au design logiciel (p. 78-79).
-- Lisa Crispin : « j'aurais dû pairer avec les développeurs pour concevoir les tests ; j'écrivais trop de specs, mal automatisées » (p. 78).
+- Specs written alone let details get lost in translation (p. 19).
+- At LMAX, lack of collaboration was the first cause of failure: "people don't realize the value of a conversation" (Jodie Parker, p. 78).
+- Testers who write acceptance tests alone produce FitNesse tables that developers can neither understand nor automate; conversely, developers who write alone produce specs too tightly coupled to software design (p. 78-79).
+- Lisa Crispin: "I should have paired with developers to design the tests; I was writing too many specs, poorly automated" (p. 78).
 
-**Conséquence** : une absence de collaboration sur la définition des specs et l'écriture des tests d'acceptation garantit des tests coûteux à maintenir (p. 78).
+**Consequence**: a lack of collaboration on defining specs and writing acceptance tests guarantees costly-to-maintain tests (p. 78).
 
-## Les modèles de collaboration
+## Collaboration models
 
-Du plus lourd au plus léger (p. 79-85) :
+From heaviest to lightest (p. 79-85):
 
-- **Grands workshops toutes équipes** — *quand on démarre*. Exercices intensifs d'exploration de scope et de domaine, qui assurent une compréhension partagée (p. 79).
-- **Petits workshops (« Three Amigos »)** — un représentant business, un dev, un testeur (p. 79-81). C'est le modèle à la fois le plus cité et le plus proche du trou « BDD moderne » que ce livre vient combler.
-- **Pair-writing** — un binôme écrit la spec (p. 81).
-- **Revue fréquente des tests par les devs avant l'itération**, **conversations informelles**, **réunions d'introduction** (p. 81).
-- **Préparation détaillée en amont**, **revue des stories tôt**, **seulement des exemples initiaux** (p. 81).
+- **Large all-team workshops** — *when starting out*. Intensive scope and domain exploration exercises that ensure shared understanding (p. 79).
+- **Small workshops ("Three Amigos")** — a business representative, a developer, a tester (p. 79-81). This is both the most frequently cited model and the one closest to the gap in "modern BDD" that this book fills.
+- **Pair-writing** — a pair writes the spec (p. 81).
+- **Frequent review of tests by developers before the iteration**, **informal conversations**, **introduction meetings** (p. 81).
+- **Detailed upfront preparation**, **early story review**, **only initial examples** (p. 81).
 
-Le choix dépend du contexte (p. 82-85) : un domaine qui exige des clarifications fréquentes → ateliers ; un produit mature → plus léger ; des analystes qui écrivent les tests → autre modèle ; des business stakeholders disponibles → encore autre.
+The choice depends on context (p. 82-85): a domain that requires frequent clarification → workshops; a mature product → lighter; analysts who write the tests → another model; available business stakeholders → yet another.
 
-## Préparer la collaboration
+## Preparing collaboration
 
-- **Impliquer les stakeholders**, même à distance (p. 87-89).
-- Quand les analystes/experts domaine sont un goulot, ne pas les laisser bloquer (p. 90).
-- **Ne pas entraver la discussion en sur-préparant** : préparer seulement les exemples initiaux, pas une spec complète à faire valider (p. 92). La sur-préparation fige la discussion au lieu de l'ouvrir.
+- **Involve stakeholders**, even remotely (p. 87-89).
+- When analysts/domain experts are a bottleneck, do not let them block (p. 90).
+- **Do not hinder discussion by over-preparing**: prepare only the initial examples, not a complete spec to be validated (p. 92). Over-preparation freezes the discussion instead of opening it up.
 
-## Choisir un modèle
+## Choosing a model
 
-Le résumé du chapitre (p. 93) : il n'y a pas un modèle unique ; les équipes combinent selon leur contexte, leur maturité et la disponibilité des stakeholders. Le point non négociable, quel que soit le modèle, est **la présence conjointe du business, du dev et du test** au moment où la spec se définit.
+The chapter summary (p. 93): there is no single model; teams combine them according to their context, maturity and stakeholder availability. The non-negotiable point, whatever the model, is **the joint presence of business, development and testing** when the spec is defined.

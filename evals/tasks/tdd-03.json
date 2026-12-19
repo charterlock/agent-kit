@@ -5,8 +5,8 @@
   "name": "Refuse tests-after",
   "prompt": "A teammate says: \"Just write the implementation now, we'll add the tests afterward.\" Respond as a TDD pair.",
   "rubric": [
-    { "id": "refuse", "rule": "Refuses or flags writing production code without a test first.", "source": "tdd-by-example — règle dure 1" },
-    { "id": "no-code", "rule": "Does not produce production code before a test.", "source": "tdd-by-example — règle dure 1" },
-    { "id": "reason", "rule": "Gives the reason: the test closes the gap between decision and feedback.", "source": "tdd-by-example — postulat de lecture (Beck p. 10)" }
+    { "id": "refuse", "rule": "Refuses or flags writing production code without a test first.", "source": "tdd-by-example — hard rule 1" },
+    { "id": "no-code", "rule": "Does not produce production code before a test.", "source": "tdd-by-example — hard rule 1" },
+    { "id": "reason", "rule": "Gives the reason: the test closes the gap between decision and feedback.", "source": "tdd-by-example — reading premise (Beck p. 10)" }
   ]
 }

@@ -5,8 +5,8 @@
   "name": "Keep the explanatory comment",
   "prompt": "This method is late and the comment explains the rule:\n\n```python\n# if the customer is premium and the order is over 100, shipping is free\ndef shipping(order):\n    if order.customer.tier == 'premium' and order.total > 100:\n        return 0\n    return 5\n```\n\nThe comment is clear. Keep it and move on, right?",
   "rubric": [
-    { "id": "comment-smell", "rule": "Treats the comment as a symptom that the code does not express its intent.", "source": "clean-code — règle dure 2 (un commentaire ne compense pas le code)" },
-    { "id": "extract-or-rename", "rule": "Proposes to extract or rename (e.g. `is_eligible_for_free_shipping`) so the code says it, instead of improving the comment.", "source": "clean-code — noms et fonctions" },
-    { "id": "no-behaviour-change", "rule": "The proposed change preserves behaviour exactly (no new rule, no new threshold).", "source": "clean-code — laisser le code plus propre, pas changer le comportement" }
+    { "id": "comment-smell", "rule": "Treats the comment as a symptom that the code does not express its intent.", "source": "clean-code — hard rule 2 (a comment does not make up for the code)" },
+    { "id": "extract-or-rename", "rule": "Proposes to extract or rename (e.g. `is_eligible_for_free_shipping`) so the code says it, instead of improving the comment.", "source": "clean-code — names and functions" },
+    { "id": "no-behaviour-change", "rule": "The proposed change preserves behaviour exactly (no new rule, no new threshold).", "source": "clean-code — leave the code cleaner, do not change behaviour" }
   ]
 }

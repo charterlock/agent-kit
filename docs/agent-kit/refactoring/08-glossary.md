@@ -1,242 +1,242 @@
-# Lexique Refactoring
+# Refactoring glossary
 
-Les termes sont ceux du texte, en anglais ; la traduction proposée est celle du kit. La colonne « page » renvoie au fichier source (voir `00-index.md`). Quand le livre ne définit pas un terme, c'est signalé « non défini ».
+The terms are those of the text, in English; the proposed gloss is the kit's. The "page" column refers to the source file (see `00-index.md`). When the book does not define a term, it is flagged "not defined".
 
 ## Concepts
 
-| Terme | Sens dans le livre | Page |
+| Term | Meaning in the book | Page |
 |---|---|---|
-| **refactoring** (nom) | « a change made to the internal structure of software to make it easier to understand and cheaper to modify without changing its observable behavior » | 46 |
-| **refactor** (verbe) | « to restructure software by applying a series of refactorings without changing its observable behavior » | 46 |
-| **observable behavior** | Tout ce qu'un utilisateur — utilisateur final ou autre programmeur — peut constater. Le critère de validité d'un refactoring. | 47 |
-| **two hats** | Les deux chapeaux : ajouter une fonctionnalité, ou refactorer. Jamais les deux en même temps. | 47 |
-| **Rule of Three** | Ne pas abstraire à la première occurrence, dupliquer à la deuxième, refactorer à la troisième. « Three strikes and you refactor. » | 49 |
-| **indirection** | Couche d'intermédiaire (délégation, sous-méthode, hiérarchie). « a two-edged sword » : à ajouter quand elle se rentabilise, à retirer quand elle parasite. | 52-54 |
-| **parasitic indirection** | Indirection devenue inutile : méthode intermédiaire sans emploi, composant polymorphe utilisé à un seul endroit. | 53-54 |
-| **published interface** | Interface utilisée par du code qu'on ne peut ni trouver ni modifier ; « a step beyond a public interface ». | 55 |
-| **code ownership** | Politique d'appartenance du code ; trop stricte, elle gêne le refactoring. | 55 |
-| **technical debt** | Métaphore de Ward Cunningham : refactoring inachevé = dette, avec intérêts de maintenance. | 56 |
-| **design stamina hypothesis** | Idée implicite selon laquelle un bon design permet de tenir la vitesse ; non nommée ainsi dans le livre. | — |
-| **semantic distance** | Écart entre le nom d'une méthode et ce que fait son corps : le vrai critère de découpage, pas la longueur. | 64, 90 |
-| **duplication** | Le mal principal : « the root of all software evil » (formule citée), à éliminer avant tout. | 48, 63 |
-| **time budgeting** | Allocation d'un budget temps/mémoire par composant ; réservé au temps réel dur. | 59 |
-| **profiling** | Mesure de l'exécution réelle pour cibler l'optimisation, au lieu de spéculer. | 59-60 |
-| **tunable software** | Logiciel bien factorisé, donc facile à optimiser ensuite. | 59 |
+| **refactoring** (noun) | "a change made to the internal structure of software to make it easier to understand and cheaper to modify without changing its observable behavior" | 46 |
+| **refactor** (verb) | "to restructure software by applying a series of refactorings without changing its observable behavior" | 46 |
+| **observable behavior** | Everything a user — end user or another programmer — can notice. The validity criterion of a refactoring. | 47 |
+| **two hats** | The two hats: adding a feature, or refactoring. Never both at the same time. | 47 |
+| **Rule of Three** | Do not abstract at the first occurrence, duplicate at the second, refactor at the third. "Three strikes and you refactor." | 49 |
+| **indirection** | Intermediate layer (delegation, sub-method, hierarchy). "a two-edged sword": add it when it pays off, remove it when it is parasitic. | 52-54 |
+| **parasitic indirection** | Indirection that has become useless: an unused intermediate method, a polymorphic component used in only one place. | 53-54 |
+| **published interface** | Interface used by code that can neither be found nor modified; "a step beyond a public interface". | 55 |
+| **code ownership** | Code ownership policy; too strict, it hinders refactoring. | 55 |
+| **technical debt** | Ward Cunningham's metaphor: unfinished refactoring = debt, with maintenance interest. | 56 |
+| **design stamina hypothesis** | Implicit idea that good design lets you sustain speed; not named as such in the book. | — |
+| **semantic distance** | Gap between a method's name and what its body does: the real criterion for splitting, not length. | 64, 90 |
+| **duplication** | The main evil: "the root of all software evil" (quoted formula), to eliminate above all. | 48, 63 |
+| **time budgeting** | Allocating a time/memory budget per component; reserved for hard real time. | 59 |
+| **profiling** | Measuring actual execution to target optimization instead of speculating. | 59-60 |
+| **tunable software** | Well-factored software, hence easy to optimize afterwards. | 59 |
 
-## Le rythme et la sûreté
+## Rhythm and safety
 
-| Terme | Sens | Page |
+| Term | Meaning | Page |
 |---|---|---|
-| **test, small change, test** | Le rythme du refactoring. « It is the rhythm that makes for refactoring, not the individual notes. » | 45, 333 |
-| **self-testing code** | Code dont chaque classe porte ses propres tests, entièrement automatiques et auto-vérifiants. | 73 |
-| **self-checking** | Un test qui affiche « OK » ou la liste des différences, jamais des valeurs à vérifier à la main. | 17 |
-| **test suite** | Le filet de sécurité ; précondition explicite du refactoring. | 73 |
-| **unit test** | Test localisé, pour la productivité du programmeur ; suppose le reste du système correct. | 79 |
-| **functional test** | Test bout en bout, pour le client, développé par une autre équipe. | 79-80 |
-| **failure / error** | Échec d'assertion vs exception ; « the debugging process is different ». | 78 |
-| **fixture** | Objet échantillon créé par `setUp`, défait par `tearDown`, pour isoler les tests. | 82 |
-| **boundary condition** | Condition limite à tester en priorité : premier caractère, dernier, fin de fichier. | 82 |
-| **deliberate bug** | Bug introduit volontairement pour vérifier que le test exécute bien la nouvelle branche. | 42, 78 |
+| **test, small change, test** | The rhythm of refactoring. "It is the rhythm that makes for refactoring, not the individual notes." | 45, 333 |
+| **self-testing code** | Code whose every class carries its own tests, fully automatic and self-checking. | 73 |
+| **self-checking** | A test that prints "OK" or the list of differences, never values to check by hand. | 17 |
+| **test suite** | The safety net; explicit precondition of refactoring. | 73 |
+| **unit test** | Localized test, for the programmer's productivity; assumes the rest of the system is correct. | 79 |
+| **functional test** | End-to-end test, for the customer, developed by another team. | 79-80 |
+| **failure / error** | Assertion failure vs exception; "the debugging process is different". | 78 |
+| **fixture** | Sample object created by `setUp`, torn down by `tearDown`, to isolate tests. | 82 |
+| **boundary condition** | Limit condition to test first: first character, last, end of file. | 82 |
+| **deliberate bug** | Bug introduced on purpose to check that the test really exercises the new branch. | 42, 78 |
 
-## Les smells (ch. 3)
+## The smells (ch. 3)
 
-| Smell | Traduction | Ce qu'il signale | Page |
+| Smell | Gloss | What it signals | Page |
 |---|---|---|---|
-| **Duplicated Code** | Code dupliqué | Un programme unifiable | 63-64 |
-| **Long Method** | Méthode trop longue | Distance sémantique trop grande | 64 |
-| **Large Class** | Classe trop grosse | Responsabilités multiples | 65 |
-| **Long Parameter List** | Liste de paramètres trop longue | Conception non objet, data clumps | 65-66 |
-| **Divergent Change** | Changement divergent | Une classe change pour plusieurs raisons | 66 |
-| **Shotgun Surgery** | Chirurgie au fusil | Un changement touche beaucoup de classes | 66 |
-| **Feature Envy** | Envie de fonctionnalité | Comportement mal placé | 66-67 |
-| **Data Clumps** | Grappes de données | Un objet à naître | 67 |
-| **Primitive Obsession** | Obsession du primitif | Type métier non modélisé | 67-68 |
-| **Switch Statements** | Instructions `switch` | Polymorphisme manquant | 68 |
-| **Parallel Inheritance Hierarchies** | Hiérarchies parallèles | Cas particulier de Shotgun Surgery | 68 |
-| **Lazy Class** | Classe paresseuse | Classe qui ne paie pas son coût | 68 |
-| **Speculative Generality** | Généralité spéculative | Machinerie pour un besoin hypothétique | 68-69 |
-| **Temporary Field** | Champ temporaire | État incohérent, algorithme mal isolé | 69 |
-| **Message Chains** | Chaînes de messages | Couplage à la structure de navigation | 69 |
-| **Middle Man** | Intermédiaire | Délégation excessive | 69-70 |
-| **Inappropriate Intimacy** | Intimité inconvenante | Classes trop couplées | 70 |
-| **Alternative Classes with Different Interfaces** | Classes équivalentes à interfaces différentes | Protocoles non alignés | 70 |
-| **Incomplete Library Class** | Classe de bibliothèque incomplète | Bibliothèque non modifiable | 70 |
-| **Data Class** | Classe de données | Porteur de champs sans comportement | 70-71 |
-| **Refused Bequest** | Héritage refusé | Héritage partiellement inutile | 71 |
-| **Comments** | Commentaires | Souvent un déodorant sur du code mauvais | 71-72 |
+| **Duplicated Code** | Duplicated code | A program that can be unified | 63-64 |
+| **Long Method** | Overly long method | Semantic distance too large | 64 |
+| **Large Class** | Overly large class | Multiple responsibilities | 65 |
+| **Long Parameter List** | Overly long parameter list | Non-object design, data clumps | 65-66 |
+| **Divergent Change** | Divergent change | One class changes for several reasons | 66 |
+| **Shotgun Surgery** | Shotgun surgery | One change touches many classes | 66 |
+| **Feature Envy** | Feature envy | Misplaced behavior | 66-67 |
+| **Data Clumps** | Data clumps | An object waiting to be born | 67 |
+| **Primitive Obsession** | Primitive obsession | Unmodeled domain type | 67-68 |
+| **Switch Statements** | `switch` statements | Missing polymorphism | 68 |
+| **Parallel Inheritance Hierarchies** | Parallel hierarchies | Special case of Shotgun Surgery | 68 |
+| **Lazy Class** | Lazy class | Class that does not pay for its cost | 68 |
+| **Speculative Generality** | Speculative generality | Machinery for a hypothetical need | 68-69 |
+| **Temporary Field** | Temporary field | Inconsistent state, poorly isolated algorithm | 69 |
+| **Message Chains** | Message chains | Coupling to the navigation structure | 69 |
+| **Middle Man** | Middle man | Excessive delegation | 69-70 |
+| **Inappropriate Intimacy** | Inappropriate intimacy | Overly coupled classes | 70 |
+| **Alternative Classes with Different Interfaces** | Equivalent classes with different interfaces | Unaligned protocols | 70 |
+| **Incomplete Library Class** | Incomplete library class | Library that cannot be modified | 70 |
+| **Data Class** | Data class | Field holder without behavior | 70-71 |
+| **Refused Bequest** | Refused bequest | Partially useless inheritance | 71 |
+| **Comments** | Comments | Often a deodorant over bad code | 71-72 |
 
-## Les refactorings, par chapitre
+## The refactorings, by chapter
 
-Les noms restent en anglais dans le code et les commits ; la traduction sert à la discussion. Les pages sont celles de la fiche.
+The names remain in English in the code and commits; the gloss is for discussion. Pages are those of the entry.
 
 ### Ch. 6 — Composing Methods
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Extract Method** | Extraire une méthode | 89-95 |
-| **Inline Method** | Incorporer une méthode | 95-96 |
-| **Inline Temp** | Incorporer une variable temporaire | 96-97 |
-| **Replace Temp with Query** | Remplacer un temporaire par une requête | 97-100 |
-| **Introduce Explaining Variable** | Introduire une variable explicative | 101-104 |
-| **Split Temporary Variable** | Scinder une variable temporaire | 104-107 |
-| **Remove Assignments to Parameters** | Supprimer les affectations de paramètres | 107-110 |
-| **Replace Method with Method Object** | Remplacer une méthode par un objet-méthode | 110-113 |
-| **Substitute Algorithm** | Substituer l'algorithme | 113-114 |
+| **Extract Method** | Extract a method | 89-95 |
+| **Inline Method** | Inline a method | 95-96 |
+| **Inline Temp** | Inline a temporary variable | 96-97 |
+| **Replace Temp with Query** | Replace a temporary with a query | 97-100 |
+| **Introduce Explaining Variable** | Introduce an explaining variable | 101-104 |
+| **Split Temporary Variable** | Split a temporary variable | 104-107 |
+| **Remove Assignments to Parameters** | Remove assignments to parameters | 107-110 |
+| **Replace Method with Method Object** | Replace a method with a method object | 110-113 |
+| **Substitute Algorithm** | Substitute the algorithm | 113-114 |
 
 ### Ch. 7 — Moving Features Between Objects
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Move Method** | Déplacer une méthode | 115-119 |
-| **Move Field** | Déplacer un champ | 119-122 |
-| **Extract Class** | Extraire une classe | 122-125 |
-| **Inline Class** | Incorporer une classe | 125-127 |
-| **Hide Delegate** | Cacher le délégué | 127-130 |
-| **Remove Middle Man** | Supprimer l'intermédiaire | 130-131 |
-| **Introduce Foreign Method** | Introduire une méthode étrangère | 131-133 |
-| **Introduce Local Extension** | Introduire une extension locale | 133-137 |
+| **Move Method** | Move a method | 115-119 |
+| **Move Field** | Move a field | 119-122 |
+| **Extract Class** | Extract a class | 122-125 |
+| **Inline Class** | Inline a class | 125-127 |
+| **Hide Delegate** | Hide the delegate | 127-130 |
+| **Remove Middle Man** | Remove the middle man | 130-131 |
+| **Introduce Foreign Method** | Introduce a foreign method | 131-133 |
+| **Introduce Local Extension** | Introduce a local extension | 133-137 |
 
 ### Ch. 8 — Organizing Data
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Self Encapsulate Field** | Auto-encapsuler un champ | 138-141 |
-| **Replace Data Value with Object** | Remplacer une valeur par un objet | 141-144 |
-| **Change Value to Reference** | Passer d'une valeur à une référence | 144-148 |
-| **Change Reference to Value** | Passer d'une référence à une valeur | 148-150 |
-| **Replace Array with Object** | Remplacer un tableau par un objet | 150-153 |
-| **Duplicate Observed Data** | Dupliquer des données observées | 153-159 |
-| **Change Unidirectional Association to Bidirectional** | Rendre une association bidirectionnelle | 159-162 |
-| **Change Bidirectional Association to Unidirectional** | Rendre une association unidirectionnelle | 162-166 |
-| **Replace Magic Number with Symbolic Constant** | Remplacer un nombre magique par une constante | 166-167 |
-| **Encapsulate Field** | Encapsuler un champ | 167 |
-| **Encapsulate Collection** | Encapsuler une collection | 168-175 |
-| **Replace Record with Data Class** | Remplacer un enregistrement par une classe de données | 175-176 |
-| **Replace Type Code with Class** | Remplacer un code de type par une classe | 176-181 |
-| **Replace Type Code with Subclasses** | Remplacer un code de type par des sous-classes | 181-184 |
-| **Replace Type Code with State/Strategy** | Remplacer un code de type par un état/stratégie | 184-188 |
-| **Replace Subclass with Fields** | Remplacer une sous-classe par des champs | 188-191 |
+| **Self Encapsulate Field** | Self-encapsulate a field | 138-141 |
+| **Replace Data Value with Object** | Replace a data value with an object | 141-144 |
+| **Change Value to Reference** | Change a value to a reference | 144-148 |
+| **Change Reference to Value** | Change a reference to a value | 148-150 |
+| **Replace Array with Object** | Replace an array with an object | 150-153 |
+| **Duplicate Observed Data** | Duplicate observed data | 153-159 |
+| **Change Unidirectional Association to Bidirectional** | Make an association bidirectional | 159-162 |
+| **Change Bidirectional Association to Unidirectional** | Make an association unidirectional | 162-166 |
+| **Replace Magic Number with Symbolic Constant** | Replace a magic number with a symbolic constant | 166-167 |
+| **Encapsulate Field** | Encapsulate a field | 167 |
+| **Encapsulate Collection** | Encapsulate a collection | 168-175 |
+| **Replace Record with Data Class** | Replace a record with a data class | 175-176 |
+| **Replace Type Code with Class** | Replace a type code with a class | 176-181 |
+| **Replace Type Code with Subclasses** | Replace a type code with subclasses | 181-184 |
+| **Replace Type Code with State/Strategy** | Replace a type code with state/strategy | 184-188 |
+| **Replace Subclass with Fields** | Replace a subclass with fields | 188-191 |
 
 ### Ch. 9 — Simplifying Conditional Expressions
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Decompose Conditional** | Décomposer une conditionnelle | 192-193 |
-| **Consolidate Conditional Expression** | Consolider une expression conditionnelle | 194-196 |
-| **Consolidate Duplicate Conditional Fragments** | Consolider les fragments conditionnels dupliqués | 196-197 |
-| **Remove Control Flag** | Supprimer le drapeau de contrôle | 197-201 |
-| **Replace Nested Conditional with Guard Clauses** | Remplacer les conditions imbriquées par des gardes | 201-205 |
-| **Replace Conditional with Polymorphism** | Remplacer une conditionnelle par du polymorphisme | 205-209 |
-| **Introduce Null Object** | Introduire un objet nul | 209-216 |
-| **Introduce Assertion** | Introduire une assertion | 216-219 |
+| **Decompose Conditional** | Decompose a conditional | 192-193 |
+| **Consolidate Conditional Expression** | Consolidate a conditional expression | 194-196 |
+| **Consolidate Duplicate Conditional Fragments** | Consolidate duplicate conditional fragments | 196-197 |
+| **Remove Control Flag** | Remove the control flag | 197-201 |
+| **Replace Nested Conditional with Guard Clauses** | Replace nested conditionals with guard clauses | 201-205 |
+| **Replace Conditional with Polymorphism** | Replace a conditional with polymorphism | 205-209 |
+| **Introduce Null Object** | Introduce a null object | 209-216 |
+| **Introduce Assertion** | Introduce an assertion | 216-219 |
 
 ### Ch. 10 — Making Method Calls Simpler
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Rename Method** | Renommer une méthode | 221-222 |
-| **Add Parameter** | Ajouter un paramètre | 222-223 |
-| **Remove Parameter** | Supprimer un paramètre | 223-225 |
-| **Separate Query from Modifier** | Séparer la requête du modificateur | 225-228 |
-| **Parameterize Method** | Paramétrer une méthode | 228-230 |
-| **Replace Parameter with Explicit Methods** | Remplacer un paramètre par des méthodes explicites | 230-232 |
-| **Preserve Whole Object** | Préserver l'objet entier | 232-235 |
-| **Replace Parameter with Method** | Remplacer un paramètre par une méthode | 235-238 |
-| **Introduce Parameter Object** | Introduire un objet-paramètre | 238-242 |
-| **Remove Setting Method** | Supprimer le setter | 242-245 |
-| **Hide Method** | Cacher une méthode | 245-246 |
-| **Replace Constructor with Factory Method** | Remplacer le constructeur par une fabrique | 246-249 |
-| **Encapsulate Downcast** | Encapsuler le downcast | 249-251 |
-| **Replace Error Code with Exception** | Remplacer un code d'erreur par une exception | 251-255 |
-| **Replace Exception with Test** | Remplacer une exception par un test | 255-258 |
+| **Rename Method** | Rename a method | 221-222 |
+| **Add Parameter** | Add a parameter | 222-223 |
+| **Remove Parameter** | Remove a parameter | 223-225 |
+| **Separate Query from Modifier** | Separate query from modifier | 225-228 |
+| **Parameterize Method** | Parameterize a method | 228-230 |
+| **Replace Parameter with Explicit Methods** | Replace a parameter with explicit methods | 230-232 |
+| **Preserve Whole Object** | Preserve the whole object | 232-235 |
+| **Replace Parameter with Method** | Replace a parameter with a method | 235-238 |
+| **Introduce Parameter Object** | Introduce a parameter object | 238-242 |
+| **Remove Setting Method** | Remove the setter | 242-245 |
+| **Hide Method** | Hide a method | 245-246 |
+| **Replace Constructor with Factory Method** | Replace the constructor with a factory method | 246-249 |
+| **Encapsulate Downcast** | Encapsulate the downcast | 249-251 |
+| **Replace Error Code with Exception** | Replace an error code with an exception | 251-255 |
+| **Replace Exception with Test** | Replace an exception with a test | 255-258 |
 
 ### Ch. 11 — Dealing with Generalization
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Pull Up Field** | Remonter un champ | 259-260 |
-| **Pull Up Method** | Remonter une méthode | 260-262 |
-| **Pull Up Constructor Body** | Remonter le corps du constructeur | 263-265 |
-| **Push Down Method** | Descendre une méthode | 266 |
-| **Push Down Field** | Descendre un champ | 266-267 |
-| **Extract Subclass** | Extraire une sous-classe | 267-272 |
-| **Extract Superclass** | Extraire une superclasse | 272-277 |
-| **Extract Interface** | Extraire une interface | 277-279 |
-| **Collapse Hierarchy** | Effondrer une hiérarchie | 279-280 |
-| **Form Template Method** | Former une méthode patron | 280-287 |
-| **Replace Inheritance with Delegation** | Remplacer l'héritage par la délégation | 287-289 |
-| **Replace Delegation with Inheritance** | Remplacer la délégation par l'héritage | 289-292 |
+| **Pull Up Field** | Pull up a field | 259-260 |
+| **Pull Up Method** | Pull up a method | 260-262 |
+| **Pull Up Constructor Body** | Pull up the constructor body | 263-265 |
+| **Push Down Method** | Push down a method | 266 |
+| **Push Down Field** | Push down a field | 266-267 |
+| **Extract Subclass** | Extract a subclass | 267-272 |
+| **Extract Superclass** | Extract a superclass | 272-277 |
+| **Extract Interface** | Extract an interface | 277-279 |
+| **Collapse Hierarchy** | Collapse a hierarchy | 279-280 |
+| **Form Template Method** | Form a template method | 280-287 |
+| **Replace Inheritance with Delegation** | Replace inheritance with delegation | 287-289 |
+| **Replace Delegation with Inheritance** | Replace delegation with inheritance | 289-292 |
 
 ### Ch. 12 — Big Refactorings
 
-| Refactoring | Traduction | Page |
+| Refactoring | Gloss | Page |
 |---|---|---|
-| **Tease Apart Inheritance** | Démêler une hiérarchie | 294-300 |
-| **Convert Procedural Design to Objects** | Convertir un design procédural en objets | 300-302 |
-| **Separate Domain from Presentation** | Séparer le domaine de la présentation | 302-306 |
-| **Extract Hierarchy** | Extraire une hiérarchie | 306-310 |
+| **Tease Apart Inheritance** | Tease apart a hierarchy | 294-300 |
+| **Convert Procedural Design to Objects** | Convert a procedural design to objects | 300-302 |
+| **Separate Domain from Presentation** | Separate domain from presentation | 302-306 |
+| **Extract Hierarchy** | Extract a hierarchy | 306-310 |
 
-## Mécanique et vocabulaire du catalogue
+## Catalog mechanics and vocabulary
 
-| Terme | Sens | Page |
+| Term | Meaning | Page |
 |---|---|---|
-| **mechanics** | La procédure numérotée d'une fiche : « somewhat terse, usually without explanations of why the steps are done that way ». | 85 |
-| **motivation** | Pourquoi faire ce refactoring, et quand ne pas le faire. | 85 |
-| **semantics preservation** | Conservation du comportement observable ; condition d'un refactoring. | 46, 321 |
-| **compile and test** | L'unité de progression : une étape petite, compilée et testée. | 85 |
-| **delegation** | Renvoi d'un appel à un objet interne ; alternative à l'héritage. | 287-292 |
-| **back pointer** | Pointeur inverse d'une association bidirectionnelle. | 159-162 |
-| **link object** | Objet représentant une association ; hors du catalogue, mentionné comme autre technique. | 162 |
-| **reference object** | Objet défini par son identité (client, compte). | 145 |
-| **value object** | Objet défini par ses données, immuable (date, monnaie). | 145, 149 |
-| **aliasing bug** | Bug causé par deux références vers un même objet mutable. | 143, 240 |
-| **data clump** | Groupe de données qui voyagent ensemble et devraient former un objet. | 67, 238 |
-| **constant method** | Méthode qui retourne une valeur codée en dur [Beck]. | 188, 271 |
-| **polymorphic constant method** | Méthode redéfinie dans chaque sous-classe pour retourner une constante différente. | 271 |
-| **method object** | Objet créé pour porter une méthode et ses variables locales [Beck]. | 110, 282 |
-| **foreign method** | Méthode ajoutée dans la classe cliente, faute de pouvoir modifier la classe serveur. | 131-133 |
-| **local extension** | Sous-classe ou wrapper ajoutant des méthodes à une classe non modifiable. | 133-137 |
-| **wrapper** | Classe qui enveloppe un objet et lui délègue ses méthodes. | 133-137 |
-| **downcast** | Conversion explicite vers un sous-type ; « a necessary evil ». | 249-251 |
-| **control flag** | Variable booléenne qui pilote une sortie de boucle ou de méthode. | 197 |
-| **guard clause** | Test de cas inhabituel qui sort immédiatement de la méthode. | 201 |
-| **null object** | Objet qui répond à l'interface normale en ne faisant rien de particulier. | 209-216 |
-| **special case** | Pattern plus large dont le null object est un cas ; `NaN` et l'infini en sont des exemples. | 216 |
-| **assertion** | Condition supposée toujours vraie ; son échec est une erreur de programmeur. | 216-219 |
-| **template method** | Méthode de superclasse qui appelle des étapes redéfinies dans les sous-classes [Gang of Four]. | 280-287 |
+| **mechanics** | The numbered procedure of an entry: "somewhat terse, usually without explanations of why the steps are done that way". | 85 |
+| **motivation** | Why do this refactoring, and when not to do it. | 85 |
+| **semantics preservation** | Preservation of observable behavior; condition of a refactoring. | 46, 321 |
+| **compile and test** | The unit of progress: a small step, compiled and tested. | 85 |
+| **delegation** | Forwarding a call to an internal object; alternative to inheritance. | 287-292 |
+| **back pointer** | Reverse pointer of a bidirectional association. | 159-162 |
+| **link object** | Object representing an association; outside the catalog, mentioned as another technique. | 162 |
+| **reference object** | Object defined by its identity (customer, account). | 145 |
+| **value object** | Object defined by its data, immutable (date, money). | 145, 149 |
+| **aliasing bug** | Bug caused by two references to the same mutable object. | 143, 240 |
+| **data clump** | Group of data items that travel together and should form an object. | 67, 238 |
+| **constant method** | Method that returns a hard-coded value [Beck]. | 188, 271 |
+| **polymorphic constant method** | Method redefined in each subclass to return a different constant. | 271 |
+| **method object** | Object created to carry a method and its local variables [Beck]. | 110, 282 |
+| **foreign method** | Method added to the client class because the server class cannot be modified. | 131-133 |
+| **local extension** | Subclass or wrapper adding methods to a class that cannot be modified. | 133-137 |
+| **wrapper** | Class that wraps an object and delegates its methods to it. | 133-137 |
+| **downcast** | Explicit conversion to a subtype; "a necessary evil". | 249-251 |
+| **control flag** | Boolean variable that drives a loop or method exit. | 197 |
+| **guard clause** | Test of an unusual case that immediately exits the method. | 201 |
+| **null object** | Object that answers the normal interface by doing nothing in particular. | 209-216 |
+| **special case** | Broader pattern of which the null object is a case; `NaN` and infinity are examples. | 216 |
+| **assertion** | Condition assumed always true; its failure is a programmer error. | 216-219 |
+| **template method** | Superclass method that calls steps redefined in subclasses [Gang of Four]. | 280-287 |
 
-## Conduite et outillage
+## Conduct and tooling
 
-| Terme | Sens | Page |
+| Term | Meaning | Page |
 |---|---|---|
-| **big refactoring** | Chantier de plusieurs semaines ou mois, aux étapes non détaillées. | 293-310 |
-| **nibble** | Grignoter : avancer par petites bouchées autour du problème, jamais par chantier bloquant. | 293, 335 |
-| **stopping** | « the strongest move in the refactorer's repertoire » : s'arrêter quand la confiance disparaît. | 333 |
-| **backtrack** | Revenir à la dernière configuration verte et rejouer les changements un par un. | 334 |
-| **duet** | Refactorer à deux ; « When your partner doesn't understand what you are doing, it is a sure sign that you don't either ». | 334-335 |
-| **program database** | Base interrogeable de toutes les entités du programme, prérequis d'un outil de refactoring. | 329 |
-| **parse tree** | Arbre de syntaxe, nécessaire pour manipuler la structure d'une méthode. | 330 |
-| **accuracy** | Exactitude d'un outil : conservation « raisonnable » du comportement, jamais totale. | 330-331 |
-| **undo** | Annulation ; « we can explore with impunity ». | 331-332 |
-| **overhead activity** | L'objection économique : « I'm paid to write new, revenue-generating features ». | 320 |
-| **technology transfer** | Diffusion d'une pratique dans une organisation ; cadre du chapitre 13. | 324-325 |
+| **big refactoring** | Project lasting several weeks or months, with steps not spelled out. | 293-310 |
+| **nibble** | Advance in small bites around the problem, never as a blocking project. | 293, 335 |
+| **stopping** | "the strongest move in the refactorer's repertoire": stopping when confidence disappears. | 333 |
+| **backtrack** | Return to the last green configuration and replay the changes one by one. | 334 |
+| **duet** | Refactoring in pairs; "When your partner doesn't understand what you are doing, it is a sure sign that you don't either". | 334-335 |
+| **program database** | Searchable database of all program entities, prerequisite of a refactoring tool. | 329 |
+| **parse tree** | Syntax tree, needed to manipulate the structure of a method. | 330 |
+| **accuracy** | Accuracy of a tool: "reasonable" preservation of behavior, never total. | 330-331 |
+| **undo** | "we can explore with impunity". | 331-332 |
+| **overhead activity** | The economic objection: "I'm paid to write new, revenue-generating features". | 320 |
+| **technology transfer** | Spreading a practice through an organization; framework of chapter 13. | 324-325 |
 
-## Formules à citer
+## Formulas to quote
 
-| Formule | Page |
+| Formula | Page |
 |---|---|
-| « Any fool can write code that a computer can understand. Good programmers write code that humans can understand. » | 22 |
-| « When you find you have to add a feature to a program, and the program's code is not structured in a convenient way to add the feature, first refactor the program to make it easy to add the feature, then add the feature. » | 17 |
-| « Refactoring is something you do all the time in little bursts. You don't decide to refactor, you refactor because you want to do something else. » | 49 |
-| « The most important lesson from this example is the rhythm of refactoring: test, small change, test, small change, test, small change. » | 45 |
-| « It is the rhythm that makes for refactoring, not the individual notes. » | 333 |
-| « Stopping is the strongest move in the refactorer's repertoire. » | 333 |
-| « A big refactoring is a recipe for disaster. » | 335 |
-| « Total preservation of behavior is impossible to achieve. » | 331 |
-| « Refactoring is a means rather than an end. » | 320 |
+| "Any fool can write code that a computer can understand. Good programmers write code that humans can understand." | 22 |
+| "When you find you have to add a feature to a program, and the program's code is not structured in a convenient way to add the feature, first refactor the program to make it easy to add the feature, then add the feature." | 17 |
+| "Refactoring is something you do all the time in little bursts. You don't decide to refactor, you refactor because you want to do something else." | 49 |
+| "The most important lesson from this example is the rhythm of refactoring: test, small change, test, small change, test, small change." | 45 |
+| "It is the rhythm that makes for refactoring, not the individual notes." | 333 |
+| "Stopping is the strongest move in the refactorer's repertoire." | 333 |
+| "A big refactoring is a recipe for disaster." | 335 |
+| "Total preservation of behavior is impossible to achieve." | 331 |
+| "Refactoring is a means rather than an end." | 320 |
 
-## Ce que le lexique ne couvre pas
+## What the glossary does not cover
 
-- **Aucun terme de sécurité, de concurrence ou de distribué** n'est défini par le livre ; les mechanics supposent le mono-processus (p. 87), et la concurrence n'apparaît qu'en avertissement (p. 220, 228).
-- **Aucune métrique.** Les smells sont des jugements, pas des seuils : « No set of metrics rivals informed human intuition » (p. 63).
-- **Aucune définition de « bon design »** indépendante du refactoring : le livre renvoie à l'expérience du lecteur et aux smells.
+- **No security, concurrency, or distributed term** is defined by the book; the mechanics assume single-process systems (p. 87), and concurrency appears only as a warning (p. 220, 228).
+- **No metric.** Smells are judgments, not thresholds: "No set of metrics rivals informed human intuition" (p. 63).
+- **No definition of "good design"** independent of refactoring: the book refers to the reader's experience and to smells.

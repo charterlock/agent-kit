@@ -1,38 +1,38 @@
-# Chapitres 11 et 12 — Factories et Repositories (p. 389-448)
+# Chapters 11 and 12 — Factories and Repositories (p. 389-448)
 
-Vernon ne réécrit pas Evans : il montre où les deux patterns se cassent en pratique. Sur la factory, il ajoute un site que le livre bleu laissait ouvert — la **factory method sur la racine d'agrégat** — et une justification que Evans n'avait pas développée : la **multi-tenance**. Créer un `CalendarEntry` sous le mauvais `TenantId` est une faute de sécurité, pas une maladresse de construction (p. 390). La factory devient donc un point de contrôle d'identité. Quand il n'y a pas d'hôte naturel, c'est un **service** qui devient factory, pour traduire les objets d'un autre contexte (p. 397-399).
+Vernon does not rewrite Evans: he shows where the two patterns break in practice. On the factory, he adds a site the blue book left open — the **factory method on the aggregate root** — and a justification Evans had not developed: **multi-tenancy**. Creating a `CalendarEntry` under the wrong `TenantId` is a security fault, not a construction mishap (p. 390). The factory therefore becomes an identity checkpoint. When there is no natural host, it is a **service** that becomes a factory, to translate objects from another context (p. 397-399).
 
-Sur le repository, il ajoute une distinction que le livre bleu ne fait pas : **orienté collection** (on ajoute une fois, le suivi des changements est implicite) vs **orienté persistance** (on `save()` à chaque création et à chaque modification) (p. 402, 418). Il en tire des conséquences concrètes : le repository n'est pas une abstraction de la base, c'est un **mensonge utile** — une collection en mémoire — dont le prix se paie en performance, en sérialisation et en transactions. Et deux avertissements que le pattern seul ne donne pas : les transactions multi-agrégats qui passent en test peuvent échouer en production (p. 437), et les hiérarchies de types produisent des clients qui connaissent les sous-classes (p. 438-439).
+On the repository, he adds a distinction the blue book does not make: **collection-oriented** (you add once, change tracking is implicit) vs **persistence-oriented** (you call `save()` on each creation and each modification) (p. 402, 418). He draws concrete consequences: the repository is not a database abstraction, it is a **useful lie** — an in-memory collection — whose price is paid in performance, serialization, and transactions. And two warnings the pattern alone does not give: multi-aggregate transactions that pass tests can fail in production (p. 437), and type hierarchies produce clients that know the subclasses (p. 438-439).
 
 ---
 
-## 1. Factory : ce que Vernon cherche à corriger (p. 389-391)
+## 1. Factory: what Vernon seeks to correct (p. 389-391)
 
-Le chapitre part de la motivation d'Evans — déplacer la création complexe, cacher les classes concrètes, créer l'agrégat entier en respectant ses invariants (p. 389) — puis introduit une nuance de statut :
+The chapter starts from Evans's motivation — move complex creation, hide concrete classes, create the whole aggregate while respecting its invariants (p. 389) — then introduces a nuance of status:
 
-> Un objet qui n'a que ce rôle « will not even be considered a first-class citizen of the model. It is only a Factory » (p. 390)
+> An object with only that role "will not even be considered a first-class citizen of the model. It is only a Factory" (p. 390)
 
-Trois situations, trois rôles :
+Three situations, three roles:
 
-| Situation | Ce qu'est la factory | Statut dans le modèle |
+| Situation | What the factory is | Status in the model |
 |---|---|---|
-| Objet dédié à instancier un type d'agrégat | Factory autonome | Pas un citoyen de première classe (p. 390) |
-| Racine qui produit un autre agrégat, ou ses parties internes | Factory method parmi les comportements de la racine | Le comportement principal reste celui de l'agrégat (p. 390) |
-| Service qui traduit des objets d'un autre contexte | Factory sur service | Interface côté domaine, implémentation en infrastructure (p. 398) |
+| Object dedicated to instantiating an aggregate type | Standalone Factory | Not a first-class citizen (p. 390) |
+| Root producing another aggregate, or its internal parts | Factory method among the root's behaviors | The main behavior remains that of the aggregate (p. 390) |
+| Service translating objects from another context | Factory on service | Interface on the domain side, implementation in infrastructure (p. 398) |
 
-Vernon précise que ses agrégats ont « mostly non-complex construction » (p. 390). La factory n'est donc pas là pour simplifier un assemblage technique, mais pour **protéger un état correct** : la multi-tenance, l'association à la bonne racine, l'invariant « un forum fermé n'accueille pas de discussion ».
+Vernon specifies that his aggregates have "mostly non-complex construction" (p. 390). The factory is therefore not there to simplify a technical assembly, but to **protect a correct state**: multi-tenancy, association with the right root, the invariant "a closed forum receives no discussion".
 
-Sur l'Abstract Factory, il est délibérément sec : aucun exemple de hiérarchie de classes dans son domaine, et un renvoi au chapitre 12 — « be prepared for the potential for pain that could result » (p. 391). La factory de hiérarchie n'est pas interdite ; elle est signalée comme un engagement coûteux.
+On Abstract Factory, he is deliberately terse: no example of a class hierarchy in his domain, and a reference to chapter 12 — "be prepared for the potential for pain that could result" (p. 391). Hierarchy factories are not forbidden; they are flagged as a costly commitment.
 
 ---
 
-## 2. `Calendar.scheduleCalendarEntry()` — la factory qui garantit le tenant (p. 391-395)
+## 2. `Calendar.scheduleCalendarEntry()` — the factory guaranteeing the tenant (p. 391-395)
 
-Tableau 11.1 (p. 391) recense les sites : `Tenant.offerRegistrationInvitation()`, `provisionGroup()`, `provisionRole()`, `registerUser()` (Identity and Access) ; `Calendar.scheduleCalendarEntry()`, `Forum.startDiscussion()`, `Discussion.post()` (Collaboration) ; `Product.planBacklogItem()`, `scheduleRelease()`, `scheduleSprint()` (Agile PM).
+Table 11.1 (p. 391) lists the sites: `Tenant.offerRegistrationInvitation()`, `provisionGroup()`, `provisionRole()`, `registerUser()` (Identity and Access); `Calendar.scheduleCalendarEntry()`, `Forum.startDiscussion()`, `Discussion.post()` (Collaboration); `Product.planBacklogItem()`, `scheduleRelease()`, `scheduleSprint()` (Agile PM).
 
-### Le protocole client
+### The client protocol
 
-Le client détient le `Calendar` (donc son `TenantId` et son `CalendarId`), demande un identifiant neuf au repository, et appelle la factory avec neuf paramètres :
+The client holds the `Calendar` (hence its `TenantId` and `CalendarId`), asks the repository for a fresh identifier, and calls the factory with nine parameters:
 
 ```java
 calendarEntry = calendar.scheduleCalendarEntry(
@@ -43,34 +43,34 @@ calendarEntry = calendar.scheduleCalendarEntry(
 calendarEntryRepository.add(calendarEntry);
 ```
 
-Deux points de conception visibles dans le test (p. 392-393) : **l'identifiant vient du repository** (`nextIdentity()`, voir § 8), pas de la factory ; et **le client doit ajouter l'instance au repository** — « Failing to do so will release the new instance to be swept by the garbage collector » (p. 393). Une factory qui rend un agrégat non enregistré rend un objet condamné.
+Two design points visible in the test (p. 392-393): **the identifier comes from the repository** (`nextIdentity()`, see § 8), not from the factory; and **the client must add the instance to the repository** — "Failing to do so will release the new instance to be swept by the garbage collector" (p. 393). A factory returning an unregistered aggregate returns a doomed object.
 
-### Ce que la méthode garantit
+### What the method guarantees
 
-Le constructeur de `CalendarEntry` exige 11 paramètres ; le client n'en fournit que 9 (p. 393, 395). Les deux paramètres soustraits — `Tenant` et `CalendarId` — sont injectés par la racine :
+The `CalendarEntry` constructor requires 11 parameters; the client supplies only 9 (p. 393, 395). The two subtracted parameters — `Tenant` and `CalendarId` — are injected by the root:
 
-> « This is where we guarantee that CalendarEntry instances are created only for the correct Tenant and in association with the correct Calendar. » (p. 395)
+> "This is where we guarantee that CalendarEntry instances are created only for the correct Tenant and in association with the correct Calendar." (p. 395)
 
-C'est l'apport propre de Vernon : la factory sur racine est un **contrôle de cohérence référentielle**, pas une commodité d'écriture.
+This is Vernon's own contribution: the root factory is a **referential consistency check**, not a writing convenience.
 
-### Ce qu'elle coûte
+### What it costs
 
-Deux coûts nommés, pas cachés :
+Two named costs, not hidden:
 
-1. **Un aller-retour de persistance.** La factory étant une méthode d'instance, il faut d'abord charger le `Calendar` : « the Calendar will have to be acquired from its persistence store before it can be used » (p. 395). Le test le fait explicitement via `DomainRegistry.calendarRepository().add(calendar)`, puis la factory travaille sur l'instance.
-2. **Un constructeur protégé.** `CalendarEntry` déclare son constructeur `protected` (p. 395), ce qui **force** le passage par la factory. C'est un choix de modèle : sans cela, un client pourrait contourner la garantie de tenant.
+1. **A persistence round-trip.** Since the factory is an instance method, the `Calendar` must first be loaded: "the Calendar will have to be acquired from its persistence store before it can be used" (p. 395). The test does so explicitly via `DomainRegistry.calendarRepository().add(calendar)`, then the factory works on the instance.
+2. **A protected constructor.** `CalendarEntry` declares its constructor `protected` (p. 395), which **forces** going through the factory. It is a model choice: without it, a client could bypass the tenant guarantee.
 
-### Les gardes
+### The guards
 
-La factory ne valide pas ses arguments : les value objects et le constructeur de `CalendarEntry` (et les setters qu'il auto-délègue) portent déjà les gardes (p. 394). Vernon ajoute qu'on *peut* en remettre une couche « if you'd like to be doubly cautious » (p. 394). La garde n'est donc pas déplacée : elle est **déléguée**, et la factory reste mince.
+The factory does not validate its arguments: value objects and the `CalendarEntry` constructor (and the setters it self-delegates) already carry the guards (p. 394). Vernon adds that one *can* add another layer "if you'd like to be doubly cautious" (p. 394). The guard is therefore not misplaced: it is **delegated**, and the factory remains thin.
 
-Le nom lui-même est un acte de modélisation. Les experts du domaine ont énoncé « Calendars schedule calendar entries » (p. 394) ; un constructeur public `new CalendarEntry(...)` n'aurait pas pu porter cette phrase.
+The name itself is an act of modeling. Domain experts stated "Calendars schedule calendar entries" (p. 394); a public constructor `new CalendarEntry(...)` could not have carried that sentence.
 
 ---
 
-## 3. `Forum.startDiscussion()` — la factory qui refuse (p. 395-397)
+## 3. `Forum.startDiscussion()` — the factory that refuses (p. 395-397)
 
-Même mécanique, un bénéfice supplémentaire : la factory **peut refuser**.
+Same mechanics, one additional benefit: the factory **can refuse**.
 
 ```java
 public Discussion startDiscussion(
@@ -85,19 +85,19 @@ public Discussion startDiscussion(
 }
 ```
 
-Trois différences avec `Calendar` (p. 396) :
+Three differences from `Calendar` (p. 396):
 
-- **Une règle métier dans la factory** : un forum fermé ne crée pas de discussion. Ce n'est pas une garde technique, c'est une règle du domaine, et elle s'exprime au bon endroit.
-- **Un invariant exprimé par le langage** : « Authors start discussions on forums » (p. 396). Le client écrit `agilePmForum.startDiscussion(...)`, pas `new Discussion(forum, ...)`.
-- **Un ratio de paramètres plus favorable** : 3 fournis sur 5, le `Tenant` et le `ForumId` venant de la racine (p. 396).
+- **A business rule in the factory**: a closed forum creates no discussion. It is not a technical guard, it is a domain rule, and it is expressed in the right place.
+- **An invariant expressed by the language**: "Authors start discussions on forums" (p. 396). The client writes `agilePmForum.startDiscussion(...)`, not `new Discussion(forum, ...)`.
+- **A more favorable parameter ratio**: 3 supplied out of 5, `Tenant` and `ForumId` coming from the root (p. 396).
 
-Le motif est cumulatif : charger la racine, laisser la racine injecter son identité et son tenant, publier l'événement, rendre l'agrégat, laisser le client l'enregistrer.
+The motif is cumulative: load the root, let the root inject its identity and tenant, publish the event, return the aggregate, let the client register it.
 
 ---
 
-## 4. Factory sur service : traduire, pas assembler (p. 397-400)
+## 4. Factory on service: translate, not assemble (p. 397-400)
 
-Cas différent : il n'y a pas d'hôte naturel dans le modèle local. `CollaboratorService` produit des `Author`, `Creator`, `Moderator`, `Owner`, `Participant` à partir d'un `Tenant` et d'une identité d'utilisateur (p. 397) :
+Different case: there is no natural host in the local model. `CollaboratorService` produces `Author`, `Creator`, `Moderator`, `Owner`, `Participant` from a `Tenant` and a user identity (p. 397):
 
 ```java
 public interface CollaboratorService {
@@ -106,104 +106,104 @@ public interface CollaboratorService {
 }
 ```
 
-L'implémentation `UserRoleToCollaboratorService` vit dans la couche **infrastructure** (p. 398). Elle s'appuie sur `UserInRoleAdapter`, qui interroge l'Open Host Service du contexte Identity and Access et vérifie que l'utilisateur a bien le rôle demandé, puis sur `CollaboratorTranslator`, qui traduit la réponse de Published Language en objet local (p. 398-399).
+The `UserRoleToCollaboratorService` implementation lives in the **infrastructure** layer (p. 398). It relies on `UserInRoleAdapter`, which queries the Open Host Service of the Identity and Access context and checks that the user has the requested role, then on `CollaboratorTranslator`, which translates the Published Language response into a local object (p. 398-399).
 
-Quatre apports, selon Vernon : un **changement de vocabulaire** — Collaboration ne parle pas d'« utilisateurs » mais d'auteurs, créateurs, modérateurs, propriétaires, participants (p. 398) ; une **séparation des cycles de vie** — « We've managed to separate the life cycles and conceptual terminologies from the two Bounded Contexts by means of a Service-Based Factory » (p. 399) ; une **frontière de complexité** — l'adaptateur communique, le traducteur traduit, la factory ne mélange ni les deux ni le modèle local (p. 399-400) ; et des **collaborateurs simples** — `Author` étend `Collaborator`, qui n'a que `emailAddress`, `identity`, `name`, et les sous-classes n'ajoutent que `equals`, `hashCode`, `toString` (p. 399).
+Four contributions, according to Vernon: a **vocabulary change** — Collaboration does not speak of "users" but of authors, creators, moderators, owners, participants (p. 398); a **separation of life cycles** — "We've managed to separate the life cycles and conceptual terminologies from the two Bounded Contexts by means of a Service-Based Factory" (p. 399); a **complexity boundary** — the adapter communicates, the translator translates, the factory mixes neither the two nor the local model (p. 399-400); and **simple collaborators** — `Author` extends `Collaborator`, which has only `emailAddress`, `identity`, `name`, and subclasses add only `equals`, `hashCode`, `toString` (p. 399).
 
-Le service est donc une factory *de traduction*, et son lieu est l'infrastructure — pas le modèle. C'est le seul cas du chapitre où une factory n'est pas sur une racine.
+The service is therefore a *translation* factory, and its place is infrastructure — not the model. It is the chapter's only case where a factory is not on a root.
 
 ---
 
-## 5. Tableau — Factory : où la placer
+## 5. Table — Factory: where to place it
 
-| Situation | Emplacement | Page |
+| Situation | Location | Page |
 |---|---|---|
-| Ajouter un `CalendarEntry` à un `Calendar` existant | Factory method sur la racine `Calendar`, constructeur de l'agrégat en `protected` | p. 391-395 |
-| Ouvrir une `Discussion` dans un `Forum` | Factory method sur la racine `Forum`, avec règle « forum fermé » | p. 395-396 |
-| Ajouter un `BacklogItem`, planifier une release ou un sprint | Factory method sur la racine `Product` | p. 391 |
-| Créer un tenant, un groupe, un rôle, un utilisateur | Factory methods sur la racine `Tenant` | p. 391 |
-| Produire un collaborateur à partir d'un utilisateur d'un autre contexte | Domain Service déclaré côté domaine, implémenté en infrastructure | p. 397-398 |
-| Fournir commodément un `Set<Invitee>` complexe | Factory dédiée suggérée par Vernon, pas encore conçue par l'équipe | p. 395 |
-| Créer des types concrets d'une hiérarchie selon des paramètres | Abstract Factory — aucun exemple dans le livre, avertissement explicite | p. 390-391 |
-| Instancier un type d'agrégat, sans autre responsabilité | Factory autonome, hors du modèle au sens fort | p. 390 |
+| Add a `CalendarEntry` to an existing `Calendar` | Factory method on the `Calendar` root, aggregate constructor in `protected` | p. 391-395 |
+| Open a `Discussion` in a `Forum` | Factory method on the `Forum` root, with the "closed forum" rule | p. 395-396 |
+| Add a `BacklogItem`, schedule a release or a sprint | Factory method on the `Product` root | p. 391 |
+| Create a tenant, group, role, user | Factory methods on the `Tenant` root | p. 391 |
+| Produce a collaborator from a user in another context | Domain Service declared on the domain side, implemented in infrastructure | p. 397-398 |
+| Conveniently provide a complex `Set<Invitee>` | Dedicated factory suggested by Vernon, not yet designed by the team | p. 395 |
+| Create concrete types of a hierarchy according to parameters | Abstract Factory — no example in the book, explicit warning | p. 390-391 |
+| Instantiate an aggregate type, with no other responsibility | Standalone Factory, outside the model in the strong sense | p. 390 |
 
-Règle de lecture : dès qu'un paramètre peut être **déduit de la racine** (tenant, identifiant parent), il ne doit pas être laissé au client.
+Reading rule: as soon as a parameter can be **deduced from the root** (tenant, parent identifier), it must not be left to the client.
 
 ---
 
-## 6. Repository : définition et portée (p. 401-402)
+## 6. Repository: definition and scope (p. 401-402)
 
-Vernon reprend la définition d'Evans — « the illusion of an in-memory collection of all objects of that type », avec ajout, suppression et sélection par critères (p. 401) — puis pose la phrase qui commande tout le chapitre :
+Vernon takes up Evans's definition — "the illusion of an in-memory collection of all objects of that type", with addition, removal, and criterion-based selection (p. 401) — then states the sentence governing the whole chapter:
 
-> « These collection-like objects are all about persistence. » (p. 401)
+> "These collection-like objects are all about persistence." (p. 401)
 
-Et la portée, aussi stricte que chez Evans :
+And the scope, as strict as Evans's:
 
-> « Strictly speaking, only Aggregates have Repositories. » (p. 402)
+> "Strictly speaking, only Aggregates have Repositories." (p. 402)
 
-Conséquences immédiates :
+Immediate consequences:
 
-- Un agrégat persistant a **un** repository ; la relation est généralement un-à-un (p. 401).
-- Des types d'agrégats qui partagent une hiérarchie peuvent partager un repository : c'est l'exception, traitée au § 12 (p. 401).
-- Si le contexte n'utilise pas d'agrégats, ou récupère les entités de façon ad hoc, le pattern est « less useful » — Vernon va jusqu'à écrire qu'on peut préférer s'en passer (p. 402). Ce n'est pas une obligation rituelle.
-- Ceux qui n'utilisent que quelques patterns DDD « in a technical way » peuvent préférer un repository à un DAO ; d'autres préféreront la `Session` ou l'`Unit of Work` directement (p. 402). Le repository est un choix, pas un dogme.
+- A persistent aggregate has **one** repository; the relationship is generally one-to-one (p. 401).
+- Aggregate types sharing a hierarchy can share a repository: that is the exception, addressed in § 12 (p. 401).
+- If the context does not use aggregates, or retrieves entities ad hoc, the pattern is "less useful" — Vernon goes so far as to write that one may prefer to do without it (p. 402). It is not a ritual obligation.
+- Those using only a few DDD patterns "in a technical way" may prefer a repository to a DAO; others will prefer `Session` or `Unit of Work` directly (p. 402). The repository is a choice, not a dogma.
 
-Deux designs, et c'est la vraie contribution du chapitre :
+Two designs, and this is the chapter's real contribution:
 
-| Design | Interface | Prérequis | Quand |
+| Design | Interface | Prerequisite | When |
 |---|---|---|---|
-| Orienté collection | `add`, `addAll`, `remove`, `removeAll` — aucun `save` | Le mécanisme doit suivre implicitement les changements | ORM avec copy-on-read / copy-on-write (Hibernate, TopLink) |
-| Orienté persistance | `save`, `saveAll`, `remove`, `removeAll` | Aucun suivi de changement | Data grid en mémoire, NoSQL clé-valeur |
+| Collection-oriented | `add`, `addAll`, `remove`, `removeAll` — no `save` | The mechanism must implicitly track changes | ORM with copy-on-read / copy-on-write (Hibernate, TopLink) |
+| Persistence-oriented | `save`, `saveAll`, `remove`, `removeAll` | No change tracking | In-memory data grid, key-value NoSQL |
 
 ---
 
-## 7. Repository orienté collection (p. 402-407)
+## 7. Collection-oriented repository (p. 402-407)
 
-### Ce que « imiter une collection » veut dire
+### What "imitating a collection" means
 
-L'interface ne doit « hint in any way that there is an underlying persistence mechanism » (p. 402) : pas de `save`, `flush` ou `commit`. Le modèle à imiter n'est pas `Collection` mais **`Set`** (p. 403-404) : ajouter deux fois le même agrégat est un no-op — l'identité globale de la racine garantit l'unicité ; « you don't need to "re-save" modified objects already held by the Repository » (p. 404) ; on modifie en demandant à l'objet de changer d'état. L'exemple `CalendarRepository extends HashSet` (p. 404-405) est pédagogique : `rename()` modifie l'objet, une lecture ultérieure rend le nom changé, sans `save()`.
+The interface must not "hint in any way that there is an underlying persistence mechanism" (p. 402): no `save`, `flush`, or `commit`. The model to imitate is not `Collection` but **`Set`** (p. 403-404): adding the same aggregate twice is a no-op — the root's global identity guarantees uniqueness; "you don't need to 're-save' modified objects already held by the Repository" (p. 404); modification happens by asking the object to change state. The `CalendarRepository extends HashSet` example (p. 404-405) is pedagogical: `rename()` modifies the object, a later read returns the changed name, without `save()`.
 
-### Le prérequis technique
+### The technical prerequisite
 
-Le mécanisme doit **détecter les changements tout seul** (p. 406), par **copy-on-read** (copie au chargement, comparaison au commit) ou **copy-on-write** (proxy qui copie à la première invocation, suit les changements, marque *dirty*). TopLink fait variante de **copie explicite avant écriture** : le client signale son intention (`registerObject`), le clone n'est créé qu'alors (p. 407). Pour retrouver ce clone sans nommer la persistance, Vernon propose `editingCopy(Calendar)` ou `useEditingMode()` (p. 417) ; la seconde verrouille le repository en modification, ce qui correspond à l'usage réel : « either read-only or read for modification » (p. 417).
+The mechanism must **detect changes by itself** (p. 406), by **copy-on-read** (copy on load, comparison at commit) or **copy-on-write** (proxy that copies at first invocation, tracks changes, marks *dirty*). TopLink uses a variant of **explicit copy before write**: the client signals its intention (`registerObject`), the clone is created only then (p. 407). To retrieve this clone without naming persistence, Vernon proposes `editingCopy(Calendar)` or `useEditingMode()` (p. 417); the second locks the repository for modification, which matches real usage: "either read-only or read for modification" (p. 417).
 
-### Le prix
+### The price
 
-La copie implicite ajoute « gratuitous overhead, in both memory and execution » (p. 407). Sur un domaine à très haute performance avec beaucoup d'objets en mémoire, ce n'est pas neutre : mesurer, pas choisir par habitude.
+Implicit copying adds "gratuitous overhead, in both memory and execution" (p. 407). In a very high-performance domain with many objects in memory, this is not neutral: measure, do not choose by habit.
 
 ---
 
-## 8. Mise en œuvre Hibernate (p. 407-415)
+## 8. Hibernate implementation (p. 407-415)
 
-### Où vivent l'interface et l'implémentation
+### Where the interface and implementation live
 
-L'**interface** va dans le même module (paquetage Java) que le type d'agrégat : `CalendarEntryRepository` avec `CalendarEntry` (p. 408). L'**implémentation** va ailleurs : sous-paquetage `impl` du module domaine, ou couche infrastructure — `com.saasovation.collaboration.infrastructure.persistence` (p. 410-411). Le second applique le Dependency Inversion Principle. C'est un bean Spring sans constructeur argumenté, avec un `SpringHibernateSessionProvider` injecté ; chaque méthode appelle `session()` pour obtenir la `Session` liée au thread (p. 411, 435-436).
+The **interface** goes in the same module (Java package) as the aggregate type: `CalendarEntryRepository` with `CalendarEntry` (p. 408). The **implementation** goes elsewhere: an `impl` subpackage of the domain module, or the infrastructure layer — `com.saasovation.collaboration.infrastructure.persistence` (p. 410-411). The second applies the Dependency Inversion Principle. It is a Spring bean with no argument constructor, with an injected `SpringHibernateSessionProvider`; each method calls `session()` to get the thread-bound `Session` (p. 411, 435-436).
 
-### Ajouts et suppressions
+### Additions and removals
 
-`add()` et `addAll()` utilisent `session().saveOrUpdate()` : ajouter deux fois est un no-op, ce qui prolonge la sémantique `Set` (p. 413). `remove()` et `removeAll()` utilisent `delete()`.
+`add()` and `addAll()` use `session().saveOrUpdate()`: adding twice is a no-op, extending `Set` semantics (p. 413). `remove()` and `removeAll()` use `delete()`.
 
-Sur le type de retour, Vernon prend position : pas de `boolean`.
+On the return type, Vernon takes a position: no `boolean`.
 
-> « in some cases answering true to an add-type operation does not guarantee success » (p. 408)
+> "in some cases answering true to an add-type operation does not guarantee success" (p. 408)
 
-Le `true` peut encore dépendre du commit. `void` est plus honnête.
+`true` may still depend on commit. `void` is more honest.
 
-`addAll()` / `removeAll()` sont une commodité, pas une politique. Les retirer ne peut pas empêcher un client de boucler sur `add()` ; l'interdire vraiment exigerait un repository par transaction, « a potentially costly proposal » (p. 408).
+`addAll()` / `removeAll()` are a convenience, not a policy. Removing them cannot prevent a client from looping on `add()`; truly forbidding it would require one repository per transaction, "a potentially costly proposal" (p. 408).
 
-### Suppression physique ou logique
+### Physical or logical deletion
 
-Certains agrégats ne doivent jamais être supprimés : raisons référentielles, historiques, légales (p. 408-409). Dans ce cas, soit on n'expose aucune méthode de suppression, soit on implémente `remove()` comme un passage à l'état *disabled* / *logically removed*. La règle implicite : une méthode publique sera utilisée ; si la suppression physique est interdite, ne l'exposez pas.
+Some aggregates must never be deleted: referential, historical, legal reasons (p. 408-409). In that case, either expose no deletion method, or implement `remove()` as a transition to a *disabled* / *logically removed* state. Implicit rule: a public method will be used; if physical deletion is forbidden, do not expose it.
 
-### Finders et identité
+### Finders and identity
 
-Trois finders typiques (p. 409) : par identité (`calendarEntryOfId`), par agrégat parent (`calendarEntriesOfCalendar`), par critère métier (`overlappingCalendarEntries`, sur un `TimeSpan`). Les implémentations Hibernate utilisent HQL et rendent un résultat unique ou une liste (p. 414-415).
+Three typical finders (p. 409): by identity (`calendarEntryOfId`), by parent aggregate (`calendarEntriesOfCalendar`), by business criterion (`overlappingCalendarEntries`, on a `TimeSpan`). Hibernate implementations use HQL and return a single result or a list (p. 414-415).
 
-`nextIdentity()` appartient au repository (p. 410) : c'est lui qui sait générer un identifiant unique — ici un `UUID` en majuscules (p. 415), parfois un `ObjectId` MongoDB (p. 427).
+`nextIdentity()` belongs to the repository (p. 410): it is what knows how to generate a unique identifier — here an uppercase `UUID` (p. 415), sometimes a MongoDB `ObjectId` (p. 427).
 
 ### Exceptions
 
-Les exceptions Hibernate ne doivent pas fuir — « we want to insulate clients from all such details, including exceptions » (p. 413) :
+Hibernate exceptions must not leak — "we want to insulate clients from all such details, including exceptions" (p. 413):
 
 ```java
 try { this.session().saveOrUpdate(aCalendarEntry); }
@@ -212,239 +212,239 @@ catch (ConstraintViolationException e) {
 }
 ```
 
-### Le cas un-à-un
+### The one-to-one case
 
-`User` contient un `Person` en un-à-un. Hibernate ne cascade pas la suppression : il faut supprimer `Person` **puis** `User`, sinon la ligne `Person` est orpheline (p. 413-414). Vernon assume ce mapping pénible, implémenté exprès, et recommande en général « a constrained singular many-to-one unidirectional association » (p. 414). Il refuse les *ORM life cycle events* pour cascader : « I am a strong opponent of Aggregate-managed persistence » (p. 414). La persistance appartient au repository, pas à l'agrégat.
+`User` contains a `Person` one-to-one. Hibernate does not cascade deletion: `Person` must be deleted **then** `User`, otherwise the `Person` row is orphaned (p. 413-414). Vernon accepts this painful mapping, implemented deliberately, and generally recommends "a constrained singular many-to-one unidirectional association" (p. 414). He refuses *ORM life cycle events* for cascading: "I am a strong opponent of Aggregate-managed persistence" (p. 414). Persistence belongs to the repository, not the aggregate.
 
 ---
 
-## 9. Repository orienté persistance (p. 418-430)
+## 9. Persistence-oriented repository (p. 418-430)
 
-### Pourquoi basculer
+### Why switch
 
-Trois déclencheurs (p. 418) :
+Three triggers (p. 418):
 
-1. Le mécanisme ne détecte pas les changements — data fabric en mémoire, NoSQL clé-valeur. Il faut `save()` à chaque création **et** à chaque modification.
-2. On prévoit de changer de mécanisme. Passer d'un ORM à un magasin clé-valeur obligerait à réécrire toute la couche application pour insérer des `save()` ; autant concevoir l'interface flexible tout de suite.
-3. Le compromis inverse : avec un ORM, on risque d'**omettre** des `save()` nécessaires, et de ne le découvrir qu'après la disparition de l'`Unit of Work` (p. 418).
+1. The mechanism does not detect changes — in-memory data fabric, key-value NoSQL. `save()` is needed on each creation **and** each modification.
+2. A change of mechanism is planned. Moving from an ORM to a key-value store would require rewriting the whole application layer to insert `save()` calls; better design a flexible interface right away.
+3. The reverse trade-off: with an ORM, one risks **omitting** necessary `save()` calls, and discovering it only after the disappearance of the `Unit of Work` (p. 418).
 
-Le prix de la flexibilité est explicite : une interface orientée persistance expose `save`, donc la persistance, donc une partie du mensonge de la collection s'effondre.
+The price of flexibility is explicit: a persistence-oriented interface exposes `save`, hence persistence, hence part of the collection lie collapses.
 
 ### Coherence
 
-`ProductRepository` gagne `save` / `saveAll` (p. 420). L'implémentation `CoherenceProductRepository` obtient un `NamedCache` par tenant, avec un namespace à trois niveaux — `agilepm` (contexte), `Product` (agrégat), `TenantId` (locataire) (p. 421-422) ; `save()` fait un `put(clé, produit)` et `saveAll()` regroupe dans un `HashMap` local puis un seul `putAll()`, parce que chaque `put()` est une requête réseau (p. 424) ; `removeAll()` boucle sur `remove()`, faute de suppression en lot dans `java.util.Map`, ce qui peut laisser la collection partiellement supprimée en cas de panne (p. 424) ; et `allProductsOfTenant()` n'a **aucune requête** à formuler, le cache étant déjà découpé par tenant (p. 425).
+`ProductRepository` gains `save` / `saveAll` (p. 420). The `CoherenceProductRepository` implementation obtains a `NamedCache` per tenant, with a three-level namespace — `agilepm` (context), `Product` (aggregate), `TenantId` (tenant) (p. 421-422); `save()` does a `put(key, product)` and `saveAll()` groups into a local `HashMap` then a single `putAll()`, because each `put()` is a network request (p. 424); `removeAll()` loops over `remove()`, for lack of bulk deletion in `java.util.Map`, which can leave the collection partially deleted on failure (p. 424); and `allProductsOfTenant()` has **no query** to formulate, the cache already being partitioned by tenant (p. 425).
 
-Avertissement de fond : un data fabric introduit la **distribution** dans le système, donc la sérialisation comme nouvelle force de conception (p. 419). La sérialisation Java standard est coûteuse en octets et lente ; elle limite aussi les clients à Java. Un format comme POF évite ces deux défauts (p. 419-420).
+Fundamental warning: a data fabric introduces **distribution** into the system, hence serialization as a new design force (p. 419). Standard Java serialization is costly in bytes and slow; it also limits clients to Java. A format like POF avoids both defects (p. 419-420).
 
 ### MongoDB
 
-Quatre besoins (p. 425-426) : un sérialiseur BSON, une identité générée par MongoDB, une référence au nœud/cluster, une collection par type d'agrégat.
+Four needs (p. 425-426): a BSON serializer, an identity generated by MongoDB, a reference to the node/cluster, a collection per aggregate type.
 
-`MongoProductRepository` étend `MongoRepository<Product>` et délègue à `BSONSerializer` (p. 426). Deux choix intéressants :
+`MongoProductRepository` extends `MongoRepository<Product>` and delegates to `BSONSerializer` (p. 426). Two interesting choices:
 
-- **Accès direct aux champs**, sans getters/setters JavaBean — ce qui évite de pousser vers un *Anemic Domain Model* (p. 426).
-- **Migration paresseuse** : un champ renommé (`description` → `summary`) est résolu par une table d'overrides à la désérialisation ; les documents jamais relus gardent l'ancien nom (p. 427). C'est un compromis assumé, pas une migration complète.
+- **Direct field access**, without JavaBean getters/setters — which avoids pushing toward an *Anemic Domain Model* (p. 426).
+- **Lazy migration**: a renamed field (`description` → `summary`) is resolved by an overrides table on deserialization; documents never read again keep the old name (p. 427). It is an accepted compromise, not a complete migration.
 
-L'identité est un `ObjectId` converti en `ProductId`, puis remappé sur la clé `_id` à la sérialisation (p. 427-428). La collection est nommée `product` + identité du tenant, dans la base `agilepm` (p. 429).
+Identity is an `ObjectId` converted to `ProductId`, then remapped to the `_id` key on serialization (p. 427-428). The collection is named `product` + tenant identity, in the `agilepm` database (p. 429).
 
 ---
 
-## 10. Comportement additionnel : `size`, parties, *use case optimal query* (p. 430-432)
+## 10. Additional behavior: `size`, parts, *use case optimal query* (p. 430-432)
 
-Trois ajouts légitimes, avec des limites nettes.
+Three legitimate additions, with clear limits.
 
 ### `size()`
 
-Compter les agrégats est un besoin courant. Plutôt que `count()`, Vernon conseille `size()`, qui imite `java.util.Collection` (p. 431) — une méthode triviale qui rend un entier.
+Counting aggregates is a common need. Rather than `count()`, Vernon advises `size()`, which imitates `java.util.Collection` (p. 431) — a trivial method returning an integer.
 
-### Requêtes sur les parties internes
+### Queries on internal parts
 
-On peut vouloir interroger les éléments internes d'un agrégat sans charger la racine — utile quand la collection interne est grande (p. 431) — mais « You wouldn't design a Repository to provide access to parts that the Aggregate Root would not otherwise allow access to » (p. 431). Donc : uniquement ce que la racine laisse déjà traverser, jamais comme raccourci de commodité, et seulement pour un problème de performance où la traversée serait un goulot. « Use with caution » (p. 432).
+One may want to query the internal elements of an aggregate without loading the root — useful when the internal collection is large (p. 431) — but "You wouldn't design a Repository to provide access to parts that the Aggregate Root would not otherwise allow access to" (p. 431). Therefore: only what the root already lets through, never as a convenience shortcut, and only for a performance problem where traversal would be a bottleneck. "Use with caution" (p. 432).
 
 ### *Use case optimal query*
 
-Un cas d'usage peut composer des morceaux de plusieurs agrégats pour un écran. Plutôt que charger N agrégats et les assembler, on interroge la persistance et on remplit un **value object** dédié (p. 432). Un repository qui rend un value object n'est pas incongru : `size()` rend déjà un entier.
+A use case can compose pieces from several aggregates for a screen. Rather than loading N aggregates and assembling them, you query persistence and populate a dedicated **value object** (p. 432). A repository returning a value object is not incongruous: `size()` already returns an integer.
 
-Le signal d'alarme est statistique : beaucoup de ces finders sur plusieurs repositories —
+The alarm signal is statistical: many of these finders across several repositories —
 
-> « Repository masks Aggregate mis-design » (p. 432)
+> "Repository masks Aggregate mis-design" (p. 432)
 
-Soit les frontières d'agrégats sont mal jugées, soit il faut du CQRS (p. 432).
-
----
-
-## 11. Transactions : où elles vivent (p. 432-437)
-
-### La règle
-
-> « The domain model and its encompassing Domain Layer is never the correct place to manage transactions. » (p. 432)
-
-Raison : les opérations du modèle sont trop fines pour porter une transaction, et le modèle ne doit pas savoir qu'une transaction existe (p. 432-433).
-
-### Le lieu
-
-La couche **application**, via une Facade par grand groupe de cas d'usage, avec des méthodes grossières — une par flux (p. 433). La façade ouvre la transaction, agit comme client du modèle, commit ; en cas d'exception, rollback (p. 433). Déclaratif ou explicite, le schéma logique est le même.
-
-Le point de câblage critique : les implémentations de repository doivent partager la **même** `Session` / `Unit of Work` que la transaction ouverte par l'application (p. 434). Sinon les modifications du domaine ne sont ni commitées ni annulées ensemble. Spring le fait par injection et par `ThreadLocal` (`SpringHibernateSessionProvider`, p. 435-436) ; les mêmes principes valent pour TopLink et JPA (p. 437).
-
-### L'avertissement
-
-> « what works well in development and test can fail severely in production because of concurrency issues » (p. 437)
-
-Le péché n'est pas d'utiliser une transaction multi-agrégats : c'est de la **valider parce qu'elle passe en test**. Un test mono-thread ne prouve rien sur les frontières de consistance. Si l'on commence à committer plusieurs agrégats ensemble « parce que ça marche », il faut revenir à la conception des agrégats.
-
-Note : pour Coherence et beaucoup de NoSQL, la gestion de transaction est absente ou non-ACID ; cet avertissement ne s'y applique pas tel quel (p. 432, note 5).
+Either aggregate boundaries are poorly judged, or CQRS is needed (p. 432).
 
 ---
 
-## 12. Hiérarchies de types (p. 437-440)
+## 11. Transactions: where they live (p. 432-437)
 
-Vernon distingue deux usages de l'héritage, et n'en traite qu'un : le **Layer Supertype** pour tout le modèle (état et comportement communs) reste hors sujet (p. 438, note 7) ; seule compte la **hiérarchie métier** de peu de types, interchangeables, avec polymorphisme.
+### The rule
 
-Pour une hiérarchie `ServiceProvider` → `WarbleServiceProvider`, `WonkleServiceProvider`, un **repository unique** est cohérent avec la substitution de Liskov : le client manipule `serviceProviderRepository.providerOf(id).scheduleService(...)` sans connaître la sous-classe (p. 438).
+> "The domain model and its encompassing Domain Layer is never the correct place to manage transactions." (p. 432)
 
-Mais le pattern se dégrade vite :
+Reason: model operations are too fine to carry a transaction, and the model must not know that a transaction exists (p. 432-433).
 
-- Les finders rendent la **superclasse**. Si on les spécialise par type, le client doit savoir quel identifiant mène à quelle classe — sinon `ClassCastException` (p. 438-439).
-- Encoder le type dans l'identité (discriminateur) déplace la résolution chez le client et le couple aux opérations distinctes : `if (id.identifiesWarble()) ... else if (id.identifiesWonkle()) ...` (p. 439). Si c'est la norme et non l'exception, c'est un code smell.
-- Arbitrage : **peu** de sous-classes → repositories séparés ; **beaucoup** réellement interchangeables → repository commun (p. 439).
-- Meilleure sortie : un **Standard Type** porté comme propriété de l'agrégat, pas dans l'identité, avec un `scheduleService()` qui dispatche en interne (p. 439-440). Le type peut lui-même être un State. Une alternative : des interfaces de rôle (`SchedulableService`) implémentées par plusieurs agrégats (p. 440).
+### The place
 
-La leçon est la même que pour la factory de hiérarchie (p. 391) : l'héritage est un engagement, et le repository en révèle le coût côté client.
+The **application** layer, via a Facade per large group of use cases, with coarse methods — one per flow (p. 433). The facade opens the transaction, acts as client of the model, commits; on exception, rolls back (p. 433). Declarative or explicit, the logical scheme is the same.
+
+The critical wiring point: repository implementations must share the **same** `Session` / `Unit of Work` as the transaction opened by the application (p. 434). Otherwise domain changes are neither committed nor rolled back together. Spring does this by injection and `ThreadLocal` (`SpringHibernateSessionProvider`, p. 435-436); the same principles hold for TopLink and JPA (p. 437).
+
+### The warning
+
+> "what works well in development and test can fail severely in production because of concurrency issues" (p. 437)
+
+The sin is not using a multi-aggregate transaction: it is **validating it because it passes in tests**. A single-threaded test proves nothing about consistency boundaries. If one starts committing several aggregates together "because it works", one must return to aggregate design.
+
+Note: for Coherence and many NoSQL stores, transaction management is absent or non-ACID; this warning does not apply as is (p. 432, note 5).
 
 ---
 
-## 13. Repository vs DAO — la distinction que Vernon énonce (p. 440-441)
+## 12. Type hierarchies (p. 437-440)
 
-Le point de départ est une réfutation : un ORM est lui aussi une abstraction sur la persistance, et pourtant —
+Vernon distinguishes two uses of inheritance and addresses only one: the **Layer Supertype** for the whole model (common state and behavior) remains out of scope (p. 438, note 7); only the **business hierarchy** of a few interchangeable types, with polymorphism, counts.
 
-> « an object-relational mapping tool also provides an abstraction over a persistence mechanism, but it is neither a Repository nor a DAO » (p. 440)
+For a hierarchy `ServiceProvider` → `WarbleServiceProvider`, `WonkleServiceProvider`, a **single repository** is consistent with Liskov substitution: the client handles `serviceProviderRepository.providerOf(id).scheduleService(...)` without knowing the subclass (p. 438).
 
-Donc « abstraction sur la persistance » ne suffit pas à définir le pattern. Il faut regarder **ce que l'interface exprime**.
+But the pattern degrades quickly:
 
-La différence tient en une phrase :
+- Finders return the **superclass**. If they are specialized by type, the client must know which identifier leads to which class — otherwise `ClassCastException` (p. 438-439).
+- Encoding the type in identity (discriminator) moves resolution to the client and couples it to distinct operations: `if (id.identifiesWarble()) ... else if (id.identifiesWonkle()) ...` (p. 439). If this is the norm rather than the exception, it is a code smell.
+- Trade-off: **few** subclasses → separate repositories; **many** genuinely interchangeable → shared repository (p. 439).
+- Better outcome: a **Standard Type** carried as an aggregate property, not in identity, with a `scheduleService()` that dispatches internally (p. 439-440). The type can itself be a State. An alternative: role interfaces (`SchedulableService`) implemented by several aggregates (p. 440).
 
-> « a DAO is expressed in terms of database tables, providing CRUD interfaces to them » (p. 441)
+The lesson is the same as for the hierarchy factory (p. 391): inheritance is a commitment, and the repository reveals its cost on the client side.
 
-Le repository, lui, s'exprime en termes d'**agrégats** et se comporte comme une **collection d'objets**. Le contraste, ligne à ligne :
+---
+
+## 13. Repository vs DAO — the distinction Vernon states (p. 440-441)
+
+The starting point is a refutation: an ORM is also an abstraction over persistence, and yet —
+
+> "an object-relational mapping tool also provides an abstraction over a persistence mechanism, but it is neither a Repository nor a DAO" (p. 440)
+
+So "abstraction over persistence" is not enough to define the pattern. One must look at **what the interface expresses**.
+
+The difference comes down to one sentence:
+
+> "a DAO is expressed in terms of database tables, providing CRUD interfaces to them" (p. 441)
+
+The repository, for its part, is expressed in terms of **aggregates** and behaves like a **collection of objects**. The contrast, line by line:
 
 | | DAO | Repository |
 |---|---|---|
-| Unité de l'interface | Table, ligne, colonne | Agrégat, racine |
-| Vocabulaire | CRUD (`create`, `read`, `update`, `delete`) | Collection (`add`, `remove`, `find`) ou persistance (`save`) |
-| Granularité | Fine, peut atteindre les parties d'un agrégat | Grossière, une racine à la fois |
-| Patterns associés (Fowler) | Table Module, Table Data Gateway, Active Record — plutôt Transaction Script | Repository, Data Mapper — plutôt domaine riche |
-| Effet sur le modèle | Risque d'anémie, logique qui migre dans les requêtes | Garde le modèle comme modèle |
+| Unit of the interface | Table, row, column | Aggregate, root |
+| Vocabulary | CRUD (`create`, `read`, `update`, `delete`) | Collection (`add`, `remove`, `find`) or persistence (`save`) |
+| Granularity | Fine, can reach the parts of an aggregate | Coarse, one root at a time |
+| Associated patterns (Fowler) | Table Module, Table Data Gateway, Active Record — rather Transaction Script | Repository, Data Mapper — rather rich domain |
+| Effect on the model | Risk of anemia, logic migrating into queries | Keeps the model as a model |
 
-Vernon en tire une conséquence pratique : un DAO permet du CRUD fin sur ce qui devrait être interne à un agrégat, et c'est précisément ce qu'il faut éviter — « you want the Aggregate itself to manage its business logic and other internals and keep everyone else out » (p. 441).
+Vernon draws a practical consequence: a DAO allows fine CRUD on what should be internal to an aggregate, and that is precisely what must be avoided — "you want the Aggregate itself to manage its business logic and other internals and keep everyone else out" (p. 441).
 
-Sur les stored procedures, il est nuancé : une Function/Entry Processor de data grid écrite en Java, dans l'Ubiquitous Language, n'est pas disruptive — seule change la localisation d'exécution ; l'usage prolifique de procédures stockées l'est, parce que le langage est mal compris par l'équipe et que le code est « safely » caché — l'inverse du but du DDD (p. 441).
+On stored procedures, he is nuanced: a data grid Function/Entry Processor written in Java, in the Ubiquitous Language, is not disruptive — only the execution location changes; prolific use of stored procedures is, because the language is poorly understood by the team and the code is "safely" hidden — the opposite of DDD's goal (p. 441).
 
-Conclusion opérationnelle :
+Operational conclusion:
 
-> « design your Repositories with a collection orientation rather than a data access orientation » (p. 441)
+> "design your Repositories with a collection orientation rather than a data access orientation" (p. 441)
 
-C'est-à-dire : partir du modèle et de ses agrégats, pas des tables. Un repository orienté persistance reste un repository s'il expose des agrégats, pas des lignes.
+That is: start from the model and its aggregates, not from tables. A persistence-oriented repository remains a repository if it exposes aggregates, not rows.
 
 ---
 
-## 14. Tester un repository (p. 441-447)
+## 14. Testing a repository (p. 441-447)
 
-Deux tests différents, deux stratégies différentes (p. 441-442) :
+Two different tests, two different strategies (p. 441-442):
 
-| Ce qu'on teste | Implémentation à utiliser |
+| What is tested | Implementation to use |
 |---|---|
-| Le repository lui-même (le mapping, les finders) | L'implémentation de production, obligatoirement |
-| Le code client qui utilise le repository | Production **ou** en mémoire |
+| The repository itself (mapping, finders) | The production implementation, obligatorily |
+| The client code using the repository | Production **or** in-memory |
 
-« For the first kind of test you must use the full production-quality implementations. Otherwise you won't know if your production code will work » (p. 442).
+"For the first kind of test you must use the full production-quality implementations. Otherwise you won't know if your production code will work" (p. 442).
 
-### Tester l'implémentation de production
+### Testing the production implementation
 
-Le test Coherence (p. 442-443) :
+The Coherence test (p. 442-443):
 
-- `setUp()` crée le repository et un `TenantId` factice ;
-- `tearDown()` supprime **tous** les produits du cache — étape critique : sans elle, les instances persistent entre tests et faussent les comptages (p. 443) ;
-- un test sauvegarde un produit, le relit par `productOfId`, et compare tenant, identifiant, nom, description ;
-- un test sauvegarde trois produits via `saveAll`, les relit un par un, puis vérifie que `allProductsOfTenant` en rend trois (p. 443-445). Une collection rendue n'est jamais `null`, même vide.
+- `setUp()` creates the repository and a dummy `TenantId`;
+- `tearDown()` deletes **all** products from the cache — critical step: without it, instances persist between tests and falsify counts (p. 443);
+- a test saves a product, reads it back via `productOfId`, and compares tenant, identifier, name, description;
+- a test saves three products via `saveAll`, reads them back one by one, then checks that `allProductsOfTenant` returns three (p. 443-445). A returned collection is never `null`, even when empty.
 
-### Tester avec une implémentation en mémoire
+### Testing with an in-memory implementation
 
-Quand l'infrastructure est lente, indisponible, ou que le schéma n'existe pas encore (p. 445). Le principe est simple : un `HashMap` avec l'identité globale en clé, l'agrégat en valeur. `InMemoryProductRepository` fait cela en quelques lignes (p. 445-446).
+When infrastructure is slow, unavailable, or the schema does not exist yet (p. 445). The principle is simple: a `HashMap` with global identity as key, the aggregate as value. `InMemoryProductRepository` does that in a few lines (p. 445-446).
 
-Le seul cas non trivial est le finder par identité : après `get(productId)`, il faut vérifier que le `TenantId` du produit correspond au tenant demandé, sinon rendre `null` (p. 446). C'est le rappel que la multi-tenance fait partie du contrat, pas seulement du stockage.
+The only non-trivial case is the finder by identity: after `get(productId)`, you must check that the product's `TenantId` matches the requested tenant, otherwise return `null` (p. 446). It is the reminder that multi-tenancy is part of the contract, not only of storage.
 
-Le test en mémoire est une copie quasi identique du test Coherence : seule la ligne `setUp()` change (p. 447). C'est un signe de bonne interface — le test client ne dépend pas du mécanisme.
+The in-memory test is an almost identical copy of the Coherence test: only the `setUp()` line changes (p. 447). It is a sign of a good interface — the client test does not depend on the mechanism.
 
-Deux usages avancés : **finders complexes**, en pré-remplissant le repository dans `setUp()` avec les instances qui satisferont la recherche et en faisant rendre au finder exactement ces instances ; et **comptage des `save()`**, en implémentant `save()` comme un compteur d'invocations, puis en vérifiant après le test que le client a sauvegardé le nombre de fois requis (p. 447). C'est un moyen direct de tester l'exhaustivité des `save()` d'une interface orientée persistance — et cela répond au risque d'omission signalé p. 418.
+Two advanced uses: **complex finders**, pre-populating the repository in `setUp()` with the instances that will satisfy the search and making the finder return exactly those instances; and **counting `save()` calls**, implementing `save()` as an invocation counter, then checking after the test that the client saved the required number of times (p. 447). It is a direct way to test the exhaustiveness of `save()` calls in a persistence-oriented interface — and it answers the omission risk flagged on p. 418.
 
 ---
 
-## 15. Tableau — Repository : ce qu'il fait / ne fait pas
+## 15. Table — Repository: what it does / does not do
 
-| Fait | Page | Ne fait pas | Page |
+| Does | Page | Does not | Page |
 |---|---|---|---|
-| Donne l'illusion d'une collection en mémoire d'agrégats | p. 401 | N'expose le stockage, le SQL ou le mapping | p. 402 |
-| Ajoute, retire, retrouve par identité | p. 403-404 | N'ajoute deux fois le même agrégat (sémantique `Set`) | p. 404 |
-| Suit les modifications sans `save` (orienté collection) | p. 404 | N'exige de `save` que si le mécanisme ne suit rien (orienté persistance) | p. 418 |
-| Exige `save()` à chaque création et modification (orienté persistance) | p. 418 | Ne devine pas les changements quand le store ne les suit pas | p. 418 |
-| Génère un identifiant via `nextIdentity()` | p. 410 | Ne laisse pas le client fabriquer l'identité d'un agrégat persisté | p. 410 |
-| Rend des agrégats pleinement instanciés | p. 401 | Ne rend pas les parties internes que la racine interdit | p. 431 |
-| Peut rendre un value object (`size()`, *use case optimal query*) | p. 431-432 | Ne devient pas un assembleur de vues à finders multiples | p. 432 |
-| Partage un repository pour des types interchangeables (LSP) | p. 438 | N'impose un repository par sous-classe quand l'échange est réel | p. 439 |
-| S'insère dans une transaction ouverte par l'application | p. 434 | Ne gère pas la transaction lui-même | p. 432 |
+| Gives the illusion of an in-memory collection of aggregates | p. 401 | Expose storage, SQL, or mapping | p. 402 |
+| Adds, removes, finds by identity | p. 403-404 | Add the same aggregate twice (`Set` semantics) | p. 404 |
+| Tracks modifications without `save` (collection-oriented) | p. 404 | Require `save` unless the mechanism tracks nothing (persistence-oriented) | p. 418 |
+| Requires `save()` on each creation and modification (persistence-oriented) | p. 418 | Guess changes when the store does not track them | p. 418 |
+| Generates an identifier via `nextIdentity()` | p. 410 | Let the client manufacture the identity of a persisted aggregate | p. 410 |
+| Returns fully instantiated aggregates | p. 401 | Return internal parts that the root forbids | p. 431 |
+| May return a value object (`size()`, *use case optimal query*) | p. 431-432 | Become a view assembler with multiple finders | p. 432 |
+| Shares a repository for interchangeable types (LSP) | p. 438 | Impose one repository per subclass when interchange is real | p. 439 |
+| Fits into a transaction opened by the application | p. 434 | Manage the transaction itself | p. 432 |
 
 ---
 
-## 16. Tableau — Avertissements de persistance
+## 16. Table — Persistence warnings
 
-| Avertissement | Conséquence | Page |
+| Warning | Consequence | Page |
 |---|---|---|
-| Créer un agrégat sans l'ajouter au repository | L'instance est ramassée par le GC, jamais persistée | p. 393 |
-| `add()` retournant `boolean` | Le `true` ne garantit pas le commit ; `void` est plus honnête | p. 408 |
-| `addAll`/`removeAll` comme politique | La règle n'est pas applicative : un client peut boucler sur `add()` | p. 408 |
-| Suppression physique alors que la suppression est interdite | Perte de données référentielles, historiques ou légales | p. 409 |
-| Un-à-un bidirectionnel sans cascade explicite | Ligne interne orpheline en base | p. 413-414 |
-| Cascade par *ORM life cycle events* | Persistance pilotée par l'agrégat ; pratique que Vernon refuse | p. 414 |
-| Data fabric sans sérialisation compacte | Coût en octets, lenteur, clients limités à Java | p. 419-420 |
-| `removeAll` sur Coherence en cas de panne | Suppression partielle de la collection | p. 424 |
-| Migration de champ BSON non relue | Les documents jamais réécrits gardent l'ancien nom de champ | p. 427 |
-| Finder spécialisé par sous-classe | `ClassCastException` ou finder sans résultat | p. 438-439 |
-| Type encodé dans l'identité | Le client résout le type et se couple aux opérations distinctes | p. 439 |
-| Nombre élevé de *use case optimal queries* | « Repository masks Aggregate mis-design » ; envisager CQRS | p. 432 |
-| Finder sur parties internes par commodité | Violation du contrat d'agrégat | p. 431 |
-| Logique métier en procédure stockée | Code hors du Ubiquitous Language et hors de la vue de l'équipe | p. 441 |
-| Transaction multi-agrégats validée en test | Échec sévère en production sous concurrence | p. 437 |
+| Creating an aggregate without adding it to the repository | The instance is garbage-collected, never persisted | p. 393 |
+| `add()` returning `boolean` | `true` does not guarantee commit; `void` is more honest | p. 408 |
+| `addAll`/`removeAll` as policy | The rule is not applicative: a client can loop on `add()` | p. 408 |
+| Physical deletion when deletion is forbidden | Loss of referential, historical, or legal data | p. 409 |
+| Bidirectional one-to-one without explicit cascade | Orphan internal row in the database | p. 413-414 |
+| Cascading by *ORM life cycle events* | Persistence driven by the aggregate; practice Vernon refuses | p. 414 |
+| Data fabric without compact serialization | Byte cost, slowness, clients limited to Java | p. 419-420 |
+| `removeAll` on Coherence on failure | Partial deletion of the collection | p. 424 |
+| BSON field migration never reread | Documents never rewritten keep the old field name | p. 427 |
+| Finder specialized by subclass | `ClassCastException` or empty-result finder | p. 438-439 |
+| Type encoded in identity | The client resolves the type and couples to distinct operations | p. 439 |
+| High number of *use case optimal queries* | "Repository masks Aggregate mis-design"; consider CQRS | p. 432 |
+| Finder on internal parts by convenience | Violation of the aggregate contract | p. 431 |
+| Business logic in a stored procedure | Code outside the Ubiquitous Language and outside the team's view | p. 441 |
+| Multi-aggregate transaction validated in tests | Severe failure in production under concurrency | p. 437 |
 
 ---
 
-## Signaux d'alerte
+## Warning signals
 
-- Un agrégat créé par `new` directement dans la couche application, avec un `TenantId` fourni à la main.
-- Un constructeur d'agrégat public alors qu'une factory sur la racine existe.
-- Une factory qui rend un agrégat sans que personne ne l'ajoute au repository.
-- Une factory sur racine appelée dans une boucle, sans cache de la racine : un chargement par élément.
-- Un repository avec `save()` **et** une interface qui se dit « collection » : le mensonge n'est plus tenu.
-- Un `save()` après chaque setter, ou un `save()` dans une boucle sur des agrégats différents.
-- Un `boolean` retourné par `add()`, ou un `Optional` qui masque l'absence de commit.
-- Une méthode de repository qui rend une entité **interne** à un agrégat.
-- Un finder `warbleOf(id)` / `wonkleOf(id)` : la hiérarchie fuit dans l'interface.
-- Un `count()` sur chaque repository, ou des finders « pour l'écran » disséminés.
-- Une transaction ouverte dans un agrégat, un `@Transactional` sur une entité, un `commit()` dans un domaine.
-- Un test de repository qui ne nettoie pas le store entre deux exécutions : les comptages deviennent faux.
-- Une implémentation en mémoire qui ne vérifie pas le tenant dans `productOfId()`.
+- An aggregate created by `new` directly in the application layer, with a `TenantId` provided by hand.
+- A public aggregate constructor when a factory on the root exists.
+- A factory returning an aggregate without anyone adding it to the repository.
+- A root factory called in a loop, without caching the root: one load per element.
+- A repository with `save()` **and** an interface claiming to be a "collection": the lie is no longer held.
+- A `save()` after every setter, or a `save()` in a loop over different aggregates.
+- A `boolean` returned by `add()`, or an `Optional` masking the absence of commit.
+- A repository method returning an entity **internal** to an aggregate.
+- A finder `warbleOf(id)` / `wonkleOf(id)`: the hierarchy leaks into the interface.
+- A `count()` on each repository, or finders "for the screen" scattered around.
+- A transaction opened in an aggregate, an `@Transactional` on an entity, a `commit()` in a domain.
+- A repository test that does not clean the store between runs: counts become false.
+- An in-memory implementation that does not check the tenant in `productOfId()`.
 
-## Ce que le livre interdit
+## What the book forbids
 
-- **Gérer les transactions dans le domaine.** « The domain model and its encompassing Domain Layer is never the correct place to manage transactions » (p. 432). La transaction appartient à la façade applicative.
-- **Un repository pour autre chose qu'un agrégat.** « Strictly speaking, only Aggregates have Repositories » (p. 402). Les entités internes s'atteignent par traversée.
-- **Exposer les parties internes d'un agrégat par le repository.** Si la racine ne l'autorise pas en navigation, le repository ne doit pas le permettre (p. 431).
-- **Laisser un agrégat piloter sa persistance.** « DDD experts avoid Aggregate-managed persistence as a rule of thumb » (p. 414). Pas de cascade par événements de cycle de vie ORM.
-- **Accepter deux fois le même agrégat dans un repository orienté collection.** La sémantique est celle d'un `Set` : le second ajout est un no-op (p. 404).
-- **« Re-sauver » un objet modifié déjà détenu par un repository orienté collection.** C'est le mécanisme qui suit les changements (p. 404).
-- **Exposer des exceptions du framework de persistance.** Elles sont traduites à la frontière du repository (p. 413).
-- **Faire du CRUD fin sur les parties d'un agrégat.** C'est le propre du DAO, et c'est à éviter dans un modèle riche (p. 441).
-- **Mettre la logique métier dans une procédure stockée** quand aucune exigence non fonctionnelle ne l'impose (p. 441).
-- **Valider une frontière de transaction multi-agrégats sur la seule foi d'un test.** Le test ne reproduit pas la concurrence de production (p. 437).
+- **Managing transactions in the domain.** "The domain model and its encompassing Domain Layer is never the correct place to manage transactions" (p. 432). The transaction belongs to the application facade.
+- **A repository for anything other than an aggregate.** "Strictly speaking, only Aggregates have Repositories" (p. 402). Internal entities are reached by traversal.
+- **Exposing an aggregate's internal parts through the repository.** If the root does not allow them by navigation, the repository must not allow them (p. 431).
+- **Letting an aggregate drive its persistence.** "DDD experts avoid Aggregate-managed persistence as a rule of thumb" (p. 414). No cascade through ORM life-cycle events.
+- **Accepting the same aggregate twice in a collection-oriented repository.** Semantics are those of a `Set`: the second addition is a no-op (p. 404).
+- **"Re-saving" a modified object already held by a collection-oriented repository.** It is the mechanism that tracks changes (p. 404).
+- **Exposing persistence framework exceptions.** They are translated at the repository boundary (p. 413).
+- **Doing fine CRUD on the parts of an aggregate.** It is the DAO's own, and is to be avoided in a rich model (p. 441).
+- **Putting business logic in a stored procedure** when no non-functional requirement imposes it (p. 441).
+- **Validating a multi-aggregate transaction boundary on the sole faith of a test.** The test does not reproduce production concurrency (p. 437).
 
-Ce que le livre n'interdit pas, et qu'il faut lire comme une nuance : un repository orienté persistance reste légitime ; un repository peut rendre un value object ; une fonction de data grid exécutée dans le store n'est pas une trahison ; et si le contexte n'utilise pas d'agrégats, on peut se passer de repositories (p. 402, 418, 431-432, 441).
+What the book does not forbid, and which must be read as a nuance: a persistence-oriented repository remains legitimate; a repository may return a value object; a data grid function executed in the store is not a betrayal; and if the context does not use aggregates, one can do without repositories (p. 402, 418, 431-432, 441).

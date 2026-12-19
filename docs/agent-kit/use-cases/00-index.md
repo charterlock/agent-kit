@@ -1,54 +1,54 @@
 # Writing Effective Use Cases — Alistair Cockburn
 
-**Source** : manuscrit de pré-publication (« weuc-draft1.PDF », 1999), 204 pages, en préparation pour Addison-Wesley (parution 2000). La pagination citée est celle du fichier : « Page N of 204 » figure en pied de chaque page. L'édition reliée diffère.
+**Source**: pre-publication manuscript ("weuc-draft1.PDF", 1999), 204 pages, being prepared for Addison-Wesley (published 2000). The pagination cited is that of the file: "Page N of 204" appears at the foot of each page. The bound edition differs.
 
-## Ce que le livre apporte
+## What the book provides
 
-Une méthode complète pour écrire un cas d'usage lisible : à quel niveau de but se placer, quels acteurs et quels intérêts représenter, comment écrire un scénario nominal, comment lister et rédiger les extensions, et comment juger la qualité d'un cas d'usage.
+A complete method for writing a readable use case: which goal level to sit at, which actors and interests to represent, how to write a main success scenario, how to list and write extensions, and how to judge the quality of a use case.
 
-Le livre est né d'un constat : « the problem is that writing use cases is fundamentally an exercise in writing natural language essays » (p. 115). Il ne donne donc pas une notation, mais des règles d'écriture et des tests de passage.
+The book was born from an observation: "the problem is that writing use cases is fundamentally an exercise in writing natural language essays" (p. 115). It therefore gives no notation, but writing rules and passing tests.
 
-## Ce que le livre ne donne pas
+## What the book does not provide
 
-- **Aucune méthode de découpe de story.** La découpe appartient à Cohn (`user-stories`).
-- **Aucune notation graphique utile.** L'auteur défend le texte contre les ellipses : le diagramme UML de cas d'usage n'est « not a notation for capturing use cases » (p. 71).
-- **Aucune gestion de projet agile.** Les chapitres sur l'estimation et le suivi (p. 110 et suivantes) sont hors du périmètre opérationnel de ce kit.
-- **Aucune règle de test.** Le lien vers les cas de test est traité en quelques pages (p. 103), le sujet appartient à `outside-in-tdd` et `tdd-by-example`.
-- **Aucune réponse sur le format de fichier.** Le livre est écrit avant les outils modernes ; les questions d'outil (p. 141) sont datées.
+- **No story-slicing method.** Slicing belongs to Cohn (`user-stories`).
+- **No useful graphical notation.** The author defends text against ellipses: the UML use case diagram is "not a notation for capturing use cases" (p. 71).
+- **No agile project management.** The chapters on estimation and tracking (p. 110 and following) are outside the operational scope of this kit.
+- **No testing rule.** The link to test cases is covered in a few pages (p. 103); the subject belongs to `outside-in-tdd` and `tdd-by-example`.
+- **No answer on file format.** The book was written before modern tools; tool questions (p. 141) are dated.
 
-## Carte des fichiers
+## File map
 
-| Fichier | Pages | Contenu |
+| File | Pages | Content |
 |---|---|---|
-| `01-what-is-a-use-case.md` | 13-27 | définition, types de cas d'usage, récit d'usage, place dans le fichier d'exigences, précision et tolérance |
-| `02-actors-goals-scope.md` | 28-53 | acteurs, parties prenantes, portée de conception, niveaux de but, liste acteur-but |
-| `03-scenario-anatomy.md` | 54-71 | précondition, condition de succès, protection en cas d'échec, scénario nominal, style d'écriture, gabarits |
-| `04-extensions-and-failures.md` | 72-82 | conditions d'extension, réparation et remontée des échecs, variations technologiques, cas d'usage d'extension |
-| `05-use-case-set-and-requirements.md` | 83-99 | l'ensemble des cas d'usage, processus métier, boîte blanche, exigences manquantes, descriptions de données, relations UML |
-| `06-writing-reminders-and-quality.md` | 115-142 | recette en douze étapes, tests de qualité, deux sorties, pré/postconditions, valeurs essentielles, planification |
-| `07-mistakes-and-samples.md` | 143-184 | quatre erreurs corrigées, échantillons d'écriture, cas d'usage CRUD et framework |
-| `08-process-and-standards.md` | 185-196 | travail en binôme, retour d'expérience, cinq standards de projet |
+| `01-what-is-a-use-case.md` | 13-27 | definition, types of use case, system-in-use story, place in the requirements document, precision and tolerance |
+| `02-actors-goals-scope.md` | 28-53 | actors, stakeholders, design scope, goal levels, actor-goal list |
+| `03-scenario-anatomy.md` | 54-71 | precondition, success end condition, failure protection, main success scenario, writing style, templates |
+| `04-extensions-and-failures.md` | 72-82 | extension conditions, repairing and propagating failures, technology variations, extension use cases |
+| `05-use-case-set-and-requirements.md` | 83-99 | the set of use cases, business processes, white box, missing requirements, data descriptions, UML relationships |
+| `06-writing-reminders-and-quality.md` | 115-142 | twelve-step recipe, quality tests, two outputs, pre/postconditions, essential values, planning |
+| `07-mistakes-and-samples.md` | 143-184 | four corrected mistakes, writing samples, CRUD and framework use cases |
+| `08-process-and-standards.md` | 185-196 | pair work, lessons learned, five project standards |
 
-Les pages 100-114 (mapping vers UI, design et tests, CRUD, forces, outils, échelle, estimation, métamodèle), 197-199 (autres voix, discussions) et 200-203 (glossaire, index des questions) ne sont pas digérées ici : elles n'ajoutent pas de règle d'écriture, ou sont datées.
+Pages 100-114 (mapping to UI, design and tests, CRUD, forces, tools, scale, estimation, metamodel), 197-199 (other voices, discussions) and 200-203 (glossary, question index) are not digested here: they add no writing rule, or are dated.
 
-## Comment lire
+## How to read
 
-1. **Avant d'écrire** : `02-actors-goals-scope.md` pour choisir le niveau de but et la portée.
-2. **Pendant l'écriture** : `03-scenario-anatomy.md` pour le scénario nominal, `04-extensions-and-failures.md` pour les branches.
-3. **Avant de livrer** : `06-writing-reminders-and-quality.md`, section « Tests de passage ».
-4. **Pour corriger un cas d'usage illisible** : `07-mistakes-and-samples.md`.
+1. **Before writing**: `02-actors-goals-scope.md` to choose the goal level and scope.
+2. **While writing**: `03-scenario-anatomy.md` for the main success scenario, `04-extensions-and-failures.md` for branches.
+3. **Before delivering**: `06-writing-reminders-and-quality.md`, section "Passing tests".
+4. **To fix an unreadable use case**: `07-mistakes-and-samples.md`.
 
-## Vocabulaire conservé en anglais
+## Vocabulary kept in English
 
-Les termes du livre sont gardés dans leur forme d'origine, car ils portent la méthode : *use case*, *scenario*, *main success scenario*, *extension*, *actor*, *stakeholder*, *design scope*, *goal level*, *user-goal / blue / sea level*, *strategic / white*, *subfunction / indigo*, *fully dressed*, *casual*.
+The book's terms are kept in their original form, because they carry the method: *use case*, *scenario*, *main success scenario*, *extension*, *actor*, *stakeholder*, *design scope*, *goal level*, *user-goal / blue / sea level*, *strategic / white*, *subfunction / indigo*, *fully dressed*, *casual*.
 
-## Articulation avec le reste du kit
+## Relationship with the rest of the kit
 
 | Question | Skill |
 |---|---|
-| Découper une story, juger sa readiness | `user-stories` |
-| Écrire le cas d'usage et ses scénarios | ce livre |
-| Décider ce qui prouve que la fonctionnalité est finie | `outside-in-tdd` |
-| Coder le comportement, test par test | `tdd-by-example` |
+| Slice a story, judge its readiness | `user-stories` |
+| Write the use case and its scenarios | this book |
+| Decide what proves the feature is done | `outside-in-tdd` |
+| Code the behavior, test by test | `tdd-by-example` |
 
-Cockburn et Cohn ne se contredisent pas : Cohn découpe et priorise, Cockburn outille l'écriture du scénario. Le mot « scénario » garde deux sens dans le kit ; l'arbitrage est dans `docs/agent-kit/skills-map.md`.
+Cockburn and Cohn do not contradict each other: Cohn slices and prioritizes, Cockburn provides the tooling for writing the scenario. The word "scenario" keeps two meanings in the kit; the arbitration is in `docs/agent-kit/skills-map.md`.

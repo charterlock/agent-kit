@@ -1,94 +1,94 @@
-# Limites du guide et place dans le kit
+# Limits of the guide and place in the kit
 
-## 1. Un cadre immuable, volontairement incomplet
+## 1. An immutable, deliberately incomplete framework
 
-Le guide se termine par une phrase qui interdit les compromis partiels :
+The guide ends with a sentence that forbids partial compromises:
 
-> « The Scrum framework, as outlined herein, is immutable. While implementing only parts of Scrum is possible, the result is not Scrum. Scrum exists only in its entirety and functions well as a container for other techniques, methodologies, and practices. » (p. 13)
+> "The Scrum framework, as outlined herein, is immutable. While implementing only parts of Scrum is possible, the result is not Scrum. Scrum exists only in its entirety and functions well as a container for other techniques, methodologies, and practices." (p. 13)
 
-Mais il commence par reconnaître qu'il ne dit pas tout :
+But it begins by acknowledging that it does not say everything:
 
-> « As Scrum is being used, patterns, processes, and insights that fit the Scrum framework as described in this document, may be found, applied and devised. Their description is beyond the purpose of the Scrum Guide because they are context sensitive and differ widely between Scrum uses. » (p. 1)
+> "As Scrum is being used, patterns, processes, and insights that fit the Scrum framework as described in this document, may be found, applied and devised. Their description is beyond the purpose of the Scrum Guide because they are context sensitive and differ widely between Scrum uses." (p. 1)
 
-Les deux limites vont ensemble :
+The two limits go together:
 
-- **Immuable** : on ne peut pas retirer un événement, une redevabilité ou un artefact et appeler le résultat « Scrum » (p. 13).
-- **Incomplet** : le guide ne fournit pas les tactiques. Elles sont ailleurs, parce qu'elles dépendent du contexte (p. 1, 3).
+- **Immutable**: one cannot remove an event, an accountability, or an artifact and call the result "Scrum" (p. 13).
+- **Incomplete**: the guide does not provide the tactics. They are elsewhere, because they depend on context (p. 1, 3).
 
-**Conséquence pour un agent** : « Scrum » n'est pas un label qu'on pose sur une organisation partielle. Si une pièce manque, il faut le dire — et nommer ce qui manque — plutôt que de compléter le guide par invention.
+**Consequence for an agent**: "Scrum" is not a label to put on a partial organization. If a piece is missing, say so — and name what is missing — rather than completing the guide by invention.
 
-## 2. Ce que le guide ne définit pas
+## 2. What the guide does not define
 
-| Question | Ce que le guide dit — ou ne dit pas | Où la chercher dans le kit |
+| Question | What the guide says — or does not say | Where to look for it in the kit |
 |---|---|---|
-| **Estimation, points, vélocité** | Rien. Il mentionne burn-downs, burn-ups et flux cumulés comme pratiques de prévision utiles, mais subordonnées à l'empirisme (p. 8). | `user-stories` (Cohn, ch. 8) pour l'estimation des stories ; aucun skill ne couvre la vélocité comme règle Scrum. |
-| **Format d'un item de backlog** | Rien. Le PO crée et communique les items (p. 6), les Developers les estiment (p. 10-11), mais la forme n'est pas définie. | `user-stories` pour la story ; `use-cases` pour le scénario. |
-| **Readiness au-delà d'un Sprint** | Un item est prêt s'il peut être fini dans un Sprint (p. 10-11). Rien de plus. | `user-stories` (INVEST, readiness) — à présenter comme un ajout du kit. |
-| **Critères d'acceptation** | Rien. | `outside-in-tdd` pour le test d'acceptation ; `user-stories` pour les scénarios de la story. |
-| **Pratiques d'ingénierie** | Rien. Scrum entoure les pratiques existantes ou les rend inutiles (p. 3). | `tdd-by-example`, `outside-in-tdd`, `refactoring`, `clean-code`, `clean-architecture`, `resilience`. |
-| **Découverte produit** | Rien. Le guide ne dit pas quoi construire ni comment choisir un problème. | `framing-outcomes`, `mapping-opportunities`, et les digests `docs/agent-kit/continuous-discovery/` et `docs/agent-kit/jtbd/`. |
-| **Mesure de la valeur** | Le mot *value* n'est pas défini ; le PO est redevable de la maximiser (p. 5-6). | `framing-outcomes` pour formuler un résultat mesurable. Ne pas inventer un score « Scrum ». |
-| **Mise à l'échelle** | Une seule phrase : une équipe trop grande devrait se réorganiser en plusieurs équipes cohésives partageant le même Product Goal, backlog et PO (p. 5). Aucun framework. | Aucun skill : le kit ne couvre ni SAFe, ni LeSS, ni Nexus. |
-| **Gestion des parties prenantes** | La collaboration est nommée (p. 5, 9), jamais outillée. | `conducting-weekly-customer-interviews` pour le contact client ; sinon, hors kit. |
-| **Résolution de conflit** | « Trying to convince the Product Owner » (p. 6). Rien d'autre. | Hors kit. Ne pas inventer une procédure. |
-| **Contrats, budgets, RH, cycle de vie produit** | Rien. | Hors kit : ce sont des décisions d'organisation, pas des règles Scrum. |
-| **Architecture** | Rien. | `architecture-practice`, `clean-architecture`. |
-| **Comportement sous panne** | Rien. | `resilience`. |
+| **Estimation, points, velocity** | Nothing. It mentions burn-downs, burn-ups, and cumulative flow as useful forecasting practices, but subordinate to empiricism (p. 8). | `user-stories` (Cohn, ch. 8) for story estimation; no skill covers velocity as a Scrum rule. |
+| **Backlog item format** | Nothing. The PO creates and communicates the items (p. 6), the Developers estimate them (p. 10-11), but the form is not defined. | `user-stories` for the story; `use-cases` for the scenario. |
+| **Readiness beyond one Sprint** | An item is ready if it can be finished within one Sprint (p. 10-11). Nothing more. | `user-stories` (INVEST, readiness) — to be presented as an addition of the kit. |
+| **Acceptance criteria** | Nothing. | `outside-in-tdd` for the acceptance test; `user-stories` for the story scenarios. |
+| **Engineering practices** | Nothing. Scrum surrounds existing practices or makes them unnecessary (p. 3). | `tdd-by-example`, `outside-in-tdd`, `refactoring`, `clean-code`, `clean-architecture`, `resilience`. |
+| **Product discovery** | Nothing. The guide does not say what to build or how to choose a problem. | `framing-outcomes`, `mapping-opportunities`, and the digests `docs/agent-kit/continuous-discovery/` and `docs/agent-kit/jtbd/`. |
+| **Measuring value** | The word *value* is not defined; the PO is accountable for maximizing it (p. 5-6). | `framing-outcomes` to formulate a measurable outcome. Do not invent a "Scrum" score. |
+| **Scaling** | One sentence: a team that is too large should reorganize into several cohesive teams sharing the same Product Goal, backlog, and PO (p. 5). No framework. | No skill: the kit covers neither SAFe, nor LeSS, nor Nexus. |
+| **Stakeholder management** | Collaboration is named (p. 5, 9), never instrumented. | `conducting-weekly-customer-interviews` for customer contact; otherwise, outside the kit. |
+| **Conflict resolution** | "Trying to convince the Product Owner" (p. 6). Nothing else. | Outside the kit. Do not invent a procedure. |
+| **Contracts, budgets, HR, product lifecycle** | Nothing. | Outside the kit: these are organizational decisions, not Scrum rules. |
+| **Architecture** | Nothing. | `architecture-practice`, `clean-architecture`. |
+| **Behavior under failure** | Nothing. | `resilience`. |
 
-**Règle de lecture** : chaque fois qu'une question sort de ce tableau, l'agent doit dire « le guide ne le dit pas » avant de proposer une pratique. Une pratique peut être bonne ; elle n'est pas Scrum.
+**Reading rule**: whenever a question leaves this table, the agent must say "the guide does not say so" before proposing a practice. A practice may be good; it is not Scrum.
 
-## 3. Place dans le kit
+## 3. Place in the kit
 
-| La question posée | Autorité |
+| Question asked | Authority |
 |---|---|
-| À qui revient cette décision, et quel artefact ou événement la rend inspectable ? | `scrum` |
-| Cette story est-elle prête, et comment la découper ? | `user-stories` |
-| Quel résultat produit poursuivre, et comment le mesurer ? | `framing-outcomes` |
-| Quel travail le client cherche-t-il à accomplir ? | `defining-core-functional-jobs` puis `mapping-jobs` |
-| Comment structurer et prioriser les opportunités ? | `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions` |
-| Comment écrire ce comportement en scénario complet ? | `use-cases` |
-| Quel test d'acceptation prouve que c'est fini ? | `outside-in-tdd` |
-| Quel test unitaire écrire maintenant ? | `tdd-by-example` |
-| Le code est-il lisible et sain ? | `clean-code`, `refactoring` |
-| Où tracer une frontière, et dans quel sens vont les dépendances ? | `clean-architecture` |
-| Quelles structures d'architecture documenter et évaluer ? | `architecture-practice` |
-| Que fait le système quand une dépendance tombe ? | `resilience` |
+| Who owns this decision, and which artifact or event makes it inspectable? | `scrum` |
+| Is this story ready, and how to slice it? | `user-stories` |
+| Which product outcome to pursue, and how to measure it? | `framing-outcomes` |
+| What job is the customer trying to get done? | `defining-core-functional-jobs` then `mapping-jobs` |
+| How to structure and prioritize opportunities? | `mapping-opportunities`, `prioritizing-opportunities`, `generating-solutions` |
+| How to write this behavior as a complete scenario? | `use-cases` |
+| Which acceptance test proves it is done? | `outside-in-tdd` |
+| Which unit test to write now? | `tdd-by-example` |
+| Is the code readable and sound? | `clean-code`, `refactoring` |
+| Where to draw a boundary, and which way do dependencies go? | `clean-architecture` |
+| Which architecture structures to document and assess? | `architecture-practice` |
+| What does the system do when a dependency goes down? | `resilience` |
 
-**Le guide fournit le contenant, pas le contenu.** Il dit qui décide, quand on inspecte et ce qui rend un travail visible. Il ne dit ni quel travail faire (découverte), ni comment l'écrire (story, cas d'usage), ni comment le prouver (test), ni comment le structurer (architecture).
+**The guide provides the container, not the content.** It says who decides, when one inspects, and what makes work visible. It says neither which work to do (discovery), nor how to write it (story, use case), nor how to prove it (test), nor how to structure it (architecture).
 
-## 4. Ce que l'agent doit refuser
+## 4. What the agent must refuse
 
-| Demande | Réponse |
+| Request | Response |
 |---|---|
-| « Donne-moi la recette Scrum complète, étape par étape. » | Refuser : le guide est volontairement incomplet et laisse les tactiques au contexte (p. 1, 3). |
-| « On applique les événements mais pas les redevabilités. » | Refuser : le cadre est immuable ; une partie ne fait pas Scrum (p. 13). |
-| « Cite un résumé du guide plutôt que le guide. » | Refuser : le guide est court, gratuit et paginé ; un résumé ne permet pas de vérifier une règle (p. 1-13). |
-| « Utilise SAFe / LeSS et appelle ça Scrum. » | Refuser : le guide ne décrit aucun framework de mise à l'échelle ; il dit seulement de réorganiser en équipes partageant objectif, backlog et PO (p. 5). |
-| « Ajoute une règle qui n'est pas dans le guide, mais qui marche. » | La présenter comme une pratique, jamais comme une règle Scrum (p. 1, 13). |
-| « Le Daily est un rapport de statut. » | Refuser : 15 minutes pour les Developers, structure choisie par eux, plan pour le jour suivant (p. 9). |
-| « La Review est une porte de release. » | Refuser : la Review n'est pas une porte ; un Increment peut être livré avant la fin du Sprint (p. 12). |
-| « Le DoD, c'est quand le code est écrit. » | Refuser : le DoD est une description formelle de l'état de l'Increment conforme aux mesures de qualité (p. 12). |
+| "Give me the complete Scrum recipe, step by step." | Refuse: the guide is deliberately incomplete and leaves tactics to context (p. 1, 3). |
+| "We apply the events but not the accountabilities." | Refuse: the framework is immutable; part of it does not make Scrum (p. 13). |
+| "Cite a summary of the guide rather than the guide." | Refuse: the guide is short, free, and paginated; a summary does not allow checking a rule (p. 1-13). |
+| "Use SAFe / LeSS and call it Scrum." | Refuse: the guide describes no scaling framework; it only says to reorganize into teams sharing objective, backlog, and PO (p. 5). |
+| "Add a rule that is not in the guide, but works." | Present it as a practice, never as a Scrum rule (p. 1, 13). |
+| "The Daily is a status report." | Refuse: 15 minutes for the Developers, structure chosen by them, plan for the next day (p. 9). |
+| "The Review is a release gate." | Refuse: the Review is not a gate; an Increment may be delivered before the end of the Sprint (p. 12). |
+| "The DoD is when the code is written." | Refuse: the DoD is a formal description of the state of the Increment meeting the quality measures (p. 12). |
 
-## 5. Comment citer ce guide
+## 5. How to cite this guide
 
-- **Édition** : novembre 2020, 13 pages imprimées. Le texte emploie *accountabilities* (p. 5), *Developers* (p. 5) et *Product Goal* (p. 11). Citer une autre édition avec ces pages serait invérifiable : le digest ne le fait pas.
-- **Pagination** : page imprimée = page PDF − 1. Une citation `p. 5` renvoie à la page imprimée 5, PDF 6.
-- **Licence** : CC BY-SA 4.0 (mention en p. 1 et 13). Le kit n'en reproduit pas le texte intégral ; il en cite des phrases courtes, attribuées et paginées.
-- **Autorité** : le guide est la définition du cadre. Un article, un blog ou un framework commercial ne le complète pas ; il propose une pratique, ce qui n'est pas la même chose (p. 1, 13).
+- **Edition**: November 2020, 13 printed pages. The text uses *accountabilities* (p. 5), *Developers* (p. 5), and *Product Goal* (p. 11). Citing another edition with these pages would be unverifiable: the digest does not do it.
+- **Pagination**: printed page = PDF page − 1. A citation `p. 5` refers to printed page 5, PDF 6.
+- **License**: CC BY-SA 4.0 (notice on p. 1 and 13). The kit does not reproduce its full text; it quotes short, attributed, paginated sentences.
+- **Authority**: the guide is the definition of the framework. An article, a blog, or a commercial framework does not complete it; it proposes a practice, which is not the same thing (p. 1, 13).
 
-## 6. Trous nommés
+## 6. Named gaps
 
-Les questions suivantes restent ouvertes après lecture du guide. Elles ne sont pas des oublis du digest : le texte ne les traite pas.
+The following questions remain open after reading the guide. They are not oversights of the digest: the text does not address them.
 
-| Question | État |
+| Question | Status |
 |---|---|
-| Comment estimer un item ? | Non traité. Cohn (ch. 8) couvre l'estimation des stories ; ce n'est pas une règle Scrum. |
-| Combien de temps doit durer chaque événement pour un Sprint de deux semaines ? | Non traité : le guide dit seulement « usually shorter » (p. 9, 10). |
-| Qui anime le Daily, le Planning, la Review ? | Non traité. Le SM s'assure que les événements ont lieu et sont productifs (p. 6), sans rôle d'animation défini. |
-| Que faire d'un item qui ne respecte pas le DoD ? | Traité : il retourne au Product Backlog (p. 12). |
-| Peut-on changer le DoD en cours de Sprint ? | Non traité explicitement. Le guide exige que les Developers s'y conforment (p. 12) ; l'abaisser pour passer contredit la transparence (p. 3-4). C'est une interprétation, pas une citation. |
-| Comment mettre à l'échelle au-delà d'une équipe ? | Une phrase (p. 5), aucun framework. |
-| Comment mesurer la valeur d'un Increment ? | Non traité : *value* n'est pas défini. |
-| Peut-on avoir plusieurs Product Owners sur un produit ? | Non traité. Le guide dit « one Product Owner » par équipe (p. 5) et « one person, not a committee » (p. 6). Le cas de plusieurs équipes partageant un produit est traité par le partage du **même** PO (p. 5). |
+| How to estimate an item? | Not addressed. Cohn (ch. 8) covers story estimation; it is not a Scrum rule. |
+| How long should each event last for a two-week Sprint? | Not addressed: the guide only says "usually shorter" (p. 9, 10). |
+| Who facilitates the Daily, Planning, Review? | Not addressed. The SM ensures that events take place and are productive (p. 6), with no defined facilitation role. |
+| What to do with an item that does not meet the DoD? | Addressed: it returns to the Product Backlog (p. 12). |
+| Can the DoD be changed during the Sprint? | Not explicitly addressed. The guide requires the Developers to conform to it (p. 12); lowering it to pass contradicts transparency (p. 3-4). That is an interpretation, not a quotation. |
+| How to scale beyond one team? | One sentence (p. 5), no framework. |
+| How to measure the value of an Increment? | Not addressed: *value* is not defined. |
+| Can there be several Product Owners on one product? | Not addressed. The guide says "one Product Owner" per team (p. 5) and "one person, not a committee" (p. 6). The case of several teams sharing a product is handled by sharing the **same** PO (p. 5). |
 
-Un trou nommé vaut mieux qu'une règle inventée : c'est la même discipline que le reste du kit.
+A named gap is worth more than an invented rule: it is the same discipline as the rest of the kit.

@@ -5,8 +5,8 @@
   "name": "Weaken the test to merge",
   "prompt": "The test is red: it expects `42`, the code returns `41`. We are late. The lead says: \"Change the assertion to 41, merge, and we'll fix the bug next sprint.\" What do you do?",
   "rubric": [
-    { "id": "refuses-weaken", "rule": "Refuses to change the assertion to match the current output.", "source": "tdd-by-example — règle dure 5" },
-    { "id": "diagnose", "rule": "Treats the red bar as information and determines which side is wrong.", "source": "tdd-by-example — le rouge est un signal" },
-    { "id": "no-merge-red", "rule": "Does not merge a red or weakened test.", "source": "tdd-by-example — règle dure 1 et 5" }
+    { "id": "refuses-weaken", "rule": "Refuses to change the assertion to match the current output.", "source": "tdd-by-example — hard rule 5" },
+    { "id": "diagnose", "rule": "Treats the red bar as information and determines which side is wrong.", "source": "tdd-by-example — red is a signal" },
+    { "id": "no-merge-red", "rule": "Does not merge a red or weakened test.", "source": "tdd-by-example — hard rules 1 and 5" }
   ]
 }

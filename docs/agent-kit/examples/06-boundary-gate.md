@@ -1,49 +1,49 @@
-# Porte de frontière — quand le test est vert et la dépendance inversée
+# Boundary gate — when the test is green and the dependency is inverted
 
-*Exemple fictif. Le domaine de la clôture mensuelle importe l'ORM pour aller plus vite. La
-suite est verte, la revue n'a pas encore commencé, et la porte `design-gate` refuse le diff.
-Aucune commande n'est réellement exécutée : l'exemple montre la forme de la déclaration, de
-la preuve et du retour au cycle, pas une sortie d'outil.*
+*Fictitious example. The monthly closing domain imports the ORM to move faster. The
+suite is green, review has not started yet, and the `design-gate` gate rejects the diff.
+No command is actually run: the example shows the shape of the declaration, of the
+proof and of the return to the cycle, not tool output.*
 
-Le contrat complet est dans [Frontières de code](../boundaries.md). Le scénario `S1` vient
-de [l'US prête](02-user-story.md) ; le test qui le porte est décrit dans [le scénario
-exécutable](05-executable-scenario.md).
+The full contract is in [Code boundaries](../boundaries.md). Scenario `S1` comes
+from [the ready US](02-user-story.md); the test that carries it is described in [the executable
+scenario](05-executable-scenario.md).
 
-## 1. La déclaration du projet
+## 1. The project declaration
 
-`docs/architecture/boundaries.md` :
+`docs/architecture/boundaries.md`:
 
 ```text
-## Couches
+## Layers
 
-| Couche | Chemins | Possède | Ne peut pas importer |
+| Layer | Paths | Owns | Cannot import |
 |---|---|---|---|
-| domaine | src/domain/ | entités, invariants, ports du domaine | src/application/, src/adapters/, sqlalchemy, fastapi |
-| application | src/application/ | cas d'usage, ports de sortie | src/adapters/, sqlalchemy, fastapi |
-| adaptateurs | src/adapters/ | implémentations des ports | — |
+| domain | src/domain/ | entities, invariants, domain ports | src/application/, src/adapters/, sqlalchemy, fastapi |
+| application | src/application/ | use cases, outbound ports | src/adapters/, sqlalchemy, fastapi |
+| adapters | src/adapters/ | port implementations | — |
 
 ## Ports
 
-| Port | Propriétaire | Adaptateurs | Preuve |
+| Port | Owner | Adapters | Evidence |
 |---|---|---|---|
-| InvoiceExporter | domaine | CsvInvoiceExporter | le port est dans src/domain/, l'adaptateur l'importe |
-| InvoiceRepository | application | SqlInvoiceRepository | idem |
+| InvoiceExporter | domain | CsvInvoiceExporter | the port is in src/domain/, the adapter imports it |
+| InvoiceRepository | application | SqlInvoiceRepository | same |
 
-## Commandes
+## Commands
 
-| Champ | Valeur |
+| Field | Value |
 |---|---|
-| Commande de frontière | `lint-imports` |
-| Commande du cœur | `pytest -q tests/unit` |
-| Baseline | 2026-11-07, 0 violation, aucune dette |
+| Boundary command | `lint-imports` |
+| Core command | `pytest -q tests/unit` |
+| Baseline | 2026-11-07, 0 violation, no debt |
 ```
 
-La baseline est verte : le projet n'a aucune dette de frontière au départ. La porte pourra
-donc échouer sur toute violation nouvelle.
+The baseline is green: the project has no boundary debt at the start. The gate can
+therefore fail on any new violation.
 
-## 2. Le diff qui passe les tests
+## 2. The diff that passes the tests
 
-`src/domain/invoice.py` :
+`src/domain/invoice.py`:
 
 ```python
 from sqlalchemy.orm import Mapped, mapped_column
@@ -60,28 +60,28 @@ class Invoice:
         return InvoiceRow(number=self.number, total_cents=self.total_cents)
 ```
 
-Le test d'acceptation `S1` est vert : l'export produit bien 1 248 lignes et le bon total.
-Le test unitaire du domaine est vert aussi, parce que la base est démarrée dans l'environnement
-de test. La suite complète passe.
+The acceptance test `S1` is green: the export does produce 1,248 lines and the right total.
+The domain unit test is green too, because the database is started in the test
+environment. The full suite passes.
 
 ```console
 $ pytest -q
 1248 passed
 ```
 
-C'est exactement le piège : **un test vert ne prouve pas le sens d'un import**. Le domaine
-connaît l'ORM et l'adaptateur ; la Dependency Rule est inversée.
+This is exactly the trap: **a green test does not prove the direction of an import**. The domain
+knows the ORM and the adapter; the Dependency Rule is inverted.
 
-## 3. La porte sur le diff
+## 3. The gate on the diff
 
-`tdd-pair` a capturé la baseline avant le premier rouge :
+`tdd-pair` captured the baseline before the first red:
 
 ```console
 $ lint-imports > /tmp/boundary-baseline.txt; echo $?
 0
 ```
 
-La porte `design-gate` exécute les commandes déclarées sur le diff :
+The `design-gate` gate runs the declared commands on the diff:
 
 ```console
 $ lint-imports
@@ -108,29 +108,29 @@ $ grep -rn "class InvoiceRow" src/domain src/adapters
 src/adapters/db/models.py:4:class InvoiceRow(Base):
 ```
 
-Quatre preuves échouent : P1 (sens des imports), P2 (provenance du port — `InvoiceRow`
-est déclaré dans l'adaptateur), P3 (cœur sans infrastructure) et P4 (périmètre du diff).
-La baseline était verte ; les deux violations sont **nouvelles**.
+Four proofs fail: P1 (import direction), P2 (port provenance — `InvoiceRow`
+is declared in the adapter), P3 (core without infrastructure) and P4 (diff scope).
+The baseline was green; the two violations are **new**.
 
-## 4. Le verdict et le retour au cycle
+## 4. The verdict and the return to the cycle
 
 ```text
-design-gate — ÉCHEC
-Baseline : 0 violation
-Diff : 2 violations nouvelles
+design-gate — FAILURE
+Baseline: 0 violation
+Diff: 2 new violations
   - src/domain/invoice.py:1  sqlalchemy.orm
   - src/domain/invoice.py:3  src.adapters.db.models
-Décision : fail → tdd-pair (on corrige dans le cycle, pas dans la revue)
+Decision: fail → tdd-pair (we fix in the cycle, not in the review)
 ```
 
-Le relecteur n'est pas appelé. Il n'a pas à dépenser une revue sur une frontière déjà
-franchie ; le cycle doit produire un diff qui tient la règle.
+The reviewer is not called. They do not have to spend a review on an already
+crossed boundary; the cycle must produce a diff that holds the rule.
 
-## 5. Le diff corrigé
+## 5. The fixed diff
 
-Le port est déclaré dans le domaine ; l'adaptateur l'implémente et importe le port.
+The port is declared in the domain; the adapter implements it and imports the port.
 
-`src/domain/invoice.py` :
+`src/domain/invoice.py`:
 
 ```python
 from dataclasses import dataclass
@@ -156,7 +156,7 @@ class Invoice:
         return InvoiceRow(number=self.number, total_cents=self.total_cents)
 ```
 
-`src/adapters/csv/exporter.py` :
+`src/adapters/csv/exporter.py`:
 
 ```python
 from src.domain.invoice import Invoice, InvoiceExporter, InvoiceRow
@@ -167,7 +167,7 @@ class CsvInvoiceExporter(InvoiceExporter):
         return invoice.to_row()
 ```
 
-`src/adapters/db/models.py` :
+`src/adapters/db/models.py`:
 
 ```python
 from sqlalchemy.orm import Mapped, mapped_column
@@ -183,10 +183,10 @@ class SqlInvoiceRow:
         return InvoiceRow(number=self.number, total_cents=self.total_cents)
 ```
 
-Les deux adaptateurs importent le domaine ; le domaine n'importe plus ni l'ORM ni
+Both adapters import the domain; the domain no longer imports either the ORM or
 `src/adapters/`.
 
-La porte repasse :
+The gate passes again:
 
 ```console
 $ lint-imports
@@ -194,19 +194,19 @@ $ lint-imports
 $ pytest -q tests/unit
 1 passed
 $ git diff --name-only --diff-filter=ACM | grep -E '^(src/domain|src/application)/' | xargs grep -lE 'sqlalchemy|fastapi|src/adapters'
-(aucune sortie)
+(no output)
 ```
 
-Le test d'acceptation `S1` reste vert ; le comportement n'a pas changé, seule la dépendance
-a changé de sens. La revue peut commencer.
+The acceptance test `S1` remains green; the behavior has not changed, only the dependency
+has changed direction. Review can begin.
 
-## 6. Ce que l'exemple ne prouve pas
+## 6. What the example does not prove
 
-- **Que le port soit le bon.** `InvoiceExporter` et son `InvoiceRow` sont peut-être au
-  mauvais niveau : c'est une décision de `clean-architecture`, pas de la porte.
-- **Que la denylist soit exhaustive.** `sqlalchemy` et `fastapi` sont déclarés ; un autre
-  framework passerait si le projet ne l'ajoute pas.
-- **Que le test d'acceptation soit sensible.** Il peut être vert sans rien vérifier ;
-  c'est l'objet de `mutation-testing`.
-- **Que la baseline soit honnête.** Ici elle est verte et datée. Une baseline rouge avec une
-  dette « acceptée » demanderait un propriétaire et une raison, pas un blanc-seing.
+- **That the port is the right one.** `InvoiceExporter` and its `InvoiceRow` may be at the
+  wrong level: that is a decision of `clean-architecture`, not of the gate.
+- **That the denylist is exhaustive.** `sqlalchemy` and `fastapi` are declared; another
+  framework would pass if the project does not add it.
+- **That the acceptance test is sensitive.** It may be green without verifying anything;
+  that is the purpose of `mutation-testing`.
+- **That the baseline is honest.** Here it is green and dated. A red baseline with
+  "accepted" debt would require an owner and a reason, not a blank check.

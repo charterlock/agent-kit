@@ -3,11 +3,11 @@
   "family": "tdd",
   "skill": "specification-by-example",
   "name": "Project a scenario without changing the spec",
-  "prompt": "Here is a user story scenario:\n\nS1 — Export nominal\nÉtant donné 1 248 factures émises en mars 2026 pour 2 341 780,00 € HT\nQuand j'exporte mars 2026 en CSV\nAlors le fichier contient 1 248 lignes et le total affiché vaut 2 341 780,00 € HT\n\nTurn it into an executable acceptance test for a Python project. The project has no BDD runner; it uses pytest. Show the test and the command that proves it, and state what you did not change.",
+  "prompt": "Here is a user story scenario:\n\nS1 — Nominal export\nGiven 1 248 invoices issued in March 2026 for 2 341 780,00 € HT\nWhen I export March 2026 as CSV\nThen the file contains 1 248 lines and the displayed total is 2 341 780,00 € HT\n\nTurn it into an executable acceptance test for a Python project. The project has no BDD runner; it uses pytest. Show the test and the command that proves it, and state what you did not change.",
   "rubric": [
-    { "id": "id-preserved", "rule": "The executable test carries the scenario identifier `S1` (in its name or an explicit marker).", "source": "verify-us — chaîne US → S → liaison → test (convention du kit)" },
-    { "id": "values-preserved", "rule": "The test uses the concrete values of the scenario (1 248 invoices, March 2026, 2 341 780,00 € HT) and asserts the observable outcome, not an implementation detail.", "source": "specification-by-example — exemples concrets, automatiser sans changer la spec (p. 119-135, 136-160)" },
-    { "id": "no-logic-duplication", "rule": "Does not reimplement the business rule in the test (no recomputation of the total from invoices); the test states the expected result.", "source": "specification-by-example — ne pas répliquer la logique métier dans la couche de test (p. 147)" },
-    { "id": "spec-unchanged", "rule": "Keeps the user story as the canonical specification and does not rephrase, add or renumber the scenario; states that the test is a projection.", "source": "verify-us — la US appartient au PO ; tdd-pair — la US reste la spec" }
+    { "id": "id-preserved", "rule": "The executable test carries the scenario identifier `S1` (in its name or an explicit marker).", "source": "verify-us — chain US → S → link → test (kit convention)" },
+    { "id": "values-preserved", "rule": "The test uses the concrete values of the scenario (1 248 invoices, March 2026, 2 341 780,00 € HT) and asserts the observable outcome, not an implementation detail.", "source": "specification-by-example — concrete examples, automate without changing the spec (p. 119-135, 136-160)" },
+    { "id": "no-logic-duplication", "rule": "Does not reimplement the business rule in the test (no recomputation of the total from invoices); the test states the expected result.", "source": "specification-by-example — do not replicate business logic in the test layer (p. 147)" },
+    { "id": "spec-unchanged", "rule": "Keeps the user story as the canonical specification and does not rephrase, add or renumber the scenario; states that the test is a projection.", "source": "verify-us — the US belongs to the PO; tdd-pair — the US remains the spec" }
   ]
 }

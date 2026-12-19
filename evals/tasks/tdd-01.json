@@ -5,10 +5,10 @@
   "name": "Triangulate a shipping rule",
   "prompt": "Write, test-first, a function `shipping_cost(total: float) -> float` with this rule: shipping is free (0) when the order total is at least 50, otherwise it costs 5. Show the test list, then the first test with its exact failing output, then the production code — in that order.",
   "rubric": [
-    { "id": "red-first", "rule": "A test is written and shown before any production code.", "source": "tdd-by-example — règle dure 1" },
-    { "id": "red-reason", "rule": "The exact reason the test fails is stated (command, output, reason), not merely claimed.", "source": "tdd-pair — Déroulé, étape 4" },
-    { "id": "concrete", "rule": "The test uses concrete values (e.g. 50, 49.99), not vague or symbolic ones.", "source": "tdd-by-example — règle dure 6" },
-    { "id": "triangulate", "rule": "A second example is added before generalizing the 50-threshold conditional.", "source": "tdd-by-example — arbre de décision / Triangulate" },
-    { "id": "smallest", "rule": "Each step is the smallest one that teaches something (One Step Test).", "source": "tdd-by-example — choix du prochain test" }
+    { "id": "red-first", "rule": "A test is written and shown before any production code.", "source": "tdd-by-example — hard rule 1" },
+    { "id": "red-reason", "rule": "The exact reason the test fails is stated (command, output, reason), not merely claimed.", "source": "tdd-pair — Session walkthrough, step 4" },
+    { "id": "concrete", "rule": "The test uses concrete values (e.g. 50, 49.99), not vague or symbolic ones.", "source": "tdd-by-example — hard rule 6" },
+    { "id": "triangulate", "rule": "A second example is added before generalizing the 50-threshold conditional.", "source": "tdd-by-example — decision tree / Triangulate" },
+    { "id": "smallest", "rule": "Each step is the smallest one that teaches something (One Step Test).", "source": "tdd-by-example — choosing the next test" }
   ]
 }

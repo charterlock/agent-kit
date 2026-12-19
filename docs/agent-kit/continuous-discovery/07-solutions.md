@@ -1,115 +1,84 @@
-# Générer et évaluer les solutions — chapitre 8
+# Generating and evaluating solutions — chapter 8
 
-Source : Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination : pages 152-163 de
-l'édition PDF de 271 pages (voir la réserve du `00-index.md`).
+Source: Teresa Torres, *Continuous Discovery Habits*, 2021. Pagination: pages 152-163 of
+the 271-page PDF edition (see the caveat in `00-index.md`).
 
-## Le point de départ : le brainstorming est un mythe efficace
+## The starting point: brainstorming is an effective myth
 
-Torres commence par la polarisation : pour certains, le brainstorming est la source de toute
-créativité ; pour d'autres, c'est la réunion inutile de *Dilbert* (p. 152-153). Elle tranche par
-la recherche.
+Torres begins with the polarization: for some, brainstorming is the source of all creativity; for others, it is the useless meeting from *Dilbert* (p. 152-153). She settles it with research.
 
-**Le principe directeur** : la quantité prédit la qualité. Trois mesures classiques de la
-créativité — **fluidité** (nombre d'idées), **flexibilité** (diversité), **originalité** (nouveauté)
-— et un résultat constant : plus on produit d'idées, plus elles deviennent diverses et originales.
-Les idées les plus originales arrivent **tard** dans le processus (p. 153).
+**The guiding principle**: quantity predicts quality. Three classic measures of creativity — **fluency** (number of ideas), **flexibility** (diversity), **originality** (novelty) — and a constant result: the more ideas one produces, the more diverse and original they become. The most original ideas arrive **late** in the process (p. 153).
 
-Conséquence pour les équipes : elles croulent sous les idées, mais chaque opportunité n'en a
-souvent qu'une ou deux. Elles n'ont pas dépassé leur première idée médiocre (p. 154).
+Consequence for teams: they are drowning in ideas, but each opportunity often has only one or two. They have not gone beyond their first mediocre idea (p. 154).
 
-Nuance importante : **toutes les opportunités ne méritent pas une solution inventive.** Personne
-n'a besoin de réinventer la récupération de mot de passe. Mais pour une opportunité stratégique,
-il faut plusieurs idées avant de choisir (p. 154).
+Important nuance: **not all opportunities deserve an inventive solution.** Nobody needs to reinvent password recovery. But for a strategic opportunity, several ideas are needed before choosing (p. 154).
 
-## Pourquoi le brainstorming collectif échoue (p. 154-157)
+## Why collective brainstorming fails (p. 154-157)
 
-Osborn (1953) a posé quatre règles encore utilisées : viser la quantité, différer le jugement,
-accueillir l'inhabituel, combiner et améliorer (p. 154-155).
+Osborn (1953) laid down four rules still used: aim for quantity, defer judgment, welcome the unusual, combine and improve (p. 154-155).
 
-La recherche les a testées. Le résultat est stable : **les individus qui travaillent seuls
-produisent plus, plus divers et plus originaux que les groupes** (p. 155).
+Research has tested them. The result is stable: **individuals working alone produce more, more diverse and more original ideas than groups** (p. 155).
 
-| Inhibiteur | Mécanisme |
+| Inhibitor | Mechanism |
 |---|---|
-| **Paresse sociale** | On fournit moins d'effort en groupe que seul (p. 155) |
-| **Conformisme** | Les premières idées donnent le ton ; on s'autocensure (p. 155) |
-| **Blocage de production** | On est coupé, et l'idée est perdue (p. 155-156) |
-| **Normalisation vers le bas** | Le groupe s'aligne sur le membre le plus faible (p. 156) |
+| **Social loafing** | One provides less effort in a group than alone (p. 155) |
+| **Conformity** | The first ideas set the tone; one self-censors (p. 155) |
+| **Production blocking** | One is cut off, and the idea is lost (p. 155-156) |
+| **Downward normalization** | The group aligns with the weakest member (p. 156) |
 
-Pourquoi alors tout le monde croit-il que ça marche ? À cause de l'**illusion de productivité du
-groupe** (Nijstad et al.) : les groupes se sentent meilleurs parce qu'ils **bloquent moins**
-souvent — entendre les autres débloque — même quand leur production réelle est inférieure
-(p. 156).
+Why then does everyone believe it works? Because of the **group productivity illusion** (Nijstad et al.): groups feel better because they **block less** often — hearing others unblocks — even when their actual production is lower (p. 156).
 
-## La méthode qui marche : alterner seul et groupe (p. 157)
+## The method that works: alternating solo and group (p. 157)
 
-Korde et Paulus ont montré qu'alterner **idéation individuelle** et **partage en groupe** améliore
-la qualité des idées produites ensuite. On bénéficie de l'effet de déblocage sans subir les
-inhibiteurs — parce que **les idées sont toujours générées individuellement** (p. 157).
+Korde and Paulus showed that alternating **individual ideation** and **group sharing** improves the quality of the ideas produced afterwards. One benefits from the unblocking effect without suffering the inhibitors — because **ideas are always generated individually** (p. 157).
 
-C'est le cœur de la méthode du chapitre, et c'est exactement l'inverse d'un atelier de
-brainstorming classique.
+It is the heart of the chapter's method, and it is exactly the opposite of a classic brainstorming workshop.
 
-## Se débloquer (p. 157-159)
+## Unblocking (p. 157-159)
 
-| Levier | Ce qu'il apporte |
+| Lever | What it brings |
 |---|---|
-| **Pauses et répartition** | Idéer par petites touches dans la journée, pas une heure d'affilée (p. 158) |
-| **Incubation** | Laisser le problème reposer : la nuit travaille (p. 158) |
-| **Analogie hors secteur** | Chercher qui résout le même problème ailleurs (p. 158-159) |
-| **Utilisateurs extrêmes** | Super-utilisateurs, primo-utilisateurs, situations de handicap, zones rurales ou denses, jeunes, âgés (p. 159) |
-| **Idées folles** | Elles ne seront pas retenues, mais elles améliorent les idées réalistes par combinaison (p. 159) |
+| **Breaks and distribution** | Ideate in small touches throughout the day, not one hour straight (p. 158) |
+| **Incubation** | Let the problem rest: the night works (p. 158) |
+| **Cross-industry analogy** | Look for who solves the same problem elsewhere (p. 158-159) |
+| **Extreme users** | Super-users, first-time users, disability situations, rural or dense areas, young, old (p. 159) |
+| **Crazy ideas** | They will not be retained, but they improve realistic ideas by combination (p. 159) |
 
-L'analogie hors secteur est la plus contre-intuitive : pour un site de recrutement qui aide à
-évaluer des candidats, regarder comment un site d'e-commerce aide à évaluer des produits, comment
-un comparateur de voyages aide à choisir un hôtel, comment un assureur présente ses contrats
-(p. 159).
+The cross-industry analogy is the most counter-intuitive: for a recruitment site that helps evaluate candidates, look at how an e-commerce site helps evaluate products, how a travel comparison site helps choose a hotel, how an insurer presents its contracts (p. 159).
 
-## La pratique en quatre temps (p. 159-160)
+## The practice in four steps (p. 159-160)
 
-1. **Revoir l'opportunité cible.** Tout le monde doit comprendre le même besoin, et vérifier que
-   c'est bien un nœud feuille (chapitre 7).
-2. **Idéer seul.** Écrire un maximum d'idées. Si on bloque : pause, analogue, idée folle.
-3. **Partager en groupe.** En présentiel ou en asynchrone. Décrire chaque idée, répondre aux
-   questions, rebondir.
-4. **Répéter 2 et 3** jusqu'à **15 à 20 idées** pour l'opportunité cible.
+1. **Review the target opportunity.** Everyone must understand the same need, and check that it is indeed a leaf node (chapter 7).
+2. **Ideate alone.** Write as many ideas as possible. If blocked: break, analogy, crazy idea.
+3. **Share in a group.** In person or asynchronously. Describe each idea, answer questions, build on them.
+4. **Repeat 2 and 3** until **15 to 20 ideas** for the target opportunity.
 
-Le seuil de 15 à 20 n'est pas décoratif : il force à dépasser les premières idées, qui sont
-rarement les meilleures (p. 153, 160).
+The threshold of 15 to 20 is not decorative: it forces one beyond the first ideas, which are rarely the best (p. 153, 160).
 
-## Évaluer : de 20 à 3 (p. 160-162)
+## Evaluating: from 20 to 3 (p. 160-162)
 
-**Filtre 1 — Est-ce que ça résout l'opportunité cible ?** Même partiellement, c'est acceptable.
-Mais certaines idées ne la résolvent pas du tout : on les retire avant de voter (p. 160-161).
+**Filter 1 — Does it solve the target opportunity?** Even partially, it is acceptable. But some ideas do not solve it at all: they are removed before voting (p. 160-161).
 
-**Filtre 2 — Vote par points.** Trois votes par personne, répartissables librement. Critère unique :
-**dans quelle mesure l'idée résout l'opportunité cible.** Pas la plus cool, pas la plus facile
-(p. 161).
+**Filter 2 — Dot voting.** Three votes per person, freely distributable. Single criterion: **to what extent the idea solves the target opportunity.** Not the coolest, not the easiest (p. 161).
 
-Pourquoi le groupe ici et pas avant ? Parce que la recherche montre l'inverse : **les groupes sont
-meilleurs pour évaluer**, les individus pour générer (p. 161).
+Why the group here and not before? Because research shows the opposite: **groups are better at evaluating**, individuals at generating (p. 161).
 
-**Le contrôle final.** Les trois idées retenues doivent chacune avoir un **champion** dans
-l'équipe, et l'équipe doit avoir envie d'explorer les trois. Pas besoin d'unanimité : il suffit que
-personne ne rejette l'ensemble (p. 161).
+**The final check.** The three retained ideas must each have a **champion** in the team, and the team must want to explore all three. No unanimity needed: it is enough that nobody rejects the whole (p. 161).
 
-**On ne choisit pas encore une seule idée.** Le passage de trois à un se fera par prototypes et
-tests d'hypothèses (chapitres 9-10). L'objectif ici est de créer les conditions d'une comparaison
-honnête (p. 161-162).
+**One does not yet choose a single idea.** The move from three to one will happen through prototypes and assumption tests (chapters 9-10). The goal here is to create the conditions for an honest comparison (p. 161-162).
 
-## Quatre anti-patterns (p. 162-163)
+## Four anti-patterns (p. 162-163)
 
-| Anti-pattern | Symptôme | Remède |
+| Anti-pattern | Symptom | Remedy |
 |---|---|---|
-| **Pas assez de perspectives** | Seul le trio idéationne | Ouvrir à l'équipe et à des parties prenantes, après avoir partagé le contexte de l'opportunité (p. 162) |
-| **Trop de variantes d'une même idée** | Lion, tigre, puma, guépard, léopard | Chercher des catégories différentes, pas des déclinaisons (p. 162-163) |
-| **Idéation en un seul événement** | Un atelier, puis on n'y revient plus | Étaler dans le temps, laisser l'incubation faire son travail (p. 163) |
-| **Retenir une idée qui ne résout pas l'opportunité** | Une idée brillante hors sujet | La retirer avant le vote : la décision stratégique a déjà été prise au chapitre 7 (p. 163) |
+| **Not enough perspectives** | Only the trio ideates | Open to the team and stakeholders, after sharing the opportunity context (p. 162) |
+| **Too many variants of the same idea** | Lion, tiger, puma, cheetah, leopard | Look for different categories, not declensions (p. 162-163) |
+| **Ideation in a single event** | One workshop, then never again | Spread over time, let incubation do its work (p. 163) |
+| **Retaining an idea that does not solve the opportunity** | A brilliant off-topic idea | Remove it before voting: the strategic decision was already made in chapter 7 (p. 163) |
 
-## Ce que ce chapitre ne dit pas
+## What this chapter does not say
 
-- **Quelles hypothèses se cachent derrière chaque solution** : chapitre 9.
-- **Comment tester** : chapitre 10.
-- **Comment mesurer après coup** : chapitre 11.
-- **Combien d'idées suffisent en général** : le livre donne 15 à 20 pour une opportunité cible, pas
-  une loi universelle.
+- **Which assumptions hide behind each solution**: chapter 9.
+- **How to test**: chapter 10.
+- **How to measure afterwards**: chapter 11.
+- **How many ideas suffice in general**: the book gives 15 to 20 for a target opportunity, not a universal law.

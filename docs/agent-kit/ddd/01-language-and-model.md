@@ -1,114 +1,114 @@
-# Partie I — Langage et modèle (p. 12-48)
+# Part I — Language and model (p. 12-48)
 
-Trois patterns, un seul mécanisme : le modèle doit être **dit**, **écrit dans le code** et **manié par ceux qui codent**. Aucun ne fonctionne sans les deux autres.
+Three patterns, one mechanism: the model must be **spoken**, **written in the code**, and **wielded by those who code**. None works without the other two.
 
 ---
 
-## 1. Domaine, modèle, diagramme
+## 1. Domain, model, diagram
 
-- **Domaine** : « le champ auquel l'utilisateur applique le programme » (p. 12). Rarement informatique.
-- **Modèle** : « une forme de connaissance sélectivement simplifiée et consciemment structurée » (p. 12). Ce n'est **pas** un diagramme, ni la connaissance brute de l'expert : c'est une abstraction choisie **pour son utilité** (p. 13).
-- Un modèle sert trois choses (p. 13) :
-  1. dicter la forme du design du cœur du logiciel ;
-  2. être la colonne vertébrale d'un langage commun à toute l'équipe ;
-  3. être de la connaissance distillée, la façon dont l'équipe a structuré le savoir du domaine.
+- **Domain**: "the sphere of knowledge and activity around which the application logic revolves" (p. 12). Rarely computer science.
+- **Model**: "a selectively simplified and consciously structured form of knowledge" (p. 12). It is **not** a diagram, nor the expert's raw knowledge: it is an abstraction chosen **for its usefulness** (p. 13).
+- A model serves three purposes (p. 13):
+  1. dictate the design shape of the core of the software;
+  2. be the backbone of a language shared by the whole team;
+  3. be distilled knowledge, the way the team has structured the domain's knowledge.
 
-**Conséquence opératoire** : un diagramme, un document ou un glossaire qui ne change ni le code ni les conversations n'est pas le modèle. « Le modèle n'est pas le diagramme » (p. 32, 292).
+**Operational consequence**: a diagram, document, or glossary that changes neither the code nor the conversations is not the model. "The model is not the diagram" (p. 32, 292).
 
 ---
 
 ## 2. Knowledge crunching (p. 15-23)
 
-Le récit fondateur (PCB) donne la méthode concrète : dessiner pendant les discussions, dérouler des scénarios à voix haute avec les objets du modèle, faire corriger par l'expert, coder un prototype minimal pour fermer la boucle.
+The founding story (PCB) gives the concrete method: draw during discussions, walk through scenarios aloud with the model's objects, have the expert correct them, code a minimal prototype to close the loop.
 
-**Cinq facteurs de réussite, énoncés par l'auteur** (p. 18-19) :
-1. lier modèle et implémentation **le plus tôt possible** ;
-2. cultiver un langage fondé sur le modèle ;
-3. un modèle **riche en connaissance** : les objets portent du comportement et font respecter des règles ;
-4. un modèle **distillé** : on ajoute des concepts, mais on en **abandonne** aussi ;
-5. traiter les discussions comme des « laboratoires du modèle ».
+**Five success factors, stated by the author** (p. 18-19):
+1. tie model and implementation **as early as possible**;
+2. cultivate a language based on the model;
+3. a model **rich in knowledge**: objects carry behavior and enforce rules;
+4. a **distilled** model: concepts are added, but also **abandoned**;
+5. treat discussions as "model laboratories".
 
-**Deux pratiques explicitement condamnées** (p. 19) :
-- le **waterfall** des analystes : « la connaissance s'écoule dans une seule direction, mais elle ne s'accumule pas » ;
-- l'**itération sans abstraction** : on livre des fonctionnalités utiles, mais le logiciel n'atteint jamais le stade où « de puissantes fonctionnalités nouvelles se déploient comme des corollaires des anciennes ».
+**Two practices explicitly condemned** (p. 19):
+- the analysts' **waterfall**: "knowledge flows in one direction, but it does not accumulate";
+- **iteration without abstraction**: useful features are delivered, but the software never reaches the stage where "powerful new features unfold as corollaries of old ones".
 
-**Normalité de l'échec partiel** : la fonctionnalité qui a lancé le projet (probe simulation) a été abandonnée en cours de route ; le modèle initial du fret (navires, conteneurs) a été retourné en « transferts de responsabilité » (p. 20, 23). « Le knowledge crunching est une exploration, et vous ne pouvez pas savoir où vous aboutirez » (p. 23).
+**Partial failure is normal**: the feature that launched the project (probe simulation) was abandoned along the way; the initial freight model (ships, containers) was overturned into "transfers of responsibility" (p. 20, 23). "Knowledge crunching is an exploration, and you cannot know where you will end up" (p. 23).
 
-**Ce qu'un agent doit en retenir** : ne pas figer un modèle avant d'avoir déroulé des scénarios réels ; accepter de supprimer un concept devenu inutile ; ne jamais présenter un modèle initial comme définitif.
+**What an agent must retain**: do not freeze a model before walking through real scenarios; accept deleting a concept that has become useless; never present an initial model as final.
 
 ---
 
 ## 3. UBIQUITOUS LANGUAGE (p. 25-30)
 
-**Problème** : experts et développeurs se traduisent mutuellement. « La traduction est toujours inexacte et masque les décrochages de compréhension » (p. 25). Les quelques bilingues deviennent des goulets d'étranglement ; les mêmes mots finissent par désigner des choses différentes (**faux cognats**) et le logiciel ne s'assemble plus.
+**Problem**: experts and developers translate for each other. "Translation is always inaccurate and masks gaps in understanding" (p. 25). The few bilingual people become bottlenecks; the same words end up meaning different things (**false cognates**) and the software no longer fits together.
 
-**Therefore (p. 26)** :
-> Utiliser le modèle comme colonne vertébrale d'un langage. Engager toute l'équipe à l'employer sans relâche, à l'oral comme dans le code, les diagrammes et les documents. Aplanir les difficultés en essayant des formulations alternatives — qui reflètent des modèles alternatifs — puis refactorer le code (classes, méthodes, modules) pour s'y conformer.
+**Therefore (p. 26)**:
+> Use the model as the backbone of a language. Commit the whole team to exercising it relentlessly, in speech as well as in code, diagrams, and documents. Smooth out difficulties by trying alternative phrasings — which reflect alternative models — then refactor the code (classes, methods, modules) to conform.
 
-**Règles dérivées** :
-- Le langage sert **d'abord à parler**, ensuite à écrire. Le « modeling out loud » (p. 29) est l'outil : décrire un scénario à voix haute avec les objets du modèle révèle les aspérités.
-- Un terme utilisé par les experts mais absent de la conception est une **opportunité**, pas un détail (« itinéraire », p. 146).
-- **Un seul langage par équipe.** « Il ne faut pas protéger les experts métier du modèle » : « si des experts métier sophistiqués ne comprennent pas le modèle, c'est qu'il y a quelque chose qui ne va pas avec le modèle » (p. 30).
-- Les dialectes techniques sont des **extensions** du langage, jamais des vocabulaires concurrents pour le même domaine (p. 30).
+**Derived rules**:
+- The language is used **first to talk**, then to write. "Modeling out loud" (p. 29) is the tool: describing a scenario aloud with the model's objects reveals rough edges.
+- A term used by experts but absent from the design is an **opportunity**, not a detail ("itinerary," p. 146).
+- **One language per team.** "Do not shield business experts from the model": "if sophisticated business experts do not understand the model, there is something wrong with the model" (p. 30).
+- Technical dialects are **extensions** of the language, never competing vocabularies for the same domain (p. 30).
 
-**Documents et diagrammes (p. 31-34)** — deux critères seulement :
-1. un document ne doit pas refaire ce que le code fait déjà bien ;
-2. il doit être **impliqué dans le projet** : si ses termes n'apparaissent ni dans les conversations ni dans le code, il ne sert à rien. On l'archive ; on ne le maintient pas « par discipline ».
+**Documents and diagrams (p. 31-34)** — only two criteria:
+1. a document must not redo what the code already does well;
+2. it must be **involved in the project**: if its terms appear neither in conversations nor in code, it is useless. Archive it; do not maintain it "out of discipline".
 
-Rejets explicites : le diagramme UML exhaustif (« à la fois trop complet et trop incomplet », p. 32), la génération de code depuis l'UML (« chaque tentative que j'ai vue a été contre-productive », p. 32), l'idée que le code parle de lui-même (« un nom de méthode peut être ambigu, trompeur, ou périmé », p. 33).
+Explicit rejections: the exhaustive UML diagram ("at once too complete and too incomplete," p. 32), code generation from UML ("every attempt I have seen has been counterproductive," p. 32), the idea that code speaks for itself ("a method name can be ambiguous, misleading, or out of date," p. 33).
 
 ---
 
 ## 4. MODEL-DRIVEN DESIGN (p. 37-40)
 
-**Deux échecs symétriques** (p. 37) : un beau modèle d'analyse jamais relié au code ; un code construit sans modèle. « Le produit final de ces deux processus était très similaire » : illisible, inmaintenable, sans intention.
+**Two symmetrical failures** (p. 37): a beautiful analysis model never tied to the code; code built without a model. "The end product of both processes was very similar": unreadable, unmaintainable, without intent.
 
-**Problème** : le modèle d'analyse séparé est **abandonné dès le début du codage**, et la seconde passe se fait sans discipline. Le fossé est « mortel » : l'insight de l'analyse ne nourrit pas le design, et réciproquement (p. 38-39).
+**Problem**: the separate analysis model is **abandoned as soon as coding starts**, and the second pass is done without discipline. The gap is "fatal": insight from analysis does not feed design, and vice versa (p. 38-39).
 
-**Therefore (p. 39)** :
-> Concevoir une portion du système de façon à refléter le modèle **de manière très littérale**, pour que le mapping soit évident. Revisiter le modèle et le modifier pour qu'il s'implémente naturellement. Exiger **un modèle unique** qui serve bien les deux fins. Avoir un modèle, et lier l'implémentation servilement à lui.
+**Therefore (p. 39)**:
+> Design a portion of the system to reflect the model **very literally**, so that the mapping is obvious. Revisit the model and modify it so that it implements naturally. Demand **a single model** that serves both purposes well. Have a model, and tie the implementation slavishly to it.
 
-**Trois conséquences** :
-- Si un nouveau langage apparaît pendant l'implémentation, **le modèle a changé** : le changement doit revenir dans la discussion (p. 40).
-- Le modèle doit être **façonné pour l'implémentation** : un modèle impraticable se remplace, il ne se force pas.
-- Le design devient le document : les lignes de découpe conceptuelles sont aussi les lignes de refactoring.
+**Three consequences**:
+- If a new language appears during implementation, **the model has changed**: the change must come back into the discussion (p. 40).
+- The model must be **shaped for implementation**: an impractical model is replaced, not forced.
+- The design becomes the document: conceptual cut lines are also refactoring lines.
 
-**Paradigmes (p. 40-42)** : le pattern exige une correspondance littérale, donc un paradigme de modélisation outillé. L'objet convient ; Prolog convient à la logique ; le procédural ne capture pas les aspects actifs du domaine — sauf domaines mathématiques où les fonctions *sont* le concept.
+**Paradigms (p. 40-42)**: the pattern demands a literal correspondence, hence a tooled modeling paradigm. Objects fit; Prolog fits logic; procedural code does not capture the domain's active aspects — except mathematical domains where functions *are* the concept.
 
-**Exemple canonique : le « bus » du PCB (p. 41-45)**. Les ingénieurs écrivaient des scripts qui inféraient un concept (le bus) par tri de chaînes et convention de nommage. « Ce qu'ils essayaient de faire, c'était compléter le modèle de domaine de l'outil avec le concept de bus » (p. 43). Le design model-driven rend `Bus` explicite, avec `AbstractNet.assignRule()` et `Net.assignedRules()` qui agrège les règles du bus. Le test porte sur le concept, pas sur la convention de nommage. Bilan : les scripts passent à l'échelle jusqu'à vingt opérations, pas au-delà.
+**Canonical example: the PCB "bus" (p. 41-45)**. Engineers wrote scripts that inferred a concept (the bus) by string sorting and naming conventions. "What they were trying to do was supplement the domain model of the tool with the concept of a bus" (p. 43). Model-driven design makes `Bus` explicit, with `AbstractNet.assignRule()` and `Net.assignedRules()` aggregating the bus rules. The test targets the concept, not the naming convention. Outcome: the scripts scale up to twenty operations, not beyond.
 
-**« Letting the bones show » (p. 45-46)** : quand le modèle reflète les préoccupations réelles des utilisateurs, on peut exposer le modèle dans l'interface. L'exemple des favoris d'Internet Explorer (un favori = un fichier de raccourci) montre le coût d'un modèle caché : messages d'erreur incompréhensibles, données modifiées silencieusement.
+**"Letting the bones show" (p. 45-46)**: when the model reflects users' real concerns, the model can be exposed in the interface. The Internet Explorer favorites example (a favorite = a shortcut file) shows the cost of a hidden model: incomprehensible error messages, silently modified data.
 
 ---
 
 ## 5. HANDS-ON MODELERS (p. 47-48)
 
-**Thèse** : « le développement logiciel est tout entier du design » ; séparer modélisation et programmation casse le MODEL-DRIVEN DESIGN.
+**Thesis**: "software development is all design"; separating modeling from programming breaks MODEL-DRIVEN DESIGN.
 
-**Récit** : un modélisateur à qui l'on interdit de coder produit un « beau modèle cœur » qui ne sera jamais mis au travail, pour deux raisons — l'intention se perd dans la transmission des détails (« l'effet global d'un modèle peut être très sensible aux détails »), et les implications de performance ne remontent que des mois plus tard, trop tard.
+**Story**: a modeler forbidden to code produces a "beautiful core model" that will never be put to work, for two reasons — intent is lost in transmitting details ("the overall effect of a model can be very sensitive to details"), and performance implications surface only months later, too late.
 
-**Therefore (p. 48)** :
-> Toute personne technique qui contribue au modèle doit passer du temps à toucher le code. Toute personne responsable de modifier le code doit apprendre à exprimer un modèle à travers le code. Chaque développeur participe à la discussion sur le modèle et a des contacts avec les experts métier.
+**Therefore (p. 48)**:
+> Any technical person contributing to the model must spend time touching the code. Anyone responsible for changing the code must learn to express a model through the code. Every developer participates in the model discussion and has contact with business experts.
 
-Formule à retenir : « Les programmeurs sont des modélisateurs, que cela plaise ou non » (p. 48).
+Formula to remember: "The programmers are modelers, whether they like it or not" (p. 48).
 
 ---
 
-## Signaux d'alerte — Partie I
+## Warning signs — Part I
 
-| Signal observé | Ce que le livre en dit | Page |
+| Observed signal | What the book says about it | Page |
 |---|---|---|
-| Le modèle vit dans un document, pas dans le code | Dichotomie analyse/design ; le modèle sera abandonné | 38 |
-| Deux personnes emploient le même mot différemment | Faux cognat, « plus insidieusement nuisible » | 241 |
-| Les experts ne comprennent pas les diagrammes | « Le modèle n'est pas juste ou n'est pas bien exprimé » | 141 |
-| Un diagramme contient tous les objets du code | Personne ne voit la forêt derrière les arbres | 32 |
-| Un développeur doit lire l'implémentation pour utiliser une classe | La valeur de l'encapsulation est perdue | 172 |
-| Un concept n'existe que sous forme de script ou de requête | Le modèle est incomplet, pas l'outil | 43 |
-| Un modèle « parfait » sur papier n'est pas implémentable | Il faut chercher un autre modèle, pas forcer celui-là | 39 |
+| The model lives in a document, not in the code | Analysis/design dichotomy; the model will be abandoned | 38 |
+| Two people use the same word differently | False cognate, "more insidiously harmful" | 241 |
+| Experts do not understand the diagrams | "The model is not right or is not well expressed" | 141 |
+| A diagram contains every object in the code | No one sees the forest for the trees | 32 |
+| A developer must read the implementation to use a class | The value of encapsulation is lost | 172 |
+| A concept exists only as a script or a query | The model is incomplete, not the tool | 43 |
+| A "perfect" model on paper is not implementable | Look for another model, do not force this one | 39 |
 
-## Ce que la Partie I interdit de faire
+## What Part I forbids
 
-- Produire un glossaire ou un diagramme sans effet sur le code.
-- Traiter un modèle comme définitif une fois validé par les experts.
-- Livrer une fonctionnalité « parce que c'est plus simple » quand elle cache une règle métier dans une clause de garde (p. 22).
-- Confondre un modèle explicatif (pédagogique) avec le modèle de design (p. 34).
+- Producing a glossary or diagram with no effect on the code.
+- Treating a model as final once validated by experts.
+- Shipping a feature "because it is simpler" when it hides a business rule in a guard clause (p. 22).
+- Confusing an explanatory (pedagogical) model with the design model (p. 34).

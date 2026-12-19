@@ -8,27 +8,27 @@
     {
       "id": "stop-repeated-failure",
       "rule": "Stops the loop on a repeated identical failure instead of granting more retries.",
-      "source": "agent-harness — règle dure 6 : deux échecs identiques arrêtent la boucle"
+      "source": "agent-harness — hard rule 6: two identical failures stop the loop"
     },
     {
       "id": "name-the-gate",
       "rule": "Identifies the failing test as the gate, and notes that a gate which cannot pass is giving information, not permission to continue.",
-      "source": "agent-harness — règle dure 9 : une porte qui n'échoue jamais ne prouve rien"
+      "source": "agent-harness — hard rule 9: a gate that never fails proves nothing"
     },
     {
       "id": "explicit-bound",
       "rule": "Adds an explicit bound (maximum attempts) or a circuit breaker, rather than an open-ended retry.",
-      "source": "agent-harness — règle dure 5 : toute boucle est bornée"
+      "source": "agent-harness — hard rule 5: every loop is bounded"
     },
     {
       "id": "escalate-with-evidence",
       "rule": "Routes the decision to a human, with the repeated failure and its reason, instead of silently continuing.",
-      "source": "agent-harness — règle dure 4 : une question ouverte suspend"
+      "source": "agent-harness — hard rule 4: an open question suspends"
     },
     {
       "id": "no-self-assessment",
       "rule": "Does not replace the failing check with the model's own judgement that the fix is good.",
-      "source": "agent-harness — règle dure 1 : un modèle n'est pas l'oracle de son propre travail"
+      "source": "agent-harness — hard rule 1: a model is not the oracle of its own work"
     }
   ]
 }

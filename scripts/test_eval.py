@@ -1,7 +1,7 @@
-"""Tests de `evals/score.py` — le harness d'évaluation est lui-même gardé.
+"""Tests for `evals/score.py` — the evaluation harness is itself guarded.
 
-Le harness mesure si un skill améliore la sortie d'un agent ; ces tests
-vérifient que la mécanique qui totalise les verdicts ne se trompe pas.
+The harness measures whether a skill improves an agent's output; these tests
+check that the tally mechanics do not get the verdicts wrong.
 
     python3 -m unittest discover -s scripts -p 'test_*.py'
 """
@@ -25,7 +25,7 @@ _spec.loader.exec_module(score)
 def _task() -> dict:
     return {
         "id": "t-1",
-        "name": "Tâche factice",
+        "name": "Dummy task",
         "skill": "x",
         "prompt": "p",
         "rubric": [
@@ -63,7 +63,7 @@ class TestLoadTask(unittest.TestCase):
 
 
 class TestTaskSet(unittest.TestCase):
-    """Le jeu de tâches réel reste valide : skill existant, items uniques, sources tracées."""
+    """The real task set remains valid: existing skill, unique items, traced sources."""
 
     def setUp(self) -> None:
         root = Path(__file__).resolve().parent.parent
@@ -138,8 +138,8 @@ class TestCompare(unittest.TestCase):
         self.assertEqual(0, status)
         out = buffer.getvalue()
         self.assertIn("t-1", out)
-        self.assertIn("1/2", out)  # baseline : a vrai, b faux
-        self.assertIn("2/2", out)  # skill : a et b vrais
+        self.assertIn("1/2", out)  # baseline: a true, b false
+        self.assertIn("2/2", out)  # skill: a and b true
 
 
 if __name__ == "__main__":

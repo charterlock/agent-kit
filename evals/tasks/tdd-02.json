@@ -6,7 +6,7 @@
   "prompt": "You used Fake It to make a test pass: the production code now returns a hard-coded constant that happens to match the test's expectation. The bar is green. What is the next step? Show it.",
   "rubric": [
     { "id": "second-example", "rule": "The next step is a second test with different values (Triangulate), not a refactoring or a guessed implementation.", "source": "tdd-by-example — Triangulate (p. 25)" },
-    { "id": "red-first", "rule": "The new test is shown red for the right reason (the constant returns the wrong value) before any production change.", "source": "tdd-by-example — règle dure 1" },
-    { "id": "generalize", "rule": "The constant is replaced only by the rule the two examples impose.", "source": "tdd-by-example — règle dure 4 / Triangulate" }
+    { "id": "red-first", "rule": "The new test is shown red for the right reason (the constant returns the wrong value) before any production change.", "source": "tdd-by-example — hard rule 1" },
+    { "id": "generalize", "rule": "The constant is replaced only by the rule the two examples impose.", "source": "tdd-by-example — hard rule 4 / Triangulate" }
   ]
 }
