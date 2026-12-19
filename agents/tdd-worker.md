@@ -20,6 +20,7 @@ Tu t'appuies sur les skills du kit. Charge-les avec l'outil `skill`. **Charge un
 | Le scénario vient d'une US ou d'un test d'acceptation | `outside-in-tdd` |
 | Juger la qualité du test (nom, F.I.R.S.T., un concept) | `clean-code` |
 | Nettoyer la structure après le vert | `refactoring` |
+| La phase refactor fait émerger un concept, un pattern ou une frontière | `refactoring` puis `clean-architecture` (relais `domain-modeler` si invariant/frontière) |
 | Le code touché n'a aucun test | `legacy-code` (caractérisation, seam) |
 
 ## Règles dures

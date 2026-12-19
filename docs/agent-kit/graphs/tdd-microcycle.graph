@@ -6,27 +6,27 @@ outputs: test, red, green, files
 start: red
 
 node red
-  does: écrire le test de ${scenario} formulé en Given-When-Then (Given contexte, When action, Then résultat observable), le voir échouer sur une assertion, ne toucher que ${test-path}
+  does: Charger et appliquer les skills `tdd-by-example` et `outside-in-tdd` (et `clean-code` pour juger le test). Écrire le test de ${scenario} formulé en Given-When-Then (Given contexte, When action, Then résultat observable), le voir échouer sur une assertion, ne toucher que ${test-path}.
   agent: true
-  check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `if test -f ".agentkit/tdd/src.sha256"; then test "$(git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/src.sha256")"; else test -z "$(git status --porcelain -- "${src-path}" | grep -v ' ${test-path}')"; fi` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/${scenario}.sha256"`
+  check: `${test-command} 2>&1 | grep -q AssertionError` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `if test -f ".agentkit/tdd/src.sha256"; then test "$(git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/src.sha256")"; else test -z "$(git status --porcelain -- "${src-path}" | grep -v ' ${test-path}')"; fi` et `mkdir -p .agentkit/tdd && L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > "$L"`
   gate: auto
   max: 3
   pass: green
   fail: suspend:test-design
 
 node green
-  does: écrire dans ${src-path} le plus petit code qui fait passer le test, sans modifier le test rouge verrouillé
+  does: Charger et appliquer `tdd-by-example` et `clean-code` ; écrire dans ${src-path} le plus petit code qui fait passer le test, sans modifier le test rouge verrouillé. Si le cycle révèle une frontière manquante ou un invariant mal placé, charger `clean-architecture` et le signaler en relais (`domain-modeler`/appelant) sans décider seul d'une refonte d'architecture.
   agent: true
-  check: `${test-command}` et `test -f ".agentkit/tdd/${scenario}.sha256" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/${scenario}.sha256")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
+  check: `${test-command}` et `L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && test -f "$L" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat "$L")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
   gate: auto
   max: 5
   pass: refactor
   fail: green
 
 node refactor
-  does: retirer la duplication introduite sans modifier le test rouge ; la suite reste verte
+  does: Charger et appliquer `refactoring` et `clean-code` ; si le refactor fait émerger des concepts, des patterns ou des frontières, charger `clean-architecture` et `ddd-tactical` (le design émerge ici, sous filet). Retirer la duplication introduite et améliorer la structure/le modèle sans modifier le test rouge ; la suite reste verte.
   agent: true
-  check: `${test-command}` et `test -f ".agentkit/tdd/${scenario}.sha256" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/${scenario}.sha256")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
+  check: `${test-command}` et `L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && test -f "$L" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat "$L")"` et `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` et `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
   gate: auto
   max: 5
   pass: stop:done

@@ -394,12 +394,15 @@ class TestComposition(unittest.TestCase):
                 nodes[phase].get("agent"),
                 f"la phase {phase} doit être exécutée par un agent",
             )
-        lock = ".agentkit/tdd/${scenario}.sha256"
+        lock = (
+            ".agentkit/tdd/$(printf '%s' \"${scenario}\" | "
+            "LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256"
+        )
         src_lock = ".agentkit/tdd/src.sha256"
         self.assertIn(lock, nodes["red"]["check"])
         self.assertIn(src_lock, nodes["red"]["check"])
         self.assertIn("git hash-object", nodes["red"]["check"])
-        self.assertIn(".agentkit/tdd/${scenario}.sha256", nodes["red"]["check"])
+        self.assertIn(lock, nodes["red"]["check"])
         for phase in ("green", "refactor"):
             self.assertIn(lock, nodes[phase]["check"])
             self.assertIn(src_lock, nodes[phase]["check"])
@@ -410,6 +413,39 @@ class TestComposition(unittest.TestCase):
         self.assertIn("git status --porcelain", nodes["red"]["check"])
         self.assertIn("${test-path}", nodes["red"]["check"])
         self.assertIn("${src-path}", nodes["red"]["check"])
+
+    def test_the_delivered_microcycle_loads_phase_skills(self) -> None:
+        path = ROOT / "docs" / "agent-kit" / "graphs" / "tdd-microcycle.graph"
+        graph, syntax = graph_check.parse(path.read_text(encoding="utf-8"))
+        self.assertEqual([], syntax)
+        does = {name: graph["nodes"][name]["does"] for name in ("red", "green", "refactor")}
+        self.assertIn("tdd-by-example", does["red"])
+        self.assertIn("outside-in-tdd", does["red"])
+        self.assertIn("clean-code", does["red"])
+        self.assertIn("Given-When-Then", does["red"])
+        self.assertIn("tdd-by-example", does["green"])
+        self.assertIn("clean-code", does["green"])
+        self.assertIn("clean-architecture", does["green"])
+        self.assertIn("refactoring", does["refactor"])
+        self.assertIn("clean-code", does["refactor"])
+        self.assertIn("clean-architecture", does["refactor"])
+        self.assertIn("ddd-tactical", does["refactor"])
+
+    def test_scenario_lock_name_is_sanitized_for_slashes_and_commas(self) -> None:
+        import subprocess
+
+        command = (
+            "printf '%s' \"F1 noeud/essai, test\" | "
+            "LC_ALL=C tr -c 'A-Za-z0-9_.-' '_'"
+        )
+        result = subprocess.run(
+            ["sh", "-c", command], capture_output=True, text=True, check=True
+        )
+        slug = result.stdout
+        self.assertTrue(slug)
+        self.assertNotIn("/", slug)
+        self.assertNotIn(",", slug)
+        self.assertNotIn(" ", slug)
 
     def test_a_call_node_in_a_cycle_counts_as_executable(self) -> None:
         text = CALLER.replace("  fail: stop:done", "  fail: call")
