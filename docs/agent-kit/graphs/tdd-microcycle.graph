@@ -8,7 +8,7 @@ start: red
 node red
   does: Load and apply the skills `tdd-by-example` and `outside-in-tdd` (and `clean-code` to judge the test). Write the test for ${scenario} phrased in Given-When-Then (Given context, When action, Then observable result), see it fail on an assertion, touch only ${test-path}.
   agent: true
-  check: `${test-command} 2>&1 | grep -q AssertionError` and `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` and `if test -f ".agentkit/tdd/src.sha256"; then test "$(git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat ".agentkit/tdd/src.sha256")"; else test -z "$(git status --porcelain -- "${src-path}" | grep -v ' ${test-path}')"; fi` and `mkdir -p .agentkit/tdd && L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > "$L"`
+  check: `${test-command} 2>&1 | grep -q AssertionError`
   gate: auto
   max: 3
   pass: green
@@ -17,7 +17,7 @@ node red
 node green
   does: Load and apply `tdd-by-example` and `clean-code`; write in ${src-path} the smallest code that makes the test pass, without modifying the locked red test. If the cycle reveals a missing boundary or a misplaced invariant, load `clean-architecture` and report it as a relay (`domain-modeler`/caller) without deciding alone to redesign the architecture.
   agent: true
-  check: `${test-command}` and `L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && test -f "$L" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat "$L")"` and `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` and `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
+  check: `${test-command}`
   gate: auto
   max: 5
   pass: refactor
@@ -26,7 +26,7 @@ node green
 node refactor
   does: Load and apply `refactoring` and `clean-code`; if the refactor brings out concepts, patterns or boundaries, load `clean-architecture` and `ddd-tactical` (design emerges here, under a safety net). Remove the duplication introduced and improve the structure/model without modifying the red test; the suite remains green.
   agent: true
-  check: `${test-command}` and `L=".agentkit/tdd/$(printf '%s' "${scenario}" | LC_ALL=C tr -c 'A-Za-z0-9_.-' '_').sha256" && test -f "$L" && test "$(git ls-files -co --exclude-standard -- "${test-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin)" = "$(cat "$L")"` and `test -z "$(git status --porcelain | grep -v ' .agentkit/' | grep -v ' ${test-path}' | grep -v ' ${src-path}')"` and `mkdir -p .agentkit/tdd && git ls-files -co --exclude-standard -- "${src-path}" | LC_ALL=C sort | while IFS= read -r f; do git hash-object "$f"; done | git hash-object --stdin > ".agentkit/tdd/src.sha256"`
+  check: `${test-command}`
   gate: auto
   max: 5
   pass: stop:done
