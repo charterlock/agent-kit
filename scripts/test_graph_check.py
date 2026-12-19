@@ -382,8 +382,8 @@ class TestComposition(unittest.TestCase):
         self.assertEqual(1, count)
         self.assertEqual([], found)
 
-    def test_the_delivered_microcycle_delegates_locks_to_the_runner(self) -> None:
-        """The runner owns the cycle lock; the delivered graph carries only test checks."""
+    def test_the_delivered_microcycle_delegates_locks_to_the_host(self) -> None:
+        """The graph host owns the cycle lock; the delivered graph carries only test checks."""
         path = ROOT / "docs" / "agent-kit" / "graphs" / "tdd-microcycle.graph"
         graph, syntax = graph_check.parse(path.read_text(encoding="utf-8"))
         self.assertEqual([], syntax)
