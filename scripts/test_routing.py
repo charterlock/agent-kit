@@ -77,6 +77,45 @@ class TestRoutingCases(unittest.TestCase):
         self.assertTrue(any("dupliqué" in problem for problem in problems))
 
 
+class TestRoutingDoc(unittest.TestCase):
+    """La doc de routage dit à l'humain dans l'UI et à l'appel outillé quoi prendre."""
+
+    def setUp(self) -> None:
+        self.text = (ROOT / "docs" / "agent-kit" / "routing.md").read_text(
+            encoding="utf-8"
+        )
+        self.blocks = [
+            block.lower()
+            for block in re.split(r"\n\s*\n", self.text)
+            if block.strip()
+        ]
+
+    def test_graph_distinguishes_human_ui_from_tooled_agent_call(self) -> None:
+        # Given docs/agent-kit/routing.md,
+        # When le test lit la documentation,
+        # Then /graph est routé pour l'humain dans l'UI et loop-engineer pour
+        # l'appel outillé, sans recopier la méthode de l'agent.
+        graph_blocks = [block for block in self.blocks if "/graph" in block]
+        self.assertTrue(graph_blocks, "la doc ne route pas /graph")
+        self.assertTrue(
+            any(
+                "humain" in block and re.search(r"\bui\b", block)
+                for block in graph_blocks
+            ),
+            "la doc ne dit pas que /graph sert à l'humain dans l'UI",
+        )
+
+        agent_blocks = [block for block in self.blocks if "loop-engineer" in block]
+        self.assertTrue(agent_blocks, "la doc ne cite pas l'agent loop-engineer")
+        self.assertTrue(
+            any("outill" in block for block in agent_blocks),
+            "la doc ne dit pas que loop-engineer sert à l'appel outillé",
+        )
+
+        for copied in ("## règles dures", "### les trois entrées", "## format de réponse"):
+            self.assertNotIn(copied, self.text.lower(), "la doc recopie la méthode")
+
+
 class TestRunIndex(unittest.TestCase):
     """Un run non documenté, ou documenté sans exister, est une preuve qui ment."""
 

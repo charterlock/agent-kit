@@ -237,6 +237,35 @@ class TestProjection(BuildFixture):
 
         self.assertEqual(before, (self.root / "agents/reviewer.md").read_bytes())
 
+    def test_projects_the_agent_field_of_commands_to_both_targets(self) -> None:
+        """Given une commande portant agent: loop-engineer et des cibles qui
+        déclarent projeter ce champ, When build.py projette les commandes,
+        Then le frontmatter livré porte agent: loop-engineer et une commande
+        sans agent reste construite sans erreur."""
+        for target in (V1, V2):
+            manifest = self.root / "targets" / f"{target['name']}.json"
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+            data["frontmatter"]["commands"] = ["description", "agent"]
+            manifest.write_text(json.dumps(data), encoding="utf-8")
+
+        (self.root / "commands/brief.md").write_text(
+            f"---\ndescription: {DESCRIPTION}\nagent: loop-engineer\n---\n\n"
+            "Brief : $ARGUMENTS\n",
+            encoding="utf-8",
+        )
+
+        try:
+            self.build()
+        except build_kit.BuildError as error:
+            self.fail(f"une commande sans agent doit rester constructible : {error}")
+
+        for path in (
+            "opencode-v1/.opencode/command/brief.md",
+            "opencode-v2/.opencode/commands/brief.md",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("agent: loop-engineer\n---", self.read(path))
+
 
 class TestErrors(BuildFixture):
     def test_rejects_an_unknown_target(self) -> None:
@@ -457,6 +486,19 @@ class TestRealKit(unittest.TestCase):
                 )
                 self.assertIn("agent", capabilities)
                 self.assertIsNone(capabilities["agent"])
+
+    def test_targets_declare_the_agent_field_for_commands(self) -> None:
+        """Given les manifestes v1/v2, When on lit frontmatter.commands,
+        Then chaque cible déclare projeter le champ agent des commandes."""
+        for name in ("opencode-v1", "opencode-v2"):
+            with self.subTest(target=name):
+                target = json.loads(
+                    (build_kit.ROOT / "targets" / f"{name}.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                commands_fields = target.get("frontmatter", {}).get("commands", [])
+                self.assertIn("agent", commands_fields)
 
 
 if __name__ == "__main__":

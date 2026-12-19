@@ -64,7 +64,7 @@ Table d'entrée, à lire en premier. Elle tient en une page pour ne pas coûter 
 | `/verify-us` | un diff livré doit être comparé aux scénarios de l'US |
 | `/sync-docs` | une passe de code a pu invalider des docs |
 | `/survey` | un code existant doit être inventorié avant d'y toucher |
-| `/graph` | un cap doit devenir un graphe d'orchestration |
+| `/graph` | pour l'humain dans l'UI ; l'appel outillé passe par `loop-engineer` |
 | `/route` | on ne sait pas quel skill, agent ou commande applique |
 
 Flux complet : `/impact-map` → validation PO → `/backlog` → validation PO → `/refine-us` → validation PO → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → validation PO. En amont : `/discover`.

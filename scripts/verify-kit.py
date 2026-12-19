@@ -355,27 +355,34 @@ def check_frontmatter(r: Report, root: Path) -> None:
                     f"dans la source canonique"
                 )
 
+    def load(path: Path) -> dict[str, str] | None:
+        meta = _frontmatter_of(path, root, problems)
+        if meta is not None:
+            reject_host_fields(path, meta)
+        return meta
+
+    def check_description(path: Path, meta: dict[str, str], suffix: str = "") -> None:
+        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte{suffix}"
+            )
+
     for skill in sorted(EXPECTED_SKILLS):
         path = root / SKILLS_ROOT / skill / "SKILL.md"
-        meta = _frontmatter_of(path, root, problems)
+        meta = load(path)
         if meta is None:
             continue
-        reject_host_fields(path, meta)
         if meta.get("name") != skill:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : name « {meta.get('name')} » != dossier « {skill} »"
             )
-        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
-            problems.append(
-                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte pour déclencher le skill"
-            )
+        check_description(path, meta, " pour déclencher le skill")
 
     for agent in sorted(EXPECTED_AGENTS):
         path = root / AGENTS_ROOT / f"{agent}.md"
-        meta = _frontmatter_of(path, root, problems)
+        meta = load(path)
         if meta is None:
             continue
-        reject_host_fields(path, meta)
         if meta.get("mode") not in {"primary", "subagent", "all"}:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : mode « {meta.get('mode')} » invalide"
@@ -385,24 +392,24 @@ def check_frontmatter(r: Report, root: Path) -> None:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : access « {access} » inconnu"
             )
-        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
-            problems.append(f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte")
+        check_description(path, meta)
 
     for command in sorted(EXPECTED_COMMANDS):
         path = root / COMMANDS_ROOT / f"{command}.md"
-        meta = _frontmatter_of(path, root, problems)
+        meta = load(path)
         if meta is None:
             continue
-        reject_host_fields(path, meta)
+        agent = meta.get("agent")
+        if agent is not None and agent not in EXPECTED_AGENTS:
+            problems.append(
+                f"[frontmatter] {path.relative_to(root)} : agent « {agent} » inconnu"
+            )
         isolation = meta.get("isolation")
         if isolation is not None and isolation not in VALID_ISOLATION:
             problems.append(
                 f"[frontmatter] {path.relative_to(root)} : isolation « {isolation} » inconnue"
             )
-        if len(meta.get("description", "")) < MIN_DESCRIPTION_CHARS:
-            problems.append(
-                f"[frontmatter] {path.relative_to(root)} : description absente ou trop courte"
-            )
+        check_description(path, meta)
 
     r.check("frontmatter", problems, f"{len(EXPECTED_SKILLS)} skills, {len(EXPECTED_AGENTS)} agents")
 

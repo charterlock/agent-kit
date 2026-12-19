@@ -10,7 +10,7 @@
   "frontmatter": {
     "skills": ["name", "description"],
     "agents": ["description", "mode"],
-    "commands": ["description"]
+    "commands": ["description", "agent"]
   },
   "access": {
     "read-only": {

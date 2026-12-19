@@ -51,6 +51,10 @@ SOURCES = (
 REQUIRED_TARGET_KEYS = ("name", "paths", "frontmatter")
 # Champs neutres de la source : traduits par la cible, jamais recopiés.
 CAPABILITIES = ("access", "isolation")
+# Champs de frontmatter qui restent facultatifs même si la cible les projette.
+# `agent` est une capacité optionnelle d'une commande : une commande sans agent
+# reste constructible.
+OPTIONAL_FIELDS = {"commands": {"agent"}}
 SAFE_SCALAR = re.compile(r"^[A-Za-z0-9_./-]+$")
 IGNORED = shutil.ignore_patterns(".DS_Store")
 
@@ -119,8 +123,8 @@ def project(path: Path, target: dict, kind: str) -> str:
     """Projette un artefact canonique vers le frontmatter attendu par l'hôte."""
     meta, body = parse_frontmatter(path)
     keys = target["frontmatter"][kind]
-
-    missing = [key for key in keys if key not in meta]
+    optional = OPTIONAL_FIELDS.get(kind, set())
+    missing = [key for key in keys if key not in meta and key not in optional]
     if missing:
         raise BuildError(f"{path}: champ(s) requis par « {target['name']} » absent(s) : {missing}")
 
@@ -134,7 +138,7 @@ def project(path: Path, target: dict, kind: str) -> str:
             "— déclarer le champ dans targets/*.json, ou le retirer de la source"
         )
 
-    blocks = [f"{key}: {meta[key]}" for key in keys]
+    blocks = [f"{key}: {meta[key]}" for key in keys if key in meta]
 
     for capability in CAPABILITIES:
         value = meta.get(capability)

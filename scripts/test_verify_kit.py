@@ -958,5 +958,70 @@ class TestReadmeContract(unittest.TestCase):
         self.assertIn("/sync-docs", text)
 
 
+class TestGraphWrapperCommand(unittest.TestCase):
+    """La commande `/graph` est un wrapper mince câblé sur l'agent `loop-engineer`."""
+
+    def test_graph_command_declares_agent_and_defers_method_to_loop_engineer(self) -> None:
+        """Given `commands/graph.md` aujourd'hui porteur de la méthode complète,
+        When le test lit la commande,
+        Then son frontmatter porte `agent: loop-engineer`, son corps renvoie à
+        la méthode de l'agent et au skill `agent-harness` sans la recopier, et
+        la sortie annonce une proposition à valider qui ne s'exécute pas."""
+        path = verify_kit.ROOT / verify_kit.COMMANDS_ROOT / "graph.md"
+        text = path.read_text(encoding="utf-8")
+        meta = verify_kit.frontmatter(path)
+        body = text.split("\n---\n", 1)[1]
+
+        self.assertIsNotNone(meta, "commands/graph.md : frontmatter absent ou non fermé")
+        self.assertEqual("loop-engineer", meta.get("agent"))
+        self.assertIn("agent-harness", body)
+        self.assertRegex(
+            body,
+            r"(?i)(méthode|règles).{0,100}loop-engineer|loop-engineer.{0,100}(méthode|règles)",
+            "commands/graph.md : ne renvoie pas à la méthode de l'agent loop-engineer",
+        )
+        self.assertNotIn("## Étapes", body, "commands/graph.md : la méthode est recopiée")
+        self.assertNotIn("Reformuler le cap", body, "commands/graph.md : la méthode est recopiée")
+        self.assertRegex(body, r"(?i)proposition.{0,200}valide|valide.{0,200}proposition")
+        self.assertRegex(
+            body,
+            r"(?i)(ne l'exécute pas|sans l'exécuter|ne s'exécute pas|ne l'exécute jamais)",
+        )
+
+
+class TestCommandAgent(KitFixture):
+    """Une commande ne référence qu'un agent connu du kit."""
+
+    def test_rejects_a_command_referencing_an_unknown_agent(self) -> None:
+        """Given une commande du kit dont le frontmatter référence `agent: ghost`,
+        When `scripts/verify-kit.py` vérifie les commandes,
+        Then il rejette l'agent inconnu par un problème `[frontmatter]` qui nomme
+        la commande et l'agent."""
+        path = self.root / "commands/refine-us.md"
+        path.write_text(
+            f"---\ndescription: {DESCRIPTION}\nagent: ghost\n---\n",
+            encoding="utf-8",
+        )
+
+        self.assert_rejected(
+            "[frontmatter] commands/refine-us.md : agent « ghost » inconnu"
+        )
+
+    def test_accepts_a_command_referencing_a_known_agent(self) -> None:
+        """Given une commande portant `agent: loop-engineer`,
+        When `scripts/verify-kit.py` vérifie les commandes,
+        Then la commande reste acceptée."""
+        path = self.root / "commands/refine-us.md"
+        path.write_text(
+            f"---\ndescription: {DESCRIPTION}\nagent: loop-engineer\n---\n",
+            encoding="utf-8",
+        )
+
+        run = self.run_kit()
+
+        self.assertEqual(0, run.status)
+        self.assertEqual([], run.failures)
+
+
 if __name__ == "__main__":
     unittest.main()
