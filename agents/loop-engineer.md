@@ -126,6 +126,7 @@ The call does not make the subgraph more honest. If the subgraph's `red` gate is
 
 - The test that serves as gate is written with `tdd-pair` and `outside-in-tdd`.
 - The canonical subgraph is `tdd-microcycle@1` (`docs/agent-kit/graphs/tdd-microcycle.graph`); its execution is `tdd-worker`, one scenario or finding per call.
+- The one-call variant is `tdd-cycle@1` (`docs/agent-kit/graphs/tdd-cycle.graph`) when the caller explicitly wants the whole red → green → refactor cycle in one agent call and one session; `tdd-microcycle@1` stays the default when per-phase gates are wanted.
 - The correction cycle for a finding is executed with `tdd-worker` — one finding per call, evidence returned; the human pairing remains `tdd-pair`.
 - The business model — invariants, boundaries, language — remains with `domain-modeler` and `ddd`: the graph orchestrates, it does not model in their place.
 - The review of findings belongs to `code-reviewer`.

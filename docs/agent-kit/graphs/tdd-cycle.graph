@@ -1,0 +1,23 @@
+graph: tdd-cycle
+version: 1
+cap: run one scenario's full TDD cycle (red, green, refactor) in a single agent call
+inputs: scenario, test-command, test-path, src-path
+outputs: proof, files
+start: cycle
+
+node cycle
+  does: Run the complete TDD cycle for ${scenario} in this single session. Load and apply `tdd-by-example` and `outside-in-tdd` (and `clean-code` to judge the test) to write or edit one behavior test phrased in Given-When-Then (Given context, When action, Then observable result) under ${test-path}, then run `${test-command}` and observe a real assertion failure before touching production code. After that red, load and apply `tdd-by-example` and `clean-code` to write the smallest code in ${src-path} that makes the test pass, without modifying, adding or deleting tests; run `${test-command}` and observe success. Then load and apply `refactoring` and `clean-code` (and `clean-architecture` or `ddd-tactical` only if concepts, patterns or boundaries emerge) to improve the structure in ${src-path} without touching tests, run `${test-command}` and observe a final success after your last change. Never touch a path outside ${test-path} and ${src-path}.
+  agent: true
+  check: `${test-command}`
+  gate: auto
+  max: 2
+  pass: stop:done
+  fail: suspend:cycle-refused
+
+stop done
+  event: `${test-command}` passes and the ordered cycle (assertion red before production code, then success after implementation and after the final refactor) is proven
+
+suspend cycle-refused
+  asks: should the refused TDD cycle be retried from a corrected test or implementation, or is the scenario or contract at fault?
+  owner: dev
+  resume: cycle

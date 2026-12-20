@@ -428,6 +428,40 @@ class TestComposition(unittest.TestCase):
         self.assertIn("clean-architecture", does["refactor"])
         self.assertIn("ddd-tactical", does["refactor"])
 
+    def test_the_delivered_tdd_cycle_passes(self) -> None:
+        count, found = graph_check.check_file(
+            ROOT / "docs" / "agent-kit" / "graphs" / "tdd-cycle.graph"
+        )
+        self.assertEqual(1, count)
+        self.assertEqual([], found)
+
+    def test_the_delivered_tdd_cycle_is_a_single_agent_call_contract(self) -> None:
+        path = ROOT / "docs" / "agent-kit" / "graphs" / "tdd-cycle.graph"
+        graph, syntax = graph_check.parse(path.read_text(encoding="utf-8"))
+        self.assertEqual([], syntax)
+        header, nodes = graph["header"], graph["nodes"]
+        self.assertEqual("1", header["version"])
+        self.assertEqual(
+            ["scenario", "test-command", "test-path", "src-path"],
+            graph_check._parse_list(header["inputs"]),
+        )
+        self.assertEqual(
+            ["proof", "files"], graph_check._parse_list(header["outputs"])
+        )
+        self.assertEqual(["cycle"], list(nodes))
+        node = nodes["cycle"]
+        self.assertEqual("true", node["agent"])
+        self.assertEqual(
+            ["${test-command}"], graph_check.COMMAND.findall(node["check"])
+        )
+        self.assertEqual("auto", node["gate"])
+        for skill in ("tdd-by-example", "outside-in-tdd", "clean-code", "refactoring"):
+            self.assertIn(skill, node["does"])
+        self.assertIn("Given-When-Then", node["does"])
+        self.assertEqual("stop:done", node["pass"])
+        self.assertEqual("suspend:cycle-refused", node["fail"])
+        self.assertIn("cycle-refused", graph["suspends"])
+
     def test_a_call_node_in_a_cycle_counts_as_executable(self) -> None:
         text = CALLER.replace("  fail: stop:done", "  fail: call")
         self.assertEqual([], graph_check.check_text(text, micro_registry()))

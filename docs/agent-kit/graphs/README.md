@@ -54,6 +54,21 @@ For a TDD implementation, one call = one scenario or finding; no catch-all `red`
 
 [`tdd-microcycle.graph`](tdd-microcycle.graph) — `tdd-microcycle@1`: three phases (`red`, `green`, `refactor`), one gate and one write boundary per phase, a single exit, a `test-design` suspension. The three phases are executed by an agent (`agent: true`); each phase `check` is limited to the project's `${test-command}` (`AssertionError` in `red`, success in `green`/`refactor`). The cycle lock is enforced by the host executing the graph (the executor implementing this contract, K-005): it captures a baseline snapshot at the start of the call (excluding its own state directory and ignored files), enforces `${test-path}` as the only write area for `red` and freezes the test files after `red`, then restricts `green`/`refactor` to `${src-path}` while refusing any test change; `test-path`/`src-path` accept files, directories or simple globs (`*`, `?`, `**`) separated by `;` (for example colocated Jest tests `**/*.test.*; **/*.spec.*`). Prior changes (including structural nodes) are part of the new baseline, and a subsequent cycle restarts from the current worktree. The shipped graph contains no Git command and no `.agentkit` state. The call node of the `feature-to-docs` graph uses it; a review-fix graph calls it once per finding.
 
+[`tdd-cycle.graph`](tdd-cycle.graph) — `tdd-cycle@1`: the full TDD cycle (`red`, `green`,
+`refactor`) run by a **single agent node in a single call and session**. Inputs are
+`scenario`, `test-command`, `test-path`, `src-path`; outputs are `proof`, `files`. One
+`agent: true` node carries `check: \`${test-command}\``, `gate: auto`, `max: 2`, exits on
+`stop:done` and suspends on `cycle-refused` (`owner: dev`, `resume: cycle`). The host
+enforces the contract outside the agent session: baseline snapshot at call start, observed
+activity trace (files touched and shell commands with their results, including that the red
+assertion was produced by the configured `${test-command}`), no test change after the first
+red, independent final replay of `${test-command}`, test lock only on acceptance, and an
+explicit persistent proof for every verdict (refused cycles follow the `fail` path without a
+test lock). The strict three-phase `tdd-microcycle@1` remains available and distinct: a
+calling graph chooses `uses: tdd-cycle@1` for one call per scenario, or
+`uses: tdd-microcycle@1` when it wants one gate per phase. The shipped graph contains no Git
+command and no `.agentkit` state.
+
 ## What the contract does not prove
 
 The call does not make the subgraph more honest. If the `red` gate is weak, the call inherits the weakness. The external proof remains replaying the test on the code from before the fix — a CI command, not a property of the format.

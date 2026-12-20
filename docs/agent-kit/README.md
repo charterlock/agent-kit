@@ -40,7 +40,7 @@ The `scripts/` folder of the source repository is **not** shipped: it is used to
 
 Each step produces a **proposal** or a **finding**, not a decision: the decision remains human. Each command ends with a "Next step": the command or agent to run next, and who validates before it. A US whose verdict is `NOT READY` does not enter `tdd-pair`. `/verify-us` returns a scenario → executable link conformity finding; the PO decides whether to merge.
 
-The complete flow — from feature to documented diff — is also a **shipped graph**: [the reusable graphs](graphs.md) describe `feature-to-docs`, with the boundary gate `design-gate` between the TDD loop and the review, then the `verify-us` gate between the review and the documentation update, and the [registry](graphs/README.md) ships `tdd-microcycle@1` as a versioned subgraph. A parent graph calls it with `uses`; the call node has no gate of its own, and the input/output contract is checked.
+The complete flow — from feature to documented diff — is also a **shipped graph**: [the reusable graphs](graphs.md) describe `feature-to-docs`, with the boundary gate `design-gate` between the TDD loop and the review, then the `verify-us` gate between the review and the documentation update, and the [registry](graphs/README.md) ships `tdd-microcycle@1` (three phase calls) and `tdd-cycle@1` (the whole cycle in one call) as versioned subgraphs. A parent graph calls one with `uses`; the call node has no gate of its own, and the input/output contract is checked.
 
 ## The commands
 

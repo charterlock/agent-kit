@@ -147,7 +147,45 @@ The call node has neither `check` nor `gate`: the gate is the subgraph's. `with`
 
 The gate commands (`pytest`, `mutmut`, `git diff`) illustrate checks; they do not come from the kit — the runner and paths depend on the project. What does not depend on the project is the inversion of the `red` gate: red is a success.
 
-## 3. Review → fixes loop — `foreach` over findings
+## 3. `tdd-cycle` — the TDD cycle in one call
+
+The same TDD loop is also shipped as [`graphs/tdd-cycle.graph`](graphs/tdd-cycle.graph)
+(`uses: tdd-cycle@1`) for callers that want the whole cycle in **one agent call and one
+session** instead of three phase calls. It declares the same four inputs (`scenario`,
+`test-command`, `test-path`, `src-path`), outputs `proof` and `files`, and contains a single
+`agent: true` node `cycle` that chains `red` → `green` → `refactor` with the configured
+`${test-command}` as its gate, `max: 2`, the exit `stop:done` and the suspension
+`cycle-refused` (`owner: dev`, `resume: cycle`). `tdd-microcycle@1` stays the strict option
+with one gate per phase; the two contracts are distinct and the calling graph picks one
+explicitly.
+
+A parent graph calls it like this, one call per scenario or finding:
+
+```text
+node s1
+  does: have tdd-worker run the whole TDD cycle for behavior 1 in one call
+  uses: tdd-cycle@1
+  with: scenario=S1, test-command=`pnpm test -- src/review.test.ts -t "S1"`, test-path=src/review.test.ts, src-path=src/
+  out: s1-proof
+  max: 2
+  pass: s2
+  fail: suspend:cycle-design
+```
+
+The agent never proves its own order: the host executing `tdd-cycle@1` captures the baseline
+at call start, reads the **observed activity trace** (files written/modified/deleted and
+shell commands with results) and refuses the cycle with an explicit reason and persistent
+proof when the test is not written before production code, when no assertion failure from
+the configured `${test-command}` is observed before the first source change, when a test
+changes after that red, when no success follows the implementation or the last change, when
+a path outside `test-path` ∪ `src-path` changed against the baseline, when the final test is
+unchanged, when the trace is absent/unreadable/malformed, or when the host's independent
+replay of `${test-command}` fails. A refused cycle follows the `fail` edge and never records
+a test lock; an accepted cycle records the test lock and its proof. The proof guarantees the
+observed order and the perimeters, not that the test expresses the right need; one node call
+is not one LLM request when the agent spawns subagents.
+
+## 4. Review → fixes loop — `foreach` over findings
 
 A tooled review produces structured findings; each finding is fixed by **its own** TDD cycle. The review node carries `review: code`, `grid: clean-code` and a human gate `human:dev`; the call node `foreach: review` iterates over the validated findings in the report and calls `tdd-microcycle@1` once per finding. The contract for the `findings` block and the `evidence/<review>.<attempt>.findings.json` file is in [`review-findings.md`](review-findings.md).
 
