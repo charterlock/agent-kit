@@ -155,7 +155,10 @@ session** instead of three phase calls. It declares the same four inputs (`scena
 `test-command`, `test-path`, `src-path`), outputs `proof` and `files`, and contains a single
 `agent: true` node `cycle` that chains `red` → `green` → `refactor` with the configured
 `${test-command}` as its gate, `max: 2`, the exit `stop:done` and the suspension
-`cycle-refused` (`owner: dev`, `resume: cycle`). `tdd-microcycle@1` stays the strict option
+`cycle-refused` (`owner: dev`, `resume: cycle`). The agent runs `${test-command}` exactly as
+declared — no pipe, redirection, or chaining (for example no `2>&1 | tail`): the host checks
+the configured command literally in the trace, so a wrapped command is refused as an altered
+test command. `tdd-microcycle@1` stays the strict option
 with one gate per phase; the two contracts are distinct and the calling graph picks one
 explicitly.
 

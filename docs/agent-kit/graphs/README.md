@@ -58,7 +58,9 @@ For a TDD implementation, one call = one scenario or finding; no catch-all `red`
 `refactor`) run by a **single agent node in a single call and session**. Inputs are
 `scenario`, `test-command`, `test-path`, `src-path`; outputs are `proof`, `files`. One
 `agent: true` node carries `check: \`${test-command}\``, `gate: auto`, `max: 2`, exits on
-`stop:done` and suspends on `cycle-refused` (`owner: dev`, `resume: cycle`). The host
+`stop:done` and suspends on `cycle-refused` (`owner: dev`, `resume: cycle`). The agent runs
+`${test-command}` exactly as declared — no pipe, redirection, or chaining (for example no
+`2>&1 | tail`); a wrapped command is refused as an altered test command. The host
 enforces the contract outside the agent session: baseline snapshot at call start, observed
 activity trace (files touched and shell commands with their results, including that the red
 assertion was produced by the configured `${test-command}`), no test change after the first

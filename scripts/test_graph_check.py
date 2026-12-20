@@ -458,6 +458,8 @@ class TestComposition(unittest.TestCase):
         for skill in ("tdd-by-example", "outside-in-tdd", "clean-code", "refactoring"):
             self.assertIn(skill, node["does"])
         self.assertIn("Given-When-Then", node["does"])
+        self.assertIn("exactly as declared", node["does"])
+        self.assertIn("no pipe, redirection, or chaining", node["does"])
         self.assertEqual("stop:done", node["pass"])
         self.assertEqual("suspend:cycle-refused", node["fail"])
         self.assertIn("cycle-refused", graph["suspends"])
