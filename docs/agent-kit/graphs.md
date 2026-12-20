@@ -172,18 +172,18 @@ node s1
   fail: suspend:cycle-design
 ```
 
-The agent never proves its own order: the host executing `tdd-cycle@1` captures the baseline
-at call start, reads the **observed activity trace** (files written/modified/deleted and
-shell commands with results) and refuses the cycle with an explicit reason and persistent
-proof when the test is not written before production code, when no assertion failure from
-the configured `${test-command}` is observed before the first source change, when a test
-changes after that red, when no success follows the implementation or the last change, when
-a path outside `test-path` ∪ `src-path` changed against the baseline, when the final test is
-unchanged, when the trace is absent/unreadable/malformed, or when the host's independent
-replay of `${test-command}` fails. A refused cycle follows the `fail` edge and never records
-a test lock; an accepted cycle records the test lock and its proof. The proof guarantees the
-observed order and the perimeters, not that the test expresses the right need; one node call
-is not one LLM request when the agent spawns subagents.
+The agent never proves its own order: the host executing `tdd-cycle@1` owns the verification
+of the cycle. It captures the baseline state at call start and produces a persistent proof
+for every verdict: it accepts the cycle only when the properties of the contract hold — the
+test changed within `test-path`, production code changed within `src-path`, the final
+`${test-command}` succeeds, and the final tests fail against the baseline source (red
+reproducible) — and otherwise refuses it with an explicit reason. The calling host defines
+how it verifies those properties and the format of its evidence (it may rely on repository
+states, snapshots, or its own replay); neither the verification procedure nor the evidence
+layout is part of this contract. A refused cycle follows the `fail` edge and never records a
+test lock; an accepted cycle records the test lock and its proof. The proof guarantees those
+properties and the perimeters, not that the test expresses the right need; one node call is
+not one LLM request when the agent spawns subagents.
 
 ## 4. Review → fixes loop — `foreach` over findings
 

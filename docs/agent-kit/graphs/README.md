@@ -59,14 +59,16 @@ For a TDD implementation, one call = one scenario or finding; no catch-all `red`
 `scenario`, `test-command`, `test-path`, `src-path`; outputs are `proof`, `files`. One
 `agent: true` node carries `check: \`${test-command}\``, `gate: auto`, `max: 2`, exits on
 `stop:done` and suspends on `cycle-refused` (`owner: dev`, `resume: cycle`). The host
-enforces the contract outside the agent session: baseline snapshot at call start, observed
-activity trace (files touched and shell commands with their results, including that the red
-assertion was produced by the configured `${test-command}`), no test change after the first
-red, independent final replay of `${test-command}`, test lock only on acceptance, and an
-explicit persistent proof for every verdict (refused cycles follow the `fail` path without a
-test lock). The strict three-phase `tdd-microcycle@1` remains available and distinct: a
-calling graph chooses `uses: tdd-cycle@1` for one call per scenario, or
-`uses: tdd-microcycle@1` when it wants one gate per phase. The shipped graph contains no Git
+owns the verification of the contract outside the agent session: baseline state captured at
+call start and a persistent proof for every verdict, accepting the cycle only when the
+contract properties hold — the test changed within `test-path`, production code changed
+within `src-path`, the final `${test-command}` succeeds, and the final tests fail against
+the baseline source (red reproducible) — and otherwise refusing it with an explicit reason
+(refused cycles follow the `fail` path without a test lock). How the host verifies those
+properties and lays out its evidence is host-defined and not part of this contract. The
+strict three-phase `tdd-microcycle@1` remains available and distinct: a calling graph
+chooses `uses: tdd-cycle@1` for one call per scenario, or `uses: tdd-microcycle@1` when it
+wants one gate per phase. The shipped graph contains no Git
 command and no host state.
 
 ## What the contract does not prove
