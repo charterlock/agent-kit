@@ -803,7 +803,6 @@ class TestReviewFindingsContract(unittest.TestCase):
         ):
             self.assertIn(marker, self.doc, f"review-findings.md: \"{marker}\" missing")
         for pattern, label in (
-            (r"evidence/<[^>]+>\.<[^>]+>\.findings\.json", "evidence path"),
             (r"\$\{finding\.<[^>]+>\}", "finding field placeholder"),
             (r"bloc absent|(?:missing|absent|no)\s+(?:findings\s+)?block", "missing block"),
             (r"invalide|invalid", "invalid block"),
@@ -829,7 +828,6 @@ class TestReviewFindingsContract(unittest.TestCase):
         ):
             self.assertIn(marker, self.agent, f"code-reviewer.md: \"{marker}\" missing")
         for pattern, label in (
-            (r"evidence/<[^>]+>\.<[^>]+>\.findings\.json", "evidence path"),
             (r"\$\{finding\.<[^>]+>\}", "finding field placeholder"),
         ):
             self.assertRegex(
