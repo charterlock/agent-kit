@@ -1,6 +1,6 @@
 # Review findings contract — JSON schema v1
 
-The `code-reviewer` report remains readable by a human. When it must be consumed by the runner — in particular so that a `foreach` node fixes findings one by one through `tdd-microcycle@1` — it also carries a structured **`findings` block**.
+The `code-reviewer` report remains readable by a human. When it must be consumed by a host executing the graph — in particular so that a `foreach` node fixes findings one by one through `tdd-microcycle@1` — it also carries a structured **`findings` block**.
 
 The contract is stable and versioned: `schema_version: 1`. The Markdown format alone does not change; the block is added at the end of the report.
 
@@ -19,15 +19,15 @@ A structured report contains **exactly one** fenced code block, tagged `findings
 ```
 ````
 
-The block is mandatory for the `code-reviewer` agent at the end of the report; on the runner side, its absence is tolerated as an unstructured report, while a present and invalid block is an explicit error. Three states are distinguished by the runner:
+The block is mandatory for the `code-reviewer` agent at the end of the report; on the host side, its absence is tolerated as an unstructured report, while a present and invalid block is an explicit error. Three states are distinguished by the host:
 
 | Report state | Effect |
 |---|---|
 | **Absent block** | Findings **unstructured**: the Markdown report remains a readable review, but no finding is indexed or iterated over by `foreach`. |
-| **Block present and invalid** | **Explicit error**: unreadable JSON, non-conforming schema, duplicate `id`, value outside enum, invalid `line`, etc. The runner names the report, the attempt and the reason; it does not ignore the block and does not silently truncate it. |
-| **Block present and valid** | The runner files the findings in `evidence/<review>.<attempt>.findings.json`. |
+| **Block present and invalid** | **Explicit error**: unreadable JSON, non-conforming schema, duplicate `id`, value outside enum, invalid `line`, etc. The host names the report, the attempt and the reason; it does not ignore the block and does not silently truncate it. |
+| **Block present and valid** | The host records the validated findings as evidence in its own storage layout and exposes them to `foreach`. |
 
-`<review>` is the name of the review node in the graph, `<attempt>` the runner's attempt number. The file contains the validated object, kept as evidence.
+The validated object is kept as evidence by the host; `<review>` is the name of the review node in the graph and `<attempt>` the host's attempt number. The evidence storage layout is host-defined and is not part of this contract.
 
 ## Root object
 

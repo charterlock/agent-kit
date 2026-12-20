@@ -395,7 +395,7 @@ class TestComposition(unittest.TestCase):
                 f"phase {phase} must be executed by an agent",
             )
             check = nodes[phase]["check"]
-            for forbidden in ("git ", ".agentkit", "sha256", "hash-object"):
+            for forbidden in ("git ", "sha256", "hash-object"):
                 self.assertNotIn(
                     forbidden,
                     check,

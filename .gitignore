@@ -15,5 +15,3 @@ _refs/
 # Maintainer's local OpenCode config (global MCPs disabled for this repository)
 /opencode.jsonc
 
-# Local runner state (TDD locks, proofs, review findings)
-.agentkit/
