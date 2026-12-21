@@ -1,3 +1,18 @@
+<p align="center">
+  <a href="https://github.com/charterlock">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/charterlock-blueprint-horizontal-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/brand/charterlock-blueprint-horizontal.svg">
+      <img src="assets/brand/charterlock-blueprint-horizontal.svg" alt="Charterlock — Engineering standards, enforced." width="440">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <strong>Engineering standards, enforced.</strong><br>
+  <sub>A <a href="https://github.com/charterlock">Charterlock</a> open-source project — engineering governance for AI coding agents.</sub>
+</p>
+
 # Agent kit — development books
 
 A portable kit of **reference documentation** and **skills** for AI agents, drawn from software development and product books. It is tied to no project or host: the source is neutral, and the build produces the delivery expected by each tool.
@@ -488,6 +503,7 @@ Three regimes, because they do not protect the same thing:
 |---|---|
 | `scripts/`, `targets/`, `evals/*.py` | [MIT](LICENSE) |
 | skills, agents, commands, README, skills map, examples | [CC BY-SA 4.0](LICENSE-docs) |
+| `assets/brand/` | Charterlock blueprint brand assets (identity guidelines in [`assets/brand/BRAND-GUIDELINES.md`](assets/brand/BRAND-GUIDELINES.md)) |
 | the 21 digests and their quotes | **outside the kit license** — rights retained by their authors and publishers |
 
 The kit license does not cover the digests: they summarize and quote protected books. An adapted text is shared again under CC BY-SA 4.0; a whole digest is not redistributed without checking rights with the publisher.
