@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">CHARTERLOCK blueprint identity board</title>
+<desc id="desc">Geometric blueprint-inspired C monogram for CHARTERLOCK</desc>
+
+<rect width="1200" height="700" fill="#F8FAFC"/>
+<g transform="translate(55 70) scale(4.4)">
+  <g stroke="#B8CBE8" stroke-width=".22" opacity=".7"><line x1="10" y1="0" x2="10" y2="100"/>
+<line x1="20" y1="0" x2="20" y2="100"/>
+<line x1="30" y1="0" x2="30" y2="100"/>
+<line x1="40" y1="0" x2="40" y2="100"/>
+<line x1="50" y1="0" x2="50" y2="100"/>
+<line x1="60" y1="0" x2="60" y2="100"/>
+<line x1="70" y1="0" x2="70" y2="100"/>
+<line x1="80" y1="0" x2="80" y2="100"/>
+<line x1="90" y1="0" x2="90" y2="100"/>
+<line x1="100" y1="0" x2="100" y2="100"/>
+<line x1="0" y1="10" x2="100" y2="10"/>
+<line x1="0" y1="20" x2="100" y2="20"/>
+<line x1="0" y1="30" x2="100" y2="30"/>
+<line x1="0" y1="40" x2="100" y2="40"/>
+<line x1="0" y1="50" x2="100" y2="50"/>
+<line x1="0" y1="60" x2="100" y2="60"/>
+<line x1="0" y1="70" x2="100" y2="70"/>
+<line x1="0" y1="80" x2="100" y2="80"/>
+<line x1="0" y1="90" x2="100" y2="90"/>
+<line x1="0" y1="100" x2="100" y2="100"/></g>
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#B8CBE8" stroke-width=".35"/>
+  <path d="M50 0 V100 M0 50 H100" stroke="#B8CBE8" stroke-width=".25" stroke-dasharray="1.5 1.5"/>
+  
+  <path d="M50 8 L14 28.8 L14 71.2 L50 92 L69 81 L69 65.2 L50 76.2 L27 62.9 L27 37.1 L50 23.8 L73 37.1 L73 44.8 L82 39.6 L82 26.5 Z" fill="#0B1B34"/>
+  <path d="M50 8 L82 26.5 L82 39.6 L73 44.8 L73 37.1 L50 23.8 Z" fill="#2F6BFF"/>
+  <path d="M69 65.2 L82 57.7 L82 73.5 L50 92 L50 76.2 Z" fill="#2F6BFF"/>
+  <path d="M50 27 L27 40.3 L27 59.7 L50 73 L69 62 L69 54.2 L61 58.8 L50 65.2 L36 57.1 L36 42.9 L50 34.8 L63 42.3 L61 43.5 L69 48.1 L77 43.5 L77 38.9 Z" fill="#2F6BFF" opacity=".96"/>
+  <path d="M50 27 L27 40.3 L27 59.7 L50 73 L50 65.2 L36 57.1 L36 42.9 L50 34.8 Z" fill="#0B1B34"/>
+
+</g>
+<text x="560" y="290" font-family="Inter, Manrope, Arial, sans-serif" font-size="68" font-weight="750" letter-spacing="1" fill="#0B1B34">CHARTER<tspan fill="#2F6BFF">LOCK</tspan></text>
+<text x="565" y="345" font-family="Inter, Manrope, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="4" fill="#526987">ENGINEERING STANDARDS, ENFORCED.</text>
+<line x1="560" y1="390" x2="1120" y2="390" stroke="#D7E2F1" stroke-width="2"/>
+<text x="565" y="445" font-family="Inter, Manrope, Arial, sans-serif" font-size="20" fill="#0B1B34">CHARTER</text>
+<text x="565" y="475" font-family="Inter, Manrope, Arial, sans-serif" font-size="16" fill="#526987">The engineering framework</text>
+<text x="850" y="445" font-family="Inter, Manrope, Arial, sans-serif" font-size="20" fill="#2F6BFF">CRAFT</text>
+<text x="850" y="475" font-family="Inter, Manrope, Arial, sans-serif" font-size="16" fill="#526987">The quality of the work</text>
+<rect x="0" y="590" width="1200" height="110" fill="#0B1B34"/>
+<text x="55" y="655" font-family="Inter, Manrope, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="2" fill="#FFFFFF">BLUEPRINT C  /  BRAND CONCEPT V2</text>
+<text x="1120" y="655" text-anchor="end" font-family="Inter, Manrope, Arial, sans-serif" font-size="16" fill="#78A4FF">NAVY · ELECTRIC BLUE</text>
+
+</svg>

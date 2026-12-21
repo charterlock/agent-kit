@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title desc">
+<title id="title">CHARTERLOCK blueprint C</title>
+<desc id="desc">Geometric blueprint-inspired C monogram for CHARTERLOCK</desc>
+
+  <path d="M50 8 L14 28.8 L14 71.2 L50 92 L69 81 L69 65.2 L50 76.2 L27 62.9 L27 37.1 L50 23.8 L73 37.1 L73 44.8 L82 39.6 L82 26.5 Z" fill="#0B1B34"/>
+  <path d="M50 8 L82 26.5 L82 39.6 L73 44.8 L73 37.1 L50 23.8 Z" fill="#2F6BFF"/>
+  <path d="M69 65.2 L82 57.7 L82 73.5 L50 92 L50 76.2 Z" fill="#2F6BFF"/>
+  <path d="M50 27 L27 40.3 L27 59.7 L50 73 L69 62 L69 54.2 L61 58.8 L50 65.2 L36 57.1 L36 42.9 L50 34.8 L63 42.3 L61 43.5 L69 48.1 L77 43.5 L77 38.9 Z" fill="#2F6BFF" opacity=".96"/>
+  <path d="M50 27 L27 40.3 L27 59.7 L50 73 L50 65.2 L36 57.1 L36 42.9 L50 34.8 Z" fill="#0B1B34"/>
+
+</svg>
