@@ -13,9 +13,37 @@
   <sub>A <a href="https://github.com/charterlock">Charterlock</a> open-source project — engineering governance for AI coding agents.</sub>
 </p>
 
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F6BFF"></a>
+  <a href="https://github.com/charterlock/agent-kit/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/charterlock/agent-kit?color=2F6BFF&label=release"></a>
+  <a href="https://github.com/charterlock/agent-kit/actions/workflows/kit.yml"><img alt="verify-kit" src="https://img.shields.io/github/actions/workflow/status/charterlock/agent-kit/kit.yml?branch=main&label=verify-kit"></a>
+  <img alt="32 skills, 5 agents, 11 commands" src="https://img.shields.io/badge/method-32%20skills%20%C2%B7%205%20agents%20%C2%B7%2011%20commands-0B1B34">
+</p>
+
 # Agent kit — development books
 
-A portable kit of **reference documentation** and **skills** for AI agents, drawn from software development and product books. It is tied to no project or host: the source is neutral, and the build produces the delivery expected by each tool.
+A portable kit of **reference documentation**, **skills**, **agents**, **commands** and **verifiable workflow graphs** for AI agents, drawn from software development and product books. It is tied to no project or host: the source is neutral, and the build produces the delivery expected by each tool.
+
+<p align="center">
+  <img src="assets/charterlock-workflow.svg" alt="Charterlock workflow — from validated ticket to trusted PR" width="100%">
+</p>
+
+> **From validated ticket to trusted PR.** Human gates on the specification, the acceptance tests and the review; deterministic gates on `verify-us` and the suite; every claim tied to the delivered `tree_oid`. See the [Charterlock organization profile](https://github.com/charterlock) and the [`agent-kit-hello-world`](https://github.com/charterlock/agent-kit-hello-world) fixture.
+
+## Quick start
+
+```bash
+git clone https://github.com/charterlock/agent-kit.git
+cd agent-kit
+python3 scripts/build.py --target opencode-v2
+cp -R dist/opencode-v2/. /path/to/your-project/
+```
+
+Then, in your project with OpenCode: `/setup` once, `/refine-us` to turn a story into
+validated Given-When-Then scenarios, `/graph` to produce a graph proposal, `/verify-us` to
+prove each `S<n>` has a located green test. See [Targets and build](#targets-and-build),
+[Installation](#installation), [Using the kit](#using-the-kit) and
+[Verifying the kit](#verifying-the-kit).
 
 ## The distinctive feature: the graph, and its verification
 
@@ -27,6 +55,10 @@ An isolated skill answers a question. It does not say **who decides the next tur
 - `scripts/graph_check.py` **refuses** a graph in which a loop has no executable gate, a stop is a matter of judgment, or an open question has no decision-maker.
 
 The kit does not ship an executor: it ships the contract, and it verifies it. That is the part that cannot be copied in a week.
+
+<p align="center">
+  <img src="assets/charterlock-graph-contract.svg" alt="A graph is a contract, not a drawing — anatomy of a node contract" width="94%">
+</p>
 
 A harness without craft only accelerates the production of debt: a gate that cannot fail proves nothing. That is why the role relies on craft skills (TDD, executable specification, DDD, Clean Architecture), and not only on the graph format.
 

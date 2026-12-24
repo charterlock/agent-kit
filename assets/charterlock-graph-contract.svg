@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">A graph is a contract, not a drawing</title>
+  <desc id="desc">Anatomy of a Charterlock node: does, executable check, gate auto or human role, bounded max, pass and fail edges, observable stop and suspension with owner. Six properties make the graph a contract.</desc>
+  <defs>
+    <marker id="edge" markerWidth="9" markerHeight="9" refX="6.5" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="#2F6BFF"/>
+    </marker>
+    <style>
+      .title { font-family: Inter, Manrope, Arial, sans-serif; font-weight: 750; fill: #0B1B34; }
+      .sub { font-family: Inter, Manrope, Arial, sans-serif; font-weight: 450; fill: #526987; }
+      .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; fill: #E2E8F0; }
+      .key { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; font-weight: 700; fill: #7FA8FF; }
+      .comment { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; fill: #94A3B8; }
+      .principle-title { font-family: Inter, Manrope, Arial, sans-serif; font-weight: 700; fill: #0B1B34; }
+      .principle-body { font-family: Inter, Manrope, Arial, sans-serif; font-weight: 450; fill: #526987; }
+      .num { font-family: Inter, Manrope, Arial, sans-serif; font-weight: 750; fill: #2F6BFF; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="600" fill="#F8FAFC"/>
+  <text x="56" y="58" class="title" font-size="36">A graph is a contract, not a drawing</text>
+  <text x="56" y="90" class="sub" font-size="17">Every node says what it does, who decides, how many attempts, and where it goes on pass or fail.</text>
+
+  <!-- Node contract card -->
+  <rect x="52" y="122" width="566" height="372" rx="16" fill="#0B1B34"/>
+  <rect x="52" y="122" width="566" height="44" rx="16" fill="#12284A"/>
+  <rect x="52" y="150" width="566" height="16" fill="#12284A"/>
+  <text x="78" y="150" font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">node verify-us</text>
+  <text x="592" y="150" text-anchor="end" class="comment" fill="#8FA9D6">contract fragment</text>
+
+  <g>
+    <text x="78" y="198" class="key">does</text>
+    <text x="190" y="198" class="code">prove every S&lt;n&gt; is delivered</text>
+
+    <text x="78" y="230" class="key">check</text>
+    <text x="190" y="230" class="code" fill="#FFFFFF">`verify-us`</text>
+    <text x="330" y="230" class="comment">← executable gate</text>
+
+    <text x="78" y="262" class="key">gate</text>
+    <text x="190" y="262" class="code">auto</text>
+    <text x="330" y="262" class="comment">← or human:role + sees</text>
+
+    <text x="78" y="294" class="key">max</text>
+    <text x="190" y="294" class="code">3</text>
+    <text x="330" y="294" class="comment">← bounded loop</text>
+
+    <line x1="78" y1="316" x2="592" y2="316" stroke="#27406B"/>
+
+    <text x="78" y="348" class="key">pass</text>
+    <text x="190" y="348" class="code">review</text>
+    <line x1="330" y1="343" x2="410" y2="343" stroke="#2F6BFF" stroke-width="2" marker-end="url(#edge)"/>
+
+    <text x="78" y="380" class="key">fail</text>
+    <text x="190" y="380" class="code">suspend:verify-failed</text>
+    <text x="408" y="380" class="comment">← owner, resume point</text>
+
+    <text x="78" y="432" class="comment">stop done  ·  event: `verify-us` COMPLIANT and human:dev approved</text>
+    <text x="78" y="460" class="comment">suspend verify-failed  ·  asks: ?  ·  owner: dev  ·  resume: verify-final</text>
+  </g>
+
+  <!-- Properties -->
+  <g>
+    <text x="676" y="144" class="title" font-size="18">Six gates, one rule: no self-assessment</text>
+
+    <text x="676" y="196" class="num" font-size="20" fill="#2F6BFF">01</text>
+    <text x="720" y="195" class="principle-title" font-size="16">Executable check</text>
+    <text x="720" y="216" class="principle-body" font-size="13">A command says pass or fail — never the model that did the work.</text>
+
+    <text x="676" y="256" class="num" font-size="20">02</text>
+    <text x="720" y="255" class="principle-title" font-size="16">Named human gate</text>
+    <text x="720" y="276" class="principle-body" font-size="13">A role decides, and the graph states what it sees.</text>
+
+    <text x="676" y="316" class="num" font-size="20">03</text>
+    <text x="720" y="315" class="principle-title" font-size="16">Bounded retry</text>
+    <text x="720" y="336" class="principle-body" font-size="13">A declared max and a circuit breaker cut identical failures.</text>
+
+    <text x="676" y="376" class="num" font-size="20">04</text>
+    <text x="720" y="375" class="principle-title" font-size="16">Observable stop</text>
+    <text x="720" y="396" class="principle-body" font-size="13">“Done” is an event outside the model: green command, merged PR, signed gate.</text>
+
+    <text x="676" y="436" class="num" font-size="20">05</text>
+    <text x="720" y="435" class="principle-title" font-size="16">Open question suspends</text>
+    <text x="720" y="456" class="principle-body" font-size="13">The graph stops, names the owner, and waits for a decision.</text>
+
+    <text x="676" y="496" class="num" font-size="20">06</text>
+    <text x="720" y="495" class="principle-title" font-size="16">The cap comes from the human</text>
+    <text x="720" y="516" class="principle-body" font-size="13">Why, for whom, at what cost — the agent does not invent its goal.</text>
+  </g>
+
+  <!-- Bottom line -->
+  <rect x="52" y="532" width="1096" height="42" rx="10" fill="#0B1B34"/>
+  <text x="600" y="559" text-anchor="middle" font-family="Inter, Manrope, Arial, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" letter-spacing=".4">No edge depends on the model's judgment.  If a gate has never failed, it proves nothing.</text>
+</svg>
