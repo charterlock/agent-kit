@@ -777,3 +777,41 @@ class TestGwtMethodContract(unittest.TestCase):
         )
         self.assertNotEqual("", row, "tdd-worker row missing from README.md")
         self.assertIn("specification-by-example", row)
+
+
+class TestRefactorHygieneTemplate(unittest.TestCase):
+    """Refactor/hygiene template: behaviour-invariant graph, no TDD subgraph, human gate."""
+
+    def _text(self) -> str:
+        return (ROOT / "docs" / "agent-kit" / "refactor-hygiene.md").read_text(encoding="utf-8")
+
+    def test_the_documented_refactor_hygiene_graph_passes(self) -> None:
+        count, found = graph_check.check_file(
+            ROOT / "docs" / "agent-kit" / "refactor-hygiene.md"
+        )
+        self.assertEqual(1, count)
+        self.assertEqual([], found)
+
+    def test_the_graph_uses_no_tdd_subgraph_and_keeps_a_human_review_gate(self) -> None:
+        block = graph_check.blocks(self._text())[0]
+        graph = graph_check.parse(block)[0]
+        used = [node.get("uses", "") for node in graph["nodes"].values()]
+        self.assertFalse(any(value.startswith("tdd-") for value in used))
+        self.assertEqual("human:dev", graph["nodes"]["review"]["gate"])
+        self.assertIn("fix-findings", graph["nodes"])
+        self.assertIn("verify-us", graph["nodes"])
+        self.assertTrue(
+            any(node.get("agent") == "true" for node in graph["nodes"].values())
+        )
+
+    def test_routing_points_standard_us_and_bugs_to_the_standard_flow(self) -> None:
+        text = self._text()
+        for expected in (
+            "standard US graph",
+            "red on the base",
+            "test-only",
+            "behaviour is unchanged",
+        ):
+            self.assertIn(expected, text)
+        standard = (ROOT / "docs" / "agent-kit" / "standard-us.md").read_text(encoding="utf-8")
+        self.assertIn("refactor-hygiene.md", standard)
