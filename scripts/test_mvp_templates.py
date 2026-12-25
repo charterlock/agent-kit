@@ -17,6 +17,7 @@ class MvpTemplatesTest(unittest.TestCase):
             "test-path:",
             "src-path:",
             "Compatibilité",
+            "Out of scope",
             "Validation PO",
             "Empreinte",
         ):
@@ -57,6 +58,45 @@ class MvpTemplatesTest(unittest.TestCase):
         self.assertIn("## 2. Non-machine limits", text)
         for limit in ("Assertion of the concrete Then values", "Test sensitivity", "Out-of-scope intent", "PO arbitration"):
             self.assertIn(limit, text)
+
+    def test_contract_mentions_command_without_dead_relative_link(self):
+        text = (DOCS / "verify-us-contract.md").read_text(encoding="utf-8")
+
+        self.assertIn("`/verify-us`", text)
+        self.assertNotIn("](../../commands/", text)
+
+    def test_contract_allows_named_test_and_feature_step_links(self):
+        text = (DOCS / "verify-us-contract.md").read_text(encoding="utf-8")
+
+        self.assertIn("`feature + step`", text)
+        self.assertIn("outside the M2 deterministic subset", text)
+
+    def test_standard_us_reminder_matches_canonical_ticket_fields(self):
+        text = (DOCS / "standard-us.md").read_text(encoding="utf-8")
+
+        self.assertIn("Out of scope : <what this slice does not do>", text)
+        self.assertIn("Empreinte : sha256:<checksum of this block without this line>", text)
+
+    def test_acceptance_test_checksum_has_a_defined_provenance(self):
+        ticket = (DOCS / "ticket-ready.md").read_text(encoding="utf-8")
+        contract = (DOCS / "verify-us-contract.md").read_text(encoding="utf-8")
+
+        self.assertIn("acceptance-test checksum", ticket)
+        self.assertIn("recorded in the run alongside the ticket fingerprint", ticket)
+        self.assertIn("acceptance-test checksum", contract)
+        self.assertIn("[ticket-ready.md](ticket-ready.md) §3", contract)
+
+    def test_contract_separates_machine_verdict_from_non_machine_columns(self):
+        text = (DOCS / "verify-us-contract.md").read_text(encoding="utf-8")
+
+        self.assertIn("**machine verdict** on the §1 subset only", text)
+        self.assertIn("`UNPROVEN` pending them", text)
+
+    def test_ticket_ready_lists_out_of_scope_field(self):
+        text = (DOCS / "ticket-ready.md").read_text(encoding="utf-8")
+
+        self.assertIn("Out of scope : <what this slice does not do>", text)
+        self.assertIn("- `Out of scope` — what the slice explicitly excludes", text)
 
 
 if __name__ == "__main__":

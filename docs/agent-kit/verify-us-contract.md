@@ -4,9 +4,8 @@ This document splits the `/verify-us` command into two parts: the subset that th
 (next milestone, M2) can prove **deterministically** from filesystem, test output and
 checksums, and the limits that remain **non-machine** and stay with the kit command, code
 review and the human. The underlying scenario contract — two artifacts, the named-test
-link `S<n>`, the resolution order and the drift rule — is defined in
-[scenarios-executables.md](scenarios-executables.md); the command itself is
-[verify-us.md](../../commands/verify-us.md).
+and `feature + step` links, the resolution order and the drift rule — is defined in
+[scenarios-executables.md](scenarios-executables.md); the command itself is `/verify-us`.
 
 ## 1. Deterministic subset (machine, M2)
 
@@ -16,7 +15,12 @@ the runner computes the following facts mechanically and records them as evidenc
 1. **Executable link exists.** Every `S<n>` has at least one **named test** carrying `S<n>`
    in its test name, located inside `test-path`. An `S<n>` found only in `docs/`, in a
    `.feature` without a step definition, or outside `test-path` is not a link. The link
-   evidence is the `file:line` of the named test.
+   evidence is the `file:line` of the named test. The deterministic subset covers the
+   default `named test` link only: a `.feature` `@S<n>` with its step definition
+   (`feature + step`, valid under [scenarios-executables.md](scenarios-executables.md)) is
+   outside the M2 deterministic subset and delegated to the `/verify-us` command, review
+   and human; the runner reports it as `not verified` with that limitation, never as a
+   machine pass.
 2. **Green on the final tree.** The test is executed on the final tree with `test-command`
    and is green (exit 0, test passed); a skipped, xfail or disabled test is not green.
 3. **Red first on the base.** When the comparison base is a commit, the runner replays the
@@ -31,11 +35,14 @@ the runner computes the following facts mechanically and records them as evidenc
      verified` is written in the limits and never counts as yes or no; it does not by itself
      turn a compliant scenario into a failure.
    The worktree is always removed, even on failure.
-4. **Acceptance tests unchanged since approval.** The runner compares the acceptance test
-   files of `test-path` against the approved checksum recorded when the ticket was validated
-   READY. Any change to an acceptance test since approval fails the checksum and invalidates
-   the evidence: the ticket or the test was edited after approval, so the run must be
-   re-validated by the PO. The checksum is reported alongside the evidence.
+4. **Acceptance tests unchanged since approval.** The runner recomputes the
+   **acceptance-test checksum** defined in [ticket-ready.md](ticket-ready.md) §3 — sha256
+   over the sorted relative paths and contents of the acceptance-test files of `test-path`
+   that carry the ticket's `S<n>` links — and compares it with the approved checksum recorded
+   in the run when the ticket was validated READY. Any file added, removed or modified in
+   that set changes the checksum and fails the check, invalidating the evidence: the ticket
+   or the test was edited after approval, so the run must be re-validated by the PO. The
+   checksum is reported alongside the evidence.
 
 "Deterministic" means these checks depend only on the repo tree, the recorded checksum and
 the runner's own output: the same inputs produce the same facts, with no language model and
@@ -66,21 +73,28 @@ The kit prefers `UNPROVEN` to an invented conformity: absence of evidence is nev
 
 ## 3. Verdicts
 
-The contract has exactly three verdicts, each supported by **per-scenario evidence**:
+The contract has exactly three verdicts, each supported by **per-scenario evidence**. The
+deterministic runner (M2) emits a **machine verdict** on the §1 subset only: it never fills
+or judges the non-machine columns (`Asserts Then?`, out-of-scope, wording/PO arbitration).
+A full `COMPLIANT` requires every machine check to pass **and** the review/human columns to
+be `yes`; until those columns are filled the status is `UNPROVEN` pending them.
+`NON-COMPLIANT` is emitted when a machine check contradicts the ticket (for example a
+checksum mismatch) or when a review/human finding contradicts it.
 
 | Verdict | Meaning |
 |---|---|
-| `COMPLIANT` | Every `S<n>` has a named test in `test-path`, green on the final tree, red first `yes` on the base (when verifiable), the assertions match the concrete `Then` values, out-of-scope is respected, and the acceptance-test checksum matches the approved one. |
-| `NON-COMPLIANT` | At least one scenario contradicts the ticket: no named test while a `.feature`/test contradicts a scenario value, an assertion contradicting a `Then` value, out-of-scope implemented, or an acceptance test modified since approval (checksum mismatch). |
-| `UNPROVEN` | Evidence is missing or insufficient: no executable link, test not green, test already green on the base (red first `no`), a test that asserts nothing or not the ticket's values, `spec only`, or the suite could not run. |
+| `COMPLIANT` | Every `S<n>` has a valid executable link per [scenarios-executables.md](scenarios-executables.md) — a named test in `test-path` (machine §1), or a `.feature` `@S<n>` with its step definition (`feature + step`, evaluated by `/verify-us`, review and human, outside the M2 deterministic subset) — green on the final tree, red first `yes` on the base (when verifiable), acceptance tests unchanged since approval (checksum match), the assertions match the concrete `Then` values, out-of-scope is respected, and all review/human columns are `yes`. |
+| `NON-COMPLIANT` | At least one scenario or the diff contradicts the ticket: no valid link while a `.feature`/test contradicts a scenario value, an assertion contradicting a `Then` value, out-of-scope implemented, an acceptance test modified since approval (checksum mismatch), or a review/human finding of contradiction. |
+| `UNPROVEN` | Evidence is missing or insufficient: no executable link, test not green, test already green on the base (red first `no`), a test that asserts nothing or not the ticket's values, `spec only`, a `feature + step` link not yet verified by the command/review, a pending review/human column, or the suite could not run. |
 
 A scenario whose red replay is `not verified` for an environment reason keeps its verdict
 based on the other checks, with the limitation recorded explicitly.
 
 ### Per-scenario evidence row
 
-Each scenario is reported with the same columns, machine-filled where possible and
-review/human-filled for the non-machine limits:
+Each scenario is reported with the same columns. `Link`, `Green?`, `Red first?` and
+`Checksum` are machine-filled; `Asserts Then?` and the non-machine `Limits` entries are
+filled by the `/verify-us` command, review or human:
 
 | Scenario | Link (file:line) | Green? | Red first? (yes / no / not verified) | Checksum | Asserts Then? | Limits |
 |---|---|---|---|---|---|---|
