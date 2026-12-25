@@ -225,6 +225,44 @@ class TestKitGraphs(unittest.TestCase):
         self.assertEqual([], found)
 
 
+class TestStandardUsTemplate(unittest.TestCase):
+    """K-067: the delivered standard US graphs pass and keep their contracts."""
+
+    def _blocks(self) -> list[dict]:
+        text = (ROOT / "docs" / "agent-kit" / "standard-us.md").read_text(encoding="utf-8")
+        blocks = [graph_check.parse(block)[0] for block in graph_check.blocks(text)]
+        self.assertEqual(2, len(blocks))
+        return blocks
+
+    def test_the_documented_standard_us_graphs_pass(self) -> None:
+        count, found = graph_check.check_file(
+            ROOT / "docs" / "agent-kit" / "standard-us.md"
+        )
+        self.assertEqual(2, count)
+        self.assertEqual([], found)
+
+    def test_the_behavior_variant_calls_one_tdd_cycle_per_scenario(self) -> None:
+        behavior = self._blocks()[0]
+        calls = [
+            node
+            for node in behavior["nodes"].values()
+            if node.get("uses") == "tdd-cycle@1"
+        ]
+        self.assertEqual(2, len(calls))
+        self.assertEqual(["s1", "s2"], [name for name in behavior["nodes"]][:2])
+        for node in ("verify-us", "review", "fix-findings"):
+            self.assertIn(node, behavior["nodes"])
+        self.assertEqual("stop:done", behavior["nodes"]["review"]["pass"])
+
+    def test_the_test_only_variant_uses_no_tdd_subgraph(self) -> None:
+        test_only = self._blocks()[1]
+        used = [node.get("uses", "") for node in test_only["nodes"].values()]
+        self.assertFalse(any(value.startswith("tdd-") for value in used))
+        self.assertTrue(
+            any(node.get("agent") == "true" for node in test_only["nodes"].values())
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
 

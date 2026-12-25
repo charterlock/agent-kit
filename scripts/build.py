@@ -226,11 +226,22 @@ def emit_artifacts(root: Path, target: dict, dest: Path) -> int:
     return emitted
 
 
+def copy_graph_check(root: Path, dest: Path) -> None:
+    """Ship the graph checker beside the docs so a built target can validate graphs."""
+    source = root / "scripts" / "graph_check.py"
+    if not source.is_file():
+        return
+    out = dest / "scripts" / "graph_check.py"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, out)
+
+
 def build_target(root: Path, target: dict, dest: Path) -> Path:
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     emit_artifacts(root, target, dest)
+    copy_graph_check(root, dest)
     return dest
 
 

@@ -142,6 +142,17 @@ class TestPaths(BuildFixture):
         self.assertTrue((self.root / "dist/opencode-v2/docs/agent-kit/tdd/00-index.md").is_file())
         self.assertTrue((self.root / "dist/opencode-v2/docs/agent-kit/README.md").is_file())
 
+    def test_copies_graph_check_beside_the_docs_when_present(self) -> None:
+        (self.root / "scripts").mkdir()
+        (self.root / "scripts/graph_check.py").write_text("# checker\n", encoding="utf-8")
+
+        self.build()
+
+        for target in ("opencode-v1", "opencode-v2"):
+            with self.subTest(target=target):
+                shipped = self.root / "dist" / target / "scripts" / "graph_check.py"
+                self.assertEqual("# checker\n", shipped.read_text(encoding="utf-8"))
+
     def test_does_not_ship_the_repository_readme(self) -> None:
         (self.root / "README.md").write_text("# Repository\n", encoding="utf-8")
 
@@ -471,6 +482,11 @@ class TestRealKit(unittest.TestCase):
             self.assertTrue((built[1] / ".opencode/commands/start.md").is_file())
             self.assertTrue((built[1] / "docs/agent-kit/skills-map.md").is_file())
             self.assertTrue((built[1] / "docs/agent-kit/README.md").is_file())
+            self.assertTrue((built[1] / "scripts/graph_check.py").is_file())
+            self.assertEqual(
+                (build_kit.ROOT / "scripts/graph_check.py").read_bytes(),
+                (built[1] / "scripts/graph_check.py").read_bytes(),
+            )
 
     def test_targets_declare_the_review_and_agent_capabilities(self) -> None:
         for name in ("opencode-v1", "opencode-v2"):

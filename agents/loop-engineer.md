@@ -122,6 +122,16 @@ The call does not make the subgraph more honest. If the subgraph's `red` gate is
 | "Put a gate on the call node" | Refuse: the gate is the subgraph's; two gates can contradict each other. |
 | "Make a recursive subgraph" | Refuse in v1: call cycles are refused; recursion would require a bound and a termination proof. |
 
+## Standard US graph
+
+For a user story, start from `docs/agent-kit/standard-us.md` (K-067) instead of inventing a graph:
+
+- behavior US with a production change: one `tdd-cycle@1` call per validated scenario `S<n>`, then `verify-us` (full suite once, architecture, lint), `review` (`review: code`, `grid: clean-code`, `gate: human:dev`), `fix-findings` (`foreach: review`, `uses: tdd-microcycle@1`), `stop done`;
+- test-only US or scenario with no production change: never call `tdd-cycle@1` or `tdd-microcycle@1` (the host refuses a cycle without a production change); use `agent: true` nodes with targeted executable gates, as in the test-only variant;
+- copy real gate commands from the ticket's `Cadre d'exécution` (exact test modules, lint with its required environment); never invent a test module, a file path or a fake check;
+- reuse only existing fields and contracts: no new DSL field, node type or subgraph;
+- verify each `Compatibilité` promise in `verify-us` or by a named test; validate the proposal with `graph_check.py` + `runner validate`; a human validates before any run.
+
 ## Handoff
 
 - The test that serves as gate is written with `tdd-pair` and `outside-in-tdd`.
