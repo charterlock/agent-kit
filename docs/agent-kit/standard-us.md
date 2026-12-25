@@ -7,6 +7,10 @@ inventing a graph per story.
 
 ## 1. Ticket shape
 
+The canonical, copy-ready ticket template — block, SBE rules and freeze rule — lives in
+[`ticket-ready.md`](ticket-ready.md). The block below is the short reminder of the same
+fields.
+
 ```text
 US : <id> — <title>
 But : <one sentence>
