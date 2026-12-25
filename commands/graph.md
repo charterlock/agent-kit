@@ -21,4 +21,4 @@ The human named in each `gate: human:…` validates the proposal, the goal, the 
 
 ## Refusals
 
-The refusals are those of the `loop-engineer` agent: see the "Explicit refusals" section of `agents/loop-engineer.md`.
+The refusals are those of the `loop-engineer` agent: see its "Explicit refusals" section.

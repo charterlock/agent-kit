@@ -82,11 +82,17 @@ class MvpTemplatesTest(unittest.TestCase):
         text = _doc("verify-us-contract.md")
 
         self.assertIn("/verify-us", text)
+        docs_root = DOCS.resolve()
         for target in _link_targets("verify-us-contract.md"):
             if "://" in target or target.startswith(("#", "mailto:")):
                 continue
             path = target.split("#", 1)[0]
-            self.assertTrue((DOCS / path).exists(), f"dead relative link: {target}")
+            resolved = (DOCS / path).resolve()
+            self.assertTrue(
+                resolved.is_relative_to(docs_root),
+                f"relative link escapes docs/agent-kit/: {target}",
+            )
+            self.assertTrue(resolved.exists(), f"dead relative link: {target}")
 
     def test_contract_allows_named_test_and_feature_step_links(self):
         text = _prose("verify-us-contract.md")

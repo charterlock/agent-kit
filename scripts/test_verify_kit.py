@@ -981,7 +981,7 @@ class TestGraphWrapperCommand(unittest.TestCase):
     """The `/graph` command is a thin wrapper wired to the `loop-engineer` agent."""
 
     def test_graph_command_declares_agent_and_defers_method_to_loop_engineer(self) -> None:
-        """Given `commands/graph.md` currently carrying the full method,
+        """Given the kit ships `/graph` as a thin wrapper on the `loop-engineer` agent,
         When the test reads the command,
         Then its frontmatter carries `agent: loop-engineer`, its body points to
         the agent's method and to the `agent-harness` skill without copying them, and

@@ -95,7 +95,7 @@ based on the other checks, with the limitation recorded explicitly.
 ### Per-scenario evidence row
 
 Each scenario is reported with the same columns. `Link`, `Green?`, `Red first?` and
-`Checksum` are machine-filled; the review/human columns `Asserts Then?` and `Limits` are
+`Checksum` are machine-filled; `Asserts Then?` and the non-machine `Limits` entries are
 filled by the `/verify-us` command, review or human:
 
 | Scenario | Link (file:line) | Green? | Red first? (yes / no / not verified) | Checksum | Asserts Then? | Limits |
