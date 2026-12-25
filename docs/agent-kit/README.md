@@ -18,7 +18,7 @@ In total: **32 skills, 5 agents, 11 commands and 21 digests**.
 3. Otherwise, choose one of the four paths below.
 4. Once per project, before the first `tdd-pair`: `/setup`. It detects the test command, the tests folder and candidate layers, and leaves `to be provided` whatever it does not find.
 
-The `scripts/` folder of the source repository is **not** shipped: it is used to build and verify the kit, not to use it in your project.
+The source repository's maintenance scripts are **not** shipped, except `scripts/graph_check.py`: it ships beside the docs so a delivered bundle can check graph proposals without the kit repository.
 
 ## Four paths
 
@@ -40,7 +40,7 @@ The `scripts/` folder of the source repository is **not** shipped: it is used to
 
 Each step produces a **proposal** or a **finding**, not a decision: the decision remains human. Each command ends with a "Next step": the command or agent to run next, and who validates before it. A US whose verdict is `NOT READY` does not enter `tdd-pair`. `/verify-us` returns a scenario → executable link conformity finding; the PO decides whether to merge.
 
-The complete flow — from feature to documented diff — is also a **shipped graph**: [the reusable graphs](graphs.md) describe `feature-to-docs`, with the boundary gate `design-gate` between the TDD loop and the review, then the `verify-us` gate between the review and the documentation update, and the [registry](graphs/README.md) ships `tdd-microcycle@1` (three phase calls) and `tdd-cycle@1` (the whole cycle in one call) as versioned subgraphs. A parent graph calls one with `uses`; the call node has no gate of its own, and the input/output contract is checked.
+The complete flow — from feature to documented diff — is also a **shipped graph**: [the reusable graphs](graphs.md) describe `feature-to-docs`, with the boundary gate `design-gate` between the TDD loop and the review, then the `verify-us` gate between the review and the documentation update, and the [registry](graphs/README.md) ships `tdd-microcycle@1` (three phase calls) and `tdd-cycle@1` (the whole cycle in one call) as versioned subgraphs. A parent graph calls one with `uses`; the call node has no gate of its own, and the input/output contract is checked. For a user story, start from the short [standard US graph](standard-us.md) (behavior and test-only variants, pre-flight guards) instead of inventing a graph per story.
 
 ## The commands
 
@@ -139,4 +139,4 @@ The texts delivered here — skills, agents, commands, this documentation and th
 
 The digests are **excluded** from this license: they summarize and quote copyrighted books, whose rights remain with their authors and publishers. Do not redistribute a whole digest without checking the rights with the publisher.
 
-The source repository scripts are under MIT, but they are not shipped with the overlay.
+The source repository scripts are under MIT; `scripts/graph_check.py` is shipped with the overlay, the maintenance scripts are not.
