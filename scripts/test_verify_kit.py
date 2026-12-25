@@ -989,9 +989,9 @@ class TestGraphWrapperCommand(unittest.TestCase):
         path = verify_kit.ROOT / verify_kit.COMMANDS_ROOT / "graph.md"
         text = path.read_text(encoding="utf-8")
         meta = verify_kit.frontmatter(path)
-        body = text.split("\n---\n", 1)[1]
 
         self.assertIsNotNone(meta, "commands/graph.md: frontmatter missing or unclosed")
+        body = text.split("\n---\n", 1)[1]
         self.assertEqual("loop-engineer", meta.get("agent"))
         self.assertIn("agent-harness", body)
         self.assertRegex(

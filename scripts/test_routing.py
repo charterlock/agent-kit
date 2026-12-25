@@ -95,15 +95,15 @@ class TestRoutingDoc(unittest.TestCase):
         # When the test reads the documentation,
         # Then /graph is routed to the human in the UI and loop-engineer to the
         # tooled call, without copying the agent's method.
-        graph_blocks = [block for block in self.blocks if "/graph" in block]
-        self.assertTrue(graph_blocks, "the doc does not route /graph")
-        self.assertTrue(
-            any(
-                "human" in block and re.search(r"\bui\b", block)
-                for block in graph_blocks
-            ),
-            "the doc does not say /graph serves the human in the UI",
-        )
+        graph_rows = [
+            line.lower()
+            for line in self.text.splitlines()
+            if re.match(r"^\|\s*`/graph`\s*\|", line)
+        ]
+        self.assertEqual(1, len(graph_rows), "the doc does not have one /graph row")
+        row = graph_rows[0]
+        self.assertIn("human", row, "the /graph row does not name the human")
+        self.assertRegex(row, r"\bui\b", "the /graph row does not mention the UI")
 
         agent_blocks = [block for block in self.blocks if "loop-engineer" in block]
         self.assertTrue(agent_blocks, "the doc does not mention the loop-engineer agent")

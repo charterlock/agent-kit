@@ -40,10 +40,8 @@ Empreinte : sha256:<checksum of this block without this line>
 - `Validation PO` — the PO validates the ticket as **READY**, with actor and date.
 - `Empreinte` — the ticket fingerprint/checksum (for example `sha256:` of the block) used
   to freeze the ticket and prove the local copy is the validated snapshot. It is distinct
-  from the **acceptance-test checksum**: computed by the runner at READY validation over
-  the acceptance-test files of `test-path` (sorted relative paths and contents of the files
-  carrying the ticket's `S<n>` links), recorded in the run alongside the ticket fingerprint,
-  and compared before delivery (see [verify-us-contract.md](verify-us-contract.md)).
+  from the **acceptance-test checksum**, defined in the freeze rule (§3) and compared
+  before delivery (see [verify-us-contract.md](verify-us-contract.md)).
 
 A ticket without concrete `S1…Sn` is not ready: ask, do not invent the contract.
 
@@ -69,10 +67,13 @@ A ticket without concrete `S1…Sn` is not ready: ask, do not invent the contrac
 - **Checksum recorded in the run.** The runner records the ticket's checksum/fingerprint in
   the run, alongside the validated ticket.
 - **Acceptance-test checksum recorded in the run.** At READY validation the runner also
-  computes the acceptance-test checksum over the sorted relative paths and contents of the
-  files of `test-path` carrying the ticket's `S<n>` links, and records it in the run
-  alongside the ticket fingerprint. Adding, removing or editing a file in that set changes
-  the checksum.
+  computes the acceptance-test checksum over the files of `test-path` carrying the
+  ticket's `S<n>` links, using the canonical serialization: files sorted by their relative
+  POSIX path (UTF-8), each contributing `path\0content\0` — the relative path, a NUL byte,
+  the raw file content and a trailing NUL byte, with no other separator or header — hashed
+  with SHA-256 and serialized as `sha256:<64 lowercase hex>`. The checksum is recorded in
+  the run alongside the ticket fingerprint. Adding, removing or editing a file in that set
+  changes the checksum.
 - **Local copy is a snapshot.** The ticket copy in the worktree is a snapshot of the
   validated ticket, not a second source of truth.
 - **Any change requires PO validation and a new run.** Editing the ticket, its scenarios or
