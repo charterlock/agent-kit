@@ -7,6 +7,10 @@ inventing a graph per story.
 
 ## 1. Ticket shape
 
+The canonical, copy-ready ticket template — block, field bullets, SBE rules and freeze rule
+— lives in [`ticket-ready.md`](ticket-ready.md). The block below is the short reminder of
+the same fields.
+
 ```text
 US : <id> — <title>
 But : <one sentence>
@@ -18,7 +22,9 @@ Cadre d'exécution :
   test-path: <tests>
   src-path: <source>
 Compatibilité : <promise → existing or new named test> (or "none")
+Out of scope : <what this slice does not do>
 Validation PO : READY par <actor>, <date>
+Empreinte : sha256:<checksum of this block without this line>
 ```
 
 A ticket without concrete `S1…Sn` is not ready: ask, do not invent the contract.

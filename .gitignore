@@ -15,3 +15,6 @@ _refs/
 # Maintainer's local OpenCode config (global MCPs disabled for this repository)
 /opencode.jsonc
 
+
+# Local runner traces (dogfooding runs)
+/.agentkit/
