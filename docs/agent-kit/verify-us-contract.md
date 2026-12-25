@@ -19,7 +19,7 @@ the runner computes the following facts mechanically and records them as evidenc
    default `named test` link only: a `.feature` `@S<n>` with its step definition
    (`feature + step`, valid under [scenarios-executables.md](scenarios-executables.md)) is
    outside the M2 deterministic subset and delegated to the `/verify-us` command, review
-   and human; the runner reports it as `not verified` with that limitation, never as a
+   and human; the runner reports it as unverified with that limitation, never as a
    machine pass.
 2. **Green on the final tree.** The test is executed on the final tree with `test-command`
    and is green (exit 0, test passed); a skipped, xfail or disabled test is not green.
@@ -36,13 +36,15 @@ the runner computes the following facts mechanically and records them as evidenc
      turn a compliant scenario into a failure.
    The worktree is always removed, even on failure.
 4. **Acceptance tests unchanged since approval.** The runner recomputes the
-   **acceptance-test checksum** defined in [ticket-ready.md](ticket-ready.md) §3 — sha256
-   over the sorted relative paths and contents of the acceptance-test files of `test-path`
-   that carry the ticket's `S<n>` links — and compares it with the approved checksum recorded
-   in the run when the ticket was validated READY. Any file added, removed or modified in
-   that set changes the checksum and fails the check, invalidating the evidence: the ticket
-   or the test was edited after approval, so the run must be re-validated by the PO. The
-   checksum is reported alongside the evidence.
+   **acceptance-test checksum** defined in [ticket-ready.md](ticket-ready.md) §3 using the
+   same canonical serialization — sorted relative POSIX paths and raw contents of the
+   acceptance-test files of `test-path` that carry the ticket's `S<n>` links, each file
+   contributing `path\0content\0` (UTF-8 path, raw content, trailing NUL, no other
+   separator), SHA-256 hex prefixed `sha256:` — and compares it with the approved checksum
+   recorded in the run when the ticket was validated READY. Any file added, removed or
+   modified in that set changes the checksum and fails the check, invalidating the
+   evidence: the ticket or the test was edited after approval, so the run must be
+   re-validated by the PO. The checksum is reported alongside the evidence.
 
 "Deterministic" means these checks depend only on the repo tree, the recorded checksum and
 the runner's own output: the same inputs produce the same facts, with no language model and
@@ -75,7 +77,7 @@ The kit prefers `UNPROVEN` to an invented conformity: absence of evidence is nev
 
 The contract has exactly three verdicts, each supported by **per-scenario evidence**. The
 deterministic runner (M2) emits a **machine verdict** on the §1 subset only: it never fills
-or judges the non-machine columns (`Asserts Then?`, out-of-scope, wording/PO arbitration).
+or judges the review/human columns (`Asserts Then?`, out-of-scope, wording/PO arbitration).
 A full `COMPLIANT` requires every machine check to pass **and** the review/human columns to
 be `yes`; until those columns are filled the status is `UNPROVEN` pending them.
 `NON-COMPLIANT` is emitted when a machine check contradicts the ticket (for example a

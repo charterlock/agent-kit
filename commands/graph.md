@@ -21,10 +21,4 @@ The human named in each `gate: human:…` validates the proposal, the goal, the 
 
 ## Refusals
 
-| Request | Response |
-|---|---|
-| "The agent stops when it's done" | Refuse: name the command or the human who observes completion. |
-| "Loop until it works" | Refuse: without `max` or a circuit breaker, it is an open loop. |
-| "No gate, we'll see" | Refuse: without a gate, there is no harness. |
-| "Write all the tests first, then implement" | Refuse: that is batch test-first, not TDD. Compose `tdd-microcycle@1` one behavior per call. |
-| "Infer the goal from the code" | Refuse: code tells the what, not the why. Ask for the goal. |
+The refusals are those of the `loop-engineer` agent: see its "Explicit refusals" section.

@@ -981,7 +981,7 @@ class TestGraphWrapperCommand(unittest.TestCase):
     """The `/graph` command is a thin wrapper wired to the `loop-engineer` agent."""
 
     def test_graph_command_declares_agent_and_defers_method_to_loop_engineer(self) -> None:
-        """Given `commands/graph.md` currently carrying the full method,
+        """Given the kit ships `/graph` as a thin wrapper on the `loop-engineer` agent,
         When the test reads the command,
         Then its frontmatter carries `agent: loop-engineer`, its body points to
         the agent's method and to the `agent-harness` skill without copying them, and
@@ -989,9 +989,9 @@ class TestGraphWrapperCommand(unittest.TestCase):
         path = verify_kit.ROOT / verify_kit.COMMANDS_ROOT / "graph.md"
         text = path.read_text(encoding="utf-8")
         meta = verify_kit.frontmatter(path)
-        body = text.split("\n---\n", 1)[1]
 
         self.assertIsNotNone(meta, "commands/graph.md: frontmatter missing or unclosed")
+        body = text.split("\n---\n", 1)[1]
         self.assertEqual("loop-engineer", meta.get("agent"))
         self.assertIn("agent-harness", body)
         self.assertRegex(
