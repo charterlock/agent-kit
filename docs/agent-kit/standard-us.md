@@ -1,7 +1,9 @@
 # Standard user-story graph
 
 One short template for every user story: take a **Ready ticket** with concrete SBE
-scenarios (`S1…Sn`) to a reviewed diff. Reuse the existing format and contracts — no new
+scenarios (`S1…Sn`) to a reviewed diff. For a behaviour-preserving refactor, debt cleanup,
+missing-coverage test or docs change, use the [refactor and hygiene graph](refactor-hygiene.md)
+instead. Reuse the existing format and contracts — no new
 field, node type or subgraph. `loop-engineer` starts from this template instead of
 inventing a graph per story.
 
