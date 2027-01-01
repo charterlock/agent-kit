@@ -69,3 +69,17 @@ A boundary without a named axis of change is accidental complexity. A partial bo
 - “Start with microservices”: a service is not an architecture; the cheapest boundary first (p. 174-179, 224-232).
 
 Full list: `09-quick-reference.md` § 13.
+
+## 13. Team convention — use case classes and mirrored tests (01/01/2027)
+
+- An **application use case** is a **class** named after the use case with a **single public
+  `execute(input)`** method, ports injected through the constructor
+  (`src/<module>/application/usecases/<usecase>.(ts|py)`). It orchestrates domain + ports,
+  holds no policy of its own and imports neither adapters nor bootstrap.
+- **One mirror test file per use case**: `tests/usecases/<usecase>.test.ts` (JS/TS) or
+  `tests/usecases/<usecase>_test.py` (Python), with several tests (one behaviour per test,
+  Given-When-Then <= 40 lines, in-memory fakes). The ticket's SBE scenarios are `it("S<n> —
+  ...")` entries **inside** that mirror file, never one file per scenario (`_s1`).
+- The architecture guard of every repository enforces it (class + `execute` + mirror test,
+  faulty and healthy fixtures). Reference: `agent-kit-startup/63-convention-usecase-execute-tests-miroirs.md`.
+

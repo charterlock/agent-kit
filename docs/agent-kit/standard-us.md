@@ -200,3 +200,23 @@ suspend fix-stuck
 
 `scripts/graph_check.py` is shipped in every built target (`scripts/graph_check.py` beside
 the host folder and docs) so the proposal can be checked without the kit repository.
+
+## 5. Use case classes, mirror test files and consolidated cycles (team convention, 01/01/2027)
+
+- **Shape**: one use case = a class `execute(input)` in `application/usecases/` (ports
+  injected at construction); its mirror test file `tests/usecases/<usecase>.test.ts` (or
+  `<usecase>_test.py`) contains several tests, **including the ticket's SBE scenarios as
+  `it("S<n> — Given ... When ... Then ...", ...)`**. No one-file-per-scenario
+  (`_s1.test.ts`, `_s2.test.ts`) layout: a scenario is an `it(...)` in the use case mirror
+  file. Ticket `test-path` lists the mirror files (plus shared fixtures).
+- **Consolidated bounded cycle**: since `tdd-cycle@1` supports declared multi-scenarios and
+  characterization (T-ACC-15), a story usually declares **one `tdd-cycle@1` call** for all
+  scenarios (`scenario=S1;S2;...`) writing the mirror test file(s) and the production code,
+  then `verify-tests`/`verify-us`, `review`, and `fix-findings` as **`agent: true`** (do not
+  use `tdd-microcycle@1` in `fix-findings`: findings may be test-only/refactors and the
+  micro-cycle red gate greps text output incompatible with file reporters such as
+  `--reporter=junit`).
+- **Scope**: the graph's `test-path`/scope check uses globs covering the mirror files and
+  fixtures (`tests/usecases/<usecase>.test.ts` or `tests/<module>_*.ts`), and the gate
+  commands include the ticket's exact `test-command` (T-ACC-18 cross-check).
+
