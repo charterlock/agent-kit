@@ -166,3 +166,15 @@ When you apply this skill, show:
 6. **Green status**: which tests pass, which remain on the list.
 
 If a step cannot be taken (non-deterministic test, unmockable dependency, unobservable behavior), write it explicitly rather than skipping it.
+
+## Team convention — scenario tests live in the use case mirror file (01/01/2027)
+
+- Application use cases are classes with `execute(input)`; each has a mirror test file
+  `tests/usecases/<usecase>.test.ts` (or `<usecase>_test.py`) with multiple tests.
+- Acceptance scenarios `S<n>` are `it("S1 — Given ... When ... Then ...", ...)` blocks
+  inside that mirror file (or in the mirror file of the use case that carries the
+  behaviour); do not create one file per scenario (`tests/x_s1.test.ts`). Ticket
+  `test-path` lists the mirror files.
+- One test = one behaviour = one Given-When-Then, <= 40 lines. Reference:
+  `agent-kit-startup/63-convention-usecase-execute-tests-miroirs.md`.
+

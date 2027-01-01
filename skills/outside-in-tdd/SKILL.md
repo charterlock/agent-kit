@@ -149,3 +149,13 @@ For each feature, show:
 6. **The completion verdict**: acceptance test green, list empty, or explicitly abandoned cases.
 
 If the acceptance test cannot exist — no deployable environment, no end-to-end possible —, write it explicitly as debt and state what risk remains covered by nothing (p. 32-33).
+
+## Team convention — use case classes and mirror scenario tests (01/01/2027)
+
+- Drive one application use case at a time: a class `execute(input)` in
+  `application/usecases/` with ports injected at construction.
+- Its mirror test file `tests/usecases/<usecase>.test.ts` (or `<usecase>_test.py`) holds the
+  behaviours **and** the ticket's acceptance scenarios as `it("S<n> — Given ... When ...
+  Then ...")`; never a separate file per scenario. Reference:
+  `agent-kit-startup/63-convention-usecase-execute-tests-miroirs.md`.
+
