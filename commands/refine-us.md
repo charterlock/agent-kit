@@ -103,11 +103,3 @@ End with the line matching the verdict:
 ---
 
 **Provenance**: the readiness criteria are sourced — INVEST (Cohn, p. 17-30), testability (p. 27), closed story (p. 76-77), the customer specifies the tests (p. 69). The `Given / When / Then` format is a kit notation, not Cohn's. The slicing principle is sourced (p. 75-76); the catalogue of patterns is not. The slicing gestures and the vertical cut come from Patton, `docs/agent-kit/user-story-mapping/` (p. 134-136, 228-232); the validity criterion of a slice comes from GOOS (p. 4, 39-41). The stability of the `S1…Sn` identifiers is a **kit convention**, not a Cohn rule: it makes coverage verifiable by `/verify-us`.
-
-Team convention (doc startup 63): name the application use case **classes** (`Execute(input)`)
-and their **mirror test files** `tests/usecases/<usecase>.test.ts` (or `_test.py`) in
-`Implementation minimale par scénario`; put those mirror files (plus shared fixtures) in
-`test-path`; SBE scenarios `S<n>` are `it("S<n> — Given ... When ... Then ...")` inside the
-mirror files — never one file per scenario. Every repo keeps an architecture guard for
-class + `execute` + mirror test.
-
