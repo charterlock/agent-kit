@@ -88,26 +88,3 @@ A ticket without concrete `S1…Sn` is not ready: ask, do not invent the contrac
   ticket, and the pre-flight guards.
 - [Executable scenarios — the kit contract](scenarios-executables.md) — the named-test link
   `S<n>`, the two artifacts, what `/verify-us` checks and what it does not prove.
-
-## 2 bis. Use case classes and mirror test files (team convention, 01/01/2027)
-
-- **Application use case = a class with `execute(input)`** under
-  `src/<module>/application/usecases/<usecase>.(ts|py)`; ports are injected through the
-  constructor. No bare function for an application use case; the file imports neither
-  adapters nor bootstrap.
-- **One mirror test file per use case**: `tests/usecases/<usecase>.test.ts` (or
-  `<usecase>_test.py`), containing several tests of that single use case (in-memory fakes
-  only, one behaviour per test, <= 40 lines).
-- **SBE scenarios live inside these mirror files** as `it("S1 — Given ... When ... Then ...", ...)`
-  (or `test_s1_...` in Python). Do **not** create one file per scenario
-  (`tests/<ticket>_s1.test.ts`, `_s2.test.ts`): each scenario is an `it(...)` in the mirror
-  file of the use case that carries its behaviour.
-- `Cadre d'exécution` therefore lists the **mirror test files** (plus shared fixtures) in
-  `test-path`, e.g. `test-path: tests/usecases/publish-approved-run.test.ts;tests/fixtures/...`;
-  `Implementation minimale par scénario` names the use case class (`PublishApprovedRun`,
-  `SealContract`, `LoadRuns`...) and its mirror test file.
-- Every repository carries an architecture fitness test: each file under
-  `application/usecases/` exports a class with a public `execute` method **and** has its
-  mirror test file (faulty + healthy fixtures).
-- Reference implementation of the convention: `agent-kit-startup/63-convention-usecase-execute-tests-miroirs.md`.
-
