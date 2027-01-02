@@ -128,6 +128,7 @@ FINDING_FIELDS = (
     "id",
     "severity",
     "kind",
+    "category",
     "title",
     "file",
     "line",

@@ -769,6 +769,7 @@ class TestReviewFindingsContract(unittest.TestCase):
         "id",
         "severity",
         "kind",
+        "category",
         "title",
         "file",
         "line",
@@ -781,6 +782,7 @@ class TestReviewFindingsContract(unittest.TestCase):
     )
     SEVERITIES = ("blocking", "major", "minor", "nit")
     KINDS = ("behavior", "structure", "nit")
+    CATEGORIES = ("behaviour", "architecture", "scope", "spec-gap", "debt", "test-debt")
 
     def setUp(self) -> None:
         self.doc = (
@@ -814,7 +816,7 @@ class TestReviewFindingsContract(unittest.TestCase):
             )
         for field in self.FIELDS:
             self.assertIn(f"`{field}`", self.doc, f"review-findings.md: field \"{field}\" missing")
-        for value in self.SEVERITIES + self.KINDS:
+        for value in self.SEVERITIES + self.KINDS + self.CATEGORIES:
             self.assertIn(f"`{value}`", self.doc, f"review-findings.md: value \"{value}\" missing")
 
     def test_the_code_reviewer_requires_the_findings_block(self) -> None:
@@ -837,7 +839,7 @@ class TestReviewFindingsContract(unittest.TestCase):
             )
         for field in self.FIELDS:
             self.assertIn(f"`{field}`", self.agent, f"code-reviewer.md: field \"{field}\" missing")
-        for value in self.SEVERITIES + self.KINDS:
+        for value in self.SEVERITIES + self.KINDS + self.CATEGORIES:
             self.assertIn(value, self.agent, f"code-reviewer.md: value \"{value}\" missing")
         self.assertLessEqual(
             len((verify_kit.ROOT / verify_kit.AGENTS_ROOT / "code-reviewer.md").read_bytes()),

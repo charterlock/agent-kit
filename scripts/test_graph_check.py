@@ -654,6 +654,7 @@ class TestForeach(unittest.TestCase):
             "id",
             "severity",
             "kind",
+            "category",
             "title",
             "file",
             "line",
