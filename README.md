@@ -43,6 +43,16 @@ executes a validated graph, enforces gates and produces evidence is the **Charte
 > merge. See the [Charterlock organization profile](https://github.com/charterlock) and the
 > [`agent-kit-hello-world`](https://github.com/charterlock/agent-kit-hello-world) fixture.
 
+`/refine-us` owns the canonical **simple Ready ticket**: the business sentence (role,
+capability, benefit), the concrete `S1..Sn` scenarios, `Compatibilité`, `Out of scope` and
+the PO validation — no execution frame (`Cadre d'exécution`), no implementation detail.
+`/graph` reads the ticket and the repository (manifest, test runner config, existing tests)
+to resolve the exact commands, and files them in the graph nodes. The Control Plane
+(`charterlock/control-plane`) orchestrates the whole workflow — story → `/refine-us` → PO
+validation → ticket → `/graph` → deterministic validation → run → review gate → PR/merge →
+sealed acceptance contract; see
+[`control-plane/docs/workflow.md`](https://github.com/charterlock/control-plane/blob/main/docs/workflow.md).
+
 ## Quick start
 
 ```bash
@@ -91,14 +101,15 @@ DDD, Clean Architecture), and not only on the graph format.
 
 ## One flow, one graph
 
-Complete flow: `/impact-map` → PO validation → `/backlog` → PO validation → `/refine-us` → PO validation → `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → PO validation.
+Complete flow: `/impact-map` → PO validation → `/backlog` → PO validation → `/refine-us` (iterative, PO validation, canonical simple ticket) → `/graph` (commands resolved from the repository) → implementation / `tdd-pair` → `design-gate` → `code-reviewer` → `/verify-us` → `/sync-docs` → PO validation. When orchestrated by the Control Plane, the graph is validated deterministically (`graph_check.py`, `runner validate`), the run starts with `run-start --preflight`, the code review gate is `human:dev` (delegable with a traceable note), merge stays human and the sealed acceptance contract carries the execution frame.
 
 The same flow is a graph: nodes, gates and suspensions are explicit, and
 `scripts/graph_check.py` refuses a graph whose stop would be left to the model's judgment
-and ships in every built target. For a user story, start from the short
-[standard US graph](commands/graph.md): behavior variant (one TDD cycle per
-scenario, `verify-us`, `review`, `fix-findings`) or test-only variant (agent nodes, no TDD
-cycle), with its pre-flight guards.
+and ships in every built target. For a user story, `/graph` starts from the standard US graph template in
+[`commands/graph.md`](commands/graph.md): behavior variant (one TDD cycle per scenario,
+`verify-us`, `review`, `fix-findings`) or test-only variant (agent nodes, no TDD cycle),
+with its pre-flight guards. The ticket shape, SBE rules, PO validation and slicing live in
+[`commands/refine-us.md`](commands/refine-us.md) (single canonical ticket format).
 The `feature-to-docs` graph is delivered in [`docs/agent-kit/graphs.md`](docs/agent-kit/graphs.md),
 with the `design-gate` boundary gate between the TDD loop and the review, then the
 `verify-us` compliance gate before the documentation update; the TDD loop is a **versioned
