@@ -26,7 +26,11 @@ existing format and contracts — no new field, node type or subgraph.
 ### 1. Behavior story with a production change
 
 One `tdd-cycle@1` call per scenario `S<n>` (the host refuses a cycle without a production
-change), then `verify-us`, `review` and the bounded `fix-findings` loop. Repeat the `s<n>`
+change), then `verify-us`, `review` and the bounded `fix-findings` loop. `fix-findings`
+also uses `tdd-cycle@1`, one call per validated blocking or major finding (`foreach:
+review`); minor and nit findings become debt instead of a cycle. `tdd-microcycle@1`
+(three gated phases red/green/refactor) stays an optional strict variant for a risky
+finding, not the default template. Repeat the `s<n>`
 node for each scenario and replace the backticked placeholders with the exact commands
 resolved from the repository.
 
@@ -75,8 +79,8 @@ node review
   fail: fix-findings
 
 node fix-findings
-  does: fix each validated finding in its own bounded TDD micro-cycle, one finding per call
-  uses: tdd-microcycle@1
+  does: fix each validated blocking or major finding in its own bounded TDD cycle (one finding per call), starting with a failing test for a behaviour finding; move minor and nit findings to debt instead of cycling them
+  uses: tdd-cycle@1
   foreach: review
   with: scenario=${finding.id} ${finding.title} at ${finding.location}, test-command=`<targeted-test-command>`, test-path=<test-path>, src-path=<src-path>
   out: fix-proof

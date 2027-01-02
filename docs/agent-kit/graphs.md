@@ -187,7 +187,7 @@ not one LLM request when the agent spawns subagents.
 
 ## 4. Review → fixes loop — `foreach` over findings
 
-A tooled review produces structured findings; each finding is fixed by **its own** TDD cycle. The review node carries `review: code`, `grid: clean-code` and a human gate `human:dev`; the call node `foreach: review` iterates over the validated findings in the report and calls `tdd-microcycle@1` once per finding. The contract for the `findings` block is in [`review-findings.md`](review-findings.md); the host stores the validated findings as evidence in its own layout.
+A tooled review produces structured findings; each blocking or major finding is fixed by **its own** TDD cycle (`tdd-cycle@1`, one agent call; `tdd-microcycle@1` remains the optional strict three-phase variant for a risky finding). Minor and nit findings become debt instead of a cycle. The review node carries `review: code`, `grid: clean-code` and a human gate `human:dev`; the call node `foreach: review` iterates over the validated findings in the report and calls `tdd-microcycle@1` once per finding. The contract for the `findings` block is in [`review-findings.md`](review-findings.md); the host stores the validated findings as evidence in its own layout.
 
 ```graph
 graph: review-fix-loop
@@ -205,8 +205,8 @@ node review
   fail: fix
 
 node fix
-  does: fix each finding from the review, one finding per tdd-microcycle call
-  uses: tdd-microcycle@1
+  does: fix each blocking or major finding from the review, one finding per tdd-cycle call (minor and nit findings become debt)
+  uses: tdd-cycle@1
   foreach: review
   with: scenario=${finding.id}, test-command=`<test command>`, test-path=<tests path>, src-path=<src path>
   out: fix-proof
