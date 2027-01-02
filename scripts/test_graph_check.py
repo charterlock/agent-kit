@@ -248,10 +248,13 @@ class TestStandardUsTemplate(unittest.TestCase):
             for node in behavior["nodes"].values()
             if node.get("uses") == "tdd-cycle@1"
         ]
-        self.assertEqual(2, len(calls))
+        self.assertEqual(3, len(calls))
         self.assertEqual(["s1", "s2"], [name for name in behavior["nodes"]][:2])
         for node in ("verify-us", "review", "fix-findings"):
             self.assertIn(node, behavior["nodes"])
+        fix = behavior["nodes"]["fix-findings"]
+        self.assertEqual("tdd-cycle@1", fix.get("uses"))
+        self.assertEqual("review", fix.get("foreach"))
         self.assertEqual("stop:done", behavior["nodes"]["review"]["pass"])
 
     def test_the_test_only_variant_uses_no_tdd_subgraph(self) -> None:
