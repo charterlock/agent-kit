@@ -9,9 +9,9 @@ existing test suite, architecture guards, lint and the human review.
 
 | Work | Template | Acceptance red on the base? |
 |---|---|---|
-| Feature or user story | [standard US graph](standard-us.md), behaviour variant: one `tdd-cycle@1` per `S<n>`, then `verify-us`, `review`, `fix-findings` | yes, every `S<n>` |
-| Bug with observable wrong behaviour | [standard US graph](standard-us.md), behaviour variant: `S<n>` describes the expected behaviour; its test is **red on the base** (the bug) and green after the fix. A rule/contract change goes back to the PO | yes: red is the proof of the bug |
-| Test-only story or regression net | [standard US graph](standard-us.md), test-only variant (`agent: true` nodes, never `tdd-cycle@1`) | no: tests are green on the current tree |
+| Feature or user story | [standard US graph](../../commands/graph.md), behaviour variant: one `tdd-cycle@1` per `S<n>`, then `verify-us`, `review`, `fix-findings` | yes, every `S<n>` |
+| Bug with observable wrong behaviour | [standard US graph](../../commands/graph.md), behaviour variant: `S<n>` describes the expected behaviour; its test is **red on the base** (the bug) and green after the fix. A rule/contract change goes back to the PO | yes: red is the proof of the bug |
+| Test-only story or regression net | [standard US graph](../../commands/graph.md), test-only variant (`agent: true` nodes, never `tdd-cycle@1`) | no: tests are green on the current tree |
 | Debt, refactor, missing-coverage test, docs | this graph: `baseline` → `change` → `verify-us` → `review` → `fix-findings` → `done` | no: behaviour is unchanged; the tests net proves it |
 
 A ticket without `S1…Sn` is never a feature ticket: do not force SBE scenarios onto a
@@ -25,13 +25,8 @@ Hygiene : <id> — <title>
 But : <one sentence, the cleanup or coverage gap to close>
 Périmètre : <files or folders allowed to change>
 Compatibilité : behaviour unchanged → existing tests that prove it (or "none")
-Cadre d'exécution :
-  test-command: <exact targeted test command>
-  test-path: <tests>
-  src-path: <source>
 Out of scope : <what must not change>
 Validation PO : READY par <actor>, <date>
-Empreinte : sha256:<checksum of this block without this line>
 ```
 
 Rules:
@@ -39,6 +34,8 @@ Rules:
   behaviour, stop and re-route to the standard US graph;
 - existing test assertions are not weakened: additions are allowed, modifications must be
   justified in the ticket and checked by the reviewer;
+- the ticket carries no execution command: the graph resolves exact test commands, test
+  paths and source scope from the repository;
 - the allowed paths replace `<allowed-paths-regex>` in the gates below.
 
 ## 3. Graph template

@@ -9,8 +9,9 @@ and `feature + step` links, the resolution order and the drift rule — is defin
 
 ## 1. Deterministic subset (machine, M2)
 
-For each scenario `S<n>` declared in the Ready ticket (see [ticket-ready.md](ticket-ready.md)),
-the runner computes the following facts mechanically and records them as evidence:
+For each scenario `S<n>` declared in the Ready ticket (the canonical ticket produced by
+`/refine-us`), the runner computes the following facts mechanically and records them as
+evidence:
 
 1. **Executable link exists.** Every `S<n>` has at least one **named test** carrying `S<n>`
    in its test name, located inside `test-path`. An `S<n>` found only in `docs/`, in a
@@ -36,14 +37,14 @@ the runner computes the following facts mechanically and records them as evidenc
      turn a compliant scenario into a failure.
    The worktree is always removed, even on failure.
 4. **Acceptance tests unchanged since approval.** The runner recomputes the
-   **acceptance-test checksum** defined in [ticket-ready.md](ticket-ready.md) §3 using the
-   same canonical serialization — sorted relative POSIX paths and raw contents of the
-   acceptance-test files of `test-path` that carry the ticket's `S<n>` links, each file
-   contributing `path\0content\0` (UTF-8 path, raw content, trailing NUL, no other
-   separator), SHA-256 hex prefixed `sha256:` — and compares it with the approved checksum
-   recorded in the run when the ticket was validated READY. Any file added, removed or
-   modified in that set changes the checksum and fails the check, invalidating the
-   evidence: the ticket or the test was edited after approval, so the run must be
+   **acceptance-test checksum** using the canonical serialization — files of `test-path`
+   that carry the ticket's `S<n>` links, sorted by their relative POSIX path (UTF-8), each
+   file contributing `path\0content\0` (relative path, a NUL byte, raw file content and a
+   trailing NUL byte, no other separator or header), SHA-256 hex prefixed
+   `sha256:<64 lowercase hex>` — and compares it with the approved checksum recorded in
+   the run alongside the ticket fingerprint when the ticket was validated READY. Any file
+   added, removed or modified in that set changes the checksum and fails the check,
+   invalidating the evidence: the test was edited after approval, so the run must be
    re-validated by the PO. The checksum is reported alongside the evidence.
 
 "Deterministic" means these checks depend only on the repo tree, the recorded checksum and

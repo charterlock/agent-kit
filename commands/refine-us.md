@@ -1,5 +1,5 @@
 ---
-description: Prepares the readiness gate of a US — drafts acceptance criteria, separates business and technical, lists assumptions and questions, proposes a slice. Do not code anything.
+description: Prepares the readiness gate of a US — drafts acceptance criteria, lists assumptions and open questions, proposes slices. Owns the canonical Ready ticket format. Do not code anything.
 ---
 
 US: $ARGUMENTS
@@ -14,25 +14,15 @@ Return exactly this:
 
 ## Proposed scenarios
 
-5 to 8 scenarios. Each keeps the `S1…Sn` identifier from the US; an added scenario takes the next number. For each one, a title and a block:
+5 to 8 scenarios. Each keeps the `S1…Sn` identifier from the US; an added scenario takes the next number. Write each scenario on a single line, in the exact form of the Ready ticket:
 
 ```text
-S<n> — <title>
-Given <concrete context>
-When <action>
-Then <observable result>
+S<n> — Given <concrete context>, When <action>, Then <observable result>.
 ```
 
-Concrete values — amounts, currencies, states, dates, identifiers. Never "valid", "correct" or "normal". One scenario = one observable behavior. Error and boundary cases are mandatory: they are the ones that carry the invariants.
+Concrete values — amounts, currencies, states, dates, identifiers. Never "valid", "correct" or "normal". One scenario = one observable behavior. Error and boundary cases are mandatory: they are the ones that carry the invariants. One line is at most 280 characters, with a single `When` and a single `Then`.
 
 The `S<n>` identifier is the **handle of the executable link**: it is what the test will carry (`test_s1_…` or `@S1`). A scenario without a stable identifier or without an observable result is not executable, therefore not ready.
-
-## Separation
-
-| # | Scenario | Business — to be validated by the PO | Technical — dev decision |
-|---|---|---|---|
-
-Technical: timeout, retry, double submission, idempotence, empty state, concurrency, call order. Business: everything that commits a rule, a right, an amount, an obligation.
 
 ## Assumptions
 
@@ -41,10 +31,6 @@ Each assumption made to write a scenario, one per line, prefixed `H1`, `H2`… A
 ## Open questions
 
 One question per line, prefixed `Q1`, `Q2`… No invented answer. These are questions to ask the PO, not points to settle alone.
-
-## What is not covered
-
-The cases you cannot settle, and those that require a scope decision.
 
 ## Proposed slice
 
@@ -77,6 +63,25 @@ Return a binary verdict, and justify it in one line per criterion.
 | The PO has validated explicitly: line "The PO has validated in this file" set to `Yes` **and** line `**Validated by**` with a name and a date, written in the US text — an unvalidated assumption, or a `Yes` without a name or date, fails this criterion | |
 
 **Verdict**: `READY` only if all five criteria are yes. Otherwise `NOT READY`, with the list of what is missing. A `NOT READY` US must not enter `tdd-pair`.
+
+## Ready ticket
+
+Emit this block only when `Verdict` is `READY`. It **is** the canonical Ready ticket — there is no other ticket template.
+
+```text
+US : <id> — En tant que <rôle>, je veux <capacité>, afin de <bénéfice>.
+But : <one sentence>
+Exemples SBE validés (Given concret / When / Then exact, cas limites inclus) :
+  S1 — Given ... When ... Then ...
+  S2 — ...
+Compatibilité : <promise → existing named test> (or "none")
+Out of scope : <what this slice does not do>
+Validation PO : READY par <actor>, <date>
+```
+
+- The ticket states the **what**, never the **how**: no `Cadre d'exécution`, no test command, no implementation file, class or fixture name. The exact test command, test paths and source scope are resolved by `/graph` from the repository (package manifest, test runner config, existing tests) and written in the graph nodes.
+- One line per scenario, at most 280 characters, one `When` and one `Then`.
+- Nothing else: no API spec, no per-scenario implementation note, no fixture dump.
 
 ## Next step
 
