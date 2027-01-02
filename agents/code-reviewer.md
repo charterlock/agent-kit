@@ -95,6 +95,7 @@ The report ends with this block, outside the Markdown template above:
       "id": "F1",
       "severity": "blocking|major|minor|nit",
       "kind": "behavior|structure|nit",
+      "category": "behaviour|architecture|scope|spec-gap|debt|test-debt",
       "title": "<short title>",
       "file": "<path/file.ext>",
       "line": 1,
@@ -109,7 +110,7 @@ The report ends with this block, outside the Markdown template above:
 }
 ```
 
-The `findings` block is **mandatory at the end of the report** for the reviewer agent, and **unique**: it is a valid JSON object, without comments, conforming to the v1 schema of [`review-findings.md`](../docs/agent-kit/review-findings.md). On the host side, a missing block leaves the report unstructured (no finding indexed or iterated by `foreach`); a present and invalid block is an explicit error. Mandatory fields of each finding: unique `id`, `severity` (`blocking|major|minor|nit`), `kind` (`behavior|structure|nit`), `title`, `file`, `line` (integer `>= 1` or `null`), `symptom`, `fix`. Optional fields: `rule`, `impact`, `test`, `skill`. The host records a valid block as evidence in its own storage layout; `foreach` exposes `${finding.<field>}` and `${finding.location}` in `with`.
+The `findings` block is **mandatory at the end of the report** for the reviewer agent, and **unique**: it is a valid JSON object, without comments, conforming to the v1 schema of [`review-findings.md`](../docs/agent-kit/review-findings.md). On the host side, a missing block leaves the report unstructured (no finding indexed or iterated by `foreach`); a present and invalid block is an explicit error. Mandatory fields of each finding: unique `id`, `severity` (`blocking|major|minor|nit`), `kind` (`behavior|structure|nit`), `title`, `file`, `line` (integer `>= 1` or `null`), `symptom`, `fix`. Optional fields: `category`, `rule`, `impact`, `test`, `skill`. The reviewer must emit `category` for every finding: `behaviour` (observable behavior defect), `architecture` (structure/refactoring/boundary defect), `scope` (out-of-ticket scope, security or convention), `spec-gap` (missing/ambiguous requirement to confirm with PO), `debt` (minor internal quality/robustness) or `test-debt` (test-only/harness weakness); absent category is read as legacy `behaviour`, unknown value is refused. The host records a valid block as evidence in its own storage layout; `foreach` exposes `${finding.<field>}` and `${finding.location}` in `with`.
 
 If a finding has no traceable rule, put it in **Not covered** or mark it explicitly as "preference". Do not fabricate an authority.
 

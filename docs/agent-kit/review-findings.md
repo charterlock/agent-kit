@@ -47,6 +47,7 @@ The validated object is kept as evidence by the host; `<review>` is the name of 
 | `id` | string | non-empty and **unique** in the `findings` array |
 | `severity` | string | `blocking`, `major`, `minor` or `nit` |
 | `kind` | string | `behavior`, `structure` or `nit` |
+| `category` | string (optional) | `behaviour`, `architecture`, `scope`, `spec-gap`, `debt` or `test-debt`; absent legacy value = `behaviour`; any other value is an explicit error |
 | `title` | string | short, non-empty title |
 | `file` | string | path of the file concerned, non-empty |
 | `line` | integer or `null` | integer `>= 1`, or `null` for a file-level finding |
@@ -62,7 +63,7 @@ The validated object is kept as evidence by the host; `<review>` is the name of 
 | `test` | string | test to write, phrased in Given-When-Then (Given context, When action, Then observable result), which must fail before the fix |
 | `skill` | string | skill that owns the decision |
 
-Severity and class values use the human report's vocabulary: `blocking` = blocking, `major` = major, `minor` = minor, `nit` = preference; `kind` separates behavior, structure and nit.
+Severity and class values use the human report's vocabulary: `blocking` = blocking, `major` = major, `minor` = minor, `nit` = preference; `kind` separates behavior, structure and nit. `category` separates code defects (`behaviour`, `architecture`, `scope`) from out-of-loop items (`spec-gap`, `debt`, `test-debt`); reviewers should emit it, readers accept its absence as legacy `behaviour`.
 
 ## Concrete example
 
@@ -76,6 +77,7 @@ Severity and class values use the human report's vocabulary: `blocking` = blocki
       "id": "F1",
       "severity": "major",
       "kind": "behavior",
+      "category": "behaviour",
       "title": "A silent refusal is treated as an approval",
       "file": "src/approval.py",
       "line": 42,
@@ -90,6 +92,7 @@ Severity and class values use the human report's vocabulary: `blocking` = blocki
       "id": "F2",
       "severity": "nit",
       "kind": "nit",
+      "category": "debt",
       "title": "Abbreviated variable name",
       "file": "src/approval.py",
       "line": null,
@@ -105,7 +108,7 @@ Severity and class values use the human report's vocabulary: `blocking` = blocki
 
 A call node `foreach: <review>` iterates over the validated findings of the designated review node. In its `with` field, it exposes:
 
-- `${finding.<field>}` for each finding field (`id`, `severity`, `kind`, `title`, `file`, `line`, `symptom`, `fix`, and the optional `rule`, `impact`, `test`, `skill`);
+- `${finding.<field>}` for each finding field (`id`, `severity`, `kind`, optional `category`, `title`, `file`, `line`, `symptom`, `fix`, and the optional `rule`, `impact`, `test`, `skill`);
 - `${finding.location}`, derived from `file` and `line`: `file:line` when `line` is an integer, `file` alone when `line` is `null`.
 
 Example:
