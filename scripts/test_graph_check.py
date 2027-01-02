@@ -229,14 +229,14 @@ class TestStandardUsTemplate(unittest.TestCase):
     """K-067: the delivered standard US graphs pass and keep their contracts."""
 
     def _blocks(self) -> list[dict]:
-        text = (ROOT / "docs" / "agent-kit" / "standard-us.md").read_text(encoding="utf-8")
+        text = (ROOT / "commands" / "graph.md").read_text(encoding="utf-8")
         blocks = [graph_check.parse(block)[0] for block in graph_check.blocks(text)]
         self.assertEqual(2, len(blocks))
         return blocks
 
     def test_the_documented_standard_us_graphs_pass(self) -> None:
         count, found = graph_check.check_file(
-            ROOT / "docs" / "agent-kit" / "standard-us.md"
+            ROOT / "commands" / "graph.md"
         )
         self.assertEqual(2, count)
         self.assertEqual([], found)
@@ -813,5 +813,5 @@ class TestRefactorHygieneTemplate(unittest.TestCase):
             "behaviour is unchanged",
         ):
             self.assertIn(expected, text)
-        standard = (ROOT / "docs" / "agent-kit" / "standard-us.md").read_text(encoding="utf-8")
+        standard = (ROOT / "commands" / "graph.md").read_text(encoding="utf-8")
         self.assertIn("refactor-hygiene.md", standard)

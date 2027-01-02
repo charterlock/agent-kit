@@ -124,11 +124,11 @@ The call does not make the subgraph more honest. If the subgraph's `red` gate is
 
 ## Standard US graph
 
-For a user story, start from `docs/agent-kit/standard-us.md` (K-067) instead of inventing a graph:
+For a user story, start from the standard US graph template in `commands/graph.md` (K-067) instead of inventing a graph:
 
 - behavior US with a production change: one `tdd-cycle@1` call per validated scenario `S<n>`, then `verify-us` (full suite once, architecture, lint), `review` (`review: code`, `grid: clean-code`, `gate: human:dev`), `fix-findings` (`foreach: review`, `uses: tdd-microcycle@1`), `stop done`;
 - test-only US or scenario with no production change: never call `tdd-cycle@1` or `tdd-microcycle@1` (the host refuses a cycle without a production change); use `agent: true` nodes with targeted executable gates, as in the test-only variant;
-- copy real gate commands from the ticket's `Cadre d'exécution` (exact test modules, lint with its required environment); never invent a test module, a file path or a fake check;
+- resolve real gate commands from the repo (manifest, test config, existing tests); never invent a module, path or fake check; the ticket carries no command;
 - for a behaviour-preserving refactor, debt cleanup, missing-coverage test or docs change, use `docs/agent-kit/refactor-hygiene.md` (no `tdd-cycle@1`, no SBE acceptance; behaviour-invariant gates and `human:dev` review); a bug with observable wrong behaviour is a standard US whose `S<n>` test is red on the base;
 - reuse only existing fields and contracts: no new DSL field, node type or subgraph;
 - verify each `Compatibilité` promise in `verify-us` or by a named test; validate the proposal with `graph_check.py` + `runner validate`; a human validates before any run.

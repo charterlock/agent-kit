@@ -96,7 +96,7 @@ Complete flow: `/impact-map` → PO validation → `/backlog` → PO validation 
 The same flow is a graph: nodes, gates and suspensions are explicit, and
 `scripts/graph_check.py` refuses a graph whose stop would be left to the model's judgment
 and ships in every built target. For a user story, start from the short
-[standard US graph](docs/agent-kit/standard-us.md): behavior variant (one TDD cycle per
+[standard US graph](commands/graph.md): behavior variant (one TDD cycle per
 scenario, `verify-us`, `review`, `fix-findings`) or test-only variant (agent nodes, no TDD
 cycle), with its pre-flight guards.
 The `feature-to-docs` graph is delivered in [`docs/agent-kit/graphs.md`](docs/agent-kit/graphs.md),
